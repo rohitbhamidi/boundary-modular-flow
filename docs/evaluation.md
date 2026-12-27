@@ -2,9 +2,19 @@
 
 **The record demonstrates specific errors caught and repaired. It cannot establish a comparative advantage for this team design.** A single historical project supplies no control group, random assignment, complete activity logs or independent measurement of all remaining errors.
 
-[Offline dashboard](../evaluations/dashboard.html) · [Decision data](../evaluations/referee.csv) · [Chapter status data](../evaluations/monitor.csv) · [Specialist assignments](../evaluations/assignments.csv)
+[Decision dashboard](../evaluations/dashboard.html) · [Decision data](../evaluations/referee.csv) · [Chapter status data](../evaluations/monitor.csv) · [Specialist assignments](../evaluations/assignments.csv)
 
-Download the HTML file and open it locally to filter decisions. It contains no executable scripts, trackers or external resources. The design and summaries were prepared for this release.
+The decision dashboard filters the first referee’s decisions and summarizes chapter progress. It works offline without JavaScript and is generated from the CSV files above.
+
+## When did review change the result?
+
+[Download the interactive audit](https://raw.githubusercontent.com/rohitbhamidi/boundary-modular-flow/main/evaluations/research-audit.html) · [View the file in the repository](../evaluations/research-audit.html)
+
+Save the HTML file and open it locally with JavaScript enabled. Select **Browse turns** to inspect the excerpts, **Report** to read the case analysis or **Data** to export the embedded JSON and Markdown. The charts and fonts are bundled for offline use.
+
+This retrospective audit selects 1,550 posting blocks from a 1,082-page transcript and reconstructs 11 threads. Its 53 individually attributable posting labels may include repeated roles. The 29 exhibits are selected cases, distinct from the 29 numbered decisions below. The scorecard and behavior classifications are the evaluator’s judgments. They do not establish independent identities, model capabilities or the causal effect of review.
+
+The public copy keeps the original scores and record identifiers. Private links, account information, local paths and a personal comment were removed from the excerpts and their exports. The headings use the repository name. The embedded font and chart libraries retain their license notices.
 
 ## What was counted
 
@@ -19,7 +29,7 @@ The first referee's verdicts cover an evolving specification and work on five le
 
 The monitor series records status at the time of each report. It does not measure the number of pages written or checked within an interval. Report 9 identifies 3,511 pages as a **44-chapter rehearsal**. Report 10 records 50 passes. Report 11 records 51 passes and an unreleased 4,088-page candidate. The first and corrected editions followed. Evaluator notes N138 and N140 identify those editions by digest. See the [textbook guide](../textbook/README.md).
 
-An earlier dashboard counted ten monitor checks and used the rehearsal page total in its summary. Its numerical ratings for rigor, novelty and collaboration lack independently replicated scoring. The replacement retains observations traceable to the records. No composite quality index is reported.
+A separate preliminary report counted ten monitor checks and used the rehearsal page total in its summary. Its numerical ratings for rigor, novelty and collaboration lack independently replicated scoring. The decision dashboard reports counts traceable to the records without a composite quality index.
 
 ## Case analysis
 
@@ -48,7 +58,7 @@ The human director intervened on scope in the later paper and ordered a research
 
 ## Reproduction
 
-From the repository root run `python3 evaluations/check.py`. The standard-library check compares decisions and chapter status with the public referee and operations records. It checks the assignment labels and correspondence between CSV and HTML. Regenerate the page with `python3 evaluations/check.py --render`.
+From the repository root run `python3 evaluations/check.py`. The standard-library check compares decisions and chapter status with the public referee and operations records. It checks the assignment labels and correspondence between CSV and HTML. Regenerate the decision dashboard with `python3 evaluations/check.py --render`.
 
 The initial comparison also used a 1,082-page private transcript. Each CSV gives the original page on which a heading begins. Review pages 217–228 supplied the decisions, pages 5–8 and 97 the specialist declarations, and pages 1047–1082 the monitor reports. The script's optional `--transcript FILE` mode checks the source digest, parses headings with `pypdfium2` (tested with 5.13.0), and compares labels, pages, verdicts, times and chapter counts. The PDF is excluded for privacy. The public checks do not require it. Descriptions of tasks and decision scope are editorial judgments. The source comparison cannot validate those judgments.
 

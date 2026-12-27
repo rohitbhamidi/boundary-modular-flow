@@ -63,7 +63,9 @@ First edition · [Complete PDF](https://github.com/rohitbhamidi/boundary-modular
 
 ## Computational methodology
 
-The agents compared analytic arguments with finite models, symbolic reductions and numerical stress tests. The [research methodology](docs/research-methodology.md) explains what each can establish. The [review data](docs/evaluation.md) and [downloadable dashboard](evaluations/dashboard.html) describe recorded decisions. They cannot measure the causal effect of using agents.
+The agents compared analytic arguments with finite models, symbolic reductions and numerical stress tests. The [research methodology](docs/research-methodology.md) explains what each can establish. The [review data](docs/evaluation.md) and [decision dashboard](evaluations/dashboard.html) summarize referee decisions and chapter progress.
+
+**[When did review change the result?](evaluations/research-audit.html)** The interactive audit follows 1,550 selected transcript blocks across 11 threads. Explore the interaction network, read the report or trace 29 case studies to the underlying excerpts. [Download the HTML](https://raw.githubusercontent.com/rohitbhamidi/boundary-modular-flow/main/evaluations/research-audit.html) and open it in a browser. Its ratings reflect one retrospective analysis.
 
 ## Multi-agent research architecture
 
