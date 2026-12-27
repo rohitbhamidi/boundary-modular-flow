@@ -1,0 +1,42 @@
+{
+  "ref.md": {
+    "paragraphs": 104,
+    "tables": 0,
+    "sha256": "474c15a1dd07087c2f3646fa686b9e3df96ab0c162c8607ffcf7f2cc24491206"
+  },
+  "proof.md": {
+    "paragraphs": 310,
+    "tables": 0,
+    "sha256": "f6102f794870c567e49dd595746caf295d15927f0c7c63cf97e3d72aad598db1"
+  },
+  "lean.md": {
+    "paragraphs": 504,
+    "tables": 0,
+    "sha256": "5a524bfbf485719a57569fe65126f7c94f1f060a9d55112a2234eafa711fed74"
+  },
+  "ref2.md": {
+    "paragraphs": 76,
+    "tables": 0,
+    "sha256": "7d53a8239291363919bacbc7fd483cb33a876ba6e9a302a925e447321c480599"
+  },
+  "dispatch.md": {
+    "paragraphs": 860,
+    "tables": 0,
+    "sha256": "f73fd1fed85edb435b06a58dabd7461633ad108857590aa4a57146af0088eafb"
+  },
+  "interval.md": {
+    "paragraphs": 29,
+    "tables": 0,
+    "sha256": "7f38516f272c2fc29215f1a741211713d81c752b6cc86357957d80d0b0458bb2"
+  },
+  "record.md": {
+    "paragraphs": 150,
+    "tables": 0,
+    "sha256": "3cd3cc622211f82b971788b6d7e19bc52f8c546c59659aec0f47a43cea62a9d4"
+  },
+  "ops.md": {
+    "paragraphs": 267,
+    "tables": 11,
+    "sha256": "c097e2a4f4b2d13b99d596a2a0373cbee4130fe89db6bf5481e10254f9bbb8de"
+  }
+}

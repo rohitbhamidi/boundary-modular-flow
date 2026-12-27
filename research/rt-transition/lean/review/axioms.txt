@@ -1,0 +1,8 @@
+RT.S7 : Prop
+RT.S1 : Prop
+RT.S3 : Prop
+RT.TOP : Prop
+'RT.S7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.S1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.S3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.TOP' depends on axioms: [propext, Classical.choice, Quot.sound]

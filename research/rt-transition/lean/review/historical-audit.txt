@@ -1,0 +1,19 @@
+Proof check   |   65304c3091b591355c9127d3aad8bc762f2cefe3
+The four signed declarations are unchanged from b1d2986. The paper under review is c782ec9. Its §2 incorporates dc98ab0. The six symbolic checks in 64c63f7 include both exchanged seam origins. REF2’s earlier pass concerned 1d0741c.
+S7 and S1 are proved. OAI rebuilt Catena’s S7 from source and checked the counts 1, 33 and 33 at t = 0, 1 and 4/3 and the cap at 4/3, uniformly for every rational 1 ≤ r ≤ 6/5. No large-c family is inferred.
+The §3.7 summation is checked at db97771. The proof of S3 still needs the construction, crossing and pointwise estimates for the particular analytic test in §§3.2–3.6. RT.top_of_s3 proves the implication. It does not discharge S3. The finite-charge conclusion follows separately from the named hypotheses.
+Lean 4.37.1 rebuilt 44 project modules from source in an empty output tree and matched the statement and proof reports. Run lake env python3 review/check-proofs.py in the repository. The proof audit printed
+RT.S7_proof : RT.S7
+RT.S1_proof : RT.S1
+RT.top_of_s3 : RT.S3 → RT.TOP
+'RT.S7_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.S1_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.Spectrum.Data.Light.Z_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.Spectrum.Data.Light.high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.Spectrum.light_dual_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.Spectrum.exponent_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.Spectrum.Data.Thermal.gaussian_crossing_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.Spectrum.Data.Thermal.gaussian_crossing_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.Spectrum.Data.Light.bin_from_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.Boundary.exact_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RT.top_of_s3' depends on axioms: [propext, Classical.choice, Quot.sound]
