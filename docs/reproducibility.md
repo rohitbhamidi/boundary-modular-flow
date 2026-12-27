@@ -28,7 +28,7 @@ make verify
 
 Install Elan and make `lake` available on PATH. The [reconstructed Lake project](../research/rt-transition/lean) uses Lean 4.37.1 and Mathlib tag v4.37.1 at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. The dependency checkout and build used about 3 GiB locally, excluding the toolchain. The first successful local build including dependencies and cache took about a minute. Legacy module-system warnings appeared. A cache miss can cause a long source build. The [formal guide](formal-verification.md) states exactly what the comparison means.
 
-For the overview, use Tectonic 0.17.0 or XeLaTeX with Latin Modern, geometry, amsmath, amssymb, xcolor and hyperref. On Ubuntu install texlive-xetex and lmodern. The original paper was produced with pdfTeX 1.40.26. Only the [working text](../experiments/proof.md) and [archival PDF](../research/rt-transition/paper/rt-transition.pdf) were recovered. The original manuscript LaTeX is absent. The [new overview](../research/rt-transition/paper/overview.tex) was written from the paper and project record.
+For the overview, use Tectonic 0.17.0 or XeLaTeX with Latin Modern, geometry, amsmath, amssymb, xcolor and hyperref. On Ubuntu install `texlive-xetex`, `texlive-fonts-recommended` and `lmodern`. A missing `pzdr` font metric in hyperref indicates the recommended fonts package is absent. The original paper was produced with pdfTeX 1.40.26. Only the [working text](../experiments/proof.md) and [archival PDF](../research/rt-transition/paper/rt-transition.pdf) were recovered. The original manuscript LaTeX is absent. The [new overview](../research/rt-transition/paper/overview.tex) was written from the paper and project record.
 
 ## Downloads and textbook
 
