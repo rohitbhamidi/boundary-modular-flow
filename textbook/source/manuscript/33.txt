@@ -1,0 +1,1283 @@
+# Covariant cuts and energy conditions
+Suppose we know the entropy of each of two separated arcs of a circle. We also know the entropy of each gap between them. Those four readings supply the two candidate costs in the formula for the entropy of the union. Could a second observer, who measured just the two overlapping arcs spanning one gap, rule out all four readings taken together? This chapter gives a lower bound on the sum that observer should find. We will need to know when the observers can use a common spatial surface, especially if they took their readings at different times.
+## 33.1 | A common slice gives a lower bound of zero
+Which six readings can we compare when the spacetime changes with time? The crossing argument of §31.1 needs two shortest paths on a single disk. The curves that give the entropies can pass each other at different times. Our first step is to identify which of their lengths can safely be replaced by distances on the disk.
+### Reading the six numbers
+Take four marks in order around a circle. Alice holds arc $12$ and Claire holds arc $34$. Bob holds the gap $23$. The second observer measures Alice with Bob and Bob with Claire, in separate preparations of the same state. Write $S_{ij}$ for the leading interval entropy in nats with a common subtraction at each endpoint. Purity lets us use $S_{14}$ for the other gap. Call the two costs $s_1,s_2$ and the observer’s sum $s_*$.
+=covcosts [DEFINED] s_1=S_{12}+S_{34} :: the two observed arcs
+> [DEFINED] s_2=S_{14}+S_{23} :: the two gaps
+> [DEFINED] s_*=S_{13}+S_{24} :: the two overlapping arcs
+!INPUT|A3301|In the Hubeny, Rangamani and Takayanagi prescription, abbreviated HRT, an extremal curve has stationary length under small displacements with its ends fixed.[^1] Disk homology requires the cut and the interval together to bound a region. We write $\ell_{ij}$ for the chosen length after subtracting the endpoint divergences, in units of the curvature radius.
+We use the exponential distances and the excess of §32.1 for these leading entropies. Even when the marks lie at different times on the boundary Cauchy curve, each pair product uses each endpoint once, so the endpoint factors still cancel as in §31.4.
+=covread [DEFINED] D_{ij}=\exp(3S_{ij}/c) :: use the positive charge in A3301
+> =\exp(3\ell_{ij}/(4Gc)) :: the leading length rule
+> =\exp(\ell_{ij}/2) :: $c=3/(2G)$
+> [DEFINED] \mathcal P=\log\frac{D_{13}D_{24}}{D_{12}D_{34}+D_{14}D_{23}} :: four-point excess
+> =3s_*/c-\log\big(e^{3s_1/c}+e^{3s_2/c}\big) :: @covcosts and the logarithm of a ratio
+The desired sign of the excess gives the promised lower bound directly.
+=covtarget \mathcal P\ge0\quad\Longleftrightarrow\quad 3s_*/c\ge\log\big(e^{3s_1/c}+e^{3s_2/c}\big) :: add the logarithm in @covread
+> \Longleftrightarrow\quad s_*\ge(c/3)\log\big(e^{3s_1/c}+e^{3s_2/c}\big) :: multiply by the positive scale
+Try the simultaneous vacuum readings at a quarter turn apart on the unit circle. Use the endpoint subtraction of @eightproject. Then the exponential distances are chords. Each side runs between tips of perpendicular radii.
+=covsquare D_{12}=D_{23}=D_{34}=D_{14}=\sqrt{1^2+1^2} :: Pythagoras on each pair of radii
+> D_{13}=D_{24}=2 :: each spans a diameter
+> D_{13}D_{24}=4 :: multiply the diagonals
+> D_{12}D_{34}+D_{14}D_{23}=2+2 :: square each side length
+> =4 :: add
+> \mathcal P_{\rm square}=\log(4/4) :: @covread
+> =0 :: logarithm of one
+For instance the difference between the subtracted lengths of a diameter and a side can now be read off in the same scheme.
+=covcontrast \ell_{13}-\ell_{12}=2\log(D_{13}/D_{12}) :: @covread
+> =2\log(2/\sqrt2) :: @covsquare
+> =\log 2 :: square the ratio
+We may change the subtraction at each endpoint. Both observers must use the same shift whenever a given mark occurs. Let $\delta_i$ be the resulting entropy shift at mark $i$. Take any pairing $ij,kl$ that uses all four marks.
+=covshift S'_{ij}=S_{ij}+\delta_i+\delta_j :: shift at the two ends
+> D'_{ij}=D_{ij}\exp(3(\delta_i+\delta_j)/c) :: @covread
+> D'_{ij}D'_{kl}=D_{ij}D_{kl}\exp(3\sum_{a=1}^4\delta_a/c) :: one occurrence of every endpoint
+> \mathcal P'=\mathcal P :: cancel the same positive factor from all three products
+There is another, quite different way that an unknown endpoint can drop out of an observation. A lens can show us two images of one quasar. When the source brightens, a telescope sees the change in one image before it sees it in the other. In a common time coordinate let $t_i$ denote the arrival time and $\tau_i$ the travel time for image $i$. In the linear fit to the $g$ band alone with a magnitude offset, Kundić and collaborators found that image A led image B.[^2]
+=covdelay [DEFINED] t_i=t_{\rm emit}+\tau_i :: a single emission event
+> t_B-t_A=\tau_B-\tau_A :: subtract the common emission time
+> [CITED] t_B-t_A=(417\pm3)\ {\rm days} :: 95 percent interval, linear $g$ fit in Table 1 of [^2]
+> 417-3=414 :: lower endpoint in days
+> 417+3=420 :: upper endpoint in days
+The delay measures propagation along light rays. Even an exact value would leave all six spacelike entropies undetermined. For the entropy test we must compare the lengths of spacelike curves.
+### Which distances the slice must supply
+A slice is achronal if no two points on it can be joined by a timelike curve. To form a maximin length for two given marks, minimize on each allowed slice and take the largest of these minima. If the result is the HRT length, the minimum on our chosen slice gives a lower bound on that length. The crossing intervals are not nested, so a theorem about simultaneous minima for nested regions would leave this case undecided.[^3]
+!INPUT|A3302|Assume the HRT identifications with maximin for the two diagonals. Take one admissible achronal disk on which the four side HRT geodesics bound a spacelike patch $Q$. The bending of the patch is described by its second fundamental form $k$. Its trace vanishes, the maximal surface equation. The energy density $\rho$ seen by the unit normal observer is nonnegative throughout $Q$.
+Here are the distance assumptions of A3302 in detail. Measure path length inside the patch, including its finite edges. Assume this length space is complete and proper, so closed bounded balls are compact. It is a disk missing four ideal boundary points and is smooth up to each finite edge. Each side segment is shortest inside $Q$ and also in the one exterior region attached along it. Each connected component of the exterior meets $Q$ only along its own side. We allow piecewise smooth length comparison across the joins.
+At vertex $i$ stop both incident sides at height $T_i$. Use one of the two stops as $z_i$. Assume we can reach the other inside the patch at cost $\eta_i$ tending to zero. Write $q_{ij}$ for distance within the patch between $z_i$ and $z_j$, and $d_{ij}$ for their distance on the full slice. Use the same heights in these two assumptions as all four heights diverge.
+=covreg [ASSUMED] L^{\rm side}_{ij}=T_i+T_j+\ell_{ij}+o(1) :: length along the truncated side for adjacent marks
+> [ASSUMED] d_{ij}\le T_i+T_j+\ell_{ij}+o(1) :: regulated maximin comparison for opposite marks
+How much of a full-slice path between our stops can we keep inside $Q$? Each trip outside returns to the same side. The segment of that side between exit and return costs at most the length of the trip. We give the argument for arbitrarily many trips because a piecewise smooth path may cross a seam infinitely often.
+Take a piecewise smooth path $\gamma$ starting at $x$ in the patch and ending in the patch. Write $L(t)$ for its length up to parameter $t$. Whenever it is in the patch set $F(t)$ to the intrinsic distance from $x$. On a trip over an open parameter interval $(a,b)$ we have
+=covtrip |F(b)-F(a)|\le d_Q(\gamma(a),\gamma(b)) :: triangle inequality inside the patch
+> \le L(b)-L(a) :: use the side segment and exterior minimality
+On this interval interpolate the values of $F$ linearly in accumulated length. For a trip of zero length take the constant value. This gives a continuous function, even at accumulating endpoints, since the bounding lengths shrink there.
+At a point of the path in $Q$ use a smooth half-disk chart at an edge, or a disk chart inside. For a nearby later point in $Q$, the straight coordinate segment lies in the chart. Its length to first order is the length of the right tangent times the parameter increment, since the metric along the segment converges uniformly to its value at the starting point and the coordinate displacement divided by the increment converges to the right tangent. Let $v$ be the right speed at $t$ and write $J=F-L$. For an increment $h>0$ ending outside, first stop at the last entry into the exterior and use the interpolation for the rest.
+=covspeed [DEFINED] e(u)=\frac{L(t+u)-L(t)}{u}-v\quad(u>0) :: right difference quotient error
+> \sup_{0<u\le h}|e(u)|\longrightarrow0 :: right derivative of length at $t$
+> |L(t+s)-L(t)-vs|\le h\sup_{0<u\le h}|e(u)|\quad(0\le s\le h) :: multiply by $s$, with equality to zero on the left at $s=0$
+> =o(h) :: uniform in $s$
+Consider the location of the path at $t+h$. The first bound concerns a return to the patch, the next one a point still on a trip.
+=covrate F(t+h)-F(t)\le v h+o(h) :: straight segment for an endpoint in the patch
+> F(t+h)-F(t+s)\le L(t+h)-L(t+s)\quad(0\le s\le h) :: for an exterior endpoint with trip starting at $t+s$
+> F(t+h)-F(t)\le L(t+h)-L(t+s)+vs+o(h) :: apply the first line up to the trip
+> =L(t+h)-L(t)+o(h) :: @covspeed
+> \limsup_{h\downarrow0}\frac{J(t+h)-J(t)}h\le0 :: either case, and inside a trip by interpolation
+A continuous function with strictly negative upper right derivative cannot rise on an interval. Otherwise its minimum there occurs somewhere before the right endpoint, where all sufficiently short forward differences are nonnegative. Apply this observation after subtracting a small positive slope.
+=covdist F(t)-L(t)-\epsilon t\le F(0)-L(0)\quad(\epsilon>0) :: @covrate on each smooth piece, starting at time zero
+> F(t)\le L(t) :: let $\epsilon$ decrease to zero and use the starting point
+> q_{ij}\le d_{ij} :: take the infimum for paths from $z_i$ to $z_j$
+> d_{ij}\le q_{ij} :: the full slice allows all the paths in the patch
+> q_{ij}=d_{ij} :: combine
+For adjacent marks the side segment minimizes inside the patch as well. The two short connectors work in either direction.
+=covside q_{ij}\le L^{\rm side}_{ij}+\eta_i+\eta_j :: go from the chosen stops to the side
+> L^{\rm side}_{ij}\le q_{ij}+\eta_i+\eta_j :: go from the side stops to a minimizing sequence in the patch
+> |q_{ij}-L^{\rm side}_{ij}|\le\eta_i+\eta_j :: combine
+> q_{ij}=T_i+T_j+\ell_{ij}+o(1) :: vanishing connectors and @covreg
+We have equality to the required accuracy for the four sides. The two diagonals still have only upper bounds. We will keep track of that difference when we remove the heights.
+### Trace-free bending raises the curvature bound
+Chapter 31 used a surface with time reflection symmetry. Our patch can bend in time. We need to know whether that bending helps or hurts the lower bound on its intrinsic curvature. Choose two orthonormal tangent vectors and the unit timelike normal $n$ at one point. Label the normal by zero. We use the sign convention of @curvature and the time sign of @adspatch.
+First identify the spacetime curvature seen by the tangent plane. For two commuting coordinate directions write $\nabla_i$ for covariant differentiation, the ordinary component derivative with the connection term in @parallel. It obeys the product rule for the metric pairing by @christoffel. Let $V,W$ be vector fields. Two applications give
+=covskew \partial_i\partial_j\langle V,W\rangle=\langle\nabla_i\nabla_jV,W\rangle+\langle\nabla_j V,\nabla_i W\rangle+\langle\nabla_i V,\nabla_j W\rangle+\langle V,\nabla_i\nabla_j W\rangle :: product rule
+> 0=\langle\mathcal R_{ij}V,W\rangle+\langle V,\mathcal R_{ij}W\rangle :: subtract the reverse order, using the derivative and product terms of @curvature
+> R_{abij}=-R_{baij} :: use basis vectors as the two inputs
+> R_{abij}=-R_{abji} :: interchange the two differentiations
+The identities hold at the point in our chosen orthonormal frame by multilinearity. Only three entries are needed. Write $\mathcal G$ for the Einstein tensor to distinguish it from Newton’s constant $G$.
+=covambient [DEFINED] A=R_{1010},\quad B=R_{2020},\quad C=R_{1212} :: ambient curvature entries
+> \mathrm{Ric}_{00}=A+B :: contract the spatial directions in @curvature
+> \mathrm{Ric}_{11}=-A+C :: the time direction has negative sign, @covskew
+> \mathrm{Ric}_{22}=-B+C :: same contraction on the other tangent
+> R=-\mathrm{Ric}_{00}+\mathrm{Ric}_{11}+\mathrm{Ric}_{22} :: trace with the inverse metric
+> =-2A-2B+2C :: substitute
+> \mathcal G_{00}=\mathrm{Ric}_{00}+R/2 :: time component of the Einstein tensor
+> =C :: cancel the time-plane terms
+> \mathcal G_{00}+1=8\pi G\rho :: A3301 with @eightadsvac at unit radius
+> C=8\pi G\rho-1 :: solve for the tangential entry
+To compare $C$ with the Gaussian curvature $K$ measured inside the patch, choose surface coordinates with tangent vectors $E_1,E_2$ orthonormal at this point. Write $g_{ij}$ for the induced metric. Separate the tangent and normal parts of a derivative.
+=covbend [DEFINED] \nabla_i E_j=D_i E_j+k_{ij}n :: tangent projection and normal coefficient
+> k_{ij}=-\langle\nabla_i E_j,n\rangle :: $\langle n,n\rangle=-1$
+> k_{ij}=k_{ji} :: coordinate derivatives commute and the connection is symmetric
+> \langle\nabla_i n,E_j\rangle=k_{ij} :: differentiate $\langle n,E_j\rangle=0$
+> \partial_i g_{jk}=\langle D_i E_j,E_k\rangle+\langle E_j,D_i E_k\rangle :: normal terms drop out
+> 2\langle D_i E_j,E_k\rangle=\partial_i g_{jk}+\partial_j g_{ik}-\partial_k g_{ij} :: the three permutations in @christoffel
+Thus $D_i$ is exactly the connection of the induced metric. In particular each spacetime geodesic edge has zero intrinsic acceleration because the tangential projection of its acceleration vanishes. In a second derivative only the change of the normal itself can bring a normal term back into the tangent plane.
+=covgauss \langle E_1,\nabla_1\nabla_2 E_2\rangle=\langle E_1,D_1D_2 E_2\rangle+k_{22}k_{11} :: @covbend, the derivative of the coefficient multiplies $n$
+> \langle E_1,\nabla_2\nabla_1 E_2\rangle=\langle E_1,D_2D_1 E_2\rangle+k_{12}k_{21} :: reverse the derivative order
+> C=K+k_{22}k_{11}-k_{12}^2 :: subtract, using @curvature in the two metrics
+> k_{22}=-k_{11} :: zero trace in A3302
+> K=C+k_{11}^2+k_{12}^2 :: solve for the intrinsic curvature
+> |k|^2=2k_{11}^2+2k_{12}^2 :: sum the four squared entries
+> K=-1+8\pi G\rho+\tfrac12|k|^2 :: @covambient
+> \ge-1 :: nonnegative normal density in A3302
+Bending with zero trace can only improve the lower bound. We still have to use it near an edge, where a comparison that went outside the patch would have no energy estimate.
+### Comparing a triangle right up to an edge
+For two minimizing legs and a fixed included angle we want the opposite distance to be at most its value in curvature minus one. At interior points this is @polartransfer. At a finite edge, continue the smooth positive definite metric across it temporarily. The curvature on the added part could be too low to transfer model paths there.
+We can still use the extension to draw short geodesics. The velocity derivative in @geodesiclinear and the joint inverse in @geodesicinverse and @geodesicinvder apply to this smooth metric. The radial length test following @polarorigin gives a common neighborhood for both endpoints with a unique short minimizing segment. We keep a larger chart around it so leaving the chart costs more than this short length.
+A short geodesic between interior points cannot cross the edge and return. The intervening arc and the arc along the edge would be two short geodesics between the same points. A tangency would force the geodesic to continue along the edge by uniqueness for its initial position and tangent. Either alternative contradicts the interior endpoints. The short geodesics therefore stay inside. They also minimize there. For endpoints on the edge take limits in the same chart. The limiting short geodesic stays in the closed patch and remains the unique local minimizer by uniqueness in the larger chart. The argument applies to the geodesics from one vertex to points on the opposite side, by shrinking the triangle once more in the original chart.
+Take two short legs from $q$ with included angle $\theta$. The first has length $a$ and ends at $p$. Write $z(t)$ for the second, with unit speed from zero to $b$. In polar coordinates about $p$ the metric is $dr^2+J^2d\varphi^2$. Use the radial derivative comparison from §31.1 along each actual ray to $z(t)$. The only curvature needed is @covgauss along these interior segments. First take a noncollinear triangle so the radius stays positive.
+=covradial J_r\sinh r-J\cosh r\le0 :: @polarcomparison up to this point on the interior ray
+> J_r\sinh r\le J\cosh r :: move the second term
+> \frac{J_r}{J}\le\coth r :: divide by $J\sinh r>0$
+> (r')^2+J^2(\varphi')^2=1 :: unit speed along $z$, primes in $t$
+> \Gamma^r_{\varphi\varphi}=-JJ_r :: @polarconnection in the polar metric
+> r''=JJ_r(\varphi')^2 :: @geoeq, all other radial coefficients vanish
+> =\frac{J_r}J(1-(r')^2) :: substitute unit speed
+> \le\coth r\,(1-(r')^2) :: the multiplying factor is nonnegative
+The hyperbolic cosine turns this into a linear inequality. Its initial slope has a minus sign because the increasing radial direction at $q$ points away from $p$.
+=covlinear [DEFINED] w(t)=\cosh r(t) :: radial test
+> w(0)=\cosh a :: first leg
+> w'(t)=\sinh r(t)\,r'(t) :: chain rule
+> w'(0)=-\sinh a\cos\theta :: project the initial tangent onto the outward radial direction
+> w''=\cosh r\,(r')^2+\sinh r\,r'' :: differentiate the product
+> \le\cosh r\,(r')^2+\cosh r\,(1-(r')^2) :: @covradial
+> =w :: cancel
+Choose a weight that vanishes at the far endpoint. The derivative of the weight will leave the value we need there.
+=covkernel [DEFINED] F(t)=\sinh(b-t)w'(t)+\cosh(b-t)w(t) :: endpoint test
+> F'(t)=\sinh(b-t)(w''-w) :: product rule, the two first derivatives cancel
+> \le0 :: @covlinear on $0\le t\le b$
+> w(b)=F(b) :: weight vanishes
+> \le F(0) :: monotonicity
+> =\cosh b\cosh a-\sinh b\sinh a\cos\theta :: initial data in @covlinear
+This is the hyperbolic cosine law as an upper bound. For a collinear triple move one vertex a small distance off the line in the interior convex chart. Short connecting paths bound the changes of all three distances. The initial unit tangents depend continuously on the distinct endpoints in this chart by the smooth inverse of the exponential map. In @covkernel both sides thus converge to the claimed values, even when the angle tends to zero or $\pi$. A comparison angle is the angle in the hyperbolic triangle with the three measured side lengths. Write $\beta$ for this angle. At fixed positive legs the following function gives the model hyperbolic cosine of the opposite side.
+=covmodel [DEFINED] f(u)=\cosh a\cosh b-\sinh a\sinh b\cos u :: hyperbolic cosine law
+> f'(u)=\sinh a\sinh b\sin u :: differentiate in the angle
+> >0\quad(0<u<\pi) :: both legs are positive
+> f(\beta)=w(b) :: use the three actual side lengths
+> \le f(\theta) :: @covkernel
+> \beta\le\theta :: strict increase on the closed angle interval
+For three outgoing tangents in cyclic order, each comparison angle is thus at most the corresponding cyclic gap, as in the local angle test after @polartransfer. The three gaps make one turn. For four distinct points including edge points, approximate them by interior points in this common chart. Short connecting segments give convergence of the distances, and the comparison angles are continuous for positive legs by @diskhinge. The bound by one turn therefore holds up to the edge.
+This verifies the local hypothesis used for @globalangle. The patch with its edges is a complete length space by A3302. The globalization and hinge theorems of [^4] used there apply at curvature minus one without a perimeter restriction. In particular a hinge with an interior vertex satisfies @globalangle even when both long legs end on edges.
+### A crossing with four long legs
+Properness supplies shortest paths between the two pairs of opposite stops by the length-space result in [^4]. The stops occur in cyclic order at sufficiently large heights. Each minimizing diagonal stays in the interior except at its ends. A contact with an edge would force it to run along that edge by the short-geodesic argument above, and its two ends lie on different edges.
+Restore the four ideal vertices to get a closed topological disk. The two shortest arcs are simple since traversing a loop costs extra length. We can use the crossing parity argument of §31.1 before @raydifference. Here the ends are finite. Each arc meets its edge transversely, since an initial tangent along the edge would keep it there by uniqueness for @geodesicflow. Take small half disks about the two ends of the first diagonal. Each contains just one piece of that arc by transversality and compactness of the rest. The part outside the half disks is compact and misses the boundary. A circle just inside the rim can therefore be drawn to cross the first diagonal once in each half disk and nowhere else. Its two intervening arcs have opposite parity labels. The second diagonal starts and ends on opposite sides by the alternating order, so it crosses the first in the interior.
+At a tangency uniqueness would identify the diagonals up to the boundary. At two crossings one could swap the intervening minimizing pieces and obtain a shortest path with a corner, excluded by the short radial test after @polarorigin. At the one transverse crossing write $a_i$ for the four lengths to the stops $z_i$, in cyclic order.
+We need a bound uniform in the crossing angle. The first point to check is that no leg stays short as we remove the cutoff. In the following estimate indices cycle modulo four.
+=covlegs q_{i-1,i}\le a_{i-1}+a_i :: a path through the crossing
+> q_{i,i+1}\le a_i+a_{i+1} :: use the next sector
+> q_{i-1,i+1}=a_{i-1}+a_{i+1} :: a minimizing diagonal
+> 2a_i\ge q_{i-1,i}+q_{i,i+1}-q_{i-1,i+1} :: add the inequalities and subtract the equality
+> \ge (T_{i-1}+T_i)+(T_i+T_{i+1})-(T_{i-1}+T_{i+1})-O(1) :: @covside on the two sides and @covdist with @covreg on the diagonal
+> =2T_i-O(1) :: cancel the neighboring heights
+> a_i\ge T_i-O(1) :: divide by two
+All four legs diverge. For two adjacent legs of lengths $a,b$ write $\phi$ for the included angle and $q$ for the opposite distance. In @idealhinge the crossing was fixed. Here our legs and the crossing itself change as the stops move. Even the model distance at a fixed angle has a finite correction in @finitestrict. We bound that correction uniformly.
+=covsector [DEFINED] s=\sin(\phi/2) :: half-angle factor
+> \cosh q\le s^2\cosh(a+b)+(1-s^2)\cosh(a-b) :: @globalangle, @covmodel and the model identity @finitehinge
+> e^{q-a-b}\le2e^{-a-b}\cosh q :: include the positive reverse exponential
+> \le s^2(1+e^{-2a-2b})+(1-s^2)(e^{-2a}+e^{-2b}) :: expand both hyperbolic cosines
+> \le s^2+e^{-2a-2b}+e^{-2a}+e^{-2b} :: bound each error coefficient by one
+> e^{(q-a-b)/2}\le s+e^{-a-b}+e^{-a}+e^{-b} :: square root of a sum is at most the sum of square roots
+> =s+o(1) :: @covlegs, uniformly in the angle
+At a right angle these estimates give equal upper bounds for the two adjacent sectors. At a general crossing opposite sectors have equal angles. Neighboring sectors are supplementary. We can pair the estimates so that the four leg lengths occur once on each side.
+=covpair [DEFINED] Q_{ij}=e^{q_{ij}/2} :: exponential of intrinsic distance
+> Q_{13}Q_{24}=\exp\big((a_1+a_2+a_3+a_4)/2\big) :: the two diagonals minimize
+> \frac{Q_{12}Q_{34}}{Q_{13}Q_{24}}=e^{(q_{12}-a_1-a_2)/2}e^{(q_{34}-a_3-a_4)/2} :: group opposite sectors
+> \le\sin^2(\phi/2)+o(1) :: @covsector twice, the sines are bounded
+> \frac{Q_{14}Q_{23}}{Q_{13}Q_{24}}\le\sin^2((\pi-\phi)/2)+o(1) :: apply the same comparison to the other two sectors
+> =\cos^2(\phi/2)+o(1) :: complementary half angles
+> \frac{Q_{12}Q_{34}+Q_{14}Q_{23}}{Q_{13}Q_{24}}\le1+o(1) :: sum the squared sine and cosine
+There is one last distinction. For an adjacent pair the measured quantity recovers the intrinsic side. For an opposite pair it may be larger than the intrinsic diagonal. We will use equality for the sides and only an upper bound for the diagonals.
+=covhinge [DEFINED] H_i=e^{T_i/2} :: one height factor per stop
+> \frac{Q_{ij}}{H_i H_j}=D_{ij}(1+o(1))\quad(i,j\ \text{adjacent}) :: exponentiate @covside and use @covread
+> \frac{Q_{ij}}{H_i H_j}\le D_{ij}(1+o(1))\quad(i,j\ \text{opposite}) :: @covdist and @covreg
+> Q_{12}Q_{34}+Q_{14}Q_{23}\le(1+o(1))Q_{13}Q_{24} :: clear the positive denominator in @covpair
+> \frac{Q_{12}Q_{34}+Q_{14}Q_{23}}{H_1H_2H_3H_4}\le(1+o(1))D_{13}D_{24} :: enlarge only the diagonal product and divide by the common height factor
+> D_{12}D_{34}+D_{14}D_{23}\le D_{13}D_{24} :: use the side limits
+> \mathcal P\ge0 :: @covread and monotonicity of the logarithm
+!Theorem|The regulated comparison|Under A3301 and A3302 the observer’s sum obeys @covtarget. A negative excess larger in magnitude than the experimental and omitted corrections excludes the joint assumptions. It cannot by itself locate a failing side.
+!LEDGER|R031|The curvature estimate and the two distance comparisons in this argument refer to the same patch.
+We have a test using six readings even when the two spacetime diagonals never meet. Its most demanding input is the agreement of the four side lengths with distances inside the patch. We next try to deduce that agreement from the way the patch bends.
+## 33.2 | A particle permits a shortcut on the graph
+Does the shortest allowed HRT side stay shortest on a maximal graph through it? Section 33.1 needed that property even for a side with its two endpoints at the same time. Imagine two routes passing on opposite sides of a massive particle. First tune the routes to have almost equal length. Then tilt the graph along just the slightly longer route. Time enters the spacetime metric with a minus sign. The tilt can make that route the shorter one on the graph.
+!INPUT|A3303|Identify points related by half a turn around the center in the spatial disk. A lift chooses a representative before the identification. The particle sits at the center, where the angle around a small circle is now $\pi$. We retain this point in the disk.
+Begin with the ends of side $12$ separated by $\pi/2$ radians, half the quotient circle and a quarter turn in the covering plane. The two routes then agree in length by reflection. Move each end toward the other by $0.001$ radians. The longer extremal then has only about $0.004$ curvature radii of excess length, as calculated in @covprice. We will choose how far to move the ends for the shortcut only after bounding the effect of the tilt.
+=covparticle [DEFINED] ds^2=-\cosh^2R\,dt^2+dR^2+\sinh^2R\,d\phi^2 :: A3303 with $\phi$ of period $\pi$
+> [DEFINED] \alpha=\pi/4-\epsilon,\quad 0<\epsilon<0.01 :: angular displacement
+> [DEFINED] (\phi_1,t_1)=(-\alpha,0),\quad(\phi_2,t_2)=(\alpha,0) :: the side under test
+> [DEFINED] (\phi_3,t_3)=(5\pi/12,\tau),\quad(\phi_4,t_4)=(7\pi/12,\tau) :: fix $0<\tau<0.08$
+Use the representative of mark $1$ at $\pi-\alpha$ when continuing around the rim after mark $4$. The angular gaps check both the causal order and the choice of lifts.
+=covgaps \phi_2-\phi_1=\pi/2-2\epsilon :: side $12$
+> \phi_3-\phi_2=\pi/6+\epsilon :: side $23$
+> \phi_4-\phi_3=\pi/6 :: side $34$
+> \pi-\alpha-\phi_4=\pi/6+\epsilon :: side $41$
+> |\Delta t|\le\tau<\pi/6 :: all four times are zero or $\tau$
+Every short side span lies strictly between zero and a right angle. Each separation around the circle uses at least one gap in either direction. The marks are thus spacelike separated in the boundary metric, and linear interpolation of time along the boundary has slope of magnitude less than one.
+### The shorter lift minimizes the extremal length
+A flat space with two negative and two positive directions lets us draw the lifted curves explicitly. The first pair of components carries the minus signs. Use $e(u)=(\cos u,\sin u)$ in either plane.
+=covembedding [DEFINED] X=(\cosh R\,e(t),\sinh R\,e(\phi)) :: local coordinates on the covering geometry
+> X\cdot X=-\cosh^2R+\sinh^2R :: signed product
+> =-1 :: hyperbolic identity
+> dX\cdot dX=-(\sinh^2R\,dR^2+\cosh^2R\,dt^2)+\cosh^2R\,dR^2+\sinh^2R\,d\phi^2 :: $e$ and its derivative are orthonormal
+> =ds^2 :: combine the radial terms in @covparticle
+We use a continuous time lift. Writing time as a plane angle here makes no identification of different times. Let $s$ be proper length on a spacelike geodesic. The tangent projection of its ambient acceleration vanishes by the projection calculation of @covbend. The last two lines there require only the inverse induced metric and orthogonal projection. Both exist on this hyperboloid because the normal is timelike and the induced metric is nondegenerate. The normal is the position vector, since the squared norm is fixed.
+=covaccel X''=\lambda X :: normal acceleration with primes in $s$
+> X\cdot X'=0 :: differentiate the constraint in @covembedding
+> X\cdot X''=-X'\cdot X' :: differentiate orthogonality
+> =-1 :: unit spacelike speed
+> -\lambda=-1 :: insert the normal acceleration
+> X''=X :: solve for its coefficient
+The two vector coefficients of the growing and decaying exponentials must lie on the two ideal rays. Fix their positive scales by the constraint and a shift of the origin of $s$. Write the endpoint differences as $\Delta t,\Delta\phi$ in the selected lift.
+=covrays [DEFINED] P_i=(e(t_i),e(\phi_i)) :: endpoint direction as $R$ tends to infinity
+> P_i\cdot P_i=-1+1=0 :: unit lengths in the two planes
+> [DEFINED] b=-P_i\cdot P_j=\cos\Delta t-\cos\Delta\phi :: cosine difference formula
+> b>0 :: @covgaps and decrease of cosine up to $\pi$
+> X(s)=A e^sP_i+B e^{-s}P_j :: general solution of @covaccel with these limiting rays
+> X\cdot X=-2ABb :: null directions leave only cross terms
+> AB=1/(2b) :: impose the constraint
+> X(s+c)=Ae^c e^s P_i+Be^{-c}e^{-s}P_j :: shift the origin of length
+> Ae^c=Be^{-c}\quad\Longleftrightarrow\quad e^{2c}=B/A :: divide by the positive coefficient
+> c=\tfrac12\log(B/A) :: take the shift that makes the coefficients equal
+> A=B=1/\sqrt{2b} :: rename the two equal coefficients with the same product
+> X(s)=(e^sP_i+e^{-s}P_j)/\sqrt{2b} :: insert both coefficients
+> X'\cdot X'=1 :: differentiation reverses one cross-term sign
+The same formula works for the other lift, whose span is the supplement of the short one. Neither span reaches $\pi$, so the two positive multiples of the spatial directions cannot cancel at the center. Every regular geodesic lifts, and @covaccel leaves no third choice of plane. We check below that each lifted arc traverses its angular sector just once. This makes it simple even in the quotient. Disk homology then allows either arc because we included the center.
+To compare lengths at a radial cutoff, use the two components of the time plane. The same subtraction must be made at a given endpoint on both routes.
+=covsubtract \cosh R=\sqrt{X_0^2+X_1^2} :: @covembedding
+> =e^{|s|}(1+o(1))/\sqrt{2b} :: either growing end of @covrays
+> \log\cosh R=|s|-\tfrac12\log(2b)+o(1) :: take the logarithm
+> \log\cosh R=R-\log2+\log(1+e^{-2R}) :: factor out the growing exponential
+> |s|=R+\tfrac12\log(b/2)+o(1) :: equate the two expressions
+> \ell=\log(b/2) :: add the ends and subtract the two heights
+Here we subtract the two radial heights. The equal-time answer makes the convention visible.
+=covhalf D_{ij}=\sqrt{(1-\cos\Delta\phi)/2} :: @covsubtract and @covread at equal times
+> =|\sin(\Delta\phi/2)| :: half-angle identity
+> =|e^{\mathrm i\phi_i}-e^{\mathrm i\phi_j}|/2 :: @fivechord on the chosen lift
+This is half the length of the chord. The common scale compared with @eightproject drops out by @covshift. A smaller angular span has a smaller $b$ and hence a shorter length. For side $12$ both endpoints have time zero. Write $\ell_{\rm alt}$ for the competing length.
+=covprice \ell_{\rm alt}-\ell_{12}=\log\frac{1-\cos(\pi-2\alpha)}{1-\cos(2\alpha)} :: @covsubtract at zero time difference
+> =\log\frac{1+\cos(2\alpha)}{1-\cos(2\alpha)} :: supplementary angles
+> =\log\frac{2\cos^2\alpha}{2\sin^2\alpha} :: half-angle identities
+> =2\log\cot\alpha :: positive sine and cosine
+> \left.2\log\cot\alpha\right|_{\epsilon=0.001}\simeq0.004 :: example in curvature radii
+> \lim_{\epsilon\downarrow0}2\log\cot\alpha=0 :: $\cot(\pi/4)=1$
+The shorter spacetime extremal is now fixed. A path used to test an intrinsic minimum only has to stay on the given graph.
+### A graph has to rise along the alternative chord
+Where can we draw the competitor? Divide the spatial coordinates of @covembedding by the Euclidean length of the time pair. This is the Klein projection. It puts the spatial disk inside the unit circle. Write $z=x+\mathrm i y$ and let $\xi$ be the relative weight of the second endpoint in @covrays.
+=covproject z=\tanh R\,e^{\mathrm i\phi} :: divide the spatial radius by the time radius
+> [DEFINED] \xi=e^{-s}/(e^s+e^{-s}) :: positive weights normalized to sum to one
+> z=\frac{(1-\xi)e^{\mathrm i\phi_i}+\xi e^{\mathrm i\phi_j}}{|(1-\xi)e^{\mathrm i t_i}+\xi e^{\mathrm i t_j}|} :: cancel the common coefficients of @covrays
+> |(1-\xi)e^{\mathrm i t_i}+\xi e^{\mathrm i t_j}|\le (1-\xi)+\xi :: triangle inequality
+> =1 :: add
+Orient the lift so that its angular increment lies between zero and $\pi$. The denominator is positive because the times differ by less than $\pi$. We can therefore track the spatial angle using the numerator alone.
+=covarg [DEFINED] Z=(1-\xi)e^{\mathrm i\phi_i}+\xi e^{\mathrm i\phi_j} :: numerator in @covproject
+> \frac{d}{d\xi}\arg Z=\operatorname{Im}(Z'/Z) :: derivative of a continuous local logarithm
+> =\frac{\operatorname{Im}(\bar Z Z')}{|Z|^2} :: clear the complex denominator
+> =\frac{(1-\xi)\sin(\phi_j-\phi_i)-\xi\sin(\phi_i-\phi_j)}{|Z|^2} :: expand the product
+> =\frac{\sin(\phi_j-\phi_i)}{|Z|^2}>0 :: positive angle less than $\pi$
+> \xi=\frac1{1+e^{2s}} :: divide the two weights by $e^{-s}$
+The weight decreases from one to zero. The direction stays between the two rays since the coefficients are positive. Strict angular monotonicity gives one traversal. The numerator runs along the straight chord between the two marks. Dividing by the denominator only moves a point outward along its ray. At equal times the path stays on the straight chord.
+The short lifts have disjoint angular interiors by @covgaps. In each sector the projected patch extends from the center to its single side. Lift the competing route into the sector from $\alpha$ to $\pi-\alpha$. The two ends there are mark $2$ and the alternate image of mark $1$. Their times agree.
+=covheight y_{\rm alt}=(1-\xi)\sin\alpha+\xi\sin(\pi-\alpha) :: imaginary coordinate in @covproject
+> =\sin\alpha :: supplementary angles
+> y_{34}=\sin(5\pi/12) :: equal times and equal endpoint heights on side $34$
+> =\cos(\pi/12) :: complementary angles
+> \sin\alpha<\sin(\pi/4)<\cos(\pi/12) :: ordered angles in the first quadrant
+The ordinary chords for sides $23$ and $41$ run between the two heights in @covheight. Every interior point on either has height strictly greater than the lower one. Radial expansion preserves that strict inequality since the heights are positive. At each angle the competitor therefore lies inside the outer side. The midpoint has $x=0$ by reflection in the vertical axis.
+%covpaths33
+### The flux sign orders the heights
+A graph assigns a time $u$ to each spatial point of the projected patch. Why should the graph rise above zero at the midpoint? The boundary fixes positive time along side $34$. We will propagate a small part of that time down a rectangle to the midpoint, using the equation that makes the graph stationary for area.
+Write the static spacetime metric as $-V^2dt^2+g_0$, where $V$ is the positive factor multiplying clock time and $g_0$ measures lengths at constant time. All gradients and areas below use $g_0$. Choose an orthonormal spatial basis with its first vector along the gradient of $u$, using either direction if the gradient vanishes.
+=covgraph g_{\rm graph}=g_0-V^2du\otimes du :: restrict the metric to the graph
+> [g_{\rm graph}]=\operatorname{diag}(1-V^2|\nabla u|^2,1) :: take components in the chosen basis
+> V^2|\nabla u|^2<1 :: the graph is spacelike
+> dA_{\rm graph}=\sqrt{1-V^2|\nabla u|^2}\,dA_0 :: square root of the determinant
+Use any smooth variation $\eta$ supported in a compact part of the interior. There the slope has a strict margin, so sufficiently small variations stay spacelike. Work on a compact neighborhood of the support so there is no issue with a possible infinite total area.
+=covarea [DEFINED] \mathcal A(u)=\int\sqrt{1-V^2|\nabla u|^2}\,dA_0 :: @covgraph on this neighborhood
+> \left.\frac{d}{da}|\nabla(u+a\eta)|^2\right|_{a=0}=2\nabla u\cdot\nabla\eta :: differentiate the square
+> \delta\mathcal A=-\int\frac{V^2\nabla u\cdot\nabla\eta}{\sqrt{1-V^2|\nabla u|^2}}\,dA_0 :: chain rule
+> [DEFINED] F(p)=V^2p(1-V^2|p|^2)^{-1/2} :: flux at a fixed spatial point
+> \delta\mathcal A=\int\eta\,\operatorname{div}_{g_0}F(\nabla u)\,dA_0 :: integrate by parts
+> \operatorname{div}_{g_0}F(\nabla u)=0 :: stationarity for all such tests in A3303
+A nonzero divergence of one sign on an open set would give a nonzero variation by a positive test supported there. To compare two heights, we also need a sign from the dependence of the flux on its argument. At one point write $h$ for a change of gradient.
+=covflux [DEFINED] B=1-V^2|p|^2 :: positive in the spacelike ball
+> dB[h]=-2V^2p\cdot h :: derivative in direction $h$
+> dF_p[h]=V^2 h/\sqrt B+V^4p(p\cdot h)/B^{3/2} :: product rule in @covarea
+> h\cdot dF_p[h]=V^2|h|^2/\sqrt B+V^4(p\cdot h)^2/B^{3/2} :: pair with $h$
+> >0\quad(h\ne0) :: strictly positive first term
+The entire segment joining two spacelike gradients at the same point lies in the ball by convexity. Write $p,q$ for these gradients.
+=covstrict (p-q)\cdot(F(p)-F(q))=\int_0^1(p-q)\cdot dF_{q+t(p-q)}[p-q]\,dt :: integrate the derivative along the segment
+> >0\quad(p\ne q) :: @covflux
+Take a comparison height $v$ that is twice continuously differentiable and spacelike inside, and continuous up to the same boundary. Suppose it has nonnegative flux divergence and is at most $u$ on the boundary, including the ideal vertices. We claim it stays below $u$. For $\epsilon_0>0$ test only where it exceeds $u$ by more than $\epsilon_0$. The closed set where $v-u\ge\epsilon_0$ is compact in the closed projected polygon and disjoint from its boundary. It therefore stays a positive distance from that boundary. Use the square of the positive part so that the test has a continuous derivative at the threshold.
+=covcomparison [DEFINED] w=(v-u-\epsilon_0)_+ :: excess above the threshold
+> \nabla(w^2)=2w(\nabla v-\nabla u) :: derivative of the squared positive part
+> 0\le\int w^2\operatorname{div}_{g_0}(F(\nabla v)-F(\nabla u))\,dA_0 :: sign assumption and @covarea
+> =-2\int w(\nabla v-\nabla u)\cdot(F(\nabla v)-F(\nabla u))\,dA_0 :: compactly supported integration by parts
+> \le0 :: @covstrict
+> \nabla v=\nabla u\quad(w>0) :: a strict difference on an open set would make the integral negative
+On any component where the excess is positive it must therefore be constant. Such a component has a boundary where the excess is zero, contradicting continuity. Letting the threshold decrease to zero proves the claim. For a domain containing the particle apply this argument on the regular covering disk of A3303. The time pair of @covrays is a positive combination of directions between times zero and $\tau$, so its angle stays in the same range. Comparing with the constant zero gives a nonnegative graph everywhere.
+### A height bound independent of the moving endpoints
+It would help little to prove only that the time at the midpoint is positive. That time could go to zero even faster than the excess length in @covprice. Instead we compare all the polygons with one smaller graph on a fixed rectangle. Its top lies on side $34$ at time $\tau$.
+=covbox [DEFINED] \mathcal B=\{(x,y):|x|\le0.04,\ 0.65\le y\le\cos(\pi/12)\} :: rectangle below side $34$
+> |x|/y\le 0.04/0.65<\tan(\pi/12) :: every ray lies inside the sector of $34$
+> x^2+y^2\le0.04^2+\cos^2(\pi/12)<1 :: the rectangle stays away from the ideal circle
+> \sin(\pi/4-0.01)<\sin\alpha<\sin(\pi/4) :: the allowed angular changes
+> 0.69<\sin\alpha<0.71 :: bound the endpoint sines
+Hence the midpoint of the competing chord stays on a fixed vertical segment inside the rectangle. The coefficients of the metric on the rectangle are smooth and the lapse is positive there. We want a function positive on that segment and nonpositive at the bottom and on both vertical edges. Try an ellipse centered just above the top edge.
+=covbarrier [DEFINED] H=(1-y)^2+100x^2 :: elliptical level curves
+> H\ge0.35^2>0.11 :: bottom edge
+> H\ge100(0.04)^2>0.11 :: vertical edges
+> H\le0.31^2<0.11 :: $x=0$ and $0.69\le y\le0.71$
+> [DEFINED] w=e^{-\lambda H}-e^{-0.11\lambda} :: positive inside the indicated ellipse for $\lambda>0$
+> [DEFINED] v=\delta w :: scale by a small $\delta>0$
+The comparison in @covcomparison requires a sign for the divergence. First keep only the term linear in the slope. The exponential allows its positive second derivative to dominate the curvature of the ellipse.
+=covbarriersign [DEFINED] Lw=\operatorname{div}_{g_0}(V^2\nabla w) :: linear part of the equation
+> \nabla w=-\lambda e^{-\lambda H}\nabla H :: chain rule
+> Lw=e^{-\lambda H}(\lambda^2V^2|\nabla H|^2-\lambda LH) :: product rule for divergence
+> \partial_y H=-2(1-y)<0 :: $y\le\cos(\pi/12)<1$
+> [DEFINED] m=\min_{\mathcal B}V^2|\nabla H|^2>0 :: continuous, nowhere zero on the compact rectangle
+> [DEFINED] M=\max_{\mathcal B}|LH|<\infty :: smooth coefficients
+> Lw\ge \lambda e^{-\lambda H}(\lambda m-M) :: insert the two bounds
+Fix $\lambda>M/m$. The linear term now has a strictly positive minimum. To check the full divergence, keep this choice fixed while reducing $\delta$. Write $b$ for the squared slope of $w$ weighted by the squared lapse. Both $b$ and its gradient are bounded on the rectangle.
+=covnonlinear [DEFINED] b=V^2|\nabla w|^2 :: unscaled slope
+> V^2|\nabla v|^2=\delta^2 b :: @covbarrier
+> \delta^2 b\le1/2 :: choose $\delta$ small using $\max_{\mathcal B} b$
+> [DEFINED] f_\delta=(1-\delta^2 b)^{-1/2} :: bounded slope factor
+> \nabla f_\delta=\tfrac12\delta^2(1-\delta^2 b)^{-3/2}\nabla b :: chain rule
+> |\nabla f_\delta|\le\sqrt2\,\delta^2\max_{\mathcal B}|\nabla b| :: use the slope bound
+> F(\nabla v)=\delta f_\delta V^2\nabla w :: flux in @covarea
+> \operatorname{div}_{g_0}F(\nabla v)=\delta f_\delta Lw+\delta V^2\nabla f_\delta\cdot\nabla w :: product rule
+> \ge\delta\min_{\mathcal B} Lw-C\delta^3 :: $f_\delta\ge1$ and the gradient estimate, with fixed $C$
+> >0 :: reduce $\delta$ again if necessary
+Finally take $\delta<\tau$. The comparison function is at most zero on the three lower edges. It is at most $\delta$ on the top edge, where the graph has time $\tau$. We can now compare the two heights, and the comparison holds for every allowed displacement of the endpoints.
+=covmidpoint u(0,\sin\alpha)\ge v(0,\sin\alpha) :: @covcomparison on the rectangle
+> \ge\delta\big(e^{-0.31^2\lambda}-e^{-0.11\lambda}\big) :: midpoint bound of @covbarrier
+> [DEFINED] a=\delta\big(e^{-0.31^2\lambda}-e^{-0.11\lambda}\big)>0 :: $0.31^2<0.11$
+### The saving in length survives removal of the cutoff
+Follow the competing spatial chord on the graph. Let $s$ be spatial arclength measured from the midpoint, and write $u(s)$ for time along this path. The two ends approach time zero. The rise to the midpoint has a length cost. We can bound it once we know the integral of the inverse squared lapse along the chord.
+=covlapse b=1-\cos(\pi-2\alpha) :: @covrays for the alternative at zero time difference
+> =2\cos^2\alpha :: half-angle formula
+> V(s)=\frac{e^s+e^{-s}}{\sqrt{2b}} :: time component of @covrays at equal zero times
+> =\cosh s/\cos\alpha :: insert $b$
+> \int_{-S}^S V^{-2}\,ds=\cos^2\alpha\,[\tanh s]_{-S}^S :: integrate the squared reciprocal hyperbolic cosine
+> \le 2\cos^2\alpha :: bound both endpoint values
+The change of time on the left half of a finite segment already forces a cost. Write $L_S$ for the length lost in lifting the segment to the graph. The time derivative below is along the spatial chord.
+=covloss |u(0)-u(-S)|^2=\left|\int_{-S}^0 (Vu')V^{-1}\,ds\right|^2 :: fundamental theorem
+> \le\int_{-S}^0 V^2(u')^2\,ds\int_{-S}^0 V^{-2}\,ds :: Cauchy–Schwarz
+> \le 2\cos^2\alpha\int_{-S}^S V^2(u')^2\,ds :: @covlapse and positivity
+> L_S=\int_{-S}^S(1-\sqrt{1-V^2(u')^2})\,ds :: line element in @covgraph
+> \ge\tfrac12\int_{-S}^S V^2(u')^2\,ds :: square root lies below its tangent at one
+> \ge\frac{|u(0)-u(-S)|^2}{4\cos^2\alpha} :: insert the change of time
+> \liminf_{S\to\infty}L_S\ge\frac{a^2}{4\cos^2\alpha} :: boundary time zero and @covmidpoint
+> \ge a^2/4 :: $\cos^2\alpha\le1$
+At fixed $\tau$ the last bound is independent of $\epsilon$. We can now take $\epsilon$ small enough that the excess in @covprice is strictly below it. There is one detail left. Our competitor must start and end at points on the short side itself.
+Stop the two chords at the same radial height $T$ at each end. At each end choose the same angular representative of the vertex on both curves. For an edge emanating from the vertex take $\xi=0$ there in @covproject. Write $\beta$ for its angular span in absolute value and $\gamma$ for its time difference. The squared Klein radius is the ratio of two squared chord norms.
+=covapproach [DEFINED] B_\beta=1-\cos\beta,\qquad B_\gamma=1-\cos\gamma :: angular and time factors
+> |z|^2=\frac{1-2\xi(1-\xi)B_\beta}{1-2\xi(1-\xi)B_\gamma} :: expand both squared moduli in @covproject
+> \left.\frac{d}{d\xi}|z|^2\right|_{\xi=0}=-2(B_\beta-B_\gamma) :: quotient rule
+> <0 :: each lifted separation is spacelike by @covgaps
+> 1-\tanh^2 T=1/\cosh^2 T :: cutoff radius in @covproject
+> \le4e^{-2T} :: $\cosh T\ge e^T/2$
+> \xi=O(e^{-2T}) :: the radial derivative stays bounded away from zero near the vertex
+> |\phi(T)-\phi_{\rm vertex}|=O(e^{-2T}) :: bounded angular derivative at the vertex in @covarg
+Both bounding sides thus move strictly inward as their directions move away from the vertex. At this cutoff the permitted angles near the vertex form an interval between the two boundary angles. It contains the competing stop because that chord lies in the patch. The small constant-radius arc connecting the two stops stays inside. At the other end use $1-\xi$ as the small variable. The product $\xi(1-\xi)$ in @covapproach stays fixed under this exchange. The angular derivative changes sign and keeps its bound. In a single angular chart about this vertex choose the lifts by adding a multiple of $\pi$ so their limiting angles agree. The two boundary arcs again delimit an interval containing the competing stop.
+=covconnect L_{\rm connector}\le\sinh T\,|\phi_{\rm alt}(T)-\phi_{12}(T)| :: the spatial length bounds the graph length by @covgraph
+> =O(\sinh T\,e^{-2T}) :: both angles obey @covapproach
+> =O(e^{-T}) :: $\sinh T\le e^T/2$
+For the two equal cutoffs the alternative chord runs from $-S$ to $S$ by @covlapse. Its half-length tends to infinity with $T$. Let $L_{\rm test}(T)$ include the two connectors on the graph, and let $L_{12}(T)$ be the truncated side length.
+=covshortcut L_{\rm test}(T)=2S-L_S+O(e^{-T}) :: @covloss and @covconnect
+> L_{\rm test}(T)-L_{12}(T)=\ell_{\rm alt}-\ell_{12}-L_S+o(1) :: cancel both radial heights in @covsubtract
+> \limsup_{T\to\infty}(L_{\rm test}(T)-L_{12}(T))\le 2\log\cot\alpha-a^2/4 :: @covprice and @covloss
+> <0 :: choice of $\epsilon$ after fixing $\tau$
+!LEDGER|R179|For sufficiently small positive displacements, every graph satisfying A3303 has a shortcut between two finite points of side $12$. The argument requires no existence assertion for a graph at the particle.
+!LEDGER|R180|The angular estimate in @covpair bounds the sum of intrinsic side products from above. Increasing that sum to the one made from extremal lengths would strengthen the bound. The graph comparison gives no such replacement.
+An observer selecting the shorter spacetime extremal and a surveyor minimizing within the tilted patch can therefore obtain different lengths for the same ends. We have identified the step of §33.1 that fails. Whether the entropy inequality itself holds in this example is a separate question.
+## 33.3 | Smoothing the center preserves the shortcut
+Can the shortcut of §33.2 survive in a smooth spacetime with nonnegative energy density? At the particle we assumed a regular solution on a covering disk. Here we replace the particle by matter inside radius $0.01$. We will construct a graph as well as the spacetime around it. A new extremal cutting through that tiny ball could spoil the example, so we first estimate what such a detour costs.
+!INPUT|A3304|Use radial coordinate $r$, angle $\vartheta$ of period $2\pi$ and time $T$. Set $r_0=0.01$. Inside the ball take the density profile below and outside put $w=0$. Choose its constant so the mass function reaches $3/4$.
+=covbump [DEFINED] b=(r/r_0)^2,\qquad w=C\exp[-1/(1-b)]\quad(b<1) :: A3304
+> r b'=2b :: primes denote radial derivatives
+> rw'/w=-2b/(1-b)^2 :: differentiate the logarithm
+> [DEFINED] \mu(r)=\int_0^r 2s w(s)\,ds :: mass inside radius $r$
+> \mu(r_0)=Cr_0^2\int_0^1 e^{-1/(1-b)}\,db :: change variables to squared fractional radius
+> C=\frac{3}{4r_0^2\int_0^1 e^{-1/(1-b)}\,db}>0 :: solve using the positive finite integral
+The extension by zero is smooth. Repeated differentiation in $b$ gives the same exponential times polynomials in $1/(1-b)$, since the derivative of this reciprocal is its square. The exponential times every fixed power tends to zero at the edge.
+=covcapmetric [DEFINED] f=1+r^2-\mu,\qquad ds^2=-f\,dT^2+dr^2/f+r^2d\vartheta^2 :: radial metric
+> f\ge1/4+r^2 :: the increasing mass never exceeds $3/4$
+> f'=2r-2rw :: fundamental theorem of calculus
+> f'/(2r)=1-w :: divide for $r>0$
+> f''/2=1-w-rw' :: differentiate $f'$
+The mass integral in @covbump is smooth in $r^2$ at the center and vanishes there. Thus $f(0)=1$, and the apparent polar singularity disappears in Cartesian coordinates.
+=covcenter [DEFINED] X=r\cos\vartheta,\qquad Y=r\sin\vartheta :: ordinary coordinates because the period is a full turn
+> X\,dX+Y\,dY=r\,dr :: differentiate the squared radius
+> dr^2/f+r^2d\vartheta^2=dX^2+dY^2+\frac{1/f-1}{r^2}(X\,dX+Y\,dY)^2 :: split off the Euclidean metric
+The last coefficient extends smoothly. Write $z=r^2$ and $B(z)=1/f-1$, so $B(0)=0$.
+=covzerocenter B(z)/z=\frac1z\int_0^z B'(v)\,dv :: fundamental theorem of calculus
+> =\int_0^1 B'(tz)\,dt :: put $v=tz$
+Derivatives of every order in $z$ can be taken under this integral. On a closed interval about zero all the required derivatives are bounded, and the integration interval is fixed.
+### What a moving observer measures
+How can we read the density from the metric? Compute it once for a general positive lapse $N$ and a positive radial function $f$. This will let us compare the cap with a different matter model in §33.6. Keep $r>0$ for the calculation and call proper radial distance $\sigma$.
+=covproper [DEFINED] d\sigma=dr/\sqrt f,\qquad ds^2=-N^2dT^2+d\sigma^2+r^2d\vartheta^2 :: change the radial variable
+> r_\sigma=\sqrt f :: invert
+> r_{\sigma\sigma}=f'/2 :: differentiate using $\partial_\sigma=\sqrt f\,\partial_r$
+> N_\sigma=\sqrt f N' :: chain rule
+> N_{\sigma\sigma}=fN''+f'N'/2 :: product rule
+Only two diagonal entries vary and only with $\sigma$. By @diaggamma the nonzero connection coefficients, up to exchange of lower indices, are
+=covconnection \Gamma^\sigma_{TT}=-\partial_\sigma(-N^2)/2=NN_\sigma :: time pair
+> \Gamma^T_{\sigma T}=\partial_\sigma(-N^2)/(-2N^2)=N_\sigma/N :: mixed time pair
+> \Gamma^\sigma_{\vartheta\vartheta}=-\partial_\sigma(r^2)/2=-rr_\sigma :: angular pair
+> \Gamma^\vartheta_{\sigma\vartheta}=\partial_\sigma(r^2)/(2r^2)=r_\sigma/r :: mixed angular pair
+> [DEFINED] U_1=N_\sigma/N,\qquad U_2=r_\sigma/r :: logarithmic slopes
+> \sum_j\Gamma^j_{j\sigma}=U_1+U_2 :: sum over the three coordinates
+We contract the curvature in @eightpieces. Each entry has two derivatives and two products. A reflection of either time or angle is an isometry. At a given point take each reflection about that point. Every off-diagonal component changes sign under at least one reflection and must vanish.
+=covriccit \mathrm{Ric}_{TT}=(NN_\sigma)_\sigma+NN_\sigma(U_1+U_2)-2NN_\sigma U_1 :: @covconnection, zero time derivative and two orders in the last product
+> =N_\sigma^2+NN_{\sigma\sigma}-N_\sigma^2+NN_\sigma U_2 :: product rule and $NU_1=N_\sigma$
+> \mathrm{Ric}_{TT}/N^2=N_{\sigma\sigma}/N+U_1 U_2 :: cancel and divide
+Along the radial direction only the trace derivative and the last product survive.
+=covriccir \mathrm{Ric}_{\sigma\sigma}=-\partial_\sigma(U_1+U_2)-U_1^2-U_2^2 :: $\Gamma^j_{\sigma\sigma}=0$ for each $j$
+> =-N_{\sigma\sigma}/N+U_1^2-r_{\sigma\sigma}/r+U_2^2-U_1^2-U_2^2 :: quotient rule
+> =-N_{\sigma\sigma}/N-r_{\sigma\sigma}/r :: cancel squares
+The angular entry has the opposite sign to the time entry in the connection with upper index $\sigma$.
+=covriccia \mathrm{Ric}_{\vartheta\vartheta}=-(rr_\sigma)_\sigma-rr_\sigma(U_1+U_2)+2rr_\sigma U_2 :: @covconnection with zero angular derivative
+> =-r_\sigma^2-rr_{\sigma\sigma}-rr_\sigma U_1+r_\sigma^2 :: product rule and $rU_2=r_\sigma$
+> \mathrm{Ric}_{\vartheta\vartheta}/r^2=-r_{\sigma\sigma}/r-U_1U_2 :: cancel and divide
+Use hats for components along unit coordinate directions. Thus the time direction is divided by $N$ and the angular direction by $r$. In this frame the lower time component of the Einstein tensor gives the density after the cosmological correction.
+=covframe [DEFINED] p=N_{\sigma\sigma}/N=(fN''+f'N'/2)/N :: @covproper
+> [DEFINED] q=U_1U_2=fN'/(Nr) :: both slopes from @covproper
+> [DEFINED] s=r_{\sigma\sigma}/r=f'/(2r) :: same substitution
+> \mathrm{Ric}_{\hat\imath\hat\jmath}=\operatorname{diag}(p+q,-p-s,-q-s) :: @covriccit, @covriccir and @covriccia
+> R=-(p+q)+(-p-s)+(-q-s) :: negative time sign
+> =-2(p+q+s) :: collect terms
+> \mathcal G_{\hat\imath\hat\jmath}=\operatorname{diag}(-s,q,p) :: subtract half the scalar curvature times the metric
+The three components give the density and the two principal pressures.
+=covpressures 8\pi G(\rho,p_r,p_\vartheta)=(1-s,q-1,p-1) :: A3301 subtracts the frame metric from $\mathcal G$
+> 8\pi G(\rho+p_r)=q-s :: add the first two entries
+> 8\pi G(\rho+p_\vartheta)=p-s :: add the first and last
+For our cap the squared lapse equals $f$. This makes the radial sum zero.
+=covcaplapse N'/N=f'/(2f) :: logarithmic derivative of $\sqrt f$
+> q=f'/(2r)=s :: insert in @covframe
+> N''/N=(N'/N)'+(N'/N)^2 :: quotient rule
+> =f''/(2f)-(f')^2/(4f^2) :: differentiate and combine squares
+> p=f''/2-(f')^2/(4f)+(f')^2/(4f) :: @covframe
+> =f''/2 :: cancel
+Let $U$ be the velocity of any observer, normalized to squared length minus one. Write $T(U,U)$ for the density read by this observer, using $T$ with arguments for the stress tensor.
+=covweakcap 8\pi G(\rho,p_r,p_\vartheta)=(w,-w,-w-rw') :: @covcapmetric and @covpressures
+> (U^{\hat T})^2=1+(U^{\hat r})^2+(U^{\hat\vartheta})^2 :: normalization
+> 8\pi G\,T(U,U)=w(U^{\hat T})^2-w(U^{\hat r})^2-(w+rw')(U^{\hat\vartheta})^2 :: diagonal tensor
+> =w-rw'(U^{\hat\vartheta})^2 :: substitute the time component
+> \ge0 :: @covbump and the zero profile outside
+This is the weak energy condition. At the center the directional correction vanishes by smoothness. This calculation includes every timelike velocity.
+### An extremal through the cap is longer
+In the exterior the time coordinate of §33.2 changes by half the increment of $T$. The angular period changes at the same time.
+=covouter [DEFINED] r=\tfrac12\sinh R,\quad T=2t,\quad\vartheta=2\phi :: return to a period of $\pi$ for $\phi$
+> f=r^2+1/4=\tfrac14\cosh^2R :: the mass has reached $3/4$
+> dr^2/f=dR^2 :: differentiate $r$
+> ds^2=-\cosh^2R\,dt^2+dR^2+\sinh^2R\,d\phi^2 :: @covcapmetric becomes @covparticle
+Fix $0<\tau<0.02$ from now on. For each short side the angle $\beta$ is less than a right angle and the absolute time difference is at most $\tau$. The smallest radius of a straight chord of angular span $\beta$ is its midpoint radius, since the line from the center to the midpoint is perpendicular to the chord.
+=covsidebound \tanh R\ge\cos(\beta/2)>1/\sqrt2 :: in @covproject the time denominator is at most one
+> \sinh R=\tanh R/\sqrt{1-\tanh^2R}>1 :: increasing function on the unit interval
+> r>1/2 :: @covouter
+> \ell=\log[(\cos\Delta t-\cos\beta)/2] :: @covsubtract
+> <\log(1/2) :: $\cos\beta>0$
+Every extremal that avoids the cap is already a candidate from §33.2. To bound a candidate entering the cap we must allow its time change to shorten the curve. Use a dot for differentiation by proper length along this spacelike extremal. In time $t$ the lapse is $V=2\sqrt f$ everywhere. Let $x$ be its spatial position.
+=covexclude \frac{d}{ds}(-V^2\dot t)=0 :: @curvevar and @eightsym since the metric is independent of $t$
+> [DEFINED] E=V^2\dot t :: negative of the conserved momentum
+> V^2\ge1 :: @covcapmetric
+> |\dot x|_{g_0}^2=1+V^2\dot t^2 :: spacelike unit speed by @eightconst
+> =1+E^2/V^2 :: substitute $\dot t$
+> |\dot x|_{g_0}\le\sqrt{1+E^2} :: take square roots
+The time change has fixed sign. Even a single inward crossing of the exterior band $0.1\le R\le0.3$ uses part of the available time. The band is outside the cap since the outer rim of the cap is at $R_0=\operatorname{arsinh}(2r_0)<0.02$.
+=covband |\dot R|\le\sqrt{1+E^2} :: radial speed bounded by spatial speed in @covouter
+> \Delta s_{\rm band}\ge0.2/\sqrt{1+E^2} :: traverse the radial width
+> |\dot t|\ge |E|/\cosh^2(0.3) :: largest squared lapse in the band
+> |\Delta t|\ge\frac{0.2|E|}{\cosh^2(0.3)\sqrt{1+E^2}} :: integrate over this crossing
+> \frac{0.2\cdot0.12}{\cosh^2(0.3)\sqrt{1+0.12^2}}>0.021 :: evaluate at $|E|=0.12$
+> |E|<0.12 :: the lower bound increases in $|E|$ and $|\Delta t|<0.02$
+Compare spatial and spacetime lengths between stops at $R=H$ on the two ends. Call the latter $L_H$. The spatial curve travels from $H$ to $R_0$ and back, regardless of its route inside.
+=covdetour |\dot x|_{g_0}-1\le E^2/(2V^2) :: square root tangent at one in @covexclude
+> =E\dot t/2 :: conserved energy
+> \int |\dot x|_{g_0}\,ds-L_H\le |E|\tau/2 :: integrate and bound the total time change
+> L_H\ge 2(H-R_0)-0.12\tau/2 :: both exterior legs pay radial distance
+> \liminf_{H\to\infty}(L_H-2H)\ge-2R_0-0.12\tau/2 :: subtract $2H$ and take the lower limit
+> >-0.0412 :: use $R_0<0.02$ and $\tau<0.02$
+> >\log(1/2) :: compare with @covsidebound
+The original sides remain shortest. With distinct endpoint heights, each radial leg in @covdetour pays its own height less $R_0$. Subtracting the sum still gives the same lower bound. Where does the shortcut lie?
+=covaway \tanh R\ge0.65 :: @covbox on the rectangle and @covheight on the alternative chord
+> r=\frac{\tanh R}{2\sqrt{1-\tanh^2R}} :: @covouter
+> \ge\frac{0.65}{2\sqrt{1-0.65^2}}>0.42 :: insert the lower bound
+> >r_0 :: both stay outside the cap
+For any smooth maximal graph the sign comparison with zero in @covcomparison now uses the smooth disk itself. The barrier on the rectangle, lapse on the chord and connectors near the vertices all use only the unchanged exterior. This gives @covshortcut with exactly the same choice of $\epsilon$ after $\tau$.
+### The optical distance to a vertex
+Does any such graph exist? The spacetime sides run out to infinity. Yet light from the center can reach the rim in finite coordinate time. It will help to use travel time as a spatial distance. The resulting metric is called the optical metric.
+=covoptical [DEFINED] h=g_0/V^2 :: divide the spatial metric by the squared lapse
+> ds^2=V^2(-dt^2+h) :: factor out $V^2$
+> |dt|=\sqrt{h(dx,dx)} :: displacement of light
+> h=\frac{dR^2}{\cosh^2 R}+\tanh^2R\,d\phi^2 :: in the exterior by @covouter
+> [DEFINED] z=1/\cosh R :: use a real height in place of the earlier complex projection
+> dz=-z\tanh R\,dR :: differentiate
+> \tanh^2R=1-z^2 :: hyperbolic identity
+> h=\frac{dz^2}{1-z^2}+(1-z^2)d\phi^2 :: substitute for $dR$
+> dA_h=dz\,d\phi :: the two diagonal entries have product one
+Use $Q$ now for the projected polygon, including its finite sides, and $d_Q$ for the infimum of optical path lengths in it. What happens at a missing vertex? Along either incident edge orient the chord parameter $\xi$ outward from the vertex as in @covapproach.
+=covtaper z^2=1-|\tanh R\,e^{\mathrm i\phi}|^2 :: @covoptical
+> \left.\frac{d}{d\xi}z^2\right|_{\xi=0}=2(\cos\gamma-\cos\beta)>0 :: @covapproach for time difference $\gamma$ and span $\beta$
+> \xi=O(z^2) :: the inverse is smooth in $z^2$ and zero there at zero
+> d\xi/dz=O(z) :: bounded inverse derivative times $2z$
+> d\phi/dz=O(z) :: bounded angular derivative in @covarg
+> \phi(z)-\phi(0)=O(z^2) :: integrate from zero
+At small fixed $z$ the two incident edges bound one angular interval as shown just before @covconnect. No other side approaches this vertex. We can cross the interval and then follow either edge to a still smaller height.
+=covend L_{\rm across}=\sqrt{1-z^2}\,|\phi_{\rm right}(z)-\phi_{\rm left}(z)| :: @covoptical using one local angle chart
+> =O(z^2) :: @covtaper with the same limiting angle
+> \left(\frac{dL_{\rm edge}}{dz}\right)^2=\frac1{1-z^2}+(1-z^2)\left(\frac{d\phi}{dz}\right)^2 :: edge speed in @covoptical
+> =O(1) :: @covtaper
+> L_{\rm edge}(0,z)=O(z) :: integrate the bounded speed
+Thus all points of one end below height $z$ lie within optical distance $O(z)$ of one another. Exactly one point completes that end. The four points are distinct because passage between disjoint ends has a positive cost through a compact region. After adjoining them we have a compact space $\bar Q$. Indeed every sequence has a subsequence tending to one of these points or lying in a compact truncated polygon. The area relevant to a time graph uses a larger weight.
+=covweight dA_0=V^2dA_h :: lengths scale by $V$ in each of two dimensions
+> \int_{\text{one end},\ 0<z<b} V^2dA_h=\int_0^b z^{-2}|\phi_{\rm right}(z)-\phi_{\rm left}(z)|\,dz :: @covouter and @covoptical
+> =O(b) :: @covtaper cancels the singular weight
+The rest has finite spatial area by smoothness on a compact region. We will be able to discard the ends at arbitrarily small cost in area.
+### The times prescribed at the boundary
+A unit of optical length allows at most one unit of time change on an achronal graph. Here we have room to spare. The time difference prescribed between any two boundary points is at most one eighth of their optical distance. To check this first use angular separation. For the boundary time use the argument of the complex time sum in @covproject, before taking its modulus. Call this sum $Z_t$ and the spatial numerator $Z_\phi$.
+=covslope |Z_t|\ge\cos(\Delta t/2) :: project the two unit vectors onto their angular bisector
+> \left|\frac{dt}{d\phi}\right|=\frac{|\sin\Delta t|}{\sin\beta}\frac{|Z_\phi|^2}{|Z_t|^2} :: divide the two argument derivatives from @covarg
+> \le\frac{2\tau}{\cos^2(\tau/2)} :: $|Z_\phi|\le1$ and $\sin\beta\ge1/2$ by @covgaps
+> <0.041 :: $\tau<0.02$
+The time is continuous at the joins, since the two sums approach the same endpoint time vector. Write $\delta$ for the smaller angular separation modulo $\pi$. Integration along this angular interval is allowed even if it passes through a vertex. We next bound the cost of a connecting path, allowing it to leave the polygon or wind around the cap.
+=covshallow |t(A)-t(B)|\le0.041\delta :: sum the side estimates in @covslope
+> 0\le\delta\le\pi/2 :: half the period
+> R_{\rm boundary}>0.8 :: @covsidebound and $\tanh(0.8)<1/\sqrt2$
+> L_h\ge\tanh(0.4)\int |d\phi| :: for paths staying above $R=0.4$ by @covoptical
+> \ge\delta/3 :: $\tanh(0.4)>1/3$ and each lift spans at least $\delta$
+Any deeper path must cross the band from $0.8$ to $0.4$ in both directions. This includes paths through the origin.
+=covdeep L_h\ge2\int_{0.4}^{0.8}\frac{dR}{\cosh R} :: radial contribution in @covoptical
+> \ge0.8/\cosh(0.8) :: replace the integrand by its minimum
+> >\pi/6 :: evaluate
+> \ge\delta/3 :: @covshallow
+> [DEFINED] \kappa=1/8 :: fixed margin for the boundary
+> |t(A)-t(B)|\le\kappa\,d_Q(A,B) :: take infima using both bounds and $3\cdot0.041<1/8$
+This applies on the completed boundary as well. Approach any vertex by its edge. The distances converge by @covend and the triangle inequality, and the endpoint time is the limit of the side times. The estimate also holds with the possibly smaller ambient optical distance, since the two path bounds did not impose the polygon constraint.
+### A maximizer before a smoothness test
+We first allow graphs whose slope reaches the light speed bound. An extension is admissible here if it agrees with $t$ on $\partial Q$ and is Lipschitz with constant one for $d_Q$. Each boundary point puts an upper bound on the height. Take the largest height compatible with all these bounds.
+=covcap [DEFINED] u_0(x)=\inf_{A\in\partial Q}\{t(A)+d_Q(x,A)\} :: upper bound on the time at $x$ from each $A$
+> t(B)\le t(A)+d_Q(B,A) :: @covdeep on the boundary
+> t(B)\le u_0(B) :: take the infimum over $A$
+> u_0(B)\le t(B) :: use $A=B$
+> t(A)+d_Q(x,A)\le t(A)+d_Q(y,A)+d_Q(x,y) :: triangle inequality
+> u_0(x)\le u_0(y)+d_Q(x,y) :: take the infimum again
+> |u_0(x)-u_0(y)|\le d_Q(x,y) :: exchange $x,y$ for the opposite bound
+An admissible graph is locally Lipschitz in ordinary coordinates. In a small closed coordinate ball the smooth optical metric bounds the length of a straight segment by a constant times its Euclidean length. Rademacher's theorem thus gives a differential almost everywhere.[^9] At such a point apply the distance bound along a short straight segment with tangent $v$.
+=covslopearea |du(v)|\le\sqrt{h(v,v)} :: divide by the segment parameter and take its limit
+> [DEFINED] s=|du|_{h^{-1}}^2\le1 :: square the maximum over optical unit vectors
+> s=V^2|\nabla u|_{g_0}^2 :: invert $h=g_0/V^2$
+> [DEFINED] d\mu_0=V^2dA_h :: weight in @covweight
+> [DEFINED] A(u)=\int_Q\sqrt{1-s}\,d\mu_0 :: graph area by the determinant in @covgraph
+> 0\le A(u)\le\mu_0(Q)<\infty :: slope bound and @covweight
+Choose admissible $u_j$ with areas within $1/j$ of the supremum. The functions are bounded by the largest absolute boundary time plus the optical diameter. For each positive integer $k$ choose a finite set $N_k$ within distance $1/k$ of every point, using compactness. On the countable union of these sets take successively converging subsequences at successive points, then take the diagonal subsequence. Keep the name $u_j$ for it. For any $x$ choose a nearby $y\in N_k$.
+=covuniform |u_i(x)-u_j(x)|\le |u_i(x)-u_i(y)|+|u_i(y)-u_j(y)|+|u_j(y)-u_j(x)| :: triangle inequality
+> \le 2/k+\max_{a\in N_k}|u_i(a)-u_j(a)| :: common Lipschitz bound
+> \limsup_{i,j\to\infty}\sup_x |u_i(x)-u_j(x)|\le2/k :: convergence on a finite set
+> u_j\longrightarrow u\ \text{uniformly} :: let $k$ grow and use completeness of the real numbers
+> |u(x)-u(y)|\le d_Q(x,y) :: pass to the limit at the two points
+The boundary values also pass to the limit. But uniform convergence of heights need not give convergence of slopes. Can the limit lose area? A plane bounding the curved area integrand from above will reduce the question to integrals linear in the slopes.
+### Why area cannot be lost
+First test against a smooth function $\psi$ supported in an interior coordinate ball. Use ordinary Lebesgue volume $dx$ there. For a coordinate vector $e_i$ and a small nonzero increment $b$, translate in the first integral.
+=covweakgradient \int\frac{u_j(x+b e_i)-u_j(x)}{b}\psi(x)\,dx=\int u_j(x)\frac{\psi(x-b e_i)-\psi(x)}{b}\,dx :: change variables
+> \int\partial_i u_j\,\psi\,dx=-\int u_j\,\partial_i\psi\,dx :: dominated convergence as $b\to0$ by the local slope and smooth test bounds
+> \lim_{j\to\infty}\int\partial_i u_j\,\psi\,dx=-\int u\,\partial_i\psi\,dx :: @covuniform
+> =\int\partial_i u\,\psi\,dx :: the translation identity for the Lipschitz limit
+This remains true for every integrable test supported in a compact part of the ball. Indeed, first truncate its values and then round them on a fine mesh. Each of the finitely many resulting measurable sets admits a countable rectangular cover of arbitrarily small excess volume, by the definition of Lebesgue measure. Intersect the cover first with a finite union of closed boxes surrounding the support and lying inside the chart. Retain a finite subcollection whose discarded tail has small total volume. A finite union can be split into disjoint rectangles up to edges. Smooth each indicator inside narrow boundary strips. These approximations have arbitrarily small integral error, multiplied in @covweakgradient by at most the common local derivative bound. Cover a compact interior set by the interiors of finitely many smaller closed balls contained in their coordinate balls. Assign each point to the first smaller ball containing it. Each resulting test has compact support inside the corresponding coordinate ball. Bounded metric coefficients and the smooth volume weight can be included in the test.
+Write $p=du$, $p_j=du_j$ and take norms and inner products with $h^{-1}$. The following estimate uses the tangent at $cp$ for $0<c<1$. We can get it just by pairing two unit vectors, each with an extra real coordinate.
+=covtangent [DEFINED] F(p)=\sqrt{1-|p|^2} :: area factor in @covslopearea
+> |(p_j,F(p_j))|^2=1 :: sum of squares
+> c\langle p,p_j\rangle+F(cp)F(p_j)\le1 :: Cauchy–Schwarz with the unit vector $(cp,F(cp))$
+> F(p_j)\le\frac{1-c\langle p,p_j\rangle}{\sqrt{1-c^2s}} :: divide by $F(cp)>0$
+> \limsup_j\int_K F(p_j)\,d\mu_0\le\int_K\frac{1-cs}{\sqrt{1-c^2s}}\,d\mu_0 :: @covweakgradient on a compact interior set $K$, with $c$ fixed
+The denominator is bounded below by $\sqrt{1-c^2}$ at this stage. Now increase $c$ to one.
+=covmajor 1-c^2s-(1-cs)^2=cs[2-c(1+s)] :: expand
+> \ge0 :: $s\le1$ and $c<1$
+> 0\le\frac{1-cs}{\sqrt{1-c^2s}}\le1 :: both numerator and denominator are positive
+> \frac{1-cs}{\sqrt{1-c^2s}}\longrightarrow\sqrt{1-s}\quad(s<1) :: substitute one at a nonzero denominator
+> \frac{1-c}{\sqrt{1-c^2}}=\sqrt{\frac{1-c}{1+c}}\longrightarrow0 :: factor the denominator at $s=1$
+> \limsup_j\int_K F(p_j)\,d\mu_0\le\int_K F(p)\,d\mu_0 :: dominated convergence on the right of @covtangent
+Compact interior sets can leave out arbitrarily little weighted area. Remove the ends by @covweight, then narrow strips around the remaining finite smooth edges. The weight on this truncated region is bounded.
+=covattain \sup A=\lim_j A(u_j) :: choice of sequence
+> \le \int_K F(p)\,d\mu_0+\mu_0(Q\setminus K) :: @covmajor and $F(p_j)\le1$
+> \le A(u)+\mu_0(Q\setminus K) :: nonnegative integrand
+> \sup A=A(u) :: let the omitted area decrease to zero and use admissibility
+The graph exists as a continuous maximizer. The last question is whether a light ray can lie in its interior and spoil smoothness.
+### Where could the surface fail to be smooth?
+The distinction between a smooth time graph and a merely Lipschitz one matters here. A plane with unit optical slope has zero area density. At such a slope we cannot differentiate the square root in @covslopearea. Bartnik's interior regularity theorem gives a way to find any obstruction.[^5] For zero prescribed mean curvature it applies to a weakly spacelike hypersurface locally maximizing area. Each point is regular unless a null geodesic in the surface runs through it with both ends on the surface boundary. We will apply this on a compactly contained part of the graph, where even the boundary points have finite coordinates.
+First check the local geometric condition. In a small cylinder over an interior coordinate ball take the upper and lower time faces strictly above and below the graph. The chronological future consists of points reached from the graph by future timelike curves inside the cylinder. Along such a curve time increases faster than optical length, by @covoptical. Let the starting point be $(x,u(x))$.
+=covfuture t_{\rm end}-u(x)>L_h :: integrate the strict timelike inequality
+> L_h\ge d_Q(x,y) :: projection to the ball with endpoint $y$
+> d_Q(x,y)\ge u(y)-u(x) :: admissible slope in @covuniform
+> t_{\rm end}>u(y) :: add the starting time
+Conversely, a point above the graph lies on a future vertical timelike segment from the graph. Thus the graph is the boundary of its local chronological future, the weak spacelike condition in [^5].
+Fix an interior point $x$ of $Q$. Write $d_0$ for its positive distance to $\partial Q$. Choose $0<\eta<d_0$ and let $\Omega$ be the connected component containing $x$ of the open set of points at distance greater than $\eta$ from $\partial Q$. Its closure is compact and interior. A point on $\partial\Omega$ has boundary distance exactly $\eta$. A smaller value excludes a neighborhood because the distance changes by at most the distance traveled, and a larger one would put a whole connected neighborhood inside the same component. The boundary of the graph over $\Omega$ is therefore the graph over $\partial\Omega$, since the heights extend continuously.
+We must also check which surfaces compete with this graph. Use the smooth future unit timelike field $V^{-1}\partial_t$. Bartnik's variations move each point along its own integral line, through weakly spacelike surfaces, by homeomorphisms.[^5] Each integral line is vertical. Each competitor therefore has exactly one point over each base point in $\Omega$. Its height is a continuous function.
+Locally this height obeys the optical length bound. Otherwise two nearby graph points would have time difference greater than the length of a short smooth projected path connecting them. Traverse the path at constant optical speed, interpolating time linearly between its endpoint values. The time stays between the two endpoint times and thus inside the cylinder. This gives a timelike curve to the later point. The strict inequality persists under a small change of the final point, since we can add an arbitrarily short final spatial segment and redistribute the time. This puts the later point in the interior of the local chronological future, contrary to the boundary condition.
+For a variation whose swept region lies in a small cylinder compactly inside $\Omega\times\mathbb R$, retain $u$ outside the changed part. The competitor agrees with $u$ near $\partial\Omega$. Subdivide any path in the polygon into pieces within the local neighborhoods just used or the unchanged region. Compactness of the path gives a finite subdivision. Sum the bounds and take the infimum over path lengths. This proves admissibility of the replacement, with the original boundary times. The maximal area in @covattain thus gives local maximality against the required competitors. The prescribed curvature function is identically zero, hence continuously differentiable, and its volume term vanishes.
+### No null segment reaches both ends
+If the surface failed to be regular at $x$, the theorem would supply a null segment as above. Let $a,b$ be the projections of its endpoints on $\partial\Omega$ and $L$ its projected optical length. A nonzero null tangent has nonzero time component by @covoptical. Its sign cannot change along the segment. Thus time difference equals length in absolute value. But a segment through $x$ has a definite minimum cost.
+=covboundarydist d_Q(a,\partial Q)\le d_Q(a,x)+d_Q(x,\partial Q) :: triangle inequality followed by infimum
+> |d_Q(a,\partial Q)-d_Q(x,\partial Q)|\le d_Q(a,x) :: exchange the points for the reverse bound
+> L\ge d_Q(a,x)+d_Q(x,b) :: split the segment at $x$
+> \ge 2(d_0-\eta) :: apply the distance bound at both ends
+Choose nearest boundary points $A,B$ in $\partial Q$ for $a,b$, possible by compactness. The distances to them are both $\eta$. At these boundary points we have the stronger time bound of @covdeep.
+=covnull L=|u(a)-u(b)| :: null segment and monotone time
+> \le |u(a)-t(A)|+|t(A)-t(B)|+|t(B)-u(b)| :: triangle inequality
+> \le 2\eta+\kappa\,d_Q(A,B) :: @covuniform and @covdeep
+> \le 2\eta+\kappa(L+2\eta) :: route through $a$ and $b$
+> (1-\kappa)L\le 2(1+\kappa)\eta :: collect lengths
+> 2(1-\kappa)(d_0-\eta)\le2(1+\kappa)\eta :: @covboundarydist
+> (1-\kappa)d_0\le2\eta :: divide by two and add $(1-\kappa)\eta$
+We could choose $\eta<(1-\kappa)d_0/2$. The resulting contradiction excludes the segment. This works at every interior point and uses no limiting geodesic at an ideal vertex.
+Regularity in [^5] means the surface is spacelike with two continuous derivatives and locally Hölder second derivatives of some exponent $0<\alpha<1$. Projection to the base has injective differential since its kernel would be vertical and timelike. The inverse function theorem therefore gives the same regularity for $u$. We finish by explaining why all higher derivatives exist.
+On a small closed interior ball the strict slope deficit has a positive minimum. Small smooth compactly supported variations of either sign stay spacelike. Their optical slope bound gives global admissibility by the path argument above. Hence @covarea gives zero divergence. Write $g_{ij}$ for the spatial metric, $g^{ij}$ for its inverse entries, $g$ for its determinant and $p_i=\partial_i u$ for the two coordinate derivatives. Sum repeated indices.
+=covelliptic [DEFINED] \mathcal F^i(x,p)=\frac{\sqrt g\, V^2 g^{ij}p_j}{\sqrt{1-V^2g^{ab}p_a p_b}} :: flux in @covarea times the coordinate area density
+> \partial_i[\mathcal F^i(x,du)]=0 :: divergence in coordinates, or integrate the first variation against the coordinate test
+> \mathcal F^i_{p_j}(x,du)\,\partial_i\partial_j u=-\mathcal F^i_{x_i}(x,du) :: chain rule, holding $p$ fixed on the right
+With these coefficients evaluated at the given $u$, the last line is a linear equation. It is uniformly elliptic on the ball. Indeed @covflux bounds the quadratic form below by the positive squared lapse times the squared gradient increment. The density and metric eigenvalues have positive lower and finite upper bounds there. The slope deficit bounds both denominators in @covflux away from zero, giving the upper bound as well.
+Write $C^{m,\alpha}$ for functions whose derivatives through order $m$ are continuous and those of order $m$ have variations bounded locally by a constant times distance to the power $\alpha$. Interior elliptic regularity gives the last step in the following implication.[^10]
+=covbootstrap u\in C^{m+1,\alpha}\ \Longrightarrow\ du\in C^{m,\alpha} :: differentiate
+> \Longrightarrow\ \mathcal F^i_{p_j}(x,du),\ \mathcal F^i_{x_i}(x,du)\in C^{m,\alpha} :: smooth functions of position and gradient with strict slope margin
+> \Longrightarrow\ u\in C^{m+2,\alpha}\ \text{on a smaller ball} :: apply the finite-order result to @covelliptic
+Start at $m=1$ and repeat for each finite order around the chosen point. The graph is smooth in the interior. Whether it is smooth across a side plays no role.
+!LEDGER|R032|The smooth cap admits a maximal graph with the stated continuous boundary values. Every such graph has a shorter path between points of side 12. No extension across the seams is needed for this conclusion.
+The sign of a local energy measurement cannot certify the side distances needed in §33.1. In particular smoothing the particle has left the obstruction intact.
+## 33.4 | Two shrinking intervals give a mixed derivative
+Can we test the sign of @covread by moving each endpoint only within a small neighborhood? The shortcut in §33.3 ruled out one proof on a spatial slice. We now leave the slice out of the calculation. Imagine measuring the entropy of a long interval, moving its left end, and repeating both measurements after moving its right end. These four readings probe a derivative at two different points.
+!INPUT|A3305|Use a flat boundary chart with $u=x+t$ and $v=x-t$. A positive tangent has both components positive. Write $p<q$ if both coordinates increase from $p$ to $q$. Assume equal chiral charges and positive twice continuously differentiable $D$ on these separated pairs. Fix the endpoint subtractions by the short-interval law below.
+=covcoordinates du\,dv=dx^2-dt^2 :: product of the two light coordinates
+> [DEFINED] U=q^u-p^u,\quad V=q^v-p^v :: both positive for $p<q$
+> [ASSUMED] \lim_{\epsilon\downarrow0}\frac{D(p,p+\epsilon A)}{\epsilon}=\sqrt{A^u A^v} :: A3305 for each positive tangent $A$
+Take $U=2$, $V=1$ and move both points along the direction $(1,1)$. The two short intervals each have unit initial rate in @covcoordinates. The vacuum calculation below gives the average of the two ratios of spans as the mixed reading.
+=covmixedexample \tfrac12(V/U+U/V)=\tfrac12(1/2+2) :: insert the spans
+> =5/4 :: strictly larger than the product of the two unit rates
+What exactly do we measure to obtain this number? Give the two motions independent small positive sizes $\epsilon,\delta$ and positive directions $A,B$. In order, the four marks are $p,p+\epsilon A,q,q+\delta B$. The middle gap stays positive in both coordinates for sufficiently small $\epsilon$.
+### A determinant measures the interaction
+Set $F(s,t)=D(p+sA,q+tB)$, using $s,t$ only as motion parameters here. The cross distances are a two by two table. Its diagonal product minus the other product vanishes when either motion stops. Abbreviate $F(0,0)$ to $F_0$.
+=covdet [DEFINED] J=D_{13}D_{24}-D_{14}D_{23} :: two of the three products in @covread
+> =F_0 F(\epsilon,\delta)-F(0,\delta)F(\epsilon,0) :: substitute the endpoints
+> [DEFINED] a=F(\epsilon,0)-F_0,\quad b=F(0,\delta)-F_0 :: changes from moving just one point
+> [DEFINED] H(s,t)=F(s,t)-F(s,0)-F(0,t)+F_0 :: change left after both individual changes
+> F(\epsilon,\delta)=F_0+a+b+H(\epsilon,\delta) :: solve for the new entry
+> J=F_0[F_0+a+b+H(\epsilon,\delta)]-(F_0+b)(F_0+a) :: replace the three displaced entries
+> =F_0H(\epsilon,\delta)-ab :: cancel the common terms
+The function $H$ vanishes on both axes and has continuous mixed derivative $F_{st}$. Thus the rectangle argument of @eightmixed applies. Derivatives on the right of a limit below are evaluated at the original pair.
+=covrectangle H(\epsilon,\delta)=\int_0^\epsilon\int_0^\delta F_{st}(s,t)\,dt\,ds :: @eightmixed under A3305
+> \frac{H(\epsilon,\delta)}{\epsilon\delta}\longrightarrow F_{st}(0,0) :: the rectangle shrinks to the point in both dimensions
+> \frac a\epsilon\longrightarrow F_s(0,0),\quad\frac b\delta\longrightarrow F_t(0,0) :: first partial derivatives
+> \lim\frac{J}{\epsilon\delta}=F_0 F_{st}-F_sF_t :: divide the last line of @covdet
+> =F_0^2\left[\partial_t\left(\frac{F_s}{F}\right)\right]_{\!0} :: quotient rule at the original pair
+> =D(p,q)^2\partial_{q,B}\partial_{p,A}\log D(p,q) :: the directions are the two parameter velocities
+There is no condition on the ratio of the two increments. To obtain the excess itself we must include the short distances. Write $M$ for the last mixed expression in @covrectangle.
+=covmerge [DEFINED] K_0=\sqrt{A^u A^v B^u B^v} :: product of the two short rates
+> \frac{D_{12}D_{34}}{\epsilon\delta}\longrightarrow K_0 :: @covcoordinates at $p$ and at $q$
+> [DEFINED] H_0=D_{12}D_{34}+D_{14}D_{23} :: denominator in @covread
+> H_0\longrightarrow D(p,q)^2 :: the short product vanishes and both long distances tend to $D(p,q)$
+> \mathcal P=\log\left(1+\frac{J-D_{12}D_{34}}{H_0}\right) :: subtract and add the denominator
+> \frac{\mathcal P}{\epsilon\delta}\longrightarrow\frac{M-K_0}{D(p,q)^2} :: @covrectangle and derivative of $\log$ at one
+> \mathcal P\ge0\ \text{for all small increments}\ \Longrightarrow\ M\ge K_0 :: the limiting denominator is positive
+A strict failure of this derivative test gives a negative excess at all sufficiently small positive increments. Equality of the derivatives leaves the sign at higher order undecided. To use entropies themselves, differentiate @covread.
+=covmixedentropy M=\frac3c D(p,q)^2\partial_{q,B}\partial_{p,A} S_{pq} :: constant charge
+> [DEFINED] \widetilde D(p,q)=h(p)h(q)D(p,q) :: arbitrary smooth positive endpoint factors
+> \partial_{q,B}\partial_{p,A}\log\widetilde D=\partial_{q,B}\partial_{p,A}\log D :: each added logarithm depends on just one point
+> \widetilde M=h(p)^2h(q)^2 M :: square the factors
+> \widetilde K_0=h(p)^2h(q)^2 K_0 :: each short interval acquires two copies of its limiting factor
+This is the local form of the cancellation in @covshift. Taking the coefficient in @covcoordinates to be one fixes which short rates enter the comparison.
+### When does the vacuum give equality?
+The flat vacuum supplies an exact test. Rescale one light coordinate and divide the other by the same number. This preserves $du\,dv$ and fixes the depth in @adspatch. Thus it preserves both the bulk metric and the depth cutoffs. Choose the scale to bring the two points to equal times.
+=covboost [DEFINED] u'=\sqrt{V/U}\,u,\qquad v'=\sqrt{U/V}\,v :: reciprocal positive scales
+> \Delta u'=\Delta v'=\sqrt{UV} :: multiply by the original spans
+> \Delta t'=(\Delta u'-\Delta v')/2=0 :: invert the light coordinates
+> \Delta x'=(\Delta u'+\Delta v')/2=\sqrt{UV} :: equal-time separation
+> \ell=2\log\sqrt{UV} :: @eightlength removes the two endpoint depth terms
+> D^2=UV :: @covread with the unit short coefficient
+The left motion decreases the two spans and the right motion increases them. We can now calculate the mixed reading using ordinary derivatives of two logarithms.
+=covmean \log D=\tfrac12(\log U+\log V) :: @covboost
+> \partial_{p,A}\log D=-\tfrac12(A^u/U+A^v/V) :: differentiate at the left end
+> \partial_{q,B}\partial_{p,A}\log D=\tfrac12(A^uB^u/U^2+A^vB^v/V^2) :: differentiate the reciprocals
+> M=\tfrac12[(V/U)A^uB^u+(U/V)A^vB^v] :: multiply by $UV$
+> \ge\sqrt{(V/U)A^uB^u(U/V)A^vB^v} :: arithmetic mean bounds geometric mean
+> =K_0 :: cancel the ratios
+The example @covmixedexample has unequal summands. For equality the summands must coincide.
+=covbalance M=K_0\quad\Longleftrightarrow\quad A^u B^u/U^2=A^v B^v/V^2 :: divide the equal summands by $UV$
+> A=a(U,V),\ B=b(U,V)\quad\Longrightarrow\quad A^u B^u/U^2=A^v B^v/V^2=ab :: positive tangents along the line through the points
+Thus even unequal times allow equality. On the unit cylinder use the two positive chords in the vacuum input just before @chiralweight, with both light-coordinate increments between zero and one turn. Let $s$ denote either increment.
+=covchord [DEFINED] C(s)=2\sin(s/2) :: unit chord length
+> (\log C)'=\tfrac12\cot(s/2) :: chain rule
+> -(\log C)''=\frac1{4\sin^2(s/2)} :: differentiate the cotangent
+> =1/C(s)^2 :: substitute the chord
+> C(s)/s\longrightarrow1\quad(s\downarrow0) :: derivative of sine at zero
+Here $D^2=C(U)C(V)$ in the unit short convention. The negative second derivative occurs because the endpoint derivatives have opposite signs on the span. Each reciprocal square in @covmean therefore becomes the reciprocal squared chord, and the multiplier $UV$ becomes $C(U)C(V)$. This gives the same mean and equality criterion with both spans replaced by their chords.
+### A derivative at one end gives a different test
+Could an energy bound on the curvature of a single reading already imply the mixed law? In two boundary dimensions the quantum null energy condition uses an affine displacement along one null coordinate with the other endpoint fixed.[^6] Use primes for this displacement and $T_{kk}$ for the stress measured twice along its null tangent.
+=covqnec [CITED] S''+(6/c)(S')^2\le2\pi\langle T_{kk}\rangle :: [^6] Eq. (2.5) in the flat chart
+> D^2=e^{6S/c} :: @covread
+> (D^2)'=(6/c)D^2 S' :: chain rule
+> (D^2)''=(6/c)[(D^2)'S'+D^2S''] :: product rule
+> =(6/c)D^2[S''+(6/c)(S')^2] :: insert the first derivative
+> (D^2)''\le0\quad\text{at zero null stress} :: both prefactors are positive
+We compare two systems of differential inequalities on trial data. Use the diamond $-2<u,v<2$. Write $x=p^u$, $y=q^u$, $l=y-x$ and take $p<q$. Interchange the endpoints to define the value on the opposite ordering. Set $D^2=K(x,y)V$ for a positive twice continuously differentiable function $K$ with $K/l\to1$ at coincidence.
+=covpure V=q^v-p^v :: second light coordinate difference
+> \partial_{p^v}(KV)=-K,\quad \partial_{q^v}(KV)=K :: $K$ depends only on $x,y$
+> \partial_{p^v}^2(KV)=\partial_{q^v}^2(KV)=0 :: differentiate the two constants in these coordinates
+> \partial_x(KV)=VK_x,\quad \partial_y(KV)=VK_y :: $V$ is independent of $x,y$
+> \partial_x^2(KV)=VK_{xx},\quad \partial_y^2(KV)=VK_{yy} :: differentiate once more at the chosen end
+The zero-stress test thus requires both pure derivatives of $K$ to be nonpositive since $V>0$. The mixed test has a different numerator.
+=covtrial [DEFINED] W=KK_{xy}-K_xK_y :: determinant for the first factor
+> \partial_x\partial_y\log K=W/K^2 :: quotient rule
+> \partial_{p^v}\partial_{q^v}\log V=1/V^2 :: $V=q^v-p^v$
+> M=\tfrac12 KV[(W/K^2)A^uB^u+A^vB^v/V^2] :: differentiate the two separate logarithms
+> =\tfrac12[(V/K)WA^uB^u+(K/V)A^vB^v] :: cancel factors
+If $W\ge1$, replacing it by one can only decrease this expression. The mean estimate of @covmean then gives the required lower bound since $K,V$ are both positive. For necessity choose directions after fixing the pair.
+=covnecessary A=B=(K,V)\quad\Longrightarrow\quad M=\tfrac12 KV(W+1) :: insert both tangents in @covtrial
+> K_0=KV :: @covmerge
+> M\ge K_0\quad\Longrightarrow\quad W\ge1 :: divide by $KV/2$
+The first example passes the pure derivative test. Its mixed test fails well inside the diamond, for example at $x=-1,y=1$.
+=covtrialone [DEFINED] K=l(1+l^4)^{-1/4} :: positive on ordered pairs
+> K_l=(1+l^4)^{-1/4}-l^4(1+l^4)^{-5/4} :: product rule
+> =(1+l^4)^{-5/4} :: common denominator
+> K_{xx}=K_{yy}=K_{ll} :: the slope of $l$ at either endpoint squares to one
+> =-5l^3(1+l^4)^{-9/4}<0 :: chain rule
+> W=K_l^2-KK_{ll} :: $K_x=-K_l$, $K_y=K_l$ and $K_{xy}=-K_{ll}$
+> =(1+5l^4)/(1+l^4)^{5/2} :: substitute
+> W(2)=81/17^{5/2}<1 :: evaluate
+> K/l=1+O(l^4) :: bounded derivative of $(1+z)^{-1/4}$ near $z=0$
+For the reverse failure change only pairs straddling zero in the first coordinate. Write $z_+=\max(z,0)$. Cubing the positive part makes the first and second derivatives vanish at the join, so the following functions are twice continuously differentiable.
+=covtrialshape [DEFINED] a=(-x)_+^3,\quad b=\left(\frac{y_+}{1+y_+}\right)^3,\quad K=l-ab/100 :: start from the linear law
+> 0<-x\le l,\qquad 0<y\le l :: on the active region $x<0<y$
+> a\le4l,\qquad b\le1 :: $x^2\le4$ and the fraction is at most one
+> K\ge(1-4/100)l>0 :: bound the decrement
+> ab\le l^6 :: both cubed bases are bounded by $l$
+> K/l=1+O(l^5) :: divide by $l$
+Outside the active region the product and all its derivatives through order two vanish, so $W=1$ there. Inside, use primes on $a$ and $b$ for their individual derivatives.
+=covtrialtwo a'=-3x^2,\qquad b'=3y^2/(1+y)^4 :: differentiate both factors
+> K_x=-1-a'b/100,\qquad K_y=1-ab'/100 :: product rule with one variable fixed
+> K_{xy}=-a'b'/100 :: differentiate $K_x$ in $y$
+> W-1=(-la'b'+a'b-ab')/100 :: @covtrial, the two quadratic terms cancel
+> a/(-a')=(-x)/3,\qquad b/b'=y(1+y)/3 :: divide the powers
+> W-1=\frac{(-a')b'}{100}\left(l-\frac{-x}{3}-\frac{y(1+y)}3\right) :: factor out the positive derivatives with their signs
+> =\frac{(-a')b'}{300}[-2x+y(2-y)] :: use $l=y-x$
+> \ge0 :: $x<0$ and $0<y<2$
+For the one-end test take $x=-1$ and $y=3/2$. The sign holds on a whole open set around this example.
+=covtrialbend b''=6y/(1+y)^4-12y^2/(1+y)^5 :: product rule in @covtrialtwo
+> =6y(1-y)/(1+y)^5 :: common denominator
+> <0\quad(1<y<2) :: sign of $1-y$
+> K_{yy}=-ab''/100>0\quad(x<0,\ 1<y<2) :: $a>0$ and $l$ is linear
+Both examples retain the linear short-distance law with an error in $K$ of order at most $l^5$. Their different signs appear at separated endpoints.
+!LEDGER|R056|The mixed law is necessary for a nonnegative four-point excess. On the trial data above neither the mixed law nor the pure null derivative condition at zero stress implies the other.
+These functions have no assumed realization by a field theory or a bulk geometry. We have separated two measurements. We still need to learn what happens for geodesics in a spacetime carrying matter.
+## 33.5 | Increasing mass gave no negative value in the sample
+What happens to the six lengths when matter falls in? Section 33.4 tested arbitrary interval functions. Now we calculate the lengths of spacelike geodesics in a specified geometry. Imagine that each end of an interval is measured just after the arrival of a thin shell of matter. The middle of its geodesic can still lie on the early side of the shell.
+### A curve with both ends late and its middle early
+We first locate the shell relative to a known vacuum curve. Use the depth $z$ of @adspatch and let advanced time $v$ be constant on inward light rays. Here $v$ is a bulk coordinate, distinct from the boundary light coordinate in §33.4.
+=covingress ds^2=z^{-2}(-dt^2+dz^2+dx^2) :: @adspatch with one spatial boundary direction
+> [DEFINED] v=t-z,\qquad r=1/z :: $dt=dz$ on a radial ingoing light ray
+> dz=-dr/r^2 :: differentiate the reciprocal
+> -dt^2+dz^2=-(dv+dz)^2+dz^2 :: solve for $dt$
+> =-dv^2-2dv\,dz :: cancel
+> ds^2=-r^2dv^2+2dv\,dr+r^2dx^2 :: substitute and multiply by $r^2$
+Take two endpoints at boundary time $0.1$, a distance $0.4$ apart. In the vacuum the simultaneous geodesic is a semicircle. Its maximum depth is its radius.
+=covearly z_{\rm max}=0.4/2=0.2 :: @semicircle
+> v_{\rm min}=0.1-0.2=-0.1 :: subtract the depth at the midpoint
+> v_{\rm ends}=0.1 :: depth zero on the boundary
+Thus the curve traverses $v=0$ twice. A shell at that time will change the curve itself, so we must solve anew for the positions of the crossings.
+!INPUT|A3306|Use a planar Vaidya metric in three spacetime dimensions.[^7] Choose an increasing or decreasing mass profile. Compare an abrupt step at $v=0$ with a smooth transition. In each case report the real spacelike branch found by the procedure below.
+=covshell [DEFINED] ds^2=-(r^2-m(v))dv^2+2dv\,dr+r^2dx^2 :: add $m(v)dv^2$ to @covingress
+> [DEFINED] m(v)=(1+\sigma\tanh(v/w))/2,\quad w=0.12 :: $\sigma=1$ for rising mass and $-1$ for falling mass
+> m_v=\frac{\sigma}{2w\cosh^2(v/w)} :: derivative in advanced time
+> [CITED] 8\pi G T_{vv}=m_v/(2r) :: [^7] Eq. (1.3) with boundary dimension two and depth $1/r$
+> 8\pi G\,T(k,k)=m_v(k^v)^2/(2r) :: no other matter component
+The cosmological constant is minus one as in @eightadsvac. The null energy condition requires the last expression to be nonnegative for every null tangent $k$. The rising profile obeys this condition while the falling control violates it for rays with nonzero $k^v$. For example, at any point take $k^v=1$, $k^x=0$ and $2k^r=r^2-m$. The metric in @covshell then gives zero squared length. In the abrupt version replace the hyperbolic tangent by the sign function. The mass has jump $\sigma$ and its derivative is the point mass at zero with that coefficient. The same energy test holds after integration against nonnegative test functions.
+### Shooting from the least advanced time
+For a fixed pair of endpoints we seek a curve starting in the middle with the correct initial direction to reach each end. This is called shooting. The middle here means the minimum of $v$ along the curve. Its spatial position need not bisect the interval.
+Use a dot for differentiation by outward proper length $s$ along each half. On either half, measure $x$ outwards from the starting point, reversing the original spatial direction on the left. The outward spatial momentum is the same positive number $p$ on both halves. The two sign reversals on the left, of the path parameter and the spatial coordinate, cancel. Work first with a smooth profile.
+=covlagrange [DEFINED] W=\dot v,\quad f=r^2-m(v) :: unknown advanced-time speed and metric coefficient
+> [DEFINED] \mathcal L=(-fW^2+2W\dot r+r^2\dot x^2)/2 :: half the squared speed in @covshell
+> \frac{d}{ds}(r^2\dot x)=0 :: @curvevar and @eightsym since $\partial_x\mathcal L=0$
+> [DEFINED] p=r^2\dot x :: constant momentum, nonzero for separated spatial ends
+> 2W\dot r-fW^2+p^2/r^2=1 :: $2\mathcal L=1$ by the chosen speed
+Variation in $r$ and $v$ now determines the acceleration. In particular $v$ need not be cyclic.
+=covshoot \partial_{\dot r}\mathcal L=W :: only the cross term contains $\dot r$
+> \dot W=\partial_r\mathcal L=-rW^2+r\dot x^2 :: radial equation and $\partial_r f=2r$
+> =-rW^2+p^2/r^3 :: substitute the spatial momentum
+> [DEFINED] E=-\partial_W\mathcal L=fW-\dot r :: negative momentum for the $v$ coordinate
+> \dot E=-\partial_v\mathcal L=-m_vW^2/2 :: advanced-time equation
+To solve for $\ddot r$ even at the minimum of $v$, use the energy equation without dividing by $W$.
+=covacceleration \dot f=2r\dot r-m_vW :: derivative along the path
+> \ddot r=\dot fW+f\dot W-\dot E :: differentiate @covshoot
+> =2r\dot r W-m_vW^2+f(-rW^2+p^2/r^3)+m_v W^2/2 :: insert the equations of motion
+> =r(2\dot r W-fW^2)+fp^2/r^3-m_vW^2/2 :: collect terms
+> =r-p^2/r+fp^2/r^3-m_vW^2/2 :: unit speed in @covlagrange
+> =r-mp^2/r^3-m_vW^2/2 :: expand $f$
+At a stationary value of $v$ the speed $W$ vanishes. The unit-speed relation fixes the radius there. The second derivative of $v$ determines which way the curve turns.
+=covtip W=0\quad\Longrightarrow\quad p^2/r^2=1 :: @covlagrange
+> r=p :: both are positive
+> \dot W=p^2/p^3=1/p>0 :: @covshoot
+Every zero is a crossing from negative to positive speed in the direction of travel. After leaving the minimum, $W$ cannot return to zero from above. Thus each half crosses an abrupt shell at most once. Choose the initial data $v_0,p$ and radial velocity $a$ on the left. Use $-a$ on the right, since the two directions along the same geodesic are opposite at the starting point.
+At a transverse outward crossing write $\Delta$ for the value just after minus the value just before the crossing. The coefficient $m$ jumps but it has no derivative in the equation for $W$. Integrating that equation across the shrinking crossing interval gives zero jump for finite velocities and positive radius. The radial coordinate and $v$ themselves are continuous. The momentum $p$ is conserved because the shell is independent of $x$.
+=covjump 0=2W\Delta\dot r+W^2\Delta m :: subtract the unit speeds from @covlagrange
+> \Delta\dot r=-W\Delta m/2 :: $W>0$ at a transverse crossing
+> \Delta E=-W\Delta m-\Delta\dot r :: @covshoot
+> =-W\Delta m/2 :: insert the velocity jump
+Check this sign for a positive unit step and a symmetric vacuum half entering at radius $r_c>p$. Then $E=0$ initially and up to the shell, by @covshoot with zero initial radial velocity and constant mass zero.
+=covsymstep \dot r=r_c^2 W :: zero incoming energy
+> r_c^2 W^2=1-p^2/r_c^2 :: @covlagrange with $f=r_c^2$
+> W=\frac{\sqrt{r_c^2-p^2}}{r_c^2} :: positive root
+> E_{\rm out}=-\frac{\sqrt{r_c^2-p^2}}{2r_c^2} :: @covjump with $\Delta m=1$, agreeing with [^8]
+This comparison concerns one symmetric crossing. The jump rule used for unequal endpoint times and either sign came from the two unit speeds.
+### A finite integration interval for a smooth shell
+The boundary is infinitely far away in proper length. The vacuum solution suggests removing its radial growth by dividing $r$ by $\cosh s$. A second change compresses an infinite half into a finite angle interval. In this calculation alone use $c_0$ for the cosine.
+=covcompact [DEFINED] u=\sin\theta=\tanh s,\qquad c_0=\cos\theta,\quad 0\le\theta<\pi/2 :: increasing change of parameter
+> c_0=1/\cosh s :: positive square root of $1-u^2$
+> \dot u=c_0^2 :: derivative of $\tanh s$
+> \dot\theta=c_0 :: divide by $\cos\theta$
+> [DEFINED] R=rc_0,\qquad J=W/c_0 :: scaled radius and time velocity
+> v'=J,\qquad x'=pc_0/R^2 :: primes denote angular derivatives, divide the velocities by $c_0$
+We need two more variables whose endpoint equations have no small denominators involving $c_0$. The first records the difference between $rW$ and $\tanh s$. The second combines the radial derivative with the changing mass.
+=covcompactrates [DEFINED] K=(RJ-u)/c_0,\qquad G=R'/c_0+mJ/2 :: scaled differences
+> \dot r=R'+Ru/c_0 :: differentiate $R/c_0$ using $\dot\theta=c_0$
+> \ddot r=c_0R''+uR'+R/c_0 :: differentiate again using $(u/c_0)'=1/c_0^2$
+> \dot W=c_0^2J'-c_0uJ :: derivative of $c_0 J$
+> c_0^2J'-c_0uJ=-Rc_0J^2+p^2c_0^3/R^3 :: @covshoot
+> J'=-KJ+p^2c_0/R^3 :: collect $u-RJ$ and divide
+A cancellation in the speed constraint will remove the cosine denominator in $K'$.
+=covcompactnorm 1=2c_0JR'+2uRJ-(RJ)^2+mc_0^2J^2+p^2c_0^2/R^2 :: @covlagrange in the scaled variables
+> 2uRJ-(RJ)^2=u^2-(RJ-u)^2 :: complete the square
+> =u^2-c_0^2 K^2 :: @covcompactrates
+> c_0^2=2c_0JR'-c_0^2K^2+mc_0^2J^2+p^2c_0^2/R^2 :: subtract $u^2$
+> 2JG=1+K^2-p^2/R^2 :: divide through by $c_0^2$ and use $G$
+Differentiate $K$ and use this last identity only for a product. Neither $J$ nor $G$ needs to be nonzero.
+=covcompactk K'=(R'J+RJ'-c_0+uK)/c_0 :: differentiate $c_0K=RJ-u$
+> =(G-mJ/2)J+p^2/R^2-1-K^2 :: substitute $J'$ and $R'$, with $u-RJ=-c_0K$
+> =(p^2/R^2-1-K^2-mJ^2)/2 :: eliminate $JG$ by @covcompactnorm
+In the other derivative the terms with $m_v$ cancel. This reduces the sensitivity of the equations to a narrow transition.
+=covcompactg (R'/c_0)'=(c_0R''+uR')/c_0^2 :: quotient rule
+> =(\ddot r-r)/c_0^2 :: @covcompactrates
+> =-mp^2c_0/R^3-m_vJ^2/2 :: @covacceleration
+> G'=(R'/c_0)'+m_vJ^2/2+mJ'/2 :: $v'=J$
+> =-m(p^2c_0/R^3+KJ)/2 :: insert $J'$ and collect terms
+We can now run the equations from angle zero to a right angle. At each stage recover $J$ algebraically. The components on the next line are ordered as in the numerical integration.
+=covstate (R,G,K,x,v)_{\theta=0}=(p,a,0,0,v_0) :: $u=W=0$, $c_0=1$ and $\dot r=a$
+> J=(u+c_0K)/R :: solve the first definition in @covcompactrates
+> R'=c_0(G-mJ/2) :: solve the second definition
+> E=R(RJ-u)/c_0-mc_0J-R' :: @covshoot and @covcompactrates
+> =RK-c_0(G+mJ/2) :: substitute $K$ and $R'$
+Use @covcompactg, @covcompactk and @covcompact for the four other derivatives. On the branch used here the variables stay finite and $R$ stays positive up to the final angle. All five right sides therefore extend to that angle. For the other half replace $a$ by $-a$ in @covstate, keeping $p,v_0$ fixed.
+What distance do we read from the final scaled radius $R_i$ at end $i$? Stop both ends at a common radius $r_{\rm cut}$. On the way to each end the parameter $s_i$ goes to infinity.
+=covends r_{\rm cut}=R(\theta_i)\cosh s_i :: @covcompact
+> =\tfrac12 R_i e^{s_i}(1+o(1)) :: $R(\theta_i)\to R_i>0$ and $e^{-2s_i}\to0$
+> s_i=\log(2r_{\rm cut})-\log R_i+o(1) :: take logarithms
+> \ell_{\rm ren}=-\log R_i-\log R_j :: add the halves and subtract $2\log(2r_{\rm cut})$
+> D_{ij}=1/\sqrt{R_iR_j} :: @covread
+This subtraction makes a simultaneous vacuum interval read half its span. The extra factor is harmless for the excess by @covshift.
+### Exact propagation on either side of a step
+For a sudden transition the integration has a simpler alternative. In each region of constant mass a change of variables turns the curved paths into solutions of the scalar equation $\ddot Y=Y$. The point of doing this on each side separately is to retain the refraction in @covjump.
+First take $m=1$. Use $\lambda=1$ and $-1$ in turn. The factors $e^{\lambda x}$ and $e^{\lambda v}$ will cancel opposite signs in the equations. Start with the spatial direction.
+=covstepx 2r\dot r\dot x+r^2\ddot x=0 :: differentiate the constant in @covlagrange
+> e^{-\lambda x}\frac{d^2}{ds^2}(re^{\lambda x})=\ddot r+\lambda(2\dot r\dot x+r\ddot x)+r\dot x^2 :: product rule and $\lambda^2=1$
+> =r-p^2/r^3+r\dot x^2 :: @covacceleration at unit mass and the first line
+> =r :: substitute $\dot x=p/r^2$
+For the time coordinate we need an extra constant in the prefactor. Write $w=v-v_{\rm start}$ for the change on this segment.
+=covstepv e^{-\lambda w}\frac{d^2}{ds^2}[(r+\lambda)e^{\lambda w}]=\ddot r+2\lambda W\dot r+(r+\lambda)(\lambda\dot W+W^2) :: two differentiations
+> =r-p^2/r^3+2\lambda W\dot r+(r+\lambda)[(1-\lambda r)W^2+\lambda p^2/r^3] :: @covshoot and @covacceleration
+> (r+\lambda)(1-\lambda r)=-\lambda(r^2-1) :: expand and cancel the linear terms
+> \lambda(r+\lambda)-1=\lambda r :: $\lambda^2=1$
+> e^{-\lambda w}\frac{d^2}{ds^2}[(r+\lambda)e^{\lambda w}]=r+\lambda[2W\dot r-(r^2-1)W^2+p^2/r^2] :: collect the two coefficients
+> =r+\lambda :: unit speed in @covlagrange
+When the mass vanishes we can use products with the coordinates themselves. There is then no need to invert a power with a vanishing exponent.
+=covstepzero \ddot r=r :: @covacceleration at zero mass
+> \frac{d^2}{ds^2}(rx)=rx+2\dot r\dot x+r\ddot x :: product rule
+> =rx :: first line of @covstepx
+> \frac{d^2}{ds^2}(rw+1)=rw+2\dot rW+r\dot W :: product rule
+> =rw+2\dot rW-r^2 W^2+p^2/r^2 :: @covshoot
+> =rw+1 :: @covlagrange at zero mass
+Start a half at $r=p$, $\dot r=a$, $x=w=W=0$. For every one of these transformed functions the solution is its initial value times $\cosh s$ plus its initial derivative times $\sinh s$. Both terms can be checked by differentiation and their initial data. Dividing by $\cosh s$ leaves the initial value plus $u$ times the derivative. First apply this to the unit-mass solutions.
+=covstepstart [DEFINED] d=p+au :: abbreviate the radial initial terms
+> Re^{\lambda x}=p+(a+\lambda)u :: @covstepx with $p\dot x(0)=1$
+> =d+\lambda u :: collect terms
+> (R+\lambda c_0)e^{\lambda w}=p+\lambda+au :: @covstepv with $W(0)=0$
+> R^2=(d+u)(d-u) :: multiply the two spatial equations
+> =d^2-u^2 :: expand
+> e^{2x}=(d+u)/(d-u) :: divide the two spatial equations
+> x=\operatorname{artanh}(u/d) :: take half the logarithm
+> w=\log[(d+1)/(R+c_0)] :: time equation with positive sign
+Here we take $R>0$ and $d>u$. For mass zero use $r$, $rx$ and $rw+1$, whose starting values are $p,0,1$ and whose initial derivatives are $a,1,0$.
+=covzerostart R=d :: radial solution in @covstepzero
+> Rx=u :: spatial solution
+> Rw+c_0=1 :: time solution
+> x=u/d,\quad w=(1-c_0)/d :: divide by the positive scaled radius
+If neither half crosses the step, set $u=1$ and $c_0=0$ at the boundary. In the vacuum @covzerostart gives $x=w=1/d$. For mass one a finite endpoint requires $d>1$.
+=covstaticend R=\sqrt{d^2-1} :: positive root in @covstepstart
+> w=\log\frac{d+1}{\sqrt{d^2-1}} :: set $c_0=0$
+> =\tfrac12\log\frac{(d+1)^2}{(d+1)(d-1)} :: square the ratio
+> =\tfrac12\log\frac{d+1}{d-1} :: cancel
+> =\operatorname{artanh}(1/d)=x :: divide both terms by $d$ and use @covstepstart
+The time change equals the horizontal distance on each half. Let $L$ denote the requested separation and $t_l,t_r$ the left and right times. Call the two positive horizontal distances $h_l,h_r$.
+=covstatic h_l+h_r=L,\quad t_l=v_0+h_l,\quad t_r=v_0+h_r :: endpoint matches
+> t_l-t_r=h_l-h_r :: subtract the times
+> h_l=(L+t_l-t_r)/2,\qquad h_r=(L+t_r-t_l)/2 :: solve the sum and difference
+> v_0=(t_l+t_r-L)/2 :: add the times and remove the separation
+The two possible scaled radii at a given horizontal distance $h$ give simple static answers.
+=covstaticvalue R_{\rm end}=1/h\quad(m=0) :: @covzerostart at $u=1$
+> \tanh h=1/d\quad(m=1) :: @covstepstart at $u=1$
+> R_{\rm end}^2=\coth^2 h-1\quad(m=1) :: use $R^2=d^2-1$
+> =1/\sinh^2 h :: hyperbolic identity
+> D=\begin{cases}\sqrt{h_lh_r}&m=0\\ \sqrt{\sinh h_l\sinh h_r}&m=1\end{cases} :: @covends
+In the vacuum example @covearly the halves each have length $0.2$ in the horizontal coordinate. We recover $D=0.2$. Use a constant region directly if both endpoint times are nonpositive, or if the static value of $v_0$ is nonnegative. In the first case the minimum also lies on the early side. In the second, the entire curve lies on the late side by the argument after @covtip.
+### Where to switch solutions
+If the minimum lies before the step and this endpoint lies after it, solve for the change $w_*=-v_0>0$ up to the crossing. For unit mass we can eliminate $R$ by subtracting the two time equations in @covstepstart.
+=covstepheight 2c_0=(d+1)e^{-w_*}-(d-1)e^{w_*} :: subtract the expressions for $R+c_0$ and $R-c_0$
+> =2\cosh w_*-2d\sinh w_* :: group the exponentials
+> 1-c_0=d\sinh w_*-(\cosh w_*-1) :: divide by two and rearrange
+> 1-c_0=dw_*\quad(m=0) :: instead use @covzerostart for the vacuum
+Both equations reduce to a quadratic in the half-angle variable. Use the mass just before crossing and keep the sign of $a$ for the chosen half.
+=covsteproot [DEFINED] (U,B)=\begin{cases}(w_*,0)&m=0\\(\sinh w_*,\cosh w_*-1)&m=1\end{cases} :: two coefficients
+> [DEFINED] C=pU-B,\qquad z=\tan(\theta/2) :: abbreviate the constant and change angle
+> 1-c_0=C+aUu :: substitute $d=p+au$ in @covstepheight
+> 2z^2=C(1+z^2)+2aUz :: half-angle formulas and multiplication by $1+z^2$
+> (2-C)z^2-2aUz-C=0 :: move all terms left
+Use the root in $(0,1)$ for which the starting solution is real with positive radius and the calculated time reaches zero. The outward monotonicity shown after @covtip leaves at most one such root. To apply @covjump we still need the two incoming velocities. First differentiate the variables at this root with respect to proper length $s$.
+=covincoming \dot u=c_0^2 :: @covcompact
+> \dot c_0=-u c_0 :: $c_0=1/\cosh s$
+> \dot d=a c_0^2 :: $d=p+au$
+> R^2=d^2-mu^2 :: @covstepstart for $m=1$ and @covzerostart for $m=0$
+> 2R\dot R=2d a c_0^2-2mu c_0^2 :: differentiate on the incoming side
+> \dot R=c_0^2(ad-mu)/R :: divide by $2R$
+> \dot r=\dot R/c_0-R\dot c_0/c_0^2 :: differentiate $r=R/c_0$
+> =c_0(ad-mu)/R+Ru/c_0 :: substitute
+We can check the spatial speed on each side of the mass choice. Put $Y=u/d$ for the argument in @covstepstart or the displacement in @covzerostart.
+=covincomingspace \dot Y=(d c_0^2-u a c_0^2)/d^2 :: quotient rule
+> =p c_0^2/d^2 :: $d-au=p$
+> \dot x=\dot Y/(1-mY^2) :: derivative of $Y$ for $m=0$ or of $\operatorname{artanh}Y$ for $m=1$
+> =p c_0^2/(d^2-mu^2) :: clear $d^2$
+> =p/r^2 :: @covincoming and $r=R/c_0$
+The two formulas for $w$ give the incoming advanced-time speed $W$.
+=covincomingtime W=\frac{u c_0}{d}-\frac{(1-c_0)a c_0^2}{d^2}\quad(m=0) :: quotient rule on $(1-c_0)/d$
+> W=\frac{\dot d}{d+1}-\frac{\dot R+\dot c_0}{R+c_0}\quad(m=1) :: differentiate the logarithms in @covstepstart
+> =\frac{a c_0^2}{d+1}-\frac{c_0^2(ad-u)/R-u c_0}{R+c_0} :: @covincoming
+On crossing keep $W$ and change $\dot r$ by @covjump. The momentum $p$ and the crossing coordinate $x$ are already known from @covstepstart or @covzerostart.
+Measure local increments of $x,v$ from the crossing at proper length $s_*$. In the rest of this calculation $r,\dot r,W$ without an endpoint label refer to the crossing just after refraction. Far along the new segment the growing coefficient of a transformed function determines its limit.
+=covgrow [DEFINED] q=s-s_*,\qquad b=r+\dot r,\qquad j=p/r :: new segment data
+> Y(q)=\tfrac12[Y(0)+\dot Y(0)]e^q+\tfrac12[Y(0)-\dot Y(0)]e^{-q} :: exponential form of the scalar solution
+> 2e^{-q}Y(q)\longrightarrow Y(0)+\dot Y(0) :: the second term decays after rescaling
+For final mass one let $g$ denote the limit of $2e^{-q}r(s)$ and let $\Delta x,\Delta v$ be the total increments on the new segment. In @covstepx and @covstepv the exponentials begin at one.
+=covgrowone ge^{\lambda\Delta x}=r+\dot r+\lambda p/r :: apply @covgrow to the spatial functions
+> =b+\lambda j :: use the crossing data
+> g^2=b^2-j^2 :: multiply the two equations
+> \Delta x=\operatorname{artanh}(j/b) :: take half the logarithm of their ratio for $b>j$
+> ge^{\Delta v}=r+1+\dot r+(r+1)W :: positive time equation, the additive one vanishes after rescaling at the far end
+> \Delta v=\log[(b+1+(r+1)W)/g] :: divide and take the logarithm
+For final mass zero the three functions in @covstepzero give the corresponding increments directly.
+=covgrowzero g=b :: apply @covgrow to the radius, requiring $b>0$
+> g\Delta x=j :: zero starting displacement and initial derivative $r\dot x=p/r$
+> g\Delta v=1+rW :: the starting value of the third function is one
+> \Delta x=j/b,\qquad\Delta v=(1+rW)/b :: divide
+The scaled radius in @covends uses the original parameter $s$. We must restore the length already traversed. Stars on the angle functions refer to the crossing point.
+=covreset R_{\rm end}=\lim_{s\to\infty}\frac{r(s)}{\cosh s} :: @covcompact
+> =g e^{-s_*} :: $2e^{-(s-s_*)}r(s)\to g$ and $2e^{-s}\cosh s\to1$
+> =\frac{g c_{0*}}{1+u_*} :: $\cosh s_*+\sinh s_*=e^{s_*}$
+There is no extra factor of two. The growing exponential and the hyperbolic cosine each supplied the same half.
+### Matching three endpoint data
+The integration goes from a trial minimum to the two ends. We still have to fit the three trial parameters to a separation and two times. Use coordinates $z=(z_l,z_r,v_0)$ for the search, with both $z_l,z_r$ positive. Initialize them with $h_l,h_r,v_0$ of @covstatic. These starting values give the exact vacuum curve. For other curves the first two parameters need no longer equal horizontal distances.
+=covsearch p+a=1/z_l,\qquad p-a=1/z_r :: parameterize both radial velocities
+> p=(1/z_l+1/z_r)/2 :: add and divide by two
+> a=(1/z_l-1/z_r)/2 :: subtract and divide by two
+> [DEFINED] d=x_l+x_r-L,\qquad l=v_l-t_l,\qquad r_*=v_r-t_r :: three errors at the ends
+> [DEFINED] e(z)=\tfrac12(d+l-r_*,d+r_*-l,l+r_*-d) :: apply the linear transformation of @covstatic to the errors
+The map from the three errors to $e$ is invertible by @covstatic. For a vacuum shot it just measures displacement from the solution in the new coordinates. Start with the identity as an estimate $H$ of the inverse derivative of the error map. A step uses $z_{\rm new}=z-He(z)$. To adjust $H$ we require it to reproduce the last observed displacement from the last error change. This is an inverse Broyden update.
+=covsecant [DEFINED] s_0=z_{\rm new}-z,\qquad y=e(z_{\rm new})-e(z) :: observed changes
+> [DEFINED] H_{\rm new}=H+\frac{(s_0-Hy)y^{\mathsf T}}{y^{\mathsf T}y} :: rank-one correction for $y\ne0$
+> H_{\rm new}y=Hy+(s_0-Hy) :: cancel the squared length
+> =s_0 :: required match
+The search accepts a shot if all three original absolute errors are below $2\times10^{-13}$. It permits up to 35 evaluations per start and discards invalid trials, including a failed update with vanishing $y$. This rule can miss another solution of the boundary equations.
+For a smooth shell we advance the five variables of @covstate using the classical fourth-order Runge–Kutta rule. Here is the rule so that the resolution of the comparison is specified. Write $Y$ for the five values and $f(\theta,Y)$ for their angular derivatives.
+=covrk [DEFINED] h=\pi/(2n),\qquad n=192 :: uniform angular mesh on each half
+> [DEFINED] k_1=f(\theta,Y) :: slope at the starting point
+> [DEFINED] k_2=f(\theta+h/2,Y+hk_1/2) :: first midpoint estimate
+> [DEFINED] k_3=f(\theta+h/2,Y+hk_2/2) :: second midpoint estimate
+> [DEFINED] k_4=f(\theta+h,Y+hk_3) :: estimate at the other end
+> Y_{\rm next}=Y+(h/6)(k_1+2k_2+2k_3+k_4) :: weighted average of the four slopes
+This specifies a numerical reading even where no explicit formula for the curve is available.
+### Which intervals entered the sample?
+Set $x_1=0$ and draw three independent spacings uniformly from $[0.23,0.48)$. Cycle through four groups, replacing a rejected draw in its own group. Use $25\,000$ accepted quartets per group. In group one the four times coincide at a uniform draw in $[0.085,0.165)$. Group two uses a common draw in $[0.16,0.37)$. In group three draw four times independently in $[0.055,0.195)$. In group four draw them independently in $[-0.11,0.11)$ and require a minimum at most $-0.035$ and a maximum at least $0.035$. The pseudorandom generator is the 64-bit Mersenne Twister mt19937_64 with seed 265001. Divide the integer formed by its upper 53 bits by $2^{53}$ before scaling to each range.
+Keep a quartet only if every pair passes the following two tests. An additional condition concerns the longest interval for the first three groups.
+=covcuts |\Delta t|\le0.60\Delta x :: stay away from null separation
+> |t_i+t_j-\Delta x|\ge0.024 :: keep the static minimum in @covstatic away from zero
+> x_4-t_1-t_4\ge0.08 :: first three groups only
+No rejection used the measured excess. The accepted quartets were distinct and identical across profiles. For every quartet in each profile the computed minima and the endpoint times showed at least one interval crossing $v=0$.
+### What changed when the mass fell?
+For the two rising profiles the smallest excesses were approximately $2.11\times10^{-7}$ for the step and $8.88\times10^{-5}$ for the smooth transition. Every simultaneous quartet gave a negative value when the mass fell. The two groups of tilted quartets give the last two terms in each negative count below.
+=covscan N_{\rm per\ profile}=4(25\,000)=100\,000 :: four groups of accepted quartets
+> N_{\rm readings}=4(100\,000)=400\,000 :: use all four profiles
+> N^-_{\rm step,fall}=50\,000+4\,228+311=54\,539 :: signs of @covread for a downward step
+> N^-_{\rm smooth,fall}=50\,000+8\,761+1\,946=60\,707 :: signs for a smooth fall
+> N^-_{\rm step,rise}=N^-_{\rm smooth,rise}=0 :: signs for the increasing profiles
+The falling minima were about $-0.02123$ and $-0.01654$ respectively. They belong to the controls that violate the energy assumption. The excess here uses the six measured lengths directly. No static or vacuum prediction has been subtracted.
+How reliable are the small positive readings? Reducing the smooth integration to 96 steps per half changed the excess by at most $1.04\times10^{-9}$ and changed no sign. To test the choice of branch, try four additional initial positions for every pair, even when the first answer came from @covstaticvalue.
+=covstarts [DEFINED] b\in\{0.82,1.18,0.94,1.06\} :: four changes of scale
+> (z_l,z_r,v_0)\mapsto(bz_l,bz_r,v_0+(1-b)L/4) :: change the starting parameters in @covsearch
+> 400\,000\cdot6\cdot4=9\,600\,000 :: six intervals per reading and four extra starts
+Use 64 steps per smooth half for the nominal search and for each additional search. Keep the abrupt transfer exact. Every additional search converged. The absolute logarithm of the ratio of each new distance to the shortest obtained so far was below $2.4\times10^{-12}$. In separate controls at smooth width $0.001$, using $6\,000$ steps per smooth half brought the distances within $2\times10^{-7}$ of the abrupt ones. The controls use $(L,t_l,t_r)$ equal to $(0.8,0.13,0.13)$, $(0.8,-0.06,0.08)$ and $(1.2,0.1,0.3)$ for both signs.
+!LEDGER|R055|The numerical search found no negative excess for increasing mass on the real branch examined at the stated spacings and times.
+The second mesh tests resolution and the extra starts test sensitivity to initial conditions. Neither check excludes an unobserved shorter extremal. Even an exact sign for this sample would leave open the effect of other kinds of matter.
+## 33.6 | A scalar field gives a negative excess despite null energy
+Does the null energy condition by itself explain the signs for increasing mass in §33.5? Four simultaneous quarters suffice to test the question on static matter. Suppose the diameter were only two thirds of a curvature radius longer than a quarter curve. By rotation all sides have length $\ell_s$ and both diameters have length $\ell_d$. Use equal radial cutoffs.
+=covthreshold \mathcal P=\log\frac{e^{\ell_d}}{2e^{\ell_s}} :: @covread with two copies of each length in a product
+> =\ell_d-\ell_s-\log2 :: split the logarithm
+> \simeq -0.02648\qquad(\ell_d-\ell_s=2/3) :: compare with the vacuum difference in @covcontrast
+We will make the difference even smaller. The idea is to let the quarter curves go nearly as deep as the diameters. To keep every null contraction nonnegative we adjust the lapse, which tells us how fast a clock ticks at fixed position.
+### A regular disk with a slow central clock
+!INPUT|A3307|Write the squared lapse as $L$ and the radial coefficient as $1/f$. Fix $a=3/10$ and $R=100$. The central clock will tick at rate $a$ relative to the time coordinate. The scale $R$ sets the width of the variation.
+=covscalar [DEFINED] y=\frac{r^2}{R^2+r^2},\qquad h=a+(1-a)y^2(3-2y) :: compact radial coordinate and smooth interpolation
+> [DEFINED] H=a^2+a(1-a)y(2-y),\qquad L=r^2+H :: squared lapse
+> [DEFINED] N=\sqrt L,\qquad f=L/h^2 :: lapse and inverse radial coefficient
+> [DEFINED] ds^2=-Ldt^2+dr^2/f+r^2d\theta^2 :: $\theta$ has period $2\pi$ by A3307
+> h_y=6(1-a)y(1-y)\ge0 :: differentiate for $0\le y\le1$
+> H_y=2a(1-a)(1-y)\ge0 :: differentiate the second polynomial
+> a\le h\le1,\qquad a^2\le H\le a :: evaluate at zero and one
+> f(0)=a^2/a^2=1 :: no angular deficit
+The coefficients are smooth functions of $r^2$ near zero. The Cartesian test @covcenter and @covzerocenter applies. At the other end use $z=1/r$.
+=covrim [DEFINED] u=1-y=\frac{R^2 z^2}{1+R^2 z^2} :: @covscalar
+> h=1-(1-a)u^2(3-2u) :: replace $y$ by $1-u$
+> H=a-a(1-a)u^2 :: expand
+> h=1+O(z^4),\qquad H=a+O(z^4) :: $u=O(z^2)$
+> f=(z^{-2}+a+O(z^4))(1+O(z^4)) :: divide by $h^2$
+> =z^{-2}+a+O(z^2) :: distribute
+> ds^2/L=-dt^2+\frac{h^2\,dz^2}{(1+z^2H)^2}+\frac{d\theta^2}{1+z^2H} :: $dr=-dz/z^2$
+All the coefficients in the last line are smooth at the rim. Its induced metric is $-dt^2+d\theta^2$. The spatial metric in this line measures optical length. Including the rim gives a compact disk. A future causal path has optical speed at most one in time $t$, since its squared spacetime speed is nonpositive. If time had a finite upper endpoint, the spatial positions would be Cauchy there, with a limit on the disk. The path could continue at that position. Running the argument toward decreasing time excludes a finite lower endpoint too. Every inextendible causal path therefore visits each constant-time disk once.
+The original spacetime is also complete along geodesics. Write $\kappa$ for the constant squared speed and use a dot for the derivative in an affine parameter $\lambda$. Take $r>0$.
+=covaffine E=L\dot t,\qquad J=r^2\dot\theta :: conserved by @eightsym since both coordinates are absent from the coefficients
+> \kappa=-E^2/L+\dot r^2/f+J^2/r^2 :: @eightconst and @covscalar
+> \dot r^2=f(\kappa+E^2/L-J^2/r^2) :: solve
+> \le (r^2+a)(|\kappa|+E^2/a^2)/a^2 :: @covscalar and $J^2\ge0$
+> |\dot t|\le |E|/a^2 :: $L\ge a^2$
+> \left|\frac d{d\lambda}\log(1+r)\right|\le\frac{\sqrt{|\kappa|+E^2/a^2}}a :: $\sqrt{r^2+a}\le1+r$
+The logarithm cannot diverge in a finite parameter interval. On bounded sets the spatial speed squared $\kappa+E^2/L$ is bounded even at the smooth center. The position and velocity thus stay in a compact part of the smooth geodesic system. The local existence intervals chosen after @geodesicflow admit a positive common lower bound there by a finite cover, so the solution extends.
+### The radial and angular null tests
+We use the frame of @covframe with lapse $N$ and angular coordinate $\theta$. Primes denote radial derivatives. The interpolation in @covscalar was chosen to make a derivative disappear.
+=covfield y'=\frac{2r(R^2+r^2)-2r^3}{(R^2+r^2)^2} :: quotient rule
+> =2rR^2/(R^2+r^2)^2 :: cancel
+> ry'=2y(1-y) :: @covscalar
+> H-rH'/2=a^2+a(1-a)[y(2-y)-2y(1-y)^2] :: @covscalar and the chain rule
+> =a^2+a(1-a)(2y-y^2-2y+4y^2-2y^3) :: expand
+> =ah :: collect powers
+> L-rL'/2=ah :: $r^2-r(2r)/2=0$
+To see where this identity enters, compute the two null sums in @covpressures. The first measures what a radial ray sees.
+=covfirst N'/N=L'/(2L) :: logarithmic derivative
+> f'=L'/h^2-2Lh'/h^3 :: product rule
+> q=L'/(2rh^2) :: @covframe with $f=L/h^2$
+> s=L'/(2rh^2)-Lh'/(rh^3) :: divide $f'$ by $2r$
+> q-s=Lh'/(rh^3) :: cancel
+> =fh'/(rh)\ge0 :: $y'\ge0$ and $h_y\ge0$
+The second tests a light ray instantaneously tangent to a circle. It involves the second derivative of the lapse.
+=covsecond N'=L'/(2\sqrt L) :: differentiate the square root
+> N''=L''/(2\sqrt L)-(L')^2/(4L^{3/2}) :: product rule
+> fN''/N=L''/(2h^2)-(L')^2/(4Lh^2) :: insert $f$ and divide by $N$
+> f'N'/(2N)=(L')^2/(4Lh^2)-L'h'/(2h^3) :: @covfirst
+> p=L''/(2h^2)-L'h'/(2h^3) :: @covframe adds these terms
+> p-s=\frac{rL''-L'}{2rh^2}-\frac{(rL'-2L)h'}{2rh^3} :: subtract $s$ in @covfirst
+> =\frac1{2rh}\frac{d}{dr}\left(\frac{rL'-2L}{h}\right) :: $(rL'-2L)'=rL''-L'$
+> =\frac1{2rh}\frac{d}{dr}(-2a) :: @covfield
+> =0 :: constant
+A null vector $k$ has vanishing squared norm in the frame. Resolve it into its time, radial and angular components.
+=covenergy (k^{\hat t})^2=(k^{\hat r})^2+(k^{\hat\theta})^2 :: move the negative time term
+> \mathrm{Ric}(k,k)=(p+q)(k^{\hat t})^2-(p+s)(k^{\hat r})^2-(q+s)(k^{\hat\theta})^2 :: @covframe
+> =(q-s)(k^{\hat r})^2+(p-s)(k^{\hat\theta})^2 :: insert the null relation
+> \ge0 :: @covfirst and @covsecond, with the limit at zero
+> 8\pi G T(k,k)=\mathrm{Ric}(k,k) :: the terms proportional to the metric vanish
+What does a stationary observer find near the center? For that observer only the time component contributes.
+=covdensity y=r^2/R^2+O(r^4) :: expand at zero
+> h=a+O(r^4) :: @covscalar starts at $y^2$ after the constant
+> H=a^2+2a(1-a)r^2/R^2+O(r^4) :: linear term in $y$
+> f=1+\frac{1+2a(1-a)/R^2}{a^2}r^2+O(r^4) :: divide $r^2+H$ by $h^2$
+> s(0)=\frac{1+2a(1-a)/R^2}{a^2}>1 :: coefficient of $r^2$ since $s=f'/(2r)$ and $f$ is smooth in $r^2$
+> 8\pi G\rho(0)=1-s(0)<0 :: @covpressures
+Thus the stationary observer finds a negative density at the center even though every null ray passes its test.
+### A single interaction produces the stress tensor
+Can matter as simple as one real field have precisely these three entries? Absorb $\sqrt{8\pi G}$ into the scalar $\psi$ and $8\pi G$ into its potential $V$. We choose $\psi$ to supply the difference between the two null sums.
+=covpotential [DEFINED] \psi(y)=-\int_y^1\sqrt{3(1-a)/h(w)}\,dw :: $h(w)$ is the polynomial in @covscalar
+> \psi_y=\sqrt{3(1-a)/h(y)}>0 :: fundamental theorem of calculus
+> (\psi')^2=\frac{3(1-a)}h\frac{4y^2(1-y)^2}{r^2} :: chain rule and @covfield
+> =\frac{6(1-a)y(1-y)}{rh}\frac{2y(1-y)}r :: split the factors
+> =h'/(rh) :: $h'=h_y y'$
+> [DEFINED] W=f(\psi')^2=q-s :: @covfirst
+> [DEFINED] V(\psi(y))=1-s-W/2 :: set the density
+The field gradient has only a radial component in this frame. Its square is $W$. Denote the three entries of the resulting matter tensor by hats on the indices.
+=covmatter 8\pi G T_{\mu\nu}=\partial_\mu\psi\,\partial_\nu\psi-g_{\mu\nu}(W/2+V) :: canonical scalar rule A3307
+> 8\pi G T_{\hat t\hat t}=W/2+V=1-s :: negative time sign
+> 8\pi G T_{\hat r\hat r}=W-W/2-V :: the frame derivative is $\sqrt f\,\psi'$
+> =(q-s)-(1-s)=q-1 :: @covpotential
+> 8\pi G T_{\hat\theta\hat\theta}=-(W/2+V)=s-1 :: no angular derivative
+> =p-1 :: @covsecond
+All off-diagonal entries vanish, so @covpressures gives the entire Einstein equation. To see that $V$ is a smooth function of the field even at infinity, remove the apparent pole in $f$ at $y=1$.
+=covsmoothing r^2=R^2 y/(1-y) :: solve @covscalar
+> [DEFINED] B=(1-y)f=[R^2 y+(1-y)H]/h^2 :: clear the pole
+> y'/(2r)=(1-y)^2/R^2 :: @covfield
+> s=f_y(1-y)^2/R^2 :: chain rule
+> =[(1-y)B_y+B]/R^2 :: differentiate $B/(1-y)$
+> W=2(1-y)Bh_y/(R^2 h) :: use $h'=h_y y'$ in @covpotential
+> B(1)=R^2,\qquad s(1)=1,\qquad W(1)=0 :: evaluate in $y$ coordinates
+> V(0)=0 :: $\psi(1)=0$
+These formulas extend smoothly to a slightly larger interval of $y$ because $h$ stays positive there. The positive derivative in @covpotential gives a smooth inverse by the argument following @geodesicinvder. We thus have one interaction on a neighborhood of the field range. It can be multiplied by a smooth cutoff equal to one on that range and continued by zero.
+### The field equation
+There is one more check. The force $V_{,\psi}$, the derivative of this very interaction, must equal the wave operator on the field. We can test that equation by differentiating the angular product $q$ of @covframe.
+=covpressureder q'=\frac{f'N'}{rN}+\frac{fN''}{rN}-\frac qr-q\frac{N'}N :: differentiate $q=fN'/(rN)$
+> =\frac{f'N'}{2rN}+\frac pr-\frac qr-q\frac{N'}N :: use half of the first term to form $p/r$
+> =-(q-s)\frac{N'}N-\frac{q-p}{r} :: $s=f'/(2r)$
+> q'= -f(\psi')^2(N'/N+1/r) :: $p=s$ and @covpotential
+The radial pressure in @covmatter gives a second expression for this derivative.
+=covforce q-1=f(\psi')^2/2-V :: radial entry
+> q'=f'(\psi')^2/2+f\psi'\psi''-V_{,\psi}\psi' :: product and chain rules
+> 0=\psi'[f\psi''+(f'/2+fN'/N+f/r)\psi'-V_{,\psi}] :: subtract @covpressureder
+> V_{,\psi}=f\psi''+(f'/2+fN'/N+f/r)\psi' :: $\psi_y y'>0$ for $0<r<\infty$
+How do we recognize the wave operator in A3307? It is the divergence of the gradient. In coordinates the divergence multiplies each vector component by the volume density, differentiates it in that coordinate, sums and divides by the density. The static radial gradient has only the component $f\psi'$.
+=covwave \sqrt{|\det g|}=\sqrt{Lr^2/f}=rh :: diagonal metric
+> h'/h=N'/N-f'/(2f) :: logarithmic derivative of $h=N/\sqrt f$
+> \Box\psi=\frac{1}{rh}\frac{d}{dr}(rh f\psi') :: radial divergence
+> =f\psi''+(f/r+fh'/h+f')\psi' :: differentiate all four factors
+> =f\psi''+(f/r+fN'/N+f'/2)\psi' :: insert the logarithmic derivative
+> =V_{,\psi} :: @covforce
+The equation holds at the regular center by continuity of the smooth fields in Cartesian coordinates. At the rim write $C=\sqrt{3(1-a)}$. All series below come from smooth functions of $z^2$, so the remainders can be differentiated using Taylor's formula.
+=covfall \psi=-Cu+O(u^2) :: expand @covpotential at $y=1$
+> =-CR^2 z^2+O(z^4) :: @covrim
+> \psi'=2CR^2 z^3+O(z^5) :: $d/dr=-z^2d/dz$
+> rhf\psi'=2CR^2+O(z^2) :: $rhf=z^{-3}(1+O(z^2))$
+> (rhf\psi')'=O(z^3) :: differentiate in $r$
+> V_{,\psi}=\Box\psi=O(z^4) :: divide by $rh$ in @covwave
+> V_{,\psi}(0)=0 :: take $z$ to zero
+> V_{,\psi\psi}(0)=\lim_{z\to0}V_{,\psi}(\psi)/\psi=0 :: numerator of order at most $z^4$ and denominator of order $z^2$
+The scalar therefore tends to zero with a vanishing mass term. The interaction has been chosen as part of the construction.
+### The quarter curve turns before one third
+We must select the extremals before measuring their lengths. Use @covaffine with equal endpoint times. A nonzero $E$ makes time strictly monotone, since $L$ is positive. This also excludes nonzero $E$ on closed components. An extra closed component adds length and is unnecessary for homology on a disk. With time constant, all terms involving time velocity drop out of the spatial equations. Conversely the conserved time equation is satisfied at zero time velocity, so each spatial geodesic lifts to an extremal.
+The turn of the quarter curve will be controlled by the increase of $f$. Put $P(y)=y^2(-9+22y-12y^2)$ for the polynomial that occurs in the derivative.
+=covmono \frac{h^3 f'}{2r}=\frac{hL'}{2r}-\frac{Lh'}r :: @covfirst
+> =h(1+H'/(2r))-rh'-Hh'/r :: expand $L$
+> \ge h-rh'-Hh'/r :: $H_y y'\ge0$
+> h-rh'=a+(1-a)y^2(3-2y)-12(1-a)y^2(1-y)^2 :: @covscalar and @covfield
+> =a+(1-a)P(y) :: expand the square
+> P'(y)=-18y+66y^2-48y^3 :: differentiate
+> =-6y(3-8y)(1-y) :: factor
+The sign is negative between zero and $3/8$ and positive between $3/8$ and one. Even at this minimum we have enough margin.
+=covmargin P(3/8)=\frac9{64}\left(-9+\frac{66}8-\frac{108}{64}\right)=-351/1024 :: substitute
+> h-rh'\ge 3/10-(7/10)351/1024=615/10240 :: @covmono
+> >1/20 :: $615>512$
+> h'/r=12(1-a)y(1-y)^3/R^2 :: $h_y$ from @covscalar times $y'/r$ from @covsmoothing
+> Hh'/r\le 12/R^2<1/20 :: $H\le1$ and $R=100$
+> h^3 f'/(2r)>0 :: @covmono and the two strict bounds
+> f(r)>f(0)=1\quad(r>0) :: integrate the positive derivative
+Let $b=|J|>0$ be the magnitude of the angular momentum of a nonradial unit-speed geodesic. Such a geodesic returning to the rim has a minimum radius. The radial equation identifies both the minimum and the direction of departure from it.
+=covorbit \dot r^2=f(1-b^2/r^2) :: @covaffine with $\kappa=1$ and $E=0$
+> r\ge b,\qquad \dot r=0\ \Longleftrightarrow\ r=b :: $f>0$
+> \Gamma^r_{\theta\theta}=-f(2r)/2=-fr :: @christoffel
+> \ddot r\big\vert_{r=b}=fb\dot\theta^2 :: @geoeq with time and radial velocities zero
+> =f(b)/b>0 :: $|\dot\theta|=b/r^2$
+Every stationary radius is therefore a strict minimum. Two minima would force an intervening maximum. We have one turn, and both halves cover the radii from $b$ to the cutoff $T$. Call the total absolute angle $\Phi_T(b)$. Since $J$ has fixed sign, there is no cancellation.
+=covangle \left|\frac{d\theta}{dr}\right|=\frac{b/r^2}{\sqrt{f(r)}\sqrt{1-b^2/r^2}} :: divide the two speeds on either open half
+> \Phi_T(b)=2\int_b^T\frac{b\,dr}{r\sqrt{r^2-b^2}\sqrt{f(r)}} :: multiply by $r/r$ and integrate
+> [DEFINED] r=b\sec\alpha,\quad 0\le\alpha\le\arccos(b/T) :: substitution
+> dr=b\sec\alpha\tan\alpha\,d\alpha,\qquad\sqrt{r^2-b^2}=b\tan\alpha :: differentiate and take the positive root
+> \Phi_T(b)=2\int_0^{\arccos(b/T)}\frac{d\alpha}{\sqrt{f(b\sec\alpha)}} :: cancel the factors of $b$, secant and tangent
+The last integral also proves convergence at the turn. By @covmargin the integrand decreases strictly with $b$ at every angle below a right angle. It is at most one. The upper limit decreases to zero as $b$ tends to $T$. For the ideal boundary take the upper limit to be $\pi/2$. For either version extend the integrand by zero beyond the upper limit. At every fixed interior angle it tends to one as $b$ tends to zero. In the ideal version it tends to zero as $b$ tends to infinity by @covrim. Dominated convergence gives continuity and the two limiting angles $\pi$ and zero.
+For each separation strictly between zero and $\pi$ we thus get just one turning radius. Starting at that turn with the chosen angular direction gives the solution by @covorbit and uniqueness for the geodesic equation. A rotation puts the endpoints at the prescribed marks. No nonradial solution winds or spans a half turn. With $J=0$ the angle stays constant away from the center and the smooth continuation across it is the opposite radius by rotational symmetry and uniqueness. Antipodes therefore use a diameter. These simple cuts have the required disk homology.
+Call the quarter radii $b_T$ and $b$ for the cutoff and ideal cases respectively. For fixed positive trial radius, raising the cutoff increases the upper limit in @covangle and hence the angle. The unique radius giving a quarter turn thus increases with the cutoff and stays below $b$. For any positive trial radius smaller than $b$ the ideal angle exceeds a quarter turn. The cutoff angle eventually does too. This proves $b_T\to b$.
+### A bound without measuring the curve
+Test $b_0=1/3$. We split the ideal angle at radius six. The inner part sees almost the central value of $h$.
+=covinner y\le r^2/R^2\le36/R^2\quad(r\le6) :: enlarge the ratio in @covscalar
+> h-a\le 3(1-a)(36/R^2)^2 :: bound $3-2y$ by three
+> =0.000027216<a/10000 :: insert $a$ and $R$
+> \frac{1}{\sqrt f}=\frac h{\sqrt L}\le\frac{(1+10^{-4})a}{\sqrt{r^2+a^2}}\quad(r\le6) :: $H\ge a^2$
+> \frac{1}{\sqrt f}\le\frac{1}{r}\le\frac16\quad(r\ge6) :: $h\le1$ and $L\ge r^2$
+The inner bound is positive. Extending its integral over the whole angle interval gives an upper estimate that we can evaluate.
+=covturn \int_0^{\pi/2}\frac{a\,d\alpha}{\sqrt{b_0^2\sec^2\alpha+a^2}}=\int_0^{\pi/2}\frac{a\cos\alpha\,d\alpha}{\sqrt{b_0^2+a^2\cos^2\alpha}} :: multiply by $\cos\alpha$ above and below
+> =\int_0^1\frac{a\,du}{\sqrt{b_0^2+a^2-a^2u^2}} :: substitute $u=\sin\alpha$
+> =\arcsin\frac{a}{\sqrt{b_0^2+a^2}} :: integrate the derivative of $\arcsin(au/\sqrt{b_0^2+a^2})$
+> =\arctan(a/b_0) :: triangle with legs $a,b_0$
+> \pi/2-\arccos(b_0/6)=\arcsin(1/18) :: width of the outer angular interval
+> \Phi_\infty(b_0)\le2(1+10^{-4})\arctan(9/10)+\tfrac13\arcsin(1/18) :: @covangle and @covinner on both halves
+We can certify the small numerical margin by elementary derivative bounds.
+=covanglecheck \tan(\pi/4-\arctan(9/10))=\frac{1-9/10}{1+9/10}=\frac1{19} :: tangent subtraction
+> \pi/2-2\arctan(9/10)=2\arctan(1/19) :: both half angles lie in the first quadrant
+> \ge\frac{2/19}{1+(1/19)^2}>1/10 :: integrate $1/(1+x^2)$ using its minimum
+> \arcsin(1/18)<2/18=1/9 :: derivative $1/\sqrt{1-x^2}<2$ on this interval
+> 2\cdot10^{-4}\arctan(9/10)+\tfrac13\arcsin(1/18)<2\cdot10^{-4}+1/27 :: $\arctan(9/10)<\pi/4<1$
+> <1/10 :: compare fractions
+> \Phi_\infty(b_0)<\pi/2 :: subtract the margin in @covturn
+> b_T\le b<1/3 :: strict decrease with turning radius
+### The sign survives removal of the cutoff
+Write $g=1/\sqrt f$. The diameter has two radial halves. The quarter path must cover the radial interval between $b_T$ and $T$ twice, with an angular displacement as well. Let $\ell_T$ denote the length before subtraction.
+=covnegative \ell_T(\pi)=2\int_0^T g(r)\,dr :: radial line element
+> \ell_T(\pi/2)=2\int_{b_T}^T\frac{r g(r)}{\sqrt{r^2-b_T^2}}\,dr :: invert the speed in @covorbit
+> \ge2\int_{b_T}^T g(r)\,dr :: the ratio multiplying $g$ is at least one
+> \ell_T(\pi)-\ell_T(\pi/2)\le2\int_0^{b_T}g(r)\,dr :: subtract
+> \le2b_T :: $g\le1$ by @covmargin
+> \le2b<2/3 :: @covanglecheck
+To prove the difference has a limit, subtract the radial part of the exact quarter integral. In the remainder use the substitution from @covangle with $b_T$.
+=covremainder \frac{r}{\sqrt{r^2-b_T^2}}-1=\frac1{\sin\alpha}-1 :: divide for $\alpha>0$ before taking the limit of the product at $\alpha=0$
+> \left(\frac1{\sin\alpha}-1\right)b_T\sec\alpha\tan\alpha=b_T\frac{1-\sin\alpha}{\cos^2\alpha} :: multiply by $dr/d\alpha$
+> =\frac{b_T}{1+\sin\alpha} :: factor the squared cosine
+> 0\le\frac{b_T g(b_T\sec\alpha)}{1+\sin\alpha}\le1/3 :: @covnegative
+The upper limit tends to $\pi/2$. Extend the remainder by zero up to that angle. At each smaller angle $b_T$ tends to $b$ and the cutoff eventually includes that angle. The constant bound in @covremainder is integrable.
+=covlimit \ell_T(\pi)-\ell_T(\pi/2)=2\int_0^{b_T}g(r)\,dr-2b_T\int_0^{\arccos(b_T/T)}\frac{g(b_T\sec\alpha)}{1+\sin\alpha}\,d\alpha :: remove the radial part
+> \longrightarrow2\int_0^b g(r)\,dr-2b\int_0^{\pi/2}\frac{g(b\sec\alpha)}{1+\sin\alpha}\,d\alpha :: continuity of the first integral and dominated convergence in the second
+Cutting the ideal quarter curve at radius $T$ gives the first line with $b$ throughout. Its limit agrees by the bound in @covremainder with $b_T$ replaced by $b$. The difference is thus independent of which of these two regulators we use. At each end the common divergence cancels by @covshift.
+=covviolation \mathcal P=\ell(\pi)-\ell(\pi/2)-\log2 :: @covthreshold in the limit
+> \le2b-\log2 :: @covnegative with the fixed ideal radius
+> <2/3-\log2 :: @covanglecheck
+> \log2=\log\frac{1+1/3}{1-1/3}=2\int_0^{1/3}\frac{dx}{1-x^2} :: logarithmic antiderivative
+> >2/3 :: integrand strictly greater than one away from zero
+> \mathcal P<0 :: compare
+Numerical integration of @covangle and @covlimit gives $b$ about $0.3000063$ radii and an excess about $-0.4852$. The analytical bound fixes the sign independently of that calculation. A measurement of this sign could exclude the joint assumptions of the theorem after @covhinge even with all six curves on one slice.
+!LEDGER|R057|The specified scalar interaction permits a negative excess with null energy. A microscopic theory realizing this disk would need separate justification.
+### What the contraction of a light sheet controls
+How could a negative answer survive the contraction of the null rays from each diagonal? Follow a smooth family of orthogonal null geodesics with affine parameter $\lambda$ and label $v$ along the diagonal. Write $k$ for the derivative of position in $\lambda$ and $J$ for its derivative in $v$. At the start $J$ is tangent to the diagonal. The two derivatives are coordinate directions on this sheet up to a caustic, where neighboring rays meet.
+=covconnecting \nabla_kJ=\nabla_J k :: commuting coordinates and symmetric connection as in @geodesicorth
+> \frac{d}{d\lambda}\langle k,J\rangle=\langle k,\nabla_J k\rangle :: geodesic equation and metric preservation
+> =\tfrac12\partial_v\langle k,k\rangle=0 :: the full family is null
+> \langle k,J\rangle=0 :: initial orthogonality
+Take a unit spatial vector $e$ initially tangent to the diagonal and parallel transport it along a ray. Complete the frame by a parallel null vector $l$ orthogonal to $e$ with $\langle k,l\rangle=-1$. For example at the initial point take a unit future normal $n$ and the spatial unit normal $m$ to the diagonal in the slice. Write $k=\omega(n+m)$ for a future ray with the appropriate sign of $m$. Then $l=(n-m)/(2\omega)$ has the required pairings. Parallel transport preserves them by @parallel and @christoffel. For past rays reverse both null directions. Only the component of $J$ along $e$ contributes to the separation.
+=covscreen J=Ae+Bk :: the coefficient of $l$ vanishes by @covconnecting
+> \langle J,J\rangle=A^2 :: $\langle e,k\rangle=\langle k,k\rangle=0$
+> g^{-1}=e\otimes e-k\otimes l-l\otimes k :: inverse of the frame pairing matrix
+> \mathrm{Ric}(k,k)=R(e,k,e,k)-R(k,k,l,k)-R(l,k,k,k) :: contract the first and third slots
+> =R(e,k,e,k) :: both antisymmetries in @covskew
+Here $R(U,V,W,Z)$ means $\langle U,\mathcal R(W,Z)V\rangle$ with the convention of @curvature. Orient $e$ so $A>0$ up to the first caustic. Dots now refer to $\lambda$.
+=covdeviation \nabla_k\nabla_kJ=\nabla_k\nabla_J k :: @covconnecting
+> =\nabla_J\nabla_k k+\mathcal R(k,J)k :: commute derivatives on the sheet
+> =A\mathcal R(k,e)k :: geodesic equation and $\mathcal R(k,k)=0$
+> \ddot A=A R(e,k,k,e) :: take the component along the parallel vector $e$
+> =-A\,\mathrm{Ric}(k,k) :: @covscreen and the last antisymmetry
+The expansion is the fractional change of the transverse length. To evaluate its initial value write $J=Ae$ on the starting diagonal. There $e$ is its unit tangent, so $\nabla_e e=0$.
+=covfocus \dot A(0)=\langle e,\nabla_J k\rangle :: @covconnecting and parallel transport along the ray
+> =A\langle e,\nabla_e k\rangle :: initial tangent
+> =-A\langle\nabla_e e,k\rangle=0 :: differentiate orthogonality along the diagonal
+> [DEFINED] \Theta=\dot A/A :: expansion
+> \dot\Theta=\ddot A/A-(\dot A/A)^2 :: quotient rule
+> =-\mathrm{Ric}(k,k)-\Theta^2\le0 :: @covdeviation and @covenergy
+> \dot A=A\Theta\le0 :: $\Theta$ starts at zero
+This is the one-transverse-direction case of the focusing equation in [^3]. Nothing in this nonincrease compares two different sheets at a prescribed spatial angle. For example our diameters meet at a right angle at the regular center. Their four radial halves are equal. The ideal bound from @covsector would require the ratio below to be at most the sine of half a right angle.
+=covmissing e^{[\ell(\pi/2)-\ell(\pi)]/2}>e^{-1/3} :: reverse the length bound of @covnegative
+> >e^{-(\log2)/2} :: @covviolation
+> =1/\sqrt2=\sin(\pi/4) :: evaluate
+!LEDGER|R058|Contraction of null representatives does not yield the factor $\sin(\pi/4)$ required for each spatial hinge. The explicit lengths violate that step.
+The loss occurs already on a static disk. Null energy tests sums of density and pressure, while the lower bound for spatial curvature used the density itself.
+## 33.7 | The weak energy question remains open
+Does nonnegative density for every observer restore the comparison for arbitrary allowed boundary times? The scalar disk fails this stronger test at its center. The smooth cap of §33.3 passes it even for moving observers. For instance at squared fractional radius $1/3$ an observer with angular frame component two measures seven times the positive density at rest, as Exercise 3 verifies. Yet the side shortcut persists on the graph.
+We can recover one part of the original proof with this condition. Wherever a maximal patch exists, its unit normal is among the observers in the test.
+=covweak [DEFINED] T(U,U)\ge0\quad\text{for every unit timelike }U :: weak energy condition
+> \rho=T(n,n)\ge0 :: take the unit normal
+> K\ge-1\quad\text{on a maximal patch} :: @covgauss
+A distance calculated on the patch can still be too short to substitute for the entropy of a side. The scalar example would need a different source of matter. The cap would need an actual violation involving the six selected extremals. The branch search in §33.5 treats only its sampled profiles.
+!LEDGER|R059|For arbitrary allowed boundary times, does weak energy alone force nonnegative excess under the leading HRT prescription?
+The comparison in @covhinge settles the case with the stated common slice, minimizing sides and compatible regulators. Extending it under weak energy alone remains open.
+## exercises | Exercises
+### 1. Endpoint calibration
+Multiply the distances incident at marks 1 and 2 of @covsquare by three and five respectively. Apply both factors to their common edge. Compute all three products and the excess.
+### 2. A tilted pair
+For $U=2,V=1$ repeat @covmean with $A=B=(2,1)$. Compare the short-interval product.
+### 3. A pressure test
+In the cap take $(r/r_0)^2=1/3$. By what factor does the density measured by an observer with angular frame component two exceed the density measured at rest?
+## solutions | Worked solutions
+### 1. Endpoint calibration
+=covexone D_{13}D_{24}=(3\cdot2)(5\cdot2)=60 :: scale the two diameters
+> D_{12}D_{34}=15\sqrt2\sqrt2=30 :: both factors on the first side
+> D_{14}D_{23}=3\sqrt2\,5\sqrt2=30 :: one factor on each side
+> \mathcal P=\log(60/60)=0 :: @covread
+### 2. A tilted pair
+=covextwo \tfrac12[(1/2)4+2]=2 :: @covmean
+> \sqrt{2\cdot1\cdot2\cdot1}=2 :: @covmerge gives the same value
+### 3. A pressure test
+=covexthree -rw'/w=\frac{2/3}{(1-1/3)^2} :: @covbump at the given radius
+> =3/2 :: simplify the fraction
+> T(U,U)/\rho=1+(3/2)\cdot 2^2 :: @covweakcap
+> =7 :: density relative to the stationary reading

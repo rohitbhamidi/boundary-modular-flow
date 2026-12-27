@@ -1,0 +1,607 @@
+# Four endpoints on a circle
+Paint the two regions of a ring on a transparent sheet and put a lamp at one point of its rim. Project the other marks onto a straight screen. The mark nearest the lamp can move a long way on the screen when we turn the sheet through a small angle. A distance on the screen is a poor measure of the separation of the painted regions.
+Four marks, unlike two, let us form a quotient of distances that remains unchanged when the projection stretches one end of the picture more than the other. This will be our measure of separation. A related coordinate describes the motion of a point along a single arc while both ends remain fixed. Before returning to the screen we shall ask what it means to draw the cylinder of Chapter 4 in the plane when lengths need not be preserved.
+## 5.1 | Angles and complex coordinates
+A small square drawn on a sheet can change size when the sheet is mapped to the plane. If its adjacent sides keep their right angle and equal lengths to first order, the image still supplies a local scale. We first determine which changes of coordinates have this property and preserve orientation.
+### Stretching a small square
+Draw a short arrow on the sheet. A rotation and a change of scale together multiply its complex displacement by one complex number. If the same number works to first order for arrows pointing in all directions at a point, dividing the image displacement by the original one should recover that number as the arrow shrinks. Use the plane coordinate $\zeta=X+\mathrm iY$ with horizontal and vertical Cartesian coordinates $X,Y$, and write the real and imaginary parts of a complex function as $F(\zeta)=U(X,Y)+\mathrm i V(X,Y)$. The complex derivative is the limit of $[F(\zeta+h)-F(\zeta)]/h$ as the displacement $h$ approaches zero from any direction. The comparison is local, so we work on an open set, one containing a small disk around each of its points. A function complex differentiable throughout such a set is called holomorphic there.
+!INPUT|A501|[^1]
+A zero derivative would send every short arrow to zero in the linear approximation. Since the directions of those images would be undefined, a further condition is needed at each point used for a coordinate change.
+!INPUT|A502|
+!Result|Complex differentiation and conformality|Under A501 the partial derivatives obey the Cauchy–Riemann equations @cr. Conversely those equations at a point of real differentiability give complex differentiability there. Under A502 the linear approximation rotates and rescales every direction by the same amounts. Such a change is called a conformal map. This tells us where the cylinder map gives regular local coordinates.
+The horizontal and vertical arrows give two ways of determining the same multiplier. With subscripts denoting partial derivatives of $F,U,V$ and $t$ tending to zero through real numbers, the vertical test divides by an extra factor of $\mathrm i$.
+=cr F'(\zeta)=\lim_{t\to0}\frac{F(\zeta+t)-F(\zeta)}t :: A501, horizontal increment
+> =U_X+\mathrm i V_X :: take real and imaginary parts
+> F'(\zeta)=\lim_{t\to0}\frac{F(\zeta+\mathrm i t)-F(\zeta)}{\mathrm i t} :: A501, vertical increment
+> =(U_Y+\mathrm i V_Y)/\mathrm i :: take partial derivatives
+> =V_Y-\mathrm i U_Y :: multiply by $-\mathrm i$
+> U_X=V_Y :: compare real parts
+> U_Y=-V_X :: compare imaginary parts
+Thus the two real components of the multiplier require equality of the two diagonal partial derivatives and opposite values for the two off-diagonal ones. Could an oblique arrow still give a different answer? Suppose there is a real linear approximation with remainder $R(h)$ satisfying $|R(h)|/|h|\to0$, as there is by real calculus if the first partial derivatives are continuous in a neighborhood. Its linear part uses just the four partial derivatives tested above. Writing $h=dX+\mathrm i\,dY$ lets us combine the two displacements before taking the limit.
+=crlinear F(\zeta+h)-F(\zeta)=(U_X+\mathrm i V_X)dX+(U_Y+\mathrm iV_Y)dY+R(h) :: real approximation
+> =(U_X+\mathrm iV_X)dX+(-V_X+\mathrm iU_X)dY+R(h) :: @cr
+> =(U_X+\mathrm iV_X)h+R(h) :: factor
+> \frac{F(\zeta+h)-F(\zeta)}h=U_X+\mathrm iV_X+R(h)/h :: divide
+> \longrightarrow U_X+\mathrm i V_X :: remainder bound
+The quotient therefore has one limit for every approach. This gives a useful way to recognize the complex derivative in formulas involving two real coordinates. Since the vertical partial derivative of a holomorphic function is $\mathrm i$ times its horizontal one, adding and subtracting the vertical derivative multiplied by $\mathrm i$ will isolate the condition and the derivative separately. Write $\partial_X,\partial_Y$ for differentiation in the indicated variables and call the following combinations the holomorphic and antiholomorphic derivative operators.
+=fiveders [DEFINED] \partial_\zeta=(\partial_X-\mathrm i\partial_Y)/2 :: first operator
+> [DEFINED] \partial_{\bar\zeta}=(\partial_X+\mathrm i\partial_Y)/2 :: second operator
+> F_Y=\mathrm iF_X :: @cr under A501
+> \partial_\zeta F=(F_X-\mathrm i^2 F_X)/2 :: substitute
+> =F_X :: $\mathrm i^2=-1$
+> \partial_{\bar\zeta}F=(F_X+\mathrm i^2 F_X)/2 :: substitute
+> =0 :: cancel
+On a holomorphic function the first operator returns its derivative and the second gives zero. The size and phase of the surviving derivative now tell us what happens to our square. At a point satisfying A502 write $F'=s_0 e^{\mathrm i\gamma}$ with $s_0>0$. The linear image of an arrow $h=\rho e^{\mathrm i\alpha}$ of length $\rho>0$ follows by multiplying the polar forms.
+=fiveangle F'h=s_0e^{\mathrm i\gamma}\rho e^{\mathrm i\alpha} :: polar forms
+> =s_0\rho e^{\mathrm i(\alpha+\gamma)} :: multiply
+> |F'h|=s_0\rho :: unit modulus of phase
+Every direction gains the same angle $\gamma$, so differences of angles are preserved, and every length gains the same factor $s_0$. In particular two equal perpendicular sides still have equal lengths and meet at a right angle to first order.
+The function $F(\zeta)=\zeta^2$ in dimensionless coordinates lets us test both the prediction at a regular point and what fails where the derivative vanishes. For a short horizontal step from $\mathrm i$, a purely imaginary derivative would give a vertical step to first order.
+=fivesquare F(\zeta+h)-F(\zeta)=(\zeta+h)^2-\zeta^2 :: substitute
+> =2\zeta h+h^2 :: expand
+> [F(\zeta+h)-F(\zeta)]/h=2\zeta+h :: divide
+> F'(\zeta)=2\zeta :: take limit
+> F'(\mathrm i)=2\mathrm i :: substitute
+> F(\mathrm i+0.01)-F(\mathrm i)=0.02\mathrm i+0.0001 :: second line
+A step of length one hundredth gives a vertical displacement of twice that length, with a horizontal error of one ten-thousandth from the linear approximation. At zero the derivative vanishes. There the rays along $1$ and $\mathrm i$ map to the rays along $1$ and $-1$, doubling the angle from $\pi/2$ to $\pi$ where A502 fails.
+### A contour and its orientation
+The derivative test used only neighboring points, yet it will allow us to recover the value of a function inside a circle from its values on the rim. The first step is to add the values along a path with each value multiplied by the corresponding complex displacement. Such an oriented path made of finitely many smooth pieces is called a contour. Its contour integral is the sum of the integrals along those pieces, and a circle on the integral sign means the path is closed. A bound on this sum will let us estimate the error in replacing a function by its linear approximation. On one piece $\zeta(t)$ for $t_0\le t\le t_1$ let $M$ bound the absolute value of $F$ and let $p$ be the length of the piece.
+=fivecontour [DEFINED] \int_\Gamma F\,d\zeta=\int_{t_0}^{t_1}F(\zeta(t))\dot\zeta(t)\,dt :: follow the path
+> \left|\int_\Gamma F\,d\zeta\right|\le\int_{t_0}^{t_1}|F(\zeta(t))||\dot\zeta(t)|\,dt :: triangle inequality on Riemann sums
+> \le M\int_{t_0}^{t_1}|\dot\zeta(t)|\,dt :: maximum bound
+> =Mp :: path length
+The integral has magnitude at most the length times the bound on the function. Reversing the traversal interchanges the time limits and changes the sign. If we divide a region into strips, each common edge should therefore be traversed in opposite directions on its two appearances so that the two contributions cancel. Taking a positive traversal to leave the region on the left achieves this.
+!INPUT|A503|
+On opposite edges of a strip, subtracting two values of a real component at the same horizontal position measures its change in the vertical direction. The fundamental theorem of calculus converts that change to an integral of a partial derivative. For this first argument we want to integrate that derivative over the strip in either order.
+!INPUT|A504|
+!Result|Boundary cancellation|For A503 and A504 the real slice identities @green give the boundary integral in terms of first derivatives. Under A501 the integral of $F\,d\zeta$ vanishes on that boundary. This will remove the outer boundary against the inner one in the Cauchy formula.
+For example take the rectangle $-1\le X\le2$, $-1\le Y\le1$ and $F(\zeta)=\bar\zeta$. Here $U=X,V=-Y$ so @cr fails. In @cint below the real integrand is zero and the imaginary coefficient is $1-(-1)=2$. The rectangle has area $3\cdot2=6$, giving integral $12\mathrm i$. The Appendix to Chapter 5 also integrates along the four straight sides. On the same rectangle replacing $\bar\zeta$ by $\zeta$ makes the coefficient $1-1=0$.
+The sign in this comparison comes from the direction of traversal. On a strip between two graphs $Y=l(X),u(X)$ for $A\le X\le B$, the lower edge runs right and the upper edge left. The vertical ends make no contribution to an integral against $dX$. An integral against $dY$ instead uses graphs $X=m(Y),n(Y)$ with $m\le n$ on $C\le Y\le D$. The right edge runs up and the left edge down, while both horizontal ends have $dY=0$.
+=green \oint U\,dX=\int_A^B U(X,l(X))\,dX+\int_B^A U(X,u(X))\,dX :: A503
+> =\int_A^B[U(X,l(X))-U(X,u(X))]\,dX :: reverse the second edge
+> =-\int_A^B\int_{l(X)}^{u(X)}U_Y\,dY\,dX :: fundamental theorem
+> =-\iint U_Y\,dX\,dY :: continuous integrand, A504
+> \oint V\,dY=\int_C^D V(n(Y),Y)\,dY+\int_D^C V(m(Y),Y)\,dY :: A503
+> =\int_C^D[V(n(Y),Y)-V(m(Y),Y)]\,dY :: reverse the second edge
+> =\int_C^D\int_{m(Y)}^{n(Y)}V_X\,dX\,dY :: fundamental theorem
+> =\iint V_X\,dX\,dY :: continuous integrand, A504
+These two components of Green’s theorem give the area integral of the negative vertical derivative for a horizontal displacement and the area integral of the positive horizontal derivative for a vertical displacement. Adding strips cancels each internal edge. At a round hole a vertical slice may consist of two intervals, so we split the strips at the leftmost and rightmost coordinates of the hole and use the bottom and top coordinates for horizontal slices. The remaining inner circle runs clockwise.
+%hole5
+Either component of the function can take the place of the real function in either identity. Multiplying the two complex factors in the contour integral produces all four combinations, which brings the two derivative comparisons in @cr into the same calculation.
+=cint \oint F\,d\zeta=\oint(U+\mathrm iV)(dX+\mathrm i\,dY) :: coordinates
+> =\oint U\,dX-\oint V\,dY+\mathrm i\oint V\,dX+\mathrm i\oint U\,dY :: expand
+> =-\iint U_Y-\oint V\,dY+\mathrm i\oint V\,dX+\mathrm i\oint U\,dY :: first identity of @green, area element suppressed
+> =-\iint U_Y-\iint V_X+\mathrm i\oint V\,dX+\mathrm i\oint U\,dY :: second identity
+> =-\iint U_Y-\iint V_X-\mathrm i\iint V_Y+\mathrm i\oint U\,dY :: first identity on V
+> =\iint[-U_Y-V_X+\mathrm i(U_X-V_Y)]\,dX\,dY :: second identity on U
+> =0 :: @cr under A501
+The two diagonal derivatives cancel in the imaginary part, and the two off-diagonal derivatives cancel in the real part. The integral therefore vanishes over the entire oriented boundary, including the boundary of any holes.
+### A proof without a continuity assumption on the derivative
+The slice argument used continuity of the first derivatives in A504. A power series would give that continuity inside its disk of convergence, but our route to a power series will itself use boundary cancellation. A triangle offers another way to get cancellation, since we can shrink it without changing its shape and use differentiability at a single limiting point.
+!Result|Triangles and primitives|Under A501 the integral round a triangle contained with its interior in the patch is zero. On every open disk contained in the patch there is a primitive, a function whose derivative is the integrand. We can therefore replace short arcs in that disk by chords.
+For the triangle with vertices $0,1,\mathrm i$ the diameter is $\sqrt2$ and the perimeter is $2+\sqrt2$. Joining the three side midpoints gives four copies at half scale. Even the inverted middle triangle has diameter $\sqrt2/2$ and perimeter $(2+\sqrt2)/2$. For the function $\zeta^2$ a primitive is $\zeta^3/3$, so the integral from zero to one along the edge is $1/3$ and the closed sum is zero.
+The integral over the original triangle is the sum of the four smaller integrals, so at least one must retain at least a quarter of the original magnitude. Let $I_0$ be the original integral, $d$ the diameter and $p$ the perimeter. Of the four oriented integrals $I_{1,j}$ choose one of largest absolute value and call it $I_1$. Repeating the choice inside the selected triangle supplies a lower bound against which to test the linear approximation.
+=fivetri I_0=\sum_{j=1}^4 I_{1,j} :: opposite internal edges cancel by A503
+> |I_0|\le\sum_{j=1}^4|I_{1,j}| :: triangle inequality
+> \le4|I_1| :: choice
+> |I_n|\ge4^{-n}|I_0| :: iterate the bound
+> d_n=2^{-n}d :: halve the diameter at each stage
+> p_n=2^{-n}p :: halve the perimeter
+At each step the product of diameter and perimeter falls by the same factor of four as the lower bound for the magnitude of the integral. A linear approximation at a point belonging to every chosen triangle will exploit this agreement of scales. Choose one point of each closed triangle. From step $n$ onward the chosen points lie within $d_n$ of one another, so both real coordinates are Cauchy sequences and the points converge. Their limit $a$ belongs to every triangle by closedness, and A501 holds there because the entire first closed triangle is in the patch.
+For every $\epsilon>0$, differentiability gives $|F(\zeta)-F(a)-F'(a)(\zeta-a)|\le\epsilon|\zeta-a|$ sufficiently near $a$. The degree-one polynomial we subtract has primitive $P(\zeta)=F(a)\zeta+F'(a)(\zeta-a)^2/2$. The chain rule makes its integral the difference of $P$ at the ends of a path, hence zero round a triangle.
+=goursat I_n=\oint_{\partial T_n}[F(\zeta)-F(a)-F'(a)(\zeta-a)]\,d\zeta :: subtract the polynomial on triangle $T_n$
+> |I_n|\le p_n\epsilon d_n :: @fivecontour for large n
+> =4^{-n}\epsilon pd :: @fivetri
+> 4^{-n}|I_0|\le4^{-n}\epsilon pd :: lower bound on the selected integral
+> |I_0|\le\epsilon pd :: cancel
+> I_0=0 :: every positive epsilon works
+Since the original integral is zero, a straight path between two vertices gives the same integral as the route along the other two edges. Inside a disk with center $c_0$ put $P(z)=\int_{[c_0,z]}F\,d\zeta$ along a straight segment. Changing the endpoint by $h$ changes this integral by just the contribution of the short joining edge, because the triangle with vertices $c_0,z,z+h$ lies in the disk by convexity. Dividing that contribution by the edge displacement gives an average close to the value at $z$.
+=fiveprimitive P(z+h)-P(z)=\int_{[z,z+h]}F\,d\zeta :: @goursat and reversal of the third edge
+> =h\int_0^1F(z+th)\,dt :: segment parameter
+> \frac{P(z+h)-P(z)}h=\int_0^1 F(z+th)\,dt :: divide by $h\ne0$
+> \frac{P(z+h)-P(z)}h-F(z)=\int_0^1[F(z+th)-F(z)]\,dt :: subtract the integral of the constant $F(z)$
+> \left|\frac{P(z+h)-P(z)}h-F(z)\right|\le\sup_{0\le t\le1}|F(z+th)-F(z)| :: unit length of parameter interval
+> \longrightarrow0 :: continuity at z follows from differentiability
+Thus $P$ has derivative $F$. By the chain rule the integral along any piece in the disk is the difference of the values of this primitive at its endpoints. In particular a short curved arc and its chord give the same integral whenever both lie in such a disk.
+### Recovering a value from a contour
+For a function holomorphic on a neighborhood of the closed disk, the integral around its circle vanishes. If we divide the function by the displacement from an interior point $a$, the quotient can be singular there. Removing a disk around $a$ leaves a region on which cancellation can compare the outer integral with a small circular integral sampling values close to $a$. Both contours must lie where the quotient is regular.
+!INPUT|A505|
+!Result|The Cauchy formula|For $F$ holomorphic on a neighborhood of a closed disk under A501 and A505, @cauchy gives $F(a)$ at any interior point from values on the positively oriented boundary A503. We use the formula to derive power series. [^1]
+For example the unit circle and $F(\zeta)=\zeta^2$ at $a=1/2$ give an integral of $2\pi\mathrm i(1/2)^2=\pi\mathrm i/2$. A constant function $1/4$ would give the same integral. A single interior reading does not determine the function.
+Remove a small disk of radius $\epsilon$ about $a$. The quotient $F(\zeta)/(\zeta-a)$ is holomorphic on a neighborhood of the remaining closed region. For this quotient the boundary cancellation in @cint needs no A504. To see it, draw rays out from $a$ to both boundaries. For a sufficiently fine angular division, each short boundary arc and its chord lie in a disk in the patch missing $a$. Such disks exist by compactness of the two circles and positive distance from $a$. Each replacement preserves the integral by @fiveprimitive.
+Take consecutive rays separated by less than $\pi$. The four chord endpoints in a sector form a quadrilateral. Every point in its convex hull has projection at least $\epsilon\cos(\Delta\theta/2)>0$ from $a$ along the bisecting ray, where $\Delta\theta$ is the sector angle. It lies inside the closed outer disk by convexity. The quotient can be used even within the removed disk as long as $a$ itself is avoided. Splitting the quadrilateral into triangles and applying @goursat gives zero integral around it. The radial edges cancel between neighboring sectors. Thus the outer integral equals the inner integral with both circles now read counterclockwise.
+Write $I$ for the fixed outer integral. On the small circle $\zeta=a+\epsilon e^{\mathrm i\theta}$ the tangent has the same size as the denominator. Their ratio therefore stays finite as the radius shrinks, leaving only the variation of $F$ on that circle to control.
+=cauchy I=\oint_{|\zeta-a|=\epsilon}\frac{F(\zeta)}{\zeta-a}\,d\zeta :: boundary cancellation
+> =\int_0^{2\pi}\frac{F(a+\epsilon e^{\mathrm i\theta})}{\epsilon e^{\mathrm i\theta}}\mathrm i\epsilon e^{\mathrm i\theta}\,d\theta :: differentiate the path
+> =\mathrm i\int_0^{2\pi}F(a+\epsilon e^{\mathrm i\theta})\,d\theta :: cancel
+> |I-2\pi\mathrm i F(a)|\le2\pi\max_{|\zeta-a|=\epsilon}|F(\zeta)-F(a)| :: @fivecontour in the parameter
+> \longrightarrow0 :: continuity at a
+> F(a)=\frac1{2\pi\mathrm i}\oint\frac{F(\zeta)}{\zeta-a}\,d\zeta :: I is independent of the removed radius
+The integral of the quotient around the outer boundary thus equals the value at the interior point multiplied by two pi times the imaginary unit. This reconstructs a value from a continuous record on the rim. How accurately could we do it with finitely many samples? For $F(\zeta)=e^\zeta$ and $a=1/2$ on the unit disk, take the sample points at angles $2\pi j/N$ for $j=0,\ldots,N-1$. The tangent of the unit circle contributes $\mathrm i$ times the point, so dividing the angular sum by $2\pi\mathrm i$ leaves a factor of the point in each summand.
+=fiveboundarycheck [DEFINED] z_j=e^{2\pi\mathrm i j/N} :: sample
+> [DEFINED] B_N=\frac1N\sum_{j=0}^{N-1}\frac{e^{z_j}z_j}{z_j-1/2} :: equal angular weights
+> \begin{array}{r|rr}N&\operatorname{Re}B_N&\text{absolute error}\\\hline8&1.655213096&0.006492\\16&1.648746429&0.00002516\\32&1.648721271&3.84\,10^{-10}\end{array} :: Appendix to Chapter 5, distance from $e^{1/2}$
+The sum can miss variation between adjacent samples. For this smooth example the absolute error drops from about six thousandths with eight points to less than four ten-billionths with thirty-two. These dimensionless errors use the distance from the exact value before rounding.
+### Power series and uniqueness
+!Result|Taylor expansion|Under A501, A503 and A505 for the closed disk of center $a$ and radius $R$, the function inside is its Taylor series @taylorc, with coefficients $c_n=F^{(n)}(a)/n!$. The bound $\lvert c_n\rvert\le M/R^n$, where $M$ is the maximum modulus on the circle, controls the truncation and allows differentiation. We use this to identify a function from its zeros. [^1]
+The same rim values give the function at every interior point. If we move the point of evaluation from the center $a$ to $a+h$, only the denominator of @cauchy changes. For a contour radius $R>0$, the complex number $z=h/(\zeta-a)$ has the same modulus $q=|h|/R<1$ all the way round. This makes a geometric sum useful for expanding the reciprocal denominator in powers of $h$. For instance at $z=1/2$ the first four terms add to $1+1/2+1/4+1/8=15/8$, leaving a difference of $1/8$ from the full value two, as given by $(1/2)^4/(1-1/2)$.
+=fivegeom \frac1{\zeta-a-h}=\frac1{\zeta-a}\frac1{1-z} :: factor denominator
+> \frac1{1-z}=\sum_{n=0}^N z^n+\frac{z^{N+1}}{1-z} :: finite identity in @geomtherm, valid for complex z
+> \frac1{\zeta-a-h}=\sum_{n=0}^N\frac{h^n}{(\zeta-a)^{n+1}}+\frac{z^{N+1}}{(\zeta-a)(1-z)} :: substitute
+> \left|\frac{z^{N+1}}{(\zeta-a)(1-z)}\right|\le\frac{q^{N+1}}{R(1-q)} :: reverse triangle inequality
+The last fraction therefore tends to zero uniformly around the circle. The integral of its product with $F$ will also tend to zero because the circumference is fixed and continuity bounds the modulus of $F$ there by a maximum $M$. Write $\Gamma$ for this counterclockwise circle and $E_N$ for the contribution of that last fraction to the contour formula. Each retained term supplies one coefficient independent of $h$.
+=taylorc [DEFINED] c_n=\frac1{2\pi\mathrm i}\oint_\Gamma\frac{F(\zeta)}{(\zeta-a)^{n+1}}\,d\zeta :: series coefficient
+> F(a+h)=\frac1{2\pi\mathrm i}\oint_\Gamma\frac{F(\zeta)}{\zeta-a-h}\,d\zeta :: @cauchy
+> =\sum_{n=0}^N c_n h^n+E_N :: @fivegeom, linearity of finite sum
+> |E_N|\le\frac{2\pi R}{2\pi}\frac{Mq^{N+1}}{R(1-q)} :: @fivecontour
+> =Mq^{N+1}/(1-q) :: cancel
+> \longrightarrow0 :: $q<1$
+> F(a+h)=\sum_{n=0}^\infty c_n h^n :: limit of partial sums
+> |c_n|\le\frac{2\pi R}{2\pi}\frac{M}{R^{n+1}} :: @fivecontour on the defining integral
+> =M/R^n :: cancel
+The bound on the error gives a power series throughout the open disk. Identifying its coefficients with derivatives of $F$ requires more than pointwise convergence, since high powers acquire large factors on differentiation. On a smaller disk of radius $0<r<R$ the coefficient bound leaves a geometric factor that can absorb those factors. Write $D^k$ for the $k$th derivative with respect to $h$, with $k\ge1$ fixed. For $|h|\le r$ and $n\ge k$ we compare successive bounds on the differentiated terms.
+=fivediff |D^k(c_n h^n)|=|c_n|n(n-1)\cdots(n-k+1)|h|^{n-k} :: polynomial derivative
+> \le |c_n|n^k r^{n-k} :: bound each factor
+> \le Mr^{-k}n^k(r/R)^n :: @taylorc
+> \frac{(n+1)^k(r/R)^{n+1}}{n^k(r/R)^n}=(1+1/n)^k r/R :: divide successive weights
+> \longrightarrow r/R :: fixed k
+The ratio of successive weights tends to the smaller radius divided by the larger one. For all sufficiently large $n$ it is therefore below $(1+r/R)/2<1$, so a geometric sum bounds the tail independently of $h$. Let $S_k$ be this uniform limit of the $k$th derivatives. It is continuous since the partial sums are continuous. Put $S_0(h)=F(a+h)$. Since we do not yet know a derivative of the limit, integrate each finite derivative sum on the segment from $h$ to $h+\delta$ in the smaller disk. The fundamental theorem gives the difference of the preceding derivative sums at the endpoints. The error in the integral is at most the segment length times the uniform error, allowing us to pass to the limit before taking a difference quotient.
+=fivediffback S_{k-1}(h+\delta)-S_{k-1}(h)=\delta\int_0^1 S_k(h+t\delta)\,dt :: segment limit
+> \frac{S_{k-1}(h+\delta)-S_{k-1}(h)}\delta\longrightarrow S_k(h) :: continuity as in @fiveprimitive
+> F^{(k)}(a)=S_k(0) :: iterate from the initial sum
+> =k!c_k :: lower powers vanish on differentiation, higher ones at zero
+All derivatives now exist inside the disk, and the derivative of order $k$ at the center is the coefficient of that order multiplied by its factorial. A function vanishing on a whole disk thus has every coefficient zero there. Even a collection of zeros approaching a single interior point can be enough. An accumulation point of zeros has a distinct zero in every neighborhood. The question is how far any conclusion drawn near that point can extend. On two disjoint disks the function could vanish on one and be constant one on the other. A set is relatively open in a domain if each of its points has a neighborhood in the domain contained in the set, and relatively closed if its complement there is relatively open. A set of zeros with both properties would allow the same separation.
+!INPUT|A506|
+!Result|Identity theorem|Under A501 and A506, zeros accumulating at an interior point force the function to vanish throughout the domain. Thus analytic continuation, extension by agreement on overlapping open patches, is unique along a fixed chain of disks. This allows comparison of formulas initially known on only part of a patch.
+For example the function $\zeta^2$ vanishes at the origin but has no other zero. The points $1/n$ approach zero and are distinct. If instead a holomorphic function on the unit disk vanishes at every $1/n$ for $n\ge2$, the origin is an interior accumulation point and the theorem applies.
+Let $a$ be an interior accumulation point of zeros. Continuity gives $F(a)=0$, and a closed disk about $a$ inside the patch gives the coefficient bounds of @taylorc. If some coefficient were nonzero, the first such coefficient $c_n$ should determine whether the function vanishes near $a$. Factoring out the power of order $n$ tests whether the higher terms could cancel it for $0<|h|<R$.
+=fiveidentity F(a+h)=h^n\left(c_n+\sum_{j>n}c_jh^{j-n}\right) :: factor @taylorc
+> \left|\sum_{j>n}c_j h^{j-n}\right|\le \frac{M}{R^n}\sum_{k\ge1}(|h|/R)^k :: coefficient bound, $k=j-n$
+> =\frac{M}{R^n}\frac{|h|/R}{1-|h|/R} :: sum geometric series
+> \longrightarrow0 :: $h\to0$
+Choose $|h|$ small enough to make this less than $|c_n|/2$. The bracket then has modulus greater than $|c_n|/2$ by the reverse triangle inequality. That would exclude all distinct nearby zeros. Thus every coefficient vanishes, and @taylorc gives a disk of zeros. The set of points with a neighborhood of zeros is relatively open by definition. If a limit point were missing from the set it would itself have distinct zeros approaching it. The argument just given includes that point, proving relative closedness. A506 forces the nonempty set to be the whole domain. The difference of two extensions has an open set of zeros on the overlap. Apply the theorem in the next disk and repeat along the chain. Below, @fiveidentity refers to the identity theorem on a connected domain proved here.
+!Result|Maximum principle|Under A501 and A506 an interior maximum of the modulus forces the function to be constant. For a bounded domain with a continuous extension to its closure the maximum is attained on the boundary. We need the bound on a disk to analyze invertible disk maps in §5.2. [^1]
+For $F(\zeta)=1+\zeta$ on $|\zeta|\le2$, the triangle inequality gives $|F|\le1+2=3$, with equality at $2$ while the center gives one. Suppose the largest modulus $M>0$ were attained at an interior point $a$. The Cauchy formula makes the value there an average around each small circle $\zeta=a+re^{\mathrm i\theta}$. If we rotate all the values by the same phase to put the central value on the positive real axis, the real part of every value on the circle is bounded above by that central value. The difference from this upper bound has an average we can compute. Write $B$ for the rotated function.
+=fivemax F(a)=\frac1{2\pi\mathrm i}\oint\frac{F(\zeta)}{\zeta-a}\,d\zeta :: @cauchy
+> =\frac1{2\pi}\int_0^{2\pi} F(a+re^{\mathrm i\theta})\,d\theta :: same cancellation as in @cauchy
+> [DEFINED] B(\zeta)=\overline{F(a)}F(\zeta)/M :: multiplier has modulus one
+> B(a)=|F(a)|^2/M :: conjugate product
+> =M :: maximum attained
+> \int_0^{2\pi}[M-\operatorname{Re}B(a+re^{\mathrm i\theta})]\,d\theta=0 :: real part of rotated average
+The integrand is nonnegative because $\operatorname{Re}B\le|B|\le M$. A positive value would by continuity give a lower bound $\delta>0$ on some arc of angular width $b>0$, contributing at least $\delta b>0$. The real part therefore equals $M$. Since $|B|^2=M^2+(\operatorname{Im}B)^2\le M^2$, the imaginary part is zero. Each sufficiently small circle has the same constant value, hence so does a disk. Apply @fiveidentity to $F-F(a)$. If $M=0$, every value already vanishes. On a bounded domain the continuous modulus attains a maximum on its compact closure. Either the maximum lies on the boundary or the function is constant, in which case continuity gives that same value on the boundary as well. We use @fivemax for this maximum principle, including its boundary conclusion.
+### An annulus and a reflected patch
+The cylinder will give us circles of different radii, with no reason to include their center. An annulus is a region between two concentric circles. A function there need not have a value at their center, so a Taylor series about that point may be unavailable. Both boundaries can still be used in the contour calculation. Take radii $0<r<R$ strictly inside the annulus of holomorphy about zero and write $\Gamma_t$ for the counterclockwise circle of radius $t$ about zero.
+!Result|Laurent expansion|For A501, A503 and A505 on that closed annular region, the function between the circles is the Laurent expansion @laurentc, a series with both positive and negative integer powers. Each coefficient can be read on any intermediate circle. This allows us to pick out single powers in contour integrals. [^2]
+The sign of the inner contribution is visible already for $F(\zeta)=2/\zeta+3+4\zeta$, with $r=1/2$, $R=2$ and $h=1$. The positive outer integral of $F(\zeta)/(\zeta-h)$ divided by $2\pi\mathrm i$ gives $3+4=7$ and the inner one gives $-2$. Their difference is nine, the required value $2+3+4$, while adding would give five. The Appendix to Chapter 5 evaluates both integrals numerically.
+For general $h$ between the two circles, remove a small disk about $h$ as well as the inner hole. The two removed boundaries are clockwise in @cint, which now applies since @fivediffback gives continuous derivatives on smaller disks. Moving the small-circle term to the other side gives the value at $h$ by @cauchy. Expanding the two remaining denominators requires two choices of geometric ratio, because $h$ is closer to the center than the outer circle but farther from it than the inner one.
+=fiveannulus 2\pi\mathrm i F(h)=\oint_{\Gamma_R}\frac{F(\zeta)}{\zeta-h}\,d\zeta-\oint_{\Gamma_r}\frac{F(\zeta)}{\zeta-h}\,d\zeta :: inner contour reversed
+> \frac1{\zeta-h}=\sum_{n\ge0}\frac{h^n}{\zeta^{n+1}}\quad(|\zeta|=R) :: @fivegeom with $a=0$
+> -\frac1{\zeta-h}=\frac1h\frac1{1-\zeta/h}\quad(|\zeta|=r) :: factor the negative sign
+> =\sum_{m\ge0}\frac{\zeta^m}{h^{m+1}} :: $r/|h|<1$
+The outer expansion has nonnegative powers of $h$, while the inner one has negative powers. Both can be integrated term by term away from the boundaries. Indeed for $r<r_0\le |h|\le R_0<R$ the outer tail after order $N$ is bounded by $(R_0/R)^{N+1}/[R(1-R_0/R)]$ by @fivegeom. For the inner tail the same finite identity with ratio $\zeta/h$ gives $(r/r_0)^{N+1}/[r_0(1-r/r_0)]$. Multiplying by the maximum of $|F|$ on the corresponding circle and its circumference bounds the integral errors by @fivecontour. Both vanish uniformly. The coefficient integrands have no singularity between the circles, so the two expansions can use a common circle to read their coefficients.
+=laurentc [DEFINED] c_n=\frac1{2\pi\mathrm i}\oint_{\Gamma_{R_*}}F(\zeta)\zeta^{-n-1}\,d\zeta :: any $r\le R_*\le R$
+> \oint_{\Gamma_R}F(\zeta)\zeta^{-n-1}\,d\zeta=\oint_{\Gamma_r}F(\zeta)\zeta^{-n-1}\,d\zeta :: @cint on the annulus, integer n
+> \frac1{2\pi\mathrm i}\oint_{\Gamma_R}\frac{F(\zeta)}{\zeta-h}\,d\zeta=\sum_{n\ge0} c_n h^n :: integrate outer expansion
+> -\frac1{2\pi\mathrm i}\oint_{\Gamma_r}\frac{F(\zeta)}{\zeta-h}\,d\zeta=\sum_{m\ge0} c_{-m-1}h^{-m-1} :: inner exponent $m=-(-m-1)-1$
+> =\sum_{n<0}c_nh^n :: put $n=-m-1$
+> F(h)=\sum_{n\in\mathbb Z}c_n h^n :: @fiveannulus
+The powers from the two boundaries combine into one series in integer powers, and the radius equality applies between any two circles in the annulus. A point where a function fails to be holomorphic but has a punctured neighborhood of holomorphy is an isolated singularity. Translate it to zero for its expansion. If at least one but only finitely many negative powers have nonzero coefficients, the singularity is a pole. One coefficient has a special role in contour integrals. It is called the residue and multiplies the power $-1$.
+!Result|Residues|For a disk under A503 and A505 with finitely many isolated singularities inside and A501 elsewhere, the outer positive contour integral is $2\pi\mathrm i$ times the sum of residues. This reduces Exercise 1 to extracting one coefficient. [^2]
+In the last example only zero is singular, with residue two and integral $4\pi\mathrm i$ around the unit circle. The tangent in the contour integral adds one to the integer multiplying the angle in each exponential, leaving just one constant term. On a positive small circle of radius $r$ about a singular point $a$, put $\zeta-a=re^{\mathrm i\theta}$ and compare zero frequency with all the others.
+=fiveresidue \oint(\zeta-a)^n\,d\zeta=\mathrm i r^{n+1}\int_0^{2\pi}e^{\mathrm i(n+1)\theta}\,d\theta :: substitute
+> \oint(\zeta-a)^{-1}\,d\zeta=2\pi\mathrm i :: constant integrand
+> \oint(\zeta-a)^n\,d\zeta=\frac{r^{n+1}}{n+1}[e^{\mathrm i(n+1)\theta}]_0^{2\pi}\quad(n\ne-1) :: integrate exponential
+> =0 :: periodicity
+Only the reciprocal power survives one turn. Choose small circles disjoint with no other singularities inside. Uniform convergence of each Laurent expansion on its circle gives an integral of $2\pi\mathrm i$ times its residue. Applying @cint to the region with those disks removed gives the outer integral minus the sum of the small integrals equal to zero. The outer integral therefore gives the sum of the residues multiplied by two pi times the imaginary unit.
+A different obstacle arises when values are available only above a straight boundary. Reflection in the real axis sends each point to its complex conjugate. If we also conjugate the value of the function, the two definitions agree on the boundary precisely where those values are real. We require this agreement continuously along the segment across which we want to extend the function.
+!INPUT|A507|
+!Result|Reflection across a straight segment|With A501 above a real segment and A507 along it, reflection by conjugation extends the function holomorphically to a patch across the segment. This Schwarz reflection is useful when values are first known on only one side of a real boundary. [^2]
+For the square function above the axis, the value at one is real and equals one. The value at $1+\mathrm i/2$ is $3/4+\mathrm i$, and the reflected point gives $3/4-\mathrm i$. A triangle through these two points and zero crosses the seam. With constant imaginary boundary values $\mathrm i$ the proposed definitions would instead differ by $2\mathrm i$ on the seam. Under A507 the values match, and conjugating the increment as well as the value tests differentiability below the axis.
+=fivereflect [DEFINED] G(\zeta)=\overline{F(\bar\zeta)}\quad(\operatorname{Im}\zeta<0) :: use F on and above the axis
+> G(x)=\overline{F(x)}\quad(x\text{ on the segment}) :: limit from below
+> =F(x) :: A507, real boundary values
+> \frac{G(\zeta+h)-G(\zeta)}h=\overline{\left(\frac{F(\bar\zeta+\bar h)-F(\bar\zeta)}{\bar h}\right)} :: conjugate numerator and denominator below
+> \longrightarrow\overline{F'(\bar\zeta)} :: A501
+The reflected function is holomorphic below the axis and the joined function is continuous across it. The difference quotient alone has yet to settle differentiability on the axis. On a small disk across the line cut any triangle along the line and translate each part a distance $\epsilon$ into its own open half-plane. Subdividing each polygon into triangles gives integral zero by @goursat. For the return to the original boundary of each part let $p$ be its perimeter and let $\omega(\epsilon)$ bound changes of the joined function at separations at most $\epsilon$ on a slightly larger closed disk in the patch. By uniform continuity this bound may be chosen to tend to zero. Translation leaves $d\zeta$ unchanged, so @fivecontour bounds the change in integral by $p\omega(\epsilon)$. Each original integral therefore vanishes as well, and the shared edges cancel. Now @fiveprimitive constructs a primitive on the disk using only continuity and the triangle identity. Its derivative is holomorphic by @fivediffback, so the joined function is holomorphic on the axis too.
+### The exponential coordinate
+On the ring a whole turn must return to the same point, while the time coordinate should distinguish successive visits to that point. Use $t_{\rm E}$ for Euclidean time, $s$ for the spatial coordinate, $v$ for wave speed and $L$ for circumference. The cylinder coordinate $W=vt_{\rm E}+\mathrm i s$ puts both contributions in length units. The periodic identification requires $W$ and $W+\mathrm iL$ to describe the same physical point.
+!INPUT|A508|[^3]
+!Result|Cylinder coordinate|Under A508 the exponential map @cylexp identifies the infinite cylinder with the punctured plane. A finite open interval of times gives an annulus. In Chapter 6 this map converts cylinder translations to plane dilations.
+%cylinder5
+Calabrese and Cardy use a logarithm to pass from a plane coordinate to a periodic coordinate. Going in the other direction suggests an exponential. Its phase should increase by one full turn when the point travels one circumference, and the comparison of short arrows requires a nonzero derivative.
+=cylexp [DEFINED] \zeta(W)=\exp(2\pi W/L) :: dimensionless exponent
+> =e^{2\pi vt_{\rm E}/L}e^{2\pi\mathrm i s/L} :: split real and imaginary parts
+> \zeta(W+\mathrm iL)=\zeta(W)e^{2\pi\mathrm i} :: add one spatial period
+> =\zeta(W) :: unit phase
+> \frac{d\zeta}{dW}=\frac{2\pi}L\zeta(W) :: chain rule
+> \ne0 :: exponential never vanishes, A508
+The exponential is periodic in the required direction and its derivative never vanishes. It remains to check that no additional points have been identified. The angle of a nonzero complex number is its argument. Choosing the representative in $[0,2\pi)$ gives a jump at the positive real axis. A change of representative adds an integer multiple of $2\pi$, which should affect the recovered position only by a whole number of turns.
+=fiveinverse |\zeta|=e^{2\pi vt_{\rm E}/L} :: unit modulus of spatial phase
+> \log|\zeta|=2\pi vt_{\rm E}/L :: positive radius
+> vt_{\rm E}=\frac L{2\pi}\log|\zeta| :: solve for axial distance
+> \arg\zeta=2\pi s/L\pmod{2\pi} :: spatial phase
+> s=\frac L{2\pi}\arg\zeta\pmod L :: solve for position
+Every nonzero point thus gives a unique Euclidean time from its radius and a unique position modulo the circumference from its angle. The jump in the inverse at the seam changes only the representative of that position. The map is conformal by A502 and @cylexp. Increasing time increases the radius, so a finite open interval of times gives an annulus. Its size depends on the time origin, but dividing the final radius by the initial one removes this dependence.
+=fiveradii R_2/R_1=e^{2\pi v t_2/L}/e^{2\pi v t_1/L} :: radii at Euclidean times $t_1<t_2$
+> =\exp[2\pi v(t_2-t_1)/L] :: subtract exponents
+> =\exp[2\pi(2)(\log2/\pi)/4] :: speed 2 m/s, duration $(\log2)/\pi$ s, circumference 4 m
+> =e^{\log2} :: cancel units and simplify
+> =2 :: inverse functions
+For the four-meter ring at two meters per second, the radius doubles in a time equal to the natural logarithm of two divided by pi, in seconds. Starting at time zero gives radii one and two. As the duration shrinks to zero their ratio tends to one, and shifting the time origin multiplies both radii by the same number. At fixed circumference the ratio determines only the product of speed and duration. A second way to check the doubling starts at radius one and uses the local rate of growth. The explicit midpoint method first takes half a step with the current slope and then uses the slope at that trial point for a full step from the original point.
+=fiveradstep [DEFINED] u=2\pi vt_{\rm E}/L :: dimensionless axial position
+> \frac{dr}{du}=r :: radial part of @cylexp, derivative of the exponential
+> [DEFINED] \delta=(\log2)/32 :: divide the interval of $u$ into 32 equal steps
+> [DEFINED] r_0=1 :: initial radius
+> [DEFINED] r_{j+1/2}=r_j+\delta r_j/2 :: trial midpoint
+> [DEFINED] r_{j+1}=r_j+\delta r_{j+1/2} :: full step
+> r_{32}\simeq1.99989334 :: repeat with $j=0,\ldots,31$
+> r_{32}-2\simeq-0.00010666 :: subtract @fiveradii
+After thirty-two steps the computed radius falls short of two by about one ten-thousandth. The deficit measures the effect of replacing the varying slope by a single midpoint value on each step.
+## 5.2 | The invariant separation
+Return to the lamp on the rim. Put it at $-1$ on the unit circle and give the screen on the vertical axis $X=0$ an upward coordinate $w$. The angle $\theta$ increases counterclockwise from the positive real axis. The tangent and cotangent of an angle are respectively its sine divided by its cosine and its cosine divided by its sine, where the denominators are nonzero. The ray from the lamp to a mark is undetermined if the mark coincides with the lamp. We place the lamp in a gap so that every endpoint gives a distinct ray and we can follow their order across the screen.
+!INPUT|A509|
+### Choosing three marks
+!Result|Projection onto a line|The Cayley map @cayley carries the open unit disk bijectively to the upper half-plane. On the rim it gives the projection height $w=\tan(\theta/2)$ except at the lamp, represented by infinity. With A509 this gives four real marks in increasing order. [^4]
+%lamp5
+Two marks at the same height on the circle can give different heights on the screen. For instance the ray through $(3/5,4/5)$ reaches the screen at height $(4/5)/(1+3/5)=1/2$, while the ray through $(-3/5,4/5)$ gives height $(4/5)/(1-3/5)=2$. In the first case the screen meets the segment from lamp to mark, and in the second the ray continues beyond the mark. A parameter $t$ running from zero at the lamp to one at the mark lets us compute either intersection by setting its horizontal coordinate to zero.
+=fivescreen [DEFINED] (X,Y)=(-1,0)+t(1+\cos\theta,\sin\theta) :: line through lamp and marked point
+> -1+t(1+\cos\theta)=0 :: intersect screen
+> t=1/(1+\cos\theta) :: exclude lamp
+> w=\frac{\sin\theta}{1+\cos\theta} :: Y at intersection
+> =\frac{2\sin(\theta/2)\cos(\theta/2)}{2\cos^2(\theta/2)} :: half angles
+> =\tan(\theta/2) :: cancel
+The screen reads the tangent of half the angle. As $\theta$ increases from $-\pi$ to $\pi$, the half-angle cosine stays positive and tends to zero at both ends, while the sine runs from $-1$ to $1$. The derivative $1/[2\cos^2(\theta/2)]$ is positive, so the height increases from $-\infty$ to $+\infty$. Both ends represent the lamp. We record that identification in the extended real line by adding a single point $\infty$ shared by the limits in both directions. A formula in the complex coordinate of the mark would let us study the interior of the disk too. The ratio of the difference and sum of $1$ and the mark has precisely the half-angle factors we want.
+=cayley [DEFINED] w(\zeta)=\mathrm i\frac{1-\zeta}{1+\zeta} :: Cayley map
+> 1-e^{\mathrm i\theta}=e^{\mathrm i\theta/2}(e^{-\mathrm i\theta/2}-e^{\mathrm i\theta/2}) :: factor midpoint phase
+> =-2\mathrm i e^{\mathrm i\theta/2}\sin(\theta/2) :: Euler formula
+> 1+e^{\mathrm i\theta}=e^{\mathrm i\theta/2}(e^{-\mathrm i\theta/2}+e^{\mathrm i\theta/2}) :: factor
+> =2e^{\mathrm i\theta/2}\cos(\theta/2) :: Euler formula
+> w(e^{\mathrm i\theta})=\mathrm i\frac{-2\mathrm i\sin(\theta/2)}{2\cos(\theta/2)} :: cancel common phase
+> =\tan(\theta/2) :: simplify
+The Cayley map thus agrees with the lamp projection on the rim. Which side of the real line receives the inside of the disk? Multiplication by the conjugate denominator makes the imaginary part of the quotient accessible, and solving the same relation for $\zeta$ gives a candidate inverse.
+=fiveupper w=\mathrm i\frac{(1-\zeta)(1+\bar\zeta)}{|1+\zeta|^2} :: multiply by conjugate denominator
+> =\frac{\mathrm i(1-|\zeta|^2)+\mathrm i(\bar\zeta-\zeta)}{|1+\zeta|^2} :: expand
+> \operatorname{Im}w=\frac{1-|\zeta|^2}{|1+\zeta|^2} :: second numerator term is real
+> >0 :: interior point
+> w(1+\zeta)=\mathrm i(1-\zeta) :: @cayley
+> (\mathrm i+w)\zeta=\mathrm i-w :: collect
+> \zeta=\frac{\mathrm i-w}{\mathrm i+w} :: upper half-plane excludes $-\mathrm i$
+Every interior point goes to a point of positive imaginary part. Conversely if $w=u+\mathrm i v_0$ with $v_0>0$, the candidate inverse lies inside the disk provided the squared magnitude of its denominator exceeds that of its numerator.
+=fivebackdisk |\mathrm i+w|^2-|\mathrm i-w|^2=u^2+(1+v_0)^2-u^2-(1-v_0)^2 :: real coordinates
+> =4v_0 :: expand squares
+> >0 :: positive imaginary part
+> |\zeta|^2<1 :: divide by the larger square in @fiveupper
+The difference is four times the imaginary part and hence positive. This puts the unique inverse image inside the disk and shows that the entire upper half-plane is covered.
+### Fractional transformations
+The map of the disk and its inverse both divide one linear expression by another. A Möbius transformation has the form $F(w)=(Aw+B)/(Cw+D)$, with fractional linear determinant $\Delta=AD-BC$. If the determinant vanished, a nonzero denominator would leave a constant quotient wherever defined. For $\Delta\ne0$ a zero denominator gives the point at infinity, and the value at infinity is the limit as $|w|\to\infty$, namely $A/C$ for $C\ne0$ and infinity otherwise. For changes of screen coordinates a further choice is whether to keep the upper half-plane on the same side. Even a sign change of the coordinate, $w\mapsto-w$, exchanges the two sides.
+!INPUT|A510|[^4]
+!Result|Fractional linear differences|A Möbius transformation with nonzero determinant has a fractional inverse and the difference formula @mobdiff for finite inputs with finite images. Real coefficients and positive determinant preserve the upper half-plane. The factors in the difference formula will cancel in the separation quotient.
+For $F(w)=3w$ the determinant in this presentation is three. The images of $1$ and $3$ differ by $3-9=-6$, three times $1-3$, and the map takes $\mathrm i$ to $3\mathrm i$. In the general case the factor changing a distance can depend on the points, so it is useful first to verify that the original marks are recoverable. Solving for the input gives a second fractional expression, whose coefficient matrix should undo the first one up to a common factor.
+=fivemobinv y(Cw+D)=Aw+B :: clear denominator of $y=F(w)$
+> (A-Cy)w=Dy-B :: collect
+> w=\frac{Dy-B}{A-Cy} :: divide for a finite inverse image
+> \begin{pmatrix}D&-B\\-C&A\end{pmatrix}\begin{pmatrix}A&B\\C&D\end{pmatrix}=\Delta\mathbf1 :: matrix multiplication
+The product of matrices is the identity multiplied by the nonzero determinant. This verifies inversion even at the pole if a pair $(u,v)$ represents $u/v$ when $v\ne0$ and $(u,0)$ with $u\ne0$ represents infinity. Indeed the pair $(Au+Bv,Cu+Dv)$ represents the transformed point, and multiplying both entries by a common nonzero scalar leaves the point unchanged. A second map $G(w)=(aw+b)/(cw+d)$ acts on this new pair. Substitution where both denominators are nonzero shows which matrix belongs on the left.
+=fivecompose G(F(w))=\frac{a(Aw+B)/(Cw+D)+b}{c(Aw+B)/(Cw+D)+d} :: apply G last
+> =\frac{a(Aw+B)+b(Cw+D)}{c(Aw+B)+d(Cw+D)} :: clear common denominator
+> =\frac{(aA+bC)w+aB+bD}{(cA+dC)w+cB+dD} :: collect
+The matrix of the map applied last goes on the left of the product. Here $G$ acts last, so its matrix multiplies the matrix of $F$ from the left. The pair description gives the same rule at poles. The effect on two finite readings follows by taking their difference over a common denominator. Products of the two coordinates in the numerator will then cancel, leaving a multiple of their difference.
+=mobdiff F(u)-F(w)=\frac{(Au+B)(Cw+D)-(Aw+B)(Cu+D)}{(Cu+D)(Cw+D)} :: common denominator
+> =\frac{ACuw+ADu+BCw+BD-ACwu-ADw-BCu-BD}{(Cu+D)(Cw+D)} :: expand
+> =\frac{AD(u-w)-BC(u-w)}{(Cu+D)(Cw+D)} :: cancel like terms
+> =\frac{\Delta(u-w)}{(Cu+D)(Cw+D)} :: factor
+> \frac{F(u)-F(w)}{u-w}=\frac{\Delta}{(Cu+D)(Cw+D)} :: divide at distinct points
+> F'(w)=\frac{\Delta}{(Cw+D)^2} :: take $u\to w$
+Thus each endpoint supplies one factor in the denominator of the distance ratio. When the endpoints coincide the two factors become identical in the derivative. The same formula also tests which side of the screen contains the image of the upper half-plane. For real coefficients the two images of a conjugate pair obey $F(\bar w)=\overline{F(w)}$ and $C\bar w+D=\overline{Cw+D}$. No real pole can occur for $\operatorname{Im}w>0$, so the difference of these images gives the imaginary part up to a constant factor.
+=fivemobupper \overline{F(w)}-F(w)=\frac{\Delta(\bar w-w)}{|Cw+D|^2} :: @mobdiff
+> -2\mathrm i\operatorname{Im}F(w)=\frac{-2\mathrm i\Delta\operatorname{Im}w}{|Cw+D|^2} :: imaginary parts
+> \operatorname{Im}F(w)=\frac{\Delta\operatorname{Im}w}{|Cw+D|^2} :: divide
+> >0 :: A510
+The sign of the imaginary part is preserved for positive determinant. The inverse matrix in @fivemobinv has the same determinant, so the image fills the upper half-plane.
+!Result|Three marked points|Under A509 and A510 there is exactly one Möbius map taking marks 1, 2 and 4 to $0,1,\infty$ respectively. The remaining coordinate gives a test for when two sets of marks are related by such a map.
+A common choice of three positions would let us compare the fourth coordinate from one picture with that from another. For $w_1<w_2<w_3<w_4$ the conditions at zero and infinity require the numerator to vanish at $w_1$ and the denominator at $w_4$. Since the determinant is nonzero neither linear expression vanishes identically. This leaves only a multiplier $k$ to be fixed by the unit reading at $w_2$.
+=threepoints F(w)=k\frac{w-w_1}{w_4-w} :: zeros of the two linear expressions
+> 1=k\frac{w_2-w_1}{w_4-w_2} :: prescribe second image
+> k=\frac{w_4-w_2}{w_2-w_1} :: positive distances, A509
+> F(w_3)=\frac{(w_3-w_1)(w_4-w_2)}{(w_4-w_3)(w_2-w_1)} :: substitute
+> =\frac{w_3-w_1}{w_2-w_1}\frac{w_4-w_2}{w_4-w_3} :: pair the common endpoints
+> >1 :: both ratios exceed one since $w_3>w_2$
+> \Delta=k w_4-kw_1 :: coefficients $k,-kw_1,-1,w_4$
+> =k(w_4-w_1) :: factor
+> >0 :: ordered points
+The remaining coordinate must exceed one because it is the product of two ratios of lengths, each greater than one. The positive determinant also shows that this choice of positions respects the required orientation. As a check, use screen coordinates $0,1,3,4$ measured in centimeters and recover the original third and fourth marks by inverting the map.
+=fivetriple k=(4-1)/(1-0) :: @threepoints
+> =3 :: divide
+> F(w)=3w/(4-w) :: insert endpoints
+> F(0)=0 :: zero numerator
+> F(1)=3/3 :: second mark
+> =1 :: divide
+> F(4)=\infty :: pole, numerator twelve
+> F(3)=9/(4-3) :: remaining coordinate
+> =9 :: denominator one
+> w=4y/(y+3) :: @fivemobinv
+> w(9)=36/12 :: recover remaining mark
+> =3 :: divide
+> w(\infty)=4 :: leading coefficients
+The third mark has coordinate nine after the change, and the inverse returns it to three and the point at infinity to four. For any other ordered target triple, first normalize the initial marks and then apply the inverse of the target normalization. Two different maps to the same triple would, after inversion and composition in normalized coordinates, give a nonidentity map fixing zero, one and infinity. Fixing zero forces $B=0$, since $D=0$ would give a pole there. Fixing infinity requires $C=0$, and fixing one then requires $A=D$. Only the identity remains, proving uniqueness.
+### Invertible conformal maps of the disk
+!Result|Schwarz lemma|If a holomorphic map of the open unit disk into itself fixes zero, it satisfies $\lvert F(\zeta)\rvert\le\lvert\zeta\rvert$. If it has a holomorphic inverse on the disk it is a rotation. This identifies what remains after we move one prescribed point to zero. [^4]
+The map $\zeta\mapsto\zeta^2$ fixes zero and shrinks the radius $1/2$ to $1/4$, while $\zeta\mapsto\mathrm i\zeta$ preserves that radius. The ratio of image radius to initial radius is the modulus of $F(\zeta)/\zeta$ away from zero. Applying the maximum principle to this quotient requires a holomorphic value at the missing point. Since $c_0=F(0)=0$ in @taylorc, every surviving power can be divided by $\zeta$.
+=fiveschwarz F(\zeta)/\zeta=\sum_{n\ge1}c_n\zeta^{n-1}\quad(\zeta\ne0) :: divide the series
+> [DEFINED] G(0)=c_1=F'(0) :: fill in the constant term after division
+The value at zero is the derivative there. With $G=F/\zeta$ elsewhere the series gives a holomorphic extension by @fivediffback. The image of the open disk need not give boundary values on the unit circle, so apply the maximum principle first on circles of radius $0<R<1$, where the modulus of $F$ is bounded by one.
+=fivediskbound |G(\zeta)|=|F(\zeta)|/R\quad(|\zeta|=R) :: divide moduli
+> \le1/R :: image inside disk
+> |G(z)|\le1/R\quad(|z|\le R) :: maximum principle @fivemax
+> |G(z)|\le1\quad(|z|<1) :: hold z fixed and let R increase to one
+> |F(z)|\le|z| :: multiply, including $F(0)=0$
+The image radius can therefore never exceed the initial one. For a holomorphically invertible self-map fixing zero, the inverse also fixes zero and satisfies the same bound at $F(z)$. This gives $|z|\le|F(z)|$, hence equality. The modulus of $G$ equals one off zero and at zero by continuity, so the maximum principle forces $G$ to be constant of modulus one. Thus $F$ is a rotation.
+!Result|Disk automorphisms|A disk automorphism, a holomorphic bijection of the open unit disk with holomorphic inverse, is a rotation after a map $B_a$ of @diskmap with $\lvert a\rvert<1$. We can use fractional transformations to compare all such disk coordinates.
+An arbitrary disk automorphism may move the center. If $a$ is the point it sends to zero, a second automorphism sending $a$ to zero would reduce the comparison to maps fixing zero. For $a=1/2$ the fractional map below moves $1/2$ to zero and zero to $-1/2$. Its denominator never vanishes inside the disk because $|\bar a\zeta|<1$. The test that all images stay inside is a comparison of the squared magnitudes of numerator and denominator.
+=diskmap [DEFINED] B_a(\zeta)=\frac{\zeta-a}{1-\bar a\zeta} :: move a to zero
+> 1-|B_a(\zeta)|^2=\frac{|1-\bar a\zeta|^2-|\zeta-a|^2}{|1-\bar a\zeta|^2} :: common denominator
+> |1-\bar a\zeta|^2=1-2\operatorname{Re}(\bar a\zeta)+|a|^2|\zeta|^2 :: multiply by conjugate
+> |\zeta-a|^2=|\zeta|^2-2\operatorname{Re}(\bar a\zeta)+|a|^2 :: multiply by conjugate
+> 1-|B_a(\zeta)|^2=\frac{1+|a|^2|\zeta|^2-|\zeta|^2-|a|^2}{|1-\bar a\zeta|^2} :: cancel mixed terms
+> =\frac{(1-|a|^2)(1-|\zeta|^2)}{|1-\bar a\zeta|^2} :: factor
+> >0 :: both points in the disk
+The difference is positive because each original point lies inside the disk. The map is therefore a holomorphic map into the disk. Whether it reaches every point there depends on whether solving for its input gives another map of the same kind.
+=fivediskinv y(1-\bar a\zeta)=\zeta-a :: $y=B_a(\zeta)$
+> y+a=(1+\bar a y)\zeta :: collect
+> \zeta=(y+a)/(1+\bar a y) :: denominator nonzero for disk points
+> =B_{-a}(y) :: @diskmap
+Changing the sign of the parameter gives the inverse. Since the negative of a point inside the disk is also inside, the inverse is holomorphic on the disk and takes its values there. Set $a=F^{-1}(0)$ and $G=F\circ B_{-a}$. Then $G(0)=F(a)=0$ and $G$ has a holomorphic inverse by composition. The Schwarz lemma makes $G$ a rotation, and composing on the right by $B_a$ gives $F=G\circ B_a$.
+### The chord quotient
+The disk automorphisms are fractional, so @mobdiff applies. Taking the modulus of a difference gives the straight distance between the two points even for marks on the rim. Write $\zeta_i=e^{\mathrm i\theta_i}$ in positive cyclic order with $\theta_i$ the endpoint angle. The chord length $\ell_{ij}$ measures the straight segment between endpoints, while the intervening arc follows the circumference. On a unit circle an arc spanning $\pi/3$ has length $\pi/3$ and its chord has length one. Removing the phase of the midpoint of the arc from the difference of two marks leaves opposite angles whose sines determine the chord.
+=fivechord \zeta_i-\zeta_j=e^{\mathrm i(\theta_i+\theta_j)/2}(e^{\mathrm i(\theta_i-\theta_j)/2}-e^{-\mathrm i(\theta_i-\theta_j)/2}) :: factor midpoint phase
+> =2\mathrm i e^{\mathrm i(\theta_i+\theta_j)/2}\sin((\theta_i-\theta_j)/2) :: Euler formula
+> [DEFINED] \ell_{ij}=|\zeta_i-\zeta_j| :: chord length
+> =2|\sin((\theta_i-\theta_j)/2)| :: take moduli
+Each chord is twice the absolute sine of half the angular difference. The chord lengths change with the disk coordinates, but @mobdiff suggests a quotient in which the scale factor at each endpoint occurs equally often above and below the fraction bar.
+!Result|Invariant cross-ratio|For A509 the dimensionless quotient @chordx lies between zero and one. It is preserved under the projection and the changes of coordinates in A510 that keep all four images finite. We use it to compare configurations without knowing their magnification. [^5]
+We choose the reciprocal of the remaining screen coordinate $F(w_3)$ in @threepoints as our convention for $x$. This fixes which pair of distances goes in the numerator. Headrick uses the same ordering of endpoints with normalized positions $0,x,1,\infty$.
+Let $d_i=|C\zeta_i+D|$ be the denominator modulus at each mark for a fractional map with pole away from all four. Write $\ell'_{ij}$ for the straight distances between images.
+=chordx [DEFINED] x=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}} :: cross-ratio convention
+> \ell'_{ij}=\frac{|\Delta|\ell_{ij}}{d_i d_j} :: modulus of @mobdiff
+> \ell'_{12}\ell'_{34}=\frac{|\Delta|^2\ell_{12}\ell_{34}}{d_1d_2d_3d_4} :: multiply numerator distances
+> \ell'_{13}\ell'_{24}=\frac{|\Delta|^2\ell_{13}\ell_{24}}{d_1d_3d_2d_4} :: multiply denominator distances
+> \frac{\ell'_{12}\ell'_{34}}{\ell'_{13}\ell'_{24}}=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}} :: cancel every endpoint factor and the two determinants
+The two determinant factors and each of the four endpoint factors cancel, so the quotient survives a change of coordinates, including the Cayley projection of @cayley. Rotating the rim first preserves distances and places the projection pole in an empty gap. On the resulting real line the order of the marks fixes each absolute value, giving a direct comparison with the unused coordinate in @threepoints.
+=fiveoneline x=\frac{(w_2-w_1)(w_4-w_3)}{(w_3-w_1)(w_4-w_2)} :: order fixes signs
+> =1/F(w_3) :: @threepoints
+> 0<x<1 :: $F(w_3)>1$
+The quotient is the reciprocal of that coordinate, so it lies strictly between zero and one. The standard locations are $0,1,1/x,\infty$. In Figure 5.3 the four rim positions are $(-3,-4)/5,(3,-4)/5,(3,4)/5,(-3,4)/5$ from the straight projection or @fiveupper. Using the radius as length unit lets us compare the quotient of the two horizontal sides and the two diagonals with the quotient from the screen alone.
+=fiverimcheck \ell_{12}=\ell_{34}=6/5 :: horizontal sides
+> \ell_{13}=\ell_{24}=\sqrt{(6/5)^2+(8/5)^2} :: diagonal distances
+> =2 :: square root
+> x=(6/5)^2/2^2 :: @chordx
+> =9/25 :: divide
+> x_{\rm screen}=\frac{(3/2)(3/2)}{(5/2)(5/2)} :: signed screen heights in Figure 5.3
+> =9/25 :: divide
+Both readings give nine twenty-fifths even though the separate distances change. Exercise 5 also gives a finite-resolution test with a ruler.
+!Result|Complementary arcs|Exchanging the pair of observed arcs with its two gaps under A509 replaces $x$ by $1-x$. This exchange is called crossing. It reverses the sign of the log odds of separation, $y_x=\log[x/(1-x)]$. This sign will identify the two sides of the comparison in Chapter 12.
+In Figure 5.3 the complementary cross-ratio is $1-9/25=16/25$. Its log odds $\log(16/9)$ are positive, while $\log(9/16)\simeq-0.575364$ for the observed pair. Exchanging the observed arcs with their gaps shifts the labels around the rim by one place and leaves the product of the two diagonal lengths unchanged. What must change is the numerator. With $D_0$ the positive denominator in @fiveoneline and $N_0$ the numerator, the difference of these two products tests the proposed complement.
+=complement D_0=w_3w_4-w_2w_3-w_1w_4+w_1w_2 :: expand
+> N_0=w_2w_4-w_2w_3-w_1w_4+w_1w_3 :: expand
+> D_0-N_0=w_3w_4-w_2w_4+w_1w_2-w_1w_3 :: subtract
+> =(w_3-w_2)(w_4-w_1) :: factor
+> 1-x=\frac{(w_3-w_2)(w_4-w_1)}{(w_3-w_1)(w_4-w_2)} :: divide by $D_0$
+> =\frac{\ell_{23}\ell_{41}}{\ell_{13}\ell_{24}} :: positive distances and @chordx for cyclically shifted labels
+> y_{1-x}=\log[(1-x)/x] :: complementary odds
+> =-y_x :: logarithm of reciprocal
+That difference is the product of the two gap chords in screen coordinates. The gap quotient is therefore one minus the observed quotient. The logarithm of the odds changes sign because the ratio inside it is inverted.
+### Opposite arcs of equal length
+!Result|Symmetric representative|Every quadruple under A509 has a representative at $-\alpha,\alpha,\pi-\alpha,\pi+\alpha$ under orientation-preserving disk automorphisms, with a unique symmetric angle $0<\alpha<\pi/2$. Thus $x$ specifies the ordered geometry up to these maps. We can calculate in this representative without a choice of screen coordinates.
+%chords5
+The two observed arcs have angular width $2\alpha$ and the two gaps have width $\pi-2\alpha$. Write $\alpha=\alpha_{\rm arc}$ when distinguishing this half-angle from other parameters. On this symmetric ring the two diagonals are diameters. The chord formula will tell us which values of the invariant ratio are possible as the common width varies.
+=symarcs \ell_{12}=2\sin\alpha :: @fivechord with width $2\alpha$
+> \ell_{34}=2\sin\alpha :: same width on opposite side
+> \ell_{23}=2\sin(\pi/2-\alpha) :: first gap
+> =2\cos\alpha :: complementary angle
+> \ell_{41}=2\cos\alpha :: gap up to $2\pi-\alpha$
+> \ell_{13}=2\sin(\pi/2) :: angular difference $\pi$
+> =2 :: sine of a right angle
+> \ell_{24}=2 :: opposite endpoints
+> x=(2\sin\alpha)^2/4 :: @chordx
+> =\sin^2\alpha :: cancel
+> 1-x=\cos^2\alpha :: unit circle identity
+The cross-ratio is the square of the sine of the half-angle. At $\alpha=\pi/6$ each observed arc spans $60^\circ$, with chord one, and the chords across the gaps have length $\sqrt3$. The cross-ratio is $1/4$ and the log odds are $-\log3\simeq-1.099$. At $\pi/4$ all four arcs have equal length and the log odds are zero since $x=1/2$. As $\alpha$ decreases to zero the observed arcs shrink and $x$ tends to zero, while as $\alpha$ increases to $\pi/2$ the gaps close and $x$ tends to one.
+The derivative $2\sin\alpha\cos\alpha$ is positive throughout this open interval. Continuity and the two endpoint limits give a unique angle for each $0<x<1$. Normalize both the given marks and these symmetric marks by @threepoints after projecting each configuration. The remaining coordinate is $1/x$ in both cases by @fiveoneline. Undoing the symmetric normalization matches all four. The real maps preserve the upper half-plane by @fivemobupper, so conjugating by the Cayley maps yields a disk automorphism. These geometric facts give no information on whether any quantum state is invariant under that transformation.
+The cancellation in @chordx depends on the form of the map, so a photograph of a ruler offers a test if each pixel coordinate is a fractional function of the ruler coordinate. A bend in the ruler or distortion by a lens could change that form. We use a straight ruler with an ideal pinhole camera and require a coordinate that actually distinguishes the marks.
+!INPUT|A511|
+A ruler mark with coordinate $t$ has a three-dimensional position whose components are affine functions of $t$. Relative to the pinhole write horizontal position $X=X_0+ut$ and depth $Z=Z_0+vt>0$. Intersect the ray with a screen at depth $d>0$. The horizontal screen coordinate is $dX/Z$ by similar triangles. A pixel offset $p$ and pixel scale $k$ then give a ratio of two affine functions.
+=fivecamera w=p+kdX/Z :: A511, horizontal pixel coordinate
+> =\frac{p(Z_0+vt)+kd(X_0+ut)}{Z_0+vt} :: insert the line coordinates
+> =\frac{(pv+kdu)t+pZ_0+kdX_0}{vt+Z_0} :: collect
+A pixel coordinate varying along the ruler therefore has the required fractional form with nonzero determinant. The argument in @chordx preserves the quotient of distances even when the image orientation reverses. If all horizontal coordinates agree, use a vertical coordinate instead.
+## 5.3 | Moving along one arc
+A mark travels between two fixed stops. On a straight ray a multiplication by a positive number moves a mark while keeping both zero and infinity fixed. If a change of coordinates sends the two stops to these positions, the multiplication will describe a motion along the original arc. The stops must be distinct and stay fixed individually, since exchanging them would reverse the direction of motion along the arc.
+!INPUT|A512|[^6]
+Call the open arc $J=(a,b)$ the test interval. Choose an angular origin for which $-\pi<a<b<\pi$, so both stops and the mark at angle $\theta$ have finite screen coordinates $w_a,w_b,w$. For the stops at $-\pi/2,\pi/2$ these coordinates are $-1,1$ by @cayley. The map $R=(w+1)/(1-w)$ sends the stops to zero and infinity and the middle mark $w=0$ to $R=1$. Doubling the ray coordinate takes that mark to $R=2$. Finding its new angle requires first solving for $w$, then inverting the tangent. Here $\arctan$ gives the inverse of the tangent between $-\pi/2$ and $\pi/2$.
+=fivemotion 2=(w+1)/(1-w) :: assign the new ray coordinate
+> 2-2w=w+1 :: multiply by $1-w$
+> 1=3w :: collect
+> w=1/3 :: divide
+> \theta=2\arctan(1/3) :: inverse of @cayley on this arc
+> \simeq0.64350\ \mathrm{rad} :: evaluate
+The moving mark therefore reaches a screen height of one third and an angle of about 0.644 radians. Halving the ray coordinate returns it to $R=1$, hence $w=0$ and $\theta=0$. It remains to decide whether other fractional motions could have a different effect on the ray.
+!Result|Motion between fixed stops|Under A510 and A512 the real fractional transformations fixing the two stops individually act as positive dilations in the ray coordinate $Y_J$ of @logit. In the interval logit $v_J$, the natural logarithm of that coordinate, they act as translations.
+For arbitrary stops put $R=(w-w_a)/(w_b-w)$. Its determinant $w_b-w_a$ is positive by the ordering of the stops, so this map is increasing from zero to infinity on the arc. Conjugating the motion by the map means applying its inverse, then the motion, then the map itself. The resulting real fractional map $(AR+B)/(CR+D)$ has positive determinant by A510. It fixes zero and infinity, which require $B=0$ and $C=0$ respectively. Since the determinant is now $AD>0$, the only remaining action is multiplication by a positive number $A/D$. Conversely every such multiplication has the required determinant and fixes both ends. Write the multiplier as $e^\lambda$ for a real translation parameter $\lambda$.
+The position assigned to a mark might still depend on where we put the lamp. In the two screen distances defining $R$ the mark appears once each, suggesting that its projection factor should cancel as in @chordx. Set $r=\theta/2$, $p=a/2$ and $q=b/2$, whose cosines are positive by the angle convention. Expanding each tangent as sine divided by cosine will separate the dependence on the moving mark from the factors at the two stops.
+=fivetandiff w-w_a=\tan r-\tan p :: @cayley
+> =\frac{\sin r\cos p-\sin p\cos r}{\cos r\cos p} :: common denominator
+> =\frac{\sin(r-p)}{\cos r\cos p} :: sine subtraction
+> w_b-w=\tan q-\tan r :: @cayley
+> =\frac{\sin q\cos r-\sin r\cos q}{\cos q\cos r} :: common denominator
+> =\frac{\sin(q-r)}{\cos q\cos r} :: sine subtraction
+> R=\frac{\sin(r-p)}{\cos r\cos p}\frac{\cos q\cos r}{\sin(q-r)} :: divide the two differences
+> =\frac{\cos q}{\cos p}\frac{\sin(r-p)}{\sin(q-r)} :: cancel $\cos r$
+The cosines of the half-angles at the two stops supply a single positive factor independent of the moving mark. Dividing $R$ by this factor commutes with multiplication by $e^\lambda$, leaving a ratio of sines which depends only on angular differences. Its natural logarithm should therefore increase by the same amount for every mark under a given motion.
+=logit [DEFINED] Y_J(\theta)=\frac{\sin((\theta-a)/2)}{\sin((b-\theta)/2)} :: ray coordinate with endpoint factor removed
+> [DEFINED] v_J(\theta)=\log Y_J(\theta) :: interval logit
+> \log(e^\lambda Y_J)=\lambda+v_J :: logarithm of a positive product
+In this logarithmic coordinate the motion is a translation by $\lambda$ with inverse translation by $-\lambda$. The parameter measures a change of logit and has no clock units. Both sine arguments lie in $(0,\pi)$ by A512. At the left endpoint the numerator tends to zero and the denominator to $\sin((b-a)/2)>0$. At the right endpoint the denominator tends to zero and the numerator to this same positive number. The logit therefore ranges from minus infinity to plus infinity.
+### Angular velocity
+A fixed change of logit can move different marks through different angles. The derivative of the logit with respect to angle tells us how much of the translation is used up by a small angular displacement. Define the midpoint $\theta_0=(a+b)/2$ and half-width $h=(b-a)/2$. Write $u=(\theta-a)/2$ and $v=(b-\theta)/2$ for the two sine arguments, with the subscript in $v_J$ distinguishing the logit from the angle $v$. Increasing the angle of the mark increases the first argument and decreases the second.
+=fivelogdiff v_J=\log\sin u-\log\sin v :: @logit
+> \frac{du}{d\theta}=1/2 :: left end fixed
+> \frac{dv}{d\theta}=-1/2 :: right end fixed
+> \frac{d}{d\theta}\log\sin u=\frac{\cos u}{2\sin u} :: chain rule
+> \frac{d}{d\theta}\log\sin v=-\frac{\cos v}{2\sin v} :: chain rule with negative slope
+> v'_J(\theta)=\tfrac12\cot u+\tfrac12\cot v :: subtract
+> =\frac{\cos u\sin v+\cos v\sin u}{2\sin u\sin v} :: common denominator
+> =\frac{\sin(u+v)}{2\sin u\sin v} :: sine addition
+> =\frac{\sin h}{2\sin u\sin v} :: $u+v=(b-a)/2$
+> >0 :: all three angles lie between zero and $\pi$
+The derivative is positive because both half-distances and their sum lie between zero and pi. Strict increase, continuity and the endpoint limits give exactly one angle for every translated logit. A smooth bijection with a smooth inverse is called a diffeomorphism, where smooth means having continuous derivatives of every order. Here the logit is smooth on the open interval and its derivative never vanishes, so the inverse has derivative equal to the reciprocal slope at the corresponding angle. Repeated differentiation of that reciprocal composed with the inverse gives each higher derivative. Hence the translations act on the arc by diffeomorphisms.
+!Result|Velocity and endpoint slopes|Under A510 and A512 the angular velocity per unit of increasing logit is $f_J$ of @intervalvel. Its continuous extension vanishes at each stop. The two slopes in order are $1,-1$ and both second derivatives from inside are $-\cot h$. Alternating signs on four successive arcs join the values and the slopes. Second derivatives can jump.
+Write $\theta(\lambda)$ for the angle of the moving mark and call its angular velocity as a function of the current angle $f_J$, the interval field. The logit increases at unit rate in $\lambda$, so differentiating the translation rule gives the reciprocal slope just found. Expressing the two sines in terms of their sum and difference will measure position from the midpoint.
+=intervalvel v_J(\theta(\lambda))=v_J(\theta(0))+\lambda :: @logit
+> v'_J(\theta)\frac{d\theta}{d\lambda}=1 :: chain rule
+> [DEFINED] f_J(\theta)=\frac{d\theta}{d\lambda} :: velocity in radians per unit logit
+> =\frac1{v'_J(\theta)} :: divide by the positive slope
+> =\frac{2\sin u\sin v}{\sin h} :: @fivelogdiff
+> =\frac{\cos(u-v)-\cos(u+v)}{\sin h} :: product of sines
+> u-v=\theta-(a+b)/2 :: subtract the two half-angles
+> =\theta-\theta_0 :: midpoint
+> f_J(\theta)=\frac{\cos(\theta-\theta_0)-\cos h}{\sin h} :: insert both arguments
+The velocity is largest at the middle because the cosine there reaches one. On a semicircle this gives one radian per unit logit, and a uniform motion at that speed would be faster than the interval field everywhere else on the open arc. Exercise 3 compares the finite motions. For an arc of arbitrary width, the maximum speed depends only on the half-width. Expressing the numerator and denominator in half-angles displays the dependence for narrow arcs.
+=fivemiddle f_J(\theta_0)=\frac{1-\cos h}{\sin h} :: cosine at zero
+> =\frac{2\sin^2(h/2)}{\sin h} :: cosine double angle
+> =\frac{2\sin^2(h/2)}{2\sin(h/2)\cos(h/2)} :: sine double angle
+> =\tan(h/2) :: cancel the common positive factor
+The maximum is the tangent of one quarter of the full angular width. For a narrow interval the angle itself is a first estimate for the tangent. For an error estimate write $t=h/2$ and suppose $0<t\le\pi/4$. The derivative of $\tan r-r$ is $\tan^2 r$ by the quotient rule. On $[0,t]$ the sine is at most $r$ and the cosine is at least $1/\sqrt2$, so integrating the derivative bounds the departure from linear growth.
+=fivenarrow \tan t-t=\int_0^t\tan^2r\,dr :: integrate the nonnegative derivative
+> 0\le\tan t-t\le\int_0^t 2r^2\,dr :: apply the two bounds
+> =2t^3/3 :: power rule
+> =h^3/12 :: substitute $t=h/2$
+Up to a semicircle the linear estimate thus underestimates the speed by at most the cube of the half-width divided by twelve. Near a fixed stop the velocity must vanish, but joining motions on adjacent arcs will also require its slope. The angle measured from the midpoint is $-h$ at the left stop and $h$ at the right. The cosine expression in @intervalvel and its derivatives extend continuously to both values.
+=intervalends f_J(a)=\frac{\cos(-h)-\cos h}{\sin h} :: left limit
+> =0 :: cosine is even
+> f_J(b)=\frac{\cos h-\cos h}{\sin h} :: right limit
+> =0 :: cancel
+> f'_J(\theta)=-\frac{\sin(\theta-\theta_0)}{\sin h} :: differentiate
+> f'_J(a)=-\frac{\sin(-h)}{\sin h} :: substitute left endpoint
+> =1 :: sine is odd
+> f'_J(b)=-\frac{\sin h}{\sin h} :: substitute right endpoint
+> =-1 :: cancel
+> f''_J(\theta)=-\frac{\cos(\theta-\theta_0)}{\sin h} :: differentiate once more
+> f''_J(a)=-\frac{\cos(-h)}{\sin h} :: substitute left endpoint
+> =-\cot h :: cosine is even
+> f''_J(b)=-\frac{\cos h}{\sin h} :: substitute right endpoint
+> =-\cot h :: definition of cotangent
+Both endpoint values are zero, with unit positive slope on the left and unit negative slope on the right. The second derivative at either end is minus the cotangent of the half-width. Near the left stop a mark at angular distance $d$ should therefore have speed close to $d$. For $0<d<2h$ the second derivative has magnitude at most $1/\sin h$ throughout the displacement. Integrating twice bounds the error in the speed.
+=fivenear f_J(a+d)-d=\int_0^d(f'_J(a+t)-1)\,dt :: integrate and use $f_J(a)=0$
+> =\int_0^d\int_0^t f''_J(a+r)\,dr\,dt :: use $f'_J(a)=1$
+> |f_J(a+d)-d|\le\int_0^d\frac{t}{\sin h}\,dt :: triangle inequality and the derivative bound
+> =\frac{d^2}{2\sin h} :: integrate
+The error is at most quadratic in the distance for a fixed half-width. On a semicircle at $d=0.01$ rad the speed is $\sin(0.01)\simeq0.00999983$, differing from the distance by about $1.67\times10^{-7}$, below the bound $0.00005$. The coefficient in the bound grows without limit when $h$ approaches zero or $\pi$.
+### Joining successive arcs
+At a shared stop the arriving slope of an interval field is minus one and the departing slope of the next is plus one. Reversing the motion on every second arc should match these slopes. Give four successive interval fields signs $+,-,+,-$, multiplying both the field and its derivatives by the chosen sign. For four equal arcs, $h=\pi/4$ on each. The table lists the signed values at the left and right ends of each arc. The last column gives the jump in the second derivative at the right end, defined as the following arc’s left value minus this arc’s right value.
+=fivejoin \begin{array}{ccccr}\text{arc}& f & f' & f'' & \text{jump}\\1&(0,0)&(1,-1)&(-1,-1)&2\\2&(0,0)&(-1,1)&(1,1)&-2\\3&(0,0)&(1,-1)&(-1,-1)&2\\4&(0,0)&(-1,1)&(1,1)&-2\end{array} :: @intervalends with $\cot(\pi/4)=1$
+The arriving and departing slopes are both minus one at the first and third joins and both plus one at the other two. The second derivative instead jumps by two at the first and third and by minus two at the others, including the seam between arcs four and one. Different arc widths preserve the slope matches because neither slope in @intervalends depends on $h$. The common endpoint value and the matching first derivatives therefore survive changes in the separation of the arcs.
+## exercises | Exercises
+### 1. A contour around a pole
+Find the integral of $e^\zeta/\zeta^3$ round a counterclockwise circle of radius two centered at zero. Give the corresponding answer for a circle of radius one centered at three.
+### 2. A screen measurement
+On a straight screen four marks lie at $0,1,3,4$ cm. Compute the cross-ratio, the standardized third coordinate and the log odds. Verify the complement using the other pair of gaps.
+### 3. Timing a moving mark
+On $J=(0,\pi)$ start at the midpoint and advance the logit by $\log3$. Find the new angle and the ratio of the final speed to the initial speed. Check the angle by stepping only the velocity from @intervalvel with the explicit midpoint method and $10,20,40,80$ steps.
+### 4. Joining four fields
+Take the symmetric arcs at $\alpha=\pi/6$. Put a plus sign on the first observed arc and a minus sign on the following gap. At their shared stop subtract the left second derivative from the right second derivative. What happens to this jump when all four arcs have the same length?
+### 5. A photographed ruler
+Photograph a ruler at an angle under A511. Read the pixel positions of the marks at $0,1,3,4$ cm along a varying image coordinate. Calculate the cross-ratio by @chordx and compare it with Exercise 2. What might cause a difference?
+## solutions | Worked solutions
+<details><summary>1. A contour around a pole</summary>
+On the circle of radius two the exponential series converges. To integrate, isolate the coefficient of $\zeta^{-1}$.
+=fivesolpole e^\zeta=\sum_{k\ge0}\frac{\zeta^k}{k!} :: exponential series
+> \frac{e^\zeta}{\zeta^3}=\sum_{k\ge0}\frac{\zeta^{k-3}}{k!} :: shift powers
+> k-3=-1 :: required exponent
+> k=2 :: add three
+> c_{-1}=1/2! :: coefficient at this index
+> =1/2 :: factorial
+> \oint\frac{e^\zeta}{\zeta^3}\,d\zeta=2\pi\mathrm i(1/2) :: enclosed pole, positive orientation
+> =\pi\mathrm i :: cancel
+The absolute error from the sum over 16 equally spaced angular samples with the tangent factor $\mathrm i\zeta$ and step $2\pi/16$ is about $6.43\times10^{-11}$. On or inside the second circle the distance from zero is at least $3-1=2$ by the triangle inequality. There are no singularities in the disk. The integral there is zero by @cint for a holomorphic function without a hole.
+</details>
+<details><summary>2. A screen measurement</summary>
+The common unit of length cancels. Work in centimeters.
+=fivesolscreen N_0=(1-0)(4-3) :: numerator in @fiveoneline
+> =1 :: multiply
+> D_0=(3-0)(4-1) :: denominator
+> =9 :: multiply
+> x=1/9 :: divide
+> 1/x=9 :: standardized third coordinate by @threepoints
+> D_0-N_0=(3-1)(4-0) :: @complement
+> =8 :: multiply
+> 1-x=8/9 :: divide by $D_0$
+> y_x=\log[(1/9)/(8/9)] :: log odds
+> =\log(1/8) :: cancel
+> =-\log8 :: reciprocal
+> \simeq-2.079 :: evaluate
+</details>
+<details><summary>3. Timing a moving mark</summary>
+In this exercise the coordinate origin is at the left stop. We can use @logit even though the right stop now has angle $\pi$ because its two angular differences do not depend on the choice of origin.
+=fivesolmotion Y_J(\theta)=\frac{\sin(\theta/2)}{\sin(\pi/2-\theta/2)} :: @logit
+> =\frac{\sin(\theta/2)}{\cos(\theta/2)} :: complementary angle
+> =\tan(\theta/2) :: definition
+> Y_J(\pi/2)=\tan(\pi/4) :: initial mark
+> =1 :: equal sine and cosine
+> Y_J(\theta_{\rm end})=e^{\log3}\cdot1 :: advance the logit
+> =3 :: inverse functions
+> \theta_{\rm end}/2=\arctan3 :: the half-angle lies in $(0,\pi/2)$
+> \theta_{\rm end}=2\arctan3 :: double
+> \simeq2.498092\ \mathrm{rad} :: evaluate
+For this semicircle $h=\theta_0=\pi/2$.
+=fivesolspeed f_J(\theta)=\frac{\cos(\theta-\pi/2)-\cos(\pi/2)}{\sin(\pi/2)} :: @intervalvel
+> =\cos(\theta-\pi/2) :: evaluate the two constants
+> =\sin\theta :: shifted cosine
+> f_J(\pi/2)=1 :: initial speed
+> f_J(\theta_{\rm end})=2\sin r\cos r :: double angle with $r=\theta_{\rm end}/2$
+> =\frac{2\sin r\cos r}{\sin^2r+\cos^2r} :: insert a denominator of one
+> =\frac{2\tan r}{\tan^2r+1} :: divide both parts by $\cos^2r$
+> =\frac{2(3)}{3^2+1} :: @fivesolmotion
+> =3/5 :: reduce
+> \frac{f_J(\theta_{\rm end})}{f_J(\pi/2)}=3/5 :: divide by the initial speed
+For the independent calculation use the specified duration and the local speed $\sin\theta$. At each of $N$ steps use the trial midpoint for a single full step. No ray coordinate or logit update enters this calculation.
+=fiveadvance [DEFINED] \delta=(\log3)/N :: step size
+> [DEFINED] t_0=\pi/2 :: initial angle in radians
+> [DEFINED] t_{j+1/2}=t_j+\tfrac12\delta\sin t_j :: trial midpoint
+> [DEFINED] t_{j+1}=t_j+\delta\sin t_{j+1/2} :: full step
+> [DEFINED] \epsilon_N=t_N-\theta_{\rm end} :: compare only after the last step
+=fivemidtable \begin{array}{rcc} N &t_N\ (\mathrm{rad})&\epsilon_N\ (\mathrm{rad})\\10&2.497970&-1.214\times10^{-4}\\20&2.498061&-3.010\times10^{-5}\\40&2.498084&-7.484\times10^{-6}\\80&2.498090&-1.866\times10^{-6}\end{array} :: @fiveadvance with errors computed before rounding
+The deficit decreases by about a factor of four each time the step is halved here. This tests the sign and scale of the velocity over a finite motion for the chosen arc. It makes no measurement of elapsed laboratory time.
+</details>
+<details><summary>4. Joining four fields</summary>
+The half-widths of the observed arc and the next gap are $\alpha$ and $\pi/2-\alpha$. Denote the signed second derivatives immediately before and after the stop by $L$ and $R$. Use radians throughout.
+=arcjump L=-\cot\alpha :: @intervalends for the positive field
+> R=-[-\cot(\pi/2-\alpha)] :: next field carries a minus sign
+> =\cot(\pi/2-\alpha) :: cancel two signs
+> =\tan\alpha :: complementary angle
+> R-L=\tan\alpha-(-\cot\alpha) :: subtract left from right
+> =\tan\alpha+\cot\alpha :: remove parentheses
+> =\frac{\sin\alpha}{\cos\alpha}+\frac{\cos\alpha}{\sin\alpha} :: definitions
+> =\frac{\sin^2\alpha+\cos^2\alpha}{\sin\alpha\cos\alpha} :: common denominator
+> =\frac1{\sin\alpha\cos\alpha} :: unit circle identity
+> (R-L)_{\pi/6}=\frac1{(1/2)(\sqrt3/2)} :: substitute
+> =4/\sqrt3 :: simplify
+> (R-L)_{\pi/4}=\frac1{(1/\sqrt2)(1/\sqrt2)} :: equal arcs
+> =2 :: simplify
+The jump has units of inverse radians per unit logit. At equal widths the signed second derivatives have opposite signs. The slope still joins as in @fivejoin.
+</details>
+<details><summary>5. A photographed ruler</summary>
+Here is a simulated photograph for comparison. Use @fivecamera with pixel coordinate $w=(100+150t)/(1+0.1t)$, where $t$ is measured in centimeters. The depth factor increases across the ruler, giving fewer pixels per centimeter at the far end.
+=fivephoto w(0)=100 :: first mark
+> w(1)=250/1.1 :: second mark
+> \simeq227.273 :: divide
+> w(3)=550/1.3 :: third mark
+> \simeq423.077 :: divide
+> w(4)=700/1.4 :: fourth mark
+> =500 :: divide
+The exact ratio is $1/9$ by @fivecamera and @chordx. Reading only the nearest pixels gives $100,227,423,500$.
+=fivepixels x_{\rm pix}=\frac{(227-100)(500-423)}{(423-100)(500-227)} :: @fiveoneline with pixel distances
+> =\frac{127\cdot77}{323\cdot273} :: subtract
+> \simeq0.11089942 :: evaluate
+> x_{\rm pix}-1/9\simeq-0.00021169 :: compare with @fivesolscreen
+Rounding alone produces this discrepancy. In a real photograph it also matters where the center of a thick tick is taken. A curved ruler or lens distortion can violate A511. A matching ratio does not identify a unique camera position.
+</details>

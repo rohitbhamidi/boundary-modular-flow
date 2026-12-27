@@ -1,0 +1,11 @@
+24-sum|reference sum|A(Y)=PY+YQ|24.1|The operator multiplying a cell by the sum of the two reference weights in the chosen bases.||
+24-clipped|smaller cost|C_{\min}|24.1|Mean of the cheaper of the two negative log weights, taken with the probabilities of the normalized preparation.||
+24-common|common cutoff|\epsilon|24.1|The same positive number added inside the state and reference logarithms before subtraction.||
+24-match|matched compression|J^*AJ|24.1|Restriction of the reference sum as a quadratic form to the paired singular vectors of the amplitude matrix.||
+24-circular|circular Gaussian|g|24.2|Complex random variable with rotationally invariant density proportional to the exponential of minus its squared magnitude, normalized here to unit mean intensity.||
+24-raw|raw amplitude|M_{ij}=\sqrt{F_{ij}}g_{ij}|24.2|A cell of the random preparation before the norm of the whole table has been divided out.||
+24-var|variance table|F|24.2|Probabilities fixing the mean intensity of each cell before normalization.||
+24-adjust|adjusted mean|\mathbb E_N Z|24.3|Mean giving each preparation weight proportional to its raw squared norm.||
+24-rad|radiation dimension|k|24.4|Number of orthogonal labels on the observed side of the conditional pure state.||
+24-page|Page curve|k\mapsto\mathbb E[S\mid\mathsf H]|24.4|Mean radiation entropy as the number of available radiation labels changes at fixed Hamiltonian and temperature.||
+24-clip|clipped cost|B_k(q)|24.4|Average energy surprisal with each individual value capped by the logarithm of the radiation dimension.||

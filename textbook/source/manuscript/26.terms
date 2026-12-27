@@ -1,0 +1,17 @@
+26-lift|lifted arc|[a,a+l]|26.1|Interval on the line selected before reducing angles modulo a full turn. Its endpoints retain their order and their separation.|l|lifted arcs
+26-heavy|scalar primary|h=\bar h=c(1+u)/24|26.1|A simultaneous energy eigenvector of equal weights killed by every positive mode on each ray. At fixed parameter its weights grow with the charge.|h|scalar primaries
+26-chart|line equilibrium relation|\beta=2\pi/k|26.1|Time translation on the line corresponds to a vacuum modular dilation after the exponential change of coordinates. This fixes the inverse temperature on the line.|β|
+26-thermal|lifted length function|S_u(t)=2\sinh(kt/2)/k|26.1|Positive function for the chosen separation on the exponential lift. The continuation to a negative parameter uses a sine.|S|
+26-area|profile|F_{u,l}(t)=S_u(t)S_u(l-t)/S_u(l)|26.1|Positive speed on one arc after removal of the common modular factor. The signed smearing function changes sign on the other arc.|F|profiles
+26-mean|mean spatial cost difference|m=\frac c3\log[S_u(L)/S_u(B_*)]|26.1|Mean in nats of the negative spatial logarithm in the primary state. Common endpoint subtractions cancel.|m|mean difference
+26-peak|first harmonic|n=1|26.2|Contribution from the two rays at the first positive Fourier index. It is strictly positive at all proper arc lengths for the primary with positive weight.||first harmonics
+26-jump|upward jump|J=k[\coth(kL/2)+\coth(kB_*/2)]|26.2|Increase of the second derivative of the signed profile at the cut from the first to the second arc.|J|
+26-width|width|s^2=\lVert(D-m)\psi\rVert^2|26.2|Standard deviation of a spatial cost reading, in nats. The variance in the equation is its square.|s|
+26-norm|normal comparison|H(m,s)=s\phi(m/s)+m\Phi(m/s)|26.3|Expected positive part of a normal variable with the indicated mean and standard deviation. At the semicircle its value is proportional to the width.|H|
+26-copy|auxiliary charge|d=c/\lfloor c\rfloor|26.3|Charge of each highest-weight module used for the independent sum representation of the centered stress. The modules serve only to calculate the distribution.|d|auxiliary charges
+26-trig|sine profile|S_u(t)=2\sin(\sqrt{-u}\,t/2)/\sqrt{-u}|26.4|Local comparison formed from the continued length function for a fixed parameter between minus one and zero.|u|sine charts
+26-var|first variation|\dot{\mathcal G}=\partial_\lambda\mathcal G(0)|26.5|Linear response of the prescribed difference of lifted lengths. The boundary points and reference states are held fixed.||
+26-metric|determinant-one quadric|\det X=1|26.5|Surface of real two-by-two matrices on which the quadratic form minus the determinant of the differential induces the spacetime metric.|X|
+26-geodesic|spacelike branch|2\cosh d=\operatorname{tr}(X_1^{-1}X_2)|26.5|Chosen geodesic with positive squared speed connecting two endpoints on the selected lift. Its length varies continuously near the background.|d|
+26-contract|projected contraction|T_i=\lVert C_i\rVert_2^2|26.6|Fourth-order quantity formed by projecting before taking the reduced density, removing the corresponding reference quarter powers and taking the squared second norm. The projected vector retains its original norm.|T|projected contractions
+26-extra|additional input|\max_i T_i\le C(2+c)^d|26.6|Polynomial upper bound required for this sufficient criterion. Its constants have to be uniform over the range where the logarithmic error is claimed.||

@@ -1,0 +1,26 @@
+17-cell|cell|-|17.1|The four faces with their given pairings of edge labels. Repetition joins the remaining matching ends before the final trace.||cells,torus cell
+17-realbox|direct real box|s_j=1/4-r_j>0|17.1|Real tilts with all four complements sufficiently small for the direct construction of the rows.||direct box
+17-exchanged|exchanged real box|r_j>0|17.1|Real tilts all sufficiently small for the direct construction after the detectors have moved to the gaps.||exchanged box
+17-tube|open tube|0<\operatorname{Re}r_j<1/4|17.1|The product of four open strips for the four complex tilts.||tube
+17-realign|realignment|\operatorname{mat}(Z):\overline{\mathcal H_C}\to\mathcal H_A|17.1|Writing a tensor on two Hilbert spaces as a Hilbert–Schmidt matrix with input in the conjugate second space.||realign,realigned
+17-direct|direct operator|R_{\mathbf r}=\operatorname{mat}(Z_{12})\operatorname{mat}(Z_{34}^*)^*|17.1|Joining two realigned rows along their common input labels leaves this operator on the other detector space.|R|direct return
+17-midline|midline|-|17.1|The horizontal circle through the centers of the two faces of one row. It is fixed by the reflection.||midlines,horizontal midline
+17-twist|twist|-|17.1|A relative angular shift of the two labels being joined. It vanishes at the flat cuts with the common origin.||angular translation
+17-monodromy|monodromy|G(\xi)=\xi/(1+\kappa\xi)|17.1|Change in the developed coordinate after analytic continuation around one vertex. Here the change is Möbius with derivative one.||return map
+17-reciprocal|reciprocal translation|1/G(\xi)=1/\xi+\kappa|17.1|The constant added to the reciprocal of the developed coordinate on returning to the starting sector.|κ|translation of its reciprocal
+17-developed|developed coordinate|\xi|17.1|A coordinate obtained by expressing successive sectors in the initial plane using their analytic changes across open edges.|ξ|developed chart
+17-vertex|junction|-|17.1|The common point of the four right angles of the faces.||vertex,junctions
+17-jet|seam tangent|-|17.1|For the seam this is the velocity in a common signed label, including speed and direction. Matching first jets means agreement of both value and velocity.||first derivatives,first jets
+17-heat|radial heat propagation|H=e^{-\pi z L}|17.1|Propagation between the two midlines after cutting in the direct real box. Its time is half the time of a complete cell.|H|radial heat operator
+17-scalar|scalar per cell|\beta(\mathbf r)=F(\mathbf r)/Z(z)|17.1|The multiplier accompanying the shifted thermal trace. At a zero of the denominator take the holomorphic extension of §17.3.|β|shifted multiplier,normalization for every detector label
+17-degree|degree|p=1,2,\ldots|17.2|How many times the cell is traversed before closing the trace.|p|number of returns,number of cells
+17-transpose|linear transpose|(AB)^{\rm t}=B^{\rm t}A^{\rm t}|17.2|The linear passage to the opposite algebra, reversing the order of multiplication. It preserves adjoints and the density trace.||transpose,transposition
+17-newrows|exchanged rows|C_1=(Y_4^\sharp Y_1)^{\rm t},\quad C_2=(Y_3^*Y(\bar r_2))^{\rm t}|17.2|The two vectors for the detectors on the old gaps, before realignment.||new rows
+17-transverse|transverse operator|R_{\mathbf r}^{\rm v}=\operatorname{mat}'(C_1)\operatorname{mat}'(C_2)^*|17.2|The operator left after connecting the exchanged rows along the new input labels.||transverse return
+17-exchange|exchanged period|z'=1/z|17.2|The new positive vertical parameter after taking the old vertical cycle as horizontal and the old negative horizontal cycle as vertical.||exchanged parameter,new period
+17-origin|origin|-|17.2|The reference point for measuring a label. Multiplying a ratio by a positive constant adds a constant to its logarithm.||origins
+17-meromorphic|meromorphic|-|17.3|Locally a quotient of two holomorphic functions with the denominator not identically zero.||meromorphic quotient
+17-multiplicity|vacuum multiplicity|g_0=\#\{j:d_j=0\}|17.3|The number of independent states at zero unshifted energy. Here it is one.|g₀|number of zero-energy states
+17-unshifted|unshifted trace|B(w)=\Tr e^{-2\pi w L}|17.3|The thermal sum with the vacuum energy set to zero.|B|unshifted thermal trace
+17-removable|removable singularity|-|17.3|A point where the original expression is undefined but agrees with a holomorphic function on the regular part of a neighborhood.||removable zeros,filled quotient
+17-rim|rim|-|17.3|The boundary circle of one of the parallel complex disks chosen to avoid every zero of the denominator on the circle itself.||rims

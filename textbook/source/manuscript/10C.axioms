@@ -1,0 +1,33 @@
+A202
+A506
+A907
+A908
+A920
+A924
+A926
+A928
+A941
+A1002
+A1004
+A1005
+A1007
+A1008
+A1009
+A1010
+A1013
+A1022
+A1040|Detector model|Faithful finite preparation|Let the preparation have an invertible positive density matrix of trace one. Use the space of square matrices with the trace inner product and all left multiplications as detector operations.|A pair of levels occupied with probabilities four fifths and one fifth.|A level of probability zero gives a matrix column that cannot be produced by acting on the square root of the density.
+A1041|Mathematical hypothesis|Cyclic separating input|Let a von Neumann algebra act on a complex Hilbert space with a cyclic separating unit vector. Use the inner product of A907.|The finite faithful preparation in A1040. The two powers of its density in the construction have different roles.|Without separation the input to the reversal can have two different outputs. Without cyclicity its domain need not be dense.
+A1042|Convention|Adjoint of an antilinear operation|For a densely defined conjugate linear map $T$, take $v$ in the adjoint domain precisely when some $w$ satisfies $\langle v,Tu\rangle=\langle u,w\rangle$ for every domain vector $u$. Write $T^*v=w$.|Complex conjugation of a single amplitude is its own adjoint by this convention.|The linear adjoint convention would give the wrong response to multiplication of the input by the imaginary unit.
+A1043|Parameter restriction|Resolvent phase|Take a real angle $\theta$ strictly between $-\pi$ and $\pi$ and $\lambda=e^{\mathrm i\theta}$.|At zero angle the spectral denominator is the positive reading plus one.|At either excluded end a spectral value one makes the denominator vanish. The cyclic vector supplies that value.
+A1044|Convention|Modular time|Use $K=\log\nabla$ and $e^{\mathrm i tK}$ with real dimensionless parameter $t$. Spectral multipliers are taken on their full square integrability domains.|The ratio four of two weights gives a phase angle $t\log4$ in radians.|Changing the sign of the generator while leaving the direction of the time axis unchanged reverses the geometric motion.
+A1045|Choice of approximation|Gaussian average|For each positive integer $n$ use the real time weight $\sqrt{n/\pi}\,e^{-nt^2}$ and use the complex translate of this function for displaced time.|The finite detector of A1040 admits this average at each width.|A general bounded operation acting on the cyclic vector need not permit the full imaginary step without averaging.
+A1046|Proved in Chapter 10D|Geometric modular action|In §10.3 assume for one vacuum diamond the motion established by Brunetti, Guido and Longo (1993), Theorem 2.3(ii), with the conformal and parity assumptions stated in §10.3. Each oriented logit decreases by $2\pi t$ under modular time $t$, with lifts continuous from the identity. Chapter 10D proves this motion for the cylinder net on a separable space without assuming parity.|On a semicircle the tangent of half the first ray angle is multiplied by $e^{-2\pi t}$.|Preservation of the algebra alone gives no speed on the interval.
+A1047|Proved in Chapter 10D|Modular reflection|In §10.3 assume the reflection established by Brunetti, Guido and Longo (1993), proof of Theorem 2.5, under the conformal and parity assumptions of §10.3. On one vacuum diamond modular conjugation reflects both rays at their endpoints and carries the algebra onto the complementary open arc algebra. Chapter 10D proves this identification for the cylinder net on a separable space without assuming parity.|On a semicircle reflection negates the tangent of the half angle.|The commutation theorem alone gives the commutant without specifying its region.
+A1048|Detector model|Traveling current test|Use the zero-drift free current of Chapters 3 and 6 on the positive ray in its oscillator vacuum. Sum the damped vacuum series first. Compare translations in the logit with the equilibrium boundary prescription on the resulting correlation.|On a semicircle the midpoint and a second mark of half its fractional coordinate are separated by the logarithm of two.|The undamped series has no ordinary pointwise sum. Testing separated real pairs alone misses the side from which the ordered pole is approached.
+A512
+A402
+A403
+A404
+A801
+A1049|Detector model|Uniformly accelerated thermometer|Use an ideal two-level detector coupled to the vacuum on a uniformly accelerated trajectory in the right wedge. Use stationary transition rates per unit proper time with a nonzero downward rate and the detailed balance test of Crispino, Higuchi and Matsas (2008), Eq. (3.40).|A steady detector reading the ratio of upward and downward transitions with a fixed positive energy gap.|Switching the coupling for a short time can change the rates. The ring calculation at one instant does not establish stationary response along the full trajectory.

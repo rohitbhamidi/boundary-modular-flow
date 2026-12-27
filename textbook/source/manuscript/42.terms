@@ -1,0 +1,11 @@
+42-row|Row information|U|42.1|Information between one row and the entire bank of columns after its partner is hidden.||mutual information of one row
+42-surplus|Surplus|R|42.1|Mean positive part of the matched modular reading minus the logarithm of the number of columns.||
+42-critical|Critical length|m|42.1|Number of wires in one row obtained by rounding the log number of rows divided by the seed information up to an integer.||
+42-excess|Normalized excess|z_b|42.2|Difference between the mean matched reading and the log number of columns, in units of the square root of the row length.||
+42-threshold|Rescaled threshold|Z_N|42.2|Location drawn from the full transition law in log odds, multiplied by the square root of the row length.||
+42-loss|Loss in compression|\Delta(y)|42.3|Difference between the divergence on the invariant dual algebra and the divergence at the output of the vacuum compression.||
+42-address|Address cost|\log N|42.4|Information needed to name one member of a set of equally likely partners.||
+42-recover|Recovery|\mathcal R|42.6|Physical operation from the output states back to states on the input algebra that returns the chosen reference exactly.||
+42-kms|KMS inner product|(x,y)_\zeta|42.6|Inner product of observable vectors after applying the modular quarter power at the reference state.||
+42-adjoint|Rotated adjoint|\Phi^\sharp_t|42.6|Adjoint in the two reference inner products conjugated by opposite modular times on the two algebras.||rotate the result
+42-atom|Point mass|\nu(\{0\})|42.7|Probability at one threshold. It is the jump of the derivative of the mean positive part.||

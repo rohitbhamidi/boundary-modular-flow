@@ -1,0 +1,16 @@
+A601
+A602
+A603
+A604
+A605
+A606
+A607
+A701
+A702
+A703
+A704
+A706
+A1801|Spectral setting|The two rays on a ring|Use the unitary vacuum theory of A601–A607 and A701–A703. The two commuting stress tensors have common charge $c>0$ and act on finite levels. Count the full discrete spectrum of $\mathsf L=L_0+\bar L_0$ measured from the vacuum, including the vacuum and counting multiplicities. Require a finite thermal trace at every positive period and equality at reciprocal periods.|The diagonal Ising theory of §7.2 and a finite product of independent copies with common propagation speed.|Without inversion the positive and negative weighted energies at period one can differ. Omitting descendants can remove the target of a raising operator.
+A1802|Uniform spectral hypothesis|The light count through zero shifted energy|Use A704 for the number of all states through any dimension from zero to $c/12$, endpoints included. Write $K_0,d$ for the same constants at every charge and threshold in the family.|A fixed product of three Ising theories has four states through the light threshold. No family of unbounded charge is known here to satisfy this bound.|A larger light population could outweigh the suppression supplied by the test in Chapter 19. Counting primaries alone need not bound the thermal sum.
+A1803|Convention|The square root of shifted energy|Use $u=\Delta-c/12$ for the shifted energy in the trace and $b^2=3u/c$. Take the nonnegative real square root for $u\ge0$ and the positive imaginary root otherwise. Here $u$ is distinct from the entropy residual.|The vacuum lies at $b=\mathrm i/2$ and threshold at $b=0$.|Substituting the unshifted dimension into the root puts the vacuum at the threshold and loses the segment carrying the light count.
+A1804|Analytic convention|The cuts and their boundary values|In the open strip $\lvert\operatorname{Im} b\rvert<1/2$ remove the two real rays $\lvert b\rvert\ge b_0$, where $b_0=\operatorname{asinh}(1)/\pi$. Continue the inverse sine from its principal branch at zero. Use the continuous real part of the potential on the cuts and the horizontal edges.|Approaching the positive ray from above gives the positive imaginary part of the inverse sine of a real number greater than one.|Using the opposite bank for the upper derivative would reverse the sign of the density that counts zeros.

@@ -1,0 +1,964 @@
+# From the spectrum to the fourth norm
+Place four counters around a ring. Let the first and third each cover one sixth of the ring and divide the rest equally between the other two. The calculation in @ringgeometry gives both the chord ratio $x=1/4$ and the information difference at charge one. Its last three lines give about $-0.366204$ nat for the mutual information between the first and third counters minus that between the second and fourth. Either information could be large without changing that number. The mean of the smooth logarithm in @entropybound estimates the information between the first and third counters. The error depends in part on a weighted fourth power $T$.
+The upper bound on that error contains $\log T$, where $T=\|H\|_4^4$ in @fourtrace. At $x=1/4$ taking a long enough period to suppress the high frequencies can amplify the vacuum contribution exponentially in the charge $c$. The four time integrals of @fourtimes allow a separate choice of period for each frequency interval. With a uniform count of light states this gives a polynomial bound on $T$ as $c$ grows. The same bound holds for every $0<x<1$, including the equal arcs where the mutual informations coincide.
+## 20.1 | Reflection in both directions
+An energy count bounds a sum of positive terms. The integral for $T$ involves complex numbers and an unknown scalar multiplying the energy sum. Two reflections of the four faces will bound that scalar by data at real parameters.
+### A fourth power with and without weights
+In the fair spin example @thirteenfair the fourth power equals a purity. The two-copy experiment in @thirteenparity illustrates the time calibration behind such a reading. Islam and colleagues used the first balanced setting of two wells. Their frequency $J_y$ is in cycles per second. [^1]
+=twentyclock [CITED] J_y=(193\pm4)\ {\rm Hz} :: single-particle tunneling rate, Fig. 3b of [^1]
+> [CITED] J_y t_{\rm BS}=1/8 :: first balanced setting, p. 4 of [^1]
+> t_{\rm BS}=1/(8J_y) :: divide by the frequency
+> t_{\rm BS}\simeq0.648\ {\rm ms} :: central value
+> |\partial_{J_y}t_{\rm BS}|=1/(8J_y^2) :: derivative of the reciprocal
+> \delta t_{\rm BS}\simeq4/(8\cdot193^2)\ {\rm s} :: first-order error from the quoted frequency alone
+> \simeq0.013\ {\rm ms} :: convert to milliseconds
+To check the linear estimate, invert both ends of the reported frequency range. Faster tunneling takes less time, so the order reverses. Put $t_0=1000/(8\cdot193)$ and $\delta=1000\cdot4/(8\cdot193^2)$ in milliseconds, retaining the unrounded values.
+=twentyclockcheck t_{\rm low}=\frac{1000}{8(193+4)}\ {\rm ms}\simeq0.635\ {\rm ms} :: faster tunneling
+> t_{\rm high}=\frac{1000}{8(193-4)}\ {\rm ms}\simeq0.661\ {\rm ms} :: slower tunneling
+> t_{\rm low}-(t_0-\delta)\simeq0.000273\ {\rm ms} :: compare with the first-order lower estimate
+> t_{\rm high}-(t_0+\delta)\simeq0.000284\ {\rm ms} :: compare with the first-order upper estimate
+> [CITED] f_{\rm pair}=(772\pm16)\ {\rm Hz} :: two-atom coincidence frequency, p. 4 of [^1]
+> 4J_y=(772\pm16)\ {\rm Hz} :: scale both numbers in @twentyclock
+The reciprocal gives times slightly above the two linear estimates. Both differences are below three ten-thousandths of a millisecond. The equal frequencies on the last two lines are from the same calibration. The parity reading of about $0.90\pm0.04$ at that first setting [^1] concerns an ordinary purity under A1408. The error bars in the figure denote one statistical standard deviation. Interactions during mixing can also reduce the contrast, as the experimenters discuss on p. 4. A departure from unit purity is therefore not uniquely attributable to the preparation.
+Consider two matched detector labels with unequal probabilities $p_1=3/4$ and $p_2=1/4$. The amplitude table $M$ is diagonal with entries $\sqrt{p_i}$. The two reference lists in A1301 can either use these probabilities or be calibrated independently to the fair values. The ordinary purity in the parity test is the same for both choices.
+=twentycertain \Tr(MM^*)^2=(3/4)^2+(1/4)^2 :: marginal probabilities on the diagonal
+> =5/8 :: sum
+> H_{ii}=\sqrt{p_i}(2p_i)^{-1/4} :: @thirteenentry with both references equal to the marginal
+> |H_{ii}|^4=p_i^2/(2p_i) :: fourth power
+> T=\sum_i p_i/2 :: @fourtrace on this diagonal
+> =1/2 :: total probability one
+> H=M\quad(P=Q=\mathbf1/2) :: change just the two references in @thirteenentry
+> T=5/8 :: the ordinary purity computed above
+The same parity reading can therefore be accompanied by different weighted fourth powers. In the field we will use the product states of the separate counters for the references.
+!INPUT|A2001|
+Use the vacuum on four successive arcs $A,B,C,D_{\rm arc}$, with the first and third observed. The cross-ratio $x$ of @chordx specifies their relative positions. Use the cylinder net A1102–A1103 with local factors A1106, nonnegative rotation energies and a cyclic invariant vacuum. The motion and reflection for one interval then follow from @intervalmotion10d. We retain the two-interval duality A1107 and the thermal hypotheses A702–A703, as in A1601 and A1701. On the standard space A1101 the faithful products of §11.3 and the endpoint bounds there give A1302. Let $P,Q$ be the two vacuum product references and $X=-D$ the logarithm in @fourteenvars. The two pairs play different roles in a single row. Either pair can be used for the first cut of the torus.
+!INPUT|A2002|
+Write $\mathbf r=(r_1,r_2,r_3,r_4)$ for four tilts in the open strip of A1702. A tilt is the complex exponent that divides the two reference powers in a leg $Y$ of @legrelations. The four-leg contraction is $F$ of @rowproduct. For the rows of A1703 and every positive repetition A1704, the two markings of the same surface in @seventeencovers give one scalar $\beta$ and a period parameter $z$ with positive real part.
+=twentydata [DEFINED] y=\operatorname{Re}z,\qquad a_*=\pi c/6 :: use A2002
+> [DEFINED] e=-a_*^{-1}\log|\beta|\quad(\beta\ne0) :: a larger $e$ means stronger suppression
+> [DEFINED] e=+\infty\quad(\beta=0) :: the corresponding term vanishes
+Use $z_0,e_0$ at the equal real tilt $(r,r,r,r)$ when $\operatorname{Re}r_j=r$ for all four. There $z_0$ is positive real by the real rectangle of §16.2. The equal row $Y(r)Y(r)^*$ is nonzero by @legrelations, since the spectral exponential on the vacuum is injective. At one cell @seventeentrace applied to @seventeenrows gives its strictly positive squared second norm. The positive thermal trace dividing it in @seventeencovers makes $\beta$ positive there.
+!INPUT|A2003|
+Denote the energies of $\mathsf L=L_0+\bar L_0$ by $\Delta_j$ in increasing order, with repetitions. A counter measuring them in units of the first oscillator spacing registers zero for the vacuum. The thermal trace has a different zero. The following scaling puts that shift at the same size for every $c$.
+=twentyenergy [DEFINED] D_j=12\Delta_j/c-1 :: shifted energy in units of $c/12$
+> a_*D_j=(\pi c/6)(12\Delta_j/c-1) :: insert @twentydata
+> =2\pi(\Delta_j-c/12) :: cancel common factors
+> Z(z)=\sum_j\exp(-a_*D_jz) :: @torustrace with the preceding shift, absolute sum $Z(y)<\infty$ by @eighteenshift since $y>0$
+The symbol $D_j$ labels energy. The spatial log ratio $D$ is a different observable. The vacuum has $D_1=-1$. A level at $\Delta=c/12$ has $D_j=0$. Higher levels are suppressed by increasing the real period, while the vacuum is enhanced.
+### Repetition determines eigenvalues
+A matrix can have just one independent eigenvector and still contribute twice to a trace. The second detector direction in the following example feeds amplitude into the first.
+=twentyjordan [DEFINED] J=\begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad N=J-2\mathbf1 :: two channels with equal diagonal entries
+> N^2=0 :: only the upper right entry of N is nonzero
+> J^p=2^p\mathbf1+p2^{p-1}N\quad(p\ge1) :: binomial expansion, all higher powers vanish
+> \Tr J^p=2\cdot2^p :: the trace of N is zero
+> \det(\mathbf1-\xi J)=(1-2\xi)^2 :: triangular determinant
+The double zero at $1/2$ records the two dimensions killed by a power of $J-2\mathbf1$. This dimension is the algebraic multiplicity. A formula using an orthonormal eigenbasis would already fail for $J$.
+!Result|The nonzero spectrum from repeated traces|For A2001–A2003 and $\beta\ne0$, the moduli of the nonzero eigenvalues of the direct cell $R_{\mathbf r}$, in decreasing order with algebraic multiplicity, are given by @twentyspectrum. In the other marking replace $z$ by $1/z$ before taking the real part.
+For infinitely many channels take a trace-class operator $K$, meaning a compact operator with summable singular values as in @ndideal. We can still define the determinant of $\mathbf1-\xi K$. Begin with a logarithm near $\xi=0$, just as for the diagonal entries of a finite triangular matrix. In this argument $\|\cdot\|$ without a subscript denotes operator norm.
+=twentyseries |\Tr K^p|\le\|K^p\|_1 :: @diagtrace and @diagtest
+> \le\|K\|_1\|K\|^{p-1} :: @twosided and the operator norm bound on a product
+> [DEFINED] d_K(\xi)=\exp\left(-\sum_{p\ge1}\frac{\xi^p}p\Tr K^p\right) :: convergence for $|\xi|\|K\|<1$ by the geometric majorant
+For a finite matrix one may triangularize over the complex numbers by taking an eigenvector first and repeating on the quotient by its span. Each diagonal entry contributes the logarithm of one factor in the determinant. In the infinite case we will separate a finite matrix and make the remaining operator small enough for this series.
+Fix any radius $R>0$. Truncating the singular expansion in @compactsvd gives a finite-rank part $UV$ with $V$ taking values in $\mathbb C^m$ and $U$ mapping back to the Hilbert space. The coefficients in the first $m$ input singular directions give $V$, and the corresponding weighted output vectors give the columns of $U$.
+=twentysplit [DEFINED] K=S+UV,\qquad R\|S\|<1 :: truncate sufficiently far
+> [DEFINED] B=(\mathbf1-\xi S)^{-1}=\sum_{q\ge0}\xi^q S^q :: geometric series in operator norm on $|\xi|<R$
+> [DEFINED] C=\mathbf1_m-\xi VBU :: a finite matrix
+> \mathbf1-\xi K=(\mathbf1-\xi S)(\mathbf1-\xi BUV) :: expand using the inverse
+Test a possible eigenvalue $1/\xi$ inside the disk, with $\xi\ne0$. The second factor in @twentysplit reduces the test to a finite system. In one direction take a nonzero vector $u$ in the kernel of $\mathbf1-\xi K$.
+=twentytomatrix u=\xi BUVu :: cancel the first invertible factor
+> Vu\ne0 :: otherwise $u=0$
+> Vu=\xi VBU(Vu) :: apply V
+> C(Vu)=0 :: subtract
+In the other direction take $v\ne0$ in the kernel of $C$. This gives an eigenvector even when the finite matrix is far from diagonal.
+=twentyfrommatrix v=\xi VBUv :: kernel condition
+> [DEFINED] u=\xi BUv :: lift to the full space
+> Vu=v\ne0 :: substitute
+> u=\xi BUVu :: replace v by its value
+> (\mathbf1-\xi K)u=0 :: multiply by the first factor of @twentysplit
+Thus the zeros of $\det C$ locate the eigenvalues. We still have to connect this test with the traces given by the repeated cells. Near zero all the inverses below exist by geometric series. The derivative of a logarithm lets us compare the two expressions without choosing branches away from zero.
+=twentyinverse (\mathbf1-\xi BUV)BU=BUC :: multiply out @twentysplit
+> (\mathbf1-\xi BUV)(\mathbf1+\xi BUC^{-1}V)=\mathbf1-\xi BUV+\xi BUCC^{-1}V :: distribute
+> =\mathbf1 :: cancel terms
+> (\mathbf1-\xi K)^{-1}=(\mathbf1+\xi BUC^{-1}V)B :: invert @twentysplit in reverse order
+> =B+\xi BUC^{-1}VB :: distribute
+The formula for $C$ contains one factor of $B$. Differentiating the inverse brings in a second.
+=twentyderivmatrix (\mathbf1-\xi S)B'=SB :: differentiate $(\mathbf1-\xi S)B=\mathbf1$
+> B'=BSB :: multiply by B
+> B+\xi B'=B(\mathbf1+\xi SB) :: factor
+> =B^2 :: inverse equation
+> C'=-V(B+\xi B')U :: product rule in @twentysplit
+> =-VB^2U :: substitute
+For a finite invertible matrix $C$, the linear term of $\det(\mathbf1_m+hC^{-1}C')$ is $h\Tr(C^{-1}C')$ because every nondiagonal permutation moves at least two indices. Factoring out $\det C$ therefore computes the logarithmic derivative. Write $\operatorname{tr}_m$ for the finite trace.
+=twentylogder \frac{d_K'}{d_K}=-\sum_{p\ge1}\xi^{p-1}\Tr K^p :: differentiate the power series in its disk
+> =-\Tr\big(K(\mathbf1-\xi K)^{-1}\big) :: @twentyseries gives trace-norm convergence
+> \frac{d_K'}{d_K}-\frac{d_S'}{d_S}=-\xi^{-1}\Tr\big((\mathbf1-\xi K)^{-1}-B\big) :: subtract the two geometric series for $\xi\ne0$
+> =-\Tr(BUC^{-1}VB) :: @twentyinverse
+> =-\operatorname{tr}_m(C^{-1}VB^2U) :: sum the m rank-one traces as in @ndcycle
+> =\operatorname{tr}_m(C^{-1}C') :: @twentyderivmatrix
+> =(\det C)'/\det C :: finite determinant derivative
+All three functions have value one at zero. On a small disk where none vanishes the product rule gives
+=twentyextend [DEFINED] q(\xi)=d_K(\xi)/(d_S(\xi)\det C(\xi)) :: quotient of the two tests
+> q'/q=d_K'/d_K-d_S'/d_S-(\det C)'/\det C :: logarithmic derivative
+> =0 :: @twentylogder
+> q=1 :: constant with $q(0)=1$
+The product $d_S\det C$ is holomorphic on the entire disk of radius $R$ by @twentysplit, and $d_S$ is there an exponential with no zeros. The products for different radii agree where their disks overlap by the identity theorem. Thus they give an entire continuation of $d_K$, called the trace-class Fredholm determinant $\det(\mathbf1-\xi K)$.
+The order of a zero counts dimensions even when the eigenvectors alone do not. Suppose the zero is at $1/\lambda$ with $\lambda\ne0$. Place a unit eigenvector first and use its orthogonal complement for the quotient. The bottom left block vanishes by invariance of the first line.
+=twentypeel K=\begin{pmatrix}\lambda&*\\0&K_1\end{pmatrix} :: the compression $K_1$ is trace class by @twosided
+> \Tr K^p=\lambda^p+\Tr K_1^p :: triangular multiplication and @diagtrace
+> d_K(\xi)=(1-\xi\lambda)d_{K_1}(\xi) :: @twentyseries and the logarithm series near zero, then uniqueness
+Suppose the zero has order $m_0$. At every step @twentypeel lowers the order by one. While a zero remains, @twentyfrommatrix supplies a new direction. Lift it from the quotient by choosing its representative in the orthogonal complement. Its image differs from $\lambda$ times itself by a vector in the span of the earlier directions. Denote the final span by $E$ and the final quotient map by $\pi_E$. Set $N_\lambda=K-\lambda\mathbf1$.
+=twentymultiplicity N_\lambda^{m_0}E=\{0\} :: each application moves every vector back at least one position in this upper triangular list
+> \ker(K_{m_0}-\lambda\mathbf1)=\{0\} :: @twentytomatrix, the determinant of the final compression has no remaining zero there
+> \pi_E N_\lambda^p u=(K_{m_0}-\lambda\mathbf1)^p\pi_E u :: induced operator on the quotient
+> N_\lambda^p u=0\ \Longrightarrow\ \pi_Eu=0 :: every positive power of an injective operator is injective
+> \bigcup_{p\ge1}\ker N_\lambda^p=E :: both inclusions
+> \dim E=m_0 :: one new direction per step
+For the matrix in @twentyjordan the first step removes the first coordinate and the quotient retains one diagonal entry two. The second step exhausts the space.
+Apply the test to $R_{\mathbf r}$ and the diagonal heat operator $K_z$ below. The first is trace class by @seventeentracebound. The second has summable singular values because the real thermal trace at $y$ is finite in A2001.
+=twentydeterminant [DEFINED] K_z=\beta\exp[-2\pi z(\mathsf L-c/12)] :: scalar times the shifted heat operator
+> \Tr K_z^p=\beta^p Z(pz) :: spectral sum @twentyenergy
+> =\Tr R_{\mathbf r}^p :: @seventeencovers at every positive integer
+> d_{K_z}=d_{R_{\mathbf r}} :: @twentyseries near zero and uniqueness of the entire extension
+The diagonal entries give all the nonzero eigenvalues of $K_z$ with multiplicity. Taking reciprocals of the common determinant zeros gives the corresponding list for $R_{\mathbf r}$.
+=twentyspectrum |\lambda_j(R_{\mathbf r})|=|\beta|\big|\exp(-a_*D_jz)\big| :: @twentydeterminant and @twentyenergy
+> =|\beta|\exp(-a_*D_jy) :: real part of the exponent
+> =\exp[-a_*(e+D_jy)] :: @twentydata
+The order follows from $y>0$. For the transverse cell @seventeencovers gives $Z(p/z)$ instead, with $\operatorname{Re}(1/z)=y/|z|^2>0$, so the determinant argument applies there too. The comparison concerns decay factors inferred from repetitions. Individual eigenvectors of the cell need not be energy eigenvectors.
+### The largest products measure two different costs
+Call the two realigned rows $A_1,A_2$, to keep them separate from the arc names. Their product need not be positive, as the two rows can differ. Each row paired with itself does give a positive cell.
+=twentyrows [DEFINED] A_1=\operatorname{mat}\big(Y(r_1)Y(\bar r_2)^*\big) :: first row of @seventeenrows
+> [DEFINED] A_2=\operatorname{mat}\big(Y(\bar r_4)Y(r_3)^*\big) :: second row in the same order
+> R_{\mathbf r}=A_1 A_2^* :: @seventeenrows
+> [DEFINED] (a_1,b_1)=(r_1,r_2),\qquad(a_2,b_2)=(\bar r_4,\bar r_3) :: describe both input rows by the first rule
+> A_iA_i^*=R_{(a_i,b_i,\bar b_i,\bar a_i)} :: substitute both rows
+Denote the parameters of the two reflected cells by $e_i,z_i$. Fix either $i$ and use the square labels $p=(S,V)$ of §16.2. Take the period cell $C=[-1,3]\times[-3,1]$. Translating the integration cell leaves integrals of periodic functions unchanged. In the upper row the centers of faces 1 and 2 have vertical coordinate zero. Directly below them the centers of 4 and 3 have vertical coordinate $-2$. Reflect about their common edge.
+=twentyrowflip [DEFINED] R(S,V)=(S,-2-V),\qquad J=\operatorname{diag}(1,-1) :: reflection and its derivative
+> R(Rp)=p,\qquad R(C)=C :: reflection interchanges the ends of $[-3,1]$
+> |\det J|=1 :: product of the absolute diagonal entries
+> (1,2,3,4)\longmapsto(4,3,2,1) :: match the centers in each column
+> (a_i,b_i,\bar b_i,\bar a_i)\longmapsto(\bar a_i,\bar b_i,b_i,a_i) :: read the tilts of @twentyrows in that order
+The two local offsets on each square keep their absolute values. The factors in @sixteenhorizontal and @sixteenvertical use only their squares, and the sine and cosine series have real coefficients. Conjugating the tilt therefore conjugates both factors and their ratios. Write $G$ for the diagonal matrix of @sixteenenergy.
+=twentyflipmatrix G(Rp)=\overline{G(p)} :: conjugate the two ratios on each face
+> JG(Rp)J=G(Rp) :: the signs on each diagonal entry occur twice
+> =\overline{G(p)} :: first line
+Use the potential $h=S/4+w$ of @sixteenoperator, with $w$ periodic of mean zero and finite energy. Composition with $R$ preserves the linear part and takes the correction to another periodic function of mean zero, since $R$ preserves area and reverses one period. Write $h_R=h\circ R$. For a smooth function the gradient of its composition is the reflected gradient multiplied by $J$. The rule extends to the correction by approximation in the gradient norm of §16.2, since both composition with $R$ and multiplication by $J$ preserve the $L^2(C)$ norm. The horizontal increment is still one and the vertical increment is still zero. Take any periodic test $f$ of mean zero and finite energy.
+=twentyflipweak \nabla h_R(p)=J\nabla h(Rp) :: chain rule with $J^{\mathsf T}=J$
+> \nabla h(Rp)=J\nabla h_R(p) :: $J^2=\mathbf1$
+> \nabla(\bar f\circ R)(Rp)=J\nabla\bar f(p) :: chain rule for a periodic test $f$ and $R^2=\mathbf1$
+> 0=\int_C\nabla(\bar f\circ R)\cdot G\nabla h :: @sixteenoperator with test $f\circ R$ of mean zero
+> =\int_C(J\nabla\bar f(p))\cdot G(Rp)J\nabla h_R(p)\,dp :: substitute $Rp$ for the integration point using @twentyrowflip
+> =\int_C\nabla\bar f(p)\cdot JG(Rp)J\nabla h_R(p)\,dp :: move the symmetric matrix $J$ across the dot product
+> =\int_C\nabla\bar f\cdot\bar G\nabla h_R :: @twentyflipmatrix
+> 0=\int_C\nabla f\cdot G\nabla h :: @sixteenoperator with test $\bar f$
+> 0=\int_C\nabla\bar f\cdot\bar G\nabla\bar h :: conjugate the last equation
+Both potentials for $\bar G$ have mean-zero corrections. The conjugate tilts still lie in the open tube. Their correction equation in @sixteenoperator therefore has the injectivity bound of @sixteenopbound. The two corrections coincide, so $h_R=\bar h$ almost everywhere. We can now change variables in the period integral, which uses a bilinear dot product.
+=twentyflipperiod z_i=\int_C\nabla h\cdot G\nabla h :: @sixteenperiod continued to the open tube
+> =\int_C(J\nabla h_R(p))\cdot G(Rp)J\nabla h_R(p)\,dp :: substitute $Rp$ using @twentyflipweak
+> =\int_C\nabla h_R\cdot\bar G\nabla h_R :: @twentyflipmatrix
+> =\int_C\nabla\bar h\cdot\bar G\nabla\bar h :: uniqueness just proved
+> =\bar z_i :: conjugate the bilinear integral
+> z_i>0 :: real period with strictly positive real part by @sixteenpositive
+If $\beta\ne0$, @twentyspectrum gives a nonzero eigenvalue. Neither row can vanish. The positive traces $\Tr(A_i A_i^*)$ divided by $Z(z_i)>0$ give positive reflected scalars by @seventeencovers.
+For one direction, $|\lambda_1|\le\|A_1\|\|A_2\|$ bounds the largest eigenvalue. To include several directions at once, measure how much the map stretches a volume. If orthogonal unit axes are stretched by $3,2,1$, the largest area multiplier is six, attained with the first two axes. The construction that keeps track of all such areas or volumes is the exterior power.
+As in the occupied waves in the paragraph before @ringpartners, changing the order of two vectors changes the sign. Write $\mathfrak S_n$ for all permutations of $n$ positions. The normalized antisymmetric tensor is
+=twentywedge [DEFINED] v_1\wedge\cdots\wedge v_n=\frac1{\sqrt{n!}}\sum_{\sigma\in\mathfrak S_n}\operatorname{sgn}(\sigma)v_{\sigma(1)}\otimes\cdots\otimes v_{\sigma(n)} :: sum with the signs of the permutations
+> v\wedge w=(v\otimes w-w\otimes v)/\sqrt2 :: two positions
+> (3v)\wedge(2w)=6(v\wedge w) :: the area multiplier in the example
+Repeated vectors give zero by pairing the permutations that exchange them. For a strictly increasing list of indices of an orthonormal basis, the $n!$ summands without their coefficients are orthonormal. The squared norm is therefore $n!/n!=1$. Different increasing lists give disjoint sets of summands. They span the antisymmetric subspace after closure since in this subspace the coefficients of unsorted lists are determined by those of the sorted lists. Applying $K$ on each factor defines the exterior power $\bigwedge^n K$ on this subspace. Applying two maps successively here is the exterior power of their product.
+=twentyvolume Ku_j=s_j v_j :: input and output singular bases of @compactsvd on the nonzero part
+> (\textstyle\bigwedge^n K)(u_{j_1}\wedge\cdots\wedge u_{j_n})=(Ku_{j_1})\wedge\cdots\wedge(Ku_{j_n}) :: apply K in each factor
+> =(s_{j_1}\cdots s_{j_n})v_{j_1}\wedge\cdots\wedge v_{j_n} :: multilinearity
+> \|\textstyle\bigwedge^n K\|=\prod_{j=1}^n s_j(K) :: largest multiplier between orthonormal lists, zero on any kernel direction
+On an invariant $n$-dimensional space the top wedge acts by the determinant, from the signed permutation expansion. We can choose such a space carrying the first $n$ eigenvalues. Use the construction of @twentypeel, choosing at each step an eigenvector of the remaining compression for the next listed zero. The lift of each new vector maps into its own span plus the previous space. This works even when the list ends partway through one multiple zero.
+=twentyproducts \prod_{j=1}^n|\lambda_j(R_{\mathbf r})|\le\|\textstyle\bigwedge^n R_{\mathbf r}\| :: test on the resulting unit wedge
+> \le\|\textstyle\bigwedge^n A_1\|\,\|\textstyle\bigwedge^n A_2^*\| :: product in @twentyrows
+> =\prod_{j=1}^n s_j(A_1)s_j(A_2) :: @twentyvolume, adjoints reverse singular bases
+> s_j(A_i)^2=\exp[-a_*(e_i+D_j z_i)] :: @twentyspectrum on the positive products
+Write $\operatorname{av}q_i=(q_1+q_2)/2$ for the mean of two quantities. We are still assuming $\beta\ne0$. Each reflected cell then has a positive scalar, so the singular values listed in @twentyproducts are positive. Taking logarithms gives half the exponent from each row.
+=twentyrowlogs 2\log s_j(A_i)=-a_*(e_i+D_jz_i) :: logarithm of the last line of @twentyproducts
+> \log s_j(A_i)=-a_*(e_i+D_jz_i)/2 :: divide by two
+> \log(s_j(A_1)s_j(A_2))=\log s_j(A_1)+\log s_j(A_2) :: logarithm of a product
+> =-a_*\operatorname{av}(e_i+D_jz_i) :: insert the two halves
+Now sum over the chosen directions. Dividing by the negative coefficient reverses the inequality. Taking one factor selects the vacuum.
+=twentyvac -a_*\sum_{j\le n}(e+D_jy)\le-a_*\sum_{j\le n}\operatorname{av}(e_i+D_jz_i) :: logarithm of @twentyproducts using @twentyspectrum and @twentyrowlogs
+> \sum_{j\le n}(e+D_jy)\ge\sum_{j\le n}\operatorname{av}(e_i+D_jz_i) :: divide by $-a_*<0$
+> e-y\ge\operatorname{av}(e_i-z_i) :: $n=1$ and $D_1=-1$
+A long product measures the coefficient of the energy. The stress modes $L_{-n}\Omega$ have strictly positive squared norm for all $n\ge2$ by @vacmode and $c>0$. They have joint energy $n$ by @chsixlevel and commutation with the other ray. Any bounded energy range contains only finitely many states since each would contribute at least the same strictly positive amount at period one in @twentyenergy. Hence $\Delta_j$ tends to infinity.
+=twentylarge [DEFINED] S_n=\sum_{j=1}^n\Delta_j :: total energy of the first n states
+> S_n\ge(n-\lfloor n/2\rfloor)\Delta_{\lfloor n/2\rfloor+1} :: retain the upper part of the list
+> S_n/n\ge\tfrac12\Delta_{\lfloor n/2\rfloor+1} :: at least half the terms remain
+> n/S_n\longrightarrow0 :: diverging lower bound on the reciprocal
+In the sum of @twentyvac the contributions independent of energy occur $n$ times. Their total becomes negligible compared with $S_n$.
+=twentyslope n(e-y)+(12/c)yS_n\ge n\operatorname{av}(e_i-z_i)+(12/c)S_n\operatorname{av}z_i :: insert @twentyenergy
+> (12/c)(y-\operatorname{av}z_i)\ge(n/S_n)\{\operatorname{av}(e_i-z_i)-(e-y)\} :: regroup and divide for large n
+> y\ge\operatorname{av}z_i :: @twentylarge with all cell parameters fixed
+> e\ge\operatorname{av}e_i :: add @twentyvac
+Thus high frequencies control the change of period and the lowest frequency controls the cost after the vacuum shift. Neither reading by itself would bound the scalar.
+### The cut through the other pair
+Taking the reciprocal before taking a real part can weaken a bound. The effect is visible even for a period of real part one.
+=twentyreciprocal (1+2\mathrm i)^{-1}=(1-2\mathrm i)/(1+4) :: multiply by the conjugate above and below
+> \operatorname{Re}((1+2\mathrm i)^{-1})=1/5 :: real component
+> 1/\operatorname{Re}(1+2\mathrm i)=1 :: real part first
+The high frequencies require the larger number. On the reflected cells the periods $z_i$ are already real, so we can make the second cut there.
+With the exchange of @seventeenopposite and the order in @seventeennewrows the new tuple from @twentyrows has a simple form. The real parts of the original tilts have all been fixed to $r$.
+=twentycrossed [DEFINED] q_i=1/4-a_i,\qquad p_i=1/4-b_i :: exchanged tilts
+> \mathbf r'_i=(q_i,\bar q_i,\bar p_i,p_i) :: exchange indices two and four and subtract each tilt from one quarter
+> (a'_1,b'_1)=(q_i,\bar q_i),\qquad(a'_2,b'_2)=(\bar p_i,p_i) :: read the two rows by @twentyrows
+Each new row uses a tilt and its conjugate. The corresponding positive row tensor has exactly the same realigned singular values as at zero imaginary displacement. To see this in the initial marking, put $u=r+\mathrm i t$. The final cancellation below is legitimate because right multiplication by $Q^{1/4}$ is injective.
+=twentyorbit Y(u)Q^{1/4}=e^{-uX}M :: @legrelations
+> =e^{-\mathrm i tX}(Y(r)Q^{1/4}) :: spectral multiplication on the stated domain
+> =(\mathfrak a_{-t}Y(r))Q^{1/4} :: @fourorbit
+> Y(u)=P^{-\mathrm i t}Y(r)Q^{\mathrm i t} :: cancel the right root
+> Y(u)Y(u)^*=P^{-\mathrm i t}Y(r)Y(r)^*P^{\mathrm i t} :: cancel the adjacent opposite powers in the product
+The last line is modular motion under the product reference $P$. In the split representation the two unitary factors $U,V$ act separately on the two second-norm spaces. Apply realignment to one elementary tensor with the input on the conjugate space. Write $\bar V\bar u=\overline{Vu}$.
+=twentyrealign \operatorname{mat}(Uv\otimes Vw)=\ket{Uv}\bra{\overline{Vw}} :: @tensoriso in the order of @sixteenrealign
+> =U\ket v\bra{\bar w}\bar V^* :: adjoint on the input
+> =U\operatorname{mat}(v\otimes w)\bar V^* :: undo the tensor identification
+Linearity and isometry extend this equality to the row. Both multipliers are unitary, so singular values are unchanged. In the exchanged marking the product is $Q^{\mathrm t}$ by @seventeenleg. The same calculation applies with real tilt $1/4-r$.
+On the original equal real diagonal the exchanged cell has period $1/z_0$ by @seventeenexchange and the same scalar by @seventeencovers. Its two identical rows give the singular values for both rows in @twentycrossed. The exchanged cell being compared to them has period $1/z_i$ and scalar cost $e_i$. Using the two product comparisons now gives
+=twentysecond 1/z_i\ge1/z_0 :: @twentyslope in the exchanged marking
+> e_i-1/z_i\ge e_0-1/z_0 :: @twentyvac in that marking
+> z_i\le z_0 :: invert the first positive inequality
+> e_i\ge e_0 :: add the first two inequalities
+As a numerical test, periods $1,2$ have mean $3/2$. The mean reciprocal is $3/4$, larger than $2/3$, the reciprocal of the mean. The sign in this comparison determines the extra scalar suppression when $y$ falls.
+=twentymean \operatorname{av}(1/z_i)-1/\operatorname{av}z_i=\frac{(z_1+z_2)^2-4z_1z_2}{2z_1z_2(z_1+z_2)} :: put over a common denominator
+> =\frac{(z_1-z_2)^2}{2z_1z_2(z_1+z_2)}\ge0 :: complete the square
+> \operatorname{av}(1/z_i)\ge1/y :: @twentyslope and positivity
+!Result|Three bounds independent of the imaginary displacements|Under A2001–A2003, with common real part $0<r<1/4$, the scalar cost obeys the three inequalities in @twentyreflections even at a zero of the scalar.
+=twentyreflections e\ge e_0 :: @twentyslope and @twentysecond
+> e-y\ge e_0-z_0 :: @twentyvac with $e_i\ge e_0$ and $z_i\le z_0$
+> e\ge e_0-1/z_0+\operatorname{av}(1/z_i) :: average the second line of @twentysecond and use @twentyslope
+> e-1/y\ge e_0-1/z_0 :: @twentymean
+At a zero use @twentydata directly. These bounds separate three costs relevant to energy counts. Near threshold only the scalar enters. A vacuum term grows with $y$. A sum of very many high frequencies can grow with $1/y$ by thermal inversion. The last line controls that growth with the reciprocal of the real part itself. The remaining unknowns are the two real functions $e_0,z_0$.
+## 20.2 | The real diagonal
+The reflection bounds reduce an entire vertical line of tilts to one real tilt. The period there is a ratio of lengths. The scalar requires the change of a vacuum amplitude as the lengths vary. We will compute that change by comparing two ways of closing the same row. In this section and the next write $z,e$ for $z_0,e_0$.
+### The width and height of a face
+At $x=1/2$ and $r=1/8$ the horizontal and vertical denominators in @sixteenhorizontal and @sixteenvertical are both the constant $\sqrt2$. Over the range $[-1,1]$ both lengths are $\sqrt2$ and their ratio is one. The formulas below would have a zero denominator at just this example if we used the angles without taking their limiting quotients.
+=twentyangles [DEFINED] \theta=2\pi r,\qquad w=\tfrac12\log[x/(1-x)] :: tilt angle and half the logarithmic odds
+> [DEFINED] d^2=x-\sin^2\theta :: take $d\ge0$ if real, $d$ positive imaginary if the square is negative
+> [DEFINED] k_0=\operatorname{arsinh}(d/\sqrt{1-x}) :: inverse on the nonnegative real axis, continued from zero
+> [DEFINED] \varphi=\arcsin(d/\sqrt x) :: first quadrant for positive argument, continued from zero
+Both angles are positive imaginary when $d^2<0$. The letter $w$ here specifies the geometry and is independent of the logistic weight of Chapter 14. With $a>0$ and $t\ge0$ either side length has the following form. Start with $t>a$.
+=twentywidth [DEFINED] I(a,t)=\int_{-1}^1\frac{du}{a(1+u^2)+t(1-u^2)} :: common form in @sixteenhorizontal and @sixteenvertical
+> [DEFINED] \delta=\sqrt{t^2-a^2},\qquad k=\operatorname{arsinh}(\delta/a) :: positive branches
+> \cosh k=t/a :: use $\cosh^2k=1+\sinh^2k$
+> [DEFINED] q=\tanh(k/2)=\frac{\sinh k}{1+\cosh k} :: half-angle identity
+> =\delta/(a+t) :: substitute
+> q^2=(t-a)/(t+a) :: cancel the sum
+> I(a,t)=\frac2{a+t}\int_0^1\frac{du}{1-q^2u^2} :: evenness and factoring
+> =\frac{2\operatorname{artanh}q}{(a+t)q} :: antiderivative since $0<q<1$
+> =k/\delta :: half-angle formula
+For $0\le t<a$ the quadratic coefficient in the denominator is positive. A real arctangent now gives the integral, including the case $t=0$.
+=twentylower [DEFINED] u_0=\arccos(t/a),\qquad 0<u_0\le\pi/2 :: range of the ratio
+> [DEFINED] v=\tan(u_0/2)=\frac{\sin u_0}{1+\cos u_0} :: half-angle identity
+> =\frac{\sqrt{a^2-t^2}}{a+t} :: positive sine
+> v^2=(a-t)/(a+t) :: square and cancel
+> I(a,t)=\frac2{a+t}\int_0^1\frac{du}{1+v^2u^2} :: factor the even denominator in @twentywidth
+> =\frac{2\arctan v}{(a+t)v} :: integrate
+> =\frac{u_0}{\sqrt{a^2-t^2}} :: $u_0/2$ is in the range of the inverse tangent
+> [DEFINED] \delta=\mathrm i\sqrt{a^2-t^2},\qquad k=\mathrm i u_0 :: imaginary branches
+> \sinh k=\mathrm i\sin u_0 :: imaginary angle identity
+> =\delta/a :: positive sine with $\cos u_0=t/a$
+> I(a,t)=k/\delta :: cancel the imaginary units
+At $t=a$ the denominator is $2a$, so the integral is $1/a$. On both branches $k$ is the inverse hyperbolic sine of $\delta/a$ continued from zero. Its derivative at zero gives the same limiting quotient $1/a$. The sign under the square root reverses on passing from the width to the height. We check both possibilities for the height.
+=twentyvertical \sin^2\theta-x=-d^2 :: @twentyangles
+> \delta=\mathrm i d\quad(d>0) :: @twentylower at $a=\sqrt x,\ t=\sin\theta$
+> \sin u_0=d/\sqrt x :: positive sine with $\cos u_0=\sin\theta/\sqrt x$
+> u_0=\varphi :: both angles in the first quadrant including $\pi/2$
+> k=\mathrm i\varphi :: @twentylower
+> k/\delta=\varphi/d :: cancel
+When $d$ is positive imaginary write $d=\mathrm i\eta$ with $\eta>0$. The height now uses the real branch of @twentywidth.
+=twentyverticalreal \delta=\sqrt{\sin^2\theta-x}=\eta :: @twentyvertical
+> k=\operatorname{arsinh}(\eta/\sqrt x) :: @twentywidth
+> \sin(\mathrm i k)=\mathrm i\sinh k :: exponential definitions
+> =\mathrm i\eta/\sqrt x :: definition of $k$
+> \varphi=\mathrm i k :: @twentyangles on the positive imaginary branch
+> \varphi/d=k/\eta :: cancel
+> =k/\delta :: first line
+Use the equal-argument integral for both lengths when $d=0$.
+=twentysides \cos^2\theta-(1-x)=d^2 :: @twentyangles
+> [DEFINED] W_{\rm f}=I(\sqrt{1-x},\cos\theta)=k_0/d :: horizontal edge by @twentywidth and @twentylower
+> [DEFINED] H_{\rm f}=I(\sqrt x,\sin\theta)=\varphi/d :: vertical edge by @twentyvertical and @twentyverticalreal
+> z=\frac{2H_{\rm f}}{2W_{\rm f}} :: two identical faces in either direction
+> =\varphi/k_0 :: cancel the length factors away from $d=0$
+> z\big|_{d=0}=\sqrt{(1-x)/x} :: ratio of the two integrals at equal arguments
+At the direct endpoint $\theta=\pi/2$ the propagation length of the annulus of @sixteencaplength is denoted by $\ell$. The integral formula and the endpoint fourth norm now determine both numbers, including the vacuum shift.
+=twentydirect \ell=2\operatorname{arcosh}(1/\sqrt x) :: @nestinverse
+> k_0=\mathrm i\pi/2,\qquad\varphi=\mathrm i\operatorname{arsinh}\sqrt{(1-x)/x} :: @twentyangles at $\theta=\pi/2$
+> \varphi=\mathrm i\ell/2 :: the positive angle has hyperbolic cosine $1/\sqrt x$
+> z=\ell/\pi :: @twentysides
+> F=\|Y(1/4)\|_4^4 :: @rowproduct at four equal real endpoints
+> =\|Y_{\rm L}\|_4^4 :: @legrelations and @twoends identify the endpoint by right injectivity
+> =\|R_P\|_2^2 :: square @endfactors
+> =\Tr e^{-2\ell\mathsf L} :: @riesztable on the first pair
+> =e^{-a_*z}Z(z) :: @twentyenergy with $\pi z=\ell$
+> e(\pi/2)=z :: divide by the positive trace and take the real logarithm
+The strip legs are continuous up to their boundaries by §13.1. To pass to the limit in the thermal trace let $z_{\rm e}>0$ be the limiting period, here $\ell/\pi$. Close enough to the endpoint the real periods lie between $z_{\rm e}/2$ and $3z_{\rm e}/2$. The vacuum term grows with the period, so the two signs of the shifted energy need different bounds.
+=twentyheatlimit e^{-a_*D_jz}\le e^{-a_*D_j z_{\rm e}/2}\quad(D_j\ge0) :: use the lower bound on the period
+> e^{-a_*D_jz}\le e^{-3a_*D_j z_{\rm e}/2}\quad(D_j<0) :: use the upper bound on the period
+> \sum_{D_j\ge0}e^{-a_*D_j z_{\rm e}/2}\le Z(z_{\rm e}/2)<\infty :: @twentyenergy at a positive period
+> \sum_{D_j<0}e^{-3a_*D_j z_{\rm e}/2}\le Z(3z_{\rm e}/2)<\infty :: @twentyenergy at the larger period
+> Z(z)\longrightarrow Z(z_{\rm e}) :: @ninedom for counting measure with these bounds and termwise convergence
+The limiting trace is positive, so the limiting contraction can be divided by it. For the crossed endpoint use @seventeenopposite to exchange the pairs. This replaces $x$ by $1-x$ and $z$ by $1/z$ by @seventeenexchange. Apply @twentyheatlimit to the exchanged period with the positive direct limit for $1-x$.
+=twentycrossend W_{\rm f}(0)=\frac{\operatorname{arsinh}\sqrt{x/(1-x)}}{\sqrt x} :: @twentysides with $d=\sqrt x$
+> H_{\rm f}(0)=\frac{\pi}{2\sqrt x} :: @twentysides with $\varphi=\pi/2$
+> e(0)=1/z(0) :: @twentydirect in the other marking and thermal inversion
+> =\frac2\pi\operatorname{arcosh}(1/\sqrt{1-x}) :: exchanged length
+> =\frac2\pi\operatorname{artanh}\sqrt x :: evaluate $\cosh(\operatorname{artanh}v)=1/\sqrt{1-v^2}$ for $0<v<1$
+At the square the two endpoint costs are equal, about $0.56110$ in the dimensionless units of @twentydata. Their periods are reciprocal. Between these endpoints the lengths tell us the period alone. The missing cost comes from the factors by which the vacuum entries change.
+### Closing the cylinder
+Start near $\theta=\pi/2$ with $s=1/4-r$ small and strictly positive. For the cap labels and rows of A1602–A1605 the row argument of @sixteenrow applies in this range. Normalize the flat coordinate $W$ so the row has circumference one. It consists of two rectangles side by side. Its height is $z/2$, half the total height. In $u=\exp(2\pi\mathrm iW)$ the bottom is the outer circle of radius one, traversed toward the right. The top has radius $\exp(-\pi z)$. For the square at the middle tilt the radii predicted by these lengths are one and $e^{-\pi}\simeq0.04321$.
+In @sixteenrow the propagation operator is divided by its vacuum entry, so multiplying it by a nonzero scalar leaves the row unchanged. Choose the shift that makes the trace thermal. Brackets denote vacuum entries, and $h_{\rm in},h_{\rm out}$ give the angular positions of the seam labels at the two ends. In the following display each row is written in the physical input coordinates of @sixteenrowcompare, so the matrix representing $A_i$ is $A_i K_C^*$.
+=twentycylinder [DEFINED] A_{\rm cyl}=\mathcal U(h_{\rm out})^* e^{-\pi z(\mathsf L-c/12)}\mathcal U(h_{\rm in}) :: normalized row propagation
+> [DEFINED] a_{\rm cap}=\langle A_{\rm cyl}\rangle,\qquad M_0=\langle e^{2sX}\rangle :: the two empty entries in @sixteenrow
+> A_1=A_2=A_{\rm cyl}M_0/a_{\rm cap} :: @sixteenrow and the fixed identifications in @sixteenrowcompare
+> A_{\rm cyl}A_{\rm cyl}^*=\mathcal U(h_{\rm out})^* e^{-2\pi z(\mathsf L-c/12)}\mathcal U(h_{\rm out}) :: input unitaries cancel
+> \Tr(A_{\rm cyl}A_{\rm cyl}^*)=Z(z) :: output unitaries cancel by @tracepair
+The numerator $M_0$ is the strictly positive square $\|e^{sX}\Omega\|^2$ by @sixteenrowempty. The unshifted vacuum entry tends to one by @sixteenrowlimit. The shift multiplies it by the positive number $e^{\pi z c/12}$, so the denominator stays nonzero near the direct endpoint. The input conversions cancel in the cell by unitarity in @sixteenunitary, as in @sixteenrowcancel.
+=twentycap F=\frac{M_0^2}{|a_{\rm cap}|^2}Z(z) :: @twentyrows and @twentycylinder
+> \beta=M_0^2/|a_{\rm cap}|^2 :: @seventeencovers and positive trace
+> e=-\frac2{a_*}(\log M_0-\log|a_{\rm cap}|) :: @twentydata
+A choice of phase for either boundary unitary drops out of the modulus. Differentiating just the heat exponential would miss the motion of the boundary labels. That motion is where the second contribution to the cost enters.
+### Stress in a closed row
+Fill the two circles with the empty caps of @sixteencut. This gives the same sphere as gluing the tilted disk to its reflection across its boundary. Let $\mathcal R$ be a complex coordinate identifying this sphere with the usual sphere. Write $\mathcal S(g,v)$ for the Schwarzian of @schwarz with respect to the variable $v$. The freedom to change $\mathcal R$ by a fractional linear map drops out by @chsixfraction and @schwarzchain.
+First take smooth boundary labels with the motion and generator hypotheses A1201–A1202. On both rays use the mode and vacuum assumptions A601–A605 and the smearing convention A609. Denote the holomorphic stress in the flat coordinate by $\mathcal T$. In the interior its matrix elements include propagation both before and after the insertion. On the first ray, writing $\eta=2\pi\mathrm iW$ in @cylstress gives
+=twentyflat \mathcal T(W)=(2\pi\mathrm i)^2 T_{\rm cyl}(\eta) :: square of the derivative, zero Schwarzian for a linear map
+> =-4\pi^2\left(\sum_j L_j e^{-2\pi\mathrm i j W}-c/24\right) :: @contourmode and @cylstress
+> \int_0^1\mathcal T(t)\,dt=-4\pi^2(L_0-c/24) :: constant Fourier coefficient
+For example the vacuum value of the last line on a straight cylinder is $\pi^2c/6$. It comes entirely from the coordinate change. For a capped cylinder use the expectation with the stress inserted between the cap vectors, divided by their empty amplitude. This normalized expectation has the following value throughout the interior.
+=twentystress \langle\mathcal T(W)\rangle_{\rm cap}=\frac{c}{12}\mathcal S(\mathcal R,W) :: sphere argument below
+A smooth change of the real label need not extend holomorphically across the seam. To match the two sides, convert the real circle transformation of @pushstress and @twelvescalar to the flat units of @twentyflat. Denote the angle of period $2\pi$ by $q$. Write $J(q)$ for the density whose angular average against $v$ gives $\mathsf T(v)$, interpreted between smooth vectors.
+=twentyshift J(q)=\sum_j L_j e^{-\mathrm i j q} :: @chsixsmear and @contourmode
+> (h_*v)(h(q))=v(q)h'(q) :: @twelvepush for a smooth lift h
+> \operatorname{av}((h_*v)J)=\operatorname{av}(v(h')^2 J\circ h) :: substitute $h(q)$ for the integration angle, adding one more derivative
+> U(h)J(q)U(h)^*=h'(q)^2 J(h(q))-\tfrac c{12} S_{\rm circ}(h)(q)\mathbf1 :: @pushstress with the scalar after @twelvescalar, tested against every v
+Subtract the angular vacuum shift and reverse the sign for the factor $\mathrm i^2$. The two extra terms of the circle Schwarzian are just the terms needed for the shift.
+=twentyflatward [DEFINED] B(q)=-J(q)+c/24 :: flat density in the angular coordinate
+> U(h)B(q)U(h)^*=-h'^2J(h(q))+\tfrac c{12} S_{\rm circ}(h)+c/24 :: @twentyshift
+> S_{\rm circ}(h)=\mathcal S(h,q)+\tfrac12(h'^2-1) :: @circlescalar
+> U(h)B(q)U(h)^*=-h'^2 J(h(q))+\tfrac c{12}\mathcal S(h,q)+\tfrac c{24}h'^2 :: combine constants
+> =h'^2 B(h(q))+\tfrac c{12}\mathcal S(h,q) :: factor the square
+For $t=q/(2\pi)$ put $h_1(t)=h(2\pi t)/(2\pi)$. On the seam the square law in the flat coordinate follows directly.
+=twentyunits h_1'(t)=h'(2\pi t) :: two scales cancel
+> \mathcal S(h_1,t)=(2\pi)^2\mathcal S(h,q) :: @schwarzchain, affine changes have zero Schwarzian
+> \mathcal T(t)=(2\pi)^2B(2\pi t) :: @twentyflat
+> U(h)\mathcal T(t)U(h)^*=h_1'(t)^2\mathcal T(h_1(t))+\tfrac c{12}\mathcal S(h_1,t) :: multiply @twentyflatward by the squared scale
+The change from flat cylinder to disk is $u=\exp(2\pi\mathrm i W)$. Its transformation follows from the mode formulas themselves.
+=twentyround \mathcal S(u,W)=-(2\pi\mathrm i)^2/2 :: @cylstress and linear rescaling
+> u'(W)^2 T(u)=-4\pi^2\sum_jL_j e^{-2\pi\mathrm i jW} :: @contourmode
+> u'(W)^2 T(u)+\tfrac c{12}\mathcal S(u,W)=\mathcal T(W) :: @twentyflat
+To check holomorphy inside the row, expand the two cap vectors in an orthonormal basis of joint energy eigenvectors. Write $\xi$ for an input basis vector of total energy $E$ and $\eta$ for an output basis vector of total energy $F$ in this calculation. A pair of vectors can contribute at most one mode to the sum in @twentyflat.
+=twentyenergypair \mathsf L L_j\xi=L_j\mathsf L\xi-jL_j\xi :: @chsixlevel and commutation with the other ray
+> =(E-j)L_j\xi :: input energy
+> F\langle\eta,L_j\xi\rangle=\langle\eta,\mathsf L L_j\xi\rangle :: self-adjoint energy and the output eigenvector
+> =(E-j)\langle\eta,L_j\xi\rangle :: substitute
+> F=E-j\quad(\langle\eta,L_j\xi\rangle\ne0) :: cancel a nonzero entry
+> j=E-F :: solve for the index
+> |j|\le E+F :: both energies are nonnegative
+A nonintegral difference contributes no mode. Put $W=t+\mathrm i s$ with $0<s<z/2$. The heat factor in @twentycylinder acts on the input when the stress is inserted at the bottom edge. Its vacuum shift is a common constant. Moving the insertion inward gives the following factor for an allowed pair.
+=twentyinnerheat e^{-\pi z E}e^{-2\pi\mathrm i jW}=e^{-\pi z E}e^{2\pi j s}e^{-2\pi\mathrm i jt} :: insert the coordinate in @twentyflat
+> =e^{-\pi z E+2\pi(E-F)s}e^{-2\pi\mathrm i jt} :: @twentyenergypair
+> =e^{-(\pi z-2\pi s)E-2\pi s F}e^{-2\pi\mathrm i jt} :: collect the two energies
+> \left|e^{-\pi z E}e^{-2\pi\mathrm i j W}\right|\le e^{-\delta(E+F)}\quad(\min(2\pi s,\pi z-2\pi s)\ge\delta) :: both heat lengths at least $\delta>0$
+On each closed strip strictly inside the row we can choose such a fixed $\delta$. Denote the contribution of this pair to the mode sum with its heat and cap factors by $B_{\eta,\xi}(W)$. Each cap coefficient has modulus at most one by unitarity. Absorb the fixed shift, normalization by the nonzero empty amplitude and the overall factor in @twentyflat into a constant. The scalar subtraction in @twentyflat is independent of $W$. For derivative order $k\ge0$ we need to bound the powers of the mode index as well.
+=twentyinnerbound \partial_W^k e^{-2\pi\mathrm i jW}=(-2\pi\mathrm i j)^k e^{-2\pi\mathrm i jW} :: differentiate the exponential, with multiplier one at order zero
+> |(-2\pi\mathrm i j)^k|\le(2\pi)^k(1+|j|)^k :: enlarge the absolute index
+> |\langle\eta,L_j\xi\rangle|\le\|L_j\xi\| :: Cauchy–Schwarz for a unit output
+> \le C(1+|j|)^{3/2}(1+E) :: @twelvelevels including the zero mode just after it
+> |\partial_W^k B_{\eta,\xi}(W)|\le C_k(1+|j|)^{k+3/2}(1+E)e^{-\delta(E+F)} :: derivative factor and @twentyinnerheat
+> \le C_k(1+E+F)^{k+5/2}e^{-\delta(E+F)} :: @twentyenergypair and $F\ge0$
+The polynomial factor costs at most half the available damping. To see this put $s_0=E+F$ and use the integer $m=k+3$.
+=twentyabsorb (1+s_0)^{k+5/2}\le(1+s_0)^m :: $1+s_0\ge1$
+> \frac{(\delta(1+s_0)/2)^m}{m!}\le e^{\delta(1+s_0)/2} :: keep one term of the positive exponential series
+> (1+s_0)^m\le m!(2/\delta)^m e^{\delta/2}e^{\delta s_0/2} :: isolate the power
+> |\partial_W^k B_{\eta,\xi}(W)|\le C'_k e^{-\delta(E+F)/2} :: @twentyinnerbound with the fixed factors absorbed
+> \sum_{\eta,\xi}|\partial_W^k B_{\eta,\xi}(W)|\le C'_k\sum_{\eta,\xi}e^{-\delta E/2}e^{-\delta F/2} :: sum over basis vectors with multiplicity
+> =C'_k\left(\Tr e^{-\delta\mathsf L/2}\right)^2 :: factor the two identical sums
+> <\infty :: finite unshifted heat trace in A2001
+This summable bound is uniform on the closed strip. The sum of the holomorphic terms is therefore holomorphic inside the cylinder, with locally uniform convergence for each derivative series.
+In an incoming round cap the powers in @contourmode that survive on the vacuum have $j\le-2$ by @chsixlevel and @vacmode. Thus $-j-2\ge0$ and there is no pole at the center. At the outgoing cap the vacuum is on the left. Use the inverse coordinate $v=1/u$ at its center. Inversion has zero Schwarzian by @chsixfraction.
+=twentyoutgoing \langle\Omega,L_j\xi\rangle=\langle L_{-j}\Omega,\xi\rangle :: adjoint mode on finite energy vectors by A604
+> -j\le-2\quad\text{for a surviving term} :: incoming vacuum condition on the adjoint mode
+> j\ge2 :: reverse the sign
+> du/dv=-1/v^2 :: differentiate the inversion
+> u^{-j-2}(du/dv)^2=v^{j+2}v^{-4} :: transform each power in @contourmode
+> =v^{j-2} :: add exponents
+All surviving powers are nonnegative at this center too.
+### Boundary values with smooth labels
+Moving the stress to a seam removes the damping on one side. We must show that the vectors supplied by the smooth labels still allow differentiation of the boundary values. On one ray put $A=\mathbf1+L_0$. Call a vector smooth for the energy when it belongs to the domains of all positive integer powers of $A$. For a finite energy sum $\xi$ write $\xi_n$ for its component at first energy $n$. Only nonzero outputs enter the following sum, with $p$ a nonnegative integer.
+=twentypowers \|A^p L_j\xi\|^2=\sum_n(1+n-j)^{2p}\|L_j\xi_n\|^2 :: orthogonal shifted levels by @chsixlevel
+> 1+n-j\le(1+n)(1+|j|) :: bound the output weight
+> \|L_j\xi_n\|\le C(1+|j|)^{3/2}(1+n)\|\xi_n\| :: one-ray estimate after @weightedstress
+> \|A^p L_j\xi\|^2\le C^2(1+|j|)^{2p+3}\sum_n(1+n)^{2p+2}\|\xi_n\|^2 :: combine the two bounds
+> \|A^p L_j\xi\|\le C(1+|j|)^{p+3/2}\|A^{p+1}\xi\| :: take roots
+Total energy cutoffs approach a smooth vector in every one of these norms by summability of the weighted squares. Hence the mode images converge in each norm too. For a smooth test its Fourier coefficients decrease faster than every power, by repeated integration by parts over a period. The series of mode images in @chsixsmear therefore converges absolutely in each norm by @twentypowers. For a real test it gives the closed stress on the vector by the cutoff argument of @twelvetrunc. In particular every smooth stress preserves this space of smooth vectors.
+A smooth lift $h$ gives the same preservation for its implementing unitary. Conjugate the energy by the inverse motion, using the constant profile and the scalar of @pushstress.
+=twentylift [DEFINED] B_h=U(h)^* A U(h) :: conjugated positive operator
+> =\mathsf T((h^{-1})_*1)+(1+b_{h^{-1}}(1))\mathbf1 :: @pushstress with the inverse lift
+> B_h^p\xi\in\operatorname{Dom}A\quad(p\ge0) :: iterate smooth-vector preservation on a smooth input
+> A^pU(h)\xi=U(h)B_h^p\xi :: unitary conjugation with the power domains
+The same conclusion holds for the inverse lift. The vacuum is smooth for the energy and heat propagation preserves this property. Thus the vectors on both sides at a smooth seam are smooth for the energy. For such $\eta,\xi$ the shift of the energy gives rapid decay of the stress coefficients.
+=twentymodedecay j\langle\eta,L_j\xi\rangle=\langle\eta,L_j A\xi\rangle-\langle A\eta,L_j\xi\rangle :: @chsixlevel by truncation with @twentypowers
+> |j|^p|\langle\eta,L_j\xi\rangle|\le\sum_{k=0}^p\binom pk|\langle A^k\eta,L_jA^{p-k}\xi\rangle| :: repeat and take absolute values
+> \le C_{p,\eta,\xi}(1+|j|)^{3/2} :: Cauchy–Schwarz and @twentypowers at power zero
+Choosing $p$ larger than the desired derivative order by at least three makes its series summable. This justifies the smooth boundary values used in the stress transformation. For smooth boundary labels the common sphere chart is smooth from each side up to the seam, by the smooth welding argument of §16.3 following @sixteenalmost. Its two boundary parametrizations describe the same points.
+In the cylinder and in each cap subtract $c/12$ times the Schwarzian of the sphere coordinate from the normalized insertion. Write $T_v$ for that insertion in coordinate $v$ before the subtraction. For a coordinate change $u=u(v)$ write $u'=du/dv$. On a seam use the smooth boundary parametrizations in @twentyunits and the passage to a round cap in @twentyround. Only derivatives along the seam are needed for the change of label.
+=twentyremainder [DEFINED] q(v)=T_v-\tfrac c{12}\mathcal S(\mathcal R,v) :: subtract the sphere contribution
+> T_v=(u')^2 T_u+\tfrac c{12}\mathcal S(u,v) :: @twentyunits and @twentyround after division by the empty amplitude
+> \mathcal S(\mathcal R,v)=(u')^2\mathcal S(\mathcal R,u)+\mathcal S(u,v) :: @schwarzchain
+> q(v)=(u')^2 T_u+\tfrac c{12}\mathcal S(u,v)-\tfrac c{12}\left[(u')^2\mathcal S(\mathcal R,u)+\mathcal S(u,v)\right] :: insert both expressions
+> =(u')^2 T_u-\tfrac c{12}(u')^2\mathcal S(\mathcal R,u) :: cancel the terms in $\mathcal S(u,v)$
+> =(u')^2 q(u) :: factor the squared derivative
+Such an object is called a quadratic differential. Its coefficient in the common coordinate $\mathcal R$ has matching values across the two seams. Integrating around a small triangle split along a seam cancels the two seam integrals with opposite orientations. Morera's theorem gives holomorphy across it. At infinity use $v=1/\mathcal R$.
+=twentyspherezero q(\mathcal R)=q(v)(-1/\mathcal R^2)^2 :: quadratic transformation
+> =O(|\mathcal R|^{-4}) :: regular coefficient at $v=0$
+> q(\mathcal R)=0 :: entire, bounded and vanishing at infinity by Liouville's theorem
+This proves @twentystress. A stress reading in a changed coordinate can thus be nonzero on this sphere even though the remaining quadratic differential is zero.
+### The size and sign of the variation
+Let the dot denote differentiation with respect to $\theta$ and let $V(W)$ be the velocity of a fixed label. Orient the boundary with the cylinder on the left. For the bottom edge the derivative of the output adjoint in @twentycylinder inserts $-\mathrm i\mathsf T(2\pi V)$ modulo imaginary multiples of the original amplitude. The sign comes from differentiating the inverse of a unitary. The integral giving that insertion follows from the mode normalization.
+=twentybottom -\frac1{2\pi\mathrm i}\int_0^1 V(t)\mathcal T(t)\,dt=-2\pi\mathrm i\int_0^1 V(t)\left(\sum_jL_j e^{-2\pi\mathrm i jt}-\frac c{24}\right)dt :: @twentyflat
+> =-\mathrm i\mathsf T(2\pi V)+\frac{2\pi\mathrm i c}{24}\int_0^1 V(t)\,dt :: @chsixsmear
+The last term is purely imaginary for tangential motion. At the top the positive contour runs from right to left, giving the opposite generator sign of the input unitary. At that end the modes are read next to the input by moving them through the heat operator by @sixteenmodes, giving the input order in @sixteenvariation. There is also a normal displacement. Write $\ell_{\rm row}=\pi z$ so the top height is $\ell_{\rm row}/(2\pi)$.
+=twentytop V_{\rm normal}=\mathrm i\dot\ell_{\rm row}/(2\pi) :: differentiate the height
+> -\frac1{2\pi\mathrm i}\int_{\rm top} V_{\rm normal}\mathcal T\,dW=\frac{\dot\ell_{\rm row}}{4\pi^2}\int_0^1\mathcal T(t+\mathrm i z/2)\,dt :: reverse the path
+> =-\dot\ell_{\rm row}(L_0-c/24) :: @twentyflat, the height leaves the constant coefficient unchanged
+This is the first-ray derivative of the shifted heat factor. Its constant term must be kept. An arbitrary projective scalar in the annulus variation of §16.1 would not suffice here.
+For the other ray use the product decomposition just after @twelvesubspace. We must keep track of reversal of angular motion as well as complex conjugation. Take words of stress modes applied to the vacuum. Their inner products agree with the corresponding ones on the other ray. Indeed, commuting positive modes to the right by @vir produces only real coefficients determined by the common charge. Each commutator shortens the word. In the ordered terms a positive mode on the right or a negative mode on the left gives zero by the vacuum equations. Remaining zero modes annihilate the vacuum too. Thus conjugating coefficients and sending each word to its partner preserves norms, including all null relations. Write $C$ for the resulting conjugate-linear isometry onto the closed span of the partner words.
+The word spans after closure are preserved by smooth motions. To check this, the projection onto such a closed span preserves finite energy sums, since each word has definite energy. On a finite energy level the projected vector is a finite combination of words by finite multiplicity in A602. Both the span and its orthogonal complement on finite sums are preserved by each mode, using the adjoint mode on words for the latter. Hence the projection commutes with each smooth stress on the finite energy core by @chsixsmear. Boundedness of the projection passes this commutation to the graph closure, then to the resolvents and the unitary flow. The same core argument applies to the identification by $C$.
+For a smooth real velocity $v$ put $v^\natural(q)=-v(-q)$. This is the actual velocity of a reflected motion, by differentiating $-h(-q)$ along its path as in @sixteenedgeaction. A positive unit rotation becomes a negative unit rotation.
+=twentyconjugate b_n(v^\natural)=-b_{-n}(v) :: change angular variable in @smearstress
+> =-\overline{b_n(v)} :: real velocity
+> C\,\mathrm i\mathsf T(v) C^{-1}=-\mathrm i\sum_n\overline{b_n(v)}\,\bar L_{-n} :: conjugate the coefficients on the word core
+> =\mathrm i\bar{\mathsf T}(v^\natural) :: @chsixsmear on the partner ray
+> C e^{\mathrm i t\mathsf T(v)}C^{-1}=e^{\mathrm i t\bar{\mathsf T}(v^\natural)} :: real time and the generator identity
+For a general smooth lift take the path from the identity in @twelveinterpolate. Freeze the angular velocity at the start of each of finitely many short time intervals. Each interval then gives a single flow, so @twentyconjugate applies to the product. The lifts converge with all spatial derivatives as the mesh tends to zero by @sixteenpathderivative and its proof. The smooth velocity and its derivatives are bounded on the compact time interval and a spatial period, as required there.
+Smooth projective continuity in A1201 therefore identifies the two limiting motions up to phase. In a normalized insertion the same phase occurs in numerator and denominator. The heat factors are real functions of the corresponding energies. The normal derivative @twentytop has a real coefficient and is carried to the same expression on the other ray. Thus the second normalized contribution is the complex conjugate of the first. Taking the logarithmic derivative of the modulus adds their real parts.
+=twentyward \partial_\theta\log|a_{\rm cap}|=\operatorname{Re}(\dot a_{\rm cap}/a_{\rm cap}) :: logarithmic derivative away from zero
+> =-2\operatorname{Re}\oint V(W)\langle\mathcal T(W)\rangle_{\rm cap}\frac{dW}{2\pi\mathrm i} :: @twentybottom and @twentytop with both rays
+> =-\operatorname{Re}\oint V(W)\frac{c\,\mathcal S(\mathcal R,W)}{12\pi\mathrm i}\,dW :: @twentystress
+### Approaching the horizontal seams
+Keep the row height fixed and positive while smoothing the boundary labels. For example a term of mode index ten, growing on a shift inwards by $1/40$, is multiplied by $e^{\pi/2}$. If the full heat length is $\pi$ there is still a factor $e^{-10\pi}$ available to multiply it. With a length going to zero the same shift need not even stay in the row.
+The labels of the actual caps are piecewise analytic. The limit of the differentiated amplitudes requires estimates on the boundary velocities as well as the empty amplitudes.
+The two cap arcs meet at fixed labels. The coordinate of @sixteenedges extends analytically past each end in a local chart. At a join the reflected copy gives the same first derivative along the circle by the right angle in @sixteensectorturn for the marked faces of @sixteencut. This matching holds for a range of $\theta$ with the same joins, so it holds for the first spatial derivative of the $\theta$ velocity too. The second spatial derivatives on the pieces are bounded on a small closed parameter interval. The first derivatives have no jumps to contribute point masses to the second derivatives. Thus the boundary lifts are continuously differentiable in $\theta$ with values in $H^2$. Smoothing their periodic parts by convolution converges together with this derivative in $H^2$. The convergence is uniform over that interval by compactness of the two continuous images and the norm bound one for convolution with a positive kernel of mass one.
+The slopes stay bounded below by a positive number, since $H^2$ convergence on the circle gives uniform convergence through one derivative. The chain rule in §16.3 then gives convergence of $\dot h\circ h^{-1}$ in $H^2$. The implementers converge up to phase by the argument ending just after @sixteentwosides. Place the angular velocities next to the heat factor as in @twentybottom. Write $\Pi_n$ for the projection at joint energy $n$, with the sum over the distinct levels of A2001. For a fixed remaining positive heat length $l$ use the level estimate of §16.3 and suppress the harmless constant shift in the energy.
+=twentyheat \|\mathsf T(v)\Pi_n\|\le C(1+n)\|v\|_{H^{3/2}} :: @sixteenimplement on each level
+> \|\mathsf T(v)e^{-l\mathsf L}\|\le\sum_n e^{-ln}\|\mathsf T(v)\Pi_n\| :: sum over distinct energies
+> \le C\|v\|_{H^{3/2}}\sum_n(1+n)e^{-ln} :: first line
+> \le C_l\|v\|_{H^{3/2}}\Tr e^{-l\mathsf L/2} :: $(1+n)e^{-ln/2}$ bounded and each multiplicity at least one
+The adjoint gives the estimate with heat on the left. A derivative of the heat length itself introduces just one energy factor, covered by the same exponential estimate. Consider any sequence of smoothing widths tending to zero with tilts converging in a small closed interval where the limiting vacuum entry in @twentycylinder is nonzero. The approximating lifts and velocities converge in $H^2$ to those at the limiting tilt. The cap vectors therefore converge in norm after phase alignment. Heat and its length derivative converge in operator norm, since the energy powers times the exponential are uniformly small on all sufficiently high levels. The displayed estimate gives the same conclusion for the stress times heat, by applying it to velocity differences and truncating the remaining sum. Thus the vacuum moduli converge to the modulus at that tilt. The limiting modulus is continuous by the argument with the unsmoothed lifts, so it has a positive minimum on the interval. Division in the logarithmic derivative is now safe, and the phases cancel between numerator and denominator. This convergence is uniform on the interval, since any sequence violating uniformity has a subsequence on which the tilts converge. The fundamental theorem of calculus now identifies the limit as the derivative of the limiting log modulus.
+On a circle strictly inside the row, the paragraph after @sixteenwelding gives convergence of the normalized sphere maps. Cauchy's integral formula on smaller disks gives convergence of their derivatives through order three, with first derivative nonzero in a regular sphere chart. Thus @twentystress passes to the interior. Its boundary value is taken by moving in a distance $\epsilon$ before sending $\epsilon$ to zero. For the bottom edge a term of index $j$ gains $e^{2\pi j\epsilon}$. When $j\le0$ this is damping. For $j>0$ commute the mode across the heat.
+=twentymodes L_j e^{-\ell_{\rm row}\mathsf L}=e^{-\ell_{\rm row}\mathsf L}L_j e^{-j\ell_{\rm row}} :: energy drop j by @chsixlevel
+> e^{2\pi j\epsilon}e^{-j\ell_{\rm row}}=e^{-j(\ell_{\rm row}-2\pi\epsilon)} :: combine
+> \le e^{-j\ell_{\rm row}/2}\quad(j>0,\ 2\pi\epsilon\le\ell_{\rm row}/2) :: keep half the heat length
+At the top the contour moves down. The factor from @twentyflat is now $e^{-2\pi j\epsilon}$, of modulus at most one for $j\ge0$. For the growing modes at either edge commute just half the heat factor. Write $l=\ell_{\rm row}/2$ for that length. Use the positive index $k=j$ at the bottom and $k=-j$ at the top.
+=twentybothmodes L_k e^{-l\mathsf L}=e^{-kl}e^{-l\mathsf L}L_k\quad(k>0) :: @twentymodes at half length
+> e^{-l\mathsf L}L_{-k}=e^{-kl}L_{-k}e^{-l\mathsf L} :: take adjoints for the top
+> e^{-2\pi(-k)\epsilon}=e^{2\pi k\epsilon} :: the top growth factor equals the bottom one
+> e^{2\pi k\epsilon}e^{-kl}=e^{-k(l-2\pi\epsilon)} :: combine growth with the commuted factor
+> \le1 :: $2\pi\epsilon\le l$
+The other half of the heat factor remains next to the insertion. Denote by $v_{>N}$ the tail on either sign with $|j|>N$ and let $v^\epsilon_{>N}$ include the corresponding damping. The half length is bounded below locally in the tilt.
+=twentyheattail \|v^\epsilon_{>N}\|_{H^{3/2}}\le\|v_{>N}\|_{H^{3/2}} :: each retained coefficient decreases in modulus
+> \|v_{>N}\|_{H^{3/2}}^2\le (1+N^2)^{-1/2}\sum_{|j|>N}(1+j^2)^2|v_j|^2 :: compare the two Fourier weights
+> \le\frac{2}{\sqrt{1+N^2}}\sum_j(1+j^2+j^4)|v_j|^2 :: $(1+j^2)^2\le2(1+j^2+j^4)$ and include all modes
+> =\frac{2}{2\pi\sqrt{1+N^2}}\|v\|_{H^2}^2 :: Parseval with @sixteenfractional
+The last norm is bounded throughout smoothing. By @twentyheat the tail in the matrix element can therefore be made small before moving the contour. The finite modes converge individually as $\epsilon$ decreases to zero. This identifies the boundary integral in @twentyward as the limit of the interior integrals paired with the original edge velocities.
+### Cutting the contour before estimating corners
+Write $\zeta$ for the line chart of a face. For an arc $I$ with finite ends $u,v$, its logit coordinate $\tau$ and translation field $f_I$ obey
+=twentylogit [DEFINED] \tau=\log\frac{\zeta-u}{v-\zeta} :: local branch on the arc
+> \frac{d\tau}{d\zeta}=\frac1{\zeta-u}+\frac1{v-\zeta} :: differentiate
+> =\frac{v-u}{(\zeta-u)(v-\zeta)} :: bring to a common denominator
+> [DEFINED] f_I(\zeta)=\frac{d\zeta}{d\tau}=\frac{(\zeta-u)(v-\zeta)}{v-u} :: invert
+At infinity use a fractional linear chart with finite endpoints and transform the vector by its derivative. The two horizontal edges $A,C$ of a face have imaginary logit displacement $\mathrm i\theta$. The other edges $B,D_{\rm arc}$ have $\mathrm i(\pi/2-\theta)$ by @sixteencut. Write $\epsilon_I=+1$ on the first pair and $-1$ on the second.
+=twentyvelocity \dot\zeta=\mathrm i\epsilon_I f_I(\zeta) :: differentiate at fixed real logit label
+> V(W)=\left.\partial_\theta W\right|_\zeta+\mathrm i\epsilon_I f_I(\zeta)W'(\zeta) :: chain rule on this edge
+The first term need not vanish at a corner. Taking absolute values there before doing the contour cancellation could leave a divergent integral. We first cut each horizontal edge off the boundary by $\epsilon$, as in @twentymodes, then close the two rectangles separately by inserting the shortened vertical sides. The velocities on the inserted sides agree because both faces use the same label there. Their integrals cancel by opposite orientations.
+The shortened paths in Figure 20.1 avoid the corners where absolute convergence is still in doubt.
+%contours20
+The original velocity on a horizontal edge has an analytic continuation from each piece, given by @twentyvelocity. Replacing the edge values by values at displaced points introduces an error near each corner. At order $\alpha=1/2$, a stress of size $t^{-3/2}$ is too large to pair absolutely with a nonzero constant velocity. A velocity vanishing linearly gives a finite answer.
+=twentymodel \int_\epsilon^1 t^{-3/2}\,dt=2(\epsilon^{-1/2}-1) :: primitive for $0<\epsilon<1$
+> \int_0^\epsilon t\,t^{-3/2}\,dt=2\sqrt\epsilon :: include the vanishing factor
+> 2\sqrt{10^{-4}}=0.02 :: size of the omitted part in this model
+On the original disk the successive circular arcs meet with common tangent by @sixteentiltjets and the change of chart in @sixteenfixedjet. The piecewise bounded second derivatives give a Lipschitz first derivative. For the double, a disk uniformizer on the first half and its reflection in the unit circle on the second half give a sphere coordinate. Estimates on the Schwarzian will follow from Hölder continuity of its nonvanishing derivative up to the edge for each $0<\alpha<1$.
+Choose a chart bounded on the closed tilted disk. Its regular simple boundary $d$ has two square integrable derivatives since its tangent is Lipschitz. Smooth it in $H^2$ as after @sixteenedgevariation, with the normalizations of §16.3 under A1604. The maps $R_n$ from the round disk converge uniformly on the closed disk to the conformal map $R$ by the disk argument just before @sixteendisklabels. Write $h_n$ for the changes from round angle to boundary label. The curves $d_n$ and the lifts $h_n$ converge in $C^1$ by @sixteenedgevariation and the conclusion after @sixteenliftlimit. The limiting speeds are bounded below by positive constants. Thus the differentiated identity in @sixteentangentargument at radius one gives uniform convergence of $R_n'$ on the circle to a continuous nonzero function. Apply the maximum principle after @fivemax to differences of these derivatives. They converge uniformly on the closed disk. At each interior point the first coefficient in @taylorc on a small fixed circle identifies the limit as $R'$. Conformality excludes interior zeros, so the modulus has a positive minimum. The boundary argument of $R'$ is the tangent angle pulled back by the limiting lift minus the circle tangent angle, by @sixteentangentargument. A continuous choice comes from a holomorphic logarithm in the disk, extended by local logarithms at the edge. This argument is Lipschitz because the tangent is Lipschitz and bounded away from zero and the lift has bounded derivative. For $\alpha<\gamma<1$ it is therefore Hölder of order $\gamma$. By the disk identity after @sixteenweaker its conjugate gives the log modulus up to a constant. Use @sixteenconjugate and @sixteenweaker with input exponent $\gamma$ and smaller output exponent $\alpha$. Exponentiating preserves that Hölder bound on the compact range.
+A positive averaging kernel carries the boundary estimate into the disk. Let $F$ denote the derivative just considered, $0<\rho<1/2$ the distance from the circle and $r_0=1-\rho$. The kernel at angular separation $u$ is
+=twentydiskkernel [DEFINED] P_{r_0}(u)=1+\sum_{n\ge1}r_0^n(e^{\mathrm i n u}+e^{-\mathrm i n u}) :: absolutely convergent geometric sums
+> =\frac{1-r_0^2}{1-2r_0\cos u+r_0^2} :: sum and combine denominators
+> =\frac{\rho(1+r_0)}{\rho^2+4r_0\sin^2(u/2)} :: half-angle identity
+> \le\frac{2\rho}{\rho^2+2u^2/\pi^2}\quad(|u|\le\pi) :: $r_0>1/2$ and concavity of sine on $[0,\pi/2]$
+The mean of this kernel is one. Its average against $F(e^{\mathrm i(q+u)})$ equals $F(r_0 e^{\mathrm i q})$. Indeed the negative Fourier coefficients of the boundary function vanish and the remaining ones are the Taylor coefficients, by Cauchy's formula on interior circles followed by uniform convergence to the boundary. The geometric sums multiply the coefficient of order $n$ by $r_0^n$. Subtracting $F(e^{\mathrm i q})$ inside the average gives
+=twentypoisson |F(r_0e^{\mathrm i q})-F(e^{\mathrm i q})|\le C\int_0^\pi\frac{\rho u^\alpha}{\rho^2+u^2}\,du :: boundary estimate and @twentydiskkernel
+> \int_0^\pi\frac{\rho u^\alpha}{\rho^2+u^2}\,du=\rho^\alpha\int_0^{\pi/\rho}\frac{v^\alpha}{1+v^2}\,dv :: set $u=\rho v$
+> \le\rho^\alpha\left(\int_0^1v^\alpha\,dv+\int_1^\infty v^{\alpha-2}\,dv\right) :: positive integrands and two denominator bounds
+> =O(\rho^\alpha) :: both integrals converge for $0<\alpha<1$
+The radial and boundary estimates together give order $\alpha$ relative to any fixed boundary point. Inverting the map preserves this estimate near the point. Indeed along the straight segment to its preimage in the closed round disk the change in the map is the segment times the limiting derivative plus a smaller term. Since the derivative is nonzero the two distances are comparable, and taking the reciprocal of the derivative preserves the Hölder bound.
+At distance $t$ from a vertex use a disk of radius a fixed small multiple of $t$. If it crosses a boundary arc, reflect across its circle, using a regular chart on the target. That circle and the target circle are smooth and their reflection derivatives stay bounded near the end in these charts. On the open arc the reflected derivative agrees with the original one, so their continuous limits at the vertex agree. Each reflection has smooth first derivatives near that point and changes distances by at most a fixed factor. Thus the continued first derivative differs from the vertex derivative by $O(t^\alpha)$ on this disk. The radius can be chosen uniformly since the disk avoids all joins and the face angles are right angles. Subtract the constant derivative before using Cauchy's estimates.
+=twentycorner \mathcal R''=O(t^{\alpha-1}),\qquad\mathcal R'''=O(t^{\alpha-2}) :: divide the variation by the radius and its square
+> (\mathcal R''/\mathcal R')^2=O(t^{2\alpha-2}) :: nonvanishing limiting derivative
+> \mathcal S(\mathcal R,\zeta)=O(t^{\alpha-2}) :: @schwarz and $2\alpha-2>\alpha-2$
+The flat coordinate is analytic with nonzero derivative at each corner by @sixteenchart, so the same bound in $W$ follows by @schwarzchain. In @twentyvelocity the field vanishes at the end. The horizontal and vertical expansions therefore have the same constant there. Continuing the velocity by distance $\epsilon$ changes its value by $O(\epsilon)$, also near the ends where the two analytic pieces meet. For the portion within horizontal distance $\epsilon$ of a vertex the distance on the displaced line is at least $\epsilon$. For the rest it is at least the horizontal distance.
+=twentyseams \text{error}\ \le C\left(\epsilon^2\epsilon^{\alpha-2}+\epsilon\int_\epsilon^1 t^{\alpha-2}\,dt\right) :: length times velocity error times @twentycorner, then integrate the farther part
+> =C\left(\epsilon^\alpha+\epsilon\frac{\epsilon^{\alpha-1}-1}{1-\alpha}\right) :: positive-distance integral
+> =O(\epsilon^\alpha) :: $\alpha<1$
+We can now use the analytic velocities on the entire truncated contours. The first term of @twentyvelocity, expressed in the fixed face chart, is holomorphic throughout the face. Its integral against the holomorphic stress vanishes on each closed truncated contour by Cauchy's theorem. Only the second term remains. By @twentylogit its field is $O(t)$ at the endpoint. After this cancellation the integrand is $O(t^{\alpha-1})$, integrable at zero. Any circular connecting arc of radius $t$ costs $O(t^\alpha)$. These bounds allow the truncated sides to tend to the original sides, by first excluding a fixed neighborhood of each end and then shrinking it with the stated bound on the omitted integrals.
+### The sphere and rectangle contributions
+The Schwarzian chain rule identifies the part of the result that belongs to the sphere. Write $S_R=\mathcal S(\mathcal R,\zeta)$ and $S_W=\mathcal S(W,\zeta)$ on a face. Each side is traversed from the initial to the final end of its arc.
+=twentypull \mathcal S(\mathcal R,W)(W')^2=S_R-S_W :: rearrange @schwarzchain within the face
+> \mathrm i\epsilon_I f_I W'\mathcal S(\mathcal R,W)\,dW=\mathrm i\epsilon_I f_I(S_R-S_W)\,d\zeta :: $dW=W'\,d\zeta$
+> [DEFINED] J_R=\operatorname{Re}\sum_I\epsilon_I\int_{I_{\rm face}} f_I S_R\,d\zeta :: sphere part
+> [DEFINED] J_W=\operatorname{Re}\sum_I\epsilon_I\int_{I_{\rm face}} f_I S_W\,d\zeta :: flat coordinate part
+> \partial_\theta\log|a_{\rm cap}|=-\frac c{6\pi}(J_R-J_W) :: @twentyward, the reflected face doubles the real part after canceling $\mathrm i$
+In the last line reflection across the common side conjugates the differential and reverses orientation. The extra minus from conjugating the imaginary displacement cancels the reversed orientation. Thus the two real contributions agree.
+For the other empty entry use the vector $\psi_s=e^{sX}\Omega/\sqrt{M_0}$. It lies in the domain of $X$ by the holomorphic exponential near zero proved just after @sixteenspectraluniform. A bracket with subscript $s$ means the expectation in this normalized vector. The exponent in $M_0$ is $2s$.
+=twentymoment 2s=1/2-\theta/\pi :: definition in @twentycylinder
+> \partial_\theta M_0=-\pi^{-1}\langle e^{sX}\Omega,Xe^{sX}\Omega\rangle :: differentiate the squared norm on that domain
+> \partial_\theta\log M_0=-\pi^{-1}\langle X\rangle_s :: divide by $M_0$
+> =(m+\langle G_f\rangle_s)/\pi :: @flowconstant with $X=-D$
+> m=2cw/3 :: @calibrated and @twentyangles
+The ray of $\psi_s$ is the tilted disk vacuum by @sixteenray. Let $h$ carry the original angular label $q$ to the angle of the mapped boundary of that disk. On each open arc the old line coordinate and the displaced one differ by a fractional linear map, because adding a constant to the logit multiplies the endpoint ratio by a constant. The translation field is preserved in these coordinates. Put $E(q)=e^{\mathrm i q}$ and write $\zeta(q)$ for the displaced point of the arc. The original angular velocity is the signed profile $f(q)$ of @altvelocity.
+=twentydisk \mathcal R(\zeta(q))=E(h(q)) :: choose the disk uniformizer on the first half
+> \mathcal S(\zeta,q)=\mathcal S(E,q) :: fractional linear changes have zero Schwarzian by @chsixfraction
+> S_{\rm circ}(h)=\mathcal S(E\circ h,q)-\mathcal S(E,q) :: @twelvecircleshift
+> =S_R(\zeta(q))\,\zeta'(q)^2 :: @schwarzchain and the first two lines
+> f(q)\zeta'(q)=\epsilon_I f_I(\zeta(q)) :: transform the signed logit velocity
+> f(q) S_{\rm circ}(h)\,dq=\epsilon_I f_I S_R\,d\zeta :: substitute and change variable
+On $B,D_{\rm arc}$ these boundary arcs already lie on the face. On $A,C$ they run along the other edge of the empty quarter strip removed in @sixteencut. The field times the sphere Schwarzian is holomorphic in that strip. The endpoint estimates of @twentycorner, with the extra factor from the vanishing field, allow the paths to move to the face by Cauchy's theorem. A pole of the sphere coordinate can always be removed locally by a fractional linear change, leaving its Schwarzian unchanged. Consequently the integral of the left side of @twentydisk over the angles equals $J_R$.
+### The stress form on the tilted vacuum
+The law @transportmean was proved for smooth $h$. The tilted label is only known to lie in $H^2$. Norm convergence of its vacuum vectors would suffice for bounded operators. An excitation of small amplitude at a high energy shows the problem for stress. On one ray let $u_n$ be the unit vector along $L_{-n}\Omega$ for $n\ge2$, as in @vacmode.
+=twentynormexample [DEFINED] \xi_n=\sqrt{1-1/n}\,\Omega+n^{-1/2}u_n :: unit vector since the two energies are orthogonal
+> \|\xi_n-\Omega\|^2=(\sqrt{1-1/n}-1)^2+1/n :: orthogonality
+> \longrightarrow0 :: both terms tend to zero
+> \|L_0^{1/2}(\xi_n-\Omega)\|^2=n^{-1}\|L_0^{1/2}u_n\|^2 :: zero vacuum energy
+> =1 :: energy n by @chsixlevel
+The energy form norm $\|u\|_E^2=\|u\|^2+\|L_0^{1/2}u\|^2$ controls stress readings and allows approximation of the tilted vacuum by smooth vectors. Write $\operatorname{av}$ for integration over an angular period divided by $2\pi$.
+Let $v$ be a smooth real profile in a bounded set of $H^1$. The supremum of $|v|$ is uniformly bounded, since a value no larger than the root mean square in modulus can change by at most the integral of $|v'|$ over the circle. Fix $B>1+\sup |v|$ uniformly. The positive velocity $a=B\pm v$ can be straightened by making the new angular scale inversely proportional to its speed.
+=twentystraight [DEFINED] b=(\operatorname{av}(1/a))^{-1},\qquad g'=b/a,\quad g(0)=0 :: slope has mean one, so g is a circle lift
+> (g_*a)(g(q))=g'(q)a(q)=b :: @twelvepush
+> p=g''/g'=-a'/a :: logarithmic derivative
+> \operatorname{av}(ap')=-\operatorname{av}(a'p) :: periodic integration by parts
+> =\operatorname{av}((a')^2/a) :: substitute
+> aS_{\rm circ}(g)=ap'-\tfrac12ap^2+\tfrac12a(g'^2-1) :: @circlescalar
+> =ap'-\tfrac12(a')^2/a+\tfrac12(b^2/a-a) :: substitute p and the new slope
+> \operatorname{av}(a S_{\rm circ}(g))=\tfrac12\operatorname{av}((a')^2/a)+\tfrac12\operatorname{av}(b^2/a-a) :: average and use the integration by parts
+The first average is bounded by the $H^1$ bound since $a>1$. Both $a$ and $b$ have the same uniform upper and lower bounds because $b$ is the reciprocal of a mean reciprocal. The scalar obtained just after @twelvescalar is therefore bounded. On smooth vectors we have
+=twentyform U(g)\mathsf T(a)U(g)^*=bL_0-\frac c{12}\operatorname{av}(a S_{\rm circ}(g))\mathbf1 :: @pushstress and the conclusion after @twelvescalar
+> \mathsf T(a)\ge-C\mathbf1 :: conjugate back and use $L_0\ge0$
+> BL_0\pm\mathsf T(v)\ge-C\mathbf1 :: insert each choice of a
+> \pm\mathsf T(v)\le BL_0+C\mathbf1 :: take the other sign and rearrange
+For tests of $H^1$ norm at most one, @twentyform holds with common constants. Normalize a nonzero test to that ball. For smooth vectors $u,w_1$ of unit energy form norm set $D_v(u)=\langle u,\mathsf T(v)u\rangle$.
+=twentypolar |D_v(u)|\le C_1\|v\|_{H^1}\|u\|_E^2 :: rescale the test in @twentyform, valid for arbitrary $u$
+> 4\langle u,\mathsf T(v)w_1\rangle=\sum_{j=0}^3(-\mathrm i)^j D_v(u+\mathrm i^j w_1) :: expand, with the inner product linear on the right by A907
+> \|u+\mathrm i^j w_1\|_E\le2 :: triangle inequality for the unit vectors
+> |\langle u,\mathsf T(v)w_1\rangle|\le4C_1\|v\|_{H^1} :: four terms of squared norm at most four
+Restoring the two norms multiplies the last bound by $\|u\|_E\|w_1\|_E$. Energy cutoffs are dense in the form domain by the spectral theorem. Fourier truncations approximate $H^1$ profiles in that norm on profiles. Thus the pairing extends continuously to both limits.
+For smooth $h_i$ converging to $h$ in $H^2$ with slopes bounded below, the inverses have the same convergence by the chain rule of §16.3. Denote the pushed rotation by $v_i=(h_i)_*1$. The slope and second derivative bounds give a common $H^1$ bound on these profiles.
+=twentymoved v_i(h_i(q))=h_i'(q) :: @twelvepush
+> v_i'(h_i(q))=h_i''(q)/h_i'(q) :: differentiate and divide
+> \int |v_i'|^2=\int |h_i''|^2/h_i' :: change variables
+> \le C\int |h_i''|^2 :: slopes bounded below
+> \sup_i\|v_i\|_{H^1}<\infty :: $H^2$ bounds and the common upper bound on slopes
+In the scalar correction @circlescalar the derivative of $h_i''/h_i'$ has zero average. The integral of its square before differentiation is uniformly bounded by the same slope and second derivative estimates. Thus @pushstress with the constant test one gives a uniform bound on conjugated energies.
+=twentyformmap U(h_i)L_0U(h_i)^*=\mathsf T(v_i)-\tfrac c{12}\operatorname{av}(S_{\rm circ}(h_i))\mathbf1 :: @pushstress and the conclusion after @twelvescalar
+> \le C'(1+L_0) :: @twentyform with @twentymoved and the scalar bound
+> \|U(h_i)^*u\|_E^2\le(1+C')\|u\|_E^2 :: take the form and add the squared norm
+The estimate extends from smooth vectors by closure and also holds for the inverses. The two-ray action has both estimates with the reflected label on the second ray by @twelvereflect. Use the sum of the two energies in the form norm from now on.
+Choose phases so that the vacuum vectors $\psi_i=\mathcal U(h_i)^*\Omega$ converge in norm, using the convergence argument around @sixteentwosides. To estimate their differences in form norm, apply the common unitary $\mathcal U(h_i)$ first. The other vector becomes the transformed vacuum of a quotient lift $g=h_j\circ h_i^{-1}$, up to a phase, and $g$ tends to the identity in $H^2$ as both indices grow. The energy part of the difference with the vacuum is independent of that phase because the vacuum has zero energy. On the first ray it is
+=twentyquotient \langle\Omega,U(g)L_0U(g)^*\Omega\rangle=-\frac c{12}\operatorname{av}(S_{\rm circ}(g)) :: the conclusion after @twelvescalar and zero vacuum mean of the pushed stress
+> =\frac c{24}\operatorname{av}\left((g''/g')^2+1-(g')^2\right) :: @circlescalar and periodicity
+> \longrightarrow0 :: $g''\to0$ in second norm and $g'\to1$ uniformly
+On the second ray @twelvereflect evaluates the first derivative at the negative angle and negates the second derivative there. The square of their ratio removes this minus sign. Changing the integration variable from $q$ to $-q$ and using periodicity leaves the average in @twentyquotient unchanged. Thus the second energy tends to zero too. To see how this controls the original difference set $\chi=\mathcal U(h_i)(\psi_i-\psi_j)$ and write $\|\cdot\|_E$ with the total energy.
+=twentyformlimit \|\chi\|=\|\psi_i-\psi_j\|\longrightarrow0 :: unitarity and the chosen norm convergence
+> \|\mathsf L^{1/2}\chi\|^2=\|\mathsf L^{1/2}\mathcal U(g)^*\Omega\|^2 :: the vacuum term has zero energy and the phase disappears
+> \longrightarrow0 :: @twentyquotient for the two rays
+> \|\psi_i-\psi_j\|_E^2\le C\|\chi\|_E^2 :: undo the common unitary by @twentyformmap
+> \longrightarrow0 :: add the two limits
+The square root of the energy is closed, so the form norm is complete. The limit is the tilted vacuum up to phase.
+The sum of the two limiting stress forms at $f$, including the $2\pi$ in @oneraygen and the two rays in @tworaygen, must agree with the expectation of the operator $G_f$ in @twentymoment. Write $B_f$ for the combined form, $P_n$ for the cutoff through total energy $n$ on the vacuum modules and $u_n=P_n\psi_s$. For these arguments the signed profile has the Fourier convergence in @weightflow, which controls the sum by @weightedstress. Thus on finite energy vectors the form agrees with the mode sum @oneraygen. The vector $\psi_s$ is in the domain of the closure of $G_f$ by @twentymoment and @flowconstant.
+=twentyidentify B_f(u_n,\psi_s)=\lim_{j\to\infty}B_f(u_n,P_j\psi_s) :: form norm convergence of cutoffs and @twentypolar
+> =\lim_{j\to\infty}\langle G_f u_n,P_j\psi_s\rangle :: finite-energy form and symmetry
+> =\langle G_fu_n,\psi_s\rangle :: norm convergence in the second argument
+> =\langle u_n,G_f\psi_s\rangle :: operator domain just checked
+> B_f(\psi_s,\psi_s)=\langle\psi_s,G_f\psi_s\rangle :: let n grow in the first and fourth expressions
+Finally take $p_i=h_i''/h_i'$ and $p=h''/h'$. The convergence of the pairing of $S_{\rm circ}(h_i)$ with a test $f$ is distributional, meaning we integrate by parts before taking the limit.
+=twentydistribution p_i\longrightarrow p\quad\text{in }L^2 :: $H^2$ convergence with uniformly positive slopes
+> \|p_i^2-p^2\|_1\le\|p_i-p\|_2\|p_i+p\|_2 :: factor and apply Cauchy–Schwarz
+> \longrightarrow0 :: the second norm is bounded
+> \int f S_{\rm circ}(h_i)=-\int f'p_i+\tfrac12\int f(h_i'^2-1-p_i^2) :: @circlescalar and periodic integration by parts
+> \longrightarrow-\int f'p+\tfrac12\int f(h'^2-1-p^2) :: $f'\in L^2$ and f bounded
+On open arcs this gives the ordinary expression in @twentydisk, since the boundary map is analytic there. To check the endpoints use a cutoff $\eta_\delta$ equal to one within $\delta$ of a join, decreasing linearly to zero at distance $2\delta$ and zero farther away. The signed velocity $f$ vanishes at the join. On the support of this cutoff
+=twentycutoff |f|\le C\delta :: bounded derivative by @altends
+> |(f\eta_\delta)'|\le |f'|+|f|/\delta :: product rule almost everywhere
+> \le C' :: preceding estimate
+> \|f\eta_\delta\|_{H^1}^2=O(\delta) :: bounded squared integrands on length at most $4\delta$
+The right side of @twentydistribution is continuous on $H^1$ tests by Cauchy–Schwarz and the supremum bound used before @twentystraight. The cutoff terms at all four joins disappear there by @twentycutoff. They disappear from the ordinary integrals too, since the integral of $O(t^{\alpha-1})$ up to $2\delta$ is $O(\delta^\alpha)$ by @twentycorner. Thus there is no extra contribution supported at the joins.
+=twentysphere \langle G_f\rangle_s=-\frac c6 J_R :: @transportmean in the limit and @twentydisk
+> \partial_\theta\log M_0=m/\pi-\frac c{6\pi}J_R :: @twentymoment
+> \partial_\theta\log M_0-\partial_\theta\log|a_{\rm cap}|=m/\pi-\frac c{6\pi}J_W :: subtract @twentypull
+The entire dependence on the unknown sphere map has canceled. Only an integral on a known rectangle remains.
+### The absolute cost at real tilt
+A translated real logit $v$ on $A$ or $C$ can be chosen with $u=\tanh(v/2)$ in @sixteenedges. Put $a=\sqrt{1-x}$ and $t=\cos\theta$ in this calculation. The coordinate $W$ differs from the face primitive by a constant scale and translation. Neither alters the Schwarzian.
+=twentyedge \frac{du}{dv}=(1-u^2)/2 :: differentiate the hyperbolic tangent
+> \frac{1+u^2}{1-u^2}=\cosh v :: double-angle identity
+> \frac{dW}{dv}\ \propto\ \frac{1-u^2}{2[a(1+u^2)+t(1-u^2)]} :: @sixteenhorizontal
+> \propto\ (a\cosh v+t)^{-1} :: divide out $1-u^2$
+The point $\zeta$ is fractional linear in $e^v$ by @twentylogit. Its Schwarzian in $v$ is $-1/2$ by @cylstress and @chsixfraction. The moving coordinate has the following correction.
+=twentyedgecorr [DEFINED] B_v=a\cosh v+t,\qquad p_W=W_{vv}/W_v :: write $W_v$ for the derivative
+> p_W=-a\sinh v/B_v :: logarithmic derivative in @twentyedge
+> p_W'=-a\cosh v/B_v+a^2\sinh^2 v/B_v^2 :: differentiate
+> \mathcal S(W,v)+\tfrac12=-a\cosh v/B_v+\frac{a^2\sinh^2 v}{2B_v^2}+\tfrac12 :: @schwarz
+> =\frac{t^2-a^2\cosh^2 v+a^2\sinh^2 v}{2B_v^2} :: common denominator and expansion
+> =\frac{d^2}{2B_v^2} :: @twentysides
+Since $d\zeta/dv=f_I$, the square of this derivative in @schwarzchain supplies both the vector field and the integration differential.
+=twentyedgeint \int_{I_{\rm face}}f_I S_W\,d\zeta=\int_{\mathbb R}[\mathcal S(W,v)-\mathcal S(\zeta,v)]\,dv :: change variable
+> =\frac{d^2}2\int_{\mathbb R}\frac{dv}{(a\cosh v+t)^2} :: @twentyedgecorr
+> \int_{\mathbb R}\frac{dv}{a\cosh v+t}=2I(a,t) :: @twentyedge and @twentywidth
+> \int_{I_{\rm face}} f_I S_W\,d\zeta=-d^2\partial_t I(a,t) :: differentiate at fixed a, dominated by $a^{-2}/\cosh^2 v$ for $t\ge0$
+For $d\ne0$, use $\cosh k_0=t/a$ and $\sinh k_0=d/a$. The sign of $d$ is already fixed by @twentyangles.
+=twentyflatint \partial_t d=t/d :: differentiate the square
+> \partial_t k_0=1/d :: differentiate the hyperbolic cosine
+> -d^2\partial_t(k_0/d)=-d\,\partial_t k_0+k_0\partial_t d :: quotient rule
+> =k_0 t/d-1 :: insert both derivatives
+> =k_0\coth k_0-1 :: ratio of hyperbolic functions
+As $d$ tends to zero at fixed $a$, the integral of $1/B_v^2$ remains bounded by the integral of $a^{-2}/\cosh^2 v$. Its product with $d^2/2$ therefore tends to zero and is zero at $d=0$. On the right, $\sinh k_0/k_0$ and $\cosh k_0$ both tend to one from either branch, so the difference from one tends to zero too. On $B,D_{\rm arc}$ the exchange $x\mapsto1-x$, $\theta\mapsto\pi/2-\theta$ interchanges the two side integrals. The new squared root parameter is $-d^2$. Its angle can be taken to be $\mathrm i\varphi$ up to sign, which drops out of the even product with the hyperbolic cotangent.
+=twentyother (\mathrm i\varphi)\coth(\mathrm i\varphi)-1=\varphi\cot\varphi-1 :: imaginary angle identities
+> J_W=2(k_0\coth k_0-1)-2(\varphi\cot\varphi-1) :: opposite signs in @twentypull
+> =2(k_0\coth k_0-\varphi\cot\varphi) :: cancel constants
+!Result|Real normalization|Under A2001–A2003, @twentycrossend and the following derivative determine $e$ at every equal real tilt. All quotients at a zero angle use their continuous limits.
+=twentyanomaly \partial_\theta e=-\frac2{a_*}\left(\frac m\pi-\frac c{6\pi}J_W\right) :: @twentycap and @twentysphere
+> =-\frac{12}{\pi c}\left(\frac{2cw}{3\pi}-\frac c{3\pi}(k_0\coth k_0-\varphi\cot\varphi)\right) :: @twentymoment and @twentyother
+> =\frac4{\pi^2}(k_0\coth k_0-\varphi\cot\varphi-2w) :: cancel the common charge
+We derived this formula near the direct endpoint. The actual scalar is positive on the open real diagonal and holomorphic in a neighborhood of each such point by the positive equal-row test following @twentydata and the result introducing @seventeencovers. Hence its real logarithm there is real analytic. On the right the products are even analytic functions at zero, and the angle squares are analytic there since the local inverses of sine and hyperbolic sine in @twentyangles are odd and analytic at zero, with derivative one. The identity theorem along the connected open diagonal extends the derivative to every interior tilt. It is only this scalar identity that we continue. The construction with caps was local.
+At the square and the middle tilt both angle products tend to one and $w=0$. The cost is stationary there. In the opening geometry the two products still cancel when $d=0$. The position term now gives a nonzero slope.
+=twentyslopetest d^2=\tfrac14-\sin^2(\pi/6)=0 :: choose $x=1/4,\theta=\pi/6$
+> z=\sqrt3 :: @twentysides
+> -2w=-\log(1/3)=\log3 :: @twentyangles
+> \partial_\theta e=4\log3/\pi^2 :: @twentyanomaly
+> \simeq0.445251\ {\rm rad}^{-1} :: derivative per radian
+A positive slope means that increasing this angle increases the suppression from the scalar. As a check that uses both endpoints, integrate @twentyanomaly from zero at this $x$. In the integrand we can use $k_0\coth k_0=W_{\rm f}\cos\theta$ and $\varphi\cot\varphi=H_{\rm f}\sin\theta$ by @twentysides. Equal arguments of the two angle functions no longer require division by a small number. The direct vacuum calculation supplies an independent endpoint.
+=twentyendpointcheck e(0)+\int_0^{\pi/2}\partial_\theta e\,d\theta\simeq0.838401437 :: composite Simpson rule on 512 equal subintervals
+> 2\operatorname{arcosh}(2)/\pi\simeq0.838401437 :: @twentydirect
+> |\text{quadrature}-2\operatorname{arcosh}(2)/\pi|<10^{-9} :: numerical difference before rounding
+This checks the sign and scale of the two contributions over the interval. It would miss errors that integrate to zero. The multiplicity of a measured frequency still needs to be supplied independently.
+## 20.3 | Optimization on the square
+The same real tilt need not work for all the detector frequencies. A large period suppresses high energies and enhances the vacuum. For an energy $\Delta$ the suppression increases with $e+D_s z$, where $D_s=12\Delta/c-1$. The change of $e$ with the arc positions determines where this choice is hardest.
+### The change at fixed period
+Start at the period of one used by the equal arcs at $x=1/2,\theta=\pi/4$. Keep this period fixed while moving to the opening geometry $x=1/4$. We can do this by adjusting $\theta$, since the two endpoint periods there are about $0.83840$ and $2.85960$ by @twentydirect and @twentycrossend. The following numbers predict the sign of the change in cost.
+=twentyfixedtest w(1/4)=-\tfrac12\log3 :: @twentyangles
+> \theta(1/4)\simeq1.319887\ {\rm rad} :: bisect @twentysides to match the two lengths
+> e(1/2,\pi/4)\simeq0.742454 :: integrate @twentyanomaly as in @twentyendpointcheck
+> e(1/4,\theta(1/4))\simeq0.859830 :: same procedure at the other positions
+> 0.859830-0.742454=0.117376 :: change using the displayed costs
+The sign at other periods depends on a derivative with respect to $w$ as well as the one in @twentyanomaly. Use subscripts for partial derivatives. Away from $d=0$ put $C=\coth k_0$ and $P_1=\cot\varphi$.
+=twentytrig \cosh k_0=\cos\theta/\sqrt{1-x} :: @twentyangles and the positive cosine
+> \cos\varphi=\sin\theta/\sqrt x :: @twentyangles and the positive sine
+> C=\cos\theta/d,\qquad P_1=\sin\theta/d :: divide by the respective sine functions
+> \frac{dw}{dx}=\tfrac12(1/x+1/(1-x)) :: differentiate @twentyangles
+> x_w=2x(1-x) :: invert
+Differentiating the two cosines at fixed $x$ and then at fixed $\theta$ gives four changes. The signs on the ordinary and the hyperbolic sine differ.
+=twentypartials \sinh k_0\,(k_0)_\theta=-\sin\theta/\sqrt{1-x} :: first line of @twentytrig
+> (k_0)_\theta=-P_1 :: divide by $d/\sqrt{1-x}$
+> -\sin\varphi\,\varphi_\theta=\cos\theta/\sqrt x :: second line of @twentytrig
+> \varphi_\theta=-C :: divide by $-d/\sqrt x$
+> \sinh k_0\,(k_0)_w=\cosh k_0\,x_w/(2(1-x)) :: derivative of inverse square root
+> (k_0)_w=x C :: use @twentytrig
+> -\sin\varphi\,\varphi_w=-\cos\varphi\,x_w/(2x) :: derivative of inverse square root
+> \varphi_w=(1-x)P_1 :: use @twentytrig
+In the quotient $z=\varphi/k_0$ multiplication by $k_0^2$ eliminates the denominator of the derivative.
+=twentyzchange -k_0^2 z_\theta=\varphi(k_0)_\theta-k_0\varphi_\theta :: quotient rule
+> =k_0C-\varphi P_1 :: @twentypartials
+> [DEFINED] G=k_0 C-\varphi P_1-2w :: the factor in @twentyanomaly
+> [DEFINED] J=-k_0^2 z_w=\varphi(k_0)_w-k_0\varphi_w :: quotient rule
+> =x\varphi C-(1-x)k_0 P_1 :: @twentypartials
+The missing derivative $e_w$ can be found by integrating $G_w$ from the known endpoint. We first look for an antiderivative in $\theta$. Two elementary cancellations give the answer.
+=twentycot \frac{dC}{dk_0}=-1/\sinh^2 k_0=-(1-x)/d^2 :: @twentyangles
+> \frac{dP_1}{d\varphi}=-1/\sin^2\varphi=-x/d^2 :: @twentyangles
+> xC^2-(1-x)P_1^2=\frac{x\cos^2\theta-(1-x)\sin^2\theta}{d^2} :: @twentytrig
+> =(x-\sin^2\theta)/d^2=1 :: @twentyangles
+The difference of squares in @twentycot will appear once with each sign. It cancels the extra constant from differentiating the $-2w$ in $G$ when we compare $G_w$ with $J_\theta$.
+=twentycompat G_w=xC^2-\frac{x(1-x)}{d^2}k_0C-(1-x)P_1^2+\frac{x(1-x)}{d^2}\varphi P_1-2 :: product rule with @twentypartials and @twentycot
+> =-1-\frac{x(1-x)}{d^2}(k_0C-\varphi P_1) :: group the squares
+> J_\theta=x\left(-C^2+\frac{1-x}{d^2}\varphi P_1\right)-(1-x)\left(-P_1^2+\frac x{d^2}k_0 C\right) :: product rule in @twentyzchange
+> =-1-\frac{x(1-x)}{d^2}(k_0C-\varphi P_1) :: @twentycot
+> =G_w :: compare
+At $d=0$ it is the original $G$ and $J$ that we differentiate. The first is analytic there as in @twentyanomaly, and $J$ uses the analytic $k_0^2$ and the ratio of the two positive side integrals. Thus the identity continues across the removable point. At $\theta=0$ the angle $\varphi$ tends to $\pi/2$ and $d$ to $\sqrt x$.
+=twentyinitial J(w,0)=x(\pi/2)/\sqrt x :: @twentyzchange with $P_1=0$
+> =\pi\sqrt x/2 :: cancel a square root
+> e_w(w,0)=\frac2\pi\frac{x_w}{2\sqrt x(1-x)} :: @twentycrossend
+> =2\sqrt x/\pi :: @twentytrig
+> =4J(w,0)/\pi^2 :: compare
+The endpoint derivatives used here are regular. Near $\theta=0$ one may write $\varphi=\arccos(\sin\theta/\sqrt x)$ and near $\pi/2$ use $k_0=\mathrm i\arccos(\cos\theta/\sqrt{1-x})$. For $x$ in a compact interval inside $(0,1)$ the integrand $G$ and its $w$ derivative extend continuously to both ends. Differentiation under this finite integral therefore gives
+=twentytransport e_w(w,\theta)=e_w(w,0)+\frac4{\pi^2}\int_0^\theta G_w(w,t)\,dt :: integrate @twentyanomaly and differentiate
+> =\frac4{\pi^2}\left(J(w,0)+\int_0^\theta J_t(w,t)\,dt\right) :: @twentyinitial and @twentycompat
+> =-4k_0^2 z_w/\pi^2 :: fundamental theorem and @twentyzchange
+> e_\theta=-4k_0^2 z_\theta/\pi^2-8w/\pi^2 :: @twentyanomaly and @twentyzchange
+> de=-\frac{4k_0^2}{\pi^2}\,dz-\frac{8w}{\pi^2}\,d\theta :: combine the two derivatives
+Increasing $w$ increases $x$. It decreases the first argument of the width integral @twentysides and increases that of the height integral. Increasing $\theta$ decreases the second argument of the width integral and increases that of the height integral in the interior. Both effects increase width and decrease height. To see this write $B(u)=a(1+u^2)+t(1-u^2)$ as in @twentywidth. The lower bound $B(u)\ge a>0$ allows differentiation on compact parameter intervals.
+=twentymonotone I_a=-\int_{-1}^1\frac{1+u^2}{B(u)^2}\,du<0 :: positive integrand before the sign
+> I_t=-\int_{-1}^1\frac{1-u^2}{B(u)^2}\,du<0 :: positive in the open interval before the sign
+> \partial_j W_{\rm f}>0,\qquad\partial_j H_{\rm f}<0\quad(j=w,\theta) :: signs of the two argument changes
+> z_j=\frac{W_{\rm f}\partial_j H_{\rm f}-H_{\rm f}\partial_j W_{\rm f}}{W_{\rm f}^2} :: quotient rule for @twentysides
+Both derivatives are strictly negative since both lengths are positive. Thus we can differentiate a path along which the period is held fixed.
+=twentyfixed z_\theta<0,\qquad z_w<0 :: derivative of the positive ratio in @twentysides
+> 0=z_w+z_\theta\,d\theta/dw :: along any path of fixed period
+> d\theta/dw=-z_w/z_\theta :: the denominator is nonzero
+> \left.\frac{de}{dw}\right|_z=\frac{8w}{\pi^2}\frac{z_w}{z_\theta} :: @twentytransport with $dz=0$
+The sign is the sign of $w$. The square $w=0$ is therefore the minimum along a fixed-period path whenever it is accessible. A choice that supplies enough suppression at the square will continue to do so at the same period, if that period can be reached.
+### Matching the count at one energy
+At threshold $D_s=0$ the energy term vanishes. On the square @twentytransport gives zero slope in $z$ when $k_0=0$, the middle tilt where $z=1$. For lower energies the preferred period moves toward the shorter endpoint. For higher ones it moves toward the longer endpoint.
+=twentytrial [DEFINED] D_s=12\Delta/c-1=4b^2 :: @eighteenchart with A1803–A1804 and A2003
+> [DEFINED] b_0=\operatorname{arsinh}(1)/\pi :: contact point of @eighteenchart
+> \frac d{dz}(e+D_s z)=D_s-4k_0^2/\pi^2 :: @twentytransport with $w=0$
+> \partial_\theta(k_0^2)=-2k_0\sin\theta/d :: @twentypartials for $d\ne0$, with the next line giving the continuous extension
+> =-2W_{\rm f}\sin\theta<0 :: @twentysides including the limit
+Since $z_\theta<0$, $k_0^2$ increases with $z$. It begins at $-\pi^2/4$ at the direct endpoint and reaches $\pi^2 b_0^2$ at the crossed one by @twentyangles. Thus the derivative in @twentytrial changes from positive to negative for each interior $D_s$ in $[-1,4b_0^2]$. At either limiting value the maximum occurs at the corresponding endpoint.
+=twentybest k_0^2=\pi^2D_s/4 :: stationarity or limiting endpoint
+> k_0=\pi b :: matched branches in A2003
+> \sin\varphi=\sinh k_0 :: equal square roots in @twentyangles at $x=1/2$
+> \varphi=\pi V_0(b) :: @eighteenpotential on the positive imaginary or nonnegative real segment
+> [DEFINED] z_*(D_s)=V_0(b)/b :: maximizing period by @twentysides for $b\ne0$, extended at zero below
+> z_*(0)=1 :: derivative of $\arcsin(\sinh(\pi b))/\pi$ at zero
+The value of the maximum can be found without another integral in $\theta$. Denote it by $M(D_s)$. In the open range the maximizing tilt varies differentiably with $D_s$ by the strict derivative of $k_0^2$ in @twentytrial. Its movement contributes zero to the derivative of the maximum.
+=twentyderivative M'(D_s)=z_*+\left(D_s-\frac{4k_0^2}{\pi^2}\right)z_*'(D_s) :: chain rule and @twentytrial
+> =z_* :: @twentybest
+> \frac{db}{dD_s}=\frac1{8b}\quad(b\ne0) :: differentiate @twentytrial
+> \frac d{dD_s}\frac{6A(b)}\pi=\frac6\pi\operatorname{Re}\left(\frac{4\pi}3 V_0(b)\frac1{8b}\right) :: @eighteenpotential on each open segment with $b\ne0$
+> =z_* :: @twentybest, real ratio on both segments
+The continuous strictly decreasing function $k_0^2$ of $\theta$ has a continuous inverse on its closed range. Thus the maximizing tilt varies continuously even through the threshold and at the ends. The lengths in the period are continuous and positive there, and the real cost has the finite limits computed in §20.2. This gives continuity of $M$. The integrand defining $A$ is continuous on both closed segments of the path and has the same value zero on both sides of the join. Its integral is therefore continuous there and at the ends. Their constants agree at $D_s=-1$, since $e=z$ there by @twentydirect and $A(\mathrm i/2)=0$ by @eighteenpotential.
+!Result|Suppression at the square|Under A2001–A2003 and $-1\le D_s\le4b_0^2$, the largest exponent available at the square equals the exponent in the unit-bin count. At positive shifted energy its period also satisfies a slope bound.
+=twentyoptimum M(D_s)=6A(b)/\pi :: @twentyderivative with the common initial value
+> a_* M(D_s)=cA(b) :: multiply by @twentydata
+> D_s z_*^2=4\varphi^2/\pi^2\quad(D_s>0) :: @twentybest and $z_*=\varphi/k_0$
+> \le1 :: $0\le\varphi\le\pi/2$
+At $c=120$ the threshold frequency is ten oscillator spacings and contact occurs at about $13.14833$ spacings by @eighteenchart. The period changes from one at threshold to about $1.78221$ at contact, where the slope bound is saturated. At threshold Chapter 18 gives an independent way to check @twentyfixedtest. The positive count exponent comes entirely from the integral on the light side.
+=twentythreshold M(0)=6A(0)/\pi :: @twentyoptimum
+> =\frac4\pi\int_0^1\operatorname{arsinh}(\sin(\pi t/2))\,dt :: @eighteenpotential at threshold and @eighteenlight
+> \simeq0.742454 :: composite Simpson rule with 512 equal subintervals
+> |6A(0)/\pi-e(1/2,\pi/4)|<10^{-9} :: numerical comparison of the two quadratures before rounding
+The count concerns how many states a counter could include in its window. Equality of the exponents places no lower bound on the population of a particular window.
+### When the preferred period is out of reach
+We may first exchange the two pairs to arrange $x\le1/2$. For $r_j=1/8+\mathrm i\epsilon_jt_j$ with $\epsilon_j=(-1)^{j+1}$, @seventeenopposite gives
+=twentyexchange (r'_1,r'_2,r'_3,r'_4)=(1/4-r_1,1/4-r_4,1/4-r_3,1/4-r_2) :: use the other marking
+> (t'_1,t'_2,t'_3,t'_4)=(-t_1,-t_4,-t_3,-t_2) :: subtract each tilt from one quarter with the same parity of index
+> T(1-x)=T(x) :: @fourtimes with the same one-cell trace, even kernels and unit absolute Jacobian
+Here $T(1-x)$ denotes the experiment with the cyclically exchanged pair and its induced references. The limiting periods follow from @twentydirect and @twentycrossend because $z_\theta<0$.
+=twentyaccessible z_{\min}(x)=\frac2\pi\operatorname{arcosh}(1/\sqrt x) :: direct endpoint
+> z_{\max}(x)=\frac{\pi}{2\operatorname{arcosh}(1/\sqrt{1-x})} :: crossed endpoint
+> z_{\min}(1/2)=2b_0,\qquad z_{\max}(1/2)=1/(2b_0) :: $\cosh(\operatorname{arsinh}1)=\sqrt2$
+Both endpoints increase as $x$ decreases. For example $x=1/4$ allows periods from about $0.83840$ to $2.85960$. Figure 20.2 shows that the threshold period of one still fits. The vacuum period $2b_0$ lies below this interval.
+%periods20
+If $z_*$ lies in the final range, it lies in every intermediate range. Strict monotonicity in $\theta$ gives a unique tilt at each position along this path. For positions converging to any one of them, the tilts lie in the compact interval $[0,\pi/2]$. Each convergent subsequence gives the target period in the limit because the side integrals have positive denominators bounded away from zero on the path. Uniqueness therefore gives convergence of the full sequence, even when the limiting tilt is an endpoint. By @twentyfixed the new cost is at least the square cost. The only missing case is $z_*<z_{\min}(x)$. On the square the direct endpoint has $e=z$ and we have
+=twentylost \frac{de}{dz}=-4k_0^2/\pi^2\le1 :: @twentytransport and $k_0^2\ge-\pi^2/4$
+> e(z_*)\le z_* :: integrate from the direct endpoint
+> M(D_s)\le(1+D_s)z_* :: add $D_s z_*$
+> \le(1+D_s)z_{\min}(x) :: $D_s\ge-1$
+> =e(x,\pi/2)+D_s z_{\min}(x) :: @twentydirect
+Thus the direct endpoint supplies the missing value. For sufficiently small $x$ an even shorter argument bounds all the bins together.
+!INPUT|A2004|
+Use the full cumulative count A1802 of A704 with descendants and both endpoints. Write $\mathcal P(c)$ for a polynomial bound whose constants may increase between lines, uniform in the theory at the fixed light-count constants and in the positions. It is needed only for sufficiently large $c$.
+=twentysmall T\le4\|Y(1/4)\|_4^4 :: @endpointlegs
+> =4e^{-a_*z_{\min}}Z(z_{\min}) :: @twentydirect
+> \le4e^{-a_*z_{\min}}\mathcal P(c)e^{a_*z_{\min}}\quad(z_{\min}\ge1) :: @eighteencoarse
+> =4\mathcal P(c) :: cancel
+For example $x=1/10$ gives $z_{\min}\simeq1.15766$, so this estimate applies. In the remaining case
+=twentycompact \operatorname{arcosh}(1/\sqrt x)<\pi/2 :: @twentyaccessible and $z_{\min}<1$
+> 1/\sqrt x<\cosh(\pi/2) :: increasing positive branch
+> 1/\cosh^2(\pi/2)<x\le1/2 :: square and invert
+> D_s z_{\min}^2\le4b_0^2<1\quad(0<D_s\le4b_0^2) :: $z_{\min}<1$ and $\operatorname{arsinh}1<1<\pi/2$
+Adjoining the left endpoint, about $0.15883$, gives a compact interval of geometries. Every energy through contact has a choice whose real exponent dominates the counting exponent. Whenever the energy is above threshold, either @twentyoptimum or @twentycompact gives the extra slope bound.
+## 20.4 | Displacing the integrals
+Suppose the charge is $120$ and a counter resolves unit intervals of dimension. The interval starting at ten has no negative shifted energies. The one starting at thirteen crosses contact. We will stop that interval at contact and include all higher readings in a single group. The object we are estimating is an integral over four independent times. To use a different real tilt for each group we have to show that its own time integral stays unchanged.
+!INPUT|A2005|
+On the middle line the integral is absolutely convergent. For real times the two Gamma factors in the kernel are conjugates by @gammaeuler. Keep both factors in the formula so that we can later vary the arguments off the real axis.
+=twentyintegral [DEFINED] \epsilon_j=(-1)^{j+1},\qquad r_j=1/8+\mathrm i\epsilon_j t_j :: alternating signs of @fourtimes
+> [DEFINED] k(t)=\frac{\Gamma(1/8+\mathrm i t)\Gamma(1/8-\mathrm i t)}{2\pi\Gamma(1/4)} :: @betakernel on the real line
+> T=\int_{\mathbb R^4} F(\mathbf r)\prod_{j=1}^4 k(t_j)\,d^4\mathbf t :: @fourtimes for the vacuum of A2001
+> =\int_{\mathbb R^4}\beta(\mathbf r) Z(z(\mathbf r))\prod_{j=1}^4 k(t_j)\,d^4\mathbf t :: one cell of @seventeencovers
+We work in the interval of positions @twentycompact. First we estimate the grouped terms of $\beta Z$ at a common real part $r$ and arbitrary imaginary parts. Write $e_0,z_0$ again for the values at $(r,r,r,r)$. Write $e$ for the cost after the imaginary displacements and $y=\operatorname{Re}z>0$ for the resulting damping length. A zero of $\beta$ makes every group vanish. Whenever we subtract costs we can therefore work with finite $e$.
+### The lower end of a bin
+Start at dimension zero. Use successive bins of width one, each closed on the left and open on the right. End the last bin below threshold at $c/12$ and start a new bin there. End the last bin below contact at $t_*$ and put contact itself in the common tail. Use $t$ for a lower endpoint in the dimension variable and $\Delta_i$ for any dimension in the bin. This use of $t$ is independent of the integration times $t_j$.
+=twentybinexample t_*=c/12+cb_0^2/3 :: contact by @eighteenchart
+> t_*\simeq13.14833\quad(c=120) :: use the unrounded $b_0$
+> [13,t_*)\subset[13,14) :: final bin for this charge
+> D_s=12\cdot13/120-1=0.3 :: lower endpoint of that bin
+> D_i\ge0.3 :: $\Delta_i\ge13$
+The light bound A2004 applies to every threshold in the closed light range. The spectral data used from A1801–A1802 are the discrete spectrum with multiplicities, the two stress actions with equal charge, the finite heat traces and inversion, all supplied by A2001, together with this light bound. The raising operation of @eighteenshift applies to the full levels since every descendant is counted. Thus the test constructed under A1901–A1902 gives @nineteenbins for every nonnegative real lower endpoint. We use the same $b(t)$ and the same constants throughout. If a bin has been shortened, enlarging it to the right restores unit width and only increases its count.
+=twentygroup [DEFINED] D_s=12t/c-1=4b(t)^2 :: A2003 at this lower endpoint
+> [DEFINED] G_J(\mathbf r)=\beta(\mathbf r)\sum_{\Delta_i\in J} e^{-a_*D_i z(\mathbf r)} :: group for an interval J, including multiplicities
+> |G_J|\le\sum_{\Delta_i\in J}e^{-a_*(e+D_i y)} :: @twentydata and the triangle inequality
+> \le\#\{i:\Delta_i\in J\}\exp[-a_*(e+D_s y)] :: $D_i\ge D_s$ and $y>0$
+> \le\mathcal P(c)\exp[cA(b(t))-a_*(e+D_s y)] :: @nineteenbins for $J\subset[t,t+1)$
+Choose the real tilt from §20.3 using only this lower endpoint. Endpoint tilts here describe limiting real costs. We will move them inside the strip before using complex displacements. On the light side the vacuum inequality and the scalar inequality combine with nonnegative weights. At the vacuum only the bound on $e-y$ remains. At threshold only the bound on $e$ remains. For a reading halfway to threshold the weights are both one half.
+=twentybelow e+D_s y=(1+D_s)e+(-D_s)(e-y) :: distribute
+> \ge(1+D_s)e_0+(-D_s)(e_0-z_0) :: @twentyreflections for $-1\le D_s\le0$
+> =e_0+D_s z_0 :: combine terms
+For $D_s>0$ increasing $y$ can only help. When $y$ decreases the missing damping must come from the scalar. At $D_s=0.3$, for instance, a real period of $1.5$ would give $D_s z_0^2=0.675<1$. Every shorter period would have $1/(y z_0)>1/(1.5)^2>0.3$. The general comparison uses the same slope test.
+=twentyabove e+D_s y\ge e_0+D_s z_0\quad(y\ge z_0) :: @twentyreflections and the positive energy
+> e+D_s y-e_0-D_s z_0\ge 1/y-1/z_0-D_s(z_0-y)\quad(y<z_0) :: reciprocal inequality in @twentyreflections
+> =(z_0-y)(1/(yz_0)-D_s) :: common denominator
+> \ge(z_0-y)(1/z_0^2-D_s) :: $0<y<z_0$
+> \ge0 :: @twentyoptimum or @twentycompact
+Thus whenever the choice is interior the real comparison survives all four imaginary displacements.
+=twentybins a_*(e+D_s y)\ge a_*(e_0+D_s z_0) :: @twentybelow and @twentyabove
+> \ge cA(b(t)) :: @twentyoptimum, @twentyfixed and @twentylost
+> |G_J|\le\mathcal P(c) :: @twentygroup with nonpositive remaining exponent
+> \#\{\text{finite bins}\}\le t_*+2 :: each of the two ranges has at most one shortened bin
+> =O(c) :: @twentybinexample
+The savings here come from the population and the damping at the same end of each bin. Replacing the count by a statement about distinct frequencies could miss an entire multiplicity.
+### A common estimate above contact
+There are infinitely many intervals beyond contact. Summing the same constant over all of them gives no estimate. At length one the outer exponent in units of $a_*$ has a maximum at $b=1/2$. Its value at $b=1$ is smaller by one. Each extra unit of dimension well beyond that point will give a fixed factor of decay.
+=twentyouter [DEFINED] Z_{\rm tail}(y)=\sum_{\Delta_i\ge t_*}e^{-a_*D_i y} :: include contact
+> cA(b(t))=2\pi c b(t)/3 :: @eighteenhot for $t\ge t_*$
+> =4a_* b(t) :: @twentydata
+> cA(b(t))-a_*D_s y=a_*(4b-4yb^2) :: @twentygroup, $b=b(t)$
+> =a_*/y-4a_*y(b-1/(2y))^2 :: complete the square
+At $y\ge1$ divide the common tail into bins starting at $t=t_*+j$ with integers $j\ge0$. For each use the count and the heat bound of @twentygroup with the scalar omitted. A bounded interval of $b$ gives only linearly many bins. For the others the square in @twentyouter supplies a geometric series.
+=twentysummable b\le1\ \Longrightarrow\ t\le c/12+c/3 :: solve @eighteenchart
+> \#\{j:b(t_*+j)\le1\}\le1+c/3 :: unit spacing, $t_*\ge c/12$
+> b-1/(2y)\ge b/2\quad(b>1,\ y\ge1) :: subtract at most one half
+> 4a_*y(b-1/(2y))^2\ge a_* b^2 :: square and use $y\ge1$
+> a_*b^2=\pi(t-c/12)/2 :: @eighteenchart and @twentydata
+> \ge\pi j/2 :: $t=t_*+j$
+> \sum_{j\ge0}e^{-\pi j/2}=1/(1-e^{-\pi/2}) :: geometric series
+Putting the two ranges together gives the short-period exponential for the tail even at long periods. For short periods the estimate for all states suffices.
+=twentytail Z_{\rm tail}(y)\le\mathcal P(c)e^{a_*/y}\big(1+c/3+1/(1-e^{-\pi/2})\big)\quad(y\ge1) :: @twentyouter and @twentysummable
+> Z_{\rm tail}(y)\le Z(y)\le\mathcal P(c)e^{a_*/y}\quad(0<y<1) :: positivity and @eighteencoarse
+> Z_{\rm tail}(y)\le\mathcal P(c)e^{a_*/y}\quad(y>0) :: enlarge the polynomial
+Choose the crossed endpoint for this one group. Its real period $z_{\max}$ is at least $1/(2b_0)>1$ by @twentyaccessible, with $e_0=1/z_{\max}$ by @twentycrossend. At an interior period near it the same calculation leaves just the difference $1/z_0-e_0$.
+=twentytailshort |G_{[t_*,\infty)}|\le e^{-a_*e}Z_{\rm tail}(y) :: triangle inequality on the positive convergent majorant
+> \le\mathcal P(c)e^{a_*(1/y-e)} :: @twentytail for $y\le z_0$
+> \le\mathcal P(c)e^{a_*(1/z_0-e_0)} :: reciprocal estimate @twentyreflections
+For $y>z_0$ every individual heat contribution in the tail decreases since its shifted energy is strictly positive.
+=twentytailstrong Z_{\rm tail}(y)\le Z_{\rm tail}(z_0) :: compare the positive summands
+> |G_{[t_*,\infty)}|\le e^{-a_*e_0}Z_{\rm tail}(z_0) :: first line of @twentyreflections
+> \le\mathcal P(c)e^{a_*(1/z_0-e_0)} :: @twentytail
+In the limit of the crossed endpoint the exponent vanishes. The estimate involves the modulus of the entire high-energy contribution. Their phases were allowed to agree.
+### A positive distance from the endpoints
+The Gamma functions in @twentyintegral develop poles if we move the real tilt all the way to either endpoint. Put the nearest tilt a distance $c^{-2}$ inside. For $c=120$ the interval begins at $1/14400$ and ends at $1/4-1/14400$. This changes the real period and the real scalar cost by small amounts. We must check that the uniform bound over imaginary displacements survives too.
+Write $z_*,e_*$ in this paragraph for the chosen real data after any replacement in @twentylost, or for the chosen crossed endpoint of the tail. Let $r_*$ be the chosen tilt, and $r$ its clipped value, with data $z_0,e_0$. The closed range in @twentycompact keeps both $\sqrt x$ and $\sqrt{1-x}$ bounded away from zero. The integrands of both lengths and their first angle derivatives are uniformly bounded by @twentywidth. Each length is at least $2/3$ because its denominator is at most three. Thus the ratio has a bounded derivative and a uniform positive lower bound. The derivative in @twentyanomaly is bounded too by the width and height identities just before @twentyendpointcheck and the bounded logarithmic odds.
+=twentyclip [DEFINED] r=\min(1/4-c^{-2},\max(c^{-2},r_*)) :: nonempty interval for large charge
+> |2\pi r-2\pi r_*|\le2\pi c^{-2} :: endpoints moved in by this angular distance
+> |z_0-z_*|+|e_0-e_*|\le C c^{-2} :: mean value theorem with the uniform bounds
+> |(e_0+D_s z_0)-(e_*+D_s z_*)|\le C c^{-2} :: $|D_s|\le1$ in the finite bins
+For $D_s\le0$ we still have @twentybelow. For $D_s>0$ the only possible loss occurs when $y<z_0$ and $D_s z_0^2>1$. In this case the derivative of $1/y+D_s y$ vanishes before $z_0$. The following square gives the minimum there.
+=twentyovershoot 1/y+D_s y=2\sqrt{D_s}+(1-\sqrt{D_s}y)^2/y :: expand
+> \ge2\sqrt{D_s} :: equality at $y=1/\sqrt{D_s}<z_0$
+> e+D_s y\ge e_0-1/z_0+2\sqrt{D_s} :: @twentyreflections
+> =e_0+D_s z_0-(1-\sqrt{D_s}z_0)^2/z_0 :: first line at the real period
+The excess in this last square can only have arisen from the clipping. The previous period satisfied $D_s z_*^2\le1$.
+=twentyclipping 0<\sqrt{D_s}z_0-1\le\sqrt{D_s}(z_0-z_*) :: use the previous slope bound
+> \le Cc^{-2} :: @twentyclip and $D_s\le1$
+> (1-\sqrt{D_s}z_0)^2/z_0=O(c^{-4}) :: square and use the positive lower bound
+> e+D_s y\ge e_0+D_s z_0-O(c^{-4}) :: @twentyovershoot with the preceding square bound
+> \ge e_*+D_s z_*-O(c^{-2})-O(c^{-4}) :: replace the clipped real data using @twentyclip
+> \ge e_*+D_s z_*-O(c^{-2}) :: absorb the smaller error at large charge
+> a_*(e+D_s y)\ge a_*(e_*+D_s z_*)-O(c^{-1}) :: multiply by $a_*=\pi c/6$
+> \ge cA(b(t))-O(c^{-1}) :: real exponent in @twentybins before clipping, including its endpoint values
+The other cases use @twentybelow or @twentyabove directly with @twentyclip. For the tail the uniform lower bound $z_*\ge1/(2b_0)>1$ keeps $z_0>1$ at sufficiently large charge.
+=twentycliptail |1/z_0-e_0|\le |1/z_0-1/z_*|+|e_*-e_0| :: $e_*=1/z_*$
+> =|z_*-z_0|/(z_0 z_*)+|e_*-e_0| :: common denominator
+> =O(c^{-2}) :: @twentyclip
+> a_*|1/z_0-e_0|=O(c^{-1}) :: multiply
+In @twentygroup, @twentytailshort and @twentytailstrong the extra multiplier is at most $\exp(C/c)$, bounded for large charge. Each group is therefore bounded by a polynomial at its own interior tilt, for every choice of the four imaginary displacements.
+### Translation of the time integrals
+A simple change of variable explains the signs. For a real $\eta$ translating the first time by $\eta$ adds $\mathrm i\eta$ to the first tilt. The same translation of the second time subtracts $\mathrm i\eta$ from its tilt because of the adjoint. To add $\mathrm i\eta$ to both tilts we must translate the second time by $-\eta$. For all four times put
+=twentytranslate [DEFINED] v_j=t_j-\mathrm i\epsilon_j h,\qquad |\operatorname{Re}h|<1/8 :: complex increment of the tilts $h$
+> [DEFINED] r_j(h)=1/8+\mathrm i\epsilon_j v_j :: continue each argument of @twentyintegral
+> =1/8+h+\mathrm i\epsilon_j t_j :: $\epsilon_j^2=1$
+> 0<\operatorname{Re}r_j(h)<1/4 :: strip for h
+> [DEFINED] I_J(h)=\int_{\mathbb R^4}G_J(\mathbf r(h))\prod_{j=1}^4 k(v_j)\,d^4\mathbf t :: one group with all four kernels translated
+The new real part is the same on all four legs. The ordinary heat series for a group converges absolutely and uniformly on compact subsets of $\operatorname{Re}z>0$. Indeed the nonnegative shifted energies are bounded there by their heat terms at the smallest real part, summable by A2001. Only finitely many shifted energies are negative by @sevenfinite at the shift threshold. This locally uniform absolute convergence is called normal convergence. The period is holomorphic by the argument after @sixteenopseries and has positive real part by @sixteenpositive. Together with the holomorphic scalar of the result introducing @seventeencovers, this gives holomorphy of the group in $h$ at fixed times.
+For the integral we must vary $h$ in a neighborhood, even when the group has a useful polynomial estimate only at one real tilt. Fix $c,x$ and a compact subset of the increment strip. The real data $z_0,e_0$ then stay bounded, with $z_0$ bounded below by a positive constant. Every summand in a finite group is uniformly bounded in all imaginary directions. Indeed @twentybelow applies to negative shifted energies, and for nonnegative ones $e+D_i y\ge e_0$ by @twentyreflections. For the tail @twentytailshort and @twentytailstrong apply at every such real tilt. We now need an integrable bound for the kernels alone.
+Let $u=\operatorname{Re}h$, $\eta=\operatorname{Im}h$ and $s=t_j+\epsilon_j\eta$. In the two Gamma arguments the smaller real part is the distance to the nearer edge. The other real part is at least one eighth.
+=twentypoles 1/8\pm\mathrm i v_j=1/8\pm\epsilon_j u\pm\mathrm i s :: @twentytranslate
+> [DEFINED] \delta=1/8-|u|,\quad a=1/8+\epsilon_j u,\quad b=1/8-\epsilon_j u :: real parts and their minimum
+> a+b=1/4,\qquad \min(a,b)=\delta>0 :: strip condition
+The recurrence from Chapter 13 gives sufficient decay without an asymptotic expansion. For $0<d\le1/4$ use
+=twentygamma |\Gamma(d+\mathrm i s)|=\frac{|\Gamma(1+d+\mathrm i s)|}{\sqrt{d^2+s^2}} :: @thirteengamma
+> \le\frac{\int_0^\infty e^{-w} w^d\,dw}{\sqrt{d^2+s^2}} :: @gammaeuler and $|w^{\mathrm i s}|=1$
+> \le\frac{\int_0^\infty e^{-w}(1+w)\,dw}{\sqrt{d^2+s^2}} :: $w^d\le1$ below one and $w^d\le w$ above
+> =\frac2{\sqrt{d^2+s^2}} :: @thirteengamma at one and two
+There are two factors in each kernel and the denominator in @twentyintegral is fixed and positive. Near $s=0$ only the smaller real part can cause growth.
+=twentydom |k(v_j)|\le\frac{C}{\sqrt{a^2+s^2}\sqrt{b^2+s^2}} :: @twentygamma for the two signs
+> \le C'\begin{cases}(\delta^2+s^2)^{-1/2}& |s|\le1\\ |s|^{-2}& |s|>1\end{cases} :: use the larger real part near zero, both imaginary parts farther away
+On the chosen compact subset $\delta$ has a positive lower bound and $|\eta|\le M_1$ for a fixed $M_1$. Thus $|t_j|>2(M_1+1)$ implies $|s|\ge |t_j|/2>1$. On the remaining finite interval the bound is constant. The product of these four integrable functions is integrable by @fubini on the four real lines under A905–A906. It dominates the full integrand up to a constant by the preceding group estimates.
+The kernel arguments stay in the right half-plane for the Gamma functions, so the integrand is holomorphic. The domination proves continuity of $I_J$ by @ninedom and allows integration along any closed triangle in the strip before the time integrations. The triangle integral of the integrand vanishes by Cauchy's theorem. Morera's theorem therefore gives holomorphy of $I_J$. For imaginary increments there is no need to move a path in the complex plane.
+=twentyconstant v_j=t_j+\epsilon_j\eta\qquad(h=\mathrm i\eta) :: @twentytranslate
+> d^4\mathbf v=d^4\mathbf t :: real translation
+> I_J(\mathrm i\eta)=I_J(0) :: change all four variables over the full real space
+> I_J(h)=I_J(0)\quad(|\operatorname{Re}h|<1/8) :: identity theorem in the connected strip
+This proof also gives absolute integrability of every group at zero. There are finitely many groups at each charge, including the single infinite tail. We can separate their integrals at zero and then evaluate each at the real increment $h_J=r-1/8$ corresponding to its own clipped tilt.
+At a real increment we have $s=t_j$. For $0<\delta\le1/8$ the integral of the near part in @twentydom costs only a logarithm. Split at $s=\delta$ so that each of the two terms under the root controls one range.
+=twentykernel \int_0^1\frac{ds}{\sqrt{\delta^2+s^2}}\le\int_0^\delta\frac{ds}{\delta}+\int_\delta^1\frac{ds}{s} :: bound by either reciprocal
+> =1+\log(1/\delta) :: integrate
+> \int_1^\infty s^{-2}\,ds=1 :: far part
+> \int_{\mathbb R}|k(t-\mathrm i\epsilon_j h_J)|\,dt\le C(1+\log(1/\delta)) :: @twentydom on both halves
+> \delta=\min(r,1/4-r)\ge c^{-2} :: @twentyclip
+> \int_{\mathbb R}|k(t-\mathrm i\epsilon_j h_J)|\,dt\le C(1+2\log c) :: monotonicity of the logarithm
+For $c=120$ the near integral at $\delta=1/14400$ is $\operatorname{arsinh}(14400)\simeq10.268$, compared with the bound $1+\log(14400)\simeq10.575$. Each time variable contributes its own factor. Averaging a single common time would give a different fourth power as explained after @fourtimes.
+!Result|A polynomial bound at every separation|Under A2001–A2005 there is a polynomial upper bound for the weighted fourth power $T$ for all sufficiently large $c$. The polynomial and the required lower bound on $c$ can be chosen independently of $0<x<1$ and of the spectrum at fixed light-count constants.
+=twentycontour T=\sum_J I_J(0) :: @twentyintegral and the absolutely integrable groups
+> =\sum_J I_J(h_J) :: @twentyconstant separately for each group
+> \le\sum_J |I_J(h_J)| :: triangle inequality, $T>0$ by @fourtrace and the following argument there
+> \le\sum_J\mathcal P(c)\prod_{j=1}^4\int_{\mathbb R}|k(t-\mathrm i\epsilon_jh_J)|\,dt :: @twentyclipping and @twentycliptail
+> \le (t_*+3)\mathcal P(c)C^4(1+2\log c)^4 :: @twentybins, one tail and @twentykernel
+> \le\mathcal P(c) :: enlarge the polynomial since $t_*=O(c)$ and $\log c\le c$
+The calculation used @twentycompact. For smaller $x$ include the endpoint estimate @twentysmall, and for $x>1/2$ use @twentyexchange. In the opening geometry the threshold group can use the period of one and the high energies a period close to $2.85960$. They contribute to the same fourth power because each time integral stayed constant under its own translation.
+The logarithm in the upper error estimate @entropybound can therefore grow at most logarithmically with charge. The calculation uses a bound on populations, even of states that an energy measurement cannot distinguish. A small fourth power would not by itself verify that count, since phases in @twentyintegral can cancel. No family at unbounded charge satisfying the required light count is known here.
+## exercises | Exercises
+### 1. A row with one missing direction
+Replace $J$ of @twentyjordan by $K=\begin{pmatrix}2&1\\0&0\end{pmatrix}$. Compare its largest eigenvalue modulus with its largest singular value. Compute the determinant of $\mathbf1-\xi K$ from the traces of powers. Identify the direction invisible to its zeros.
+### 2. Removing the vacuum shift
+Replace $\mathcal T$ in @twentytop by the unshifted mode sum, keeping the factor $-4\pi^2$. For a row of increasing length, find the missing contribution to the derivative from the two rays. Check against the change of the vacuum entry for straight circles with fixed angular labels.
+### 3. Contact at a detector window
+Use $c=120$ and $x=1/4$. For the half-open window $[13,14)$ determine the part that belongs to the common tail. For the part below contact, compute the square optimizer and decide whether the real period must be replaced. Compare the slope test with the test for contact itself.
+### 4. The logarithm at a pole
+Evaluate the near integral of @twentykernel exactly for $\delta>0$ and find the difference from the upper bound there as $\delta\downarrow0$. Determine the limiting ratio of these integrals at $\delta=c^{-3}$ and $\delta=c^{-2}$ as $c\to\infty$.
+## solutions | Worked solutions
+<details><summary>1. A row with one missing direction</summary>
+The product with its adjoint gives the singular values. The ordinary eigenvalues can already be read from the triangular matrix.
+=twentyexrow KK^*=\begin{pmatrix}5&0\\0&0\end{pmatrix} :: multiply the two rows against each other
+> s_1(K)=\sqrt5 :: square root of the top eigenvalue
+> |\lambda_1(K)|=2<\sqrt5 :: largest diagonal entry in modulus
+> K^2=2K :: direct multiplication
+> K^p=2^{p-1}K\quad(p\ge1) :: induction
+> \Tr K^p=2^p :: $\Tr K=2$
+Use these traces near zero and continue the resulting polynomial.
+=twentyexdet \log d_K(\xi)=-\sum_{p\ge1}\frac{(2\xi)^p}{p} :: @twentyseries near zero
+> =\log(1-2\xi) :: Taylor series at zero
+> d_K(\xi)=1-2\xi :: exponentiate and use uniqueness
+> K\binom1{-2}=0 :: multiply
+Only the nonzero eigenvalue gives a root. The zero eigenvalue on the line spanned by $(1,-2)$ contributes the constant factor one.
+</details>
+<details><summary>2. Removing the vacuum shift</summary>
+The shifted expression in @twentytop contains a positive scalar for increasing length. The difference below is the shifted value minus the unshifted one.
+=twentyexvac -\dot\ell_{\rm row}(L_0-c/24)+\dot\ell_{\rm row}L_0=c\dot\ell_{\rm row}/24 :: one ray
+> c\dot\ell_{\rm row}/24+c\dot\ell_{\rm row}/24=c\dot\ell_{\rm row}/12 :: equal charges
+For straight circles the heat factor acts on the vacuum by the exponential of the shift.
+=twentyexheat a_{\rm cap}=\exp(c\ell_{\rm row}/12) :: @twentycylinder with identity labels and zero vacuum energy
+> \partial_\theta\log|a_{\rm cap}|=c\dot\ell_{\rm row}/12 :: real exponent
+The unshifted heat operator would leave the vacuum fixed and give zero.
+</details>
+<details><summary>3. Contact at a detector window</summary>
+Use the exact value $t_*$ of @twentybinexample to split the window. Its part $[t_*,14)$ belongs to the tail, including any level exactly at contact. The lower part has $D_s=0.3$.
+=twentyexcontact b=\sqrt{0.3}/2 :: @twentytrial
+> \simeq0.273861 :: positive branch
+> z_*=\frac{\arcsin(\sinh(\pi b))}{\pi b} :: @twentybest
+> \simeq1.542729 :: evaluate at the unrounded b
+> z_{\min}(1/4)<z_*<z_{\max}(1/4) :: compare with @twentyaccessible
+This period can be kept. At a larger energy inside the same bin we still use the slope test at the lower end.
+=twentyexslope D_s z_*^2\simeq0.714004 :: insert the unrounded period
+> (4b_0^2)z_*(4b_0^2)^2=1 :: @twentyoptimum with $\varphi=\pi/2$ at contact
+The two tests have different margins. Only the lower one is needed for the finite bin.
+</details>
+<details><summary>4. The logarithm at a pole</summary>
+The inverse hyperbolic sine gives the primitive without splitting the interval.
+=twentyexpole [DEFINED] J(\delta)=\int_0^1\frac{ds}{\sqrt{\delta^2+s^2}} :: positive distance from the pole
+> =\int_0^{1/\delta}\frac{dv}{\sqrt{1+v^2}} :: $s=\delta v$
+> =\operatorname{arsinh}(1/\delta) :: primitive vanishing at zero
+> =\log(1+\sqrt{1+\delta^2})+\log(1/\delta) :: logarithmic form
+> 1+\log(1/\delta)-J(\delta)=1-\log(1+\sqrt{1+\delta^2}) :: cancel the singular term
+> \longrightarrow1-\log2 :: continuous limit
+For any fixed $p>0$ the bounded correction disappears after division by $\log c$.
+=twentyexratio J(c^{-p})/\log c=p+\log(1+\sqrt{1+c^{-2p}})/\log c :: @twentyexpole
+> \longrightarrow p :: numerator of the correction tends to $\log2$
+> J(c^{-3})/J(c^{-2})\longrightarrow3/2 :: divide the two limits
+</details>

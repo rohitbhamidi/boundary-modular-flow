@@ -1,0 +1,843 @@
+# Gaussian amplitudes and the Hamiltonian ensemble
+A black hole has emitted radiation that can occupy $k$ orthogonal states. How much entropy does the radiation carry? Even if the radiation and the remaining hole together are in a pure state, an observer with access only to the radiation generally sees a mixed state. Its entropy measures the entanglement between the two systems.
+Suppose first that the hole has $d$ equally available states. The radiation entropy is at most $\log k$ nats. It is also at most $\log d$, since the two sides of a pure state have the same positive Schmidt probabilities. For a uniformly random joint vector, Page’s leading estimate is the smaller of these two numbers. [^4] The corner comes from taking a minimum, as in @eightminimum in Chapter 8.
+In the black hole model of §24.4 the energy levels need not be equally available. Once the Hamiltonian is fixed, let $q_a$ be the prescribed share of the mean intensity at energy level $a$. These positive shares sum to one. A rare level has a large surprise $-\log q_a$. We compare that number with $\log k$ separately at each level and then average the smaller numbers with weights $q_a$. We will prove that for every positive integer $k$, without taking a large-system limit, the mean radiation entropy in this model differs from the prediction by at most $\log2+1/\mathrm e$, about $1.061$ nats.
+Two means arise in this experiment. For the ordinary mean, normalize the amplitudes in each draw, compute the radiation entropy and count each draw once. Pooling the intensities of many draws before dividing by their total gives a bright draw more weight than a dim one. Section 24.1 makes the error in an entropy estimate well defined even for infinitely many possible readings. Section 24.2 controls that error for random amplitudes. Section 24.3 identifies the average obtained by pooling intensities and shows how badly it can mislead us. Section 24.4 uses the equal treatment of the radiation labels to control the difference between the two averages.
+## 24.1 | A common cutoff gives a finite residual
+Before averaging over random states, we need to know what the error means for a single state when there are infinitely many possible outcomes. Chapter 14 gives the error if the mean cost is finite. But a small total probability spread over sufficiently many rare outcomes can make the cost and the entropy both infinite. In that case subtracting their separately computed values gives no number.
+### Page’s estimate for an eight-state hole
+Take a hole with eight equally available states. Call the leading estimate $P_k$. Compare two successive doublings of the number of radiation states.
+=pageexample24 [DEFINED] P_k=\min(\log k,\log8) :: leading minimum for eight equal levels, [^4] Eqs. (6)–(8)
+> P_4=\log4 :: $\log4<\log8$
+> P_8=\log8 :: equal alternatives
+> P_{16}=\log8 :: $\log16>\log8$
+> P_8-P_4=\log(8/4) :: logarithm of a quotient
+> =\log2 :: first doubling, in nats
+> P_{16}-P_8=0 :: second doubling, equal predictions
+For unequal weights each level has its own stopping point. Give half of the weight to one level and an eighth to each of four others. At four radiation states the first level has stopped contributing to the growth. Each of the other four still contributes its share.
+=pageweights24 [DEFINED] B_k(q)=\sum_{a:q_a>0}q_a\min(\log k,-\log q_a) :: mean smaller cost at fixed energy weights
+> -\log(1/2)=\log2<\log4 :: first level
+> -\log(1/8)=\log8>\log4 :: each of the other four
+> B_4(q)=\tfrac12\log2+4\cdot\tfrac18\log4 :: substitute the five weights
+> =\tfrac12\log2+\tfrac12\log4 :: add the four equal weights
+> =\tfrac32\log2 :: $\log4=2\log2$
+> \simeq1.039721\ \mathrm{nats} :: evaluate
+Thus the halfway value reflects a division of the total probability into two equal parts, even though the numbers of levels are one and four. This prediction uses the prescribed weights. A particular random state of the radiation and the hole has its own measured frequencies. We need an estimate comparing an entropy to costs averaged with those frequencies first.
+### Two ways of assigning a cost to a click
+Imagine two detectors whose readings are recorded in the rows and columns of a table. A matrix of amplitudes $D$ of second norm one gives the probability $|D_{ij}|^2$ of a joint click in cell $(i,j)$. Before the experiment we give the row observer a reference list $p_i$ and the column observer a list $q_j$. They can then report how surprising their respective readings were according to those lists. The smaller cost of a click is the smaller of those two surprises. A second rule adds the two reference weights first and only then takes the negative logarithm.
+!INPUT|A2401|
+Write $P,Q$ for the two diagonal reference matrices. The reference sum $A$ acts on matrices of amplitudes. Our notation for the costs and the entropy agrees with @fourteencosts, with $D$ in place of the normalized table there.
+=refsum24 \|D\|_2^2=\sum_{ij}|D_{ij}|^2 :: @tensoriso for a pure preparation A964
+> =1 :: total click probability
+> [DEFINED] A(Y)=PY+YQ :: A2401, right action in the conjugate basis @ndtensoract
+> A(Y)_{ij}=(p_i+q_j)Y_{ij} :: diagonal multiplication
+> [DEFINED] C=-\sum_{ij}|D_{ij}|^2\log(p_i+q_j) :: mean cost using the sum
+> [DEFINED] C_{\min}=-\sum_{ij}|D_{ij}|^2\log\max(p_i,q_j) :: @fourteensmallercost, the larger reference weight costs less
+> [DEFINED] \rho=DD^* :: trace out the columns by @ndsides
+> [DEFINED] S=-\Tr\rho\log\rho :: entropy of the row system
+Both costs use the probabilities of the actual clicks. The two reference lists need not be the marginals of those probabilities. For the moment choose a simple case in which they are. Suppose both detectors click together on channel one with probability $3/4$ and together on channel two with probability $1/4$. Take the diagonal amplitudes to be the positive square roots of these probabilities and give both observers the same list.
+=click24 \rho=\operatorname{diag}(3/4,1/4) :: multiply the diagonal amplitudes by their adjoints
+> C_{\min}=-\sum_i\lambda_i\log\lambda_i :: only matching clicks occur, with probabilities $\lambda_i$
+> =S :: these are the eigenvalues of $\rho$
+> C=-\sum_i\lambda_i\log(2\lambda_i) :: equal lists
+> =-\sum_i\lambda_i\log\lambda_i-\log2\sum_i\lambda_i :: logarithm of a product
+> =S-\log2 :: total probability one
+Each joint click now costs exactly $\log2$ less under the sum rule. This explains the negative sign of $C-S$. The two click frequencies alone could also come from an incoherent mixture. Interpreting the entropy as entanglement uses the pure preparation in A964.
+### A finite error between two infinite means
+Keep the matching detector arrangement and allow channels indexed by $i\ge2$. We want a probability distribution that decreases fast enough to sum to one but slowly enough that its entropy diverges. The logarithm in the entropy makes the following choice possible. The first check is that the normalizing sum is finite.
+=mass24 [DEFINED] v_i=\frac1{i(\log i)^2}\quad(i\ge2) :: candidate channel weights
+> \int_2^R\frac{dx}{x(\log x)^2}=\int_{\log2}^{\log R}\frac{du}{u^2} :: $u=\log x$, $du=dx/x$
+> =\frac1{\log2}-\frac1{\log R} :: integrate the power
+> \longrightarrow\frac1{\log2} :: $R\to\infty$
+> 0<\sum_{i\ge2}v_i<\infty :: integral test for the positive decreasing function
+> [DEFINED] a=\left(\sum_{i\ge2}v_i\right)^{-1},\qquad\lambda_i=av_i :: normalize the probabilities
+> [DEFINED] p_i=q_i=\lambda_i :: matching channels on both sides
+A click of large index $i$ costs at least $\log i$ under the smaller-cost rule. This cancels one power of the logarithm that made the normalization integral finite.
+=diverge24 -\log\lambda_i=\log i+\log((\log i)^2/a) :: @mass24
+> \ge\log i :: choose $i_0$ with $(\log i_0)^2\ge a$ and take $i\ge i_0$
+> -\lambda_i\log\lambda_i\ge\frac a{i\log i} :: multiply by the probability
+> \int_{i_0}^R\frac{a\,dx}{x\log x}=a\int_{\log i_0}^{\log R}\frac{du}{u} :: substitute $u=\log x$
+> =a(\log\log R-\log\log i_0) :: integrate
+> \longrightarrow+\infty :: $R\to\infty$
+> S=C_{\min}=+\infty :: integral test on the decreasing lower bound
+> C=+\infty :: the sum rule reduces each cost by just $\log2$
+The reduction of $\log2$ on every click is still visible. But there is no arithmetic operation that recovers it by subtracting infinity from infinity. To keep that information, we must compare the logarithms while each is finite. We add a common cutoff $\epsilon>0$ inside the two logarithms. The probabilities in front of the logarithms stay exactly as they were.
+=eps24 [DEFINED] E_\epsilon=\Tr\rho\log(\rho+\epsilon I)-\langle D,\log(A+\epsilon I)D\rangle :: cutoff error, A2401 and inner product A907
+> E_\epsilon=\sum_i\lambda_i[\log(\lambda_i+\epsilon)-\log(2\lambda_i+\epsilon)] :: diagonal example
+> =\sum_i\lambda_i\log\frac{\lambda_i+\epsilon}{2\lambda_i+\epsilon} :: combine logarithms
+For a numerical check, return briefly to the two channels of @click24. With the cutoff equal to the smaller probability, both ratios still differ appreciably from one half.
+=cutclick24 E_{1/4}=\tfrac34\log\frac{3/4+1/4}{3/2+1/4}+\tfrac14\log\frac{1/4+1/4}{1/2+1/4} :: @eps24 for two channels
+> =\tfrac34\log(4/7)+\tfrac14\log(2/3) :: simplify each fraction
+> \simeq-0.521078\ \mathrm{nats} :: evaluate
+The formula for the ratio in each channel applies to any diagonal list, including the one in @mass24. For a fixed positive channel probability the ratio in this expression tends to one half. When the probability is much smaller than the cutoff the ratio is near one. The logarithm never exceeds zero or drops below $-\log2$, which lets us sum over infinitely many channels before removing the cutoff.
+=diaglimit24 [DEFINED] t_i=\frac{\lambda_i+\epsilon}{2\lambda_i+\epsilon} :: ratio in @eps24
+> t_i-\tfrac12=\frac{\epsilon}{2(2\lambda_i+\epsilon)} :: common denominator
+> \longrightarrow0 :: $\epsilon\downarrow0$ at fixed $\lambda_i>0$
+> 1-t_i=\frac{\lambda_i}{2\lambda_i+\epsilon} :: subtract the numerator
+> \le\lambda_i/\epsilon :: decrease the denominator
+> \longrightarrow0 :: for channels with $\lambda_i/\epsilon\to0$
+> \tfrac12\le t_i\le1 :: both differences nonnegative
+> \left|\lambda_i\log\frac{\lambda_i+\epsilon}{2\lambda_i+\epsilon}\right|\le\lambda_i\log2 :: monotonicity and positivity of $\lambda_i$
+> \lim_{\epsilon\downarrow0}E_\epsilon=\sum_i\lambda_i\log(1/2) :: dominated convergence @ninedom with summable bound
+> =-\log2 :: total probability one
+This answer agrees with the difference counted click by click. The general estimate uses the weighting in @fourteencosts. The fourth power $T(D)$ sums the fourth powers of the singular values of the weighted matrix $H$. On a diagonal we may compute it directly from the entries.
+=diagfour24 [DEFINED] H_{ij}=D_{ij}(p_i+q_j)^{-1/4} :: amplitude weighted by the reference sum
+> [DEFINED] T(D)=\|H\|_4^4 :: fourth power of the Schatten norm
+> T(D)=\sum_i\frac{\lambda_i^2}{2\lambda_i} :: matching diagonal entries and references
+> =\tfrac12\sum_i\lambda_i :: cancel one positive factor
+> =1/2 :: unit sum
+In particular finiteness of $T$ does not guarantee finiteness of either mean. It will be enough to control their difference.
+!LEDGER|R005|For a unit amplitude matrix $D$ under A2401 and A964, suppose $T(D)<\infty$. Then $E=\lim_{\epsilon\downarrow0}E_\epsilon$ exists between $-\log2$ and $\log T(D)+6\log2$. It equals $C-S$ if the two terms are finite. Otherwise both diverge.
+### Comparing two cutoffs without subtracting divergent sums
+For finite $C$ and $T$, the independent-reference estimate in §14.2 applies directly. We will also use its finite version on rectangles of the full table. The result after @fourteencosts assumes probability lists under A1406. Its finite proof uses only a combined reference mass of at most two in @fourteenmatched and @fourteenlogsum. The smaller-cost inequality @fourteensmallercost uses no mass equality. Thus each retained list may sum to less than one, as in @fourteenrectangles. In the countable proof @fourteenrectangles through @fourteenrectlimit keep both lists fixed and normalize only the retained amplitudes. The lower bound and finiteness of $S$ at finite $C$ already follow from @fourteenrectfinite without a fourth-power hypothesis.
+=finite24 -\log2\le C-S :: @fourteenlogsum or @fourteenrectfinite with the mass bound just explained
+> C-S\le C_{\min}-S :: @fourteensmallercost
+> C_{\min}-S\le\log T(D)+6\log2 :: @fourteensmallercost or @fourteenrectlimit, $C,T(D)$ finite
+The missing case is an infinite table for which the cost diverges. We cannot simply take limits of the two means. Instead compare the answer at a cutoff $\epsilon$ with the answer at a smaller cutoff $\delta$. A positive difference $E_\epsilon-E_\delta$ means that the answer fell when we moved from $\epsilon$ down to $\delta$. A bound on this fall must hold for arbitrarily small $\delta$ to exclude persistent oscillations.
+First let the detector table be finite. The state logarithm uses the Schmidt probabilities. The reference logarithm uses the detector basis, which can be different. The matched compression of @fourteenmatched compares the logarithms by pairing the two singular vectors with the same index. Let $e_j$ be the unit vectors of a list with one entry for each positive Schmidt probability, in decreasing order. The vectors $v_j$ below already lie in the conjugate column space.
+=matchstate24 D=\sum_j\sqrt{\lambda_j}u_jv_j^* :: singular expansion @ndschmidt
+> [DEFINED] Je_j=u_jv_j^* :: matched isometry of @fourteenmatched
+> [DEFINED] z=\sum_j\sqrt{\lambda_j}e_j :: positive square roots
+> Jz=\sum_j\sqrt{\lambda_j}Je_j :: linearity
+> =D :: matched expansion
+The compression records how much reference mass the two observers assign to each matched direction. Write $a_j$ for the sum of those two masses. The inverse inequality from §14.2 compares the readings in the two bases.
+=paired24 J^*AJ=\operatorname{diag}(a_j) :: @fourteenmatched
+> a_j=u_j^*Pu_j+v_j^*Qv_j :: same matched compression
+> \sum_j a_j\le2 :: combined mass of the two reference lists
+> J^*(A+tI)^{-1}J\ge\operatorname{diag}((a_j+t)^{-1}) :: @fourteenlogmatch for $t>0$
+We need the inverse inequality in the last line because integrating an inverse over the shift gives the change of a logarithm. It would be unsafe to subtract two separate lower bounds on the negative logarithm. Integrating the same inequality over just the interval between the two cutoffs preserves its direction.
+=shift24 \int_\delta^\epsilon\frac{dt}{s+t}=[\log(s+t)]_{\delta}^{\epsilon} :: fundamental theorem, $s\ge0$ and $0<\delta<\epsilon$
+> =\log(s+\epsilon)-\log(s+\delta) :: endpoints
+> [DEFINED] L_{\delta,\epsilon}(s)=\log\frac{s+\epsilon}{s+\delta} :: combine the logarithms
+> J^*L_{\delta,\epsilon}(A)J\ge\operatorname{diag}(L_{\delta,\epsilon}(a_j)) :: integrate @paired24 on the finite spectra
+> \langle D,L_{\delta,\epsilon}(A)D\rangle\ge\sum_j\lambda_j L_{\delta,\epsilon}(a_j) :: evaluate on $z$
+At a single cutoff the positive shift makes the operator invertible, so the logarithm comparison of §14.2 applies directly. The shift has the same size in both spaces because $J$ preserves lengths.
+=logorder24 [DEFINED] B=A+\epsilon I :: reference with the cutoff
+> B\ge\epsilon I>0 :: all reference sums nonnegative
+> J^*BJ=J^*AJ+\epsilon J^*J :: distribute the compression
+> =\operatorname{diag}(a_j+\epsilon) :: @paired24 and $J^*J=I$
+> -J^*\log(B)J\ge-\log(J^*BJ) :: @fourteenlogmatch on the positive matrix $B$
+> -\langle D,\log(A+\epsilon I)D\rangle\ge-\sum_j\lambda_j\log(a_j+\epsilon) :: evaluate on $z$ of @matchstate24
+Jensen’s inequality combines these logarithms. If $Y$ is positive with finite mean $m$ and integrable logarithm, its mean logarithm cannot exceed the logarithm of its mean. We will use this first with a finite probability list, then with random intensities.
+=jensen24 \log(Y/m)\le Y/m-1 :: @logineq at the positive ratio
+> \log Y-\log m\le Y/m-1 :: logarithm of a quotient
+> \mathbb E\log Y-\log m\le\mathbb E Y/m-1 :: average both integrable sides
+> =0 :: definition of $m$
+> \mathbb E\log Y\le\log m :: add $\log m$
+Adding the state term to @logorder24 gives a bound at each positive cutoff. We apply @jensen24 to the ratio of shifted masses with probabilities $\lambda_j$. The extra quantity in the bound measures how much of the Schmidt probability sits near that cutoff.
+=lowercut24 E_\epsilon\ge\sum_j\lambda_j\log\frac{\lambda_j+\epsilon}{a_j+\epsilon} :: @eps24 and @logorder24
+> \ge-\log\sum_j\lambda_j\frac{a_j+\epsilon}{\lambda_j+\epsilon} :: negate @jensen24 on the finite list
+> \sum_j\lambda_j\frac{a_j+\epsilon}{\lambda_j+\epsilon}=\sum_j a_j\frac{\lambda_j}{\lambda_j+\epsilon}+\sum_j\frac{\epsilon\lambda_j}{\lambda_j+\epsilon} :: split the numerator
+> \le2+\sum_j\frac{\epsilon\lambda_j}{\lambda_j+\epsilon} :: first fraction at most one and @paired24
+> E_\epsilon\ge-\log\left(2+\sum_j\frac{\epsilon\lambda_j}{\lambda_j+\epsilon}\right) :: decreasing negative logarithm
+Between two cutoffs the state term in @eps24 changes by the mean of $L_{\delta,\epsilon}(\lambda_j)$. The reference term enters with a minus sign, so its lower bound in @shift24 gives an upper bound on the difference.
+=increment24 E_\epsilon-E_\delta=\sum_j\lambda_j L_{\delta,\epsilon}(\lambda_j)-\langle D,L_{\delta,\epsilon}(A)D\rangle :: difference of @eps24
+> \le\sum_j\lambda_j[L_{\delta,\epsilon}(\lambda_j)-L_{\delta,\epsilon}(a_j)] :: @shift24
+> [DEFINED] R_j=\frac{(\lambda_j+\epsilon)(a_j+\delta)}{(\lambda_j+\delta)(a_j+\epsilon)} :: ratio of the two log arguments
+> E_\epsilon-E_\delta\le\sum_j\lambda_j\log R_j :: logarithm of a quotient
+### Keeping control as the number of channels grows
+Each term is bounded above by $\epsilon$. That is enough for any fixed number of terms. Using it on every term of an arbitrarily long list could give an arbitrarily large bound. For any positive integer $L$ we therefore split after the first $L$ Schmidt probabilities, using a different estimate beyond that point.
+=head24 R_j\le\frac{\lambda_j+\epsilon}{\lambda_j+\delta} :: $(a_j+\delta)/(a_j+\epsilon)\le1$
+> \le1+\epsilon/\lambda_j :: replace the denominator by $\lambda_j>0$
+> \lambda_j\log R_j\le\lambda_j\log(1+\epsilon/\lambda_j) :: increasing logarithm
+> \le\epsilon :: $\log(1+u)\le u$
+> \sum_{j\le L}\lambda_j\log R_j\le L\epsilon :: at most $L$ occupied entries
+In the rest of the sum only positive contributions can increase our upper bound. For example if $a_j=\lambda_j$ the two cutoff changes agree exactly. In general the sign follows by comparing the numerator and denominator in @increment24.
+=ratios24 [DEFINED] W_j=(\lambda_j+\epsilon)(a_j+\delta)-(\lambda_j+\delta)(a_j+\epsilon) :: numerator minus denominator of $R_j$
+> W_j=(\lambda_j a_j+\lambda_j\delta+\epsilon a_j+\epsilon\delta)-(\lambda_j a_j+\lambda_j\epsilon+\delta a_j+\epsilon\delta) :: multiply the binomials
+> =\lambda_j\delta+\epsilon a_j-\lambda_j\epsilon-\delta a_j :: cancel the two common terms
+> =(\epsilon-\delta)(a_j-\lambda_j) :: factor
+> R_j>1\ \Longleftrightarrow\ a_j>\lambda_j :: positive denominator and $\epsilon>\delta$
+> \frac{\lambda_j+\epsilon}{a_j+\epsilon}\le1 :: on these positive terms
+> \lambda_j(a_j+\delta)\le a_j(\lambda_j+\delta) :: $\lambda_j\delta\le a_j\delta$
+> \frac{a_j+\delta}{\lambda_j+\delta}\le\frac{a_j}{\lambda_j} :: divide by $\lambda_j(\lambda_j+\delta)>0$
+> R_j\le a_j/\lambda_j :: multiply the two fraction bounds
+The ratio $a_j/\lambda_j$ can be very large. But the logarithm grows more slowly than its square root. Using the square root will pair the small tail of the Schmidt probabilities with the bounded total mass of the references.
+=sqrtlog24 [DEFINED] f(y)=y^{-1/2}\log y\quad(y\ge1) :: compare the two growth rates
+> f'(y)=y^{-3/2}(1-\tfrac12\log y) :: product rule
+> f(y)\le f(\mathrm e^2) :: derivative changes from positive to negative at $\mathrm e^2$
+> =2/\mathrm e<1 :: logarithm and positive root
+> \lambda_j\log R_j\le\lambda_j\sqrt{a_j/\lambda_j} :: @ratios24 for positive terms, automatic for the rest
+> =\sqrt{\lambda_j a_j} :: $\lambda_j>0$
+A long list of terms now costs an amount controlled by their total probability. This is the step that allows a bound independent of the size of the detector table.
+=tail24 \sum_{j>L}\lambda_j\log R_j\le\sum_{j>L}\sqrt{\lambda_j a_j} :: @sqrtlog24
+> \le\sqrt{\sum_{j>L}\lambda_j}\sqrt{\sum_{j>L}a_j} :: Cauchy–Schwarz
+> \le\sqrt{2\sum_{j>L}\lambda_j} :: @paired24
+> E_\epsilon-E_\delta\le L\epsilon+\sqrt{2\sum_{j>L}\lambda_j} :: @increment24 and @head24
+For example, take a list whose first hundred Schmidt probabilities account for all but $10^{-4}$ of the mass. How much can the answer still fall after the cutoff has reached $10^{-5}$?
+=tailnumber24 L\epsilon=100\cdot10^{-5}=0.001 :: allowance for the first hundred terms
+> \sqrt{2\sum_{j>L}\lambda_j}=\sqrt{2\cdot10^{-4}} :: allowance for the remaining mass
+> E_\epsilon-E_\delta\le0.001+\sqrt{2\cdot10^{-4}} :: @tail24 at these settings
+> <0.016\ \mathrm{nats} :: round the upper bound upward
+This bound applies however far we next reduce the cutoff. No lower bound on the smallest probability was needed.
+### Enlarging the detector table at fixed cutoff
+We have proved @lowercut24 and @tail24 for each finite table. Now let $D$ have countably many rows or columns. Use increasing rectangles $I_n$ as in A963. Discard initial rectangles of zero probability. Keep the reference lists fixed while normalizing the retained amplitudes. Use decreasing singular values $s_j$, padded by zeros as needed.
+=rectdata24 [DEFINED] b_n=\sum_{(i,l)\in I_n}|D_{il}|^2 :: retained click probability
+> [DEFINED] (D_n)_{il}=\mathbf1_{(i,l)\in I_n}D_{il}/\sqrt{b_n} :: restrict and normalize amplitudes
+> \|D_n\|_2^2=b_n/b_n=1 :: @tensoriso
+> [DEFINED] \lambda_{nj}=s_j(D_n)^2,\qquad\lambda_j=s_j(D)^2 :: squared singular values in decreasing order
+> \sum_j\lambda_j=\sum_j\lambda_{nj}=1 :: @ndschmidt and unit norms
+The finite-rectangle calculations in §14.2 give the following facts without any convergence assumption on the costs.
+=restrict24 b_n\uparrow1 :: @fourteenrectangles, exhaustion of probabilities
+> T(D_n)\le T(D)/b_n^2 :: @fourteenrectangles for fixed reference weights
+> b_n\lambda_{nj}\le\lambda_j :: @fourteenrectrank on unnormalized restrictions
+> b_n\lambda_{nj}\longrightarrow\lambda_j :: @fourteenrectrank, each fixed $j$
+> \lambda_{nj}\longrightarrow\lambda_j :: divide by $b_n\to1$
+Keep $0<\epsilon\le1$ fixed. The state logarithms now lie in a bounded interval, even for the smallest retained probabilities. The following bound shows that the factors in front of the logarithms are summable uniformly for all sufficiently large rectangles.
+=statepass24 \epsilon\le\lambda_{nj}+\epsilon\le2 :: probabilities at most one
+> |\lambda_{nj}\log(\lambda_{nj}+\epsilon)|\le\lambda_{nj}\max(|\log\epsilon|,\log2) :: monotonicity
+> \le2\lambda_j\max(|\log\epsilon|,\log2) :: @restrict24 once $b_n\ge1/2$
+> \sum_j\lambda_{nj}\log(\lambda_{nj}+\epsilon)\longrightarrow\sum_j\lambda_j\log(\lambda_j+\epsilon) :: dominated convergence @ninedom and @restrict24
+The reference logarithms use the original detector basis. We can therefore bound them cell by cell, even if a retained row has very little weight.
+=refpass24 |(D_n)_{ij}|^2=\mathbf1_{(i,j)\in I_n}|D_{ij}|^2/b_n :: rectangle normalization
+> |(D_n)_{ij}|^2|\log(p_i+q_j+\epsilon)|\le2|D_{ij}|^2\max(|\log\epsilon|,\log3) :: $b_n\ge1/2$, reference sum at most two
+> \langle D_n,\log(A+\epsilon I)D_n\rangle\longrightarrow\langle D,\log(A+\epsilon I)D\rangle :: @ninedom, entries converge and squares of $D$ sum to one
+> E_\epsilon(D_n)\longrightarrow E_\epsilon(D) :: subtract using @statepass24
+This is why we enlarged the rectangles while the cutoff was still positive. We have limits of two finite numbers. The remaining pieces in our bounds are also controlled by summable probabilities.
+=boundpass24 0\le\frac{\epsilon\lambda_{nj}}{\lambda_{nj}+\epsilon}\le\lambda_{nj}\le2\lambda_j :: @restrict24 for large $n$
+> \sum_j\frac{\epsilon\lambda_{nj}}{\lambda_{nj}+\epsilon}\longrightarrow\sum_j\frac{\epsilon\lambda_j}{\lambda_j+\epsilon} :: @ninedom for fixed positive cutoff
+> \sum_{j>L}\lambda_{nj}=1-\sum_{j\le L}\lambda_{nj} :: unit mass
+> \longrightarrow1-\sum_{j\le L}\lambda_j :: @restrict24 with $L$ fixed
+> =\sum_{j>L}\lambda_j :: total Schmidt mass
+Thus @lowercut24 passes to the countable table. So does @tail24, by applying @refpass24 at two fixed positive cutoffs. For an absolute upper bound there is one further use of a finite rectangle. On it we may let $\delta$ go all the way to zero before increasing $n$. This particular order of operations allows us to use @finite24 on each rectangle without knowing whether $C(D)$ is finite.
+=uppercut24 \lim_{\delta\downarrow0}E_\delta(D_n)=C(D_n)-S(D_n) :: finite sums on positive supports
+> E_\epsilon(D_n)\le C(D_n)-S(D_n)+L\epsilon+\sqrt{2\sum_{j>L}\lambda_{nj}} :: take $\delta\downarrow0$ in @tail24
+> \le\log T(D_n)+6\log2+L\epsilon+\sqrt{2\sum_{j>L}\lambda_{nj}} :: @finite24 on this rectangle
+> \le\log(T(D)/b_n^2)+6\log2+L\epsilon+\sqrt{2\sum_{j>L}\lambda_{nj}} :: @restrict24
+> E_\epsilon(D)\le\log T(D)+6\log2+L\epsilon+\sqrt{2\sum_{j>L}\lambda_j} :: @refpass24 and @boundpass24 at fixed $\epsilon,L$
+### A bound on the decrease rules out oscillation
+The absolute upper and lower bounds first rule out a limit of either sign at infinity. In the lower bound each extra summand tends to zero, even though there may be infinitely many such summands. In the upper bound we can choose the dividing index $L$ as large as we wish after sending $\epsilon$ to zero.
+=extremes24 0\le\frac{\epsilon\lambda_j}{\lambda_j+\epsilon}\le\lambda_j :: denominator at least $\epsilon$
+> \sum_j\frac{\epsilon\lambda_j}{\lambda_j+\epsilon}\longrightarrow0 :: @ninedom as $\epsilon\downarrow0$, summable Schmidt probabilities
+> \liminf_{\epsilon\downarrow0}E_\epsilon\ge-\log2 :: @lowercut24
+> \limsup_{\epsilon\downarrow0}E_\epsilon\le\log T(D)+6\log2+\sqrt{2\sum_{j>L}\lambda_j} :: @uppercut24 with $L$ fixed
+> \limsup_{\epsilon\downarrow0}E_\epsilon\le\log T(D)+6\log2 :: $L\to\infty$, summable tail
+The remaining possibility would be oscillation between two distinct finite values. After any cutoff at which the answer is near its upper limiting value, we could then find smaller cutoffs near the lower one. The bound on a fall in @tail24 prevents this. Keep the first cutoff fixed and approach the lower limit with the second.
+=commoncut E_\epsilon\le\liminf_{\delta\downarrow0}E_\delta+L\epsilon+\sqrt{2\sum_{j>L}\lambda_j} :: @tail24 for every smaller $\delta$
+> \limsup_{\epsilon\downarrow0}E_\epsilon\le\liminf_{\delta\downarrow0}E_\delta+\sqrt{2\sum_{j>L}\lambda_j} :: keep $L$ fixed
+> \limsup_{\epsilon\downarrow0}E_\epsilon\le\liminf_{\delta\downarrow0}E_\delta :: let $L$ tend to infinity
+> [DEFINED] E=\lim_{\epsilon\downarrow0}E_\epsilon :: lower and upper limits coincide
+> -\log2\le E\le\log T(D)+6\log2 :: @extremes24
+Each of the two terms in the difference has a limit of its own. At $0<\epsilon\le1$ both negative logarithms become nonnegative after adding $\log3$. As $\epsilon$ decreases the two shifted quantities increase. They can thus be summed separately in the limit, allowing infinity on either side.
+=identify24 [DEFINED] C_\epsilon=-\langle D,\log(A+\epsilon I)D\rangle :: cost with the cutoff
+> [DEFINED] S_\epsilon=-\Tr\rho\log(\rho+\epsilon I) :: entropy with the cutoff
+> -\log(p_i+q_j+\epsilon)+\log3\ge0 :: $p_i+q_j+\epsilon\le3$
+> -\log(\lambda_j+\epsilon)+\log3\ge0 :: $\lambda_j+\epsilon\le2$
+> C_\epsilon+\log3\uparrow C+\log3 :: monotone convergence @monotone in the detector basis
+> S_\epsilon+\log3\uparrow S+\log3 :: @monotone in the Schmidt basis
+> C_\epsilon-S_\epsilon=E_\epsilon\longrightarrow E :: @eps24 and @commoncut
+If just one of the two means diverged, the last difference would be unbounded. When both are finite their ordinary difference equals $E$. Even when both diverge, we now have a finite error for each preparation with finite fourth power, ready to average over the random amplitudes.
+## 24.2 | The mean raw fourth moment is at most one
+The missing estimate concerns the average error over runs with different amplitudes. Section 24.1 bounds the error of one normalized table by a logarithm of its weighted fourth power. It gives no estimate of how often that fourth power will be large. For the radiation problem we need an average over random tables, including the ones with unusually small total intensity before normalization.
+Imagine watching just one channel. A dim flash and a bright flash give different raw readings, but if each is normalized to unit intensity both give the same state. The raw amplitudes in different cells are independent. Averaging the fourth powers before accounting for normalization preserves the use of this independence.
+!INPUT|A2402|
+### A single intensity and a coincidence measurement
+Each entry of the variance table $F$ is the mean intensity prescribed for one cell. To get the raw amplitude in that cell, take the square root of its table entry and multiply by a standard circular Gaussian $g$. The word circular means the distribution is unchanged by a rotation of the complex plane. We first calculate the moments of its intensity $X$. We will need the first two here and the third in §24.3.
+=exp24 [ASSUMED] f_g(z)=\pi^{-1}\exp(-|z|^2) :: circular Gaussian convention A2402
+> [DEFINED] X=|g|^2 :: intensity before multiplication by the cell weight
+> \Pr(r\in dr,\theta\in d\theta)=\pi^{-1}e^{-r^2}r\,dr\,d\theta :: polar coordinates $z=r e^{\mathrm i\theta}$
+> \Pr(r\in dr)=2r e^{-r^2}\,dr :: integrate the uniform angle over $[0,2\pi)$
+> \Pr(X\in dx)=e^{-x}\,dx :: $x=r^2$, $dx=2r\,dr$
+The angle is uniform even after fixing the intensity, since the joint density separates into a radial part and a constant angular part. The moments of the intensity satisfy a recursion. Use the Gamma recurrence in §13.1 for an integer $j\ge1$.
+=expmoments24 \mathbb E X^j=\int_0^\infty x^j e^{-x}\,dx :: @exp24
+> =\Gamma(j+1) :: @gammaeuler at $j+1>0$
+> =j\Gamma(j) :: @thirteengamma for $j>0$
+> =j\mathbb E X^{j-1} :: @gammaeuler and @exp24
+> \mathbb E X=1 :: $j=1$, unit probability
+> \mathbb E X^2=2 :: $j=2$
+> \mathbb E X^3=6 :: $j=3$
+For one cell $F_{11}=1$, the two reference weights are one. Its raw fourth moment uses the divisor $2^{1/4}$ in the amplitude. After normalization the click has unit probability.
+=onecell24 [DEFINED] M=(g),\qquad N=\|M\|_2^2 :: single raw amplitude and its intensity
+> N=X :: @exp24
+> H=g/2^{1/4} :: @diagfour24 on the raw scalar, $p_1=q_1=1$
+> T(M)=X^2/2 :: fourth power of the weighted amplitude
+> \mathbb E T(M)=1 :: @expmoments24
+> T(M/\sqrt N)=1/2 :: divide by the square of the raw norm squared
+> E=-\log2 :: @click24 with one click
+The first two moments have a direct test with thermal light. Split a beam between two counters. In a bright interval each arm records more counts on average. Comparing the joint count to the product of the separate means tests this correlation. Mika and collaborators observed light from warm rubidium vapor with a coincidence window of 648 picoseconds. The zero-delay correlation before dark-count correction was $1.98\pm0.01$. After correction it was $2.00\pm0.01$, with one standard deviation indicated. [^1]
+!INPUT|A2404|
+Let $n_1,n_2$ be the two counts in one interval. In the single-mode model A2404 the two arms are independent once the incident intensity is given. The common intensity still appears twice when the two conditional means are multiplied.
+=photon24 \mathbb E[n_1n_2\mid X]=abX^2 :: multiply the two conditional means by independence A2404
+> \mathbb E[n_1n_2]=ab\mathbb E X^2 :: average over the source
+> \frac{\mathbb E[n_1n_2]}{\mathbb E n_1\,\mathbb E n_2}=\frac{ab\mathbb E X^2}{a\mathbb E X\,b\mathbb E X} :: conditional count means
+> =\frac{\mathbb E X^2}{(\mathbb E X)^2} :: cancel positive gains
+> =2 :: @expmoments24
+The corrected reading agrees with the Gaussian prediction. There is a reason to stop short of inferring a Gaussian from this one reading. Suppose another source is off half the time and delivers intensity two the other half.
+=twolight24 \mathbb E X=(0+2)/2=1 :: equal weights
+> \mathbb E X^2=(0^2+2^2)/2=2 :: square before averaging
+> \mathbb E X^2/(\mathbb E X)^2=2 :: insert the two means
+A coincidence measurement alone therefore leaves the distribution undetermined. It tests a scalar moment that enters our calculation, without probing the phases across a table or measuring radiation entropy.
+### Rectangles with two equal rows or two equal columns survive
+Let $v_{ij}$ denote the expected intensity of a cell after the weighting in §24.1, before normalizing the state. The row and column sums of the original mean intensities give the fixed reference lists. They do not change after we have seen a particular table.
+=draw24 [DEFINED] p_i=\sum_j F_{ij},\quad q_j=\sum_i F_{ij} :: A2402
+> [DEFINED] M_{ij}=\sqrt{F_{ij}}g_{ij} :: raw table of independent amplitudes
+> [DEFINED] X_{ij}=|g_{ij}|^2 :: unit-mean intensities
+> [DEFINED] N=\sum_{ij}F_{ij}X_{ij} :: total intensity as a nonnegative sum
+> H_{ij}=M_{ij}/(p_i+q_j)^{1/4} :: @diagfour24 on the raw table
+> [DEFINED] v_{ij}=\mathbb E|H_{ij}|^2 :: mean weighted intensity
+> =F_{ij}/\sqrt{p_i+q_j} :: @expmoments24
+!LEDGER|R004|With A2401–A2402, the raw table has $\mathbb E T(M)\le1$. For the normalized matrix $\widehat M=M/\sqrt N$ the residual satisfies $-\log2\le\mathbb E E(\widehat M)\le6\log2+2\gamma$, where $\gamma$ is Euler’s constant. On countably many channels use @commoncut.
+First take a finite table. In the trace of the square of $H^*H$ we encounter four entries at the corners of a rectangle. Two are conjugated. To integrate one phase first we check that the product is absolutely integrable. Each factor has finite fourth moment. If all corners differ, the phase of one cell has nothing to cancel it. Integrating that phase gives zero. Write $i,k$ for the rows and $j,l$ for the columns.
+=corners24 T(M)=\Tr[(H^*H)^2] :: @fourtrace on $H^*$, same singular values by the adjoint rule after @twosided
+> =\sum_{j,l}(H^*H)_{jl}(H^*H)_{lj} :: matrix multiplication inside the trace
+> =\sum_{i,k,j,l}\overline H_{ij}H_{il}\overline H_{kl}H_{kj} :: expand the two column inner products
+> [DEFINED] Y=\overline H_{ij}H_{il}\overline H_{kl}H_{kj} :: one rectangle
+> |Y|\le\tfrac14(|H_{ij}|^4+|H_{il}|^4+|H_{kl}|^4+|H_{kj}|^4) :: arithmetic mean bounds the geometric mean
+> \mathbb E|H_{ij}|^4=2v_{ij}^2<\infty :: @draw24 and @expmoments24 for every cell
+> \mathbb E Y=0\quad(i\ne k,\ j\ne l) :: @fubini and independent angle, $\int_0^{2\pi}e^{-\mathrm i\theta}d\theta=0$
+If the two rows agree, the first cell is paired with the last and the middle two are paired together. If the two columns agree, the first two and last two pair instead. In a single cell the original phase cancels twice.
+=coincide24 Y=|H_{ij}|^2|H_{il}|^2\quad(i=k) :: collect conjugate factors
+> \mathbb E Y=v_{ij}v_{il}\quad(i=k,\ j\ne l) :: independence of distinct cells
+> Y=|H_{ij}|^2|H_{kj}|^2\quad(j=l) :: collect conjugate factors
+> \mathbb E Y=v_{ij}v_{kj}\quad(j=l,\ i\ne k) :: independence of distinct cells
+> \mathbb E Y=v_{ij}^2\mathbb E X_{ij}^2\quad(i=k,\ j=l) :: @draw24
+> =2v_{ij}^2 :: @expmoments24
+This last answer is exactly what we get by counting one copy of the cell in the equal-row sum and one in the equal-column sum. The two sums therefore give exactly the required multiplicity. Grouping terms now reduces the fourth power calculation to squares of sums of nonnegative numbers.
+=pairings24 \mathbb E T(M)=\sum_{i,j,l}v_{ij}v_{il}+\sum_{j,i,k}v_{ij}v_{kj} :: @corners24 and @coincide24
+> =\sum_i\left(\sum_jv_{ij}\right)^2+\sum_j\left(\sum_iv_{ij}\right)^2 :: factor each double sum
+As a numerical example take two counters with three active cells between them. One cell of positive row and column weights never fires. The four contributions still consist of one for each row and one for each column.
+=threecells24 [DEFINED] F=\begin{pmatrix}1/2&1/4\\0&1/4\end{pmatrix} :: mean intensities
+> p=(3/4,1/4),\qquad q=(1/2,1/2) :: row and column sums
+> v=\begin{pmatrix}(1/2)/\sqrt{5/4}&(1/4)/\sqrt{5/4}\\0&(1/4)/\sqrt{3/4}\end{pmatrix} :: @draw24
+> =\begin{pmatrix}1/\sqrt5&1/(2\sqrt5)\\0&1/(2\sqrt3)\end{pmatrix} :: simplify fractions
+> \mathbb E T(M)=\frac9{20}+\frac1{12}+\frac15+\left(\frac1{2\sqrt5}+\frac1{2\sqrt3}\right)^2 :: @pairings24
+> \simeq0.995766 :: dimensionless
+This is close to one even though the table is asymmetric. The bound comes from dividing the contribution of each cell between its row and its column.
+=rowbound24 \sum_j v_{ij}=\sum_j\sqrt{F_{ij}}\sqrt{\frac{F_{ij}}{p_i+q_j}} :: @draw24
+> \left(\sum_jv_{ij}\right)^2\le p_i\sum_j\frac{F_{ij}}{p_i+q_j} :: Cauchy–Schwarz
+> \left(\sum_iv_{ij}\right)^2\le q_j\sum_i\frac{F_{ij}}{p_i+q_j} :: apply the same inequality down a column
+> \mathbb E T(M)\le\sum_{ij}F_{ij}\frac{p_i+q_j}{p_i+q_j} :: @pairings24
+> =1 :: total probability
+### How finite detector windows define the infinite table
+With infinitely many channels we must justify interpreting the weighted array as an operator. We know its entries, but their squared magnitudes need not have finite sum. Start with the finite rectangular restrictions $H_n$ of A963 and their fourth powers $T_n$. Keep the original references in every cell. On a retained row, the restricted sum of the entries of $F$ is at most $p_i$. The same applies to each retained column and $q_j$. These upper bounds are all that Cauchy–Schwarz in @rowbound24 needs.
+=window24 \sum_{j:(i,j)\in I_n}F_{ij}\le p_i :: omit nonnegative terms in @draw24
+> \sum_{i:(i,j)\in I_n}F_{ij}\le q_j :: same for a column
+> \mathbb E T_n\le\sum_{(i,j)\in I_n} F_{ij} :: @rowbound24 with restricted sums
+> \le1 :: total mass one
+> T_n\le T_{n+1} :: @twosided on the two finite projections
+> [DEFINED] Z=\sup_n T_n :: increasing measurable finite-table quantities, A904 and A905
+> \mathbb E Z=\lim_n\mathbb E T_n :: monotone convergence @monotone
+> \le1 :: uniform bound
+> \Pr(Z=\infty)=0 :: finite mean of a nonnegative variable
+Thus for almost every draw there is one finite bound $Z$ on the fourth powers of all the windows. It may depend on the draw. Fix such a draw. The infinite matrix still needs an operator interpretation. Take a finitely supported input $b$ and retain the first $m$ output channels. Choose a rectangle containing these channels and the support of $b$. Its largest singular value is at most $Z^{1/4}$. This controls the entire output as $m$ grows.
+=gramlimit24 \|H_n\|^4\le T_n :: largest fourth power bounded by the sum
+> \|H_n\|^2\le Z^{1/2} :: nonnegative square root and @window24
+> \sum_{i\le m}|(Hb)_i|^2\le\|H_n b\|^2 :: rectangle contains the input support and these rows
+> \le Z^{1/2}\|b\|^2 :: operator norm
+> \|Hb\|^2\le Z^{1/2}\|b\|^2 :: increase $m$, summing nonnegative terms
+For any square-summable input $b$, let $b_r$ denote its first $r$ components padded by zeros. The estimate for finitely supported inputs applies in particular to the difference of two truncations.
+=extend24 \|Hb_r-Hb_s\|\le Z^{1/4}\|b_r-b_s\| :: square root of @gramlimit24 and linearity
+> \longrightarrow0 :: $r,s\to\infty$, square-summable input
+> [DEFINED] Hb=\lim_r Hb_r :: completeness A908
+> \|Hb\|\le Z^{1/4}\|b\| :: continuity of the norm
+This gives a bounded linear operator with the prescribed columns. To identify its Gram matrix we need the products of any two columns to converge absolutely. Write $e_j$ for a coordinate input. In each fixed pair of columns the rectangles eventually contain both column labels.
+=columnsbound24 \sum_i|\overline{H_{ij}}H_{il}|\le\|He_j\|\,\|He_l\| :: Cauchy–Schwarz for the two columns
+> \le Z^{1/2} :: @extend24 on the two unit vectors
+Each Gram entry has a limit. Fatou’s inequality bounds the sum of their squared magnitudes in the limit.
+=compactgram24 (H_n^*H_n)_{jl}\to(H^*H)_{jl} :: convergence of column products
+> \sum_{jl}|(H^*H)_{jl}|^2\le\liminf_n\sum_{jl}|(H_n^*H_n)_{jl}|^2 :: @fatou for counting measure
+> =Z :: @corners24 on every rectangle
+Equation @compactgram24 says the Gram matrix has square-summable entries. It is therefore Hilbert–Schmidt and compact by @ndtable, @ndcompact and @squarematrix. Write $\lambda_j$ for its decreasing eigenvalues padded by zeros. Let $P_m$ project onto the first $m$ positive eigenvectors, or all of them if fewer exist.
+=compactraw24 \|H(I-P_m)\|^2=\|(I-P_m)H^*H(I-P_m)\| :: squared operator norm
+> =\lambda_{m+1}\to0 :: largest remaining eigenvalue of a compact positive operator
+Thus the finite-rank operators $HP_m$ converge to $H$ in operator norm. By @ndcompact also $H$ is compact, so its singular values are available for the comparison in @twosided.
+=rawlimit24 T(M)=\sum_j s_j(H)^4 :: fourth norm
+> =\sum_j\lambda_j^2 :: singular values are square roots of the Gram eigenvalues
+> =\|H^*H\|_2^2\le Z :: @compactgram24
+> T_n\le T(M) :: @twosided for the two projections onto each rectangle
+> T(M)=Z :: take the supremum in $n$ and use the reverse bound
+> \mathbb E T(M)\le1 :: @window24
+Thus the sum of the fourth powers is finite before any division by the random norm. A detector measuring only a subset of the channels can underestimate it. The single channel of @onecell24 attains the bound in the mean.
+### Normalization adds an integrable logarithm
+Even after this estimate, dividing every amplitude by $\sqrt N$ may greatly magnify the fourth power on a dim run. We need the logarithm of this magnification for @commoncut. Begin by checking that a run can in fact be normalized. Choose any active cell $\alpha$ with $F_\alpha>0$ and abbreviate the cell index by one letter.
+=positive24 \Pr(X_\alpha>0)=1 :: density @exp24
+> N\ge F_\alpha X_\alpha>0\quad\text{almost surely} :: @draw24, all intensities nonnegative
+> \mathbb E N=\sum_{ij}F_{ij}\mathbb E X_{ij} :: Tonelli A906 for nonnegative terms
+> =\sum_{ij}F_{ij} :: @expmoments24
+> =1 :: A2402
+> \Pr(N<\infty)=1 :: finite mean
+> \|M\|_2^2=N\quad\text{almost surely} :: @ndtable and @squarematrix on @draw24
+Concavity compares the logarithm of $N$ with the average of the individual logarithms. The integral for one cell is the mean logarithm of its intensity $X$ under the exponential density. Replace the exponential density by a polynomial density on a finite interval and keep the logarithm unchanged. The required integrals then reduce to integrals of powers.
+Write $h_n=\sum_{j=1}^n1/j$. The constant that occurs in the answer is Euler’s constant $\gamma$. The comparison with the integral of $1/t$ shows why it is a finite number.
+=euler24 h_n\ge\int_1^{n+1}\frac{dt}t :: decreasing integrand on every unit interval
+> =\log(n+1) :: integrate
+> h_n-\log n>0 :: $n+1>n$
+> (h_{n+1}-\log(n+1))-(h_n-\log n)=\frac1{n+1}-\int_n^{n+1}\frac{dt}t :: subtract consecutive terms
+> \le0 :: lower right-endpoint sum
+> [DEFINED] \gamma=\lim_{n\to\infty}(h_n-\log n) :: decreasing sequence bounded below
+Use the density $f_n(x)=(1-x/n)^{n-1}$ on $0<x<n$ and zero outside. Dividing the original variable by the interval length gives a variable $y$ in the unit interval. In integration by parts the logarithm vanishes at one. At zero the cumulative probability cancels its divergence.
+=poly24 \int_0^x f_n(s)\,ds=1-(1-x/n)^n :: integrate the polynomial for $0<x\le n$
+> \int_0^n f_n(s)\,ds=1 :: upper endpoint
+> 0\le1-(1-y)^n=y\sum_{j=0}^{n-1}(1-y)^j :: geometric sum for $0<y<1$
+> \le ny :: each power at most one
+> |[1-(1-y)^n]\log y|\le ny|\log y| :: multiply the nonnegative bound
+> \longrightarrow0 :: $y\downarrow0$ for fixed $n$
+Rescale to the unit interval before integrating by parts. The resulting quotient of polynomials is the same geometric sum. Integrating each power produces one term in the harmonic sum.
+=gamma24 \int_0^n f_n(x)\log x\,dx=\int_0^1 n(1-y)^{n-1}\log(ny)\,dy :: substitute $x=ny$
+> =\log n+\int_0^1 n(1-y)^{n-1}\log y\,dy :: logarithm of a product and unit mass
+> =\log n-\int_0^1\frac{1-(1-y)^n}{y}\,dy :: integrate by parts, @poly24 at zero and $\log1=0$
+> =\log n-\int_0^1\sum_{j=0}^{n-1}(1-y)^j\,dy :: @poly24
+> =\log n-\sum_{j=0}^{n-1}\frac1{j+1} :: integrate each power
+> =\log n-h_n :: shift the index
+We now justify replacing $f_n$ by the limiting exponential density. Later we will also need a second moment of the logarithm, so we check domination for both powers. Fix $x>0$ and take $n>x$ for the pointwise limit.
+=densitylimit24 \log f_n(x)=(n-1)\log(1-x/n) :: polynomial density
+> =-x(1-1/n)\frac{\log(1-x/n)}{-x/n} :: multiply and divide by $-x/n$
+> \longrightarrow-x :: derivative of $\log$ at one
+> f_n(x)\longrightarrow e^{-x} :: continuity
+> \log f_n(x)\le-(n-1)x/n :: $\log(1-u)\le-u$ on $0<u<1$
+> 0\le f_n(x)\le e^{-x/2}\quad(n\ge2) :: $(n-1)/n\ge1/2$, and $f_n=0$ outside its interval
+Near zero drop the exponential in the upper bound. Near infinity we keep it and replace a logarithm by a power of $x$. For $j=1,2$ both comparison integrals are finite.
+=logmajor24 \int_0^1 e^{-x/2}|\log x|^jdx\le\int_0^1|\log x|^jdx :: exponential at most one
+> =\int_0^\infty t^j e^{-t}dt :: $x=e^{-t}$ reverses the limits
+> =j! :: @expmoments24
+> \int_1^\infty e^{-x/2}|\log x|^jdx\le\int_1^\infty e^{-x/2}x^jdx :: $\log x\le x$ on this interval
+> =2^{j+1}\int_{1/2}^\infty t^j e^{-t}dt :: $x=2t$
+> \le2^{j+1}j! :: enlarge the interval and apply @expmoments24
+> \mathbb E\log X=\lim_n(\log n-h_n) :: dominated convergence @ninedom in @gamma24 and @densitylimit24
+> =-\gamma :: @euler24
+> \mathbb E|\log X|^2<\infty :: the same bounds with $j=2$ and $e^{-x}\le e^{-x/2}$
+For the total intensity we apply Jensen’s inequality to the list of cell intensities in one run. The weights $F_{ij}$ have sum one. Before taking expectations we check absolute convergence, so we can keep the logarithms of the dim cells as well as the bright ones.
+=lognorm24 \mathbb E\sum_{ij}F_{ij}|\log X_{ij}|=\sum_{ij}F_{ij}\mathbb E|\log X| :: Tonelli A906 and identical laws
+> =\mathbb E|\log X|<\infty :: A2402 and @logmajor24
+> \log N\ge\sum_{ij}F_{ij}\log X_{ij} :: @jensen24 with weights $F_{ij}$, absolute convergence almost surely
+> (\log N)_+\le N :: scalar logarithm bound
+> \mathbb E|\log N|<\infty :: integrable lower bound and @positive24
+> \mathbb E\log N\ge-\gamma :: @fubini on the weighted sum and @logmajor24
+We also need the logarithm of the fourth power. Its positive part is controlled by the mean fourth power. To control the negative part, a single active cell suffices. No other term can cancel its contribution to the squared norm of its own column.
+=logfour24 T(M)=\sum_{j,l}|(H^*H)_{jl}|^2 :: @rawlimit24
+> \ge |(H^*H)_{jj}|^2 :: retain the column of $\alpha=(i,j)$
+> =\left(\sum_s|H_{sj}|^2\right)^2 :: diagonal Gram entry
+> \ge |H_{ij}|^4 :: retain the active cell
+> =v_{ij}^2 X_{ij}^2 :: @draw24
+> \log T(M)\ge2\log v_{ij}+2\log X_{ij} :: increasing logarithm of positive factors
+> (\log T(M))_+\le T(M) :: scalar logarithm bound
+> \mathbb E|\log T(M)|<\infty :: @logmajor24 below and @rawlimit24 above
+Averaging the cutoff expression requires measurability. Each finite rectangle uses only finitely many entries. Its singular values change continuously with these entries. This makes the finite expressions measurable under A905. On a rectangle of zero mass assign both the normalized squared singular values and the cutoff expression the value zero until positive mass is present.
+=measurable24 |s_j(U)-s_j(V)|\le\|U-V\| :: trial-matrix comparison @fourteenrectrank in both directions
+> b_n=\frac1N\sum_{(i,j)\in I_n}F_{ij}X_{ij} :: mass of a rectangle in the normalized table
+> b_n\uparrow1 :: @positive24 and exhaustion, almost surely
+> b_n>0\quad\text{eventually} :: positive limit
+> \lambda_j=\lim_n\lambda_{nj} :: @restrict24 for the normalized table
+> E_{1/m}(\widehat M)=\lim_n E_{1/m}(D_n) :: @refpass24 on its normalized restrictions
+> E(\widehat M)=\lim_m E_{1/m}(\widehat M) :: @commoncut, a second measurable limit
+Each normalized state now satisfies the hypotheses of §24.1. The same scalar divides all its entries, so the fourth power changes by the fourth power of that scalar. In the logarithm this becomes an additive correction. The separate integrability checks let us average the two pieces.
+=gaussianmean [DEFINED] \widehat M=M/\sqrt N :: normalized table, @positive24
+> T(\widehat M)=T(M)/N^2 :: fourth power of the normalization
+> \log T(\widehat M)=\log T(M)-2\log N :: logarithm of a quotient
+> -\log2\le E(\widehat M)\le6\log2+\log T(\widehat M) :: @commoncut
+> -\log2\le\mathbb E E(\widehat M)\le6\log2+\mathbb E\log T(M)-2\mathbb E\log N :: average using @logfour24 and @lognorm24
+> \le6\log2+\log\mathbb E T(M)-2\mathbb E\log N :: @jensen24 with @logfour24
+> \le6\log2+\log\mathbb E T(M)+2\gamma :: @lognorm24
+> \le6\log2+2\gamma :: @rowbound24 and @rawlimit24
+> \simeq5.313314\ \mathrm{nats} :: upper constant
+The lower bound $-\log2$ holds almost surely. The upper estimate controls the mean error after normalization, even though some draws are unusually dim. When the averages are separately finite this compares the mean entropy with the mean cost of normalized clicks. Otherwise the statement controls only the mean of the cutoff difference.
+## 24.3 | Weighting by intensity recovers the table cost
+The prescribed mean intensities of the cells can differ from their mean frequencies after normalization. Section 24.2 controls the mean error of a cost computed from each random state. A prediction from the energy levels calls for a cost computed from the prescribed table alone.
+Suppose two runs give intensities $1/2$ and $3/2$. A chosen cell carries all the intensity in the first run and none in the second. A technician can divide the selected intensity by the total in each run and average the fractions. Another can add the readings from both runs before doing the division.
+=pool24 \text{mean fraction}=\tfrac12(1+0) :: one vote for each run
+> =1/2 :: evaluate
+> \text{pooled fraction}=\frac{1/2+0}{1/2+3/2} :: add the selected and total intensities separately
+> =1/4 :: evaluate
+The second answer is smaller because the run in which the cell is dark has greater total intensity. To describe pooling for the random table, give a draw weight proportional to its total intensity $N$. This defines the adjusted mean. The mean of $N$ is already one by @positive24, so no further division is needed.
+Goldstein and collaborators call the resulting distribution of raw draws the adjusted Gaussian law, abbreviated GA. Keeping the unit vector in the direction of each adjusted draw gives their projected law GAP. [^2] Our original Gaussian covariance is diagonal in the cell basis. Its diagonal entries are the mean intensities $F_{ij}$, which sum to one by A2402.
+=adjust24 [DEFINED] \mathbb E_N Z=\mathbb E[NZ] :: adjust the draw probabilities
+> \mathbb E_N1=1 :: @positive24
+> N|\widehat M_{ij}|^2=|M_{ij}|^2 :: cancel the normalization in @gaussianmean
+> =F_{ij}X_{ij} :: @draw24
+> \mathbb E_N|\widehat M_{ij}|^2=F_{ij} :: @expmoments24
+Thus the probability of one normalized click in the adjusted experiment is precisely the corresponding entry in the prescribed table. For the cost rule using the sum, individual terms can be negative. Adding $\log2$ to each click makes them nonnegative by the bound on the combined reference weight. The smaller cost is already nonnegative.
+=tablecost24 [DEFINED] C_F=-\sum_{ij}F_{ij}\log(p_i+q_j) :: sum cost using the prescribed intensities
+> [DEFINED] B_F=-\sum_{ij}F_{ij}\log\max(p_i,q_j) :: smaller cost using those intensities
+> \mathbb E_N(C+\log2)=\sum_{ij}\mathbb E_N|\widehat M_{ij}|^2\log\frac2{p_i+q_j} :: Tonelli A906 for the nonnegative shifted terms
+> =C_F+\log2 :: @adjust24 and unit mass
+> \mathbb E_N C=C_F :: remove the finite shift
+> \mathbb E_N C_{\min}=B_F :: Tonelli on nonnegative terms and @adjust24
+!LEDGER|R006|Under A2401–A2402 the adjusted costs are @tablecost24, and the raw fourth power has adjusted mean at most $1+2\max_{ij} F_{ij}$. If $C_F$ is finite then $-\log2\le C_F-\mathbb E_N S\le B_F-\mathbb E_N S\le6\log2$. Otherwise $\mathbb E_N S$ is infinite and the adjusted mean of the common-cutoff residual remains between $-\log2$ and $6\log2$.
+### A third intensity in the fourth moment
+In one active channel the fourth power of the raw table already contains the square of the intensity. Giving brighter draws proportionally greater weight inserts a third power.
+=thirdone24 \mathbb E_N T(M)=\mathbb E[X\cdot X^2/2] :: @onecell24 and @adjust24
+> =3 :: third intensity moment in @expmoments24
+> \mathbb E_N T(\widehat M)=1/2 :: @onecell24 after projection in every nonzero draw
+The adjusted law of directions alone would lose the information needed for the first answer. For a general table, multiply each rectangle product in @corners24 by $N$. Its phase cancellations are unchanged because $N$ depends only on intensities. The finite second moment of $N$ helps justify the phase integration. In the following sums a Greek index stands for one whole cell.
+=square24 \mathbb E N^2=\sum_{\alpha,\beta}F_\alpha F_\beta\mathbb E[X_\alpha X_\beta] :: Tonelli A906 for nonnegative terms
+> =\sum_{\alpha,\beta}F_\alpha F_\beta(1+\mathbf1_{\alpha=\beta}) :: independence A2402 and @expmoments24
+> =1+\sum_\alpha F_\alpha^2 :: sum the constant and diagonal terms
+> \le2 :: $F_\alpha^2\le F_\alpha$ and total mass one
+For a fixed cell the fourth power of its intensity is integrable by the recursion in @expmoments24. Together with @square24 this permits a factor of $N$ in front of the absolute bound from @corners24.
+=phaseweight24 \mathbb E[N|H_\alpha|^4]\le(\mathbb E N^2)^{1/2}(\mathbb E|H_\alpha|^8)^{1/2} :: Cauchy–Schwarz
+> \mathbb E|H_\alpha|^8=v_\alpha^4\mathbb E X_\alpha^4 :: @draw24
+> =24v_\alpha^4 :: @expmoments24 at $j=4$
+> \mathbb E[N|Y|]<\infty :: @corners24, sum the four integrable bounds
+We may therefore integrate the independent phases first by @fubini. Each rectangle that survives contains either two distinct intensities or the square of a single intensity. Isolate the terms in $N$ that use the same cells. All other intensities contribute their means.
+=third24 \mathbb E[NX_\alpha X_\beta]=\sum_\gamma F_\gamma\mathbb E[X_\gamma X_\alpha X_\beta] :: $\alpha\ne\beta$, Tonelli A906
+> =\sum_{\gamma\ne\alpha,\beta}F_\gamma+2F_\alpha+2F_\beta :: independence and @expmoments24
+> =1-F_\alpha-F_\beta+2F_\alpha+2F_\beta :: unit total mass
+> =1+F_\alpha+F_\beta :: collect coefficients
+> \mathbb E[NX_\alpha^2]=\sum_\gamma F_\gamma\mathbb E[X_\gamma X_\alpha^2] :: Tonelli A906
+> =2(1-F_\alpha)+6F_\alpha :: second and third moments
+> =2(1+2F_\alpha) :: collect coefficients
+The factor two on coincidence already occurs in @coincide24. Relative to @pairings24, each product $v_\alpha v_\beta$ in a row or column sum therefore receives just the extra factor $1+F_\alpha+F_\beta$, including when the two cells agree. Let $f_*=\max_\alpha F_\alpha$. This maximum exists even for a countable table. Only finitely many cells can exceed half the positive supremum since the total mass is one, and at least one does.
+Let the indices in both pairing sums range only over the cells retained in the rectangle. The intensity $N$ still includes every cell. In particular the sum over $\gamma$ in @third24 has not been truncated.
+=mixed24 [DEFINED] R_n^{\rm row}=\sum_{i,j,l}v_{ij}v_{il}(1+F_{ij}+F_{il}) :: equal-row contribution by @third24
+> [DEFINED] K_n=\sum_{j,i,k}v_{ij}v_{kj}(1+F_{ij}+F_{kj}) :: equal-column contribution
+> \mathbb E[NT_n]=R_n^{\rm row}+K_n :: @phaseweight24 and the two matching cases of @pairings24
+> 1\le1+F_\alpha+F_\beta\le1+2f_* :: nonnegative weights bounded by their maximum
+> \mathbb E T_n\le\mathbb E[NT_n]\le(1+2f_*)\mathbb E T_n :: @third24 in the nonnegative pairing sum on a rectangle, keep full $N$
+> \mathbb E[NT(M)]\le(1+2f_*)\mathbb E T(M) :: monotone convergence @monotone for $T_n\uparrow T(M)$ by @rawlimit24
+> \le1+2f_* :: @rawlimit24
+The one-channel example attains this upper bound. For the three active cells of @threecells24 write $a,b,c$ for $v_{11},v_{12},v_{22}$, respectively. A square appears once in a row and once in a column. Each mixed term appears twice in its own row or column. The first row and last column are the only ones with a mixed term.
+=mixednumber24 \mathbb E[NT]=2(2a^2+\tfrac32 b^2+\tfrac32 c^2)+2(\tfrac74 ab+\tfrac32 bc) :: @third24 with weights $1/2,1/4,1/4$
+> =4a^2+3b^2+3c^2+\tfrac72 ab+3bc :: distribute the factors
+> =\tfrac45+\tfrac3{20}+\tfrac3{12}+\tfrac7{20}+\tfrac3{4\sqrt{15}} :: @threecells24
+> \simeq1.743649 :: dimensionless
+The ordinary mean was about $0.995766$. The increase follows from the extra nonnegative terms in the row and column sums in @mixed24.
+### Keeping one power of the norm inside the logarithm
+The entropy error uses the logarithm of the fourth power of a normalized state. The weight $N$ in the adjusted law can cancel a factor in the denominator even when the fourth power $T=T(M)$ depends on the intensity. For this cancellation, keep one power of $N$ under the logarithm until applying Jensen’s inequality.
+Before separating logarithms, check that their positive and negative parts still have finite adjusted means. For the norm there is a scalar bound on either side. The lower inequality is the tangent to $x\log x$ at one.
+=normweight24 \log(1/x)\le1/x-1 :: @logineq for $x>0$
+> x\log x\ge x-1 :: multiply by $-x$ and reverse the inequality
+> x\log x\le x^2 :: $\log x\le x$
+> \mathbb E_N|\log N|<\infty :: both bounds integrable by @positive24 and @square24
+> \mathbb E_N\log N=\mathbb E[N\log N] :: @adjust24
+> \ge\mathbb E N-1=0 :: tangent bound and @positive24
+For the fourth power use the same fixed active cell as in @logfour24. The second log moment of its intensity is the reason for keeping both powers in @logmajor24.
+=logweight24 \mathbb E_N(\log T)_+\le\mathbb E[NT] :: @logfour24 and @adjust24
+> \le1+2f_* :: @mixed24
+> (-\log T)_+\le2|\log v_\alpha|+2|\log X_\alpha| :: lower bound @logfour24
+> \mathbb E[N|\log X_\alpha|]\le(\mathbb E N^2)^{1/2}(\mathbb E|\log X_\alpha|^2)^{1/2} :: Cauchy–Schwarz
+> \mathbb E_N|\log T|<\infty :: @square24, @logmajor24 and @positive24
+The logarithm of $N$ has nonnegative adjusted mean by @normweight24. Dropping this logarithm after separating one of the two powers in the denominator therefore gives an upper bound. Keeping the other under the logarithm until after Jensen’s inequality removes the factor of $N$ that defines the adjustment.
+=adjustedcost \mathbb E_N\log(T/N^2)=\mathbb E_N\log(T/N)-\mathbb E_N\log N :: quotient rule, @logweight24 and @normweight24
+> \le\mathbb E_N\log(T/N) :: @normweight24
+> \le\log\mathbb E_N(T/N) :: @jensen24, $T/N$ has finite mean by cancellation below
+> =\log\mathbb E[N(T/N)] :: @adjust24
+> =\log\mathbb E T :: $N>0$ almost surely
+> \le0 :: @rawlimit24
+This gives a direct bound on the adjusted mean residual, even when the cost and entropy themselves have no finite means. For the sharper comparison with the smaller cost, first suppose $C_F$ is finite. Then the costs and entropy in each run are integrable under adjustment.
+=finiteadjust24 \mathbb E_N(C+\log2)=C_F+\log2<\infty :: @tablecost24
+> 0\le S\le C+\log2 :: @finite24 since $C$ and $T(\widehat M)$ are finite almost surely
+> C\le C_{\min}\le C+\log2 :: @fourteenrectcost
+> -\log2\le C_F-\mathbb E_N S\le B_F-\mathbb E_N S :: average the lower comparisons with @tablecost24
+> B_F-\mathbb E_N S\le6\log2+\mathbb E_N\log(T/N^2) :: upper estimate @finite24 and normalization @gaussianmean
+> \le6\log2 :: @adjustedcost
+When $C_F$ is infinite we cannot subtract two expectations. In this case we average the residual itself. Its positive part is integrable by the same logarithm bounds. On the event of probability one where the normalized fourth power is finite, @identify24 implies that infinite cost entails infinite entropy.
+=infiniteadjust24 -\log2\le\mathbb E_N E\le6\log2+\mathbb E_N\log(T/N^2) :: average @commoncut using @logweight24 and @normweight24
+> \mathbb E_N E\le6\log2 :: @adjustedcost
+> C\le S+E_+ :: ordinary subtraction for finite values, both costs and entropy diverge together by @identify24
+> \infty=\mathbb E_N C\le\mathbb E_N S+\mathbb E_N E_+ :: @tablecost24 and monotonicity of the integral
+> \mathbb E_N S=\infty :: $\mathbb E_N E_+<\infty$ by the integrable upper bound
+### A broad tail makes the choice of average observable
+The adjusted estimate uses only the prescribed table. Would the same accuracy hold if we gave each normalized run one vote? Place half the mean intensity on one diagonal cell and divide the rest equally among $d$ other diagonal cells. Group these $d$ cells into one detector outcome. They have a fixed pooled fraction of one half. But in a typical run a fluctuation of the first cell competes with the average of many fluctuations on the other side.
+Write $X_0$ for the first unit-mean intensity and $\bar X_d$ for the mean of the other $d$. Let $R_d$ be the fraction of total intensity in the group of $d$ cells.
+=tailmass24 [DEFINED] \bar X_d=d^{-1}\sum_{j=1}^d X_j :: average of independent unit intensities
+> R_d=\frac{\bar X_d/2}{X_0/2+\bar X_d/2} :: @draw24 with the specified diagonal weights
+> =\frac{\bar X_d}{X_0+\bar X_d} :: cancel the common half
+> \operatorname{Var}X_j=2-1^2=1 :: @expmoments24
+> \mathbb E(\bar X_d-1)^2=d^{-2}\sum_{j=1}^d\operatorname{Var}X_j :: independent cells of mean one, A2402
+> =1/d :: sum the variances
+> \eta^2\mathbf1_{|\bar X_d-1|>\eta}\le(\bar X_d-1)^2 :: event implies the bound, $\eta>0$
+> \eta^2\Pr(|\bar X_d-1|>\eta)\le1/d :: average the inequality
+> \Pr(|\bar X_d-1|>\eta)\le1/(d\eta^2) :: divide by the positive square
+To replace $\bar X_d$ by one inside the fraction, first keep only runs where it differs from one by at most $\eta<1/2$. On the interval between these values the denominator is bounded away from zero even when the first cell is very dim. The derivative then controls the error. On all other runs the two fractions are still between zero and one.
+=tailderiv24 [DEFINED] f(y)=y/(X_0+y) :: fraction at group intensity $y>0$
+> f'(y)=X_0/(X_0+y)^2 :: quotient rule
+> 0\le f'(y)\le1/(X_0+y) :: $0\le X_0\le X_0+y$
+> \le1/y :: $X_0\ge0$
+> \le2 :: $y\ge1-\eta>1/2$
+> |R_d-f(1)|\le2\eta\quad\text{if }|\bar X_d-1|\le\eta :: mean value theorem
+This separates a small error on the usual runs from a bounded error on a rare set. Both terms can be made small, in a definite order.
+=tailabsolute24 [DEFINED] A_d=\{|\bar X_d-1|\le\eta\} :: $0<\eta<1/2$
+> \mathbb E|R_d-f(1)|\le2\eta\Pr(A_d)+\Pr(A_d^c) :: @tailderiv24 on $A_d$, unit bound elsewhere
+> \le2\eta+1/(d\eta^2) :: @tailmass24
+> \limsup_{d\to\infty}\mathbb E|R_d-f(1)|\le2\eta :: hold $\eta$ fixed
+> \mathbb E|R_d-f(1)|\longrightarrow0 :: send $\eta$ to zero and use nonnegativity
+The limiting fraction is larger on average than one half. A dim first cell increases the fraction more than a comparably bright first cell decreases it. The exact excess over the tangent line at the mean intensity shows why the inequality is strict.
+=tailbias24 \lim_{d\to\infty}\mathbb E R_d=\mathbb E\frac1{1+X_0} :: absolute difference of means bounded by @tailabsolute24
+> \frac1{1+x}-\left(\tfrac12-\tfrac{x-1}4\right)=\frac{4-(3-x)(1+x)}{4(1+x)} :: common denominator for $x\ge0$
+> =\frac{(x-1)^2}{4(1+x)} :: factor the numerator
+> \mathbb E\frac1{1+X_0}>\tfrac12-\tfrac{\mathbb E X_0-1}4 :: strictly positive excess almost surely by @exp24
+> =1/2 :: @expmoments24
+Each extra unit of probability assigned to the group now costs an extra $\log d$ nats. A fixed positive discrepancy of fractions therefore grows into an unbounded discrepancy of costs. An upper bound on the excess of the smaller cost over the entropy gives a lower bound on the entropy. The fourth power supplies that upper bound.
+=tailcost24 C_{\min}=(1-R_d)\log2+R_d\log(2d) :: diagonal reference weights $1/2$ and $1/(2d)$
+> =\log2+R_d\log d :: collect terms
+> B_F=\log2+\tfrac12\log d :: prescribed group weight one half
+> \mathbb E C_{\min}-B_F=(\mathbb E R_d-\tfrac12)\log d :: subtract the two costs
+> \longrightarrow+\infty :: @tailbias24 and $\log d\to\infty$
+> \mathbb E C_{\min}-\mathbb E S\le6\log2+\mathbb E\log T(\widehat M) :: @finite24 on each finite draw
+> \le6\log2+2\gamma :: logarithm bound in @gaussianmean
+> \mathbb E S-B_F=(\mathbb E C_{\min}-B_F)-(\mathbb E C_{\min}-\mathbb E S) :: add and subtract the mean cost
+> \ge(\mathbb E R_d-\tfrac12)\log d-6\log2-2\gamma :: use the upper bound on the subtracted term
+> \longrightarrow+\infty :: @tailbias24 gives a positive limiting coefficient
+Pooling the intensities therefore gives a controlled entropy estimate for the adjusted law, but can give an arbitrarily poor estimate for the ordinary mean.
+## 24.4 | Conditioning on energy bounds the Page curve
+In the black hole model every radiation label receives the same share of each energy level. At fixed energy weights the variance of the total intensity falls in inverse proportion to the number of radiation labels. This limits the error from giving each normalized draw one vote. The equal shares also sharpen the estimate in §24.3 for the intensity-weighted mean.
+The radiation dimension $k$ is the number of available orthogonal radiation states. The Page curve here is the mean entropy of the radiation as $k$ varies, conditional on a fixed Hamiltonian. Its proposed approximation $B_k(q)$ in @pageweights24 is a clipped cost. Clipping replaces any surprise above $\log k$ by $\log k$ itself.
+For the five energy levels in the opening, Figure 24.1 gives the whole prediction. At first both types of level contribute the full radiation cost. The level of weight one half stops at two labels. The remaining half of the probability stops at eight.
+=clip24 B_k(q)=\tfrac12\min(\log k,\log2)+\tfrac12\min(\log k,\log8) :: @pageweights24 for the five levels
+> B_k(q)=\log k\qquad(1\le k\le2) :: both minima equal the radiation cost
+> B_k(q)=\tfrac12\log2+\tfrac12\log k\qquad(2\le k\le8) :: the first minimum is $\log 2$ and the other four are $\log k$, including equality at $k=8$
+> B_k(q)=\tfrac12\log2+\tfrac12\log8\qquad(k\ge8) :: all levels have reached their energy costs
+> =2\log2 :: $\log8=3\log2$
+%pageclip24
+### From the Hamiltonian to a table of amplitudes
+The model of Penington and collaborators has a black hole ending on a boundary called a brane. Its label $i$ is paired with the radiation state $|i\rangle$. Each label has an independently fluctuating vector in the energy basis. The authors take a nonnegative brane parameter $\mu$, motivate the preparation with very large $k$ and sample the Hamiltonian from the usual ensemble of Jackiw–Teitelboim gravity. [^3] The estimate here uses only their conditional preparation law. It applies for every positive integer $k$ and every Hamiltonian distribution satisfying A2403.
+!INPUT|A2403|Keep the Hamiltonian, inverse temperature and brane parameter fixed during the average over amplitudes. Count distinct eigenvectors separately even at the same energy.
+Write $\mathsf H$ for the Hamiltonian and $E_a$ for an energy. The following level factor $z_a$ multiplies a standard circular Gaussian in each radiation component. For $E_a\ge0$ use the nonnegative square root. If negative energies occur in a conditional model, the choice of square root must be given with its level factors. The estimate uses only their magnitudes and works for either specified root wherever those factors are finite. The Gamma function is the continuation in @thirteengamma. Its poles are excluded by the finite sum in A2403.
+=brane24 [CITED] z_a=2^{1/2-\mu}\Gamma(\mu-\tfrac12+\mathrm i\sqrt{2E_a})e^{-\beta E_a/2} :: [^3] Eq. (D.1), conditional model A2403
+> [DEFINED] y_a=|z_a|^2 :: mean intensity factor at level $a$
+> [DEFINED] Z=\sum_a y_a :: $0<Z<\infty$ by A2403
+> [DEFINED] q_a=y_a/Z :: normalized weights, omit zero terms
+> [CITED] |\Psi_{\rm raw}\rangle=k^{-1/2}\sum_{ia}z_ag_{ia}|i\rangle|a\rangle :: [^3] Eqs. (2.5) and (D.1)
+For example, a single level at zero energy with $\mu=3/2$ gives a finite factor. It is useful for checking which normalization is taken over energies and which is taken over the random state.
+=zeroenergy24 z_1=2^{-1}\Gamma(1)e^0 :: @brane24 with $E_1=0$ and $\mu=3/2$
+> =1/2 :: @thirteengamma
+> y_1=1/4 :: square the magnitude
+> q_1=1 :: only one level
+The number $Z$ depends only on the Hamiltonian and the fixed parameters. Divide the entire raw vector by $\sqrt Z$ to put its mean squared norm at one. This common positive factor disappears when we finally divide the vector by its length. Dividing different radiation components by different lengths would change their relative probabilities.
+=branetable24 [DEFINED] M_{ia}=\frac{z_a}{\sqrt{kZ}}g_{ia} :: coefficients of $|\Psi_{\rm raw}\rangle/\sqrt Z$
+> [DEFINED] g'_{ia}=\frac{z_a}{|z_a|}g_{ia} :: absorb a fixed phase in each active cell
+> M_{ia}=\sqrt{q_a/k}\,g'_{ia} :: @brane24
+> F_{ia}=\mathbb E[|M_{ia}|^2\mid\mathsf H]=q_a/k :: rotation preserves the independent laws A2402
+> p_i=\sum_a q_a/k=1/k :: radiation marginal
+> \sum_i F_{ia}=q_a :: $k$ equal contributions
+> \widehat M=\frac{|\Psi_{\rm raw}\rangle/\sqrt Z}{\|\,|\Psi_{\rm raw}\rangle\,\|/\sqrt Z} :: @tensoriso and @gaussianmean
+> =\frac{|\Psi_{\rm raw}\rangle}{\|\,|\Psi_{\rm raw}\rangle\,\|} :: cancel the common positive factor
+The last two lines use the identification between a vector and its amplitude matrix. The prescription is one global normalization, as in Eq. (D.10) of [^3]. Every column now has the same distribution of directions in the radiation space. The lengths retain the different energy weights.
+!LEDGER|R007|Under A2402–A2403 the conditional mean entropy differs from $B_k(q)$ by at most $\log2+\tfrac12\log k\sqrt{\sum_a q_a^2/k}$, hence at most $\log2+1/\mathrm e$ nats. The same constant bounds the error after averaging both the entropy and the prediction over Hamiltonians.
+### The variance falls in inverse proportion to the radiation dimension
+For now take finitely many active levels. In the next calculations $\mathbb E$ averages the amplitudes with $\mathsf H$ held fixed. Write $g_a$ for the column of the $k$ variables $g'_{ia}$. A column is nonzero almost surely by @exp24. Separate its direction $u_a$ from its squared length per radiation component $r_a$. We will need both because the entropy depends on the overlaps of different column directions.
+=columns24 [DEFINED] r_a=\|g_a\|^2/k,\qquad u_a=g_a/\|g_a\| :: column intensity and unit direction
+> [DEFINED] L=MM^* :: radiation density before dividing by total intensity
+> L=\sum_a(q_a/k)g_ag_a^* :: sum of column outer products by @branetable24
+> =\sum_a q_ar_a u_a u_a^* :: substitute lengths and directions
+> N=\Tr L=\sum_a q_ar_a :: each rank-one projection has trace one
+In each column we average $k$ independent intensities, each with variance one. Their mean has variance $1/k$. This is the effect missing in the diagonal example of §24.3, where one large cell contributed half the mean intensity.
+=columnvar24 \mathbb E r_a=k^{-1}\sum_{i=1}^k\mathbb E|g'_{ia}|^2 :: @columns24
+> =1 :: @expmoments24
+> \operatorname{Var}r_a=k^{-2}\sum_i\operatorname{Var}(|g'_{ia}|^2) :: independent cells A2402
+> =1/k :: unit intensity variance @tailmass24
+> \mathbb E r_a^2=1+1/k :: add square of the mean
+> \operatorname{Var}N=\sum_a q_a^2\operatorname{Var}r_a :: independent columns in @columns24
+> =\frac1k\sum_a q_a^2 :: insert the common variance
+Once the adjusted mean is known, this variance controls the difference between the two means. The adjusted estimate itself admits a sharper bound here.
+### The adjusted mean lies between two nearby costs
+The references $1/k$ and $q_a$ give the same costs at every cell of column $a$. Summing the prescribed cell intensities over that column gives exactly $q_a$. Thus the adjusted mean of the smaller cost is the clipped prediction in the opening. Let $C_k$ denote the other adjusted cost, which uses the sum of the reference weights.
+=pagecost24 \mathbb E_N C_{\min}=-\sum_{ia}F_{ia}\log\max(1/k,q_a) :: @tablecost24 and @branetable24
+> =-\sum_a q_a\log\max(1/k,q_a) :: sum over radiation labels
+> =B_k(q) :: decreasing negative logarithm, @pageweights24
+> [DEFINED] C_k=-\sum_a q_a\log(1/k+q_a) :: sum cost
+> \mathbb E_N C=C_k :: @tablecost24 with the same column sum
+> \mathbb E[NS]\le C_k+\log2 :: lower residual estimate @finiteadjust24
+We seek $C_k$ as a lower bound on $\mathbb E[NS]$. The fourth power estimate in §24.3 allows a loss of several nats here. A direct comparison with a measurement along each column direction avoids that loss. Each direction must lie on the support of $L$. Test any vector $b$ in its kernel.
+=columnspace24 0=\langle b,Lb\rangle :: $Lb=0$
+> =\sum_a q_a r_a|u_a^*b|^2 :: @columns24
+> u_a^*b=0\quad\text{for each active }a :: every weight is positive almost surely
+> u_a\in\operatorname{supp}L :: orthogonal complement of the kernel
+On this support the logarithm of $kL$ is defined. For each unit column the spectral probabilities of $kL$ sum to one. The mean logarithm in that direction is therefore bounded by the logarithm of the reading in that same direction.
+=coljensen24 [DEFINED] Y_a=\langle u_a,kL u_a\rangle :: positive reading by @columnspace24
+> \Tr L\log(kL)=\sum_a q_ar_a\Tr[u_a u_a^*\log(kL)] :: @columns24 and linearity
+> =\sum_a q_ar_a\langle u_a,\log(kL)u_a\rangle :: trace against a rank-one projection
+> \le\sum_a q_ar_a\log Y_a :: @jensen24 for the spectral probabilities
+Column $a$ has unit overlap with its own direction. Every other column is independent of $g_a$ and has unit covariance before the energy weight is inserted. This gives an exact value for the mean reading in the last line before taking logarithms.
+=crosscolumn24 \mathbb E[g'_{ib}\overline{g'_{jb}}\mid g_a]=\delta_{ij}\quad(b\ne a) :: independent centered entries of unit mean square A2402
+> \mathbb E[g_b g_b^*\mid g_a]=I_k :: read the matrix entries
+> \mathbb E[|u_a^*g_b|^2\mid g_a]=u_a^*I_ku_a :: $u_a$ fixed under conditioning
+> =1 :: unit direction
+> \mathbb E[r_a|u_a^*g_b|^2]=\mathbb E r_a :: average over $g_a$
+> =1 :: @columnvar24
+In the column $a$ itself, the length enters twice, so we must use its second moment. Treating the direction as independent of its own column would miss this contribution.
+=owncolumn24 Y_a=kq_ar_a+\sum_{b\ne a}q_b|u_a^*g_b|^2 :: @columns24 and $u_a^*u_a=1$
+> \mathbb E[r_aY_a]=kq_a\mathbb E r_a^2+\sum_{b\ne a}q_b\mathbb E[r_a|u_a^*g_b|^2] :: multiply and average
+> =kq_a(1+1/k)+\sum_{b\ne a}q_b :: @columnvar24 and @crosscolumn24
+> =kq_a+q_a+1-q_a :: unit total weight
+> =1+kq_a :: cancel
+The factor $r_a$ has mean one. It defines a probability law giving greater weight to a draw if this particular column is bright. This law is useful just long enough to apply the logarithm bound once more. The upper tail of the logarithm is controlled by the reading itself. The self contribution controls the lower tail.
+=columnlog24 r_a(\log Y_a)_+\le r_aY_a :: positive logarithm bounded by its argument
+> Y_a\ge kq_a r_a :: retain the first term of @owncolumn24
+> r_a\log Y_a\ge r_a\log(kq_a)+r_a\log r_a :: increasing logarithm of a product
+> \ge r_a\log(kq_a)+r_a-1 :: tangent inequality in @normweight24
+> \mathbb E[r_a|\log Y_a|]<\infty :: @owncolumn24 above and @columnvar24 below
+> \mathbb E[r_a\log Y_a]\le\log\mathbb E[r_aY_a] :: @jensen24 under column weight $r_a$
+> =\log(1+kq_a) :: @owncolumn24
+Normalize $L$ by its trace $N$. Multiplication by $N$ outside the entropy cancels the same factor in the density. Inside the logarithm it leaves a scalar term.
+=lowerpage24 NS=-\Tr L\log(L/N) :: entropy of $L/N$ on its support
+> =-\Tr L\log L+N\log N :: subtract scalar log inside the trace
+> =N\log k+N\log N-\Tr L\log(kL) :: add $\log k$ on the support
+> \ge N\log k+N\log N-\sum_a q_ar_a\log Y_a :: @coljensen24
+> \mathbb E[NS]\ge(\mathbb E N)\log k+\mathbb E[N\log N]-\sum_a q_a\mathbb E[r_a\log Y_a] :: average the integrable lower bound, @normweight24 and @columnlog24
+> =\log k+\mathbb E[N\log N]-\sum_a q_a\mathbb E[r_a\log Y_a] :: @positive24
+> \ge\log k-\sum_a q_a\mathbb E[r_a\log Y_a] :: @normweight24
+> \ge\log k-\sum_a q_a\log(1+kq_a) :: @columnlog24 with the minus sign
+> =-\sum_a q_a[\log(1+kq_a)-\log k] :: total weight one
+> =-\sum_a q_a\log(1/k+q_a) :: logarithm of a quotient
+> =C_k :: @pagecost24
+The adjusted mean entropy and the clipped cost now lie in the same short interval. As in §14.2, the maximum of the two reference weights lies between half their sum and their sum.
+=adjustpage24 C_k\le\mathbb E[NS]\le C_k+\log2 :: @lowerpage24 and @pagecost24
+> C_k\le B_k(q)\le C_k+\log2 :: @fourteenrectcost and @pagecost24
+> |\mathbb E[NS]-B_k(q)|\le\log2 :: length of their common interval
+At four labels in the five-level example, both quantities lie above the following sum cost. The prediction $1.039721$ nats from @pageweights24 is inside this interval.
+=pageinterval24 C_4=-\tfrac12\log(1/4+1/2)-4\cdot\tfrac18\log(1/4+1/8) :: @pagecost24
+> =-\tfrac12\log(3/4)-\tfrac12\log(3/8) :: simplify weights and arguments
+> \simeq0.634256\ \mathrm{nats} :: evaluate
+### Removing the weight adds at most 0.368 nats
+It remains to count each draw once. The mean entropy can change only to the extent that the entropy varies together with $N$. We know the variance of $N$ and we have a fixed interval for all radiation entropies. Compare the radiation eigenvalues $\lambda_i$ with the uniform law on the $k$ outputs.
+=radiationrange24 0\le\sum_{i:\lambda_i>0}\lambda_i\log\frac{\lambda_i}{1/k} :: @positive for two probability lists
+> =\sum_{i:\lambda_i>0}\lambda_i(\log\lambda_i+\log k) :: split logarithm
+> =-S+\log k :: unit total weight
+> 0\le S\le\log k :: nonnegative entropy summands and the upper comparison
+The average of $N-1$ is zero. Subtracting the midpoint of the entropy interval before multiplying by $N-1$ therefore leaves the mean unchanged while halving the maximum absolute entropy factor.
+=centerpage24 \mathbb E[NS]-\mathbb E S=\mathbb E[(N-1)S] :: linearity
+> =\mathbb E[(N-1)(S-\tfrac12\log k)] :: $\mathbb E N=1$ by @positive24
+> |S-\tfrac12\log k|\le\tfrac12\log k :: @radiationrange24
+> |\mathbb E[(N-1)S]|\le\tfrac12\log k\,\mathbb E|N-1| :: triangle inequality and the centered bound
+> \le\tfrac12\log k\sqrt{\mathbb E(N-1)^2} :: Cauchy–Schwarz with the constant one
+> =\tfrac12\log k\sqrt{\sum_a q_a^2/k} :: @columnvar24
+The entropy range increases with the number of labels as the intensity fluctuations decrease. The following maximum shows that the product of the two effects stays bounded for every number of labels.
+=pagemax24 \sum_a q_a^2\le\sum_a q_a=1 :: probabilities at most one
+> \tfrac12\log k\sqrt{\sum_a q_a^2/k}\le\frac{\log k}{2\sqrt k} :: positive square root and $\log k\ge0$
+> [DEFINED] t=\tfrac12\log k :: $t\ge0$
+> \frac{\log k}{2\sqrt k}=te^{-t} :: $\sqrt k=e^t$
+> \frac{d}{dt}(te^{-t})=(1-t)e^{-t} :: product rule
+> te^{-t}\le1/\mathrm e :: derivative positive before one and negative after
+Combining the cost of changing averages with the interval from @adjustpage24 gives the promised bound on the ordinary mean entropy. Restore the conditional notation to emphasize that the energy spectrum has been kept fixed.
+=conditionalpage |\mathbb E[S\mid\mathsf H]-B_k(q)|\le|\mathbb E S-\mathbb E[NS]|+|\mathbb E[NS]-B_k(q)| :: right side at fixed $\mathsf H$, triangle inequality
+> \le\log2+\frac{\log k}2\sqrt{\frac{\sum_a q_a^2}{k}} :: @centerpage24 and @adjustpage24
+> \le\log2+1/\mathrm e :: @pagemax24
+> \simeq1.061027\ \mathrm{nats} :: universal upper constant
+In the five-level example the energy weights give a tighter estimate. An energy detector could estimate the required weights by pooling the intensities from repeated preparations at the same Hamiltonian, as in @adjust24. A single normalized draw generally has different energy probabilities. The statement concerns the mean. One particular draw may lie outside the interval.
+=pageerror24 \sum_a q_a^2=(1/2)^2+4(1/8)^2 :: five weights in @pageweights24
+> =5/16 :: add the squares
+> |\mathbb E[S\mid\mathsf H]-B_4(q)|\le\log2+\tfrac12\log4\sqrt{(5/16)/4} :: @conditionalpage
+> \simeq0.886888\ \mathrm{nats} :: evaluate the upper bound
+With only one active energy, the radiation and the hole form a product in every normalized draw. The entropy is then zero. The clipped prediction is also zero since that one level has probability one. This independent check shows why the general error bound need not be saturated.
+### Counting infinitely many energies
+The result concerns any positive integer $k$. The number of energy levels, however, can be infinite. We used only finitely many columns in @lowerpage24. We must show that adding more levels and taking the limit preserves the entropy, the prediction and the error estimate.
+In §24.1 the reference weights of retained cells were fixed so that the cost of a click would never change as the rectangle grew. Here the finite result requires a probability distribution over energies at each stage. Each truncation uses its own normalized reference weights. To compare states of successive models use the same Gaussian columns in all of them.
+=energymodel24 [DEFINED] b_n=\sum_{a=1}^n q_a :: retained weight of the first $n$ positive levels
+> b_n\uparrow1 :: probability list A2403
+> [DEFINED] q_a^{(n)}=\mathbf1_{a\le n}q_a/b_n :: new finite probability model
+> [DEFINED] L_n=\sum_{a\le n}q_a^{(n)}r_a u_a u_a^* :: @columns24 for this model
+> b_n L_n=\sum_{a\le n}q_ar_a u_a u_a^* :: cancel the normalization
+The last matrix is the part of the original $L$ built from the first $n$ columns. The omitted part is a sum of positive matrices. Its trace norm is therefore just the omitted total intensity. We already know this intensity is the tail of a convergent nonnegative series.
+=energynorm24 N=\sum_{a\ge1}q_a r_a :: @draw24 and @branetable24, group nonnegative entries by column
+> 0<N<\infty\quad\text{almost surely} :: @positive24
+> \sum_a\|q_ar_a u_a u_a^*\|_1=\sum_a q_ar_a :: one positive eigenvalue $q_ar_a$ for each term
+> =N<\infty\quad\text{almost surely} :: first two lines
+> L-b_n L_n=\sum_{a>n}q_a r_a u_a u_a^*\ge0 :: @energymodel24 and the absolutely summable remaining columns of $MM^*$
+> \|L-b_n L_n\|_1=\Tr(L-b_n L_n) :: positive difference
+> =\sum_{a>n}q_a r_a :: trace is continuous in trace norm, each unit projection has trace one
+> \longrightarrow0 :: tail of the convergent intensity series
+Taking away the factor $b_n$ does not disturb convergence. This step concerns the unnormalized radiation matrices. Their traces are still random.
+=energyscale24 L_n-L=b_n^{-1}(b_n L_n-L)+(b_n^{-1}-1)L :: rearrange
+> \|L_n-L\|_1\le b_n^{-1}\|b_nL_n-L\|_1+(b_n^{-1}-1)\|L\|_1 :: triangle inequality and $b_n\le1$
+> \longrightarrow0 :: @energynorm24, $\|L\|_1=N$ and $b_n\to1$
+> [DEFINED] N_n=\Tr L_n :: total intensity for the new model
+> |N_n-N|\le\|L_n-L\|_1 :: absolute trace bound
+> N_n\longrightarrow N>0 :: squeeze and @positive24
+The division producing a density matrix is now safe. Since the limiting trace is positive almost surely, the denominators stay away from zero on each such draw once $n$ is large enough.
+=energydensity24 [DEFINED] \rho_n=L_n/N_n,\qquad \rho=L/N :: unit-trace radiation states
+> \rho_n-\rho=(L_n-L)/N_n+(1/N_n-1/N)L :: add and subtract $L/N_n$
+> \|\rho_n-\rho\|_1\le\|L_n-L\|_1/N_n+|1/N_n-1/N|N :: triangle inequality and $\|L\|_1=N$
+> \longrightarrow0 :: @energyscale24
+> |s_i(\rho_n)-s_i(\rho)|\le\|\rho_n-\rho\| :: @measurable24
+> \le\|\rho_n-\rho\|_1 :: largest singular value at most their sum
+For a positive matrix these singular values are its eigenvalues. The dimension of the radiation system has stayed equal to $k$. Thus the entropy is a sum of a fixed number of continuous functions of the eigenvalues. The same bound on the range of entropy works for all the draws and all the truncations.
+=energypass24 [DEFINED] h(x)=-x\log x\quad(x>0),\qquad h(0)=0 :: continuous since $x\log x\to0$ at zero
+> S(\rho_n)=\sum_{i=1}^k h(s_i(\rho_n)) :: positive matrices of fixed size
+> \longrightarrow S(\rho) :: @energydensity24, continuity on the finite list
+> 0\le S(\rho_n)\le\log k :: @radiationrange24
+> \mathbb E[S(\rho_n)\mid\mathsf H]\longrightarrow\mathbb E[S(\rho)\mid\mathsf H] :: dominated convergence @ninedom under the common draw law
+For the two numerical sums in @conditionalpage we must control infinitely many terms. Define the contribution of a zero weight to be zero. Once the retained mass is at least one half, the new probability of any individual level is at most twice its original probability.
+=energycost24 [DEFINED] f_k(x)=x\min(\log k,-\log x)\quad(x>0),\qquad f_k(0)=0 :: one clipped contribution
+> 0\le q_a^{(n)}\le2q_a :: @energymodel24 once $b_n\ge1/2$
+> 0\le f_k(q_a^{(n)})\le2q_a\log k :: clipping at $\log k$
+> B_k(q^{(n)})\longrightarrow B_k(q) :: @ninedom, continuous $f_k$, summable bound and $q_a^{(n)}\to q_a$
+> (q_a^{(n)})^2\le4q_a^2 :: square the probability bound
+> \sum_a(q_a^{(n)})^2\longrightarrow\sum_a q_a^2 :: @ninedom since $\sum_a q_a^2\le1$
+The finite inequality can now be passed through the limit on both sides. All terms of the displayed estimate have finite limits.
+=energyfinish24 |\mathbb E[S(\rho_n)\mid\mathsf H]-B_k(q^{(n)})|\le\log2+\frac{\log k}{2}\sqrt{\frac{\sum_a(q_a^{(n)})^2}{k}} :: @conditionalpage in the finite model
+> |\mathbb E[S(\rho)\mid\mathsf H]-B_k(q)|\le\log2+\frac{\log k}{2}\sqrt{\frac{\sum_a q_a^2}{k}} :: @energypass24 and @energycost24, continuity of modulus and root
+> \le\log2+1/\mathrm e :: @pagemax24
+### Averaging spectra differs from averaging predictions
+For a random Hamiltonian the energy weights change from one realization to another. Both the mean entropy and the clipped cost lie between zero and $\log k$, so the distribution of Hamiltonians can be averaged without an extra tail assumption.
+=uncondition24 \mathbb E S-\mathbb E_{\mathsf H} B_k(q)=\mathbb E_{\mathsf H}[\mathbb E(S\mid\mathsf H)-B_k(q)] :: average first at fixed Hamiltonian, A2403
+> |\mathbb E S-\mathbb E_{\mathsf H} B_k(q)|\le\mathbb E_{\mathsf H}|\mathbb E(S\mid\mathsf H)-B_k(q)| :: triangle inequality
+> \le\log2+1/\mathrm e :: @energyfinish24 for almost every Hamiltonian
+One might try to average the weights first and then generate a single Gaussian table from them. Choose one radiation label and one energy label present in every spectrum being compared. Let $V$ be that raw cell’s variance conditional on the Hamiltonian. A second-moment measurement of the intensity distinguishes a fluctuating variance from a fixed one even if their means agree.
+=mixedtable [DEFINED] V=q_a/k :: variance of cell $(i,a)$ in @branetable24
+> \mathbb E[|M_{ia}|^4\mid\mathsf H]=2V^2 :: @expmoments24
+> \mathbb E|M_{ia}|^4=2\mathbb E_{\mathsf H}V^2 :: average conditional moments
+> =2(\mathbb E_{\mathsf H}V)^2+2\operatorname{Var}_{\mathsf H}V :: definition of variance
+> >2(\mathbb E_{\mathsf H}V)^2 :: whenever the variance fluctuates
+!LEDGER|R008|Averaging the weights before drawing a Gaussian table gives this cell the single variance $\mathbb E_{\mathsf H}V$. When $V$ fluctuates, the resulting fourth moment misses the last variance term in @mixedtable.
+For a concrete conditional example, take $k=2$ and $\mu=3/2$. Toss a fair coin to select a spectrum with one zero-energy state or two degenerate zero-energy states. Keep the first energy label in either case. This example uses the freedom in A2403 to choose the Hamiltonian law. The level factors in @zeroenergy24 are identical for every state present.
+=variancechoice24 q_1^{\rm single}=\frac{1/4}{1/4}=1 :: one level by @zeroenergy24
+> q_1^{\rm double}=\frac{1/4}{1/4+1/4}=1/2 :: two equal levels
+> V_{\rm single}=1/2 :: divide the first weight by $k=2$
+> V_{\rm double}=1/4 :: divide the second weight by $k=2$
+The difference between the two models persists even with perfect knowledge of the mean intensity. Each conditional Gaussian contributes according to the square of its own variance.
+=fluctuate24 \mathbb E_{\mathsf H}V=(1/2+1/4)/2=3/8 :: two equal weights
+> \mathbb E|M_{ia}|^4=(1/2)^2+(1/4)^2=5/16 :: @mixedtable over the two variances
+> 2(\mathbb E_{\mathsf H}V)^2=9/32 :: fixed-variance Gaussian prediction
+> 5/16-9/32=1/32 :: excess fourth moment
+The radiation estimate therefore has a definite order of operations. For each spectrum take the smaller surprise separately at each occupied level, weight it by that level’s share of the mean intensity, and add. Then average these predictions over spectra. The ordinary mean radiation entropy lies within $\log2+1/\mathrm e$ nats of the result for every $k$.
+## exercises | Exercises
+### 1. Two diagonal channels
+On a diagonal with weights $1/2,1/2$, find the distribution of the first normalized intensity and the ordinary mean entropy. Compare with the smaller cost.
+### 2. A common phase
+Use a square of $d^2$ equal weights. Give every cell the same circular Gaussian. Compute the mean raw fourth moment.
+### 3. Two pooled runs
+For the runs opening §24.3 compute the two averages if the first run now has intensity one and the second three. Then compute the unnormalized weighted sum divided by the number of runs.
+### 4. A uniform spectrum
+Find the clipped cost of $d$ equal levels for any positive $k$. Show directly which cells give the entire reduction from $\log k$ for general $q$.
+## solutions | Worked solutions
+<details><summary>1. Two diagonal channels</summary>
+The two independent intensities $X,Y$ have joint density $\exp(-x-y)$ on the positive quadrant by @exp24. The reference weights of one half cancel when taking the fraction in the first cell. Change variables to total $s$ and fraction $u$.
+=exfrac24 [DEFINED] s=x+y,\qquad u=x/s :: $s>0$, $0<u<1$
+> x=su,\quad y=s(1-u) :: solve for both intensities
+> \left|\frac{\partial(x,y)}{\partial(s,u)}\right|=s :: @thirteenjac for total $s$ and fraction $u$
+> f_{S_0,U}(s,u)=se^{-s} :: joint density of total $S_0$ and fraction $U$
+> f_U(u)=\int_0^\infty se^{-s}\,ds :: integrate out total intensity
+> =1 :: @expmoments24
+Thus the normalized fraction is uniform even though the original intensities had exponential densities. On the diagonal these two fractions are the Schmidt probabilities.
+=exentropy24 \mathbb E S=-\int_0^1[u\log u+(1-u)\log(1-u)]\,du :: average the entropy under the uniform law
+> =-2\int_0^1 u\log u\,du :: substitute $1-u$ in the second term
+> =-[u^2\log u]_0^1+\int_0^1 u\,du :: integrate by parts
+> =\int_0^1 u\,du :: $u^2\log u\to0$ at zero and $\log1=0$
+> =\tfrac12\ \mathrm{nat} :: integrate the power
+Unlike the measured probabilities, the two reference weights do not vary with the draw. This makes the comparison exact.
+=excomp24 C_{\min}=-[u+(1-u)]\log(1/2) :: both diagonal clicks have the same reference weight
+> =\log2 :: probabilities sum to one
+> C_{\min}-\mathbb E S=\log2-\tfrac12 :: @exentropy24
+> \simeq0.193147\ \mathrm{nats} :: evaluate
+</details>
+<details><summary>2. A common phase</summary>
+Each entry is $g/d$. The amplitude table is proportional to the projection onto the uniform direction, so the fourth power comes from a single singular value.
+=exphase24 [DEFINED] u=(1,\ldots,1)^T/\sqrt d :: unit vector
+> M=g u u^* :: all entries $g/d$
+> s_1(M)=|g| :: unit projection times a scalar
+> p_i=q_j=d/d^2=1/d :: row and column sums
+> H=(d/2)^{1/4}M :: @draw24
+> T=(d/2)|g|^4 :: one singular value
+> \mathbb E T=(d/2)\mathbb E X^2 :: $X=|g|^2$
+> =d :: @expmoments24
+This violates @rowbound24 as soon as $d>1$ because independence in A2402 fails.
+</details>
+<details><summary>3. Two pooled runs</summary>
+Keep the same selected fractions as in @pool24 and change only the total intensities.
+=expool24 (1+0)/2=1/2 :: average the two fractions
+> (1+0)/(1+3)=1/4 :: pool selected counts and all counts
+> (1\cdot1+3\cdot0)/2=1/2 :: unnormalized weighted sum per run
+> (1+3)/2=2 :: mean total intensity
+> (1/2)/2=1/4 :: divide the weighted sum per run by the mean total
+In @adjust24 the mean total is already one.
+</details>
+<details><summary>4. A uniform spectrum</summary>
+All the terms of the uniform law have the same energy cost. In a general spectrum only levels cheaper than radiation can reduce the clipped cost below $\log k$.
+=exclip24 B_k(1/d,\ldots,1/d)=\sum_{a=1}^d\frac1d\min(\log k,\log d) :: @pageweights24
+> =\min(\log k,\log d) :: common cost
+> \log k-B_k(q)=\sum_a q_a[\log k-\min(\log k,-\log q_a)] :: distribute the unit mass over positive levels
+> =\sum_{q_a>1/k}q_a(\log k+\log q_a) :: the summand vanishes for $-\log q_a\ge\log k$
+> =\sum_{q_a>1/k}q_a\log(kq_a) :: combine logarithms
+At equality either choice gives the same value.
+</details>

@@ -1,0 +1,12 @@
+33-excess|four-point excess|\mathcal P|33.1|Logarithm of the diagonal product divided by the sum of the two opposite-side products, using exponential distances. Local endpoint factors cancel.||excess
+33-hrt|HRT|S_{ij}=\ell_{ij}/(4G)|33.1|Prescription assigning the least allowed spacelike extremal length in disk homology to the leading interval entropy, in units of four times Newton’s constant.||
+33-achronal|achronal|-|33.1|A slice is achronal when no timelike curve connects two of its points.||
+33-maximin|maximin length|-|33.1|Largest of the minimal homologous lengths across the admissible slices. Its identification with the extremal length is an explicit input.||
+33-max|maximal surface equation|\operatorname{tr}k=0|33.1|The area of a spacelike surface is stationary under compact variations. In a static chart this becomes the divergence equation in §33.2.||
+33-legs|legs|a_i|33.1|Four portions of the two minimizing diagonals from their intersection to the chosen truncated vertices.||
+33-lift|Klein projection|x+\mathrm i y=\tanh R\,e^{\mathrm i\phi}|33.2|Spatial disk coordinates in which the equal-time geodesics of the exterior cover project to straight chords.||
+33-weak|weak energy condition|T(U,U)\ge0|33.3|Nonnegative energy density measured by every unit timelike observer.||
+33-opt|optical metric|h=g_0/V^2|33.3|Spatial metric divided by the squared lapse in a static spacetime. Optical length equals coordinate travel time along a null path.||
+33-null|quantum null energy condition|-|33.4|The inequality bounding a second null variation of interval entropy and a first-derivative term by the one-point null stress in two dimensions.||
+33-shell|Vaidya metric|-|33.5|Ingoing metric of §33.5 in which the mass depends on advanced time. The rate of change fixes the sign of the null dust stress.||
+33-turn|angular momentum|b|33.6|Absolute conserved azimuthal momentum of the unit spatial geodesic, equal to its turning radius in the coordinates of the scalar disk.||

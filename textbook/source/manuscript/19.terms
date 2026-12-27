@@ -1,0 +1,14 @@
+19-test|spectral test|h(v)|19.1|A function used to weight each energy in a sum over states. The two readings of the same test have equal thermal sums here.||spectral tests
+19-tilt|quartic tilt|c^{K_1J(b)}|19.1|A power of the charge multiplying the paired product. Its exponent is positive for small real arguments and decreases like a negative fourth power at infinity.||
+19-strength|tilt strength|K_1|19.1|Positive constant chosen independently of the charge. It determines the size of the separation between the two readings.||
+19-damping|Gaussian damping|e^{-\eta t^2}|19.1|Temporary factor allowing oscillations to be integrated against all the state weights at fixed positive damping parameter.||
+19-first|crossing integrals|g_1,g_2|19.1|Two readings of a spectral test, the first averaging over added energy and the second taking a Fourier amplitude.||
+19-difference|crossing difference|g|19.1|The first crossing integral minus the second. Its total over all states is zero.||
+19-correction|logarithmic correction|D_1|19.2|The local analytic difference between the logarithm of the paired product and the leading term from the strip potential.||
+19-excess|slope excess|\eta_1|19.2|The coefficient of shifted energy left when the matching Gaussian is divided out of the test at zero.||
+19-remainder|test remainder|R_1|19.2|The part left after the constant and linear terms of the normalized local test. Its derivative controls the error close to threshold.||
+19-match|matching scale|L_1|19.2|Fixed shifted energy at which the local sign estimate meets the saddle estimate.||
+19-saddle|saddle|\mathrm i V_0(b)|19.2|A point of the complex phase where the first derivative vanishes. Here a horizontal line through it gives a Gaussian estimate.||saddles
+19-shift|contour displacement|y|19.2|Imaginary height to which the Fourier integral is moved without changing its value.||contour displacements
+19-contact|contact regime|b\ge b_0|19.3|The range where the real potential is linear and the useful height for the sign comparison has reached the top edge of the strip.||
+19-high|high-energy tail|b>0.55|19.3|Here the part of the spectrum where only the total negative contribution of the spectral test is bounded.||

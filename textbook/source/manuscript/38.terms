@@ -1,0 +1,7 @@
+38-base|Pimsner–Popa basis|-|38.1|Operators in a larger algebra allowing every element to be expanded using coefficients obtained by a conditional expectation onto a smaller algebra. In this chapter a single basis operator suffices.||Pimsner–Popa bases
+38-twist|twist cost|T_{\rm tw}|38.1|Relative entropy between the full joint vacuum and its average under the two single-diamond expectations onto the invariant laboratories.|T_tw|
+38-label|label loss|L_G|38.1|Relative entropy between the numbered joint vacuum and the result of averaging over independent permutations in the two laboratories.|L_G|
+38-fano|Fano's inequality|-|38.2|An upper bound on the conditional entropy of a finite label in terms of the probability of a wrong guess and the number of alternative labels.||
+38-certainty|certainty relation|-|38.3|For a finite-index inclusion in a factor the divergences of one vector state from its two minimal averages, on the larger algebra and the commutant of the smaller one, sum to the logarithm of the index.||
+38-type|cycle type|\lambda|38.6|The list of cycle lengths of a permutation including fixed points, with order disregarded. A type projection includes all the corresponding sector and stabilizer labels.||cycle types
+38-sym|symmetric norm|-|38.7|The Hilbert space norm of the vector obtained by applying a quarter power of the interval modular operator to a local operation acting on the vacuum.||

@@ -1,0 +1,845 @@
+# Changes of reference and truncation
+Readings that a detector almost never gives carry almost all the weight in the fourth moment for the symmetric Ising model of Chapter 35. At the tie of Chapter 34, can we use those rare readings to tighten the upper bound on mutual information by changing the reference state on one arc?
+The stress measurement in that chapter guarantees a contribution of order $\sqrt c$, where $c$ is the charge on either light ray. The upper bound of Chapter 36 grows like $0.134851c$ nats. One local measurement lowers that coefficient by $8\cdot10^{-9}$.
+Changing the reference keeps every run of the experiment. Even the best positive change on a single arc leaves a term in the upper estimate that exceeds $0.10c$ at large charge, including the correction for the changed marginal. Discarding the rare runs changes the physical state itself. Its effect on the correlations requires a separate bound.
+## 37.1 | A signed local test lowers the coefficient
+The fourth moment in Chapter 36 gives only a total weight. Improving its bound requires the distribution of that weight among detector readings. Suppose a light flashes red once in a million trials. Give each red run a weight of one billion and each remaining run weight one. The weighted fraction of red runs is then
+=red37 [DEFINED] r=10^{-6},\quad W=10^9 :: Take the stated frequency and weight.
+> rW=1000 :: Multiply the red frequency by its weight.
+> \frac{rW}{1-r+rW}> \frac{1000}{1001} :: The total weight per trial is less than $1001$.
+Changing the reference can suppress the largest terms in the weighted sum while barely changing its normalization. A useful detector must separate the two laws this sharply even after the sum over all sectors of the symmetric theory.
+!INPUT|A3701|The projection on a cycle and the action on its individual sheets are both needed.[^1][^2][^3]
+!INPUT|A3702|The output coordinate on the row is the position of the detector. Keeping only the trace would lose that coordinate.
+Let $A,C$ denote the two measured arcs. Write $I_N$ for their mutual information, $P=\omega_A\otimes\omega_C$ for the product of their vacuum states and $Q$ for the corresponding product on the complementary pair. The vacuum is a unit vector $M$ in standard form. The small trace pairs a density with a test. The capital trace sums energy eigenstates. Begin with the middle leg $U$ of the strip in Chapter 13.
+=square37 M=P^{1/8}UQ^{1/8} :: Use the factorization in Section 36.3 under A3702.
+> [DEFINED] Y=UU^*,\qquad F_0=\operatorname{tr}Y^2 :: Form the unweighted fourth power of the norm.
+> [DEFINED] \phi(B)=\operatorname{tr}(B Y^2)/F_0 :: Normalize the positive density to obtain the weighted state.
+> [ASSUMED] F_0=e^{-4G_{\rm Cat}c/(3\pi)}Z_N(1) :: Use the square normalization of Section 36.1 under A3701 and A3702.
+Here $L$ is the total unshifted energy in circle units, $N=2c$, $Z_N(y)=\operatorname{Tr}\exp[-2\pi y(L-c/12)]$, and $G_{\rm Cat}$ is Catalan's constant. Equation @square37 fixes the normalization of every inserted test.
+Every use of Hölder below takes place in the spaces of Chapter 11. Section 36.3 records the product inequality at arbitrary positive finite indices. For example $U$ and $U^*$ each have reciprocal index $1/4$. Their product $Y$ lies in $L^2$, so $Y^2$ can be paired with any bounded observable.
+### A change of the left marginal
+Take a bounded, strictly positive $V$ in $A$ with bounded inverse. The polar decomposition on that arc gives a new reference. It leaves the vacuum and the other three marginal references unchanged.
+=polar37 [DEFINED] X=\omega_A^{1/8}V,\qquad Z=\|X\|_8^8 :: Place $V$ to the right of the eighth power.
+> XX^*=\omega_A^{1/8}V^2\omega_A^{1/8} :: Use self-adjointness of $V$.
+> \operatorname{tr}(XX^*)^4=\|X^*\|_8^8=Z :: The norm is invariant under taking adjoints.
+> [DEFINED] \tau=(XX^*)^4/Z :: Divide the positive fourth power by its trace.
+> X=Z^{1/8}\tau^{1/8}W :: Use the left polar decomposition. Faithfulness and invertibility give full supports, so $W$ is unitary.
+We want the same equality with the other measured arc present. The split identification relates the Hilbert spaces, so we first make the eighth powers into vectors of those spaces. Write $\alpha=\omega_A$, $\gamma=\omega_C$, $s=1/8$ and $P'=\tau\otimes\gamma$. Take $(S,B)=(\alpha,V)$ and $(\tau,W)$ in turn. The relative power rule identifies a vector from an equality of products. At $0<s\le1/2$ with full supports and vectors $\xi,\eta\in L^2$, the condition $S^s\xi=\eta\alpha^s$ gives $\Delta_{S,\alpha}^s\xi=\eta$.[^4]
+=arcvector37 [DEFINED] \xi_B=B\alpha^{1/2},\qquad \eta_{S,B}=S^s B\alpha^{3/8} :: Both lie in $L^2$. For the second use Hölder in Section 36.3 with $1/8+3/8=1/2$.
+> S^s\xi_B=S^s B\alpha^{3/8}\alpha^s :: Split the final power of $\alpha$.
+> S^s\xi_B=\eta_{S,B}\alpha^s :: Use the vector just defined.
+> [CITED] \Delta_{S,\alpha}^s\xi_B=\eta_{S,B} :: The right support is full and $0<s\le1/2$.[^4]
+> \eta_{\alpha,V}=Z^s\eta_{\tau,W} :: Multiply the polar equality of @polar37 on the right by $\alpha^{3/8}$.
+Now tensor each vector with the unit vector $\gamma^{1/2}$. The positive relative modulus on the product is the product of the two moduli by the graph calculation before @twelveproductunit. The second modulus fixes its own state vector. In the joint spectral integral it therefore contributes only the value one, including in the test for the domain of the power.
+=arcproduct37 \xi_B\otimes\gamma^{1/2}=(B\otimes1)P^{1/2} :: The cone vector of the product is the product of the cone vectors, as before @twelveproductunit.
+> \Delta_{S\otimes\gamma,P}^s(\xi_B\otimes\gamma^{1/2})=(\Delta_{S,\alpha}^s\xi_B)\otimes\gamma^{1/2} :: Apply the product spectral calculus.
+> =\eta_{S,B}\otimes\gamma^{1/2} :: Use @arcvector37 on the first arc.
+> \eta_{S,B}\otimes\gamma^{1/2}=(S\otimes\gamma)^s(B\otimes1)P^{3/8} :: Use the same power rule of @arcvector37 on the pair with the two faithful product states.
+In the pair algebra abbreviate $B\otimes1$ to $B$. The two vectors just obtained are proportional. We can cancel the final power on the right by the closed graph argument of Section 36.3.
+=arccancel37 [DEFINED] D_0=P^s V-Z^s(P')^s W\in L^8 :: Both eighth powers have bounded right multipliers.
+> D_0 P^{3/8}=0 :: Insert @arcproduct37 into the final equality of @arcvector37 tensored with $\gamma^{1/2}$.
+> P^{3/8}D_0^*=0 :: Take adjoints.
+> D_0^*=0 :: On the dense product domain the image lies in the zero kernel of $P^{3/8}$. Use closedness as after @quarterann.
+> P^{1/8}V=Z^{1/8}(P')^{1/8}W :: Take adjoints again and insert $s$.
+> \|P^{1/8}V\|_8^8=Z\operatorname{tr}(P')=Z :: Right multiplication by the unitary preserves the norm. The new product has unit mass.
+The new eighth power belongs on the far left of the vacuum factorization. Its unitary factor goes into the middle leg.
+=middle37 M=P^{1/8}V\,V^{-1}UQ^{1/8} :: Insert the identity in @square37.
+> M=(P')^{1/8}U'Q^{1/8} :: Apply @arccancel37 to the first two factors.
+> [DEFINED] U'=Z^{1/8}WV^{-1}U :: Collect the new middle factor in its original order.
+The balanced inequality in Section 36.3 requires finite divergence on each side. The right side is unchanged. Write $\rho=MM^*$ and $\nu=M^*M$. The negative quarter power of the new relative modular operator will control the lower tail of its logarithm. For this use of the power rule in @arcvector37 the two references are $P'$ and $\nu$. Both have full support.
+=finite37 [DEFINED] \xi=U'Q^{1/8}\nu^{1/8} :: Hölder gives $1/4+1/8+1/8=1/2$.
+> (P')^{1/8}\xi=M\nu^{1/8} :: Use @middle37.
+> [CITED] \Delta_{P',\nu}^{1/8}\xi=M :: Apply the power rule with $s=1/8$.[^4]
+> \langle\Delta_{P',\nu}^{-1/4}\rangle_M=\|\xi\|_2^2 :: Invert on the support and square the norm.
+To see why this power suffices, read the relative modular operator on the vector $M$. Write $s$ for a positive spectral reading in the next calculation.
+=logtail37 (-\log s)_+=4(\log s^{-1/4})_+ :: Convert the lower tail into an upper tail.
+> (-\log s)_+\le4s^{-1/4} :: Use $\log u\le u$ for $u>0$.
+> (\log s)_+\le s :: Apply the same bound at the other end.
+> \langle|\log\Delta_{P',\nu}|\rangle_M\le4\|\xi\|_2^2+1 :: Use @finite37 and the first moment from Section 10.4.
+The finite absolute moment gives a finite relative entropy against $P'$. Restriction to $A$ then gives a finite marginal divergence by data processing. A3702 supplies finite original information, and the reference on $C$ still agrees with its marginal. These are the three finiteness hypotheses in the product chain rule of Section 12.2.
+=newcost37 I_L'=I_N+D_{\rm rel}(\omega_A\Vert\tau) :: Apply the product rule to $P'$.
+> I_R'=I_N :: Keep $Q$ and rotate the square by a quarter turn under A3701.
+> (I_L'+I_R')/2\le4\log\|U'\|_4 :: Apply the balanced inequality of Section 36.3 with the faithful references $P',Q$ and the factorization @middle37.
+> I_N+\tfrac12 D_{\rm rel}(\omega_A\Vert\tau)\le\log\|U'\|_4^4 :: Substitute the first two lines.
+> \log\|U'\|_4^4=\tfrac12\log Z+\log\|V^{-1}U\|_4^4 :: Remove the unitary by norm invariance.
+A first estimate drops the nonnegative marginal divergence. Cauchy–Schwarz then expresses the remaining estimate in terms of one reading under each law. Put $J=V^{-2}Y$. This is square-integrable because $V^{-1}$ is bounded.
+=relax37 \|V^{-1}U\|_4^4=\operatorname{tr}[(V^{-1}YV^{-1})^2] :: Form the product with its adjoint before squaring.
+> =\operatorname{tr}(V^{-2}YV^{-2}Y) :: Cycle the outer inverse through the trace.
+> =\langle J^*,J\rangle :: Insert the definition of $J$.
+> \le\|J^*\|_2\|J\|_2 :: Apply Cauchy–Schwarz.
+> =\operatorname{tr}(YV^{-4}Y) :: The two norms agree.
+> =\operatorname{tr}(V^{-4}Y^2) :: Cycle the two square-integrable factors.
+> =F_0\phi(V^{-4}) :: Insert @square37.
+> I_N\le\log F_0+\tfrac12\log Z+\log\phi(V^{-4}) :: Use @newcost37 and positivity of the marginal divergence.
+For the red light of @red37, use ordinary commuting probabilities and take $V=2$ on red and $V=1$ elsewhere. The change in the upper estimate can be computed without knowing the original information.
+=redchange37 Z=(1-r)+2^8 r=1.000255 :: In the commuting case @polar37 averages $V^8$ in the original law.
+> \tau(\mathrm{red})=2^8r/Z\simeq0.000256 :: Normalize the red contribution.
+> \phi(V^{-4})=\frac{1-r+1000/16}{1-r+1000} :: Multiply the red weight in @red37 by $2^{-4}$.
+> \phi(V^{-4})\simeq0.063437 :: Divide by the total weight.
+> \tfrac12\log Z+\log\phi(V^{-4})\simeq-2.758 :: Insert both numbers into @relax37, in nats.
+The reference still gives red fewer than three times in ten thousand trials. The decrease comes almost entirely from the last logarithm. For the physical detector the reference and the test can fail to commute. Let $q$ be the red projection and $p=1-q$ its complement. The following comparisons control the new normalization in that case. Take a positive $B$ in $L^4$ or $L^2$, and positive $S,T$ in $L^2$ with $S\le T$.
+=order37 qB^2q-(qBq)^2=qB(1-q)Bq :: Insert $1=q+(1-q)$ between the factors of $B$.
+> =[(1-q)Bq]^*[(1-q)Bq]\ge0 :: Use the projection law.
+> \operatorname{tr}((T-S)(T+S))=\operatorname{tr}(T^2-S^2) :: The two cross terms cancel by cyclicity.
+> =\operatorname{tr}((T-S)^{1/2}(T+S)(T-S)^{1/2})\ge0 :: Cycle half the positive difference around the positive sum.
+Apply the first comparison with the quarter and half powers of the density in succession. The second comparison controls the trace between these steps.
+=compress37 \|\omega_A^{1/8}q\|_8^8=\operatorname{tr}[(q\omega_A^{1/4}q)^4] :: Multiply the factor by its adjoint in the norm.
+> \le\operatorname{tr}[(q\omega_A^{1/2}q)^2] :: Use @order37 with $B=\omega_A^{1/4}$, $S=(qBq)^2$ and $T=qB^2q$.
+> \le\operatorname{tr}(q\omega_A q) :: Apply @order37 with $B=\omega_A^{1/2}$ and take the positive trace.
+> =\omega_A(q) :: Use $q^2=q$ and cyclicity.
+> [DEFINED] V=p+e^{bN}q,\qquad b>0 :: Increase the reference weight on the red outcome.
+> Z^{1/8}=\|\omega_A^{1/8}+(e^{bN}-1)\omega_A^{1/8}q\|_8 :: Replace $p$ by $1-q$ in $V$.
+> \le\|\omega_A^{1/8}\|_8+(e^{bN}-1)\|\omega_A^{1/8}q\|_8 :: Use the triangle inequality with $e^{bN}-1>0$.
+> =1+(e^{bN}-1)\|\omega_A^{1/8}q\|_8 :: The eighth power of the first norm is the mass of $\omega_A$, equal to one.
+> \le1+(e^{bN}-1)\omega_A(q)^{1/8} :: Take eighth roots in the projection estimate above.
+> \le1+e^{bN}\omega_A(q)^{1/8} :: Enlarge the positive coefficient.
+> V^{-4}=p+e^{-4bN}q :: Take the inverse fourth power on each projection.
+> \phi(V^{-4})\le\phi(p)+e^{-4bN} :: Use the two eigenvalues and $\phi(q)\le1$.
+Thus a sufficiently rare red outcome makes the increase in $\log Z$ negligible. If the weighted state nearly always gives red, the last logarithm in @relax37 is negative and large.
+### The detector on the marked arc
+A real Majorana field $\psi(f)$ is a self-adjoint operator linear in a real test function $f$. The anticommutator of $\psi(f)$ and $\psi(g)$ equals $2(f,g)1$. Even products belong to the local bosonic Ising algebra.[^1][^2] The sign of a product of two fields will give our binary test.
+Use the scaled projective line coordinate $x=\pi u/2$ with $-1<u<1$. The function $f_v$ is constant on a box of width $w=1/2$ centered at $v$ and zero elsewhere. Choose the constant and the positions as follows.
+=boxes37 [DEFINED] f_v=w^{-1/2}\mathbf1_{[v-w/2,v+w/2]},\qquad s=13/10 :: The farthest endpoint has absolute value $s+w/2=1.55<\pi/2$.
+> \|f_v\|_2^2=w^{-1}\int_{v-w/2}^{v+w/2}dx=1 :: Integrate the squared height over the width.
+> [DEFINED] f=f_{-s},\qquad g=(f_s-2f_0)/\sqrt5 :: The three supports are disjoint since $s>w$.
+> \|g\|_2^2=(1+4)/5=1,\qquad(f,g)=0 :: Mixed integrals vanish by disjointness.
+> \psi(f)^2=\psi(g)^2=1 :: Set the two arguments of the anticommutator equal and divide by two.
+> \psi(f)\psi(g)=-\psi(g)\psi(f) :: Use orthogonality in the anticommutator.
+> [DEFINED] B=-i\psi(f)\psi(g),\qquad X_N=\sum_{j=1}^N B_j :: Sum the even signs on different copies.
+> B^*=i\psi(g)\psi(f)=B :: Adjoint reverses the order. Anticommutation reverses the sign.
+> B^2=\psi(f)^2\psi(g)^2=1 :: Move the middle fields through each other and use the sign from $i^2$.
+The $B_j$ commute, and their sum is invariant under permutations. A symmetric function of the signs is available to the detector even when a label for an individual copy is unavailable.
+%arcboxes37
+The same three boxes enter two different kernels. In the original vacuum, $x$ is a coordinate on a projective line. In the weighted state it becomes an ordinary angle. The labeled rectangle of Chapter 16 supplies a velocity $a_r$ along its edge. Travel time is distance divided by velocity. The fraction of the total edge time fixes the final angle because that edge fills half a circle.
+=angles37 [ASSUMED] a_r(v)=(1+v^2)/\sqrt2+\cos(2\pi r)(1-v^2) :: Use the equal-edge row of A3702 at $0<r<1/4$.
+> [DEFINED] h_r(u)=\pi\frac{\int_0^u dv/a_r(v)}{\int_{-1}^1 dv/a_r(v)} :: Divide by the time along one edge, which occupies half the circle.
+> a_{1/8}(v)=\sqrt2 :: Insert $\cos(\pi/4)=1/\sqrt2$.
+> h_{1/8}(u)=\pi u/2 :: Cancel the common constant from the two integrals.
+For any bounded $B'$ on $A$ write $Y_r=U(r)U(r)^*$. Regard $Y_r$ as a matrix $K_r$ from the conjugate $C$ space to the $A$ space as in @seventeenrows. In orthonormal bases denote its entries by $K_{ij}$. The left action on the marked output is the original action under $a\omega_A^{1/2}\mapsto a\Omega$. Complex conjugation is on the input. Write $\mathcal U(h_r)$ for the implementing unitary.
+=marked37 \operatorname{tr}(B'Y_r^2)=\langle Y_r,B'Y_r\rangle :: Use $Y_r=Y_r^*$ and the trace pairing.
+> =\sum_j\sum_i\overline{K_{ij}}(B'K_r)_{ij} :: Evaluate column by column. Cauchy–Schwarz bounds the absolute sum by the product of the two Hilbert–Schmidt norms.
+> =\operatorname{Tr}(B'K_rK_r^*) :: Contract the input indices.
+> [ASSUMED] K_rK_r^*=\beta(r)\mathcal U(h_r)^* e^{-2\pi z(r)(L-c/12)}\mathcal U(h_r) :: Use A3702 near $1/4$. The input unitary cancels.
+> \operatorname{tr}Y_r^2=\beta(r)Z_N(z(r)) :: Put $B'=1$ and cancel the two unitaries by cyclicity.
+> \frac{\operatorname{tr}(B'Y_r^2)}{\operatorname{tr}Y_r^2}=\frac{\operatorname{Tr}(e^{-2\pi z(r)(L-c/12)} B'_r)}{Z_N(z(r))} :: Cycle the factors and cancel $\beta(r)$, where $B'_r=\mathcal U(h_r)B'\mathcal U(h_r)^*$.
+The function $z(r)>0$ is the ratio of the rectangle sides, with $z(1/8)=1$. For the continuation of the scalar quotient to $1/8$ restrict $B'$ to symmetric polynomials in the signs. The contraction in the first three lines continues to hold for every bounded $B'$ independently of this restriction. The left side is real analytic by A3702. On the right we use the local action on even tests in A3701. Each of the two tests in a bilinear transforms with the square root of the angular Jacobian. To see the reason for the square root, work first with finite modes in the full fermion space, including both parities. A single field changes parity. We use its commutator to check the infinitesimal formula. We make no assumption of a single field acting within the vacuum stress module.
+=car37 [DEFINED] \psi(x)=\pi^{-1/2}\sum_j\psi_j e^{-ijx} :: Use half-integers for antiperiodic fields and integers for periodic fields.
+> [ASSUMED] \{\psi_j,\psi_k\}=\delta_{j,-k},\quad\psi_j^*=\psi_{-j} :: Use the real fermion of A3701.
+> [ASSUMED] L_n=\tfrac12\sum_j(j+n/2){:}\psi_{-j}\psi_{j+n}{:} :: Use its stress modes up to an irrelevant scalar for $n=0$.
+> [\psi_{-j}\psi_{j+n},\psi_k]=\delta_{j+n,-k}\psi_{-j}-\delta_{j,k}\psi_{j+n} :: Anticommute $\psi_k$ past both fields. The scalar subtracted in normal ordering has zero commutator.
+> [L_n,\psi_k]=-(k+n/2)\psi_{k+n} :: Contract the second field at $j=-k-n$ and subtract the contraction of the first at $j=k$.
+Take first the velocity $a(x)=e^{inx}$ and use linearity to form real velocities. Read the following field identities coefficient by coefficient, or against a finite Fourier test. Put $D_a f=af'+a'f/2$.
+=flow37 i[L_n,\psi(x)]=\pi^{-1/2}e^{inx}\sum_j(-ij+in/2)\psi_j e^{-ijx} :: Change variables to $j=k+n$ in @car37.
+> i[T(a),\psi(x)]=a(x)\partial_x\psi(x)+a'(x)\psi(x)/2 :: Combine the two parts of that sum.
+> i[T(a),\psi(f)]=-\psi((af)')+\psi(a'f/2) :: Integrate by parts against a smooth test on the circle.
+> i[T(a),\psi(f)]=-\psi(D_af) :: Use the product rule.
+> \partial_t h_t'(x)|_{t=0}=a'(x) :: Differentiate the flow equation $\dot h_t=a\circ h_t$ in space at the identity.
+> \frac d{dt}\bigg|_{0}\sqrt{h_t'(x)}\,f(h_t(x))=D_af(x) :: Use $h_0(x)=x$ and $\dot h_t=a\circ h_t$.
+The two derivatives cancel at the identity. For the actual transformation apply A3701 to the pair of tests. For clarity write out the action on a single even product, with $a$ a smooth real velocity and $h_t$ its flow. Write $g_t$ for the transform of a second test by the same rule.
+=carryfield37 [DEFINED] f_t=\sqrt{h_t'}(f\circ h_t) :: Include the square root of the Jacobian.
+> f_{s+t}=\sqrt{h_s'}(f_t\circ h_s) :: Differentiate the composition $h_t\circ h_s$ in space.
+> \dot f_t=D_a f_t :: Differentiate in $s$ at zero using @flow37.
+> [ASSUMED] \mathcal U(h_t)\psi(f_t)\psi(g_t)\mathcal U(h_t)^*=\psi(f)\psi(g) :: Use the local half-density action on both factors together in A3701.
+> \|f_t\|_2^2=\int h_t'(x)|f(h_t(x))|^2\,dx=\|f\|_2^2 :: Substitute $h_t(x)$.
+The chain rule for square roots of positive derivatives gives the action for a composition of flows. We check continuity of this prescription at any smooth increasing circle change $h$. Follow the interpolation of @twelveinterpolate and freeze its velocity successively on shorter time intervals. The formula for the velocity uses only increasing lifts, so it applies without fixed endpoints.
+=frozenmotion37 [DEFINED] u_s=(h-\mathrm{id})\circ h_s^{-1},\qquad u_s^{(n)}=u_{\lfloor ns\rfloor/n} :: Freeze on each step of length $1/n$.
+> \sup_{s,x}|\partial_x^j(u_s^{(n)}-u_s)(x)|\longrightarrow0\quad(0\le j\le2) :: Uniform continuity on the time interval and one spatial period.
+> [DEFINED] L=\sup_{s,x}|\partial_x u_s(x)|,\qquad \tau(L+1)<1/2 :: Choose a fixed positive comparison time $\tau$.
+> \sup_{0\le s\le1}\|h_s^{(n)}-h_s\|_\infty\longrightarrow0 :: For the paths from the identity, iterate @twelvepathdiff over finitely many intervals of length at most $\tau$. Its integral estimate holds with the time argument in both velocities.
+Each frozen path is a finite composition at time one. The exponential derivative formula of @twelvetimepath holds on every step, hence on their union by multiplication. The first derivatives converge uniformly by the uniform convergence of the integrands. The spatial derivative of the integrand is the second velocity derivative along the path times the first path derivative, so it also converges uniformly. The induction after @flowder now gives convergence through two spatial derivatives. This implies convergence in $H^2$. By A3701 we can pass to the limit on the implementing side. On the test side the pullbacks converge uniformly for smooth tests, hence in second norm. The projective phases cancel in conjugating the bilinear. In the row geometry use smooth approximations agreeing on a neighborhood of the tests, with changes confined to shrinking neighborhoods of the joins. The matching first derivatives give convergence in $H^2$ by the collar estimates of Section 12.1. The approximations remain increasing by convergence in first derivative. A3701 gives strong convergence up to phase, which suffices for conjugation. The anticommutator bounds a smeared field in norm by the $L^2$ norm of its real test. Smooth approximations to the boxes therefore give the same action on their fields. A possible sign in the lift occurs twice in each bilinear and cancels.
+On a length-$l$ cycle the local branches of the covering map put the detector at the angles $(h_r(u)+2\pi j)/l$ for $0\le j<l$.[^3] At fixed $N$ expand the finite average over rotations and exchanges of equally decorated cycles. The contraction in Section 35.2 multiplies the matrices in each exchange orbit in order. It leaves a seed trace with a positive heat interval $2\pi z(r)/l$ between consecutive insertions from distinct cycles. A rotation shifts the next insertion and leaves a final rotation inside this trace. Each time slice now contains at most one sign per sheet since $B_j^2=1$. Each of its individual field supports is disjoint from the others.
+In this seed trace let $A$ be the total heat weight with inverse temperature $\beta>0$, final rotation $\vartheta$ and a possible parity insertion. A parity projector on the antiperiodic space is half the sum or difference of the identity and the parity operator. In the periodic sector take half the doubled trace on the even algebra.[^2] Write $\langle\cdot\rangle_A$ for the trace divided by $\operatorname{Tr}A$. The nonzero modes of index $j>0$ have thermal factors $1+\xi_j$ for the two possible occupations below. Since $|\xi_j|=e^{-\beta j}$, their product converges to a nonzero number. We may start with finitely many modes. Let $C=\psi_{i_1}\cdots\psi_{i_{2m-1}}$ and let $C_k$ omit factor $k$.
+=pairrule37 \psi_j A=\xi_j A\psi_j,\qquad\xi_j=\pm e^{-(\beta-i\vartheta)j} :: The mode lowers energy by $j$ and changes parity.
+> \langle C\psi_j\rangle_A=\xi_j\langle\psi_jC\rangle_A :: Move the last mode through the trace.
+> \psi_j C+ C\psi_j=\sum_k(-1)^{k-1}\delta_{j,-i_k}C_k :: Anticommute through the preceding modes.
+> \langle\psi_jC\rangle_A=\frac{\sum_k(-1)^{k-1}\delta_{j,-i_k}\langle C_k\rangle_A}{1+\xi_j} :: Solve the linear equation.
+> \langle\psi_j\psi_{-j}\rangle_A=(1+\xi_j)^{-1},\qquad\langle\psi_{-j}\psi_j\rangle_A=\frac{\xi_j}{1+\xi_j} :: Set $m=1$ and use the second line.
+Iteration removes two fields at a time and gives the signed sum over pairings. For a negative mode exchange the two weights in the last line. The doubled periodic zero mode contributes $1/2$ since its square is $1/2$. The positive modes annihilate the vacuum, so the first contraction in that state is one and the second is zero.
+The time separation of two insertions controls the infinite mode sums. For example, let the separation on one side of the thermal circle be $h$, with $0<h<\beta$. The other separation is $\beta-h$. Taking absolute values removes any intervening rotation phase.
+=heatpair37 \left|\frac{e^{-hj}}{1+\xi_j}\right|\le\frac{e^{-hj}}{1-e^{-\beta j}} :: Move the energy-lowering mode through heat time $h$ by @pairrule37.
+> \left|\frac{e^{hj}\xi_j}{1+\xi_j}\right|\le\frac{e^{-(\beta-h)j}}{1-e^{-\beta j}} :: Move the raising mode through the same time and use the other occupation.
+> \left|\frac{1}{1+\xi_j}-1\right|\le\frac{e^{-\beta j}}{1-e^{-\beta j}} :: At equal times subtract the vacuum contraction.
+> \left|\frac{\xi_j}{1+\xi_j}\right|\le\frac{e^{-\beta j}}{1-e^{-\beta j}} :: The other equal-time contraction has zero vacuum part.
+The bounds decay exponentially in $j$. At equal times the removed series has a geometric sum after inserting a factor $a^j$ for $0<a<1$. Its limit as $a$ increases to one is called the Abel sum. The denominator in this sum has no zero on the disjoint supports. Damping tends to the identity in the $L^2$ norm of a test, so taking this limit gives the correct smeared pairing.
+The angle, its positive derivative and the period are real analytic in $r$ by A3702. Fix a real value of $r$ and pull the integrals back to the fixed boxes. On a sufficiently small complex neighborhood the square roots of the Jacobians stay analytic. The real parts of the nonzero heat gaps retain a positive lower bound. The extra exponential growth from imaginary angular displacements can be kept below half that decay rate. There are finitely many traces and supports at fixed $N$, so one neighborhood works for all of them. Uniform convergence of the sums and integration on the compact supports preserve analyticity. This proves the last equality of @marked37 at $1/8$ by continuation of the scalar quotient.
+### A common positive separation for the two means
+For $v=y-x>0$ put $m(K)=\pi^{-1}\int f(x)g(y)K(y-x)\,dx\,dy$. The sign convention in @boxes37 makes the real kernel positive for a single ordered pair of positive boxes.
+=kernel37 \sum_{j>0,\ j\in\mathbb Z+1/2}e^{ijv}=\frac{e^{iv/2}}{1-e^{iv}} :: Sum with Abel damping and then take its limit away from $v=0$.
+> =\frac{i}{2\sin(v/2)} :: Factor out $e^{iv/2}$ in the denominator.
+> [DEFINED] K_L(v)=1/(2\sin(v/2)) :: Remove $i$ by the factor $-i$ in the sign.
+The vacuum on the line uses the angle $\theta(x)=2\arctan x$. Transform both fields as half densities. Their Jacobians cancel the factors introduced by the angle difference.
+=line37 \sin((\theta(y)-\theta(x))/2)=\frac{y-x}{\sqrt{(1+x^2)(1+y^2)}} :: Use the sine difference and a right triangle for each arctangent.
+> \sqrt{\theta'(x)\theta'(y)}=\frac{2}{\sqrt{(1+x^2)(1+y^2)}} :: Differentiate the two arctangents.
+> K_0(v)=\sqrt{\theta'(x)\theta'(y)}K_L(\theta(y)-\theta(x))=1/v :: Cancel the common denominator in @kernel37.
+The subscript $L$ denotes the length-one ground state on the angular circle. For a long cycle we first compute in the unrestricted thermal space. The antiperiodic space contains both parities, and we double the periodic space. These enlargements will be used only in a positive upper estimate.
+In both cases the undamped vacuum part of the sine sum below means its Abel limit. Write $b=v/l$ in this paragraph. The first spacing starts at one half and the second at one. Both approach the same line kernel.
+=abel37 \frac1l\Im\frac{e^{ib/2}}{1-e^{ib}}=\frac{1}{2l\sin(b/2)} :: Use @kernel37.
+> \frac1l\Im\frac{e^{ib}}{1-e^{ib}}=\frac{\cos(b/2)}{2l\sin(b/2)} :: Multiply the preceding fraction by $e^{ib/2}$ before taking its imaginary part.
+> 2l\sin(v/(2l))\longrightarrow v :: Use the derivative of sine at zero.
+A Fourier series will identify the limiting thermal correction. The function $\cosh(vx)$ on $[-1/2,1/2]$ has equal endpoint values. Its exponential expansion gives particularly simple Fourier coefficients.
+=cosh37 c_n=\tfrac12\sum_{a=\pm v}\left[\frac{e^{(a-2\pi in)x}}{a-2\pi in}\right]_{-1/2}^{1/2} :: Integrate against $e^{-2\pi inx}$.
+> =(-1)^n\sinh(v/2)\left[\frac{1}{v-2\pi in}+\frac{1}{v+2\pi in}\right] :: Both endpoint phases are $(-1)^n$.
+> =\frac{2(-1)^n v\sinh(v/2)}{v^2+4\pi^2n^2} :: Combine fractions.
+The coefficients are absolutely summable, so the partial sums converge uniformly. Their averages have the same limit, which is the continuous periodic function by @nbuniform. At zero the two signs of the index contribute equally.
+=coshsum37 1=c_0+2\sum_{n\ge1}c_n :: Evaluate @cosh37 at $x=0$.
+> \frac1{2\sinh(v/2)}=\frac1v+2\sum_{n\ge1}\frac{(-1)^n v}{v^2+4\pi^2n^2} :: Divide by twice the hyperbolic sine.
+For a long cycle each lifted field contributes an angular Jacobian factor $l^{-1/2}$. At inverse temperature $2\pi/l$ the two orders of a mode pair in @pairrule37 have weights whose difference gives a hyperbolic tangent.
+=long37 K_l(v)=\frac1l\sum_{j>0}\tanh(\pi j/l)\sin(jv/l) :: Subtract the two mode occupations at $\beta=2\pi/l$ and multiply the two angular Jacobian factors.
+> \tanh(\pi q)=1-\frac{2}{e^{2\pi q}+1} :: Separate the vacuum term.
+> \lim_{l\to\infty}(K_l(v)-K_0(v))=-2\int_0^\infty\frac{\sin(qv)}{e^{2\pi q}+1}\,dq :: Use @abel37 for the vacuum term. The rest is a Riemann sum with uniform exponential tails.
+The Riemann sum just used is uniform for $v$ on the compact set of box differences. On a finite range of $q$ this follows from uniform continuity, and both tails are bounded by decaying exponentials. The integral can be evaluated by expanding the thermal denominator for $q>0$.
+=thermalsum37 \frac1{e^{2\pi q}+1}=\sum_{n\ge1}(-1)^{n-1}e^{-2\pi nq} :: Sum a geometric series.
+> \int_0^\infty |\sin(qv)| e^{-2\pi nq}\,dq\le v\int_0^\infty q e^{-2\pi nq}\,dq :: Use $|\sin(qv)|\le qv$.
+> =\frac{v}{(2\pi n)^2} :: Integrate by parts. The bounds sum over $n$.
+> \int_0^\infty \sin(qv)e^{-2\pi nq}\,dq=\operatorname{Im}\frac1{2\pi n-iv} :: Integrate the complex exponential.
+> =\frac{v}{(2\pi n)^2+v^2} :: Multiply numerator and denominator by the conjugate.
+> -2\int_0^\infty\frac{\sin(qv)}{e^{2\pi q}+1}\,dq=2\sum_{n\ge1}\frac{(-1)^n v}{(2\pi n)^2+v^2} :: Integrate term by term using the summable bounds.
+> =\frac1{2\sinh(v/2)}-\frac1v :: Use @coshsum37 and remove the zeroth coefficient.
+Write $K_H=1/(2\sinh(v/2))$. For two positive boxes the order $\sin z<z<\sinh z$ at $0<z<\pi/2$ gives shifts in opposite directions. Our signed second test gives shifts in the same direction. To evaluate its mean, let $R,S$ be independent uniform displacements on $[-w/2,w/2]$. The right box is at distance $2s$ from the first, the central box at distance $s$.
+=boxmean37 m(K)=\frac{w^2}{\pi w\sqrt5}\mathbb E\!\left[K(2s+S-R)-2K(s+S-R)\right] :: Each pair of boxes has area $w^2$. Insert both heights from @boxes37.
+> m(K)=\frac w{\pi\sqrt5}\mathbb E\!\left[K(2s+S-R)-2K(s+S-R)\right] :: Cancel one power of the width.
+The following numerical means suggest a common positive margin. Subscripts $0,L,H$ denote the line vacuum, the short ground cycle and the long thermal cycle respectively.
+=means37 m_0\simeq-0.084829,\quad m_L\simeq-0.083358 :: Average the first two kernels over the boxes by the rule below.
+> m_H\simeq-0.083911 :: Average the long-cycle kernel with the same weights.
+> [DEFINED] \gamma=0.0008 :: Choose a margin smaller than both observed differences.
+The smaller difference is close to the desired margin, so rounding requires care. For $D_K=K-K_0$ use $M_0=128$ equal cells in each box. If $j$ is the difference of two cell indices, exactly $M_0-|j|$ ordered pairs have that difference.
+=margin37 [DEFINED] A(t)=\sum_{|j|<M_0}\frac{M_0-|j|}{M_0^2}D_K(t+jw/M_0) :: Average the midpoint differences.
+> A(2s)-2A(s)>\begin{cases}0.0206& K_L\\0.0128& K_H\end{cases} :: Bound sine and hyperbolic sine by degree-15 Taylor polynomials with error $10^{-10}$ on $[0,1.55]$. Use rational endpoints as in the Appendix to Chapter 37.
+> |\text{error}|\le\frac{3\cdot40w^2}{12M_0^2} :: The within-cell difference has zero mean and variance $w^2/(6M_0^2)$. Use half the bound on the second derivative for each of three terms.
+> m(K)-m_0>\gamma :: Subtract that error from $0.0128$ and multiply by $w/(\pi\sqrt5)$ from @boxmean37.
+Here are the error bounds in @margin37. Across the three boxes $0.8\le v\le3.1$. Write $z=v/2$. The minimum of either denominator function on this range exceeds $0.38$, since $\sin(0.4)\ge0.4-0.4^3/6$. Each derivative below is with respect to $v$.
+=deriv37 K_L'=-\frac{\cos z}{4\sin^2z},\qquad K_H'=-\frac{\cosh z}{4\sinh^2z} :: Differentiate the two reciprocals.
+> K_L''=\frac{2-\sin^2 z}{8\sin^3 z},\qquad K_H''=\frac{2+\sinh^2 z}{8\sinh^3 z} :: Differentiate once more and use the quadratic identities.
+> 0<K_L'',K_H''\le\frac{1}{4(0.38)^3}+\frac{1}{8(0.38)}<6 :: Separate the two fractions.
+> |D_K''|\le6+2/(0.8)^3<40 :: Subtract the line kernel using the triangle inequality.
+For a midpoint evaluation the error also depends on the displacement within the cells. Write $h=w/M_0$ for the cell width and take two independent uniform displacements $R,S$ from the respective centers.
+=error37 \mathbb E R^2=h^{-1}\int_{-h/2}^{h/2}x^2\,dx=h^2/12 :: Average one squared displacement.
+> \mathbb E(R-S)^2=h^2/6 :: Both means vanish.
+> |\mathbb E D_K(v+R-S)-D_K(v)|\le20h^2/6 :: Taylor's linear term averages to zero. Use @deriv37 on the remainder.
+> |\text{Taylor series tail at degree }15|\le\frac{1.55^{17}}{17!}\frac{1}{1-1.55^2/(18\cdot19)}<10^{-10} :: For either sine series majorize the tail by a geometric series starting at degree seventeen.
+The error of a single midpoint difference is bounded by @error37. The coefficients in @boxmean37 have absolute values one and two. Even the smaller observed shift survives these errors.
+=certified37 3\cdot20 h^2/6=\frac{3\cdot40 w^2}{12M_0^2} :: Add the three errors with their absolute weights.
+> 0.0128-\frac{3\cdot40w^2}{12M_0^2}>0.0126 :: Insert the width $1/2$ and $128$ cells.
+> \frac{w}{\pi\sqrt5}\,0.0126>0.0008 :: Restore the factor in @boxmean37.
+### Keeping the exact sector projection
+Set $q=1_{\{X_N>N(m_0+\gamma/2)\}}$ and $p=1-q$. These spectral projections are polynomials because the possible sums are finite. In the restricted tensor vacuum we may treat the signs as independent. Exponential weighting replaces the two original probabilities by probabilities favoring the larger sign. A variable with values $\pm1$ still has variance at most one under these new probabilities.
+=variance37 [DEFINED] M(u)=\langle e^{uB}\rangle,\qquad A(u)=\log M(u)-um_0 :: Work with one sign in the vacuum.
+> A'(u)=\frac{\langle Be^{uB}\rangle}{M(u)}-m_0 :: Differentiate the two-term sum.
+> A''(u)=1-\left(\frac{\langle Be^{uB}\rangle}{M(u)}\right)^2\le1 :: Use the quotient rule and $B^2=1$.
+> A'(u)\le u\quad(u\ge0) :: Integrate from $A'(0)=0$.
+> A(u)\le u^2/2 :: Integrate again from $A(0)=0$.
+Independence in the physical vacuum now gives the probability that the red light comes on.
+=redprob37 \omega_A(q)\le e^{-Nu\gamma/2}\langle e^{u(X_N-Nm_0)}\rangle :: Apply Markov's inequality to the positive exponential.
+> \le e^{N(u^2-u\gamma)/2} :: Multiply the independent moment bounds under A3701.
+> \omega_A(q)\le e^{-N\gamma^2/8} :: Set $u=\gamma/2$.
+The signs can be correlated in $\phi$. For an upper bound on the opposite probability, form a series over the copy number while keeping the projected cycle spaces. Let $L_1$ be the seed total energy and $X_l$ the sum of the $l$ lifted signs. A rotation permutes them, so $X_l$ preserves the cyclic invariant subspace. Equal-cycle permutations commute with identical insertions. Put $t=\gamma/40$ and $\lambda=\pi/12$. On the paired, cyclically invariant spaces of all three decorations form the positive trace-class operator $W_l$ below.
+=cycle37 [DEFINED] H_l=e^{-2\pi(L_1-1/24)/l},\qquad W_l=e^{-tX_l/2}H_l e^{-tX_l/2} :: Split the two insertions equally to keep a positive operator.
+> \operatorname{Tr}(H_l e^{-t X_l})=\operatorname{Tr} W_l :: Cycle half the insertion around the trace. This uses boundedness at fixed $l$.
+> [DEFINED] \eta_{li}=\text{eigenvalue }i\text{ of }W_l :: Include multiplicities, also in the different decorations.
+> \sum_{m\ge0}(z^l\eta_{li})^m=(1-z^l\eta_{li})^{-1} :: Sum over occupations of a single eigenvector as a formal series.
+> \prod_i(1-z^l\eta_{li})^{-1}=\det(1-z^l W_l)^{-1} :: Multiply the contributions in the symmetric powers at this length.
+> \sum_{N\ge0}z^N Z_N(1)\phi_N(e^{-tX_N})=\prod_{l\ge1}\det(1-z^l W_l)^{-1} :: Use @marked37 and the projected symmetric powers of A3701. Each eigenvalue contributes a geometric occupation series.
+Here $\phi_N$ displays the number of copies. The empty coefficient is one. At fixed copy number, only finitely many lengths and occupations occur. Summing over the available eigenvectors at each length is allowed since $W_l$ has finite trace. The equality of coefficients uses the symmetric projection in Chapter 35. The cyclic rearrangement above requires no commutation between heat and the detector.
+Choose $z=\exp[-\lambda+t(m_0+3\gamma/4)]$. Convergence of the product requires a common eigenvalue bound strictly below one and a summable trace over lengths. For a cycle of length $l$ the vacuum contributes $\lambda/l$ in the heat exponent, while the series variable contributes $-\lambda l$ there. The two terms cancel only at length one. Start with $l\ge2$.
+=gap37 z^l\|W_l\|\le z^l e^{tl+\lambda/l} :: Use $\|X_l\|\le l$ and $L_1\ge0$.
+> =\exp\{l[-\lambda+\lambda/l^2+t(m_0+3\gamma/4+1)]\} :: Substitute the chosen $z$ and factor out $l$.
+> \le\exp[l(-3\lambda/4+3t)] :: Use $l^{-2}\le1/4$ and $|m_0|\le1$.
+> \le\exp[2(-3\lambda/4+3t)]<1 :: The exponent per unit length is negative and $l\ge2$.
+For $l=1$, set $D_1=e^{-\lambda}H_1$ and $A=e^{-tX_1/2}D_1^{1/2}$. The seed gap $1/8$ gives the needed estimate away from the ground state. Assess the norm on an arbitrary unit vector $v=\alpha\Omega+v_\perp$ with $v_\perp$ perpendicular to the vacuum and $u=\|v_\perp\|$.
+=excited37 D_1=e^{-2\pi L_1} :: Remove the shift in @cycle37.
+> \|D_1|_{\Omega^\perp}\|\le e^{-\pi/4}<1/2 :: Use $L_1\ge1/8$ on the excited states.
+> e^{-\lambda}\|W_1\|=\|AA^*\|=\|A^*A\| :: Both products have norm $\|A\|^2$.
+> A^*A=D_1^{1/2}e^{-tX_1}D_1^{1/2} :: Multiply the adjacent exponentials.
+Write $w=D_1^{1/2}v_\perp$, so $\|w\|\le u$. In the linear term in $t$ only the vacuum diagonal entry needs to be evaluated exactly.
+=ground37 \langle D_1\rangle\le1-u^2/2 :: Use the gap on the perpendicular component.
+> \langle D_1^{1/2}X_1D_1^{1/2}\rangle=(1-u^2)m_L+2\operatorname{Re}\langle\alpha\Omega,X_1w\rangle+\langle w,X_1w\rangle :: Expand the quadratic form on $\alpha\Omega+w$.
+> |\langle\alpha\Omega,X_1w\rangle|\le u,\qquad |\langle w,X_1w\rangle|\le u^2 :: Use $\|X_1\|=1$ and Cauchy–Schwarz.
+> -t\langle D_1^{1/2}X_1D_1^{1/2}\rangle\le-tm_L+2tu+2tu^2 :: Bound the two cross terms and the excited diagonal by the operator norm.
+> -u^2/2+2tu^2\le-u^2/4 :: Use $2t<1/4$.
+> -u^2/4+2tu=4t^2-(u-4t)^2/4\le4t^2 :: Complete the square.
+> \|e^{-tX_1}-1+tX_1\|\le t^2e^t/2\le t^2 :: Use Taylor's remainder on the spectrum $\{-1,1\}$.
+> e^{-\lambda}\|W_1\|\le1-tm_L+5t^2 :: Bound the expectation of $A^*A$ for every unit vector.
+> z\|W_1\|\le \exp[t(m_0+3\gamma/4-m_L)+5t^2] :: Use $1+x\le e^x$ and the definition of $z$.
+> t(m_0+3\gamma/4-m_L)+5t^2\le-t\gamma/4+5t^2 :: Use @margin37.
+> z\|W_1\|<1 :: Use $5t=\gamma/8<\gamma/4$.
+A bound on each eigenvalue still allows a divergent sum over lengths. For a summable bound on the trace we can enlarge the spaces at large $l$. Dropping the cyclic projection increases the trace of a positive operator. Enlarge the antiperiodic space to both parities on both rays and double the periodic space on each ray. Let $a,b$ denote the two antiperiodic chiral heat traces and $d$ the single periodic heat trace. The following calculation bounds the enlargement before inserting the signs.
+=extend37 Z_1(1/l)=a^2+b^2+d^2 :: Pair each of the three chiral sectors with its conjugate.
+> (a+b)^2=2(a^2+b^2)-(a-b)^2 :: Complete the square.
+> (a+b)^2+(2d)^2\le4Z_1(1/l) :: Include both doubled periodic spaces.
+> Z_1(1/l)=Z_1(l) :: Invert the period under A3701.
+> e^{-\lambda l}Z_1(l)\le e^{-\lambda}Z_1(1) :: The unshifted trace decreases by nonnegativity of the energies.
+For each of the two unrestricted thermal states use its normalized expectation $\langle\cdot\rangle$. Number the $2l$ lifted orthonormal tests in adjacent pairs and write $\psi_j$ for their fields in this paragraph. Let $\Gamma_{ij}=-i\langle\psi_i\psi_j\rangle$ off the diagonal and zero on it. Orthogonality makes the off-diagonal products skew-adjoint and reversing their order changes the sign, so $\Gamma$ is real and antisymmetric.
+=gram37 [DEFINED] C=\sum_j u_j\psi_j,\qquad u\in\mathbb C^{2l} :: Allow complex coefficients on the self-adjoint fields.
+> u^*(1+i\Gamma)u=\langle C^* C\rangle\ge0 :: Expand and use $\psi_j^2=1$ on the diagonal.
+> u^*(1-i\Gamma)u=\langle C C^*\rangle\ge0 :: Exchange the indices off the diagonal.
+> -1\le i\Gamma\le1 :: Both forms are positive for every $u$.
+> \|\Gamma\|\le1 :: Take the largest absolute eigenvalue of the self-adjoint matrix $i\Gamma$.
+The Pfaffian of a real antisymmetric matrix is the signed sum over pairings. Each term multiplies the corresponding entries, with sign given by the permutation bringing partners together. Equivalently one sums over all permutations and divides by $2^l l!$, the number of ways to order and orient the same pairs. For a bilinear form evaluated on a list of vectors this expression is linear in each vector. Exchanging two vectors reverses the sign by relabeling the permutations. Expansion in the coordinate basis thus gives the determinant of the change of basis.
+Let $J_2$ have upper entry one, lower entry minus one and zero diagonal. The real antisymmetric matrix $D$ admits orthonormal coordinates in which it has blocks $d_jJ_2$. Indeed, for a unit eigenvector $v$ of $-D^2$ with eigenvalue $d^2>0$, the vector $-Dv/d$ is perpendicular to $v$ and of unit norm. Their span and its orthogonal complement are invariant. Repeat there and pair any remaining null vectors. Write $O$ for the orthogonal change of basis.
+=pfaff37 \operatorname{Pf}(O^{\mathsf T} D O)=\det(O)\operatorname{Pf}(D) :: Use the alternating multilinearity just established.
+> \operatorname{Pf}(O^{\mathsf T} D O)=\prod_{j=1}^l d_j :: Only adjacent pairs survive on the blocks.
+> \det(O^{\mathsf T} D O)=\prod_{j=1}^l d_j^2 :: Evaluate the two-dimensional determinants.
+> \operatorname{Pf}(D)^2=\det(D) :: Use $\det(O)^2=1$ in the first and third lines.
+Take $J$ to be the direct sum of $l$ copies of $J_2$.
+For two adjacent pairs write $B_1=-i\psi_1\psi_2$ and $B_2=-i\psi_3\psi_4$. The expectation of their product is a pairing sum in the unrestricted thermal state.
+=twopairs37 \langle B_1 B_2\rangle=\Gamma_{12}\Gamma_{34}-\Gamma_{13}\Gamma_{24}+\Gamma_{14}\Gamma_{23} :: Contract field one with its three possible partners by @pairrule37.
+> \langle(1-vB_1)(1-vB_2)\rangle=1-v(\Gamma_{12}+\Gamma_{34})+v^2\langle B_1B_2\rangle :: Multiply and take expectations.
+> =\operatorname{Pf}(J-v\Gamma) :: Pairing the adjacent fields by $J$ supplies the constant terms.
+For arbitrary length the expansion either uses the entry of $J$ at a given pair or leaves both fields to contract with the remaining fields. Removing an adjacent pair crosses no other field. Since the factors $1-vB_j$ commute and are strictly positive for $0\le v<1$, their product has positive expectation. This fixes the sign of the Pfaffian when we use @pfaff37.
+=wick37 [DEFINED] v=\tanh t :: Separate the scalar factor $\cosh t$ of each exponential of a sign.
+> e^{-tB_j}=\cosh(t)(1-vB_j) :: On the two eigenvalues of the sign this is the exponential definition of the hyperbolic functions.
+> \langle e^{-tX_l}\rangle=(\cosh t)^l\operatorname{Pf}(J-v\Gamma) :: Expand the commuting factors. Apply @pairrule37 to the remaining fields after removing the chosen adjacent pairs.
+> J-v\Gamma=J(1+vJ\Gamma) :: Each block of $J$ squares to minus the identity.
+> \operatorname{Pf}(J-v\Gamma)^2=\det(1+vJ\Gamma) :: Factor out $J$ using $J^2=-1$ and $\det J=1$.
+> \operatorname{Tr}(J\Gamma)=-2l\,m(K_l) :: Each diagonal block contributes minus twice its upper covariance.
+> |\operatorname{Tr}[(J\Gamma)^k]|\le2l :: The product has norm at most one and acts in dimension $2l$.
+The eigenvalues of $vJ\Gamma$ have modulus at most $v<1$. The logarithm series therefore converges absolutely on all of them. The trace of each power is the sum of those eigenvalue powers, as seen in upper triangular coordinates. Opposite imaginary parts cancel for conjugate eigenvalues.
+=detlog37 \log\det(1+vJ\Gamma)=\sum_{k\ge1}\frac{(-1)^{k+1}v^k}{k}\operatorname{Tr}[(J\Gamma)^k] :: Sum the scalar logarithms with multiplicity, continuously from $v=0$.
+> \tfrac12v\operatorname{Tr}(J\Gamma)=-vl\,m(K_l) :: Isolate the linear term by @wick37.
+> \left|\tfrac12\log\det(1+vJ\Gamma)+vl\,m(K_l)\right|\le l\sum_{k\ge2}\frac{v^k}k :: Expand the trace of the logarithm from $v=0$, since $v<1$.
+> \le\frac{lt^2}{2(1-t)} :: Use $k\ge2$ and $v\le t$ in the geometric sum.
+> 0\le t-\tanh t=\int_0^t\tanh^2 u\,du\le t^3/3 :: The derivative of $\tanh$ lies in $[0,1]$.
+> \log\cosh t=\int_0^t\tanh u\,du\le t^2/2 :: Integrate $\tanh u\le u$.
+> \log\langle e^{-tX_l}\rangle\le -tl\,m(K_l)+l\left(\frac{t^3}3+\frac{t^2}2+\frac{t^2}{2(1-t)}\right) :: Add the logarithm of the scalar factor to half the determinant logarithm. The mean has absolute value at most one.
+> \log\langle e^{-tX_l}\rangle\le-tl\,m(K_l)+3lt^2 :: Use $0<t<1/2$ to bound the parenthesis.
+By @long37, @thermalsum37 and @margin37 the two unrestricted means both exceed $m_0+7\gamma/8$ for all sufficiently large $l$. Apply the same estimate to each normalized thermal state, then restore their unnormalized heat traces. Set $C'=4e^{-\lambda}Z_1(1)$.
+=sum37 \operatorname{Tr} W_l\le 4 Z_1(1/l)e^{-tl(m_0+7\gamma/8)+3lt^2} :: Use the positive enlargement of @extend37 and the last bound of @detlog37.
+> \le C'e^{\lambda l-tl(m_0+7\gamma/8)+3lt^2} :: Apply the last two lines of @extend37.
+> z^l\operatorname{Tr} W_l\le C'e^{l[t(m_0+3\gamma/4)-t(m_0+7\gamma/8)+3t^2]} :: Multiply by the series variable at the chosen radius.
+> =C'e^{-l(t\gamma/8-3t^2)} :: Subtract the two thresholds.
+> t\gamma/8-3t^2=t\gamma/20>0 :: Substitute $t=\gamma/40$.
+The eigenvalues $x_{li}$ of $z^l W_l$ all lie in $[0,r]$ for one $r<1$ by @gap37 and @ground37. This converts the trace estimate into convergence of the product.
+=sumlog37 -\log(1-x_{li})=\int_0^{x_{li}}\frac{du}{1-u}\le\frac{x_{li}}{1-r} :: Bound the integrand at the right end of the common interval.
+> \sum_{l,i}-\log(1-x_{li})\le\frac{1}{1-r}\sum_l z^l\operatorname{Tr}W_l<\infty :: Apply @sum37 after the finitely many short lengths.
+Exponentiating gives a finite value $C$ for the series in @cycle37. Its coefficients are nonnegative, so no single term can exceed this value.
+=blueprob37 Z_N(1)\phi(e^{-tX_N})\le C z^{-N} :: Bound one term by the convergent sum.
+> Z_N(1)\ge e^{\lambda N} :: Keep the configuration with all $N$ copies in length-one vacua.
+> p\le e^{tN(m_0+\gamma/2)} e^{-tX_N} :: On $p$ the exponent on the right is nonnegative. On $q$ the left side is zero.
+> \phi(p)\le C e^{tN(m_0+\gamma/2)}z^{-N}e^{-\lambda N} :: On $p$ the exponential is at least $e^{-tN(m_0+\gamma/2)}$. Keep the vacuum in the denominator.
+> =C\exp\{tN[(m_0+\gamma/2)-(m_0+3\gamma/4)]\} :: Replace $z$ and cancel the two vacuum exponents.
+> =C e^{-Nt\gamma/4} :: Subtract the thresholds.
+> = C e^{-N\gamma^2/160} :: Substitute $t=\gamma/40$.
+!Result|Strict gain at the tie|Under A3701 and A3702 the one-arc change lowers the linear coefficient of the ordinary information ceiling by $8\cdot10^{-9}$. The gain is small enough that its sign needs the certified margin in @margin37.
+Write $E=I_N-\langle\log(1+e^D)\rangle$ for the residual of Chapter 14. The red branch now has exponentially small probability in the vacuum and its complement has exponentially small probability in the weighted state.
+=arcgain [DEFINED] b=\gamma^2/100,\qquad a=\pi/6-4G_{\rm Cat}/(3\pi) :: Choose $b<\gamma^2/64$ so @compress37 and @redprob37 bound $Z$.
+> b-\gamma^2/64<0 :: Divide the exponent in @redprob37 by eight and add $b$.
+> Z^{1/8}\le1+\exp[N(b-\gamma^2/64)] :: Use @compress37.
+> \tfrac12\log Z\le4e^{N(b-\gamma^2/64)}=o(1) :: Use $\log(1+x)\le x$ for $x\ge0$.
+> 4b>\gamma^2/160 :: Compare the two decay rates.
+> \phi(V^{-4})\le(C+1)e^{-N\gamma^2/160} :: Insert @blueprob37 into @compress37.
+> I_N\le\log F_0-N\gamma^2/160+O(1) :: Apply @blueprob37 to @relax37. The other exponential decays faster since $4b>\gamma^2/160$.
+> N\gamma^2/160=2c(0.0008)^2/160=8\cdot10^{-9}c :: Convert the saving per copy to a saving per unit of charge.
+> I_N\le(a-8\cdot10^{-9})c+\log N+O(1) :: Insert Chapter 36's double pole and $N=2c$.
+> E\le(a-8\cdot10^{-9})c-G(c)+\log N+O(1) :: Subtract the mean of $\log(1+e^D)$, at least $G(c)-O(1)$ by the positive-part estimate of Sections 34.3 and 34.4 for $c\ge2$.
+Here $D=-\log(dP/dQ)$ and $G(c)=\sqrt{4c\log2/(3\pi)}$. Chapter 14 gives $E\ge-\log2$. The reduction in the linear term alone reaches eight nats at $c=10^9$. An unknown bounded correction remains, so the asymptotic statement leaves the finite-charge change undetermined.
+The same rare outcome accounts for the leading rate of the integrated fourth norm. In the integral of Chapter 13 let $H_q$ use $qU$ in place of $U$, before the time translation $\alpha_{-v}$. Write $k$ for the integrable kernel.
+=carry37 \|H-H_q\|_4\le\|k\|_1\|pU\|_4 :: Use the triangle inequality and the isometry of each modular translation.
+> \|pU\|_4^4=\operatorname{tr}[(pYp)^2] :: Multiply by the adjoint before squaring.
+> \le\operatorname{tr}(pY^2p)=F_0\phi(p) :: Use @order37 for the projection $p$ and the definition in @square37.
+> \frac{\|H-H_q\|_4^4}{\|H\|_4^4}\le C\|k\|_1^4\frac{F_0}{\|H\|_4^4}e^{-N\gamma^2/160} :: Insert @blueprob37.
+> \log F_0-\log\|H\|_4^4=o(N) :: Section 36.1 gives the same linear term $ac$ in both logarithms, with $N=2c$.
+> 4\log\frac{\|H-H_q\|_4}{\|H\|_4}\le\log(C\|k\|_1^4)+\log F_0-\log\|H\|_4^4-N\gamma^2/160 :: Take the logarithm of the fourth-power bound, with $\log0=-\infty$.
+> =-N\gamma^2/160+o(N) :: The constant and the difference of the two logarithms are both sublinear.
+> \log\frac{\|H-H_q\|_4}{\|H\|_4}\le-N\gamma^2/640+o(N) :: Divide by four.
+> \left|\frac{\|H_q\|_4}{\|H\|_4}-1\right|\le\frac{\|H-H_q\|_4}{\|H\|_4}\to0 :: Use the reverse triangle inequality. The negative linear term dominates the remainder.
+!LEDGER|R073|The detector is translated separately at every time in the integral. The experiment at a fixed time tests the separation of two local laws. That separation gives a smaller linear ceiling on ordinary information.
+## 37.2 | The best one-arc estimate still grows linearly
+Section 37.1 gave one detector with a better estimate. A detector using the entire arc might lower it further. A lower bound on the estimate itself tells us how far this optimization can go. For example, a ceiling that always exceeds $0.10c$ is compatible both with mutual information $0.09c$ and with mutual information $\sqrt c$ at large charge. We investigate the two ceilings before and after Cauchy–Schwarz in @relax37.
+### Identifying the largest contribution
+The thermal vacuum alone contributes $e^{ac}$. To evaluate an arbitrary change $V$ on its contribution, the sign polynomials of Section 37.1 no longer suffice. We need the state of that term on the entire arc. Even all traces of powers would leave its eigenvectors free to rotate.
+Fix $N$ throughout this identification. For $0<r<1/4$ the leg $U(r)$ is nonzero since its strip relation recovers the unit vacuum. Real analyticity in fourth norm gives real analyticity of $Y_r$ in second norm by Hölder. Realignment is isometric in second norm, so $K_r$ is analytic there and its product with its adjoint is real analytic in trace norm.
+=top37 [DEFINED] R_r=K_rK_r^* :: Keep the marked output of @marked37.
+> [DEFINED] \beta(r)=\operatorname{Tr}R_r/Z_N(z(r))>0 :: The numerator is the squared Hilbert–Schmidt norm of a nonzero matrix. The denominator is a finite positive heat trace.
+> \operatorname{Tr}R_r^j=\beta(r)^j Z_N(jz(r)),\qquad j=1,2,\ldots :: Use @marked37 near $1/4$, cancel adjacent unitaries and continue the scalar identity by real analyticity. For complex $z$ with positive real part remove the shift as below. On each compact subset put $m_0=\min\operatorname{Re}z>0$. The remaining terms have moduli at most $e^{-2\pi jm_0L_i}$ with $L_i\ge0$. This bound is summable by @linear35 at $t=jm_0$ in the model of A3701, giving holomorphy as in @sevencircle.
+The $j$th root isolates the largest eigenvalue at fixed $r$. To see why both the size and multiplicity follow, put $m=\|R_r\|$, write $\eta_i$ for its eigenvalues and abbreviate $z=z(r)$ and $\beta=\beta(r)$. Compactness gives an eigenvalue $m>0$.
+=toproot37 \operatorname{Tr}(R_r/m)^j=\sum_i(\eta_i/m)^j :: Diagonalize the positive trace-class operator.
+> \lim_{j\to\infty}\operatorname{Tr}(R_r/m)^j=\#\{i:\eta_i=m\} :: Each term is bounded by $\eta_i/m$, a summable majorant.
+> \lim_{j\to\infty}(\operatorname{Tr}R_r^j)^{1/j}=m :: The positive finite limiting multiplicity has root tending to one.
+> e^{-j\pi c z/6}Z_N(jz)=1+\sum_{L_i>0} e^{-2\pi jzL_i} :: Remove the vacuum shift, keeping multiplicities of positive energy.
+> \lim_{j\to\infty} e^{-j\pi c z/6}Z_N(jz)=1 :: A3701 gives a unique vacuum. The terms for $j=1$ dominate the excited sum.
+> \|R_r\|=\beta e^{\pi c z/6} :: Take the same root in @top37.
+> \lim_{j\to\infty}\operatorname{Tr}(R_r/\|R_r\|)^j=1 :: Only the unique vacuum survives on the thermal side of A3701.
+Thus the leading projection $\Pi_r$ has rank one. It is real analytic in $r$. Indeed, at a fixed $r_0$ take a small positively oriented circle $\mathcal C$ enclosing the top eigenvalue and no other spectrum. For $r$ sufficiently close, the product of $R_r-R_{r_0}$ with the resolvent on the circle has norm below one uniformly there.
+=contour37 [DEFINED] S_0(w)=(w-R_{r_0})^{-1} :: Take $w$ on $\mathcal C$.
+> (w-R_r)^{-1}=S_0(w)\sum_{k\ge0}[(R_r-R_{r_0})S_0(w)]^k :: Factor the difference and use the norm-convergent geometric series.
+> \Pi_r=\frac1{2\pi i}\oint_{\mathcal C}(w-R_r)^{-1}\,dw :: Integrate each spectral entry. Only the enclosed eigenvalue has residue one.
+The projection varies continuously by the series, so its rank remains one. Two orthogonal projections at distance less than one are injective on each other's ranges. The top value stays inside the circle because $|\|R_r\|-\|R_{r_0}\||\le\|R_r-R_{r_0}\|$ tends to zero. The series gives analyticity on a sufficiently small parameter neighborhood.
+Near $1/4$ the line is spanned by $\mathcal U(h_r)^*\Omega$. The coordinate unitaries preserve the closed subspace generated by the two stress algebras from the vacuum, including under strong limits. Write $E$ for its orthogonal projection. Then $(1-E)\Pi_r$ vanishes on an open interval and hence on the full parameter interval by real analyticity. We may therefore identify the line inside the two vacuum modules of A3701.
+For identification inside this space, transport the boost that fixes the two joins. On the observed edge write $h_r(\theta)$ for the composition of @angles37 with the original coordinate $u=\tan(\theta/2)$. Use the reflected formula on the other edge. On either ray the velocity in the original angular label is
+=boost37 [DEFINED] g_r(\theta)=\frac{\cos(h_r(\theta))}{h'_r(\theta)} :: Pull back by the angle map. The two edges use @angles37 and its reflection.
+> g'_r=-\sin h_r-\frac{\cos h_r\,h''_r}{(h'_r)^2} :: Differentiate on each open piece.
+> g_r=0,\qquad g'_r=-\sin h_r\quad\text{at each join} :: The image angles are $\pm\pi/2$, where the cosine vanishes. The first derivative of $h_r$ is strictly positive and its second derivatives on the two sides stay bounded.
+The first derivatives agree across each join. Two integrations by parts therefore have no boundary contributions. A third one can pick up jumps. Write $[g_r'']_j$ for the value on the right of join $\theta_j$ minus the value on its left.
+=boostfourier37 (in)^2\widehat g_r(n)=\frac1{2\pi}\int g_r''(\theta)e^{-in\theta}\,d\theta :: Integrate over the circle piece by piece using the two matching conditions.
+> (in)^3\widehat g_r(n)=\frac1{2\pi}\left[\int g_r'''(\theta)e^{-in\theta}\,d\theta+\sum_j[g_r'']_j e^{-in\theta_j}\right] :: Integrate once on each smooth piece and collect endpoints.
+> |n|^3|\widehat g_r(n)|\le\frac1{2\pi}\left(\int |g_r'''|+\sum_j|[g_r'']_j|\right) :: Take absolute values.
+> |\widehat g_r(n)|\le C(1+|n|)^{-3} :: Enlarge the constant for the zeroth coefficient.
+> \sum_n(1+|n|^{3/2})|\widehat g_r(n)|<\infty :: The tails are bounded by a constant times $|n|^{-3/2}$.
+The pieces have uniform bounds on three derivatives in a complex neighborhood of each real parameter where $h'_r$ stays away from zero. Thus $g_r$ is analytic in the Fourier norm with weights $1+|n|^{3/2}$. The locally uniform summable bound allows analytic continuation coefficient by coefficient. For these real velocities the stress $T(g_r)$ is essentially self-adjoint on finite energies and analytic there on each test vector by the energy bound.[^5]
+To identify the group it generates, replace $h_r$ near each join by its linear tangent $p$ on a patch of width $\epsilon$. In a centered local coordinate $x$, take a fixed smooth cutoff $\chi$ vanishing near zero and equal to one outside the unit interval. Write $H=p+\chi(x/\epsilon)(h_r-p)$. Only the term with four derivatives of $H$ could spoil the uniform integral bound.
+=patch37 |(h_r-p)^{(j)}|=O(\epsilon^{2-j}),\quad0\le j\le4 :: Taylor's theorem for $j=0,1$ and bounded piecewise derivatives for the rest.
+> |(\chi(x/\epsilon))^{(k)}|=O(\epsilon^{-k}) :: Use the chain rule $k$ times.
+> |(H-p)^{(j)}|=O(\epsilon^{2-j}) :: Each product in Leibniz's rule has this order.
+> |\cos H|=O(\epsilon) :: At the center the angle is a zero of cosine.
+> |H'''|=O(\epsilon^{-1}),\quad |H^{(4)}|=O(\epsilon^{-2}) :: Use the product estimate with three and four derivatives. The tangent is linear.
+Let $A=\cos H$ and $Q=1/H'$ on the patch. The first derivative of $H$ stays positive with a uniform lower bound by @patch37, since the limiting tangent has positive slope. The second derivative stays bounded. The following derivatives isolate the term containing $H^{(4)}$.
+=patchder37 Q'=-H''Q^2 :: Differentiate the reciprocal.
+> Q''=2(H'')^2Q^3-H''' Q^2 :: Substitute $Q'$ in the product rule.
+> Q'''=-6(H'')^3Q^4+6H''H'''Q^3-H^{(4)}Q^2 :: Differentiate each term once more.
+> A'=-H'\sin H,\qquad A''=-(H')^2\cos H-H''\sin H :: Use the chain rule twice.
+> A'''=(H')^3\sin H-3H'H''\cos H-H'''\sin H :: Differentiate the two terms of $A''$.
+> (AQ)'''=A'''Q+3A''Q'+3A'Q''+AQ''' :: Apply the product rule.
+> |(AQ)'''|\le C(1+|H'''|+|\cos H|\,|H^{(4)}|) :: All other factors have uniform bounds.
+> |(AQ)'''|=O(\epsilon^{-1}) :: The factor of cosine supplies one power of $\epsilon$ in the last term by @patch37.
+> \int_{-\epsilon}^{\epsilon}|(\cos H/H')'''|\,dx=O(1) :: Integrate the resulting $O(1/\epsilon)$ bound.
+The bound in @boostfourier37 is therefore uniform during smoothing. Each coefficient converges because the angles and their first derivatives converge uniformly. Summability gives convergence in the weighted Fourier norm. The stress generators converge on their core by the energy bound.[^5] Strong resolvent convergence and convergence of the groups follow as in Section 12.1. The second derivatives of the angles differ only on a set of length $O(\epsilon)$ and remain bounded there. Hence the angles converge in $H^2$ as required by A3701. Smooth covariance identifies the limiting group up to phase with the conjugated boost.
+Its commutation with $\Pi_r$ can be tested on finite energies. Both sides in the first line below are real analytic. The formula holds near $1/4$ because the marked vacuum line is boost invariant there.
+=transport37 \langle T(g_r)v,\Pi_r w\rangle=\langle v,\Pi_r T(g_r)w\rangle :: Near $1/4$ the marked vacuum line is boost invariant. Continue both scalar functions for finite-energy $v,w$.
+> T(g_r)\Pi_r w=\Pi_r T(g_r)w :: Use the definition of the adjoint on the core, then graph closure on the domain.
+> \Pi_r=\mathcal U(h_r)^*|\Omega\rangle\langle\Omega|\mathcal U(h_r) :: The preceding commutation identifies the line after undoing the conjugation. The uniqueness argument follows.
+The projection commutes with the group by spectral calculus. To verify uniqueness, let $v$ be a unit eigenvector of the ordinary boost $B(t)$, with eigenvalue $e^{i\kappa t}$. In a line coordinate putting the fixed points at zero and infinity this boost acts by dilation. Choose its direction so that it shrinks translation parameters.
+=displace37 B(t)T(s)B(-t)=T(e^{-t}s) :: Conjugate the translation by the dilation.
+> \|(T(s)-1)v\|=\|B(t)(T(s)-1)v\| :: Apply the unitary boost.
+> =\|(T(e^{-t}s)-1)e^{i\kappa t}v\| :: Use the first line and the eigenvalue equation.
+> \|(T(s)-1)v\|=0 :: Remove the phase and let $t$ tend to infinity by strong continuity.
+Reversing time treats opposite translations. The translation and inverted translation matrices in Section 10.5 generate the connected Möbius group on that ray, including its continuous lifts. Applying this on both rays leaves only the vacuum.
+### The relative cost of transporting the vacuum
+Write $\xi=\mathcal U(h_{1/8})^*\Omega$ and $\sigma$ for its state on the arc. The angle in @angles37 converts to a projective coordinate by taking the tangent of half the angle. The ordering of the two states in relative entropy fixes which map enters the calculation.
+=map37 [DEFINED] \eta(u)=\tan(h_{1/8}(u)/2)=\tan(\pi u/4) :: Use the projective coordinate on the image arc.
+> f(u)=\eta^{-1}(u)=4\arctan(u)/\pi :: The transformed vector applies the adjoint unitary, which implements the inverse up to phase.
+> f(\pm1)=\pm1 :: The inverse map fixes both endpoints.
+The reflected ray uses the same map since $f$ is odd. The local map suffices for determining the state inside the arc. Two smooth extensions agreeing there give the same conjugation of every interior test by locality. The same holds for the marked map by the interior approximation of Section 37.1. For a smooth extension to the whole line, interpolate the positive derivative to one just outside the endpoints. Correct the resulting bounded displacement by a smooth bump in the derivative farther out. Giving the bump a long support makes its height less than one half, so the derivative stays positive. Integrating produces a map equal to the identity near infinity.
+Panebianco's interval formula uses the original vacuum as its first state. Put $w(u)=(1-u^2)/2$, the modular velocity with the factor $2\pi$ removed. On one ray the integral of the Schwarzian and the logarithm of the endpoint derivatives enter with opposite signs.
+=pan37 [CITED] D_{\rm ray}=\frac c{12}\left[-\int_{-1}^1w(u)\mathcal Sf(u)\,du+\log(f'(-1)f'(1))\right] :: Use the endpoint-fixing smooth extension in the vacuum Virasoro module.[^6]
+> D_{\rm stress}=2D_{\rm ray} :: Add the two product costs from the mirror rays.
+For this particular inverse map the weighted Schwarzian has a rational primitive.
+=cost37 f'(u)=4/(\pi(1+u^2)) :: Differentiate the inverse map.
+> (\log f')'=-2u/(1+u^2) :: Take the logarithmic derivative.
+> (\log f')''=\frac{-2+2u^2}{(1+u^2)^2} :: Apply the quotient rule.
+> \mathcal S f=(\log f')''-\tfrac12((\log f')')^2 :: Use the logarithmic form of the Schwarzian derivative.
+> \mathcal S f=\frac{-2+2u^2-2u^2}{(1+u^2)^2}=-\frac2{(1+u^2)^2} :: Substitute the two derivatives.
+> \frac{d}{du}\frac{u}{1+u^2}=\frac{1-u^2}{(1+u^2)^2} :: Match the integrand after multiplication by $-w$.
+> -\int_{-1}^1\tfrac{1-u^2}{2}\mathcal S f\,du=[u/(1+u^2)]_{-1}^1=1 :: Recognize the derivative of the displayed primitive.
+> D_{\rm stress}=\frac{2c}{12}\big[1+\log(f'(-1)f'(1))\big] :: Insert the integral in @pan37.
+> f'(-1)=f'(1)=2/\pi :: Evaluate the first derivative at both endpoints.
+> D_{\rm stress}=dc,\qquad d=\frac{1+2\log(2/\pi)}6 :: Substitute the endpoint values and collect the logarithms.
+A detector on the full arc can use observables outside the stress algebra. Compress such an observable $X$ to the stress subspace by the projection $E$ used after @contour37. This map is unital on that subspace and completely positive, since compression of any positive matrix of operators stays positive. For any complementary stress observable $B$, the stress subspace reduces $B$ and locality gives $XB=BX$.
+=restrict37 (EXE)B=EXBE :: Use $EB=BE$.
+> =EBXE :: Apply locality.
+> =B(EXE) :: Move $B$ through $E$ again.
+Thus the compression commutes with both complementary stress algebras. Single-interval duality on the product of the two vacuum modules places it in the stress algebra of the arc. The two vectors $\Omega,\xi$ are in this subspace, so compression preserves both laws of every measurement when applied to its effects. The following form of data processing explains why this comparison works even though compression can change products.
+For normal states $\rho_1,\rho_2$ write $R_{\rho_1,\rho_2}(t)$ for the relative resolvent mean at $t>0$ in Section 10.4. Each trial is linear in the two states. For a compression $\Phi(X)=EXE$ on the range of $E$, only the two negative terms change when we compare trials.
+=compresstest37 [DEFINED] F_t(X)=2\operatorname{Re}\rho_1(X)-t\rho_1(X^*X)-\rho_2(XX^*) :: The trial formula of Section 10.4 takes the supremum of these numbers.
+> \Phi(X^*X)-\Phi(X)^*\Phi(X)=EX^*(1-E)XE\ge0 :: Insert the complementary projection.
+> \Phi(XX^*)-\Phi(X)\Phi(X)^*=EX(1-E)X^*E\ge0 :: Replace $X$ by $X^*$ in the preceding line.
+> R_{\rho_1\circ\Phi,\rho_2\circ\Phi}(t)\le\sup_X F_t(\Phi(X)) :: Both quadratic terms have minus signs and $t>0$.
+> \le R_{\rho_1,\rho_2}(t) :: Enlarge the set of trials to the full target algebra.
+A measurement by effects is also such a compression. For a binary effect $e$ use the isometry $v\mapsto(\sqrt e\,v,\sqrt{1-e}\,v)$ and the diagonal action of the two outcomes. Spectral readings are restrictions to a commutative algebra, already treated in Section 10.4. Subtracting $1/(1+t)$ from both resolvent means and integrating as there shows that the measured divergence is at most $dc$.
+For instance $d\simeq0.016139$. At $c=100$ the bound on the mean log likelihood of any one-arc readout is about $1.614$ nats. The two vacua are close enough on this scale that no local reweighting can suppress the largest contribution at zero cost.
+The angle transport maps the arc algebra onto itself, so the transported vector is separating just as the vacuum is. Let $P_V,Q_V$ denote the probability laws of the spectral reading $v$ of $V$ in $\omega_A,\sigma$, respectively. We need a lower bound on the inverse moment in the transported vacuum. The measured divergence bounds the logarithmic cost of changing the probability law back to the original vacuum.
+=likelihood37 [DEFINED] r(v)=dQ_V/dP_V :: Both vacuum laws are faithful on their spectral algebra.
+> \sigma(V^{-k})=\int v^{-k}r(v)\,dP_V(v) :: Change measure for $k>0$.
+> \log\sigma(V^{-k})\ge\int[-k\log v+\log r(v)]\,dP_V(v) :: Apply scalar concavity of the logarithm.
+> \int\log r(v)\,dP_V(v)=-D_{\rm rel}(P_V\Vert Q_V)\ge-dc :: Use the measurement bound after @cost37.
+Apply the result first to the inverse fourth power in the relaxed estimate. The top eigenline contributes its eigenvalue times precisely this inverse moment. At the same time the normalization costs at least four times the original mean logarithm.
+=spectral37 \log\sigma(V^{-k})\ge-k\omega_A(\log V)-dc,\quad k>0 :: Combine the last two lines of @likelihood37.
+> \operatorname{tr}(P^{7/8}P^{1/8}V)=\omega_A(V) :: Multiply powers of the same density and use its marginal on $A$.
+> \|P^{7/8}\|_{8/7}=1 :: Raising the positive power to its norm exponent recovers $P$.
+> \|P^{1/8}V\|_8\ge\omega_A(V) :: Pair with $P^{7/8}$ of dual norm one.
+> \omega_A(V)\ge e^{\omega_A(\log V)} :: Apply scalar Jensen to the vacuum law.
+> \|R_{1/8}\|=\frac{F_0}{Z_N(1)}e^{\pi c/6}=e^{ac} :: Evaluate @toproot37 using @square37 and $z(1/8)=1$.
+> R_{1/8}\ge e^{ac}|\xi\rangle\langle\xi| :: Keep the largest eigenvalue times its projection from @transport37.
+> F_0\phi(V^{-4})=\operatorname{Tr}(V^{-4}R_{1/8}) :: Use the first three lines of @marked37 for a general bounded test.
+> \ge e^{ac}\sigma(V^{-4}) :: Take the diagonal entry of $V^{-4}$ on the top line and drop the remaining nonnegative terms.
+For the estimate before relaxation we also need positivity of the top vector in standard form. The matrix $K_{1/8}$ takes the conjugate positive cone into the positive cone. Indeed pairing with two positive test vectors pairs their positive tensor product with $Y\ge0$. The adjoint has the reverse property. Powers of $R_{1/8}$ divided by the corresponding powers of its norm converge to its top projection. Since positive vectors span densely, we may therefore take $\xi=\sigma^{1/2}$.
+Here the relevant diagonal entry is the squared norm obtained by multiplying the top vector on both sides by $V^{-1}$. Pairing the resulting positive vector against a unit vector bounds that square from below by a squared inverse second moment.
+=conetop37 [DEFINED] S(Z)=V^{-1}ZV^{-1} :: This bounded map acts on the standard space of the output.
+> \|V^{-1}U\|_4^4=\|V^{-1}YV^{-1}\|_2^2 :: Use the product with the adjoint as in @relax37.
+> =\|SK_{1/8}\|_{\rm HS}^2 :: Realignment acts only on the input and output labels. The two multiplications remain on the output.
+> =\operatorname{Tr}(S R_{1/8} S^*) :: Form the Hilbert–Schmidt square.
+> \ge e^{ac}\|V^{-1}\sigma^{1/2}V^{-1}\|_2^2 :: Keep the top term in @spectral37.
+> =e^{ac}\|\sigma^{1/4}V^{-2}\sigma^{1/4}\|_2^2 :: Cycle the trace.
+> \ge e^{ac}\sigma(V^{-2})^2 :: Pair with the unit vector $\sigma^{1/2}$.
+!Result|Limits of one-arc optimization|Each inequality below holds under A3701 and A3702 even if the ratio of the largest to the smallest spectral value of $V$ grows with $N$.
+=arclimits \tfrac12\log Z=4\log\|P^{1/8}V\|_8 :: Take logarithms of the eighth-norm identity in @arccancel37.
+> \tfrac12\log Z\ge4\omega_A(\log V) :: Use the two scalar estimates in @spectral37.
+> \log\|V^{-1}U\|_4^4\ge ac+2\log\sigma(V^{-2}) :: Take logarithms of @conetop37.
+> \ge(a-2d)c-4\omega_A(\log V) :: Use @spectral37 with $k=2$.
+> \tfrac12\log Z+\log\|V^{-1}U\|_4^4\ge(a-2d)c :: Add the lower bound for the half-normalization.
+> \log(F_0\phi(V^{-4}))\ge ac+\log\sigma(V^{-4}) :: Take logarithms of the top-term bound in @spectral37.
+> \ge(a-d)c-4\omega_A(\log V) :: Apply the first line of @spectral37 with $k=4$.
+> \tfrac12\log Z+\log(F_0\phi(V^{-4}))\ge(a-d)c :: Add the same half-normalization bound.
+!LEDGER|R074|The two coefficients are about $0.102573$ and $0.118712$ nats per unit charge. The first estimate is the stronger upper estimate because it can be smaller. Rotation gives the same limits on any one arc.
+## 37.3 | Subtracting the marginal cost leaves the same obstruction
+The lower bounds on the estimates in Section 37.2 omitted the marginal divergence on the left of @newcost37. Subtracting half that divergence on the right could weaken those lower bounds. A detector with a finite diagonal density shows exactly how much cancellation occurs when all the factors commute.
+=commute37 [DEFINED] \omega=\omega_A,\qquad [\omega,V]=0 :: Start with a diagonal example.
+> \tau=\omega V^8/Z :: Commute the factors in @polar37.
+> \log\tau=\log\omega+8\log V-\log Z :: Take the scalar logarithm on each common eigenvector.
+> D_{\rm rel}(\omega\Vert\tau)=\log Z-8\omega(\log V) :: Average the log ratio with the original probabilities.
+Take an unbiased bit with weights one and two. After the marginal subtraction the surviving half-normalization cancels the term $-4\omega(\log V)$ in the lower bound of @arclimits.
+=halfbit37 Z=(1^8+2^8)/2=128.5 :: Average the eighth powers.
+> \omega(\log V)=\tfrac12\log 2 :: The unit weight contributes zero.
+> D_{\rm rel}(\omega\Vert\tau)=\log(128.5)-4\log2 :: Use @commute37.
+> \tfrac12(\log Z-D_{\rm rel}(\omega\Vert\tau))=2\log2 :: Cancel the normalization logarithms.
+We require an upper bound of the same size on the marginal divergence even when no common basis exists.
+!Lemma|The marginal divergence|For every positive bounded invertible $V$ in one arc and every faithful normal $\omega$ on it, $D_{\rm rel}(\omega\Vert\tau)\le\log Z-8\omega(\log V)$ with $\tau,Z$ from @polar37.
+### Relative entropy in a finite algebra
+Let $R$ be a von Neumann algebra with faithful normal finite trace $\operatorname{Tr}$. This trace need not have mass one. We first identify the logarithmic expression for relative entropy here, since the approximating algebras below may be infinite dimensional. Complete $R$ with inner product $\langle X,Y\rangle=\operatorname{Tr}(X^*Y)$ and let $R$ act on the left. Write $L_aY=aY$ and $R_bY=Yb$ for its left and right multiplications. Left and right multiplications commute. To extend them to the completion and identify their adjoints, start with $X,Y,a,b$ in $R$.
+=tracesides37 \|aY\|_2^2=\operatorname{Tr}(Y^*a^*aY)\le\|a\|^2\|Y\|_2^2 :: Use $a^*a\le\|a\|^2\mathbf1$.
+> \|Yb\|_2^2=\operatorname{Tr}(Ybb^*Y^*)\le\|b\|^2\|Y\|_2^2 :: Cycle and use the corresponding bound for $bb^*$.
+> \langle X,aY\rangle=\operatorname{Tr}[(a^*X)^*Y]=\langle a^*X,Y\rangle :: Take the adjoint of the first factor.
+> \langle X,Yb\rangle=\operatorname{Tr}(bX^*Y)=\langle Xb^*,Y\rangle :: Cycle the right multiplier.
+Thus the two multiplications are bounded, and their adjoints multiply on the same side by the adjoint elements. The normalized trace supplies a cyclic separating vector for this representation.
+=tracecone37 [DEFINED] m=\operatorname{Tr}(1),\qquad \Omega_0=1/\sqrt m :: The unit vector for the normalized trace is cyclic by construction and separating by faithfulness.
+> \|Y^*\|_2^2=\operatorname{Tr}(YY^*)=\operatorname{Tr}(Y^*Y)=\|Y\|_2^2 :: Use the Hilbert norm from the finite trace.
+> JY=Y^*,\qquad \Delta_0=1 :: Reversal on $R\Omega_0$ extends to an antiunitary, so its modulus is the identity.
+> L_a J L_a J\Omega_0=aa^*/\sqrt m :: Multiply from the two sides.
+> h^{1/2}\in\mathcal P\quad(h\in R,\ h\ge0) :: In @conegenerate use $a=m^{1/4}h^{1/4}$.
+Take positive bounded invertible densities $h,k$ with trace one. The cone vectors $h^{1/2}$ and $k^{1/2}$ implement the two states by traciality. Their orbits each equal $R$ and their separating property follows from invertibility. For $Y=Xh^{1/2}$ the relative reversal is therefore determined on a dense set.
+=tracereverse37 \mathsf S_{k,h}Y=X^* k^{1/2} :: Reverse the multiplier by @reltomita.
+> =h^{-1/2}Y^* k^{1/2} :: Solve for $X$ and take its adjoint.
+> =J L_{k^{1/2}} R_{h^{-1/2}}Y :: Use @tracecone37.
+> \Delta_{k,h}^{1/2}=L_{k^{1/2}} R_{h^{-1/2}} :: The commuting positive factors give a bounded positive product. Close the graph and take the modulus.
+> \Delta_{k,h}=L_k R_{h^{-1}} :: Square that product.
+> \log\Delta_{k,h}=L_{\log k}-R_{\log h} :: Joint spectral calculus takes the logarithm of the ratio of two positive spectral values.
+The order of the two densities matters. The first one supplies the vector in the mean of the negative logarithm.
+=tracelog37 D_{\rm rel}(h\Vert k)=-\langle h^{1/2},(\log\Delta_{k,h})h^{1/2}\rangle :: Use @araki with the trace representatives.
+> =\operatorname{Tr}(h\log h)-\operatorname{Tr}(h^{1/2}(\log k)h^{1/2}) :: Apply @tracereverse37.
+> =\operatorname{Tr}[h(\log h-\log k)] :: Cycle the last half power.
+We also need the density in this formula to give exactly the change of reference in @polar37. Write $T$ for the Haagerup density of the finite trace. It is $m$ times the density of the normalized trace. The modular action of the latter is trivial by @tracecone37.
+=tracescale37 T^{iu}x T^{-iu}=x\quad(x\in R,\ u\in\mathbb R) :: Use @coreunit with the normalized trace. The phases $m^{iu}$ and $m^{-iu}$ cancel.
+> \operatorname{tr}(x hT)=\operatorname{Tr}(xh)=\operatorname{Tr}(hx) :: Apply @pairdensity by linearity to the bounded test $xh$.
+> \omega=hT :: The spectral projections of $T$ commute with $R$ by the first line. Thus $hT$ is positive and represents the state.
+> (hT)^{1/8}=h^{1/8} T^{1/8} :: Use their commuting spectral projections.
+The same calculation identifies any positive bounded trace density with its Haagerup density. In the next display put $A_{1/4}=h^{1/8}V^2h^{1/8}$, a bounded positive invertible element of $R$.
+=traceendpoint37 \omega^{1/8}V^2\omega^{1/8}=A_{1/4}T^{1/4} :: Commute the powers of $T$ through the bounded factors by @tracescale37.
+> (\omega^{1/8}V^2\omega^{1/8})^4=A_{1/4}^4 T :: Take the fourth power in the same order.
+> Z=\operatorname{Tr}(A_{1/4}^4) :: Pair the left side with one by @polar37 and the right side by @pairdensity.
+> \tau=(A_{1/4}^4/Z)T :: Normalize.
+> [DEFINED] k_*=A_{1/4}^4/Z :: This trace density of $\tau$ is bounded above and away from zero.
+### A path that puts the density on both sides
+For a matrix one can read the following argument in an eigenbasis of each $H_s$. The commutator acts there by real differences of eigenvalues. On the trace Hilbert space the difference of the two commuting self-adjoint multiplications has the same real spectral calculus.
+Move from $V^2$ to the unnormalized fourth root of the new density by multiplying on both sides by matching powers of $h$. We compare the logarithms along this path. Write $K=\log h$ and $A_s=h^{s/2}V^2h^{s/2}$ for $0\le s\le1/4$. Both $A_s$ and $A_s^{-1}$ are uniformly bounded because their factors are norm continuous on a compact interval. Thus all spectra lie in one positive compact interval. On a contour in the right half-plane enclosing this interval the resolvent is differentiable in norm, by the geometric series in @contour37 applied to $A_s$. The contour formula with the analytic weight $\log w$ therefore gives a norm derivative of $\log A_s$.
+=path37 [DEFINED] K=\log h,\qquad H_s=\log(h^{s/2}V^2h^{s/2}) :: Write $H_s=\log A_s$.
+> [DEFINED] L_s(B)=H_sB-BH_s :: Use the commutator on the trace Hilbert space.
+> \frac{d}{ds}e^{H_s}=(Ke^{H_s}+e^{H_s}K)/2 :: Differentiate the two outer factors.
+There is a second expression for the same derivative. The ordinary scalar formula would change the order of noncommuting factors. Interpolating between nearby exponentials preserves their order. For small $d$ put $G=H_{s+d}$ and $H=H_s$.
+=exppath37 \frac{d}{du}\big(e^{uG}e^{(1-u)H}\big)=e^{uG}(G-H)e^{(1-u)H} :: Differentiate each exponential with its constant generator next to it.
+> \frac{e^G-e^H}{d}=\int_0^1 e^{uG}\frac{G-H}{d}e^{(1-u)H}\,du :: Integrate over $u$ and divide by $d$.
+> \frac{d}{ds}e^{H_s}=\int_0^1e^{uH_s}H_s'e^{(1-u)H_s}\,du :: Pass to the limit under uniform norm convergence on the unit interval.
+Multiply both expressions for the derivative by $e^{-H_s/2}$ on both sides. In terms of the commutator in @path37 these multiplications shift the exponents by half a unit.
+=commutator37 e^{uL_s}B=e^{uH_s}Be^{-uH_s} :: Exponentiate the commuting left and right actions.
+> e^{-H_s/2}\frac{d}{ds}e^{H_s}e^{-H_s/2}=\tfrac12(e^{-L_s/2}+e^{L_s/2})K :: Use the two outer derivatives in @path37.
+> e^{-H_s/2}\frac{d}{ds}e^{H_s}e^{-H_s/2}=\int_0^1 e^{(u-1/2)L_s}H_s'\,du :: Use the integral in @exppath37.
+> \int_{-1/2}^{1/2} e^{u L_s}H_s'\,du=\cosh(L_s/2)K :: Equate the preceding two lines and shift $u$ by $1/2$.
+> \int_{-1/2}^{1/2}e^{ux}\,du=2\sinh(x/2)/x\quad(x\ne0) :: Evaluate the primitive $e^{ux}/x$ at both ends.
+> \int_{-1/2}^{1/2}e^{u\cdot0}\,du=1 :: The integrand is one on an interval of length one.
+> H_s'=f(L_s)K,\quad f(x)=(x/2)\coth(x/2) :: Divide by the integral of $e^{ux}$, positive for every real $x$, with $f(0)=\cosh(0)/1=1$.
+The multiplier splits into one and a series of nonnegative terms. Each term is an average of differences between a log density and its unitary conjugates. Pairing those differences with the original state gives nonnegative relative entropies. Evaluate the Fourier expansion of @cosh37 at $1/2$, writing $x$ for its parameter. The factor $(-1)^n$ now cancels against the endpoint phase.
+=pathseries37 \cosh(x/2)=\frac{2\sinh(x/2)}x+4x\sinh(x/2)\sum_{n\ge1}\frac1{x^2+4\pi^2n^2} :: Combine the two signs of each index. Take $x\ne0$ first and use evenness.
+> \int_0^\infty ae^{-at}\cos(tx)\,dt=\operatorname{Re}\frac{a}{a-ix} :: Integrate the complex exponential for $a=2\pi n>0$.
+> =\frac{a^2}{a^2+x^2} :: Multiply by the conjugate.
+These scalar identities apply on the bounded real spectrum of $L_s$. The series after division converges uniformly there by comparison with the sum of $1/n^2$.
+=tracepath37 f(x)=1+2\sum_{n\ge1}\frac{x^2}{x^2+(2\pi n)^2} :: Multiply the first line of @pathseries37 by $x/(2\sinh(x/2))$ and fill in the continuous value at zero.
+> \frac{x^2}{x^2+a^2}=\int_0^\infty(1-\cos(tx))ae^{-at}\,dt :: Subtract the last line of @pathseries37 from the unit mass of the exponential density.
+> e^{itL_s}K=W K W^*,\qquad W=e^{itH_s} :: Exponentiate the commuting left and right actions.
+> \log(WhW^*)=WKW^* :: Conjugate the spectral projections of $h$ by the unitary $W$.
+> \operatorname{Tr} h(K-WKW^*)=D_{\rm rel}(h\Vert WhW^*)\ge0 :: Use @tracelog37 and @araki. Unitary conjugation preserves the two density bounds and the trace.
+> \operatorname{Tr}h(1-\cos(tL_s))K\ge0 :: Average the preceding identity over $t$ and $-t$ using the two-exponential formula for cosine.
+> \operatorname{Tr} h H_s'\ge\operatorname{Tr}hK :: Integrate against each positive density and sum, using @commutator37 and the first line here.
+Integrating gives the bound at the endpoint. Use the trace density $k_*$ from @traceendpoint37.
+=pathend37 H_0=2\log V :: Use @path37 at zero.
+> 4\operatorname{Tr}h H_{1/4}\ge8\omega(\log V)+\operatorname{Tr}hK :: Integrate @tracepath37 over an interval of length $1/4$ and multiply by four.
+> \log k_*=4H_{1/4}-\log Z :: Take the logarithm of @traceendpoint37 using @path37.
+> D_{\rm rel}(\omega\Vert\tau)=\operatorname{Tr}hK-4\operatorname{Tr}hH_{1/4}+\log Z :: Apply @tracelog37 with $k=k_*$ and $\operatorname{Tr}h=1$.
+> \le\log Z-8\omega(\log V) :: Insert the integral bound.
+### Passage to the arc algebra
+An interval algebra may lack a finite trace. The reduction of Haagerup, Junge and Xu places the arc and approximating finite algebras inside one larger algebra with a common state.[^7] A faithful normal state gives countable decomposability, since a family of mutually orthogonal nonzero projections has positive weights with every finite sum at most one. The construction adjoins a discrete group of modular time translations to form a crossed product with lifted state $\widehat\omega$. The original algebra and the increasing finite algebras $R_n$ receive state-preserving normal expectations from it. The union of the $R_n$ is weakly dense.
+For each $n$ the construction uses a bounded element $a_n$ of the centralizer of $\widehat\omega$, the algebra fixed under its modular time. Inserting $e^{-a_n}$ in the state gives a functional whose own centralizer is $R_n$. The element $a_n$ belongs there too because it commutes with the inserted exponential. Its restriction formula gives the two density bounds needed in @path37.
+=finitealgebra37 [CITED] 0\le a_n\le2^n 2\pi,\qquad \operatorname{Tr}_n(X)=\widehat\omega(e^{-a_n}X)\quad(X\in R_n) :: The inserted functional restricts to a faithful finite trace on its centralizer.[^7]
+> \operatorname{Tr}_n(e^{a_n}X)=\widehat\omega(X) :: Cancel adjacent exponentials.
+> 1\le e^{a_n}\le\exp(2^n 2\pi) :: Use scalar calculus on the spectrum. The bounds may depend on $n$.
+In the isometric inclusions of the associated noncommutative spaces the state powers agree.[^7] Indeed the state-preserving expectations commute with modular time, so in the continuous crossed product used to define the $L^p$ spaces the same translation unitaries represent the imaginary powers. Spectral calculus gives the real powers and multiplication is preserved. A subalgebra density represents composition with its expectation in the larger algebra. Here is that pairing for a subalgebra with expectation $E$ and state density $h$ in the larger algebra. Let $P_0$ project onto the closure of the subalgebra applied to $h^{1/2}$. For subalgebra elements $b,d$ and an ambient test $a$,
+=include37 \langle b h^{1/2},a d h^{1/2}\rangle=\operatorname{tr}(h b^*a d) :: Use the standard inner product.
+> =\operatorname{tr}(h b^*E(a)d) :: Apply preservation of the state and the bimodule law.
+> P_0aP_0=E(a)P_0 :: The pairings agree on a dense subspace of the range.
+> \operatorname{tr}(a\eta)=\langle\eta^{1/2},E(a)\eta^{1/2}\rangle :: For an included density $\eta$, its square root lies in this subspace's closure by the $L^2$ inclusion.[^7]
+Relative entropy between two included states is therefore unchanged. Both states are preserved by the expectation, so the equality for conditional expectations in Section 10.4 applies. We can now replace $V$ by its conditional means while keeping the same upper and lower bounds.
+=approx37 [DEFINED] V_n=E_n(V),\quad X_n=V_n-V :: Use the lifted expectation onto $R_n$.[^7]
+> \ell\,1\le V_n\le u1 :: Apply positivity and unitality to any fixed bounds $0<\ell\,1\le V\le u1$.
+> \langle b\widehat\Omega,X_n\widehat\Omega\rangle=\widehat\omega(b^*E_n(X_n))=0\quad(b\in R_n) :: Use preservation of the state, the bimodule law and $E_n(X_n)=0$.
+> \widehat\omega(X_n^2)\longrightarrow0 :: The vectors $V_n\widehat\Omega$ are increasing-space orthogonal projections of $V\widehat\Omega$ with dense union of ranges.
+> \|X_n a'\widehat\Omega\|\le\|a'\|\|X_n\widehat\Omega\|\to0 :: Commute any operator $a'$ in the commutant through $X_n$.
+> V_n\longrightarrow V\quad\text{strongly} :: Use the dense commutant orbit of the separating vector and $\|X_n\|\le2u$.
+> \widehat\omega(\log V_n)\longrightarrow\omega(\log V) :: Uniform boundedness extends convergence from the dense commutant orbit to all vectors. Approximate the logarithm uniformly by polynomials on $[\ell,u]$.
+The next step is convergence of the new densities. The small squared norm on the vacuum in @approx37 will control an eighth power through two positive compressions.
+=eighth37 [DEFINED] B=X_n\widehat\omega^{1/4}X_n,\quad C=X_n\widehat\omega^{1/2}X_n :: Keep both compressions positive.
+> B^2=X_n\widehat\omega^{1/4}X_n^2\widehat\omega^{1/4}X_n :: Keep the middle square between the two quarter powers.
+> B^2\le\|X_n\|^2 C :: Bound the middle square by its operator norm.
+> \operatorname{tr}B^4\le\|X_n\|^4\operatorname{tr}C^2 :: Use the last two lines of @order37.
+> C^2=X_n\widehat\omega^{1/2}X_n^2\widehat\omega^{1/2}X_n :: Expand the second square with the half powers in the same order.
+> \operatorname{tr}C^2\le\|X_n\|^2\widehat\omega(X_n^2) :: Bound the middle square again and cycle the trace.
+> \|X_n\widehat\omega^{1/8}\|_8^8\le\|X_n\|^6\widehat\omega(X_n^2)\to0 :: Identify the fourth trace of $B$ and use @approx37.
+Adjoints give convergence with the density on the left. For the numerator $D_n$ of $\tau_n$ denote the eight alternating factors of $\widehat\omega^{1/8}V_n$ and its adjoint by $A_{nj}$. Write $D,A_j$ for their limits with $V$ in place of $V_n$. Replace one factor at a time.
+=telescope37 D_n-D=\sum_{j=1}^8\left(\prod_{i<j} A_{ni}\right)(A_{nj}-A_j)\left(\prod_{i>j} A_i\right) :: Consecutive products cancel. Products are ordered by increasing index.
+> \|D_n-D\|_1\le u^7\sum_{j=1}^8\|A_{nj}-A_j\|_8\to0 :: Use Hölder and @eighth37.
+> |Z_n-Z|\le\|D_n-D\|_1 :: Take traces, with $Z_n=\operatorname{tr}D_n$.
+> \|D_n/Z_n-D/Z\|_1\le\|D_n-D\|_1/Z_n+|Z-Z_n|/Z_n :: Insert $D/Z_n$ and use $\|D\|_1=Z$.
+The normalized densities converge in trace norm since $Z>0$. We need a lower bound on the limiting sequence of divergences in the common ambient algebra. The trials in @compresstest37 give such a bound even when the limiting divergence might be infinite. For fixed $t>0$ use $\rho_1=\widehat\omega$ and $\rho_2=\tau_n$ in those trials, with $F_{t,n}$ denoting the result. Let $F_t$ use $\tau$.
+=lowerlimit37 F_{t,n}(X)\to F_t(X) :: Each bounded test $XX^*$ pairs continuously with the density in trace norm.
+> F_t(X)\le\liminf_n R_{\widehat\omega,\tau_n}(t) :: Bound the trial by the supremum before passing to the limit.
+> R_{\widehat\omega,\tau}(t)\le\liminf_n R_{\widehat\omega,\tau_n}(t) :: Now take the supremum over $X$.
+> F_{t,n}((1+t)^{-1}1)=\frac2{1+t}-\frac{t+1}{(1+t)^2}=\frac1{1+t} :: Use normalization of both states.
+> R_{\widehat\omega,\tau_n}(t)-\frac1{1+t}\ge0 :: Keep that scalar trial.
+These nonnegative functions are measurable since the resolvent mean is continuous at every positive shift. Fatou's lemma in Section 9.1 and the entropy integral of Section 10.4 therefore give the needed comparison.
+=arcsubtraction D_{\rm rel}(\omega\Vert\tau)\le\liminf_n D_{\rm rel}(\widehat\omega\Vert\tau_n) :: Use the included densities and the preceding $L^1$ limit.
+> \le\log Z-8\omega(\log V) :: Apply @pathend37 in $R_n$ and pass to the scalar limits.
+> \tfrac12(\log Z-D_{\rm rel}(\omega\Vert\tau))\ge4\omega(\log V) :: Rearrange the preceding estimate.
+The marginal bound removes the last possible cancellation from the one-arc method. To see it directly put $\omega=\omega_A$ and denote the half-normalization after subtraction by $J_V$.
+=retain37 [DEFINED] J_V=\tfrac12(\log Z-D_{\rm rel}(\omega\Vert\tau)) :: Move the marginal divergence in @newcost37 to the right.
+> I_N\le J_V+\log\|V^{-1}U\|_4^4 :: Use the exact norm in @newcost37.
+> J_V+\log\|V^{-1}U\|_4^4\ge4\omega(\log V)+(a-2d)c-4\omega(\log V) :: Use @arcsubtraction and @arclimits.
+> = (a-2d)c :: Cancel the two changes in the mean logarithm.
+> J_V+\log(F_0\phi(V^{-4}))\ge(a-d)c :: Apply @arcsubtraction to the second inverse-moment estimate of @arclimits.
+!Result|The contribution from length-one vacua|Even after subtracting half the exact marginal divergence, the two upper estimates have the same respective lower bounds as in @arclimits.
+!LEDGER|R075|The state in which all copies occupy length-one vacua already forces this obstruction. No long cycles were needed in the lower estimate. A change on several arcs would require a different argument.
+## 37.4 | A cut on the physical vacuum can leave an exponential moment
+The preceding optimization kept the state fixed. An experimenter can also sort runs by a binary reading and discard rare runs. To recover a bound for the original mutual information, the two weighted branches must first add back to the original state.
+### Sorting a pair of spins
+Take the singlet and its vertical mixture compared in Chapter 1 under the horizontal spin test. A sharp measurement of the first spin in the vertical basis, with the record discarded, gives an equal mixture of the two opposite vertical outcomes. The horizontal correlation changes from $-1$ to zero because the operator that flips both spins interchanges the branches. More generally, let $A_0,A_1,B_0,B_1$ be mean readouts of two binary settings at each end in a product state. All four lie between $-1$ and $1$.
+=spin37 [DEFINED] S=|A_0(B_0+B_1)+A_1(B_0-B_1)| :: Factor the four correlations in a product state.
+> S\le |B_0+B_1|+|B_0-B_1| :: Use the triangle inequality and the two bounds on $A$.
+> =2\max(|B_0|,|B_1|)\le2 :: The larger magnitude fixes both absolute-value signs after exchanging the labels if needed.
+Mixtures satisfy the same bound by convexity. Hensen and collaborators obtained $S=2.42\pm0.20$ in 245 trials with separated electron spins.[^8] Their conventional standard deviation assumes independent trials, unpredictable settings and a Gaussian analysis. The separate test allowing memory gave $p=0.039$.
+=measured37 S_{\rm central}-2=2.42-2=0.42 :: Subtract the product-mixture limit of @spin37.
+> 0.42/0.20=2.1 :: Express the difference in conventional standard deviations.
+A loss of coherence would reduce the contrast, as could readout errors. The spin comparison tests the physical distinction between a state and a mixture of projected branches. The next calculation concerns the corresponding distinction on the arcs.
+Take the arc pair with joint density $\rho=MM^*$ and the two outcomes $p,q$ of @redprob37. Forgetting this record deletes the two off-diagonal blocks. A direct expansion identifies exactly when the original density survives.
+=pinch37 [DEFINED] \rho_{\rm pin}=p\rho p+q\rho q :: Combine the two unnormalized branches of a sharp measurement.
+> \rho-\rho_{\rm pin}=p\rho q+q\rho p :: Expand both identities as $p+q$.
+> \rho=\rho_{\rm pin}\iff [q,\rho]=0 :: Multiply on each side by opposite projections to recover each off-diagonal block.
+For the sharp boxes even a nonzero positive summand supported on $p$ is impossible. Let $\eta$ be a positive functional dominated by $\rho$. For $a,b$ in the left algebra set $F(aM,bM)=\eta(a^*b)$. It is a bounded positive form, so it is represented by a positive contraction $e$.
+=dominated37 0\le F(aM,aM)\le\|aM\|^2 :: Apply domination to $a^*a$.
+> |F(aM,bM)|^2\le F(aM,aM)F(bM,bM)\le\|aM\|^2\|bM\|^2 :: Cauchy–Schwarz for the positive form gives a continuous extension from the dense orbit.
+> F(aM,u bM)=F(u^*aM,bM) :: Move any left factor $u$ using the definition.
+> eu=ue :: Insert $F(v,w)=\langle v,ew\rangle$ and use the dense left orbit.
+> \eta(a)=\langle M,e a M\rangle :: Take the first left factor to be the identity.
+> \eta(q)=\|q\sqrt e\,M\|^2 :: The two positive operators commute and $q$ is a projection.
+Support on $p$ would force the last norm to vanish. A small spectator interval in $A$ misses all boxes. Its algebra commutes with $q$ by locality and with $e$ because $e$ is in the right algebra. Thus the product kills the entire spectator orbit.
+=spectator37 q\sqrt e\,aM=a q\sqrt e\,M=0 :: Take $a$ in the spectator algebra.
+> q\sqrt e=0 :: Its vacuum orbit is dense by A3701.
+> \omega_A(q)\ge\left(\frac{1+m_0}{2}\right)^N>0 :: The outcome with every sign positive always passes the threshold.
+On the support space of a nonzero $e$ the left factor acts faithfully, since the kernel of a normal representation is a central ideal. The second line says that $q$ vanishes on this space, contradicting the third. Thus $e=0$.
+### The complementary detector
+An effect on a single complementary arc gives an exact decomposition on the pair by summing the two outcomes. For $w=\nu(e)>0$, let $W=M\sqrt e/\sqrt w$ be its normalized vector. Write $U_e=U(1/4)$ for the same strip endpoint for every effect. The inverse relative power on a branch requires a support check because the branch may exclude some outcomes.
+Before using this factorization we need to know which relative entropy we will measure. A general normalized second-norm element $W$ can have different densities on the left and on the right. For the matrix unit $|0\rangle\langle1|$ they are even supported on different lines. We take $P$ faithful and use the polar decomposition of $W$ to compare two operators on their supported columns.
+=columnmap37 [DEFINED] h=WW^*,\quad\mu=W^*W,\quad e_h=s(h),\quad e_\mu=s(\mu) :: The two densities and their support projections.
+> W=h^{1/2}v=v\mu^{1/2},\quad vv^*=e_h,\quad v^*v=e_\mu :: The polar partial isometry belongs to the algebra by the argument after @homotail.
+> [DEFINED] R_v Z=Zv\quad (Z=Ze_h) :: Change the supported columns.
+> (Zv)e_\mu=Zv,\qquad (Zv)v^*=Z :: Use the initial and final projections.
+> (Yv^*)v=Y\quad(Y=Ye_\mu) :: The inverse acts on all columns supported by $e_\mu$.
+> \|Zv\|_2^2=\operatorname{tr}(Z^*Zvv^*)=\|Z\|_2^2 :: Cycle the bounded factor and use $Ze_h=Z$.
+Thus $R_v$ is a unitary between the two supported spaces. For $k=h$ or $\mu$ take imaginary powers to be zero on the kernel. The supported formula follows from @imagresult by the completion in @quarterreverse. That argument identifies the whole relative operator on the retained columns, so it also identifies its spectral powers there. In detail, let $\widetilde k$ denote the completion and $m$ its mass.
+=supportflow37 \Delta_{P,\widetilde k}=m^{-1}\Delta_{P,\widetilde k/m} :: Scaling of the reversal before @quarterreverse.
+> \Delta_{P,\widetilde k}^{it}Y=m^{-it}P^{it}Y(\widetilde k/m)^{-it} :: Use @imagresult for the faithful normalized denominator.
+> =P^{it}Y\widetilde k^{-it} :: Cancel the scalar phases.
+> \Delta_{P,k}^{it}Y=P^{it}Y k^{-it}\quad (Y=Ys(k)) :: Restrict to the retained columns. The complementary block drops out.
+Transport this formula through the unitary of @columnmap37. The vector of the actual left state is $h^{1/2}$.
+=branchlaw37 h=v\mu v^*,\qquad v\mu^{-it}=h^{-it}v :: Substitute $W$ and use functional calculus between the supports.
+> \Delta_{P,\mu}^{it}(Zv)=P^{it}Zv\mu^{-it} :: Use @supportflow37.
+> =P^{it}Zh^{-it}v=(\Delta_{P,h}^{it}Z)v :: Move the right power through $v$.
+> R_v h^{1/2}=W :: Use @columnmap37.
+> D_{\rm rel}(h\Vert P)=\langle-\log\Delta_{P,\mu}\rangle_W :: Use @araki. The unitary intertwines the two groups, hence their spectral projections.
+This equality allows an infinite entropy. The positive logarithm of the relative operator has finite mean since the first moment is at most one by @relmoment. We now return to the effect $e$ and its normalized vector.
+=branch37 [ASSUMED] M=P^{1/4}U_e :: Use the continuous endpoint on the original side in A3702.
+> [DEFINED] T=U_e\sqrt e/\sqrt w :: Absorb the effect into the endpoint leg.
+> W=P^{1/4}T :: Substitute the endpoint factorization.
+> \|W\|_2^2=\nu(e)/w=1 :: Pair the effect with the right vacuum density.
+> [DEFINED] \mu=W^*W,\qquad\rho_e=WW^* :: Take the right and left branch densities.
+> Ws(\mu)=W :: Use the right support of $W$.
+> P^{1/4}T\mu^{1/4}=W\mu^{1/4} :: The candidate $T\mu^{1/4}$ is square-integrable by $1/4+1/4=1/2$ and is right supported.
+> [CITED] \Delta_{P,\mu}^{-1/4}W=T\mu^{1/4} :: Apply the positive quarter power as in @finite37, with the right support of $\mu$.[^4]
+> \langle\Delta_{P,\mu}^{-1/2}\rangle_W=\|T\mu^{1/4}\|_2^2 :: Square the norm of the inverse quarter power.
+> D_{\rm rel}(\rho_e\Vert P)\le 2\log\|T\mu^{1/4}\|_2^2 :: Use @branchlaw37 with $h=\rho_e$, then Jensen for the logarithm of the negative half power.
+> \le\log(\|U_e\sqrt e\|_4^4/w^2) :: Use Hölder and $\operatorname{tr}\mu=1$.
+> \le\log F_e+2\log(1/w),\quad F_e=\|U_e\|_4^4 :: Use $\|\sqrt e\|\le1$.
+Measure the rotated copy of the red projection on a complementary arc. Call its probability $\epsilon$ and let $e$ now be the other effect. The bounds for the red probability and the branch costs control the contribution from the rare outcome.
+=rare37 \rho=(1-\epsilon)\rho_e+\epsilon\rho_{1-e} :: Add the two positive terms $MeM^*$ and $M(1-e)M^*$.
+> I_N\le(1-\epsilon)D_{\rm rel}(\rho_e\Vert P)+\epsilon D_{\rm rel}(\rho_{1-e}\Vert P) :: Each trial of @compresstest37 is the weighted average of branch trials at fixed $P$. Taking separate suprema bounds the supremum of the average. Integrate as in Section 10.4.
+> ((1+m_0)/2)^N\le\epsilon\le e^{-N\gamma^2/8} :: Rotate @spectator37 and @redprob37.
+> \epsilon D_{\rm rel}(\rho_{1-e}\Vert P)\le e^{-N\gamma^2/8}\left[\log F_e+2N\log\frac{2}{1+m_0}\right] :: Use @branch37 and both probability bounds.
+The endpoint heat estimate below makes the bracket at most linear in $N$. The rare contribution therefore vanishes. We still need a direct estimate of the moment on the other branch, with $w=1-\epsilon$ tending to one.
+Transpose the strip as in @seventeenleg. The old right endpoint becomes zero for the complementary pair. In the marked rectangle of A3702 the period at zero is $y=\pi/(2\operatorname{arsinh}1)>1$. The top projection extends to the endpoint because $L^4$ continuity gives trace-norm continuity of the realigned product and the thermal gap is positive at fixed $N$. The angle converges in $H^2$.
+=endpoint37 [ASSUMED] F_e=e^{-\pi c/(6y)} Z_N(1/y) :: Restore the shift in the endpoint heat trace of A3702.
+> =e^{-\pi c/(6y)}Z_N(y) :: Invert the period under A3701.
+> e^{\pi cy/6}\le Z_N(y)\le e^{\pi c(y-1)/6}Z_N(1) :: Keep the vacuum below and use nonnegative unshifted energies above.
+> \log F_e=b_y c+O(\log N),\qquad b_y=\pi(y-1/y)/6 :: Use the double pole of Chapter 36.
+> F_e e^{\pi cy/6}/Z_N(y)=e^{b_y c} :: Normalize the top eigenvalue as in @toproot37.
+The divergence of the original vacuum against the corresponding endpoint state $\sigma_y$ constrains the good branch. The coefficient $d_y$ comes from both the Schwarzian integral and the endpoint derivatives. For the inverse map use $\alpha=\sqrt2-1$. The velocity in @angles37 now has unequal constant and quadratic coefficients.
+=endpointmap37 a_0(v)=(1+1/\sqrt2)-(1-1/\sqrt2)v^2 :: Set $r=0$ in @angles37.
+> \frac{1-1/\sqrt2}{1+1/\sqrt2}=(\sqrt2-1)^2=\alpha^2 :: Multiply numerator and denominator by $\sqrt2-1$ after clearing denominators.
+> \int_0^u\frac{dv}{a_0(v)}=\frac{\operatorname{artanh}(\alpha u)}{(1+1/\sqrt2)\alpha} :: Differentiate the right side and check its value at zero.
+> 2\operatorname{artanh}\alpha=\log\frac{1+\alpha}{1-\alpha}=\log(1+\sqrt2)=\operatorname{arsinh}1 :: Use the logarithmic formulas.
+The integral over the entire edge is twice its integral from zero to one. As in @map37 the inverse map converts the angular test to the state in the second argument of the divergence.
+=endangle37 h_0(v)=\frac\pi2\frac{\operatorname{artanh}(\alpha v)}{\operatorname{artanh}\alpha} :: Integrate the reciprocal by partial fractions.
+> f_y(u)=\tanh(\arctan(u)/y)/\alpha :: Invert $u=\tan(h_0(v)/2)$ using $2\operatorname{artanh}\alpha=\operatorname{arsinh}1$.
+> f_y'(u)=\frac{1-\tanh^2(\arctan(u)/y)}{\alpha y(1+u^2)} :: Differentiate the two nested functions.
+> \tanh(\pi/(4y))=\alpha :: Use @endpointmap37 and the value of $y$.
+> f_y'(\pm1)=1/y :: Use $\tanh(\pi/(4y))=\alpha$ and $1-\alpha^2=2\alpha$.
+> (\log \tanh'(v))'=-2\tanh v :: Differentiate the logarithm of the squared hyperbolic secant.
+> \mathcal S(\tanh)=-2(1-\tanh^2 v)-2\tanh^2 v=-2 :: Use the logarithmic form in @cost37.
+> \mathcal S(\arctan)=-2/(1+u^2)^2 :: The constant factor in @cost37 drops out on logarithmic differentiation.
+> \mathcal S f_y=-2(1+y^{-2})/(1+u^2)^2 :: Compose the Schwarzians of $\tanh$ and $\arctan$ by the chain rule of Chapter 6.
+> d_y=\tfrac16\left[(1+y^{-2})+2\log(1/y)\right] :: Substitute in @pan37 using the integral of @cost37, then double.
+The map is increasing, smooth and fixes the endpoints by @endangle37. The same exterior construction as after @map37 gives an extension equal to the identity near infinity. On the transposed pair measure $e$ in both states. Their probabilities on this outcome are $w$ and $s=\sigma_y(e)$, respectively. The compression argument in @restrict37 and @compresstest37 applies with this map.
+=binarycost37 [DEFINED] h_2(w)=-w\log w-(1-w)\log(1-w) :: Set $0\log0=0$.
+> D_{\rm bin}(w\Vert s)=-h_2(w)-w\log s-(1-w)\log(1-s) :: Expand both log ratios for a binary measurement. At $w=1$ the other contribution vanishes.
+> D_{\rm bin}(w\Vert\sigma_y(e))\le d_y c :: Use the same compression as after @cost37 and data processing for the two outcomes.
+The binary entropy $h_2(w)$ is at most $\log2$ by the maximum proved after @bbalance. The direction of the binary divergence now controls how small the top-state acceptance can be.
+=arccuts -w\log\sigma_y(e)\le d_y c+h_2(w) :: Expand the binary divergence and discard the nonnegative second cross-entropy term.
+> \log\sigma_y(e)\ge-\frac{d_y c+h_2(w)}{w} :: Divide by $-w<0$ and reverse the inequality. In particular $\sigma_y(e)>0$.
+> \|U_e\sqrt e\|_4^4\ge e^{b_y c}\sigma_y(e)^2 :: Apply the positive-cone argument of @conetop37 to $\sqrt e$ on the transposed output. This step requires no inverse.
+> \log\frac{\|U_e\sqrt e\|_4^4}{w^2}\ge b_y c+2\log\sigma_y(e)-2\log w :: Divide by the positive $w^2$ and take logarithms.
+> \ge b_y c-\frac{2(d_y c+h_2(w))}{w}-2\log w :: Insert the lower bound for $\log\sigma_y(e)$.
+> \ge (b_y-2d_y)c-o(c) :: Use $w\to1$ and bounded binary entropy.
+!LEDGER|R080|The invalid inference identifies a cut of high vacuum probability with removal of the corresponding fourth-moment contribution. The good estimate in @branch37 still has size at least $0.58633c-o(c)$ nats. This conclusion concerns the estimate alone.
+### Sharp pinching has infinite cost
+A finite estimate on the pinched state would still be useful because it dominates half the original state. Indeed conjugation by the sign of the projection changes the signs of both off-diagonal blocks.
+=signflip37 (p-q)\rho(p-q)=p\rho p+q\rho q-p\rho q-q\rho p :: Expand the product.
+> 2\rho_{\rm pin}=\rho+(p-q)\rho(p-q) :: Add the original density.
+> \rho\le2\rho_{\rm pin} :: The conjugated density is positive.
+The jumps of the box indicators prevent such a finite estimate. Their squared displacement is proportional to the absolute time because a jump sweeps out an interval, even at arbitrarily small times.
+Let $f_t$ be the transport of a real test $f$ as a half density under the arc modular flow. At each interior jump its velocity is nonzero by geometric modular action. Denote the jump locations by $x_j$, the heights by $h_j$ and the velocities by $v_j$. For small times their swept intervals are disjoint. The smooth change of amplitude away from jumps is $O(|t|)$. Put $\delta f=f_t-f$ and $\delta g=g_t-g$ for the two transported tests.
+=jumps37 |x_j(t)-x_j|=|v_j t|+O(t^2) :: Taylor-expand the smooth trajectory of the jump.
+> \int_{\rm swept\ interval}|\delta f|^2=(h_j^2+O(|t|))(|v_jt|+O(t^2)) :: The square-root Jacobian changes the jump amplitude by $O(|t|)$.
+> \|\delta f\|_2^2+\|\delta g\|_2^2=C|t|+O(t^2) :: Sum over both tests. Away from the swept intervals the integral is $O(t^2)$. Here $C=\sum_j h_j^2|v_j|>0$.
+> \|\delta f\|_1+\|\delta g\|_1=O(|t|) :: Use bounded heights and the total length moved, plus the smooth correction.
+> i(B_t-B)=\psi(\delta f)\psi(g_t)+\psi(f)\psi(\delta g) :: Insert and subtract the mixed product of $f$ and $g_t$.
+> \|(B_t-B)\Omega\|^2=C|t|+o(|t|) :: Each diagonal square gives its squared test norm by the anticommutator. The cross term is estimated below.
+Here is the cross term estimate. The two patches carrying $f$ and $g$ stay separated. The pairing rule in @pairrule37 at zero temperature gives three contractions of four fields. Write $K(a,b)=\langle\psi(a)\psi(b)\rangle$ and let $A$ denote a bounded real test. Two of the pairings connect different patches twice. For the other one we need the weak convergence of the scaled increments.
+=cross37 |\langle A,\delta f/\sqrt{|t|}\rangle|\le\|A\|_\infty\|\delta f\|_1/\sqrt{|t|}\to0 :: Apply the first-norm estimate of @jumps37.
+> \|\delta f/\sqrt{|t|}\|_2=O(1) :: Use its second-norm estimate.
+> \delta f/\sqrt{|t|}\rightharpoonup0,\qquad\delta g/\sqrt{|t|}\rightharpoonup0 :: Approximate any square-integrable test by bounded ones and use the uniform norm bound for both increments.
+> |K(a,b)|\le\|a\|_2\|b\|_2 :: Use Cauchy–Schwarz and the anticommutator for real tests.
+> K(\delta f,f)=o(\sqrt{|t|}),\qquad K(g,\delta g)=o(\sqrt{|t|}) :: Pair the weakly null increments with these bounded linear forms.
+> |K(g_t,\delta g)-K(g,\delta g)|\le\|\delta g\|_2^2=O(|t|) :: Apply the preceding norm comparison to the difference.
+> |K(g_t,\delta g)K(\delta f,f)|=o(|t|) :: Multiply the estimates for the same-patch contractions.
+In the two other pairings the kernels from @line37 are bounded on the separated patches. Each pairing has one factor of each increment in first norm, and the two unchanged tests have bounded first norms. Both contributions are $O(t^2)$, completing @jumps37.
+To pass from a single sign to a threshold of their sum, express each function of a sign in the orthonormal basis of a constant and a centered sign. Products of these bases are orthonormal in the independent vacuum.
+=signbasis37 [DEFINED] B^\circ=(B-m_0)/\sqrt{1-m_0^2},\quad z(t)=\langle B^\circ\Omega,B^\circ_t\Omega\rangle :: Center and divide by the standard deviation.
+> 1-\Re z(t)\sim\frac{C|t|}{2(1-m_0^2)} :: Expand the squared distance of two unit vectors and apply @jumps37.
+> q=\sum_S a_S\prod_{j\in S}B_j^\circ :: Expand the threshold in the product basis indexed by subsets of copies.
+> \|(q_t-q)\Omega\|^2=2\sum_{S\ne\varnothing}|a_S|^2(1-\Re(z(t)^{|S|})) :: Each unmatched centered factor has mean zero. Matching factors give $z(t)$.
+At least one nonconstant coefficient is nonzero since all positive and all negative signs give different decisions. For $z=re^{i\theta}$ near one and fixed integer $j\ge1$, the angle $j\theta$ lies in $[-\pi,\pi]$. Therefore
+=powers37 1-\Re(z^j)=1-r^j+r^j(1-\cos(j\theta)) :: Separate magnitude and phase.
+> \ge1-r+\tfrac12(1-\cos\theta) :: Use $r^j\ge1/2$ near one and monotonicity of cosine on $[0,\pi]$.
+> \ge\tfrac12(1-\Re z) :: Use $r\le1$.
+We will compare each outcome of the measurement with a mixture containing it. Suppose a normal state $\phi$ dominates $s\psi$ for a normal state $\psi$ and $0<s\le1$. Use the trials of @compresstest37 with $\rho_1=\psi,\rho_2=\phi$.
+=ordercost37 F_t(X)\le 2\Re\psi(X)-t\psi(X^*X)-s\psi(XX^*) :: Use domination on the positive last argument.
+> \le 2\Re\psi(X)-(t+s)|\psi(X)|^2 :: Cauchy–Schwarz in $\psi$ on $X$ and its adjoint.
+> =(t+s)^{-1}-(t+s)|\psi(X)-(t+s)^{-1}|^2 :: Complete the square.
+> R_{\psi,\phi}(t)\le(t+s)^{-1} :: Take the supremum by @optrials.
+> D_{\rm rel}(\psi\Vert\phi)\le-\log s :: Subtract $(1+t)^{-1}$ and integrate by @tdintegrated and @logres.
+Since $p_t-p=-(q_t-q)$, both $x=q$ and $x=p$ have the same squared increment, at least a positive multiple of $|t|$. In the standard representation on the arc put $W=x\omega^{1/2}/\sqrt{\omega(x)}$, $\mu=W^*W$, $\lambda_x=WW^*$. The right density is the compression of the effect between two vacuum square roots. Its divergence is finite by @ordercost37. If the left one were finite too, we could split the physical modular increment into two relative increments by inserting an orbit using the new right density. The first would use the left cost and the difference between the two orbits would use the right cost.
+=increment37 \mu=\omega^{1/2}x\omega^{1/2}/\omega(x)\le\omega/\omega(x) :: Use $x^2=x\le1$.
+> [DEFINED] U_t=\omega^{it}W\omega^{-it},\quad V_t=\omega^{it}W\mu^{-it} :: Use imaginary powers on the supports.
+> \|U_t-W\|_2\le\|V_t-W\|_2+\|U_t-V_t\|_2 :: Insert the relative orbit between the vectors.
+> U_t^*V_t=\omega^{it}W^*W\mu^{-it} :: Multiply the two complete square-integrable vectors. The adjacent powers of faithful $\omega$ cancel.
+> U_t^*V_t=(\omega^{it}\mu^{-it})\mu :: Replace $W^*W$ by $\mu$ and commute its own powers on its support.
+> \|U_t-V_t\|_2^2=2-2\Re\operatorname{tr}(\omega^{it}\mu^{1-it}) :: Expand the square and use $W^*W=\mu$.
+> =\|\omega^{it}\mu^{1/2}\mu^{-it}-\mu^{1/2}\|_2^2 :: The cross term is $\operatorname{tr}[\mu^{1/2}(\omega^{it}\mu^{-it})\mu^{1/2}]$. Cycle the two square-integrable factors. The parenthesis has canceling imaginary degrees.
+The orbit $V_t$ is the one in @branchlaw37 with $P=\omega$ and $h=\lambda_x$. Its negative logarithm has finite mean under the proposed left-cost hypothesis. In the last line of @increment37 the starting vector is already $\mu^{1/2}$ and @supportflow37 gives the orbit for the finite right cost. Both logarithms would therefore have finite first absolute moments by @relmoment. The scalar Fourier identity and its spectral average from Section 10.4 then give
+=singular37 \int_{\mathbb R}\frac{|e^{itu}-1|^2}{t^2}\,dt=2\pi|u| :: Use the interval-indicator identity of Section 10.4.
+> \int_{\mathbb R}\frac{\|U_t-W\|_2^2}{t^2}\,dt<\infty :: Apply the scalar integral to both spectral laws by Tonelli and use $(a+b)^2\le2a^2+2b^2$ in @increment37.
+> \|U_t-W\|_2^2=\frac{\|(x_t-x)\Omega\|^2}{\omega(x)} :: Return to the physical modular flow.
+The last line gives a divergent integral of $1/|t|$ near zero by @signbasis37 and @powers37. The left cost is infinite, already on one arc. If the pinched state had finite cost, the mixture rule would give finite costs for both branches. To see this restrict to the single arc and write $w_x=\omega(x)$, $\bar\lambda=\sum_{x=p,q}w_x\lambda_x$. Use the increasing tests of @exhaust35 and @strong35 on this single arc. First restrict all the states to the same finite algebra, keeping the same symbols. The vacuum reference is faithful. The support of the mixture contains both branch supports by positivity of their weights. Thus all logarithms used in a branch trace can be taken on the appropriate supports.
+=mixture37 \bar\lambda\ge w_x\lambda_x :: Drop the other positive summand.
+> D_{\rm rel}(\lambda_x\Vert\bar\lambda)\le-\log w_x :: Apply @ordercost37 with $s=w_x$.
+> \sum_x w_xD_{\rm rel}(\lambda_x\Vert\bar\lambda)\le-\sum_xw_x\log w_x\le\log2 :: Average and use the entropy maximum proved after @bbalance.
+> D_{\rm rel}(\lambda_x\Vert\omega)-D_{\rm rel}(\lambda_x\Vert\bar\lambda)=\operatorname{Tr}\lambda_x(\log\bar\lambda-\log\omega) :: Cancel the finite branch entropy.
+> \sum_xw_x\operatorname{Tr}\lambda_x(\log\bar\lambda-\log\omega)=D_{\rm rel}(\bar\lambda\Vert\omega) :: Sum first inside the trace.
+> \sum_x w_xD_{\rm rel}(\lambda_x\Vert\omega)\le D_{\rm rel}(\bar\lambda\Vert\omega)+\log2 :: Combine the last three lines.
+Take the limit first over the finite tests in each type I factor and then over the factors exhausting the interval. The argument of @twelveresolvetrial and the paragraph preceding it uses only normal states and an increasing generating family. Both limits apply to each of these relative entropies, even if the result is infinite. The left side is infinite while the last constant is finite. The arc cost of the mixture must be infinite. Restricting the pair to this arc maps $\rho_{\rm pin}$ to that mixture and $P$ to $\omega$, so data processing forces the pair cost to be infinite too.
+### Exponentially accurate smoothing
+A continuous modification avoids the discontinuity test. We therefore need another obstruction. Let $L_\epsilon$ be the infimum of $L$ over unit vectors $W$ satisfying $\|W-M\|_2\le\epsilon$ and $WW^*\le e^L P$. It measures how large a multiple of the product reference must dominate an approximation to the vacuum. For example, a product preparation itself needs $L=0$. Taking traces shows that no normalized preparation admits a negative $L$.
+Approximate domination will control both the relative log likelihood in the entropy and the stress reading. First it gives an exponential bound on the spectral tail in the approximating vector. The square root of the vacuum tail can exceed that bound by at most the vector error.
+=smooth37 [DEFINED] J=-\log(dP/d\nu),\qquad S=J\ \text{or}\ D :: The two right references are $\nu$ and $Q$.
+> \|aW\|_2^2\le e^L\|aP^{1/2}\|_2^2 :: Apply domination to $a^*a$.
+> W=P^{1/2}v,\qquad\|v\|\le e^{L/2} :: The bounded map $aP^{1/2}\mapsto aW$ on a dense domain commutes with left multiplication, so acts on the right.
+> P^{1/2}v\eta^{1/2}=W\eta^{1/2} :: Write $\eta=\nu$ or $Q$ for the right reference.
+> [CITED] e^{S/2}W=v\eta^{1/2} :: Apply the relative half power to $v\eta^{1/2}$ by the preceding identity and invert on full supports.[^4]
+> \|e^{S/2}W\|_2\le e^{L/2} :: Use $\|\eta^{1/2}\|_2=1$.
+> \|\mathbf1_{\{S\ge u\}}W\|_2\le e^{-u/2}\|e^{S/2}W\|_2 :: Bound the exponential below on the high spectral subspace.
+> \Pr_M(S\ge u)^{1/2}\le\epsilon+e^{(L-u)/2} :: Project $M-W$ and $W$ on the high spectral subspace.
+Squaring this estimate leaves a constant error term, so integrating it to infinity would give no finite entropy bound. We switch to the endpoint estimate where its exponential tail reaches the squared error. Put $B_\epsilon=\log F_e+4\log(1/\epsilon)$ for $0<\epsilon<1$.
+=tailint37 \Pr_M(J\ge u)\le F_e^{1/2}e^{-u/2} :: Use the negative quarter power in @branch37 with $e=1$ and Markov's inequality.
+> \int_{B_\epsilon}^\infty F_e^{1/2}e^{-u/2}du=2\epsilon^2 :: Insert the threshold.
+> \Pr_M(J\ge u)\le2\epsilon^2+2e^{L-u} :: Square @smooth37 using twice the sum of squares.
+> \int_L^{B_\epsilon}\Pr_M(J\ge u)du\le2\epsilon^2 B_\epsilon+2 :: For $L\le B_\epsilon$, extend the exponential integral to infinity.
+> I_N=\langle J\rangle_M\le\int_0^\infty\Pr_M(J\ge u)du :: Discard the negative part and use the tail integral of a nonnegative variable.
+> I_N\le L+2\epsilon^2B_\epsilon+2+2\epsilon^2 :: Bound the initial integral by $L$. If $L>B_\epsilon$, start the endpoint bound at $L$ and omit the middle integral.
+> I_N\le L_\epsilon+2+2\epsilon^2(B_\epsilon+1) :: Take the infimum over admissible $L$.
+The infimum is finite at each positive tolerance. Faithfulness makes the right orbit of $P^{1/2}$ dense. Choose $W_0=P^{1/2}v$ for bounded $v$ so that its distance from $M$ is less than $\epsilon/2$.
+=normalize37 |1-\|W_0\|_2|\le\|W_0-M\|_2 :: The vacuum has norm one.
+> \left\|\frac{W_0}{\|W_0\|_2}-M\right\|_2\le |1-\|W_0\|_2|+\|W_0-M\|_2<\epsilon :: Insert $W_0$ and use the triangle inequality.
+> W_0W_0^*=P^{1/2}vv^*P^{1/2}\le\|v\|^2P :: Bound the middle positive operator.
+> \frac{W_0W_0^*}{\|W_0\|_2^2}\le\frac{\|v\|^2}{\|W_0\|_2^2}P :: Divide by the nonzero squared norm.
+To see how large the infimum must be, use the stress measurement $D$. In A3701 each stress mode is the sum of the corresponding seed modes on the tensor vacuum sector. This sector contains the vacuum, and the symmetric sum preserves the invariant subspace. The restriction to the diagonal stress words preserves spectral functions by the argument in Chapter 15, since the modes and their adjoints preserve the diagonal space at finite levels and those levels form a core. Here the seed is the actual Ising representation of charge $1/2$. We use none of the auxiliary module construction for charges between one and two. Thus the vacuum law of $D$ is a sum of $N$ independent seed readings, even though the full state has twisted sectors. The tie gives a symmetric law by exchanging the two arc pairs. Write $\sigma^2=4\log2/3$ for the single-seed variance from Section 15.1.
+We need a fixed block length $m$ for which the sum $S_m$ of $m$ independent readings reaches four with probability at least a quarter. The stress estimate for the positive part in Chapter 34 suffices. Let $C_*>0$ bound twice its error for $m\ge4$.
+=stressblock37 \mathbb E|S_m|=2\mathbb E(S_m)_+ :: The two signs have equal positive-part means since the summands are independent and symmetric.
+> \ge2G(m/2)-C_*=\sigma\sqrt{2m/\pi}-C_* :: Use the lower estimate on the positive part in Sections 34.3 and 34.4 at charge $m/2\ge2$ and the definition of $G$ after @arcgain.
+> \mathbb E|S_m|\le4+\mathbb E(|S_m|\mathbf1_{\{|S_m|\ge4\}}) :: Bound the part below the threshold by four.
+> \le4+\sigma\sqrt m\,\Pr(|S_m|\ge4)^{1/2} :: Apply Cauchy–Schwarz and add the variances.
+> \sigma\sqrt m\,\Pr(|S_m|\ge4)^{1/2}\ge\sigma\sqrt{2m/\pi}-C_*-4 :: Combine the lower and upper bounds and subtract four.
+> \Pr(|S_m|\ge4)^{1/2}\ge\sqrt{2/\pi}-\frac{4+C_*}{\sigma\sqrt m} :: Divide by the positive scale of the sum.
+> \liminf_{m\to\infty}\Pr(|S_m|\ge4)^{1/2}\ge\sqrt{2/\pi} :: The correction tends to zero since $\sigma>0$ is fixed.
+> \liminf_{m\to\infty}\Pr(|S_m|\ge4)\ge2/\pi :: Square the nonnegative lower limit.
+> \Pr(|S_m|\ge4)=2\Pr(S_m\ge4) :: The disjoint tails at four and minus four have equal mass by reflection of the sum.
+> \liminf_{m\to\infty}\Pr(S_m\ge4)\ge1/\pi>1/4 :: Divide by two and use $\pi<4$.
+Fix one such $m$. For $\epsilon_N\le e^{-kN}$ with fixed $k>0$, demand that each of $j$ disjoint blocks succeeds and the remaining sum is nonnegative.
+The probability of this event can be exponentially small while still exceeding the squared tolerance. In @smooth37 the exponential involving $L$ then has to supply at least half of the square root of that probability.
+=blocktail37 [DEFINED] \delta=\min(1/(2m),k/(2\log4)),\qquad j=\lfloor\delta N\rfloor :: Leave at least half the copies unused by the blocks.
+> \Pr_M(D\ge4j)\ge4^{-j}/2 :: Multiply independent probabilities and use the symmetric remaining sum, which is nonnegative with probability at least one half even if there is mass at zero.
+> j\log4/2\le kN/4 :: Insert the second upper bound on $\delta$.
+> \epsilon_N 4^{j/2}\le e^{-3kN/4}\to0 :: Multiply the tolerance bound by $4^{j/2}$ and use the preceding inequality.
+> \epsilon_N\le 4^{-j/2}/(2\sqrt2) :: Since $j\log4/2\le kN/4$, this holds for all sufficiently large $N$.
+> e^{(L-4j)/2}\ge4^{-j/2}/(2\sqrt2) :: Subtract the allowed distance in @smooth37.
+> (L-4j)/2\ge-(j/2)\log4-\log(2\sqrt2) :: Take logarithms for any admissible $L$.
+> L\ge(4-\log4)j-\log8 :: Double the inequality and add $4j$, using $(2\sqrt2)^2=8$.
+> L_{\epsilon_N}\ge(4-\log4)j-\log8 :: Take the infimum over these $L$.
+> \liminf_N L_{\epsilon_N}/c\ge2(4-\log4)\delta>0 :: Divide by $N/2$ and take the limit.
+This excludes a sublinear estimate from the smooth cost at these tolerances. The coefficient can be too small to exclude a particular smaller linear ceiling.
+### Removing the vacuum species from the trace
+For a final calculation on the thermal sum alone, delete every configuration containing a length-one vacuum. A species with arbitrary occupation contributes a geometric series. Deleting it therefore removes just one of the two poles found in Chapter 36.
+=delete37 \sum_{N\ge0}t^N e^{-\pi N/12}Z_N(1)=\frac{R(t)}{(1-t)^2} :: Use the double pole of Section 36.1 under A3701, with $R$ analytic beyond the unit disk and $R(1)=R_*>0$.
+> (1-t)\frac{R(t)}{(1-t)^2}=\frac{R(t)}{1-t} :: Cancel the occupation series of the deleted species.
+> [t^N]\frac{R(t)}{1-t}=\sum_{n=0}^N R_n :: Write $R_n$ for the coefficients after this rescaling and multiply by the geometric series.
+> |R_n|\le M r^{-n} :: Choose a circle of radius $r>1$ in the disk of analyticity. Apply Cauchy's estimate with $M$ the maximum modulus on it.
+> \left|\sum_{n=0}^N R_n-R_*\right|\le M\frac{r^{-N}}{r-1} :: Sum the omitted tail starting at $N+1$.
+> [t^N]\frac{R(t)}{1-t}=R_*+O(e^{-\eta N}) :: Set $\eta=\log r>0$.
+> F_{\rm remaining}=e^{ac}(R_*+O(e^{-\eta N})) :: Restore the heat shift and the normalization in @square37.
+!LEDGER|R079|The complementary branch retains a linear logarithmic moment, the sharp pinching has infinite relative entropy, and exponential smoothing retains a positive linear cost. Even formal deletion leaves the long-cycle contribution in @delete37. These estimates have yet to give a ceiling below $(a-2d)c$. The positive coefficient in @blocktail37 can be smaller.
+The obstruction is now specific to the method. A detector comparing one arc with the transported vacuum cannot establish the growth rate of ordinary information by any of these estimates.
+## exercises | Exercises
+### 1. Strength of a two-outcome change
+Keep the two probability bounds in @redprob37 and @blueprob37. Find an open interval of $b$ for which the proof gives the same gain as @arcgain.
+### 2. A fourfold preference
+Take the unbiased commuting bit of @halfbit37 and change the two weights to one and four. Evaluate the changed probabilities and the remaining half-normalization after subtraction.
+### 3. A soft error on the charge scale
+If $\epsilon_N=\exp(-\sqrt N)$, explain precisely which step of @blocktail37 fails to imply a positive coefficient of $c$.
+## solutions | Worked solutions
+<details><summary>1. Strength of a two-outcome change</summary>
+=choices37 b-\gamma^2/64<0 :: Require the extra term in the eighth norm bound to decay.
+> 4b>\gamma^2/160 :: Require the red term in the inverse fourth power to decay faster than the other bound.
+> \gamma^2/640<b<\gamma^2/64 :: Intersect the two open intervals.
+</details>
+<details><summary>2. A fourfold preference</summary>
+=bit37 Z=(1+4^8)/2 :: Average the eighth power.
+> \tau=(1,65536)/65537 :: Normalize the weights in @commute37.
+> \tfrac12(\log Z-D_{\rm rel}(\omega\Vert\tau))=2\log4 :: Use @commute37 and average the two logarithms.
+</details>
+<details><summary>3. A soft error on the charge scale</summary>
+=soft37 -\log(\epsilon_N)/N=1/\sqrt N :: Form the admissible rate $k$.
+> j\le\sqrt N/(2\log4) :: Insert this rate in @blocktail37.
+> j/c\longrightarrow0 :: Divide by $N/2$. The lower estimate loses its extensive part.
+</details>

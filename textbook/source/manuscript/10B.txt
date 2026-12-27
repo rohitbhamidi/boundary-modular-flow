@@ -1,0 +1,322 @@
+# The vacuum in a region
+Alice has one spin of a pair. The two spins have matching labels, with amplitudes one half for two zeros and the square root of three divided by two for two ones. Can an operation on her spin leave the second spin pointing up with certainty? Selecting the first label zero does so, if zero means up and she keeps only the trials that pass the selection. In three quarters of the trials she must discard the pair. The probability for the selected trials therefore gives no reason to assign certainty to the second spin in the original ensemble.
+A detector confined to a small region of a field theory starts with no spin labels for the rest of space. Even so, the vacuum and the operations in that region can give vectors arbitrarily close to any prescribed unit vector under the hypotheses of this chapter. How can such a conclusion follow from a restriction on the energies of the field? A useful first question about the two spins is which vectors, if any, are perpendicular to every output.
+## 10.2 | What the vacuum determines
+### Preparing a state inside a diamond
+Write $\ket{ij}=\ket i\otimes\ket j$ for the spins and $e_{jk}=\ket j\bra k$ for one matrix unit. For the moment the preparation $\Omega_p$ has matching labels with probabilities $p$ and $1-p$, for $0\le p\le1$. Alice selects an input label $k$ on her spin and replaces it by $j$. The untouched label on the second spin records which selection she made.
+=tbspin [DEFINED] \Omega_p=\sqrt p\,\ket{00}+\sqrt{1-p}\,\ket{11} :: orthogonal records
+> (e_{j0}\otimes\mathbf1)\Omega_p=\sqrt p\,\ket{j0}+\sqrt{1-p}\,\ket j\langle0|1\rangle\otimes\ket1 :: apply the first matrix unit
+> =\sqrt p\,\ket{j0} :: orthogonality
+> (e_{j1}\otimes\mathbf1)\Omega_p=\sqrt p\,\ket j\langle1|0\rangle\otimes\ket0+\sqrt{1-p}\,\ket{j1} :: select the other label
+> =\sqrt{1-p}\,\ket{j1} :: orthogonality
+When $0<p<1$ the four outputs for $j=0,1$ point along distinct basis vectors and none is zero, so a vector perpendicular to all four has all four coordinates zero. Linear combinations of the four operations give arbitrary combinations of the four directions. This is cyclicity for the first spin algebra. At $p=1/4$ the two lengths are $1/2$ and $\sqrt3/2$, each twice. They can also be checked without writing out the outputs. The reduced state on the first spin has diagonal entries $1/4$ and $3/4$ from @partial, so the projection on label zero gives a probability of one quarter, the square of the first length.
+The factor needed to normalize the two outputs with second label zero grows when the first label is seldom seen. The operation producing a unit vector in one of these directions has a coefficient $1/\sqrt p$, equal to two in the opening example and unbounded as $p$ decreases to zero. At zero those two outputs vanish, leaving a space of dimension two. Even in this small system the ability to span the space provides no uniform lower bound for a successful selection.
+In the cylinder net of A1004 let $\Omega$ be the vacuum and $O$ a proper diamond. Cyclicity for its algebra $\mathcal A(O)$ means that the norm closure of the outputs $a\Omega$ is the whole Hilbert space $\mathcal H$ of A907 and A908. The outputs form a linear subspace because the operations form an algebra as in A1002. If the closure were proper, subtracting the projection of an outside vector onto that closure by @nearest through @ninevary would leave a nonzero vector $\eta$ perpendicular to all outputs. Such a vector would impose exact zeros on transition amplitudes. Moving one operation a little while keeping it inside the diamond would give an entire interval of zeros. The first step is to see why a positive generator lets those zeros persist even for large motions.
+### Positive energies and a segment of zeros
+Take the clock sign in A926, with time and frequency in reciprocal units. A frequency $\lambda$ contributes the phase $e^{\mathrm i t\lambda}$. Adding an imaginary part to the time changes the magnitude of that phase. The sign of the frequency determines on which side of the real axis all contributions can be controlled at once.
+!INPUT|A1020|
+!Result|Vanishing by reflection at positive energy|Under A1020, let $u,v$ be Hilbert vectors such that $\langle u,e^{\mathrm i tH}v\rangle$ vanishes on a nonempty open real segment. Its continuation is holomorphic in the open upper half-plane and continuous on the closed upper half-plane. It vanishes there, including on the entire real axis. One motion at a time can therefore be extended beyond the original interval of zeros.
+Let $\mathrm i$ denote the imaginary unit and $z=t+\mathrm i y$ with $y\ge0$. The spectral calculus of @funcdom assigns a function to each reading $\lambda$ of $H$. Here the function is bounded even when the set of possible readings is unbounded.
+=tbphase [DEFINED] f_z(\lambda)=e^{\mathrm i z\lambda} :: complex time
+> =e^{\mathrm i t\lambda-y\lambda} :: square the imaginary unit
+> |f_z(\lambda)|=e^{-y\lambda} :: the real time factor has modulus one
+> \le1 :: A1020 and nonnegative height
+> [DEFINED] F(z)=\langle u,f_z(H)v\rangle :: the measured matrix element
+> |F(z)|\le\|u\|\,\|f_z(H)v\| :: @hilbertcs
+> \le\|u\|\,\|v\| :: @funcdom and multiplier bound
+Thus the amplitude has the same bound at every height. Continuity up to height zero needs a limit through the spectral integral. The input $v$ gives a finite measure $\mu_v$ of total mass $\|v\|^2$ in @nbrealmeasure. For any sequence $z_n$ tending to $z$ in the closed half-plane, each individual frequency gives a convergent sequence.
+=tbcontinuity |f_{z_n}(\lambda)-f_z(\lambda)|\le |f_{z_n}(\lambda)|+|f_z(\lambda)| :: triangle inequality
+> \le2 :: @tbphase
+> \|(f_{z_n}(H)-f_z(H))v\|^2=\int_{[0,\infty)}|f_{z_n}(\lambda)-f_z(\lambda)|^2\,d\mu_v(\lambda) :: @funcdom
+> \longrightarrow0 :: @ninedom with constant bound four
+> |F(z_n)-F(z)|\le\|u\|\,\|(f_{z_n}(H)-f_z(H))v\| :: @hilbertcs
+> \longrightarrow0 :: norm convergence
+These limits apply even if either vector has no finite mean energy. Differentiation looks more demanding because it brings down a factor of the frequency. At a point of positive height $y$, put $\delta=y/2$. A complex increment $h$ with $0<|h|<\delta$ leaves the entire segment from $z$ to $z+h$ above height $\delta$. The decay along this segment bounds the difference quotient itself.
+=tbdiff \operatorname{Im}(z+sh)=y+s\operatorname{Im}h :: $0\le s\le1$
+> \ge y-|h| :: bound the imaginary part
+> >\delta :: size of h
+> \frac{f_{z+h}(\lambda)-f_z(\lambda)}h=\int_0^1 \mathrm i\lambda f_{z+sh}(\lambda)\,ds :: integrate the derivative along the segment
+> \left|\frac{f_{z+h}(\lambda)-f_z(\lambda)}h\right|\le\int_0^1\lambda |f_{z+sh}(\lambda)|\,ds :: triangle inequality
+> \le\lambda e^{-\delta\lambda} :: @tbphase and the height bound
+The multiplier on the right starts at zero and decays to zero. Its maximum gives a bound independent of both the frequency and the choice of a sufficiently small increment.
+=tbmaximum \frac{d}{d\lambda}\big(\lambda e^{-\delta\lambda}\big)=e^{-\delta\lambda}-\delta\lambda e^{-\delta\lambda} :: product rule
+> =e^{-\delta\lambda}(1-\delta\lambda) :: factor the exponential
+> \lambda e^{-\delta\lambda}\le \delta^{-1}e^{-\delta/\delta} :: derivative changes from positive to negative at $1/\delta$
+> =1/(e\delta) :: simplify the exponent
+The complex derivative of one frequency has this same bound because it is the limit of the corresponding difference quotients. Their difference from the derivative is bounded by twice this number. Write $q_h$ for the quotient in @tbdiff and $g_z(\lambda)=\mathrm i\lambda f_z(\lambda)$ for its limit.
+=tbderivative \|(q_h(H)-g_z(H))v\|^2=\int|q_h(\lambda)-g_z(\lambda)|^2\,d\mu_v(\lambda) :: @funcdom
+> \longrightarrow0 :: @ninedom along each sequence tending to zero, bound $4/(e\delta)^2$
+> \frac{F(z+h)-F(z)}h=\langle u,q_h(H)v\rangle :: linearity in the second slot by A907
+> \longrightarrow\langle u,g_z(H)v\rangle :: @hilbertcs and the norm limit
+The limit is independent of the complex direction, giving holomorphy above the real axis. On the segment in the hypothesis the values are zero and hence real. Continuity supplies the boundary condition of A507. The reflection argument completed after @fivereflect extends the function to an open neighborhood of an interior point of that segment. The zeros now accumulate inside the extended domain, so @fiveidentity gives zero on the connected upper half-plane. Continuity then forces zero at every real time. No differentiation on the real axis was needed.
+For a clock with frequencies zero and two take $H=\operatorname{diag}(0,2)$ and $u=v=(1,1)/\sqrt2$. At $z=\mathrm i\log2$ the two multipliers are one and $1/4$. Their mean is $5/8$. On the real axis the mean at $t=\pi/2$ is $(1-1)/2=0$ and at zero it is one. A single zero on the boundary cannot serve in place of the open segment.
+### From rotations to motions of a diamond
+The clock argument concerns one time variable. Moving a diamond to one of a different size involves changes of its endpoints and ordinary rotations preserve size. A rotation about a different center on the disk need not preserve the length of an arc on the rim. Writing both motions in the screen coordinate of @fivescreen shows exactly how a change of scale arises.
+!INPUT|A1021|
+!Result|Rotation, dilation, rotation|For a real two by two Möbius matrix $G$ of determinant one in A1021 there are two rotation matrices and a positive diagonal matrix $\operatorname{diag}(d,d^{-1})$ whose product in this order, rotation then diagonal then rotation, is $G$. The diagonal acts by $r\mapsto d^2r$. Ordinary rotations and conjugated half-turns therefore generate the motions, with full rotations supplying the changes of lift. This reduces transport of each light coordinate to clocks of the kind just considered.
+An angle change $\alpha$ on the rim acts on the pair $(\sin(\theta/2),\cos(\theta/2))$ by a real rotation through a half angle, the sine component first. Write $c=\cos(\alpha/2)$ and $s=\sin(\alpha/2)$. The ratio of the two new components gives the new coordinate.
+=tbrotate \sin((\theta+\alpha)/2)=c\sin(\theta/2)+s\cos(\theta/2) :: sine addition
+> \cos((\theta+\alpha)/2)=-s\sin(\theta/2)+c\cos(\theta/2) :: cosine addition
+> \tan((\theta+\alpha)/2)=\frac{c\sin(\theta/2)+s\cos(\theta/2)}{-s\sin(\theta/2)+c\cos(\theta/2)} :: divide the two entries
+> =\frac{cr+s}{-sr+c} :: divide both by the old cosine, A1021
+> [DEFINED] R_\alpha=\begin{pmatrix}c&s\\-s&c\end{pmatrix} :: matrix of the fractional map
+> R_\pi(r)=-1/r :: put $c=0$ and $s=1$
+A zero denominator represents infinity. The component pair remains valid there even when division does not. A half-turn interchanges zero and infinity. Centering that half-turn by the coordinate change $D_p(r)=pr$ for $p>0$ requires undoing the change before the turn and restoring it afterward.
+=tbturn (D_p R_\pi D_p^{-1})(r)=D_p R_\pi(r/p) :: inverse dilation
+> =D_p(-p/r) :: @tbrotate
+> =-p^2/r :: dilation
+> (D_p R_\pi D_p^{-1}R_\pi)(r)=-p^2/(-1/r) :: first apply the ordinary half-turn
+> =p^2 r :: divide the fractions
+For example, the initial mark three goes to minus one third and then to twelve for $p=2$. Every positive scale arises by choosing its positive square root as $p$. The coordinate change used for conjugation is itself a Möbius map, available by covariance below. Its own generator need never have a lower bound, since the variable clock in a conjugated rotation is the rotation.
+Why do two rotations and a scaling suffice for all determinant-one matrices? A real matrix $G$ carries the standard orthonormal frame to two vectors that need not be perpendicular. Their inner products form the matrix $G^{\mathsf T}G$, with $\mathsf T$ denoting transpose. Choosing the original frame along the eigenvectors of this symmetric matrix will remove the off-diagonal inner product.
+=tbgram x^{\mathsf T}G^{\mathsf T}Gx=(Gx)^{\mathsf T}Gx :: transpose of a product
+> =\|Gx\|^2 :: Euclidean norm
+> >0\quad(x\ne0) :: determinant one implies invertibility
+> \det(G^{\mathsf T}G)=\det(G^{\mathsf T})\det G :: determinant product
+> =(\det G)^2 :: transpose preserves determinant
+> =1 :: hypothesis
+Both eigenvalues are positive and their product is one, so they can be written $d^2,d^{-2}$ with $d>0$. Choose an orthogonal matrix $V$ of eigenvectors in this order with determinant one, reversing one eigenvector if necessary. In the repeated case either oriented orthonormal frame works. Write $D=\operatorname{diag}(d,d^{-1})$. The columns of $GV$ are now perpendicular with lengths given by $D$. Dividing out those lengths gives a second frame.
+=tbframe V^{\mathsf T}G^{\mathsf T}GV=D^2 :: real symmetric diagonalization
+> [DEFINED] W=GVD^{-1} :: rescale the columns
+> W^{\mathsf T}W=D^{-1}V^{\mathsf T}G^{\mathsf T}GVD^{-1} :: reverse the product, diagonal transpose unchanged
+> =D^{-1}D^2D^{-1} :: diagonalization
+> =\mathbf1 :: cancel the diagonal factors
+> \det W=(\det G)(\det V)(\det D)^{-1} :: determinant product
+> =1 :: each determinant is one
+> WD=GV :: restore column lengths
+> WDV^{\mathsf T}=G :: orthogonality of V
+An oriented orthonormal frame in two dimensions is determined by its first unit vector, since the perpendicular unit vector of positive orientation is unique. Writing the first as $(c,-s)$ gives the second $(s,c)$, hence the form in @tbrotate. This applies to $W$ and to $V^{\mathsf T}$. The middle matrix sends $r$ to $dr/d^{-1}=d^2r$, exactly the change in @tbturn. For example, with $d=2$ and both outer matrices $R_\pi$ the product is $\operatorname{diag}(-1/2,-2)$. Its action divides a mark by four. A mark three goes to minus one third, minus four thirds, then three quarters, as direct division by four also gives.
+The endpoints of one proper arc can now be placed on those of another while preserving the intervening arc. Rotate the omitted screen point into the complementary gap of each arc so the two endpoints are finite and increasing in their respective coordinates. Given endpoints $a<b$ and $a'<b'$, translation and positive rescaling take the first pair to the second. The determinant of a fractional matrix can be adjusted without moving a mark by multiplying all its entries by the same nonzero scalar.
+=tbendpoints [DEFINED] q=(b'-a')/(b-a) :: ratio of the positive lengths on the screens
+> [DEFINED] F(r)=a'+q(r-a) :: match the left endpoint
+> F(b)=a'+(b'-a') :: cancel the first length
+> =b' :: right endpoint
+> [DEFINED] G_0=\begin{pmatrix}q&a'-qa\\0&1\end{pmatrix} :: fractional matrix of F
+> \det G_0=q :: upper triangular
+> \det(q^{-1/2}G_0)=q^{-1}\det G_0 :: both rows rescaled
+> =1 :: substitute
+Undoing the target screen rotation places the arc at the desired marks. The ratio in @tbrotate forgets a whole turn because both components reverse sign. On the lifted coordinate the choices of angle above a fixed mark differ by integer multiples of $2\pi$. Adding the requisite full turns fixes the lift of the left endpoint, and the right endpoint is then determined by the ordered arc of length less than a full turn. Applying the construction independently to the two light intervals carries a proper diamond to any prescribed proper diamond.
+### Keeping the first moves inside the laboratory
+The cylinder assumptions of Chapter 10A now connect the motions to the vacuum. A1007 supplies the two commuting lifted actions, each continuous on vectors as in A927, with conjugation moving an algebra to the algebra of the moved diamond. A1008 gives nonnegative rotation generators in both directions, with the clock sign of A926. A1009 fixes the unit vacuum under these actions and makes it cyclic for the algebra generated by all diamonds. The latter condition does not by itself say that a single detector can generate a dense set. A1004 puts the operations in a smaller diamond inside the algebra of each containing one. A1005 requires operations in spacelike separated diamonds to commute.
+The following argument uses the room available inside an observation for small motions. Separation of the vacuum also requires room for a second observation outside. These two geometric demands are distinct.
+!INPUT|A1022|
+!Result|Local cyclicity|For the cylinder net with isotony A1004, locality A1005, continuous commuting lifted Möbius covariance A1007, nonnegative rotation generators A1008 and the invariant globally cyclic vacuum of A1009, the vacuum is cyclic and separating for each proper diamond with a spacelike opposite diamond and for either pair of opposite arcs as in A1022. This local vacuum cyclicity is the Reeh–Schlieder property here. It supplies dense test vectors, with no uniform bound on preparing operations or their success probabilities. [^1]
+Separating means that an operation in the algebra giving the zero vector on the vacuum is itself zero. First consider cyclicity for a diamond $O$. On flat spacetime Fewster and Rejzner use a restriction on the translation spectrum and weak additivity, which lets translates of a local algebra generate the global one. [^1] Here the independent changes of the two endpoint pairs in @tbendpoints provide the transport, and the positivity used for continuation is that of the rotations.
+In particular, if $H$ generates one rotation and $U$ implements a fixed change of coordinates, the generator in the new frame has domain $U\operatorname{Dom}H$. Its spectral representation is the old one with the basis changed by $U$, so it is self-adjoint and its phase group is the conjugated group. The sign of its energy can be checked on every vector $x$ of this domain.
+=tbconjugate \langle x,UHU^*x\rangle=\langle U^*x,HU^*x\rangle :: move the unitary
+> \ge0 :: $U^*x\in\operatorname{Dom}H$ and A1008
+> e^{\mathrm i t(UHU^*)}=Ue^{\mathrm i tH}U^* :: spectral calculus in the changed basis
+Thus every moving factor in @tbframe and @tbturn has the clock required by @tbphase. A negative rotation angle uses a negative real time on the same clock. If the generator has a strictly positive spectral value, reversing its sign would introduce a negative one.
+A finite product of local operations may involve a different diamond for each factor. Start all of them in a single diamond $K$ whose closure fits inside $O$. In each light coordinate choose a strictly shorter open interval with both endpoints inside the interval for $O$, as allowed by A1022. Write $a_1,\ldots,a_m\in\mathcal A(K)$. Each $U_j(t_j)=e^{\mathrm i t_j H_j}$ is a rotation or a fixed conjugate of one, acting in either light coordinate. Inserting the identity of A1002 for some $a_j$ permits several motions in succession. Parentheses will help keep track of which motion acts on each operation.
+=vacword [DEFINED] F_m(t_1,\ldots,t_m)=\langle\eta,U_1(t_1)a_1 U_2(t_2)a_2\cdots U_m(t_m)a_m\Omega\rangle :: overlap with a proposed missing direction
+> [DEFINED] W_0=\mathbf1 :: initial position
+> [DEFINED] W_j=W_{j-1}U_j(t_j) :: cumulative motions
+> W_{j-1}^*W_j=W_{j-1}^*W_{j-1}U_j(t_j) :: insert recursion
+> =U_j(t_j) :: unitarity
+Every increment is a motion between the two consecutive cumulative positions. After two steps the first operation has moved by the first motion, while the second has moved by both. In the next lines $U_j$ abbreviates $U_j(t_j)$.
+=tbtwo (W_1a_1W_1^*)(W_2a_2W_2^*)\Omega=W_1a_1(W_1^*W_2)a_2W_2^*\Omega :: associate adjacent motions
+> =W_1a_1U_2a_2W_2^*\Omega :: @vacword
+> =U_1a_1U_2a_2W_2^*\Omega :: first cumulative motion
+> =U_1a_1U_2a_2\Omega :: A1009
+The same cancellation takes place at each meeting point of a longer product. Define $B_j=W_j a_j W_j^*$ and multiply factors in increasing index order from left to right. Retaining the final adjoint until the vacuum is inserted makes the induction work for arbitrary inputs.
+=tbwordstep B_1=U_1a_1W_1^* :: first factor
+> B_1\cdots B_j B_{j+1}=(U_1a_1\cdots U_ja_j W_j^*) B_{j+1} :: induction hypothesis
+> =U_1a_1\cdots U_ja_j(W_j^*W_{j+1})a_{j+1}W_{j+1}^* :: insert the next factor
+> =U_1a_1\cdots U_ja_jU_{j+1}a_{j+1}W_{j+1}^* :: @vacword
+> B_1\cdots B_m\Omega=U_1a_1\cdots U_ma_m W_m^*\Omega :: apply the identity at the last index
+> =U_1a_1\cdots U_ma_m\Omega :: A1009
+The cumulative positions therefore determine the algebra of each factor. At zero parameters all the endpoints of $K$ lie strictly between the corresponding endpoints of $O$. Each of the finitely many moved endpoints depends continuously on the parameters in a neighborhood of zero by the fractional actions in A1007. Use a lifted angular coordinate there so a screen pole is harmless. For each endpoint there is a positive parameter radius keeping it within half its original distance from the nearer boundary. The least of the finitely many radii is positive. Thus for all $|t_j|<\epsilon$ with sufficiently small $\epsilon>0$ every moved diamond stays in $O$. Denote the geometric motion implemented by $W_j$ by $w_j$.
+=tbsmall B_j\in\mathcal A(w_j K) :: covariance A1007
+> \mathcal A(w_j K)\subseteq\mathcal A(O) :: inclusion A1004
+> B_1\cdots B_m\in\mathcal A(O) :: multiplication A1002
+> F_m(t_1,\ldots,t_m)=\langle\eta,B_1\cdots B_m\Omega\rangle :: @tbwordstep
+> =0 :: proposed perpendicularity to $\mathcal A(O)\Omega$
+The overlap vanishes in a real box about zero. Outside that box an individual operation may have left the original diamond. The continuation argument only needs a segment of zeros, so it is enough to vary a single parameter at a time. Keep the others real and fixed. The product to the left of the moving unitary is a bounded operator $L_j$, and that to its right acts on the vacuum to give one fixed vector $v_j$.
+=tbwordslot [DEFINED] L_j=U_1a_1\cdots U_{j-1}a_{j-1} :: use the identity if $j=1$
+> [DEFINED] v_j=a_jU_{j+1}a_{j+1}\cdots U_m a_m\Omega :: use $a_m\Omega$ if $j=m$
+> F_m(t_1,\ldots,t_m)=\langle\eta,L_jU_j(t_j)v_j\rangle :: group the fixed factors
+> =\langle L_j^*\eta,U_j(t_j)v_j\rangle :: move the left factor
+> =\langle L_j^*\eta,e^{\mathrm i t_j H_j}v_j\rangle :: moving clock
+For $j=1$ all remaining times are held in the original small intervals. The overlap vanishes on the first interval by @tbsmall, and @tbderivative and reflection extend that vanishing to every real first time. Now fix any such first time. The second time still has its full original interval of zeros whenever the later times stay small. Since both vectors in @tbwordslot remain fixed as the second time varies, the same continuation gives zero for all real second times. At step $j$ the first $j-1$ parameters are arbitrary real numbers and the last $m-j$ remain small. The result of step $j-1$ supplies the interval in the remaining slot, and @tbconjugate supplies A1020 there. After the last slot the overlap is zero for every real tuple. No joint continuation in several variables has been assumed.
+### From one diamond to every product
+Choose target diamonds $O_1,\ldots,O_n$ and one operation $b_i\in\mathcal A(O_i)$ for each of them. The endpoint construction gives a motion sending $K$ to each $O_i$. Let $V_i$ denote its implementing unitary, with $V_0=\mathbf1$. Consecutive targets may have unrelated positions. The change needed between them is the relative motion $V_{i-1}^*V_i$, and the input operation for each target is obtained by moving it back to $K$.
+=tbprescribe [DEFINED] a'_i=V_i^* b_i V_i :: move the target operation back
+> a'_i\in\mathcal A(K) :: inverse covariance A1007
+> V_i a'_i V_i^*=V_i V_i^*b_i V_i V_i^* :: insert definition
+> =b_i :: unitarity
+> V_{i-1}(V_{i-1}^* V_i)=V_i :: same cancellation for the cumulative motion
+Each relative motion is a finite product of the clocks in @tbframe and @tbturn, including the full turns needed for its lift. Insert identity operations after all but the last clock of that product, and $a'_i$ after the last one. An identity motion may be written as a rotation at time zero. In @tbwordstep every inserted identity stays the identity under conjugation, and the other factors become precisely the $b_i$ by @tbprescribe. The continuation therefore gives zero overlap against every finite product $b_1\cdots b_n\Omega$.
+Finite linear combinations of such products, including the identity, form a unital star algebra $\mathcal B$, since taking the adjoint reverses a product and each single algebra contains its adjoints. Its strong closure is the generated von Neumann algebra by the bicommutant theorem after @taorbittarget. If $b$ belongs to that closure, a net $b_\alpha$ in $\mathcal B$ approaches it on the particular input $\Omega$. Testing the error against $\eta$ gives
+=tbdense |\langle\eta,b\Omega\rangle|=|\langle\eta,(b-b_\alpha)\Omega\rangle| :: zero on finite combinations
+> \le\|\eta\|\,\|(b-b_\alpha)\Omega\| :: @hilbertcs
+> \longrightarrow0 :: strong convergence on the vacuum
+The overlap on the left is independent of the index, so it is zero. Global cyclicity A1009 gives outputs from that generated algebra arbitrarily close to $\eta$. Continuity of the pairing now gives $\langle\eta,\eta\rangle=0$, hence $\eta=0$ by A907. This rules out every missing direction for $O$.
+For a region $R$ containing a diamond, inclusion of its algebra by A1004 already gives cyclicity. Let $O'$ be a spacelike separated diamond as in A1022. Its vacuum outputs have just been shown dense. If $R$ consists of two arcs, operations of $O'$ commute with both generating algebras by A1005 and hence with their generated algebra because the commutant is weakly closed by @tacommclosed. For $a\in\mathcal A(R)$ such that $a\Omega=0$ and $b\in\mathcal A(O')$, commutation forces the same zero on each of those dense outputs.
+=tbseparate a(b\Omega)=b(a\Omega) :: locality A1005
+> =0 :: hypothesis on a
+> \|ax\|=\|a(x-b\Omega)\| :: subtract the zero output
+> \le\|a\|\,\|x-b\Omega\| :: @ndunit
+Taking $b\Omega$ arbitrarily close to any fixed $x$ makes the right side arbitrarily small, so $a=0$. This proves separation and applies to both pairs of opposite arcs when each side contains a diamond. Commutation and a single spacelike diamond sufficed. Equality between the full commutant and the algebra of the complement was never used.
+The spin example illustrates the difference between this conclusion and a bound on preparation. At $p=1/4$, a matrix $a$ giving zero on $\Omega_p$ must give zero on each of the two first-spin basis vectors, since the two second-spin records are orthogonal and both amplitudes are nonzero. At $p=0$ the projection onto the first-spin zero label kills the pair although the projection itself is nonzero. Cyclicity and separation can thus both be lost at the endpoint in @tbspin.
+### Two separated detectors
+When Alice and her colleague compare spin records, they can estimate the frequency of a joint event as well as the two frequencies considered separately. The joint frequency comes from a product of commuting projections on the actual pair. Describing the experiment with two independent sets of coordinates uses a tensor product of the projections. Is there an identification that respects all such products, including limits of observables? The question concerns the algebras. The state joining them can retain correlations.
+Call the two algebras $\mathcal M$ and $\mathcal N$. We first let them act on separate Hilbert spaces $\mathcal H_1$ and $\mathcal H_2$, even when that means making two copies of the same space. On the Hilbert tensor product of A964 constructed before @ndtensorbasis, a simple tensor $a\otimes b$ acts by $a$ on the first input and $b$ on the second. It is bounded by @ndtensoract. The algebraic tensor product $\mathcal M\odot\mathcal N$ consists of finite sums of such operators, and the spatial tensor product $\mathcal M\bar\otimes\mathcal N$ is its weak operator closure. The tensor rules in A964 ensure closure of the finite sums under products and adjoints. By the bicommutant theorem after @taorbittarget their weak closure is a von Neumann algebra.
+When both algebras act on one physical space, write $\mathcal M\vee\mathcal N$ for the von Neumann algebra they generate. If the detectors are spacelike separated, A1005 permits exchanging a member of one algebra with a member of the other. For $a,c\in\mathcal M$ and $b,d\in\mathcal N$, compare the tensor rules with physical multiplication.
+=tbproducts (a\otimes b)(c\otimes d)=ac\otimes bd :: factorwise action A964
+> (ab)(cd)=a(bc)d :: associativity
+> =a(cb)d :: commutation
+> =(ac)(bd) :: group the two detector operations
+> (a\otimes b)^*=a^*\otimes b^* :: product inner product A964
+> (ab)^*=b^*a^* :: reverse the physical product
+> =a^*b^* :: commutation of the adjoints
+The order of the operations agrees in both descriptions. These identities allow multiplication on formal sums. They have yet to establish equality of zero relations, preservation of limits, or a way back from physical operations to spatial ones. For the limit requirement recall that a bounded increasing family of positive operations has a least upper bound as in A1012 and @tasupremum.
+!Definition|Split identification|A normal star isomorphism with normal inverse from the spatial tensor product onto $\mathcal M\vee\mathcal N$, sending $a\otimes b$ to $ab$, is the split identification. Normality of positive maps means preservation of bounded increasing suprema. In fact an order isomorphism preserves least upper bounds in both directions by their defining inequalities.
+Longo uses the map in the reverse direction in the definition of a split pair. [^2] Here the direction from separate coordinates to physical operations lets the measured vacuum correlations test the proposed identification. The assumption on those correlations will enter after a check on the center of the spatial algebra.
+### The center on separate copies
+A central operator belongs to an algebra and commutes with every member of it. The identity and all its scalar multiples do this. A nonscalar central projection on one side would also give such a projection on the pair by tensoring with the identity. For the single diamonds in A1006 this is excluded by the factor hypothesis. The argument for the center uses only the corresponding algebraic property.
+!INPUT|A1023|
+!Result|A product of factors is a factor|If $\mathcal M,\mathcal N$ are the von Neumann factors of A1023 and the spatial tensor product is formed on separate spaces as in A964, then $\mathcal M\bar\otimes\mathcal N$ is a factor. This will let a representation determined by one state distinguish every operator in the spatial algebra.
+For a finite pair the operation $T$ has blocks indexed by the second input and output labels, as in @localblocks. A matrix element in one factor plays the role of a block without choosing a basis. Fix two vectors $u,v$ in the second space. Inserting $v$ and testing against $u$ in that space leaves the first input and output free. The resulting operator $T_{uv}$ on the first space is called a slice. Write $J_v y=y\otimes v$ for the insertion.
+=tbinsert \|J_v y\|=\|y\|\,\|v\| :: @ndtensorbasis and nonnegative roots
+> \|J_v\|\le\|v\| :: supremum over the unit ball
+> [DEFINED] T_{uv}=J_u^*T J_v :: matrix element in the second factor
+> \|T_{uv}\|\le\|J_u^*\|\,\|T\|\,\|J_v\| :: bounded operator product
+> \le\|u\|\,\|T\|\,\|v\| :: adjoint norm equality and insertion bounds
+> \langle x,T_{uv}y\rangle=\langle J_u x,TJ_v y\rangle :: adjoint identity
+> =\langle x\otimes u,T(y\otimes v)\rangle :: insert the second vectors
+This is a bounded operator with an ordinary matrix test on the joint system for each of its own tests. If the joint operation is just a tensor, its slice should be the first operation times the scalar reading of the second.
+=tbslice \langle x,(a\otimes b)_{uv}y\rangle=\langle x\otimes u,ay\otimes bv\rangle :: @tbinsert and A964
+> =\langle x,ay\rangle\langle u,bv\rangle :: product inner product
+> =\langle x,\langle u,bv\rangle ay\rangle :: linearity in the second slot A907
+> (a\otimes b)_{uv}=\langle u,bv\rangle a :: equality for all x and y
+For a finite sum the slices therefore belong to $\mathcal M$ by linearity. If a net of such sums converges weakly to $T$, then @tbinsert gives weak convergence of the slices to $T_{uv}$ because every test there uses fixed vectors. The algebra $\mathcal M$ is weakly closed, so all slices of every spatial operator belong to it.
+Let $T$ now be central in the spatial product. Commutation with $a\otimes\mathbf1$ for every $a\in\mathcal M$ permits the action of $a$ to pass from the input to the output of a slice.
+=tbslicecomm \langle x,T_{uv}ay\rangle=\langle x\otimes u,T(ay\otimes v)\rangle :: @tbinsert
+> =\langle x\otimes u,T(a\otimes\mathbf1)(y\otimes v)\rangle :: product action A964
+> =\langle x\otimes u,(a\otimes\mathbf1)T(y\otimes v)\rangle :: centrality
+> =\langle a^*x\otimes u,T(y\otimes v)\rangle :: adjoint of the first action
+> =\langle a^*x,T_{uv}y\rangle :: @tbinsert
+> =\langle x,aT_{uv}y\rangle :: adjoint identity
+> T_{uv}a=aT_{uv} :: all first-space tests agree
+> T_{uv}=\lambda_{uv}\mathbf1 :: center of the first factor, A1023
+There is only a scalar left for each choice of $u,v$. All of these scalars can be read using the same unit vector $w$ of the first space. Put $I_w v=w\otimes v$. This insertion preserves lengths by @ndtensorbasis. Its compression $b=I_w^*T I_w$ belongs to the second algebra, as can be seen already on the tensors used for approximation.
+=tbsecond \langle u,I_w^*(a\otimes d)I_w v\rangle=\langle w\otimes u,aw\otimes dv\rangle :: adjoint and product action
+> =\langle w,aw\rangle\langle u,dv\rangle :: product inner product
+> I_w^*(a\otimes d)I_w=\langle w,aw\rangle d :: all second-space tests agree
+> \langle u,bv\rangle=\langle w\otimes u,T(w\otimes v)\rangle :: definition of b and adjoint
+> =\langle w,T_{uv}w\rangle :: @tbinsert
+> =\lambda_{uv}\langle w,w\rangle :: @tbslicecomm
+> =\lambda_{uv} :: unit vector
+Each compressed finite sum belongs to $\mathcal N$ by the first calculation, and its pairings converge to those of $b$ by weak convergence on the two product vectors in the second calculation. Weak closure thus gives $b\in\mathcal N$. It remains to check whether the entries of this one operator account for all the information in $T$.
+=tbrecover \langle x\otimes u,T(y\otimes v)\rangle=\langle x,T_{uv}y\rangle :: @tbinsert
+> =\lambda_{uv}\langle x,y\rangle :: @tbslicecomm
+> =\langle u,bv\rangle\langle x,y\rangle :: @tbsecond
+> =\langle x\otimes u,(\mathbf1\otimes b)(y\otimes v)\rangle :: A964
+> T=\mathbf1\otimes b :: equality of bounded pairings on dense product sums
+Pairings agree on finite sums by linearity and conjugate linearity, and taking limits in one slot at a time is legitimate by boundedness. Now $T$ commutes with every $\mathbf1\otimes d$ for $d\in\mathcal N$. Testing this last equality on the inserted vectors extracts a commutation test on the second space.
+=tbcentral (\mathbf1\otimes b)(\mathbf1\otimes d)=(\mathbf1\otimes d)(\mathbf1\otimes b) :: centrality and @tbrecover
+> \mathbf1\otimes bd=\mathbf1\otimes db :: product rule A964
+> I_w^*(\mathbf1\otimes bd)I_w=I_w^*(\mathbf1\otimes db)I_w :: compress both sides
+> bd=db :: @tbsecond with identity and unit w
+> b=\lambda\mathbf1 :: center of the second factor, A1023
+> T=\lambda\mathbf1 :: @tbrecover
+The spatial algebra has only scalars in its center. For two spins the assertion can be checked by counting independent entries. Commuting with each one-spin label projection first kills every matrix element between records differing on that spin, so only four diagonal entries remain. Commutation with the flip of the first spin pairs the two entries at each second label. The flip of the second spin then forces the two remaining values to agree, leaving one independent value. If both observers had only diagonal operations the four label projections would themselves be central. The factor assumption distinguishes these detector models even when they report the same probabilities on a particular pair.
+### What is required of the joint state
+Return to the physical Hilbert space $\mathcal H$ of the vacuum, now assumed separable as in A1014. The two detector algebras are commuting factors on it. The separate spaces for the spatial tensor product are two copies of $\mathcal H$. They need not be the spaces of two subsystems of a factorization of the physical space. For example, if the physical space of two spins has dimension four, the tensor product of two copies of it has dimension sixteen. The first algebra on one copy and the second algebra on the other still test only two spin labels.
+Measuring products gives numbers $\langle\Omega,ab\Omega\rangle$ on the physical space. The spatial algebra also contains weak limits of finite sums of tensors. The following condition concerns the existence of a state on that entire algebra agreeing with the observations. Its normality is the continuity requirement for increasing tests in A1015. It is separate from commutation.
+!INPUT|A1024|
+!Result|The split criterion|In the separable cylinder vacuum setting of A1004–A1009 and A1014, let $\mathcal M,\mathcal N$ be commuting detector factors as in A1023. Assume A1024, namely that the products have dense linear span on the vacuum and that their vacuum correlations extend to a normal state on the spatial tensor product. Then multiplication extends to a normal star isomorphism from $\mathcal M\bar\otimes\mathcal N$ onto $\mathcal M\vee\mathcal N$ with normal inverse. This allows the same tests to be described on separate copies and on the physical space. It leaves the existence of the normal extension to be checked.
+If one detector contains a diamond as above then the product orbit contains its vacuum outputs, by taking the other operation equal to the identity. Local cyclicity gives the required density in that case. This observation supplies no normal extension of the correlations. Write $\omega$ for the state assumed to exist in A1024, with positivity and unit normalization as in A1011. It can have correlations between the two detectors, so a product of the two individual means would generally give different tests.
+The representation of a state in @gnsrep replaces operations by vectors, using the state to compute their inner products. Let $\mathcal S=\mathcal M\bar\otimes\mathcal N$ and $\mathcal D=\mathcal M\odot\mathcal N$. Write $[X]$ for the class of $X\in\mathcal S$ in the Hilbert space $\mathcal H_\omega$ of the Gelfand–Naimark–Segal construction, abbreviated GNS. In this representation $\pi_\omega(X)[Y]=[XY]$. The representative of the given state is the cyclic unit vector $[\mathbf1]$. Even when some nonzero operations give the zero vector on this input, they need not vanish on other inputs.
+The tensor product of the two separable spaces is separable. The products of vectors of two countable orthonormal bases form a countable orthonormal basis by the argument surrounding @ndtensorbasis. Since @tbcentral proves that $\mathcal S$ is a factor, the hypotheses for the factor representation of A1016 are satisfied. By @tafaithrep the representation is faithful, meaning that only the zero operator acts as zero on every input. By @taimageclosed its image is weakly closed, and the argument from @tapairlimit through the paragraph after @tavdensepair gives continuity for weak operator limits on bounded sets. These conclusions belong to the action on all vectors. The task now is to compare its vectors with physical outputs.
+Consider two finite sums $X=\sum_i a_i\otimes b_i$ and $Y=\sum_j c_j\otimes d_j$ with $a_i,c_j\in\mathcal M$ and $b_i,d_j\in\mathcal N$. Denote the candidate physical vector for the displayed expression of $X$ by $\xi_X=\sum_i a_i b_i\Omega$ and define $\xi_Y$ from the second expression. At this stage the expression, including every term of the chosen sum, goes into the prescription. A norm comparison will settle whether another expression gives the same vector.
+=tbpairing \langle[X],[Y]\rangle=\omega(X^*Y) :: GNS inner product in @taquotient
+> =\sum_{i,j}\omega((a_i\otimes b_i)^*(c_j\otimes d_j)) :: expand the finite sums
+> =\sum_{i,j}\omega((a_i^*\otimes b_i^*)(c_j\otimes d_j)) :: tensor adjoint
+> =\sum_{i,j}\omega(a_i^*c_j\otimes b_i^*d_j) :: @tbproducts
+> =\sum_{i,j}\langle\Omega,a_i^* c_j b_i^* d_j\Omega\rangle :: assumed correlations A1024
+> =\sum_{i,j}\langle\Omega,a_i^* b_i^* c_j d_j\Omega\rangle :: commute $c_j$ past $b_i^*$
+> =\sum_{i,j}\langle\Omega,b_i^* a_i^* c_j d_j\Omega\rangle :: commute the two adjoints
+> =\sum_{i,j}\langle a_i b_i\Omega,c_j d_j\Omega\rangle :: adjoint of the physical product
+> =\langle\xi_X,\xi_Y\rangle :: sum in both slots
+Thus the inner products of the candidate outputs are fixed by the state on the spatial algebra. Two expressions giving the same GNS class differ by a sum with zero class, whose physical vector has squared length zero by @tbpairing. This also covers two expressions of the same tensor. Hence the assignment $V_0[X]=\xi_X$ is well defined, linear by addition and rescaling of finite sums, and preserves lengths.
+### Passing from finite sums to the spatial algebra
+The GNS space is defined using the whole weak closure. A weak limit of operators alone need not give a norm limit of their vectors, as the shifts in @tacounter illustrate. The bounded approximation in Chapter 10A controls the squares of the errors that occur in the norm. For any $X\in\mathcal S$, put $C=\max(1,\|X\|)$. Apply A1003 and @taoffdiag to the contraction $X/C$ in the weak closure of the unital star algebra $\mathcal D$. There are contractions $d_\alpha\in\mathcal D$ converging strongly, with their adjoints, to $X/C$. The rescaled error on the separate copies is
+=tberror [DEFINED] X_\alpha=C d_\alpha :: rescale the approximant
+> \|X_\alpha\|\le C :: contraction bound
+> [DEFINED] E_\alpha=X_\alpha-X :: difference on the original tensor product
+> \|E_\alpha\|\le\|X_\alpha\|+\|X\| :: triangle inequality
+> \le2C :: both terms at most C
+> \|E_\alpha z\|=C\|(d_\alpha-X/C)z\| :: factor the scale
+> \longrightarrow0 :: strong convergence on fixed input z
+The differences are small on each fixed input and uniformly bounded on all unit inputs. This makes their positive squares converge weakly with a common norm bound. Write $y,z$ for arbitrary vectors on the separate copies.
+=tbsquare \|E_\alpha^* E_\alpha\|\le\|E_\alpha\|^2 :: product bound and adjoint norm equality
+> \le4C^2 :: @tberror
+> \langle y,E_\alpha^* E_\alpha z\rangle=\langle E_\alpha y,E_\alpha z\rangle :: adjoint
+> \longrightarrow0 :: both vectors tend to zero by @tberror
+> \|[X_\alpha]-[X]\|^2=\|[E_\alpha]\|^2 :: linearity of the class map
+> =\omega(E_\alpha^* E_\alpha) :: GNS norm
+> \longrightarrow0 :: apply @tanormalstrong to $E_\alpha/(2C)$
+Every class of an element of $\mathcal S$ is consequently a norm limit of classes from $\mathcal D$. Those full classes are dense by the definition of the GNS completion. Thus the finite classes are dense as well. A vector of the completion can be approximated successively to within $1/n$ by finite classes, since density gives this approximation at each positive tolerance.
+An isometry sends a Cauchy sequence to a Cauchy sequence with the same pairwise distances. Completeness A908 therefore allows $V_0$ to extend by limits to an isometry $V$ on $\mathcal H_\omega$. Two sequences converging to the same input give the same output since the distance between corresponding terms tends to zero. Linearity passes to the limit. The range is closed because every convergent sequence of outputs has Cauchy inputs with a limit in $\mathcal H_\omega$. It contains the span of the physical products on $\Omega$, which is dense by A1024. It is therefore all of $\mathcal H$, making $V$ unitary.
+### Recovering the physical action
+The unitary just obtained identifies vectors. For operations the required check is whether applying an elementary tensor before this change of space gives the same output as the corresponding physical product afterward. Finite classes are now enough to decide equality of the bounded operations.
+=tbintertwine V\pi_\omega(a\otimes b)[c\otimes d]=V[(a\otimes b)(c\otimes d)] :: GNS action @gnsrep
+> =V[ac\otimes bd] :: product rule @tbproducts
+> =acbd\Omega :: definition of the isometry on a finite class
+> =abcd\Omega :: commutation
+> =abV[c\otimes d] :: definition of V
+> V\pi_\omega(a\otimes b)=abV :: bounded actions agree on a dense span
+> V\pi_\omega(a\otimes b)V^*=ab :: compose with the inverse unitary
+The physical product thus represents the elementary tensor. Define $\Phi(X)=V\pi_\omega(X)V^*$ on $\mathcal S$. This map is injective by faithfulness and unitarity. It is linear, and taking the adjoint reverses both occurrences of $V$ and takes the adjoint of the represented operation. Consecutive operations on the physical space leave a consecutive $V^*V$ between the represented operations.
+=tbstar \Phi(X)^*=V\pi_\omega(X)^*V^* :: adjoint of the product
+> =V\pi_\omega(X^*)V^* :: GNS star law
+> =\Phi(X^*) :: definition
+> \Phi(X)\Phi(Y)=V\pi_\omega(X)V^*V\pi_\omega(Y)V^* :: insert both definitions
+> =V\pi_\omega(X)\pi_\omega(Y)V^* :: unitarity
+> =V\pi_\omega(XY)V^* :: representation product law
+> =\Phi(XY) :: definition
+The image of $\Phi$ is weakly closed since the represented image is weakly closed and unitary changes of coordinates merely change the fixed vectors in each matrix test. Taking either factor to be the identity in @tbintertwine shows that the image contains both $\mathcal M$ and $\mathcal N$. It therefore contains $\mathcal M\vee\mathcal N$. The reverse inclusion requires that no additional operations have appeared from the spatial closure. For each $X$ the bounded approximants $X_\alpha$ of @tberror converge strongly and hence weakly to $X$. Test on physical vectors $u,v$.
+=tbimage \langle u,\Phi(X_\alpha)v\rangle=\langle V^*u,\pi_\omega(X_\alpha)V^*v\rangle :: move the unitary
+> \longrightarrow\langle V^*u,\pi_\omega(X)V^*v\rangle :: bounded weak continuity proved after @tavdensepair using @tapairlimit
+> =\langle u,\Phi(X)v\rangle :: return to the physical space
+Each $\Phi(X_\alpha)$ is a finite sum of physical products by @tbintertwine. The joint physical algebra is weakly closed and therefore contains the limit $\Phi(X)$. Both inclusions hold, so $\Phi$ is a bijective star homomorphism onto the joint algebra.
+It remains to check increasing limits. A positive operator in either algebra has a positive square root in that algebra by the continuous calculus after @taresolvent. Applying a star homomorphism to the product of this root with its adjoint again gives a positive operator. Since the inverse of a bijective star homomorphism obeys both laws in @tbstar as well, positivity is preserved in both directions. Applying this observation to a difference shows that order is preserved in both directions.
+Suppose a bounded increasing family $X_i$ of positive operators has supremum $X$. By A1012 and @tasupremum such a supremum exists in the algebra. If $Y$ is any upper bound on the images, order in the original space tests whether $\Phi(X)$ lies below it.
+=tborder X_i\le X :: supremum is an upper bound
+> \Phi(X_i)\le\Phi(X) :: order preservation
+> \Phi(X_i)\le Y\quad\text{for every }i :: chosen upper bound
+> X_i\le\Phi^{-1}(Y)\quad\text{for every }i :: order preservation of the inverse
+> X\le\Phi^{-1}(Y) :: least upper bound
+> \Phi(X)\le Y :: order preservation
+Thus the image of the supremum is itself the least upper bound of the images. For a bounded increasing family on the physical side, its preimage is bounded above by the preimage of its supremum. Every upper bound on the preimages maps to an upper bound on the family and therefore lies above that preimage after applying the inverse. This proves normality in both directions, as required for the split identification.
+Under this identification a normal test on the spatial algebra remains normal on the physical algebra, since increasing limits pass first through the inverse and then through the test. For instance, let $x,y$ be unit vectors on the two copies. The vector functional for $x\otimes y$ is normal by A1013 and the strong convergence proved just before @tavincop and used in @tasupremum. Applied to physical products it measures the two detectors independently.
+=tbproducttest \langle x\otimes y,\Phi^{-1}(ab)(x\otimes y)\rangle=\langle x\otimes y,(a\otimes b)(x\otimes y)\rangle :: @tbintertwine
+> =\langle x\otimes y,ax\otimes by\rangle :: product action A964
+> =\langle x,ax\rangle\langle y,by\rangle :: product inner product
+In the initial pair at $p=1/4$ each observer records zero on one quarter of the trials. Independently prepared copies with these same single-spin probabilities would give two zeros on $1/16$ of the trials by @tbproducttest. The joint state of @tbspin gives two zeros on $1/4$ of the trials. The difference of $3/16$ is a correlation in the preparation. It does not contradict the split identification.
+For the normal extension in this example, place two copies of the spin pair in the state with amplitudes $1/2$ for $\ket{00}\otimes\ket{00}$ and $\sqrt3/2$ for $\ket{10}\otimes\ket{01}$. The two detectors act on the first spin of the first copy and the second spin of the second copy. Both unused labels are zero in each term. The exercise checks that this vector state, normal by A1013 and @tasupremum, gives the required means. The product orbit is dense already by @tbspin. The finite check leaves the normal extension required in A1024 for a field theory unproved. The Appendix to Chapter 10B gives the calculations for the spin and clock examples.
+## exercises | Exercises
+### 1. Two copies of the pair
+Compare the mean of $e_{ij}\otimes e_{kl}$ on $\Omega_{1/4}$ in @tbspin with the mean of $(e_{ij}\otimes\mathbf1)\otimes(\mathbf1\otimes e_{kl})$ on the vector just described. Check all sixteen choices of $i,j,k,l$ in $\{0,1\}$. Which means are nonzero?
+## solutions | Worked solutions
+<details><summary>1. Two copies of the pair</summary>
+Each matrix unit selects its input label and then replaces that label. For both selections to succeed on the pair, the input labels must match. For the output to overlap the original vector, the replacement labels must match as well. Write $c_0=1/2$ and $c_1=\sqrt3/2$ for the two real amplitudes and $\psi=\Omega_{1/4}$.
+=tbexercise (e_{ij}\otimes e_{kl})\psi=\sum_{r=0}^1c_r(e_{ij}\otimes e_{kl})\ket{rr} :: expand @tbspin
+> =\sum_{r=0}^1c_r\delta_{jr}\delta_{lr}\ket{ik} :: apply the matrix units
+> =c_j\delta_{lj}\ket{ik} :: select the term with input j
+> \langle\psi,(e_{ij}\otimes e_{kl})\psi\rangle=c_j\delta_{lj}\sum_{s=0}^1c_s\langle ss|ik\rangle :: expand the first vector
+> =c_j\delta_{lj}\sum_{s=0}^1c_s\delta_{si}\delta_{sk} :: orthonormal labels
+> =c_jc_i\delta_{lj}\delta_{ik} :: select the term with output i
+On the two copies the middle labels are never touched. Denote the four-spin vector by $\chi$ and the operation by $D=(e_{ij}\otimes\mathbf1)\otimes(\mathbf1\otimes e_{kl})$. The middle labels contribute two copies of the inner product $\langle0|0\rangle$, each equal to one.
+=tbcopies D\chi=\sum_{r=0}^1c_r D(\ket{r0}\otimes\ket{0r}) :: expand the vector
+> =\sum_{r=0}^1c_r\delta_{jr}\delta_{lr}\ket{i0}\otimes\ket{0k} :: act on the outer spins
+> =c_j\delta_{lj}\ket{i0}\otimes\ket{0k} :: select input j
+> \langle\chi,D\chi\rangle=c_j\delta_{lj}\sum_{s=0}^1c_s\langle s0|i0\rangle\langle0s|0k\rangle :: expand the first vector in the product basis
+> =c_j\delta_{lj}\sum_{s=0}^1c_s\delta_{si}\delta_{sk} :: orthonormal labels
+> =c_jc_i\delta_{lj}\delta_{ik} :: select output i
+Both tests therefore vanish on the twelve products with different matrix units. For the four matching products put the output label $i$ on the rows and the input label $j$ on the columns, each in the order zero, one.
+=tbexmeans (c_i c_j)_{i,j=0,1}=\begin{pmatrix}(1/2)^2&(1/2)(\sqrt3/2)\\(\sqrt3/2)(1/2)&(\sqrt3/2)^2\end{pmatrix} :: insert the amplitudes
+> =\tfrac14\begin{pmatrix}1&\sqrt3\\\sqrt3&3\end{pmatrix} :: multiply
+The two diagonal tests give one quarter and three quarters, and each simultaneous flip gives the square root of three divided by four. Since the matrix units span all the spin operations, the means agree on arbitrary products by linearity.
+</details>

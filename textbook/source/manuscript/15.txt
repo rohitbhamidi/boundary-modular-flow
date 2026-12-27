@@ -1,0 +1,1242 @@
+# Fluctuations of the stress
+Two detectors occupy opposite arcs $A,C$ of a circle. The other two arcs are the gaps $B,D_{\rm arc}$. Let $P$ be the product of the separate vacuum states on $A,C$, and $Q$ the corresponding product on $B,D_{\rm arc}$. The spatial log ratio is $D=-\log\partial(P\mid Q)$ as in Chapter 12. Its calibrated mean is $m=(c/3)\log[x/(1-x)]$ by @calibrated, where $c$ is the chiral charge and $x$ the chord ratio of @chordx. The sharp prediction @rtsharp for the mutual information is $m_+=\max(m,0)$. Its corner at $x=1/2$ marks the exchange of the observed pair with the pair of gaps. There the mean is zero, yet a detector retaining only the positive part of each reading can respond.
+The mean positive part of the spatial log ratio $D$ in @calibrated supplies the first term in the approximation to the mutual information of two intervals. This chapter computes its input variance $\sigma^2$ and shows that replacing $D$ by a normal reading with the same mean $m$ and variance changes the mean positive part by a bounded number of nats. The bound is uniform in the chiral charge $c$ and the cross ratio $x$. The entropy residual $E$ of Chapter 14 remains in $I(A{:}C)=\langle\log(1+e^D)\rangle+E$.
+Arrange the four tips of two detectors at quarter turns. The pairs of arcs then exchange roles under a rotation and the mean reading is zero. A detector that records only the amount above zero can still give a substantial average. For example, write $u_+=\max(u,0)$ and let a pointer $U$ give either $-2$ or $2$ nats with equal probability.
+=fifteensign \mathbb E U=(-2)/2+2/2 :: two equally likely outcomes
+> =0 :: cancel
+> \mathbb E U_+=0/2+2/2 :: retain only the positive amount
+> =1\ \text{nat} :: average
+> \mathbb E U^2=4/2+4/2 :: square each reading
+> =4\ \text{nat}^2 :: add
+The positive part averages one nat. A pointer held fixed at zero gives the same mean reading, but its positive part always vanishes. Here even the second moment distinguishes the two devices. We will need more than the second moment to establish the normal approximation.
+## 15.1 | The variance
+### The vacuum excitations on one ray
+The mean in Chapter 12 cannot give the scale of the positive readings. To find that scale we compute the variance. The probability assigned to a set of readings $H$ of a self-adjoint operator $B$ in a unit vector $v$ is the squared length of the projected vector $\mathbf1_H(B)v$, by §9.2. This defines its spectral law $\mu_v^B$. A measurement of the spatial log ratio here means a sample from that law in the vacuum. We do not assume separate laboratory devices can implement that measurement.
+!INPUT|A1501|
+We use the hypotheses A1402, A1201 and A1202 for the two separated arcs. The interval motion used in @calibrated follows from @intervalmotion10d under the stated interval inputs. The separate heat trace conditions remain in force. Thus in particular A601–A605 give the two commuting stress algebras, positive rotation energies, vacuum vector $\Omega$ and equal charges $c>0$. The alternating real velocity profile $f$ is @altvelocity, with coefficients $b_n=b_n(f)$ in @smearstress. The four successive angles are $\theta_i$ and the right minus left jumps of its second derivative are $J_i$ as in @altjumps. In these conventions $b_n=(2\pi)^{-1}\int_0^{2\pi}f(\theta)e^{\mathrm i n\theta}\,d\theta$. Write $\mathsf G_f$ for the single-ray generator in @oneraygen and $G_f$ for the closed two-ray sum with the reflected second profile in @tworaygen.
+!Result|The variance as a sum over modes|With A1501 one chiral flow generator $\mathsf G_f=2\pi\mathsf T(f)$ has vacuum mean zero and variance $c\kappa_2$ as in @varmodes. The jump sums vanish for the three low modes @lowjumps. The squared amplitudes of the remaining modes tell us how strongly the detector responds at each excitation level.
+For a spectral law write $\langle B^k\rangle=\int u^k\,d\mu_v^B(u)$ for the moment of order $k$ when absolutely integrable. Suppose the second moment exists. Then the first exists since $|u|\le 1+u^2$. Write $\mu=\langle B\rangle$ for the mean. The variance averages squared deviations from that mean.
+=varlaw [DEFINED] \operatorname{Var}B=\int(u-\mu)^2\,d\mu_v^B(u) :: deviation in the state v
+> =\int (u^2-2\mu u+\mu^2)\,d\mu_v^B(u) :: expand
+> =\langle B^2\rangle-2\mu\langle B\rangle+\mu^2 :: integrate a constant against unit mass
+> =\langle B^2\rangle-2\mu^2+\mu^2 :: insert mean
+> =\langle B^2\rangle-\mu^2 :: collect
+> \langle B^2\rangle=\|Bv\|^2 :: @funcdom for the first power
+> \langle B^4\rangle=\|B^2v\|^2 :: @funcdom for the second power when finite
+For the variance we need only the vector after one application. For the fourth moment we need it after two applications. Neither instruction asks us to apply an operator to a vector outside its domain.
+The vacuum belongs to the core of the smeared stress by §12.1. Every surviving term creates a definite rotation energy. Resolving $\mathsf G_f\Omega$ by energy therefore adds squared lengths without cross terms. Their sum will be a variance. Only after division by a nonzero total squared length would they give energy probabilities in the normalized excited vector. Our detector instead samples the generator in the vacuum. Write $z_n=L_{-n}\Omega$.
+=fifteenlevels z_n=0\quad(n\le1) :: A603 at $n=0$, A604 as applied after @chsixglobal at $n=1$, @chsixlevel and nonnegative energy in A603 at $n<0$
+> L_0z_n=[L_0,L_{-n}]\Omega+L_{-n}L_0\Omega :: commute
+> =[L_0,L_{-n}]\Omega :: zero vacuum energy
+> =nz_n :: @vir
+> n\langle z_j,z_n\rangle=\langle z_j,L_0z_n\rangle :: energy n
+> =\langle L_0z_j,z_n\rangle :: symmetric generator
+> =j\langle z_j,z_n\rangle :: real energy j
+> (n-j)\langle z_j,z_n\rangle=0 :: subtract
+> \langle z_j,z_n\rangle=0\quad(j\ne n) :: divide
+The excited levels are orthogonal. The same energy comparison with the vacuum at energy zero makes the mean of the smeared stress vanish. Even if the velocity has constant or first harmonics, none creates an excitation from the vacuum.
+=fifteenone \mathsf G_f\Omega=2\pi\sum_{n\in\mathbb Z}b_nz_n :: @oneraygen and @weightedstress
+> =2\pi\sum_{n\ge2}b_nz_n :: @fifteenlevels
+> \langle\mathsf G_f\rangle=2\pi\sum_{n\ge2}b_n\langle\Omega,z_n\rangle :: norm convergence
+> =0 :: positive levels
+> \operatorname{Var}\mathsf G_f=\|\mathsf G_f\Omega\|^2 :: @varlaw
+> =(2\pi)^2\sum_{n\ge2}|b_n|^2\|z_n\|^2 :: Pythagoras on partial sums and limit
+> =(2\pi)^2\sum_{n\ge2}|b_n|^2\frac{c}{12}(n^3-n) :: @vacmode
+To express the variance using only the four detector tips define the source $S_n^{\rm jump}=\sum_iJ_i e^{\mathrm i n\theta_i}$. Its relation to the Fourier coefficients in @altmodeaction holds at every integer, even when the coefficient cannot be recovered by division.
+=lowjumps S_0^{\rm jump}=2\pi\mathrm i(0^3-0)b_0 :: @altmodeaction
+> =0 :: subtract
+> S_1^{\rm jump}=2\pi\mathrm i(1^3-1)b_1 :: @altmodeaction
+> =0 :: subtract
+> S_{-1}^{\rm jump}=2\pi\mathrm i((-1)^3+1)b_{-1} :: @altmodeaction
+> =0 :: add
+The cubic factor forces these three jump sums to vanish. Symmetry may force additional zeros. At levels two and above the cubic factor is positive, so we can take the squared modulus of the relation and divide.
+=varmodes |S_n^{\rm jump}|^2=(2\pi)^2(n^3-n)^2|b_n|^2 :: squared modulus in @altmodeaction
+> (2\pi)^2(n^3-n)|b_n|^2=\frac{|S_n^{\rm jump}|^2}{n^3-n} :: divide for $n\ge2$
+> \operatorname{Var}\mathsf G_f=\frac c{12}\sum_{n\ge2}\frac{|S_n^{\rm jump}|^2}{n^3-n} :: substitute in @fifteenone
+> [DEFINED] \kappa_2=\frac1{12}\sum_{n\ge2}\frac{|\sum_i J_i e^{\mathrm i n\theta_i}|^2}{n(n^2-1)} :: variance coefficient
+> \operatorname{Var}\mathsf G_f=c\kappa_2 :: factor denominator
+The squared source is bounded by the square of the sum of the four jump magnitudes. Since $n^3-n\ge3n^3/4$ by @altdecay, this series converges for any fixed four distinct tips. The modular factor of two pi has canceled. The second ray contributes an equal amount because reflection conjugates $b_n$ by @tworaygen and reality of $f$.
+The two contributions can be added before we know whether the detector readings are independent. Let $z_+$ and $z_-$ be the first and second chiral generators acting on $\Omega$, respectively. Their excited levels are $(n,0)$ and $(0,n)$ for $n\ge2$. These have different first energies and the sums converge in norm.
+=fifteenboth \langle z_+,z_-\rangle=0 :: @fifteenlevels applied to the first energy
+> (D-m\mathbf1)\Omega=G_f\Omega :: @flowconstant
+> =z_++z_- :: @tworaygen with zero means
+> \operatorname{Var}D=\|z_++z_-\|^2 :: @varlaw for the centered reading
+> =\|z_+\|^2+2\operatorname{Re}\langle z_+,z_-\rangle+\|z_-\|^2 :: expand
+> =\|z_+\|^2+\|z_-\|^2 :: orthogonality
+> =2c\kappa_2 :: @varmodes on each ray
+Thus the gap variance is twice the single-ray variance. The constant offset of the spatial log ratio has disappeared from the answer. To evaluate the remaining infinite sum we will express each pair of tips by the distance between them.
+### From an angle to a logarithm
+!Result|The logarithmic kernel|For real $u$, with continuous value zero at multiples of $2\pi$, the identity @jumpkernel holds. For the jumps in A1501 its use in @varmodes gives @varpairs. Six measured chord lengths can therefore replace a sum over all excitation levels.
+For example two opposite points on a unit circle have distance two. The factor $1-\cos u$ then equals two and the logarithmic kernel $(1-\cos u)\log|2\sin(u/2)|$ is $2\log 2$. At coincident points the logarithm by itself diverges. To make an expansion valid at every angular separation use a radial regulator $0<r<1$. Figure 15.1 shows the two distances that enter before and after taking the radial limit.
+%jumpchords15
+Let $z=r e^{\mathrm i u}$. The series for the reciprocal of $1-z$ is uniformly convergent on the segment from zero to $z$, since its terms are bounded by successive powers of $r$. Use the logarithm branch with value zero at one, possible because $1-z$ has positive real part.
+=logradial \frac{1}{1-z}=\sum_{k\ge0}z^k :: geometric series
+> -\log(1-z)=\sum_{k\ge0}\frac{z^{k+1}}{k+1} :: integrate from zero
+> -\log(1-z)=\sum_{n\ge1}\frac{z^n}{n} :: put $n=k+1$
+> \log(1-z)=-\sum_{n\ge1}\frac{z^n}{n} :: negate
+> \log|1-z|=-\sum_{n\ge1}\frac{\operatorname{Re}(z^n)}{n} :: take real parts
+> \log|1-r e^{\mathrm i u}|=-\sum_{n\ge1}\frac{r^n}{n}\cos(nu) :: polar form
+The radial logarithm has absolutely summable coefficients for fixed radius below one. Multiplication by one minus the cosine will make the sum manageable even as the radius tends to one. Its effect is to mix neighboring harmonics. Denote the new constant coefficient by $a_0(r)$ and the coefficient of $\cos(nu)$ by $a_n(r)$ for $n\ge1$.
+=fifteenshift (1-\cos u)\log|1-r e^{\mathrm i u}|=-\sum_{k\ge1}\frac{r^k}k\cos(ku)+\sum_{k\ge1}\frac{r^k}k\cos u\cos(ku) :: distribute the factor over @logradial
+> 2\cos u\cos(ku)=\cos((k+1)u)+\cos((k-1)u) :: cosine addition
+> a_0(r)=r/2 :: only the downward shift of $k=1$
+> a_1(r)=-r+r^2/4 :: unshifted one and downward shift of two
+> a_n(r)=-r^n/n+\frac{r^{n-1}}{2(n-1)}+\frac{r^{n+1}}{2(n+1)}\quad(n\ge2) :: both neighbors contribute
+The constant and first cosine converge to one half and negative three quarters. At higher harmonics, first isolate the coefficient we would get if both shifted powers of the radius were replaced by the central one.
+=fifteenmain -\frac1n+\frac1{2(n-1)}+\frac1{2(n+1)}=-\frac1n+\frac{2n}{2(n^2-1)} :: common denominator for neighbors
+> =-\frac1n+\frac{n}{n^2-1} :: cancel two
+> =\frac{-(n^2-1)+n^2}{n(n^2-1)} :: common denominator
+> =\frac1{n(n^2-1)} :: subtract squares
+The resulting inverse cubic is summable. To remove the radial regulator it remains to bound the total error from replacing the neighboring powers. Define the difference $e_n(r)$ by the first line.
+=radialcoeff [DEFINED] e_n(r)=a_n(r)-\frac{r^n}{n(n^2-1)} :: subtract main term
+> =\frac{r^{n-1}-r^n}{2(n-1)}+\frac{r^{n+1}-r^n}{2(n+1)} :: @fifteenshift and @fifteenmain
+> =\frac{(1-r)r^{n-1}}{2}\left(\frac1{n-1}-\frac r{n+1}\right) :: factor
+> \ge0 :: $1/(n-1)>r/(n+1)$
+> e_n(r)\le\frac{(1-r)r^{n-1}}{2(n-1)} :: drop the subtracted term
+> \sum_{n\ge2} e_n(r)\le\frac{1-r}{2}\sum_{k\ge1}\frac{r^k}k :: $k=n-1$
+> =-\frac{1-r}2\log(1-r) :: @logradial at zero angle
+> \longrightarrow0 :: $s\log s\to0$ as $s\downarrow0$
+This error tends to zero uniformly in the angle because each cosine has magnitude at most one. The main terms admit the summable bound $4/(3n^3)$ independent of $r$, so @ninedom allows their limit to pass through the sum.
+=jumpkernel |1-e^{\mathrm i u}|^2=2-2\cos u :: multiply by the conjugate
+> =4\sin^2(u/2) :: half-angle identity
+> |1-e^{\mathrm i u}|=|2\sin(u/2)| :: nonnegative root
+> (1-\cos u)\log|2\sin(u/2)|=\tfrac12-\tfrac34\cos u+\sum_{n\ge2}\frac{\cos(nu)}{n(n^2-1)} :: radial limit for $u\notin 2\pi\mathbb Z$
+For a coincident pair the regulated expression is zero at every radius. For nearby distinct angles put $y=|2\sin(u/2)|$. The prefactor vanishes fast enough to remove the singularity.
+=fifteencoincide 1-\cos u=2\sin^2(u/2) :: half-angle identity
+> =y^2/2 :: definition of y
+> (1-\cos u)\log y=y(y\log y)/2 :: multiply by the logarithm
+> \longrightarrow0 :: $y\log y\to0$ as $y\downarrow0$
+Thus the identity holds with the continuous value zero, including on the diagonal of the sum over pairs.
+Write $u_{ij}=\theta_i-\theta_j$. Expanding one product of source sums introduces ordered pairs. The jumps are real, so the pair with reversed indices cancels the imaginary part of the first. A diagonal pair has no imaginary part.
+=fifteenphases |S_n^{\rm jump}|^2=\sum_{i,j}J_iJ_j e^{\mathrm i n\theta_i}e^{-\mathrm i n\theta_j} :: expand with conjugate
+> =\sum_{i,j}J_iJ_j e^{\mathrm i n u_{ij}} :: combine phases
+> =\sum_{i,j}J_iJ_j\cos(nu_{ij}) :: sine is odd
+> \sum_{i,j}J_iJ_j=|S_0^{\rm jump}|^2 :: zero harmonic
+> =0 :: @lowjumps
+> \sum_{i,j}J_iJ_j\cos u_{ij}=|S_1^{\rm jump}|^2 :: first harmonic
+> =0 :: @lowjumps
+The constant and the first cosine therefore add nothing to the variance. We may put them back into the inverse cubic sum to recover the whole logarithmic kernel. Let $\ell_{ij}=|2\sin(u_{ij}/2)|$ be the distance of the two tips.
+=varpairs 12\kappa_2=\sum_{n\ge2}\frac{|S_n^{\rm jump}|^2}{n(n^2-1)} :: @varmodes
+> =\sum_{i,j}J_iJ_j\sum_{n\ge2}\frac{\cos(nu_{ij})}{n(n^2-1)} :: @fifteenphases and finite pair sum
+> =\sum_{i,j}J_iJ_j(1-\cos u_{ij})\log\ell_{ij} :: @jumpkernel with both cancellations
+> =\tfrac12\sum_{i\ne j}J_iJ_j\ell_{ij}^2\log\ell_{ij} :: chord identity with continuous diagonal value zero
+> =\sum_{i<j}J_iJ_j\ell_{ij}^2\log\ell_{ij} :: combine reversed orders
+There are now just six terms, each a signed product of two jumps times the squared chord and its logarithm. Short distances can have a negative logarithm. The nonnegativity of the whole expression follows from the sum over levels.
+### The spread in a symmetric arrangement
+A common Möbius motion of all four tips preserves the vacuum. Its unitary $U$ transports the two-interval algebra $\mathcal M$ generated on $A,C$ onto the algebra $\mathcal M_{\rm new}$ generated on the moved arcs by Möbius covariance and vacuum invariance in §10.1. It transports the two product references because each marginal is a vacuum restriction. Write a prime on an operator or state for its transported version, including $P',Q'$. Use the cyclic and separating vacuum of §11.3. On the dense orbit $\mathcal M\Omega$ write $\mathsf S_0(a\Omega)=a^*\Omega$ for reversal and $\mathsf S$ for its closure. The calculation @tdcarry for a single diamond uses only covariance and the fixed vacuum, both available on the generated algebra.
+=fifteenreversal \mathsf S'_0 Ua\Omega=\mathsf S'_0(UaU^*)\Omega :: vacuum invariance for $a\in\mathcal M$
+> =U a^*\Omega :: orbit reversal as in @tdcarry
+> =U\mathsf S_0 a\Omega :: original reversal
+> \mathsf S'=U\mathsf S U^* :: U maps the whole orbit graph onto the moved one, hence also their closed graphs
+> \mathsf J'=U\mathsf J U^* :: uniqueness of the conjugation in @tcpolar
+The unitary carries the orbit reversal to the new reversal and their closed graphs onto one another. The conjugation in the polar decomposition is therefore transported by that same unitary. This determines how both factors in a generator of the natural cone move. Set $j(a)=\mathsf J a\mathsf J$ and use the corresponding rule for $j'$.
+=fifteenconetransport Uj(a)U^*=(U\mathsf JU^*)(UaU^*)(U\mathsf JU^*) :: insert the inverse pairs
+> =j'(UaU^*) :: @fifteenreversal
+> Ua j(a)\Omega=(UaU^*)j'(UaU^*)\Omega :: vacuum invariance
+The generators in @conegenerate and their closure thus move onto the new cone. For an operation $b$ in the original commutant, its transported form lies in the moved commutant, on which $Q'$ is defined.
+=fifteenrightstate \langle U\xi_Q,(UbU^*)U\xi_Q\rangle=\langle\xi_Q,b\xi_Q\rangle :: unitarity
+> =Q(b) :: positive representative
+> =Q'(UbU^*) :: transported reference
+> U\xi_Q=\xi_{Q'} :: uniqueness of the representing vector in the cone by §10.4
+The representative on the right therefore moves with the same unitary that transports the left algebra.
+For a general smooth motion the products transported in @twelvecarried can differ from products of vacuum restrictions at the new positions. Here the Möbius motion $g$ has $U\Omega=\Omega$. Thus each transported marginal is the vacuum restriction on its moved arc. The products $P_g,Q_g$ of §12.3 are precisely our new references.
+=fifteenmove P_g=P' :: @twelvecarried on the two observed arcs with fixed vacuum
+> Q_g=Q' :: @twelvecarried on the two gaps with fixed vacuum
+We may therefore apply the transport law of §12.3 directly to the spatial log ratio. A Borel set $H$ of readings is tested by its spectral projection.
+=fifteenmovelaw D'=UDU^* :: @transportdata with the products in @fifteenmove
+> \mathbf1_H(D')=U\mathbf1_H(D)U^* :: spectral calculus
+> \|\mathbf1_H(D')\Omega\|^2=\|U\mathbf1_H(D)\Omega\|^2 :: vacuum fixed by the inverse
+> =\|\mathbf1_H(D)\Omega\|^2 :: unitary preserves lengths
+The moved detector thus has the same probabilities, including the probability of exceeding any chosen threshold. We can evaluate the variance in a chart where opposite arcs have equal widths.
+By @threepoints and @symarcs use the four angles $-\alpha,\alpha,\pi-\alpha,\pi+\alpha$, with $x=\sin^2\alpha$ and $0<\alpha<\pi/2$. In Figure 15.1 the angle is thirty degrees, so $x=1/4$. Define $j_0$ as the positive jump magnitude. Each observed arc begins with a negative jump and ends with a positive one by @arcjump and @altjumps.
+=fifteenchords j_0=\frac1{\sin\alpha\cos\alpha} :: @arcjump
+> =\frac1{\sqrt{x(1-x)}} :: positive sines and cosines
+> (J_1,J_2,J_3,J_4)=(-j_0,j_0,-j_0,j_0) :: alternating signs
+> \ell_{12}=\ell_{34}=2\sqrt x :: observed arcs in @symarcs
+> \ell_{23}=\ell_{14}=2\sqrt{1-x} :: gaps
+> \ell_{13}=\ell_{24}=2 :: diameters
+The two diameters connect jumps of equal sign and each side connects jumps of opposite sign. At the angle in the figure the sides have lengths one and the square root of three. Only the longer sides and the two diameters contribute because the logarithm of one is zero.
+=varsub 12\kappa_2=2j_0^2\,4\log2-2j_0^2\,4x\log(2\sqrt{x})-2j_0^2\,4(1-x)\log(2\sqrt{1-x}) :: @varpairs by chord type
+> =8j_0^2[\log2-x\log(2\sqrt x)-(1-x)\log(2\sqrt{1-x})] :: factor
+> =8j_0^2[\log2-x(\log2+\tfrac12\log x)-(1-x)(\log2+\tfrac12\log(1-x))] :: products inside logarithms
+> =8j_0^2[-\tfrac x2\log x-\tfrac{1-x}2\log(1-x)] :: $\log2$ has coefficient $1-x-(1-x)=0$
+> =-4j_0^2[x\log x+(1-x)\log(1-x)] :: remove halves
+Both logarithms are negative. This proves that the variance is strictly positive even at equal arcs. It is symmetric under exchange of the observed arcs with the two gaps.
+!Result|Spread of the spatial log ratio|For A1501, equal chiral charges $c>0$ and $0<x<1$, the gap spread $\sigma$ is the positive square root of @variance. It gives the scale of vacuum fluctuations about the calibrated mean in nats.
+=variance \kappa_2=-\frac{j_0^2}3[x\log x+(1-x)\log(1-x)] :: divide @varsub by twelve
+> =-\frac{x\log x+(1-x)\log(1-x)}{3x(1-x)} :: @fifteenchords
+> =-\frac13\left(\frac{\log x}{1-x}+\frac{\log(1-x)}x\right) :: cancel factors
+> \sigma^2=\operatorname{Var}D=2c\kappa_2 :: @fifteenboth
+At the exchange point the two terms inside the parentheses are identical. For example take three units of charge on each ray.
+=fifteentie \kappa_2(1/2)=-\tfrac13[2\log(1/2)+2\log(1/2)] :: @variance
+> =\tfrac43\log2 :: reciprocal inside logarithm
+> \sigma^2=6\cdot\tfrac43\log2 :: $c=3$
+> =8\log2 :: multiply
+> \simeq5.54518\ \text{nat}^2 :: evaluate
+> \sigma\simeq2.355\ \text{nat} :: positive root
+The spread is about two and a third nats even though the mean is zero. When one of the two groups of arcs becomes very short, the large logarithm no longer has a partner of comparable size. Isolate the error in its coefficient.
+=fifteenasym \frac{\log x}{1-x}-\log x=\frac{x\log x}{1-x} :: common denominator
+> \longrightarrow0 :: $x\log x\to0$ and $1-x\to1$ as $x\downarrow0$
+> \lim_{x\downarrow0}\frac{\log(1-x)}x=-1 :: derivative at zero
+> \kappa_2=(1-\log x)/3+o(1) :: both limits in @variance
+The divergence as the observed arcs shrink is logarithmic. Exchanging the arcs and gaps gives the corresponding growth at one. Solution 1 tests the infinite series directly against the closed value at the exchange point.
+### A comparison with a measured exchange energy
+A neutron fit for the exchange energy supplies one input to a conditional variance prediction. In the low-temperature model A705 the molar heat capacity divided by temperature has limiting value $\gamma=2cR_{\rm gas}/(3X)$ from @sevenmolar, with $X=J/k_{\rm B}$ the exchange energy in kelvin. Hammar and colleagues determined $J$ independently by neutron scattering on copper pyrazine dinitrate. Use the zero-field chain model and one spin per spacing as in §7.1.
+=fifteenheat [CITED] J=(0.90\pm0.01)\ \mathrm{meV} :: neutron fit after Eq. (8) in [^1]
+> X=(10.44\pm0.12)\ \mathrm K :: @sevenneutron
+> \gamma/c=2R_{\rm gas}/(3X) :: divide @sevenmolar by charge
+> \simeq(0.531\pm0.006)\ \mathrm{J\,mol^{-1}K^{-2}} :: @sevenpredictedheat and its first-order uncertainty
+The predicted limiting slope for charge one is therefore 0.531 joule per mole per kelvin squared, with propagated uncertainty 0.006 in the same units. An independently measured limiting slope would allow the following substitution at equal arcs.
+=fifteenheatvariance 3X\gamma=2cR_{\rm gas} :: multiply @sevenmolar by $3X$
+> c=3X\gamma/(2R_{\rm gas}) :: divide by twice the gas constant
+> \sigma^2=(8\log2/3)c :: @fifteentie and @variance
+> =(8\log2/3)\,3X\gamma/(2R_{\rm gas}) :: insert the inferred charge
+> \sigma^2\big|_{c=1}\simeq1.8484\ \text{nat}^2 :: evaluate for the unit-charge model
+The conditional field variance for that model is about 1.8484 square nats. The neutron measurement alone does not fix the charge or measure spatial log ratios. The next test uses a finite model with a specified state.
+### A finite ring with a sign at the last link
+!INPUT|A1502|
+Take the free hopping ring in @ringham, now with $N$ divisible by four and an antiperiodic boundary condition $a_{j+N}=-a_j$. In the hopping units of @ringham a wave of momentum $k$ has energy $-2\cos k$, including across the last link if it has the required sign. Take $-\pi\le k<\pi$.
+=fifteenallowed e^{\mathrm i kN}=-1 :: sign after one turn
+> kN=(2b+1)\pi\quad(b\in\mathbb Z) :: phases giving minus one
+> k=2\pi(b+1/2)/N :: divide by N
+> -2\cos k<0\ \Longleftrightarrow\ -\pi/2<k<\pi/2 :: cosine positive
+> \Longleftrightarrow\ -N/4<b+1/2<N/4 :: substitute the quantized momentum
+> \Longleftrightarrow\ -N/4\le b<N/4 :: integer b and integer quarter size
+No half-integer equals either integer endpoint of the momentum condition, so no wave has zero energy. Fill the $N/2$ negative-energy waves. At four sites these have momenta plus and minus a quarter of pi. Let $j,l$ label sites and $C_N$ be the matrix of two-point functions in @ringcorr.
+=fifteenring [DEFINED] k_b=2\pi(b+1/2)/N :: $-N/4\le b<N/4$ for occupied modes
+> e^{\mathrm i k_bN}=-1 :: integer b
+> C_N(j,l)=N^{-1}\sum_b e^{\mathrm i k_b(j-l)} :: occupied waves in @ringcorr
+> C_N(j,j)=1/2 :: half filling
+> [DEFINED] u=\pi(j-l)/N :: angular step for $j\ne l$
+> C_N(j,l)=N^{-1}e^{-\mathrm i(N/2-1)u}\sum_{b'=0}^{N/2-1} e^{2\mathrm i b'u} :: put $b'=b+N/4$
+> =N^{-1}e^{-\mathrm i(N/2-1)u}\frac{1-e^{\mathrm i Nu}}{1-e^{2\mathrm i u}} :: geometric series
+> =\frac{\sin(Nu/2)}{N\sin u} :: cancel phases as in @ringsine
+The occupied waves are orthonormal by @ringorth since the half shifts cancel in momentum differences. Thus this matrix projects onto the occupied subspace. Write $C_S$ for its block on a single arc $S$ and $I_S$ for the identity on the sites of that arc. Each arc here consists of consecutive sites, at most half the ring. Both occupied and empty waves span all the arc coordinates on restriction. Let the arc have $s$ sites and choose $s$ successive occupied wave numbers starting at $b_0$. Write $\zeta_j=e^{2\pi\mathrm i j/N}$. The empty waves may appear in two runs in the chosen momentum interval. We will also check the effect of shifting a label by the number of sites. Suppose coefficients $a_r^{\rm rel}$ give a relation on the selected sites.
+=fifteenindependence 0=\sum_{r=0}^{s-1}a_r^{\rm rel}e^{\mathrm i k_{b_0+r}j} :: putative relation at each site j
+> =e^{\mathrm i k_{b_0}j}\sum_{r=0}^{s-1}a_r^{\rm rel}\zeta_j^r :: extract initial phase
+> \sum_{r=0}^{s-1}a_r^{\rm rel}\zeta_j^r=0 :: divide by the nonzero phase
+> a_r^{\rm rel}=0\quad(0\le r<s) :: polynomial of degree less than s with s distinct roots
+> k_{b+N}=2\pi(b+N+1/2)/N :: extend the labeling in @fifteenallowed to every integer b
+> =k_b+2\pi :: separate the full turn
+> -2\cos k_{b+N}=-2\cos k_b :: periodicity of the energy
+> e^{\mathrm i k_{b+N}j}=e^{\mathrm i k_bj}e^{2\pi\mathrm i j} :: exponential of a sum
+> =e^{\mathrm i k_bj} :: integer site j
+The energy and every site phase are unchanged. Thus the empty waves have consecutive representatives $b=N/4,\ldots,3N/4-1$, reducing their momenta modulo $2\pi$ to the chosen interval when necessary. The first $s$ representatives give the same polynomial argument with $b_0=N/4$. Let $z$ be a unit vector on the arc and $\widehat z$ its zero extension. Its overlaps with occupied waves cannot all vanish, and the same holds for empty waves.
+=fifteenstrict \langle z,C_S z\rangle=\langle\widehat z,C_N\widehat z\rangle :: restriction
+> =\|C_N\widehat z\|^2 :: orthogonal projection
+> >0 :: occupied waves span on the arc
+> \langle z,(I_S-C_S)z\rangle=\|(I-C_N)\widehat z\|^2 :: complementary projection
+> >0 :: empty waves span on the arc
+> 0<\lambda_i<1 :: apply both inequalities to a unit eigenvector of $C_S$
+Thus both logarithms below are defined. Write $C_S=V\operatorname{diag}(\lambda_i)V^*$ with unitary $V$ whose columns are the eigenvectors.
+The operator $K_S=-\log\rho_S$ of the reduced state follows from the independent occupation probabilities in @ringprob. In a mode with occupation probability $\lambda$ and number operator $n$ taking values zero and one, the two readings are minus the logarithms of the empty and occupied probabilities.
+=fifteenoccupation K_{\rm mode}=-(1-n)\log(1-\lambda)-n\log\lambda :: empty and occupied projections
+> =-\log(1-\lambda)+n[\log(1-\lambda)-\log\lambda] :: distribute
+> =-\log(1-\lambda)+n\log((1-\lambda)/\lambda) :: quotient
+> [DEFINED] H_S=\log(I_S-C_S)-\log C_S :: mode coefficients in the site basis
+> K_S=-\sum_i\log(1-\lambda_i)+\sum_i n_i\log((1-\lambda_i)/\lambda_i) :: sum over the arc modes
+> K_S=-\Tr\log(I_S-C_S)+\sum_i n_i\log((1-\lambda_i)/\lambda_i) :: spectral trace for the constant
+The occupation probabilities therefore give a scalar and a sum of weighted number operators. Use the convention before @ringwaves for the mode annihilators $d_i$ and put $q_i=\log((1-\lambda_i)/\lambda_i)$. The conjugate on the annihilator coefficients determines the order of the basis change.
+=fifteensite [DEFINED] d_i=\sum_l\overline{V_{li}}a_l :: column i as the mode wave
+> d_i^*=\sum_j V_{ji}a_j^* :: adjoint
+> \sum_i q_i n_i=\sum_i q_i d_i^* d_i :: mode numbers
+> =\sum_{i,j,l}q_iV_{ji}\overline{V_{li}}a_j^*a_l :: expand
+> =\sum_{j,l}a_j^*(V\operatorname{diag}(q_i)V^*)_{jl}a_l :: matrix product
+> =\sum_{j,l}a_j^*H_S(j,l)a_l :: spectral calculus
+> K_S=-\Tr\log(I_S-C_S)+\sum_{j,l\in S}a_j^*H_S(j,l)a_l :: @fifteenoccupation
+The first term has no effect on fluctuations. Use the occupation order $A,C,B,D_{\rm arc}$ specified before @ringdiff. This puts the union of the observed arcs first and the two gaps last. To see how the signs work let $Z$ multiply an earlier list of occupations by minus one for odd particle number and plus one for even number. Each creation or annihilation on the next block crosses those earlier particles by @ringcar. If $\widetilde a_j$ acts on the next block alone, identities on later factors being implicit, we have
+=fifteenparity a_j=Z\otimes\widetilde a_j :: one minus sign per occupied earlier site
+> a_j^*a_l=Z^2\otimes\widetilde a_j^*\widetilde a_l :: multiply for two sites of this block
+> =\mathbf1\otimes\widetilde a_j^*\widetilde a_l :: parity squared
+The factors cancel in every even product in one block. Odd products have zero expectation since they change the fixed total parity. This gives the individual marginals of @fifteenoccupation in this ordering. For any two arcs $S,T$ on the same side let $u_i,v_j$ be density eigenvectors with eigenvalues $p_i,r_j$.
+=fifteenpairlog -\log(\rho_S\otimes\rho_T)(u_i\otimes v_j)=-\log(p_i r_j)(u_i\otimes v_j) :: spectral calculus
+> =(-\log p_i-\log r_j)(u_i\otimes v_j) :: logarithm of the product
+> =(K_S\otimes\mathbf1+\mathbf1\otimes K_T)(u_i\otimes v_j) :: eigenvectors
+> D_N=(K_A+K_C)-(K_B+K_{D_{\rm arc}}) :: left minus right product costs by @dratio on the rectangular product bases of @twounits
+The reference for the observed pair enters positively and that for the gaps negatively. For matrices, $\|Y\|_2$ denotes the square root of the sum of squared entry magnitudes. Write $H$ for the matrix with the four successive blocks $H_A,-H_B,H_C,-H_{D_{\rm arc}}$. For the variance change to a basis of occupied and empty waves, writing $\widetilde H$ for the matrix in that basis. An annihilator in an empty wave kills the state. Restoring the same occupied wave contributes only to the mean, and trying to create in another occupied wave gives zero. The remaining terms each transfer one occupied wave $b$ to an empty wave $a$. They produce mutually orthogonal unit occupation vectors up to signs.
+=fifteenringvar \operatorname{Var}D_N=\sum_{a\ \rm empty}\sum_{b\ \rm occupied}|\widetilde H_{ab}|^2 :: squared length after removing the mean
+> =\|(I-C_N)HC_N\|_2^2 :: select the empty rows and occupied columns
+> =\Tr[C_N H(I-C_N)^2HC_N] :: adjoint and product
+> =\Tr[C_N H(I-C_N)HC_N] :: projection
+> =\Tr[H(I-C_N)HC_N^2] :: cyclicity
+> =\Tr[H(I-C_N)HC_N] :: projection
+> =\Tr[HC_NH(I-C_N)] :: rotate by two factors
+This check of the stress prediction uses only the occupied waves and the four matrix logarithms. At equal arcs use $N/4$ sites per arc. For $x=1/4$ give $A,C$ each $N/6$ sites and the gaps each $N/3$ sites as in @ringgeometry. We choose one unit of charge per chirality for comparison without inferring that charge from this ring. Numerical evaluation uses a lower threshold on each argument of the two separate logarithms.
+=fifteenclipping [DEFINED] q_i^{(\delta)}=\log\max(1-\lambda_i,\delta)-\log\max(\lambda_i,\delta) :: keep each logarithm finite
+The threshold is applied before subtraction. Using either $10^{-14}$ or $10^{-10}$ gives the same six decimal places below. This stability test does not bound the full numerical error. The last entry of each row is the corresponding field prediction.
+=fifteenringnumbers \begin{array}{c|rrrrr|c}N&20&40&80&160&320&\text{field}\\x=1/2&1.791816&1.832896&1.843996&1.847154&1.848048&1.848392\end{array} :: @fifteenringvar and @variance
+> \begin{array}{c|rrrr|c}N&24&48&96&192&\text{field}\\x=1/4&1.945284&1.985095&1.995362&1.998273&1.999414\end{array} :: second arc arrangement
+The largest rings shown give about 1.848 and 1.998 square nats. In both rows the values move closer to the field prediction as the size increases. The computations give evidence for this comparison over the indicated sizes. They do not prove a continuum limit or the field assumptions of A1501 for the fermionic observables.
+## 15.2 | A bound on the fourth moment
+The variance in §15.1 cannot by itself control the third absolute moment needed for the normal approximation. We use the fourth moment to supply that control. A variance gives an upper bound on the frequency of large fluctuations. For a detector with positive standard deviation $\sigma$ a reading at least three standard deviations from the mean has squared deviation at least nine times the variance. Its probability cannot exceed one ninth.
+=fifteendeviation \sigma^2=\int (u-m)^2\,d\mu_\Omega^D(u) :: @varlaw
+> \ge\int_{|u-m|\ge r}(u-m)^2\,d\mu_\Omega^D(u) :: omit nonnegative terms
+> \ge r^2\Pr(|D-m|\ge r) :: lower bound on retained set
+> \Pr(|D-m|\ge r)\le\sigma^2/r^2 :: divide for $r>0$
+> \Pr(|D-m|\ge 3\sigma)\le1/9 :: @variance gives $\sigma>0$
+A finite variance leaves the third absolute moment uncontrolled. For example let $p_j=Kj^{-4}$ on the positive integers, where $K^{-1}=\sum_{j\ge1}j^{-4}$ is finite by integral comparison.
+=fifteentailmass \sum_{j\ge1}j^2p_j=K\sum_{j\ge1}j^{-2} :: substitute
+> <\infty :: comparison with the inverse-square integral
+> \sum_{j\ge1}j^3p_j=K\sum_{j\ge1}j^{-1} :: substitute
+> =\infty :: harmonic series
+Thus even a distribution with finite variance can lack the moment needed in §15.3. A fourth moment would suffice since $|u|^3\le1+u^4$. For spectral readings it has the advantage of being a squared norm.
+### The domain required for the square
+!INPUT|A1503|
+A unitary vacuum Virasoro module here is the Hilbert space generated from a unit vacuum by products of the stress modes with the commutation and adjoint rules of Chapter 6. On one such ray of charge $1\le c_*\le2$ use $A=\mathsf T(f)$, omitting the modular factor of two pi. This local letter $A$ denotes an operator throughout §15.2. Choose the symmetric arrangement of @fifteenchords, with $1/4\le x\le3/4$. We first justify using the space $\mathcal D$ of finite sums of levels as a core for the self-adjoint closure. For this use of the one-ray bounds in @weightedstress we need the weighted sum there to converge. Write $J_*=\sum_i|J_i|$.
+=fifteencoresum (1+|n|^{3/2})|b_n|\le(1+|n|^{3/2})\frac{2J_*}{3\pi|n|^3}\quad(|n|\ge2) :: @altdecay
+> \le\frac{4J_*}{3\pi}|n|^{-3/2} :: $1\le |n|^{3/2}$
+> \sum_n(1+|n|^{3/2})|b_n|<\infty :: summable tails plus three finite low terms
+Only fixed-profile summability is needed here, so this step also applies at any fixed positive charge and any distinct tips. The vacuum module has a dense invariant space of finite sums of levels, bounded below in energy. Each level has finite dimension by the ordered words of Chapter 6. The modes have the stated adjoints, shift energy by their signed increments and obey the opposite-index commutator. These are the inputs of @levelext and @raiselevel. With $L=L_0$ and $R_a=(1+aL)^{-1}$ for $a>0$ they give the two estimates used in the core proof.
+=fifteencoreinputs \|L_{-n}u\|\le K(1+|n|^{3/2})\|(\mathbf1+L)u\| \quad(u\in\mathcal D) :: @twelvelevels
+> \|[L_{-n},R_a]\|\le K|n|^{3/2} :: @cutcomm and @twelvelower on orthogonal energy blocks, zero at n=0
+The first bound summed with the weights of @fifteencoresum gives @weightedstress. Thus $\operatorname{Dom}L$ lies in the domain of the closure by @twelvetrunc. Each commutator tends to zero on a finite sum of levels by the scalar differences in @cutcomm and @twelvelower. The second bound gives strong convergence on the full space and a uniformly summable tail after multiplication by $b_n$. Hence the commutator of the stress with $R_a$ is bounded and tends strongly to zero. The stress is symmetric since the profile is real. These are the conditions used in @corepass with $R_a$ preserving $\mathcal D$ and mapping the whole space into $\operatorname{Dom}L$.
+For a finite product use the sum of the energies for $L$. On fixing all spectator energies, the acting mode has the same adjoint and the same shift of total energy. In the first estimate its own energy is at most the total. In the second, adding spectator energies increases the two positive denominators in @cutcomm and @twelvelower without changing the numerator. Summing the estimates over finitely many rays gives the same core conclusion for their sum.
+The comparison in [^2] starts from a positive-energy unitary projective representation of the orientation-preserving smooth circle diffeomorphisms with a full turn acting by a scalar. It treats real profiles with the summability just checked. We need no such group action on the auxiliary modules, since @corepass supplies their core directly. Neither core assertion gives the domain of the square.
+!Result|The limitation of the energy bound|Under A1503 the coefficients obey @fouriertail. At equal arcs $A\Omega$ exists but lies outside the domain of $L_0$. The detector has finite variance there. The energy estimate alone cannot justify applying the smeared stress a second time.
+The exact domain test uses a different operator. In the spectral representation, applying $A^2$ means multiplying by $u^2$. The resulting vector must be square integrable.
+=fourthdomain \Omega\in\operatorname{Dom}A^2\ \Longleftrightarrow\ \int |u^2|^2\,d\mu_\Omega^A(u)<\infty :: @funcdom
+> \Longleftrightarrow\ \int u^4\,d\mu_\Omega^A(u)<\infty :: real u
+> \int u^4\,d\mu_\Omega^A(u)=\|A^2\Omega\|^2 :: squared norm when finite
+Testing the square requires the first output to lie in the domain of the same stress. The usual sufficient condition involves rotation energy.
+The four half-widths alternate between $\alpha$ and $\pi/2-\alpha$. Both must stay away from zero for our bounds to be uniform.
+=fifteenangles 1/4\le\sin^2\alpha\le3/4 :: $x=\sin^2\alpha$ in A1503
+> 1/2\le\sin\alpha\le\sqrt3/2 :: positive roots
+> \pi/6\le\alpha\le\pi/3 :: increasing inverse sine
+> \pi/6\le\pi/2-\alpha\le\pi/3 :: subtract from a right angle
+Thus the same angle limits apply to the observed arcs and to the gaps. Write $h_i$ for the half-width on arc $i$. The velocity magnitude is maximal at its midpoint by @intervalvel. Throughout this section $C$ denotes a positive finite constant independent of the angle, charge and level in A1503. Its value may increase between estimates.
+=fifteenuniform \max_{\text{arc }i}|f|=\frac{1-\cos h_i}{\sin h_i} :: cosine is maximal at zero
+> =\tan(h_i/2) :: half-angle formulas
+> \le\tan(\pi/6) :: monotonicity
+> =1/\sqrt3 :: evaluate
+> |b_n|\le1/\sqrt3 :: average against a unit phase
+> x(1-x)=\tfrac14-(x-\tfrac12)^2 :: complete the square
+> \ge3/16 :: $|x-1/2|\le1/4$
+> |J_i|\le4/\sqrt3 :: @fifteenchords
+This controls the three low coefficients even though the jump formula cannot determine them. For the rest use all four jump bounds and then compare sums with integrals.
+=fouriertail |b_n|\le\frac{\sum_i|J_i|}{2\pi(|n|^3-|n|)}\quad(|n|\ge2) :: @altdecay
+> \le\frac8{\pi\sqrt3(|n|^3-|n|)} :: four terms
+> \le C|n|^{-3} :: cubic difference at least three quarters of the cube
+> \sum_n(1+|n|)|b_n|\le C+C\sum_{n\ge2}n^{-2} :: separate low indices and collect both signs
+> \le C+C\int_1^\infty v^{-2}\,dv :: decreasing integrand
+> \le C :: finite integral
+> \sum_{n>N/2}|b_n|\le C\int_{\lfloor N/2\rfloor}^\infty v^{-3}\,dv :: same comparison for $N\ge2$
+> =C/(2\lfloor N/2\rfloor^2) :: integrate
+> \le C N^{-2} :: $\lfloor N/2\rfloor\ge N/4$ and enlarge constant
+These are uniform bounds on the weighted coefficient sum and on the tail beyond half an output level. The norm of the first stress excitation needs the squared coefficients with cubic weights. For integers $k\ge2$ write $C_k=c_*(k^3-k)/12$ for the squared norm of $L_{-k}\Omega$. This indexed quantity is distinct from the variable bound $C$.
+=firststress A\Omega=\sum_{k\ge2} b_k L_{-k}\Omega :: @fifteenone without two pi
+> \|A\Omega\|^2=\sum_{k\ge2}|b_k|^2 C_k :: @vacmode and level orthogonality
+> \le C\sum_{k\ge2} k^{-6} k^3 :: @fouriertail and $c_*\le2$
+> \le C :: convergent inverse cubes
+Thus the variance is bounded throughout the stated range. Membership of the first output in the rotation energy domain would require two more powers of the level in this norm sum, by @funcdom. At equal arcs take $k=4j+2$ for any integer $j\ge0$. The successive jumps are negative two, two, negative two, two. A quarter turn changes the phase by minus one, so the signed terms add with the same phase.
+=energyfailure e^{\mathrm i k\pi/2}=e^{\mathrm i(2\pi j+\pi)} :: insert k
+> =-1 :: integer turns
+> |S_k^{\rm jump}|=4\cdot2 :: phase changes cancel the sign changes
+> |b_k|=4/(\pi(k^3-k)) :: divide as in @varmodes
+> k^2|b_k|^2C_k=\frac{16k^2}{\pi^2(k^3-k)^2}\frac{c_*(k^3-k)}{12} :: insert the two factors
+> =\frac{4c_*}{3\pi^2}\frac{k^2}{k^3-k} :: cancel
+> \ge\frac{4c_*}{3\pi^2 k} :: enlarge denominator
+> \ge\frac{c_*}{3\pi^2(j+1)} :: $k\le4(j+1)$
+Even this subsequence has divergent sum by comparison with the harmonic series. Therefore $A\Omega\notin\operatorname{Dom}L_0$. Applying @weightedstress directly to this vector would be the first unjustified line. We will test each possible output level against a vector on which the stress is already defined.
+### The two orders of a mode pair
+!Result|Ordered terms|In A1503 the level functional $u_N\mapsto\langle Au_N,A\Omega\rangle$ is represented by @leveltest. For $N\ge2$ it splits as @twomodes, with the ordered vector of norm at most $CN^{-3/2}$. This bounds the part of the detector response in which both excitations survive the change of order.
+At level six a mode raising the energy by two can act before a mode raising it by four, or after it. Moving the latter to the left uses the relation @vir. The difference of these two ordered products is twice the single mode raising by six. For two modes each raising by three the commutator vanishes and there is only one product. A negative level increment on the left is possible as well, since it can remove part of the energy just created. The count is formal until the two Fourier weights are inserted. In the symmetric arrangement the profile repeats after a half turn.
+=fifteenperiod b_n=\frac1{2\pi}\int_0^{2\pi}f(\theta+\pi)e^{\mathrm i n(\theta+\pi)}\,d\theta :: shift the interval of integration by periodicity
+> =(-1)^nb_n :: half-turn invariance of f
+> b_3=-b_3 :: odd index
+> b_3=0 :: divide by two
+The equal pair at level six occurs once with zero weight. At equal arcs the four phases for index four agree, so the alternating jumps sum to zero and @varmodes gives $b_4=0$ as well. The equal pair $(2,2)$ at level four has nonzero weight by @energyfailure with $j=0$.
+%modeorder15
+Fix a vector $u_N$ of level $N$. Both series in the scalar product converge absolutely in norm by @weightedstress on finite levels, so the double sum of absolute scalar products is bounded by the product of the two sums of norms. For a term with $L_{-j}u_N$ on the left and $L_{-m}\Omega$ on the right, equality of levels requires $N+j=m$. The scalar product is conjugate linear in its first argument.
+=leveltest \langle Au_N,A\Omega\rangle=\sum_{j\in\mathbb Z,\ m\ge2}\bar b_j b_m\langle L_{-j}u_N,L_{-m}\Omega\rangle :: j ranges over all integers
+> =\sum_{m\ge2,\ N+j=m}\bar b_jb_m\langle L_{-j}u_N,L_{-m}\Omega\rangle :: discard different levels
+> =\sum_{m\ge2,\ N+j=m}\bar b_jb_m\langle u_N,L_jL_{-m}\Omega\rangle :: adjoint on finite levels
+> =\sum_{m\ge2,\ n+m=N}\bar b_{-n}b_m\langle u_N,L_{-n}L_{-m}\Omega\rangle :: set $n=-j$
+> =\sum_{m\ge2,\ n+m=N}b_nb_m\langle u_N,L_{-n}L_{-m}\Omega\rangle :: real profile
+> [DEFINED] W_N=\sum_{m\ge2,\ n+m=N} b_n b_m L_{-n}L_{-m}\Omega :: candidate output at level N
+> \langle Au_N,A\Omega\rangle=\langle u_N,W_N\rangle :: collect the second entries
+The vector sum converges absolutely at this one level. Each coordinate in an orthonormal basis has an absolutely convergent sum as just proved. There are finitely many coordinates, since the ordered words of §6.3 with increments totaling $N$ span that level. The vector norm is at most the sum of the coordinate magnitudes. We have not assumed convergence across levels.
+The first two levels can be evaluated directly. At zero the first index must be minus the second. At one the lowering mode has index $m-1\ge1$, so it kills the vacuum after commuting to the right.
+=fifteenlowlevels W_0=\sum_{m\ge2}|b_m|^2 L_mL_{-m}\Omega :: @leveltest at zero
+> =\sum_{m\ge2}|b_m|^2 C_m\Omega :: vacuum commutator @vacmode
+> =\|A\Omega\|^2\Omega :: @firststress
+> L_{m-1}L_{-m}\Omega=[L_{m-1},L_{-m}]\Omega :: vacuum
+> =(2m-1)L_{-1}\Omega :: @vir with index sum minus one
+> =0 :: @fifteenlevels at $n=1$
+> W_1=0 :: all terms vanish
+The vacuum contribution is the squared norm after one application and there is no level-one contribution. For higher levels put $m=N-n$. The desired order has the smaller increment acting first, on the right. Interchange the modes for $n\le N/2$ subject to $N-n\ge2$. The latter restriction is automatic at $N\ge4$ since $N-n\ge N/2$. At $N=2$ it excludes $n=1$.
+=ordercomm L_{-n}L_{-m}\Omega=L_{-m}L_{-n}\Omega+[L_{-n},L_{-m}]\Omega :: commutator
+> =L_{-m}L_{-n}\Omega+(m-n)L_{-N}\Omega :: @vir with nonzero index sum $-N$
+> =L_{-m}L_{-n}\Omega+(N-2n)L_{-N}\Omega :: insert m
+If $n\le1$ the reordered product now vanishes. For $n>N/2$ no interchange is necessary, so only the ordered term occurs. Each pair of distinct increments at least two appears twice after reordering. Equal increments appear once. Use the Kronecker symbol $\delta_{k\ell}$, equal to one for equal indices and zero otherwise.
+=twomodes [DEFINED] V_N^{\rm ord}=\sum_{\substack{k+\ell=N\\2\le k\le\ell}}(2-\delta_{k\ell})b_k b_\ell L_{-\ell}L_{-k}\Omega :: multiplicity of each ordered word
+> [DEFINED] d_N^{\rm comm}=\sum_{\substack{n\le N/2\\N-n\ge2}}(N-2n)b_nb_{N-n} :: all interchanges
+> W_N=V_N^{\rm ord}+d_N^{\rm comm} L_{-N}\Omega :: @leveltest and @ordercomm
+Only the commutator coefficient still has an infinite sum at fixed output level. For the finite ordered sum we can bound each word separately, without assuming orthogonality within one level. For example, at charge one and $k=\ell=2$, @gramfour gives a squared norm of nine halves. The equal-index contribution below is required to recover that number.
+Put $v=L_{-k}\Omega$ for $2\le k\le\ell$. If $\ell>k$, the vector $L_\ell v$ would have negative energy and hence vanishes. If $\ell=k$, it equals $C_k\Omega$ by the vacuum commutator. We need the full opposite-index bracket from @vir of Chapter 6 here. Its energy term survives when the first mode has already raised the vacuum.
+=orderedsize \|L_{-\ell}v\|^2=\langle v,L_\ell L_{-\ell}v\rangle :: adjoint
+> =\langle v,[L_\ell,L_{-\ell}]v\rangle+\langle v,L_{-\ell}L_\ell v\rangle :: commute
+> =\langle v,(2\ell L_0+C_\ell)v\rangle+\langle v,L_{-\ell}L_\ell v\rangle :: @vir
+> =(2\ell k+C_\ell)\langle v,v\rangle+\langle v,L_{-\ell}L_\ell v\rangle :: energy of v
+> =(2\ell k+C_\ell)C_k+\langle v,L_{-\ell}L_\ell v\rangle :: squared norm of v
+> =(2\ell k+C_\ell)C_k+\|L_\ell v\|^2 :: adjoint
+> =(2\ell k+C_\ell)C_k+\delta_{k\ell}C_k^2 :: two cases
+> \|L_{-2}L_{-2}\Omega\|^2=(8+1/2)/2+1/4 :: $C_2=1/2$ at charge one
+> =9/2 :: add
+To bound all such pairs, use $C_j\le j^3/6$ from $c_*\le2$ and compare the quadratic term with a cube. Even for equal indices both contributions fit under one product of cubed levels.
+=fifteenwordbound 2\ell k\le2\ell^2 :: $k\le\ell$
+> \le\ell^3 :: $\ell\ge2$
+> \|L_{-\ell}v\|^2\le(\ell^3+\ell^3/6)k^3/6+k^6/36 :: @orderedsize
+> \le(7/36+1/36)\ell^3 k^3 :: $k\le\ell$
+> \le\ell^3 k^3 :: increase coefficient
+> \|L_{-\ell}v\|\le(k\ell)^{3/2} :: square root
+The coefficient product decays as the inverse cubes of both indices. The norm uses only half of each power, leaving summable terms. One index in each pair is at least half the output level.
+=orderedtail \|V_N^{\rm ord}\|\le2\sum_{2\le k\le N/2}|b_k b_{N-k}|\|L_{-(N-k)}L_{-k}\Omega\| :: triangle inequality
+> \le C\sum_{2\le k\le N/2}(k(N-k))^{-3}(k(N-k))^{3/2} :: @fouriertail and @fifteenwordbound
+> =C\sum_{2\le k\le N/2}k^{-3/2}(N-k)^{-3/2} :: combine powers
+> \le C(2/N)^{3/2}\sum_{k\ge2}k^{-3/2} :: $N-k\ge N/2$ and positive terms
+> \le C N^{-3/2} :: convergent series
+The ordered contribution has a summable squared norm across levels. The commutator requires a cancellation before squaring.
+### The cancellation at all four stops
+!Result|The four zeros|Under A1503 the coefficient in @twomodes satisfies $|d_N^{\rm comm}|\le CN^{-3}$ and the full level vector obeys @levelsquare for $N\ge2$. It is the vanishing of the detector velocity at each stop that removes a potentially nonsummable contribution.
+A bound term by term loses the phases, even for the very negative indices. Throughout the interchange range $m=N-n\ge2$ and $m\ge N/2$.
+=fifteencrude 0\le N-2n=2m-N :: interchange range and substitution
+> \le 2m :: $N>0$
+> (N-2n)|b_m|\le2m|b_m| :: multiply by the magnitude
+> \le C m^{-2} :: @fouriertail
+> \le 4C N^{-2} :: $m\ge N/2$
+> (N-2n)|b_m b_n|\le 4C N^{-2}|b_n| :: multiply by $|b_n|$
+> \sum_{n\le N/2,\,N-n\ge2}(N-2n)|b_m b_n|\le 4C N^{-2}\sum_{n\le N/2,\,N-n\ge2}|b_n| :: sum on the interchange range
+> \le 4C N^{-2}\sum_n |b_n| :: extend the nonnegative sum to all integer indices
+> \le C N^{-2} :: @fouriertail and enlarge the constant
+Multiplying this by a single mode length of order $N^{3/2}$ leaves only inverse square root decay. Squaring that bound would lead back to the divergent harmonic series. We need to sum the phases first.
+Fix $N\ge4$. In the commutator sum we have $m=N-n\ge N/2\ge2$, so the jump relation determines $b_m$ even when the other index is negative.
+=jumpcomm b_{N-n}=\frac{\sum_i J_i e^{\mathrm i(N-n)\theta_i}}{2\pi\mathrm i((N-n)^3-(N-n))} :: @altmodeaction
+> [DEFINED] F_N(n)=\frac{N-2n}{(N-n)^3-(N-n)} :: combine the rational factors
+> =\frac{2m-N}{m^3-m} :: substitute m
+> d_N^{\rm comm}=\frac1{2\pi\mathrm i}\sum_{n\le N/2}b_n F_N(n)\sum_iJ_i e^{\mathrm i(N-n)\theta_i} :: @twomodes
+> =\frac1{2\pi\mathrm i}\sum_iJ_i e^{\mathrm iN\theta_i}\sum_{n\le N/2}b_n e^{-\mathrm i n\theta_i}F_N(n) :: collect terms for each of four stops
+If the rational weight in the inner sum were constant and the sum complete, the series would evaluate the velocity at that stop. It would vanish. We therefore need a constant approximation with a controlled remainder. Put $g_N(t)=(2t-N)/t^3$ for $t\ge N/2$. First drop the linear term of the denominator at $t=m$.
+=commestimate |F_N(n)-g_N(m)|=|2m-N|\left|\frac1{m^3-m}-\frac1{m^3}\right| :: factor numerator
+> =\frac{|2m-N|}{m^3(m^2-1)} :: common denominator
+> \le\frac2{m^2(m^2-1)} :: $0\le2m-N\le2m$
+> \le\frac8{3m^4} :: $m\ge2$
+> \le C N^{-4} :: $m\ge N/2$
+Dropping the linear term changes the weight by at most a constant times the inverse fourth power of the output level. The resulting function is still evaluated at a moving index. Replace that index by the fixed output level. The entire interval between $m$ and $N$ is above the lower cutoff, even if $n$ is a large negative integer.
+=fifteenslope g_N(t)=2t^{-2}-Nt^{-3} :: divide through
+> g_N'(t)=-4t^{-3}+3Nt^{-4} :: differentiate
+> |g_N'(t)|\le4(2/N)^3+3N(2/N)^4 :: triangle inequality with $t\ge N/2$
+> =80N^{-3} :: add
+> |g_N(m)-g_N(N)|\le80N^{-3}|m-N| :: mean value theorem
+> =80|n|N^{-3} :: $m=N-n$
+> g_N(N)=N^{-2} :: evaluate
+> |F_N(n)-N^{-2}|\le C N^{-4}+80|n|N^{-3} :: triangle inequality with @commestimate
+The error is allowed to grow linearly with the other index because the first weighted coefficient sum in @fouriertail converges. Subtract the constant term. Absolute convergence gives the value of the series at each stop, where the two neighboring velocities both go to zero.
+=stopcancel \sum_{n\in\mathbb Z} b_n e^{-\mathrm i n\theta_i}=f(\theta_i) :: Fourier reconstruction in §12.1
+> =0 :: @altvelocity at the join
+> \sum_{n\le N/2} b_n e^{-\mathrm i n\theta_i}=-\sum_{n>N/2} b_n e^{-\mathrm i n\theta_i} :: subtract the omitted terms
+> [DEFINED] U_i=\sum_{n\le N/2} b_n e^{-\mathrm i n\theta_i}F_N(n) :: inner sum of @jumpcomm
+> =\sum_{n\le N/2} b_n e^{-\mathrm i n\theta_i}(F_N(n)-N^{-2})+N^{-2}\sum_{n\le N/2} b_n e^{-\mathrm i n\theta_i} :: add and subtract constant
+> =\sum_{n\le N/2} b_n e^{-\mathrm i n\theta_i}(F_N(n)-N^{-2})-N^{-2}\sum_{n>N/2} b_n e^{-\mathrm i n\theta_i} :: replace by the missing tail
+The error from truncating the sum is now the small tail of the Fourier coefficients times the inverse square level. The other term is controlled by the derivative estimate.
+=fifteencancelbound |U_i|\le\sum_{n\le N/2}|b_n||F_N(n)-N^{-2}|+N^{-2}\sum_{n>N/2}|b_n| :: triangle inequality
+> \le\sum_{n\le N/2}|b_n|(CN^{-4}+80|n|N^{-3})+CN^{-4} :: @fifteenslope and @fouriertail
+> \le C(N^{-4}+N^{-3})+CN^{-4} :: weighted sum in @fouriertail
+> \le CN^{-3} :: enlarge constant
+> |d_N^{\rm comm}|\le\frac1{2\pi}\sum_i|J_i|\,|U_i| :: @jumpcomm
+> \le CN^{-3} :: four uniformly bounded jumps
+For the two low levels excluded above we go back to the unreduced commutator. Here $N=2$ or $3$ and we bound the second Fourier coefficient by the maximum speed.
+=fifteenexceptions |d_N^{\rm comm}|\le\sum_{n\le N/2,\ N-n\ge2}(N+2|n|)|b_n|\,|b_{N-n}| :: @twomodes and triangle inequality
+> \le\frac1{\sqrt3}\sum_n(3+2|n|)|b_n| :: @fifteenuniform
+> \le C :: @fouriertail
+> \le 27 C N^{-3} :: $N\le3$
+Thus one inverse cubic bound covers every output level from two onward. Multiplication by the single raised mode restores three halves of a power of the level.
+=levelsquare \|d_N^{\rm comm}L_{-N}\Omega\|=|d_N^{\rm comm}|\sqrt{C_N} :: @vacmode
+> \le CN^{-3}N^{3/2} :: $C_N\le N^3/6$
+> =CN^{-3/2} :: combine powers
+> \|W_N\|\le\|V_N^{\rm ord}\|+\|d_N^{\rm comm}L_{-N}\Omega\| :: @twomodes
+> \le C N^{-3/2} :: @orderedtail and the preceding bound
+Both parts now have the required decay. This is where recording the zeros of the velocity, in addition to the sizes of the jumps, changed the bound.
+### From a weak calculation to a fourth moment
+!Result|The fourth moment|Under A1503 the vacuum belongs to the domain of $A^2$ and $\|A^2\Omega\|^2\le C$. For a product of two such vacuum modules with the same charge, using the reflected profile on the second ray, the two-ray reading has the moments @pairfour. In particular a detector averaging the fourth power has a bounded expectation throughout the stated range.
+To recover a vector from the tested levels, use their orthogonality. For $W=\sum_{N\ge0}W_N$ the finite partial sums have squared norms given by the corresponding sums of squared lengths. Their tails go to zero by the following estimate, so completeness supplies the vector.
+=weakfour \sum_{N\ge0}\|W_N\|^2=\|A\Omega\|^4+\sum_{N\ge2}\|W_N\|^2 :: @fifteenlowlevels
+> \le\|A\Omega\|^4+C\sum_{N\ge2}N^{-3} :: square @levelsquare
+> \le C :: @firststress and convergence
+> \|W\|^2=\sum_{N\ge0}\|W_N\|^2 :: Pythagoras in the limit
+> \langle Au,A\Omega\rangle=\langle u,W\rangle\quad(u\in\mathcal D) :: sum @leveltest over the finitely many levels of u
+For any $u$ in the domain of $A$ the core property gives $u_j\in\mathcal D$ tending to $u$ with $Au_j$ tending to $Au$. Both sides of the last equality then converge. This is precisely the test in the definition of an adjoint.
+=fifteenadjoint \langle Au,A\Omega\rangle=\lim_j\langle Au_j,A\Omega\rangle :: graph convergence
+> =\lim_j\langle u_j,W\rangle :: @weakfour
+> =\langle u,W\rangle :: norm convergence
+> A\Omega\in\operatorname{Dom}A^* :: adjoint test @nbadjoint
+> A^*A\Omega=W :: representing vector
+> A^2\Omega=W :: self-adjointness
+> \|A^2\Omega\|^2\le C :: @weakfour
+Thus the candidate given by testing one level at a time is the second stress output. For the reflected profile the coefficients are conjugated by @tworaygen, its stops are at the negatives of the four original angles, and each jump changes sign because the left and right values exchange. All coefficient bounds and the vanishing in @stopcancel still hold. The same fourth moment bound therefore holds on the other ray.
+### Independence on the vacuum stress subspace
+!Result|The two chiralities factor|With A1501, for any common charge, the closed span generated from the vacuum by the two lists of modes is the tensor product of the individual vacuum modules under the map in @wordfactor. On this subspace the smeared sum has the vacuum law of two independent chiral readings added together. This says nothing about independence of arbitrary local detector operations.
+The calculation of the variance only used orthogonality. The fourth power contains products of squares and needs more information. Write $B_+,C_+$ for words of first-ray modes and $B_-,C_-$ for words of second-ray modes. Moving lowering modes to the right as in §6.3 reduces $B_+^*C_+\Omega$ to its vacuum component plus terms of strictly positive first energy. Write $\xi$ for the latter part. The other ray preserves first energy, so its action on $\xi$ remains orthogonal to the vacuum.
+=wordfactor \langle B_+B_-\Omega,C_+C_-\Omega\rangle=\langle\Omega,B_-^*B_+^*C_+C_-\Omega\rangle :: adjoints
+> =\langle\Omega,B_-^*C_-B_+^*C_+\Omega\rangle :: commuting rays
+> =\langle\Omega,B_-^*C_-(\langle B_+\Omega,C_+\Omega\rangle\Omega+\xi)\rangle :: vacuum component
+> =\langle B_+\Omega,C_+\Omega\rangle\langle\Omega,B_-^*C_-\Omega\rangle :: discard positive first energies
+> =\langle B_+\Omega,C_+\Omega\rangle\langle B_-\Omega,C_-\Omega\rangle :: adjoint
+> [DEFINED] B_+\Omega\otimes B_-\Omega\longmapsto B_+B_-\Omega :: map on words
+The map preserves all finite sums of inner products. It therefore respects zero-length relations and extends by completion to a unitary onto the closed joint word span. The modes act on their own tensor factors there. The mode series converge on each finite level by @weightedstress. We still have to check that closing the resulting operator inside the span gives the same readings as using the full theory.
+Write $G_0$ for the closure on the span and $G_f$ for the full operator. Both are self-adjoint by @corepass, using the finite levels in their respective spaces and the total-energy estimates after @fifteencoreinputs. Since $G_f$ is closed it extends $G_0$. Let $z$ be nonreal and let $u$ belong to the span.
+=fifteenrestriction v=(G_0-z)^{-1}u :: self-adjoint resolvent in the span
+> (G_0-z)v=u :: inverse
+> (G_f-z)v=u :: extension
+> v=(G_f-z)^{-1}u :: uniqueness in the full space
+Thus the resolvents agree on the span. The continuous function argument after @reslimit gives the same spectral action there and hence the same vacuum law. This argument does not require the whole theory to be a product.
+Still under A1501 use the two vacuum modules of @wordfactor with product vacuum $\Omega_+\otimes\Omega_-$. Write $A_+=\mathsf T(f)$ and $A_-=\overline{\mathsf T}(f_{\rm ref})$. The bar marks the second ray. In their two spectral representations let $u,v$ be the separate readings. Multiplication by the real function $2\pi(u+v)$ is self-adjoint on its maximal domain by §9.2. It agrees with $2\pi(A_+\otimes\mathbf1+\mathbf1\otimes A_-)$ on finite sums of products of finite-energy vectors. These span the finite-level core by the decomposition into pairs of energies. The multiplier extends the closure and hence equals it, since adjoints reverse inclusion between self-adjoint operators.
+The product vacuum assigns a rectangle of readings the squared norm of the tensor product of its two projected vectors. This is the product of the two individual probabilities. Rectangles determine the probability measure by §9.1. Thus the readings are independent, and each has zero mean by @fifteenone. Only now impose A1503 for the two-ray fourth moment. In the product of the auxiliary vacuum modules, the same argument gives independence. The sum of their readings has a finite fourth moment, as can be checked before expanding that power.
+=fifteenfourthsum (u+v)^2\le 2(u^2+v^2) :: Cauchy–Schwarz
+> (u+v)^4\le4(u^2+v^2)^2 :: square
+> \le8(u^4+v^4) :: Cauchy–Schwarz on the squares
+> \mathbb E(u+v)^4\le8(\|A_+^2\Omega_+\|^2+\|A_-^2\Omega_-\|^2) :: @fourthdomain
+> \le C :: @fifteenadjoint
+The only mixed term that survives the fourth-power average is the product of the squares. Each term containing a first power on one side averages to zero by independence.
+=pairfour [DEFINED] Y_*=2\pi(u+v) :: paired reading in modular units
+> \mathbb E Y_*=2\pi(\mathbb E u+\mathbb E v) :: linearity
+> =0 :: centered readings
+> \mathbb E Y_*^2=(2\pi)^2(\mathbb E u^2+2\mathbb E(uv)+\mathbb E v^2) :: expand
+> =(2\pi)^2(\mathbb E u^2+2\mathbb E u\,\mathbb E v+\mathbb E v^2) :: independence
+> =(2\pi)^2(\mathbb E u^2+\mathbb E v^2) :: centering
+> =2c_*\kappa_2 :: @varmodes and centering
+> \mathbb E Y_*^4=(2\pi)^4\mathbb E(u^4+4u^3v+6u^2v^2+4uv^3+v^4) :: binomial theorem
+> =(2\pi)^4(\mathbb E u^4+4\mathbb E u^3\,\mathbb E v+6\mathbb E u^2\,\mathbb E v^2+4\mathbb E u\,\mathbb E v^3+\mathbb E v^4) :: independence
+> =(2\pi)^4(\mathbb E u^4+6\mathbb E u^2\,\mathbb E v^2+\mathbb E v^4) :: first moments vanish
+> =(2\pi)^4(\|A_+^2\Omega_+\|^2+\|A_-^2\Omega_-\|^2)+6(c_*\kappa_2)^2 :: @fourthdomain and @varmodes
+> \le C :: @fifteenadjoint and bounded variance on the central interval
+The product vacuum is in the domain of the square of the paired generator. The detector's fourth moment bound holds uniformly for charges from one to two and chord ratios from one quarter to three quarters. At equal arcs and charge one we can test the size of any proposed bound by squaring the second moment.
+=fifteenfourlower \mathbb E Y_*^4\ge(\mathbb E Y_*^2)^2 :: Cauchy–Schwarz against one
+> =(2c_*\kappa_2)^2 :: @pairfour
+> =(8\log2/3)^2 :: charge one at the tie
+> \simeq3.417\ \text{nat}^4 :: evaluate
+The fourth moment is then at least about 3.417 in fourth powers of nats. As the chord ratio tends to either endpoint, the variance and thus its square diverge by @variance. The restriction to the central range kept both the observed intervals and their gaps away from zero length. Within that range we now have enough control to approximate a sum of independent readings.
+## 15.3 | A uniform error for the positive part
+The fourth moment estimate of §15.2 controls charges between one and two. To use it at large charge we must show that the detector reading can be represented by a sum of independent readings in that smaller range. No collection of independent subsystems was specified in our original theory. We will match the probabilities of this one measurement by matching inner products of stress excitations. This requires auxiliary spaces of excitations at charges that need not be integers.
+### The charge-one starting point
+!INPUT|A1504|
+A highest-weight vector $|h\rangle$ has norm one, satisfies $L_0|h\rangle=h|h\rangle$ and is killed by $L_n$ for every $n>0$. Applying negative modes produces descendants. Their level is the energy above $h$. We first work on finite linear combinations of these vectors. We will use a weight above zero to construct an inner product, take the limit of zero weight, and remove the vectors of length zero before completing the space. The resulting module describes stress readings only.
+!Result|The string at charge one|In the finite occupation model A1504 with the zero mode fixed at zero, the stress modes of @chsixstringstress act on the descendants of the empty list as a vacuum module of charge one. Its response to the negative mode of index $-m$ for $m>0$ is @currentscalar.
+For orientation, the empty occupation list $|0\rangle$ is at level zero. Adding one quantum in the first oscillator gives level one. At level two we may excite the second oscillator once or the first oscillator twice. The factors below give unit vectors in the occupation basis of @chsixstringlist.
+=currentmodes |1,0,\ldots\rangle=a_{-1}|0\rangle :: raise frequency one
+> |0,1,0,\ldots\rangle=a_{-2}|0\rangle/\sqrt2 :: divide by the frequency factor
+> |2,0,\ldots\rangle=a_{-1}^2|0\rangle/\sqrt2 :: divide by the repeated occupation factor
+> S_n=\tfrac12\sum_{j\in\mathbb Z}{:}a_{n-j}a_j{:} :: @chsixstringstress
+Normal ordering puts annihilators on the right, so a term with a lowering operation needs an occupied mode. The sum on an occupation vector of level $N$ may be restricted to $|j|\le N+|n|$. Beyond it one index would annihilate above level $N$. The stress descendants can occupy a smaller space than the oscillator lists. For example the level-one list exists but the level-one vacuum stress descendant vanishes by @chsixstringvac.
+The current bracket and its action fix the part of the stress bracket that is visible by commuting with another current. We use the following identities already proved for the string.
+=currentdefect [a_m,a_n]=m\delta_{m+n,0}\mathbf1 :: @chsixstringmode
+> [S_n,a_k]=-k a_{n+k} :: @chsixstringact
+> [[S_m,S_n]-(m-n)S_{m+n},a_k]=0 :: @chsixstringjac
+The scalar part invisible to this test is fixed by the response at level two. Chapter 6 determined it before computing the charge. Thus we may read off all of the vacuum norms at once.
+=currentscalar \|S_{-m}|0\rangle\|^2=(m^3-m)/12 :: @vacmode at unit charge by @chsixstringcharge
+> \|S_{-2}|0\rangle\|^2=(8-2)/12 :: set $m=2$
+> =1/2 :: divide
+At unit charge the squared response of one half at level two fixes the normalization for comparison with other modules.
+### A continuous range of charges
+!Result|Real charge above one|For $c_*>1$ the shifted oscillator modes @improvedmodes obey @vir on A1504 and have the adjoint relation @fifteenpairedadjoint. Real shift parameter $p$ gives a unitary mode representation of lowest weight at least $\beta^2/2$. The level-two response can thus be varied continuously, but real shifts alone will not reach the vacuum.
+The obstruction is already visible at $c_*=3/2$. Introduce a real charge parameter $\beta>0$ and a shift $p$ which we allow to be complex for algebraic calculations. The weight $h$ uses the square of $p$, without conjugation. The real shift and its complex extension are compared with earlier oscillator constructions in [^3].
+=improvedmodes [DEFINED] \beta=\sqrt{(c_*-1)/12} :: fix target charge
+> [DEFINED] h=(p^2+\beta^2)/2 :: zero-mode shift
+> [DEFINED] L_n(p)=S_n+(p+\mathrm i\beta n)a_n+h\delta_{n,0}\mathbf1 :: shifted stress
+> L_0(p)=S_0+h\mathbf1 :: $a_0=0$
+> L_n(p)|0\rangle=0\quad(n>0) :: both annihilate the empty list
+> \beta^2=1/24\quad(c_*=3/2) :: substitute
+> h\ge1/48\quad(p\in\mathbb R,\ c_*=3/2) :: nonnegative square
+For real $p$ the lowest possible weight in the example is one forty-eighth. For real $p$, the first diagonal entry in @fifteenexgram gives $\|L_{-2}(p)|0\rangle\|^2=4h+c_*/2$. This depends continuously on $p$ by @improvedmodes. To reach a weight below $1/48$ we can still calculate with complex $p$ but must check the adjoint carefully. Here the star records the pairing rule on finite lists.
+=fifteenpairedadjoint L_n(p)^*=S_n^*+(\bar p-\mathrm i\beta n)a_n^*+\bar h\delta_{n,0}\mathbf1 :: conjugate coefficients
+> =S_{-n}+(\bar p-\mathrm i\beta n)a_{-n}+\bar h\delta_{n,0}\mathbf1 :: @chsixstringadj and @chsixstringmode
+> =L_{-n}(\bar p) :: $\bar h=(\bar p^2+\beta^2)/2$
+The adjoint switches parameters. A single real parameter therefore gives the required adjoints. The algebraic commutator does not take adjoints, so both factors there use $p$. Write $d_n=p+\mathrm i\beta n$. The cross terms come from commuting a string stress with a current in the two orders.
+=currentcross [S_m,d_n a_n]+[d_m a_m,S_n]=-n d_n a_{m+n}+m d_m a_{m+n} :: @currentdefect and antisymmetry
+> m d_m-n d_n=m(p+\mathrm i\beta m)-n(p+\mathrm i\beta n) :: substitute
+> =(m-n)p+\mathrm i\beta(m^2-n^2) :: distribute
+> =(m-n)[p+\mathrm i\beta(m+n)] :: factor
+> =(m-n)d_{m+n} :: definition
+This accounts for the full current term of the desired bracket. Only opposite indices can contribute a scalar, both from the current commutator and from the shift of the zero mode.
+=fifteencentral [d_m a_m,d_{-m}a_{-m}]=m d_m d_{-m}\mathbf1 :: @currentdefect
+> m d_m d_{-m}-2mh=m(p+\mathrm i\beta m)(p-\mathrm i\beta m)-2mh :: subtract the shift in $2mL_0(p)$
+> =m(p^2+\beta^2m^2)-2mh :: difference of squares
+> =m(p^2+\beta^2m^2)-m(p^2+\beta^2) :: insert weight
+> =\beta^2(m^3-m) :: cancel
+> (m^3-m)/12+\beta^2(m^3-m)=(1+12\beta^2)(m^3-m)/12 :: add the original scalar
+> =c_*(m^3-m)/12 :: @improvedmodes
+This verifies the bracket for the desired charge. For real $p$ the ordinary oscillator norm gives a positive inner product. For complex $p$ the useful pairing will instead involve two different sets of descendants.
+### A test for a vector missed by all descendants
+!Result|No joint kernel at positive level|Use A1504 and @improvedmodes with $c_*>1$, $h>0$ and $p$ chosen in @fifteenparameter. At both $p$ and $\bar p$ no nonzero vector of positive level is killed by all positive modes. Ordered descendants span and form a basis at every level. The pairing test below will therefore detect every excitation in that level.
+For a detector sensitive to only one frequency, excitations at another frequency could be invisible. To exclude a vector invisible to all the lowering modes we will add their effects in an operator whose imaginary part has one strict sign. At charge three halves choose $h=1/96$, below the real-parameter range just found. At this weight the required parameter is purely imaginary. In general choose
+=fifteenparameter [DEFINED] p=\begin{cases}\sqrt{2h-\beta^2}&2h\ge\beta^2,\\ \mathrm i\sqrt{\beta^2-2h}&2h<\beta^2.\end{cases} :: solve @improvedmodes
+> |\operatorname{Im}p|^2=\max(0,\beta^2-2h) :: square its imaginary part
+> <\beta^2 :: $h>0$ and $\beta>0$
+> |\operatorname{Im}p|<\beta :: take positive root
+> p=\mathrm i\sqrt{1/24-1/48} :: example $c_*=3/2,\ h=1/96$
+> =\mathrm i/\sqrt{48} :: subtract
+For this example even the smaller of the two coefficients $\beta\pm\operatorname{Im}p$ is positive. At every positive weight the strict inequality applies to both conjugate choices.
+On level $N$ the following auxiliary operator lowers by $n$ and raises back by the same amount. Only $1\le n\le N$ can contribute. Separate its cubic term, which contains three oscillator actions.
+=auxoperator [DEFINED] C_{\rm aux}(p)=\sum_{n>0}n a_{-n}L_n(p) :: finite sum on the level
+> =\sum_{n>0}n a_{-n}S_n+\sum_{n>0}n(p+\mathrm i\beta n)a_{-n}a_n :: @improvedmodes
+The second sum has diagonal entries in the occupation basis. We want to show that the first sum has real expectation in every vector, even when the entries of that vector are complex. For $n>0$ split the ordered current pair according to the sign of each index. Terms with an index zero vanish.
+=currentpositive S_n=\tfrac12\sum_{j<0}a_j a_{n-j}+\tfrac12\sum_{j>n}a_{n-j}a_j+\tfrac12\sum_{0<j<n}a_{n-j}a_j :: @currentmodes
+> =\tfrac12\sum_{k>0}a_{-k}a_{n+k}+\tfrac12\sum_{j>n}a_{n-j}a_j+\tfrac12\sum_{0<j<n}a_{n-j}a_j :: $k=-j$ in the first sum
+> =\sum_{k>0}a_{-k}a_{n+k}+\tfrac12\sum_{j=1}^{n-1}a_{n-j}a_j :: $k=j-n$ in the second gives another half
+Each product with two raising operations commutes in those two operations. Thus in the first part of the cubic sum exchanging the indices gives the same product with the other index as coefficient. Averaging the two expressions makes it match its adjoint.
+=currentcubic \sum_{n>0}n a_{-n}S_n=\sum_{n,k>0}n a_{-n}a_{-k}a_{n+k}+\tfrac12\sum_{n>j>0}n a_{-n}a_{n-j}a_j :: substitute @currentpositive
+> =\tfrac12\sum_{n,k>0}(n+k)a_{-n}a_{-k}a_{n+k}+\tfrac12\sum_{n>j>0}n a_{-n}a_{n-j}a_j :: average over interchanging n and k in the first sum
+> =\tfrac12\sum_{n,k>0}(n+k)(a_{-n}a_{-k}a_{n+k}+a_{-(n+k)}a_k a_n) :: rename old j as n and old $n-j$ as k in the second sum
+> (a_{-n}a_{-k}a_{n+k})^*=a_{-(n+k)}a_k a_n :: reverse order
+The cubic part is Hermitian. Its contribution to the imaginary part vanishes. For a nonzero vector $v$ of positive level $N$ at least one lowering oscillator acts nontrivially, since the sum of their squared lengths measures the level.
+=fifteenpositive \sum_{n>0}\|a_n v\|^2=\sum_{n>0}\langle v,a_{-n}a_n v\rangle :: adjoint
+> =\langle v,S_0v\rangle :: @chsixstringadj at zero
+> =N\|v\|^2 :: level operator
+> >0 :: positive level and nonzero vector
+> \operatorname{Im}p+\beta n\ge\beta-|\operatorname{Im}p| :: $n\ge1$
+> >0 :: @fifteenparameter
+Each contributing index has a strictly positive multiplier. There is no possible cancellation among the terms in the imaginary part.
+=currentimag \operatorname{Im}\langle v,C_{\rm aux}(p)v\rangle=\operatorname{Im}\sum_{n>0}n(p+\mathrm i\beta n)\langle v,a_{-n}a_nv\rangle :: @auxoperator and @currentcubic
+> =\operatorname{Im}\sum_{n>0}n(p+\mathrm i\beta n)\|a_nv\|^2 :: transfer the adjoint
+> =\sum_{n>0}n(\operatorname{Im}p+\beta n)\|a_n v\|^2 :: imaginary part of each coefficient
+> >0 :: @fifteenpositive
+If every positive mode killed $v$, the definition of the auxiliary operator would give zero. This contradiction holds also for the conjugate parameter since only the magnitude of its imaginary part entered the lower bound.
+Spanning follows by induction on the level. The empty list spans level zero. Suppose all lower levels are spanned at parameter $p$, and consider a vector $v$ at level $N$ orthogonal to every descendant there. For any $1\le n\le N$ and any $u$ of level $N-n$ the induction hypothesis gives
+=fifteenspanning 0=\langle L_{-n}(p)u,v\rangle :: raised lower descendants
+> =\langle u,L_n(\bar p)v\rangle :: @fifteenpairedadjoint
+> L_n(\bar p)v=0 :: every u at the output level can be tested
+> L_n(\bar p)v=0\quad(n>N) :: negative output level absent
+> v=0 :: @currentimag for the conjugate parameter
+The orthogonal complement vanishes in a finite-dimensional level. This proves spanning, and exchanging the parameters proves it for the other list. To order a word, interchange adjacent negative modes until their absolute indices are decreasing from left to right, allowing ties. The commutator has shorter length and the exchanged word has one fewer inverted pair. Induction on length and then on the number of inversions terminates the process. Each ordered word corresponds to the occupation list counting the number of its modes of each size. Its level equals the level of that list. Thus the number of ordered words is exactly the dimension of the space they span. They are a basis.
+### Positivity of the paired matrix
+!Result|Positive inner products|At fixed $c_*>1$, $h>0$ and each finite level, the matrix @pairedgram formed from the two bases obtained after @fifteenspanning is a polynomial in $h$ and is positive definite. This lets us assign squared lengths to stress excitations even below the real-parameter threshold.
+At level one there is a single ordered descendant. Its two oscillator vectors are different for nonreal $p$. Pairing the vector for $\bar p$ on the left with the one for $p$ on the right gives the desired length.
+=fifteenlevelone L_{-1}(p)|0\rangle=(p-\mathrm i\beta)a_{-1}|0\rangle :: @improvedmodes and @chsixstringvac
+> \langle L_{-1}(\bar p)|0\rangle,L_{-1}(p)|0\rangle\rangle=(p+\mathrm i\beta)(p-\mathrm i\beta)\|a_{-1}|0\rangle\|^2 :: conjugate the first coefficient
+> =(p+\mathrm i\beta)(p-\mathrm i\beta) :: unit occupation
+> =p^2+\beta^2 :: difference of squares
+> =2h :: @improvedmodes
+> =1/48 :: example in @fifteenparameter
+Both entries refer to descendants of the empty list. The positive result is not the norm squared of either individual oscillator vector for imaginary $p$. Solution 2 gives the first two-word example.
+Write $v_\lambda(p)$ for the word with ordered indices $\lambda$ applied to the empty list and $B_p$ for the matrix of these columns in the orthonormal occupation basis at level $N$. Pair the two bases in the same order as in the level-one test.
+=pairedgram [DEFINED] G_N(h)_{\lambda\mu}=\langle v_\lambda(\bar p),v_\mu(p)\rangle :: paired bases
+> G_N(h)=B_{\bar p}^* B_p :: matrix product
+> \det G_N(h)=\det(B_{\bar p}^*)\det B_p :: determinant of product
+> =\overline{\det B_{\bar p}}\det B_p :: determinant of adjoint
+> \ne0 :: both lists are bases
+The two lists are bases of the same level. Their square coordinate matrices are both invertible, so the determinant of the pairing is nonzero. This excludes a zero eigenvalue even where the two lists differ. Transferring each mode from the bra to the ket by @fifteenpairedadjoint leaves positive modes at parameter $p$ on the left of the ket word. Move these modes to the right with @vir. Each commutator shortens the word, a zero mode gives $h$ plus the level on which it acts, and a positive mode reaching the end kills the empty list. What remains after taking the vacuum entry is a polynomial in $h$ at fixed charge. This is exactly the recursion for the formal highest-weight Gram matrix. Its determinant is called the Kac determinant. We need no formula for its roots.
+For real $p$ the two bases coincide, hence their Gram matrix is positive definite. The entries of $G_N(h)-G_N(h)^*$ are polynomials in the real variable $h$. They vanish on $h\ge\beta^2/2$ and so vanish identically. We therefore have a Hermitian matrix throughout the positive half-line. To control its smallest eigenvalue write $\lambda_{\min}(B)$ for the minimum of $\langle u,Bu\rangle$ over unit vectors, attained at an eigenvector by diagonalization. For two Hermitian matrices $B,C$ choose such a unit eigenvector $v$ for $C$.
+=fifteencontinuity \lambda_{\min}(B)\le\langle v,Bv\rangle :: minimum over unit vectors
+> =\lambda_{\min}(C)+\langle v,(B-C)v\rangle :: subtract and add C
+> \le\lambda_{\min}(C)+\|B-C\| :: operator norm
+> |\lambda_{\min}(B)-\lambda_{\min}(C)|\le\|B-C\| :: use both orders
+Polynomial entries in finite dimension are norm continuous. The smallest eigenvalue cannot pass from positive to nonpositive without vanishing at some positive weight. This would contradict @pairedgram. All the formal squared lengths of nonzero combinations at a fixed positive weight are thus strictly positive.
+### Taking the vacuum limit
+!Result|The vacuum limit|For every fixed $c_*>1$, letting $h$ decrease to zero in @pairedgram gives nonnegative forms. Removing their null vectors and completing gives a unitary vacuum module. The level-one excitation disappears, while the squared level-two response is $c_*/2$.
+At each level take the limit of the polynomial Gram matrix on the fixed list of word labels. Every squared length has a nonnegative limit. The argument for spanning used strict positivity in @currentimag and need not survive at weight zero. We keep the formal words and pass the identities instead of assuming the bases survive.
+We need the mode actions on the whole word lists as well as their scalar pairings. Fix the reduction order, always commuting the acting mode past the leftmost remaining negative mode. For $j>0$ and $k>0$, let $w$ be the suffix at level $d$.
+=fifteenwordaction L_j L_{-k}w=L_{-k}L_jw+[L_j,L_{-k}]w :: interchange
+> =L_{-k}L_jw+(j+k)L_{j-k}w+\frac{c_*}{12}(j^3-j)\delta_{j,k}w :: @vir
+> L_0w=(h+d)w :: weight of the suffix
+In the first term the positive mode has a shorter suffix to cross. In the commutator term a positive mode also has a shorter suffix, and a positive mode at the far right annihilates the empty list. Reduce negative modes by the length and inversion induction after @fifteenspanning. A zero mode contributes the scalar in @fifteenwordaction. Each step uses only addition and multiplication of polynomials in $h$. For real $p$ all reductions agree because the lists are bases. Their polynomial coefficients thus agree for all $h$, as do the coefficients in the commutator identities.
+Give different levels zero inner product. On level $N$ denote the Gram matrix by $G_N$ and let $M_j(N)$ take the coefficient column of a word combination to its image at level $N-j$. Negative levels mean zero spaces. For coefficient columns $u,v$ at levels $N,N-j$ respectively, the real-parameter adjoint rule reads
+=fifteenmatrixadj (M_j(N)u)^*G_{N-j}v=u^*G_N M_{-j}(N-j)v :: @fifteenpairedadjoint
+> u^*M_j(N)^*G_{N-j}v=u^*G_N M_{-j}(N-j)v :: adjoint of a product
+> M_j(N)^*G_{N-j}=G_N M_{-j}(N-j) :: all pairs of coordinate columns
+Both sides have polynomial entries in real $h$. Their agreement for all $h\ge\beta^2/2$ therefore extends to zero without inverting a possibly singular matrix. The argument of @chsixquotient uses only nonnegativity and the adjoint rule. Thus null linear combinations are orthogonal to all words and their images under every mode are null linear combinations. For the two lowest nonempty levels this leaves different outcomes.
+=fifteennull \|L_{-1}\Omega\|^2=0 :: @fifteenlevelone at zero weight
+> \|L_{-2}\Omega\|^2=c_*/2 :: @vacmode
+> =3/4 :: $c_*=3/2$
+Complete the orthogonal sum of the quotients of the levels. The surviving weight-zero vector is killed also by the mode of index minus one. The level-two squared length tends to one half as the charge decreases to one, in agreement with the string. We have the required vacuum modules for every charge at least one.
+### Matching a nonintegral charge
+!Result|The charges add|For A1501 with $c\ge1$, choose $n_c$ and $c_*$ by @copycharge. The diagonal modes of $n_c$ independent auxiliary vacuum pairs have charge $c$ on each ray. Their diagonal vacuum descendants reproduce the physical stress sector. This construction can match the stress response without finding a new field theory for each $c_*$.
+For example, take $c=7/2$. Three copies each with charge $7/6$ give exactly the desired total. Four copies would require a charge below one and we have not constructed such auxiliary modules at arbitrary real charge. The general choice takes the integer part.
+=copycharge [DEFINED] n_c=\lfloor c\rfloor :: number of copies
+> n_c\le c<n_c+1 :: integer part
+> 1\le c/n_c<1+1/n_c :: divide by the positive integer
+> 1+1/n_c\le2 :: $n_c\ge1$
+> [DEFINED] c_*=c/n_c :: copy charge
+> c_*=(7/2)/3 :: example
+> =7/6 :: divide
+The copy charge lies between one and two, the range in §15.2. Make a tensor product with one auxiliary pair in each factor and the product vacuum. The diagonal modes act by summing the corresponding actions. In the addition law of @chsixstringadd only the scalar part changes when a charge-one string is replaced by one of these modules.
+=diagvir [DEFINED] L_j^{\rm diag}=\sum_{a=1}^{n_c}L_j^{(a)} :: act on all copies on one ray
+> [L_j^{\rm diag},L_k^{\rm diag}]=\sum_{a=1}^{n_c}[L_j^{(a)},L_k^{(a)}] :: distinct factors commute as in @chsixstringadd
+> =(j-k)L_{j+k}^{\rm diag}+\frac{n_c c_*}{12}(j^3-j)\delta_{j+k,0}\mathbf1 :: add the individual brackets
+> =(j-k)L_{j+k}^{\rm diag}+\frac c{12}(j^3-j)\delta_{j+k,0}\mathbf1 :: @copycharge
+The other ray has the same charge and commutes with the first. The vacuum is killed by the required modes in each copy. Consequently the word calculation following @chsixquotient applies on each ray. Only the commutators, adjoint identities and vacuum conditions enter that calculation, all verified here for these modules. Write $w_j$ for a physical word on the vacuum and $v_j$ for the word with the same ordered indices using the diagonal modes. Define $W$ by replacing each $w_j$ with $v_j$ in a finite sum.
+=fifteenwordunitary \left\|\sum_j d_jv_j\right\|^2=\sum_{i,j}\bar d_i d_j\langle v_i,v_j\rangle :: expand
+> =\sum_{i,j}\bar d_i d_j\langle w_i,w_j\rangle :: common vacuum Gram entries on both rays by @wordfactor
+> =\left\|\sum_j d_jw_j\right\|^2 :: combine
+Hence every relation maps to zero and $W$ extends to a unitary between the two closed spans. Appending the same acting mode on the left of each corresponding word shows that $W$ intertwines the two actions. Within the tensor product there may also be excitations that the summed modes cannot produce.
+### The distribution of the sum
+!Result|The spatial log ratio as a sum|For A1501 with $c\ge1$, the centered reading has the law @copylaw, with one independent summand $Y_{*,a}$ from @pairfour per copy. For $x$ outside the central range this denotes the same two-ray spectral sum, without the uniform fourth moment bound. Any test depending only on this one reading gives the same statistics in the two descriptions.
+Inner products on finite words determine the actions of individual modes. The detector tests the spectrum of their unbounded sum, so we must also identify the closed actions. In either Hilbert space let $P_0$ project onto the corresponding closed word span and let $G$ denote the centered generator there extended to the ambient space by the full smeared action. The span splits by levels. Within a level the orthogonal complement is preserved under passage to the output complement because the adjoint mode sends each word to a combination of words.
+=fifteendiagprojection \langle w,L_j v\rangle=\langle L_{-j}w,v\rangle :: finite-level word w and orthogonal input v
+> =0 :: the adjoint image belongs to the word span
+> P_0 L_j=L_jP_0 :: both summands invariant on finite levels
+> P_0G u=GP_0 u :: convergence of both stress sums on finite-level u by @weightedstress
+The finite-level modes act inside their respective word spaces by commuting through a word. Hence the equality for the projection applies to both lists of modes. For a general $u\in\operatorname{Dom}G$, choose finite-level $u_i$ converging to it with $Gu_i\to Gu$ by @corepass with total energy as after @fifteencoreinputs.
+=fifteendiaggraph P_0u_i\to P_0u :: bounded projection
+> GP_0u_i=P_0Gu_i :: @fifteendiagprojection
+> P_0Gu_i\to P_0Gu :: graph approximation
+> P_0u\in\operatorname{Dom}G :: closedness
+> GP_0u=P_0Gu :: same graph limit
+When $P_0u=u$, @fifteendiaggraph gives $P_0u_i\to u$ and $GP_0u_i\to P_0Gu=Gu$. The projected finite vectors thus form a core for the restriction. The projection commutes also with the resolvents by applying this identity to $u=(G-z)^{-1}w$ for nonreal $z$ and using uniqueness as in @fifteenrestriction. The unitary $W$ on words intertwines the mode sums on those cores, so their closures and hence their spectral functions agree on the two spans.
+In the tensor product the sum of the individual generators is multiplication by the sum of their readings in the product spectral representation. The self-adjoint multiplication operator agrees on the finite-level core, exactly the criterion used before @fifteenfourthsum. In the product vacuum those readings are independent. For instance at $c=7/2$ the variance is three times the copy variance, as we can verify without comparing higher moments.
+=fifteendiagvar 3\operatorname{Var}Y_*=3(2c_*\kappa_2) :: @fifteenboth on a pair
+> =3(2\cdot7/6)\kappa_2 :: example @copycharge
+> =7\kappa_2 :: multiply
+> =\sigma^2 :: @variance at $c=7/2$
+The variance check alone gives no distribution. The unitary $W$ and the spectral argument after @fifteendiaggraph give equality of probabilities for all Borel sets of readings, called equality in law. To write it in a form that also applies to the finite ring, use the characteristic function $\chi_Y(t)=\mathbb E e^{\mathrm i tY}$ of a real reading $Y$. This Fourier convention has a positive sign and no factor of two pi.
+=copylaw D-m\ \stackrel{\rm law}{=}\ \sum_{a=1}^{n_c}Y_{*,a} :: spectral equivalence in the two vacuum vectors
+> \langle e^{\mathrm i t(D-m)}\rangle=\mathbb E e^{\mathrm i t\sum_aY_{*,a}} :: test the common law
+> =\mathbb E\prod_a e^{\mathrm i tY_{*,a}} :: exponential of a sum
+> =\prod_a\mathbb E e^{\mathrm i tY_{*,a}} :: independent copies by @fubini
+> =(\mathbb E e^{\mathrm i tY_*})^{n_c} :: identical distributions
+The characteristic function of the centered reading is the product of the characteristic functions of the copies. Since the copies share one law, we raise the single-copy value to the power given by the copy count. A detector averaging either the sine or cosine of the reading times a chosen frequency can recover the imaginary or real part of this function. The tensor construction only identifies the distribution of the stress reading. It imposes no independent-copy description on the other degrees of freedom of the field.
+### Recovering the probabilities from the transform
+!Result|The transform fixes the law|Two probability measures on the real line with equal characteristic functions at every real frequency assign equal probabilities to every Borel set. Thus knowing both oscillatory averages over all frequencies suffices to predict a threshold detector.
+A single frequency cannot suffice. For instance both the value zero and the value $2\pi$ give the same phase at frequency one. To use every frequency without assuming a probability density, smooth a probability measure $\mu$ by the Gaussian $g_\epsilon$ of @smoothfour. Here $g_\epsilon(s)=\epsilon^{-1}e^{-\pi(s/\epsilon)^2}$ and $\chi_\mu(t)=\int e^{\mathrm i ty}\,d\mu(y)$ is the characteristic function of the original measure.
+=fifteensmooth [DEFINED] p_\epsilon(x)=\int g_\epsilon(x-y)\,d\mu(y) :: resolution $\epsilon>0$
+> =\int\int e^{2\pi\mathrm i(x-y)\xi} e^{-\pi\epsilon^2\xi^2}\,d\xi\,d\mu(y) :: @smoothfour
+> =\int e^{2\pi\mathrm i x\xi}e^{-\pi\epsilon^2\xi^2}\left(\int e^{-2\pi\mathrm i y\xi}\,d\mu(y)\right)d\xi :: @fubini by integrable Gaussian and unit mass
+> =\int e^{2\pi\mathrm i x\xi}e^{-\pi\epsilon^2\xi^2}\chi_\mu(-2\pi\xi)\,d\xi :: characteristic function
+Two such measures produce the same smoothed density at every positive resolution. For a bounded continuous function $u$ the mean against this density tends to its mean in the original law. In the next display the integrable bound is $\sup|u|$ times the Gaussian density of @smoothfour at resolution one.
+=fifteentest \int u(x)p_\epsilon(x)\,dx=\int\int u(x)g_\epsilon(x-y)\,dx\,d\mu(y) :: @fubini since the density integrates to one
+> =\int\int u(y+\epsilon z)e^{-\pi z^2}\,dz\,d\mu(y) :: substitute $x=y+\epsilon z$
+> \longrightarrow\int\int u(y)e^{-\pi z^2}\,dz\,d\mu(y) :: @ninedom and continuity
+> =\int u(y)\,d\mu(y) :: Gaussian integral
+Thus both original measures agree on these tests. For a threshold $b$ use the continuous test equal to one up to $b$, decreasing linearly to zero at $b+1/j$ and zero above that. The tests are bounded by one and converge pointwise to the indicator of the closed half-line ending at $b$. By @ninedom the cumulative probabilities agree even at atoms. They determine the measure by §9.1.
+### The normal comparison equation
+!INPUT|A1505|
+The difference between the independent sum and a normal reading can be tested with functions whose values cannot change faster than their inputs. This includes a pointer that starts recording once the reading crosses zero.
+!Result|Stein's equation|For the standard normal law and a real continuously differentiable function $h$ with $|h'|\le1$, equation @steineq has a solution with $|g|\le1$, $|g''|\le2$ and derivative Lipschitz with constant two. The derivative bounds will control the effect of removing one summand from the detector input.
+In this calculation $h$ is a test function, unrelated to the weight of a mode representation. Write $Z_{\rm N}$ for a standard normal variable. Its density is $\phi$ and its cumulative probability is $\Phi$. To obtain a normal variable of mean $m$ and positive spread $\sigma$, multiply the standard reading by the desired spread and then add the desired mean. This gives $m+\sigma Z_{\rm N}$. The next calculation checks that the starting reading has zero mean and unit variance.
+=normalfunctions [DEFINED] \phi(y)=e^{-y^2/2}/\sqrt{2\pi} :: standard normal density
+> [DEFINED] \Phi(y)=\int_{-\infty}^y\phi(s)\,ds :: cumulative probability
+> \int_{\mathbb R}\phi(y)\,dy=1 :: @gaussian
+> \mathbb E Z_{\rm N}=0 :: odd integrand
+> \phi'(y)=-y\phi(y) :: differentiate exponential
+> \mathbb E Z_{\rm N}^2=-\int_{\mathbb R} y\phi'(y)\,dy :: substitute derivative
+> =-[y\phi(y)]_{-\infty}^{\infty}+\int_{\mathbb R}\phi(y)\,dy :: integrate by parts
+> =1 :: exponential decay and unit mass
+Call $h$ one-Lipschitz if $|h(y)-h(v)|\le |y-v|$ for every pair of arguments. The test $y_+$ has this property because on either half-line its slope is zero or one, and across zero the distance of the two arguments is at least the positive one. Each such test grows at most as $|h(0)|+|y|$. The supremum of the absolute differences of test means for two laws with finite first moments is their Wasserstein distance of order one in our convention.
+For a smooth example take $h(y)=y$. The two inputs $y$ and a standard normal variable differ in test mean by exactly $y$. The constant function $g=-1$ solves the following equation for that example. The left side is arranged to have mean zero under the normal law. The right side subtracts the standard normal average of the test from its value at the given reading. Averaging that side under the detector law therefore measures exactly the difference of the two test means.
+=steineq g'(y)-yg(y)=h(y)-\mathbb E h(Z_{\rm N}) :: Stein equation for the given test
+> (g\phi)'=g'\phi+g\phi' :: product rule
+> =(g'-yg)\phi :: @normalfunctions
+> =(h-\mathbb E h(Z_{\rm N}))\phi :: required equation
+> g(y)\phi(y)=\int_{-\infty}^y(h(v)-\mathbb E h(Z_{\rm N}))\phi(v)\,dv :: integrate for bounded g
+For a bounded solution the term at minus infinity vanishes. Thus boundedness fixes the integration constant. We will verify a solution directly, since a bound on its second derivative requires more than the integral expression alone. Stein's bounded-test formula is background for this method. We derive the estimates here for possibly unbounded tests. [^4]
+Introduce two integrated normal tails $A_h,B_h$ and the normal tail ratios $L_{\rm N},R_{\rm N}$. The subscript zero on an integrated tail below will refer to the identity test.
+=steintails [DEFINED] A_h(y)=\int_{-\infty}^y\Phi(s)h'(s)\,ds :: lower integrated tail
+> [DEFINED] B_h(y)=\int_y^\infty[1-\Phi(s)]h'(s)\,ds :: upper integrated tail
+> [DEFINED] L_{\rm N}(y)=\Phi(y)/\phi(y) :: lower ratio
+> [DEFINED] R_{\rm N}(y)=(1-\Phi(y))/\phi(y) :: upper ratio
+To see why the tails appear, write the test difference as an integral of the derivative starting at a random normal point and ending at $y$. Its length is bounded in mean by $|y|+\mathbb E|Z_{\rm N}|$, finite by the second moment. Hence both double integrals below converge absolutely.
+=fifteensteinsplit h(y)-\mathbb E h(Z_{\rm N})=\int_{\mathbb R}(h(y)-h(v))\phi(v)\,dv :: unit mass
+> =\int_{-\infty}^y\left(\int_v^yh'(s)\,ds\right)\phi(v)\,dv-\int_y^\infty\left(\int_y^v h'(s)\,ds\right)\phi(v)\,dv :: integrate derivative on each side
+> =\int_{-\infty}^y h'(s)\left(\int_{-\infty}^s\phi(v)\,dv\right)ds-\int_y^\infty h'(s)\left(\int_s^\infty\phi(v)\,dv\right)ds :: @fubini
+> =A_h(y)-B_h(y) :: @steintails
+For the identity test the integrands involving the derivative have no sign changes. Since every allowed derivative has magnitude at most one, the two tails of that test dominate all the others separately.
+=steinlinear |A_h(y)|\le A_0(y) :: $\lvert h'\rvert\le1$ in @steintails
+> A_0(y)=\int_{-\infty}^y(y-v)\phi(v)\,dv :: first triangle of @fifteensteinsplit
+> A_0(y)=y\Phi(y)+\int_{-\infty}^y\phi'(v)\,dv :: @normalfunctions
+> =y\Phi(y)+\phi(y) :: density tends to zero at minus infinity
+> |B_h(y)|\le B_0(y) :: $\lvert h'\rvert\le1$ in @steintails
+> B_0(y)=\int_y^\infty(v-y)\phi(v)\,dv :: second triangle
+> B_0(y)=-\int_y^\infty\phi'(v)\,dv-y(1-\Phi(y)) :: @normalfunctions
+> =\phi(y)-y(1-\Phi(y)) :: density tends to zero at infinity
+Combining the tails cancels the derivatives of their moving endpoints. In the next calculation all functions have argument $y$. First differentiate each ratio and each integral.
+=fifteenratios R_{\rm N}'=-\Phi'/\phi-(1-\Phi)\phi'/\phi^2 :: quotient rule
+> =-1+yR_{\rm N} :: @normalfunctions
+> L_{\rm N}'=\Phi'/\phi-\Phi\phi'/\phi^2 :: quotient rule
+> =1+yL_{\rm N} :: @normalfunctions
+> A_h'=\Phi h' :: upper endpoint
+> B_h'=-(1-\Phi)h' :: lower endpoint
+> R_{\rm N}\Phi-L_{\rm N}(1-\Phi)=0 :: both products have numerator $\Phi(1-\Phi)$ and denominator $\phi$
+Weight the lower integral by the upper ratio and conversely. When the derivative hits the integrals the last identity cancels their two contributions.
+=steinderiv [DEFINED] g=-R_{\rm N}A_h-L_{\rm N}B_h :: candidate solution
+> g'=-R_{\rm N}'A_h-L_{\rm N}'B_h-R_{\rm N}A_h'-L_{\rm N}B_h' :: product rule
+> =-R_{\rm N}'A_h-L_{\rm N}'B_h :: @fifteenratios
+> =-(yR_{\rm N}-1)A_h-(yL_{\rm N}+1)B_h :: ratio derivatives
+> =yg+A_h-B_h :: collect
+> =yg+h(y)-\mathbb E h(Z_{\rm N}) :: @fifteensteinsplit
+This verifies the equation. For a second derivative use the line in which the endpoint terms have canceled. This avoids differentiating the test twice.
+=fifteensecond g''=-R_{\rm N}''A_h-L_{\rm N}''B_h-R_{\rm N}'A_h'-L_{\rm N}'B_h' :: differentiate @steinderiv
+> =-R_{\rm N}''A_h-L_{\rm N}''B_h+[-R_{\rm N}'\Phi+L_{\rm N}'(1-\Phi)]h' :: insert endpoint derivatives
+> =-R_{\rm N}''A_h-L_{\rm N}''B_h+[-(yR_{\rm N}-1)\Phi+(yL_{\rm N}+1)(1-\Phi)]h' :: insert ratio derivatives
+> =-R_{\rm N}''A_h-L_{\rm N}''B_h+h' :: terms with y cancel by @fifteenratios
+To bound this expression using @steinlinear we need the signs of the second derivatives of both ratios. For the upper ratio shift the integral variable to measure distance from the threshold.
+=tailratios R_{\rm N}(y)=\int_y^\infty\phi(v)/\phi(y)\,dv :: @steintails
+> =\int_0^\infty e^{-((y+s)^2-y^2)/2}\,ds :: set $v=y+s$
+> =\int_0^\infty e^{-ys-s^2/2}\,ds :: expand the square
+> L_{\rm N}(y)=R_{\rm N}(-y) :: even density
+The second derivative inside the integral contributes the nonnegative factor $s^2$. Keep $y$ and its small perturbation in the same interval $[-K,K]$. By the mean value theorem the difference quotient of the integrand equals its derivative at an intermediate point. Apply the same rule to the difference quotient of the first derivative. The bounds below for $j=1,2$ dominate those two quotients in turn, independently of the perturbation.
+=fifteenratiointegral -ys-s^2/2\le Ks-s^2/2 :: $s\ge0$
+> =K^2-(s/2-K)^2-s^2/4 :: complete the square
+> \le K^2-s^2/4 :: drop a square
+> s^j e^{-ys-s^2/2}\le s^j e^{K^2-s^2/4}\quad(j=0,1,2) :: increasing exponential
+> R_{\rm N}''(y)=\int_0^\infty s^2 e^{-ys-s^2/2}\,ds :: integrable domination for differentiation by @ninedom
+> \ge0 :: nonnegative integrand
+> L_{\rm N}''(y)=R_{\rm N}''(-y) :: two chain rule signs cancel
+> \ge0 :: preceding inequality
+The second derivative of the upper ratio is nonnegative because its integral has a nonnegative integrand. Reflecting the argument gives the lower ratio, and the two derivative signs cancel, so its second derivative is also nonnegative. It remains to fix the size of the bound. The linear example gives the exact sum of the two dominating terms.
+=fifteenlinear R_{\rm N}A_0+L_{\rm N}B_0=R_{\rm N}(y\Phi+\phi)+L_{\rm N}(\phi-y(1-\Phi)) :: @steinlinear
+> =(R_{\rm N}+L_{\rm N})\phi :: cancel by @fifteenratios
+> =1 :: @steintails
+> g_{\rm linear}=-1 :: @steinderiv
+> 0=1-R_{\rm N}''A_0-L_{\rm N}''B_0 :: @fifteensecond for the identity test
+> R_{\rm N}''A_0+L_{\rm N}''B_0=1 :: rearrange
+These two identities allow us to bound both the solution and its second derivative without estimating either tail ratio separately at large arguments.
+=steinbounds |g|\le R_{\rm N}A_0+L_{\rm N}B_0 :: @steinderiv and @steinlinear
+> =1 :: @fifteenlinear
+> |g''|\le1+R_{\rm N}''A_0+L_{\rm N}''B_0 :: @fifteensecond and nonnegative second derivatives
+> =2 :: @fifteenlinear
+> |g'(s)-g'(v)|\le2|s-v| :: mean value theorem
+The derivative is Lipschitz with constant two. It grows at most linearly and can be averaged against any real reading of finite first absolute moment.
+### Leaving one summand out
+!Result|The normal approximation|In A1505 let $W=\sum_a X_a$ be a finite sum of independent centered real summands with finite third absolute moments and total variance one. Every real one-Lipschitz test satisfies @steinthree. For a detector that keeps the positive part, the bound uses only the third absolute moments of its inputs.
+Consider two independent fair signs divided by the square root of two. Their sum is $W$. If the first summand is removed, the remaining one has either sign with equal probabilities regardless of the removed value. This lets us expand the response around a random point independent of the increment. Replacing that point by the full sum too soon would lose independence.
+For the general sum write $v_a=\mathbb E X_a^2$ and $W_a=W-X_a$. Begin with a continuously differentiable test as above. Since $g$ is bounded and $g'$ grows at most linearly, all expectations below are finite by independence and the moment assumptions. The first two terms of the expansion after multiplication by the removed summand have simple averages.
+=fifteenleave \mathbb E[X_ag(W_a)]=\mathbb E X_a\,\mathbb E g(W_a) :: independence
+> =0 :: centering
+> \mathbb E[X_a^2g'(W_a)]=\mathbb E X_a^2\,\mathbb E g'(W_a) :: independence
+> =v_a\mathbb E g'(W_a) :: variance
+The constant response drops out and the slope receives exactly the variance weight. To bound the remainder, traverse the signed increment by a parameter from zero to one. This parameter always increases even for a negative increment.
+=steintaylor g(W)-g(W_a)=\int_0^1\frac d{dt}g(W_a+tX_a)\,dt :: endpoints of the segment
+> =X_a\int_0^1 g'(W_a+tX_a)\,dt :: chain rule
+> [DEFINED] R_a=g(W)-g(W_a)-X_a g'(W_a) :: Taylor remainder
+> =X_a\int_0^1[g'(W_a+tX_a)-g'(W_a)]\,dt :: subtract the initial slope
+> |R_a|\le |X_a|\int_0^1|g'(W_a+tX_a)-g'(W_a)|\,dt :: triangle inequality
+> \le |X_a|\int_0^1 2t|X_a|\,dt :: @steinbounds
+> =X_a^2 :: integrate
+The third absolute moment bounds the mean magnitude of the product of the increment and the remainder. For comparison to the derivative at the full sum, moving the slope over the same segment uses the Lipschitz bound again.
+=steinsums \mathbb E[Wg(W)]=\sum_a\mathbb E[X_ag(W)] :: expand W
+> =\sum_a\mathbb E[X_ag(W_a)+X_a^2g'(W_a)+X_aR_a] :: @steintaylor
+> =\sum_a v_a\mathbb E g'(W_a)+\sum_a\mathbb E[X_aR_a] :: @fifteenleave
+> \left|\mathbb E[Wg(W)]-\sum_a v_a\mathbb E g'(W_a)\right|=\left|\sum_a\mathbb E[X_aR_a]\right| :: isolate remainder
+> \le\sum_a\mathbb E|X_aR_a| :: triangle inequality
+> \le\sum_a\mathbb E|X_a|^3 :: @steintaylor
+> \mathbb E g'(W)-\sum_a v_a\mathbb E g'(W_a)=\sum_a v_a\mathbb E[g'(W)-g'(W_a)] :: total variance one
+> \left|\mathbb E g'(W)-\sum_a v_a\mathbb E g'(W_a)\right|\le2\sum_a v_a\mathbb E|X_a| :: @steinbounds
+Both errors refer to the same weighted average. To express the second one using third moments alone, take $u,v$ independent with the law of $|X_a|$. Larger inputs have larger squares, so the product of the differences below cannot be negative.
+=fifteenthird 0\le\mathbb E[(u^2-v^2)(u-v)] :: factors have matching signs
+> =\mathbb E u^3+\mathbb E v^3-\mathbb E(u^2v)-\mathbb E(v^2u) :: expand
+> =2\mathbb E|X_a|^3-2v_a\mathbb E|X_a| :: independence and common law
+> v_a\mathbb E|X_a|\le\mathbb E|X_a|^3 :: solve inequality
+Adding the two errors now gives a factor of three. The resulting estimate agrees with the independent-sum estimate in [^4].
+=steinthree |\mathbb E h(W)-\mathbb E h(Z_{\rm N})|=|\mathbb E g'(W)-\mathbb E[Wg(W)]| :: average @steineq
+> \le2\sum_a v_a\mathbb E|X_a|+\sum_a\mathbb E|X_a|^3 :: triangle inequality through @steinsums
+> \le3\sum_a\mathbb E|X_a|^3 :: @fifteenthird
+Our positive-part test has a corner, so its derivative fails to exist at exactly the reading of interest. For a general one-Lipschitz test, average over a short interval of width $\epsilon>0$. The average has a continuous derivative since the original test is continuous.
+=fifteentestaverage [DEFINED] h_\epsilon(y)=\epsilon^{-1}\int_0^\epsilon h(y+t)\,dt :: uniform average
+> =\epsilon^{-1}\int_y^{y+\epsilon}h(s)\,ds :: shift variable
+> h_\epsilon'(y)=[h(y+\epsilon)-h(y)]/\epsilon :: differentiate endpoints
+> |h_\epsilon'(y)|\le1 :: Lipschitz test
+> |h_\epsilon(y)-h(y)|\le\epsilon^{-1}\int_0^\epsilon |h(y+t)-h(y)|\,dt :: triangle inequality
+> \le\epsilon^{-1}\int_0^\epsilon t\,dt :: Lipschitz test
+> =\epsilon/2 :: integrate
+> |\mathbb E h(W)-\mathbb E h(Z_{\rm N})|\le|\mathbb E(h-h_\epsilon)(W)|+|\mathbb E h_\epsilon(W)-\mathbb E h_\epsilon(Z_{\rm N})|+|\mathbb E(h_\epsilon-h)(Z_{\rm N})| :: triangle inequality
+> \le\epsilon/2+|\mathbb E h_\epsilon(W)-\mathbb E h_\epsilon(Z_{\rm N})|+\epsilon/2 :: uniform errors
+> \le\epsilon/2+3\sum_a\mathbb E|X_a|^3+\epsilon/2 :: @steinthree for the average
+> =\epsilon+3\sum_a\mathbb E|X_a|^3 :: combine halves
+Sending the width to zero proves @steinthree also for the positive part. For a sum of $n$ independent fair signs divided by $\sqrt n$ the estimate becomes small as the number of inputs grows.
+=fifteenfair 3\sum_{a=1}^n\mathbb E|X_a|^3=3n(1/\sqrt n)^3 :: all magnitudes equal
+> =3/\sqrt n :: cancel
+> =0.03 :: $n=10000$
+The error in this example is bounded by three hundredths of a standard deviation. To use this in the vacuum calculation we must put the units of the detector back into both the test and the bound.
+### The central range of chord ratios
+!Result|The central range|Under A1501 with $1/4\le x\le3/4$ and $c\ge1$, the difference of the mean positive reading and its normal prediction is bounded by @centralerror, uniformly over the stated range. The bound is in nats, even when the detector's standard deviation increases.
+For the copy law the unscaled variances add to $\sigma^2$. To make the total variance one set $X_a=Y_{*,a}/\sigma$. Positivity of the spread follows from @variance.
+=fifteenscale \sum_a\mathbb E X_a^2=n_c\mathbb E Y_*^2/\sigma^2 :: identical centered copies
+> =2n_cc_*\kappa_2/\sigma^2 :: @pairfour
+> =2c\kappa_2/\sigma^2 :: @copycharge
+> =1 :: @variance
+> [DEFINED] h(y)=(m+\sigma y)_+/\sigma :: rescaled detector test
+> |h(y)-h(v)|\le|\sigma y-\sigma v|/\sigma :: positive part is one-Lipschitz
+> =|y-v| :: positive spread
+The fourth moment in @pairfour gives a finite third absolute moment since $|u|^3\le1+u^4$. The scaled sum and test now satisfy all hypotheses of @steinthree. The smoothing width used in @fifteentestaverage would contribute an error at most $\sigma\epsilon$ after restoring units. It has already gone to zero for each fixed input law before we estimate any dependence on the charge.
+=centralerror |\langle D_+\rangle-\mathbb E(m+\sigma Z_{\rm N})_+|=\sigma|\mathbb E h(W)-\mathbb E h(Z_{\rm N})| :: @copylaw and @fifteenscale
+> \le3\sigma\sum_a\mathbb E|X_a|^3 :: @steinthree
+> =3\sigma n_c\,\mathbb E|Y_*|^3/\sigma^3 :: rescaled identical inputs
+> =3n_c\,\mathbb E|Y_*|^3/\sigma^2 :: cancel
+> =\frac{3\,\mathbb E|Y_*|^3}{2c_*\kappa_2} :: total variance in @fifteenscale
+The number of copies has canceled. Each remaining third moment is bounded using §15.2. The denominator needs a lower bound, since a vanishing variance would invalidate this estimate.
+=fifteenuniformerror \mathbb E|Y_*|^3\le\sqrt{\mathbb E Y_*^2\,\mathbb E Y_*^4} :: Cauchy–Schwarz for $|Y_*|$ and its square
+> \le C :: @pairfour on the central range
+> -\log x\ge1-x :: convex $-\log x$ lies above its tangent at one
+> -\log(1-x)\ge x :: same inequality at the complementary ratio
+> \kappa_2\ge(1+1)/3 :: @variance
+> 2c_*\kappa_2\ge4/3 :: $c_*\ge1$
+Thus the absolute difference is bounded independently of charge and configuration throughout this range. This proof uses many auxiliary pairs when the charge is large. A different argument is needed for small charges and for a pair of very short arcs.
+### Large mean compared with spread
+!Result|The outer range|For a real reading $U_{\rm test}$ of mean $m$ and variance $\sigma^2$, its mean positive part lies in the interval @outsideerror. With A1501 and $0<x\le1/4$ or $3/4\le x<1$ its length is bounded by @tailscale. It is also uniformly bounded when $0<c<1$ and $1/4\le x\le3/4$. A normal reading with matching moments lies in this same interval after averaging its positive part.
+For example a reading of mean minus three nats and spread four nats may sometimes exceed zero. Solution 4 gives a distribution with mean positive part one nat, attaining the first upper bound below. For either sign of a reading $u$ the identity $u_+=(u+|u|)/2$ separates its signed mean from its mean magnitude.
+=outsideerror \mathbb E(U_{\rm test})_+-m_+=\frac{m+\mathbb E|U_{\rm test}|}2-\frac{m+|m|}2 :: separate the two positive parts
+> =\tfrac12(\mathbb E|U_{\rm test}|-|m|) :: cancel signed means
+> \ge0 :: absolute value of mean bounded by mean magnitude
+> \mathbb E|U_{\rm test}|\le\sqrt{\mathbb E U_{\rm test}^2} :: Cauchy–Schwarz against one
+> =\sqrt{m^2+\sigma^2} :: variance formula
+> \mathbb E(U_{\rm test})_+-m_+\le\tfrac12(\sqrt{m^2+\sigma^2}-|m|) :: substitute
+At zero mean the interval above the sharp value has length at most half the spread. The same bound holds everywhere. For nonzero mean we can instead divide the variance by a quantity of the order of the mean magnitude.
+=fifteenrational (|m|+\sigma)^2=m^2+\sigma^2+2|m|\sigma :: expand
+> \ge m^2+\sigma^2 :: nonnegative spread
+> \sqrt{m^2+\sigma^2}\le |m|+\sigma :: take nonnegative roots
+> \sqrt{m^2+\sigma^2}-|m|\le\sigma :: subtract the mean magnitude
+> \tfrac12(\sqrt{m^2+\sigma^2}-|m|)=\frac{(m^2+\sigma^2)-|m|^2}{2(\sqrt{m^2+\sigma^2}+|m|)} :: rationalize for $m\ne0$
+> =\frac{\sigma^2}{2(\sqrt{m^2+\sigma^2}+|m|)} :: cancel squares
+> \le\frac{\sigma^2}{4|m|} :: square root at least the mean magnitude
+The first bound covers the remaining charges in the central interval. Both fractions in @variance there have denominators at least one quarter and logarithms of magnitude at most $\log4$.
+=fifteensmallcharge \sigma^2\le\frac{2c}3(4\log4+4\log4) :: @variance for the central interval
+> \le\frac{16}3\log4 :: $c<1$
+> \sigma\le\sqrt{(16/3)\log4} :: take the square root
+> \sigma/2\le\sqrt{(4/3)\log4} :: halve
+Near a vanishing arc it is the second bound that helps. For $0<x\le1/4$ let $a=-\log x$ and $b=-\log(1-x)$. Then $a$ grows while $b$ tends to zero. The following inequalities keep the denominator away from cancellation and control the apparently singular ratio $b/x$.
+=fifteenouterlogs a\ge\log4 :: $x\le1/4$
+> b\le\log(4/3) :: $1-x\ge3/4$
+> \log(4/3)<\tfrac12\log4 :: $4/3<2$
+> b<a/2 :: combine bounds
+> b=\int_0^x\frac{du}{1-u} :: integrate the derivative
+> \le x/(1-x) :: bound integrand by its endpoint value
+> b/x\le1/(1-x) :: divide by positive x
+> b\ge x :: integrand at least one
+> b/x\ge1 :: divide by positive x
+> b/x\longrightarrow1 :: squeeze as $x\downarrow0$
+Now the logarithm that causes the variance to diverge also occurs in the magnitude of the mean. It cancels from their ratio to leading order.
+=tailscale |m|=\frac c3(a-b) :: @calibrated and $a>b$
+> \frac{\sigma^2}{4|m|}=\frac{(2c/3)[a/(1-x)+b/x]}{(4c/3)(a-b)} :: @variance
+> =\frac{a/(1-x)+b/x}{2(a-b)} :: cancel charge
+> \le\frac{a+1}{2(1-x)(a-b)} :: @fifteenouterlogs
+> \le\frac{a+1}{(1-x)a} :: $a-b\ge a/2$
+> \le\frac{4(a+1)}{3a} :: $1-x\ge3/4$
+> \le\frac43\left(1+\frac1{\log4}\right) :: lower bound on a
+At one quarter the exact ratio is about 1.365 nats. At the far end of the range it has a finite limit. Divide both numerator and denominator by $a$ before taking it.
+=fifteenouterlimit \frac{\sigma^2}{4|m|}=\frac{1/(1-x)+(b/x)/a}{2(1-b/a)} :: @tailscale before the inequalities
+> \longrightarrow1/2 :: $b/x\to1$, $b\to0$, $a\to\infty$ as $x\downarrow0$
+Replacing $x$ by $1-x$ exchanges $a,b$ and reverses the mean while preserving its magnitude and the variance. This gives the same bound through the other outer range. Two means of positive parts inside the same interval differ by at most its length. With @centralerror this proves the desired uniform error against the normal comparison for all positive charges and all interior chord ratios.
+### Integrating the positive tail
+The comparison can now be evaluated from the mean and the spread alone. When the mean is negative, the detector responds only to the upper tail of the noise. When it is positive, some readings still drop below the threshold. The weight of the surviving tail controls the contribution from the mean.
+!Result|The positive part of a normal reading|For real $m$ and $\sigma>0$, let $Z_{\rm N}$ have density $\phi$ and cumulative probability $\Phi$ from @normalfunctions. The mean amount above zero of $m+\sigma Z_{\rm N}$ is @gausspositive.
+For example, at zero mean symmetry puts exactly half the probability above zero. For other means, rescale the threshold by the spread and use the symmetry of the density.
+=fifteentailprob m+\sigma y>0\ \Longleftrightarrow\ \sigma y>-m :: subtract m
+> \Longleftrightarrow\ y>-m/\sigma :: divide by the positive spread
+> \int_{-m/\sigma}^\infty\phi(y)\,dy=\int_{-\infty}^{m/\sigma}\phi(-v)\,dv :: put $v=-y$
+> =\int_{-\infty}^{m/\sigma}\phi(v)\,dv :: even density
+> =\Phi(m/\sigma) :: cumulative probability
+The coefficient of the mean is therefore the cumulative probability at the rescaled mean. The integral for the noise contribution has an extra factor of the reading, which the density derivative supplies.
+=fifteentailnoise \int_{-m/\sigma}^\infty y\phi(y)\,dy=-\int_{-m/\sigma}^\infty\phi'(y)\,dy :: @normalfunctions
+> =\phi(-m/\sigma)-\lim_{R\to\infty}\phi(R) :: fundamental theorem
+> =\phi(-m/\sigma) :: Gaussian decay
+> =\phi(m/\sigma) :: symmetry
+This term is positive even at zero mean. Together the two terms give a reading in the same units as the spread.
+=gausspositive [DEFINED] \mathcal G(m,\sigma)=\mathbb E(m+\sigma Z_{\rm N})_+ :: mean positive part
+> =\int_{-m/\sigma}^\infty(m+\sigma y)\phi(y)\,dy :: @fifteentailprob fixes the lower limit
+> =m\int_{-m/\sigma}^\infty\phi(y)\,dy+\sigma\int_{-m/\sigma}^\infty y\phi(y)\,dy :: linearity
+> =m\Phi(m/\sigma)+\sigma\int_{-m/\sigma}^\infty y\phi(y)\,dy :: @fifteentailprob
+> =m\Phi(m/\sigma)+\sigma\phi(m/\sigma) :: @fifteentailnoise
+The normal prediction approaches the sharp answer when the spread tends to zero. At the exchange of the arcs and gaps it is proportional to the spread. Consider first the charge-three example of @fifteentie.
+=fifteenexchange 0\le\mathcal G(m,\sigma)-m_+\le\sigma/2 :: @outsideerror and its first uniform bound
+> \lim_{\sigma\downarrow0}\mathcal G(m,\sigma)=m_+ :: squeeze
+> \mathcal G(0,\sigma)=\sigma\phi(0) :: @gausspositive
+> =\sigma/\sqrt{2\pi} :: @normalfunctions
+> \mathcal G(0,\sqrt{8\log2})=\sqrt{8\log2}/\sqrt{2\pi} :: @fifteentie at charge three
+> =\sqrt{4\log2/\pi} :: simplify
+> \simeq0.93944\ \text{nat} :: evaluate
+Thus the charge-three normal prediction for a detector discarding negative readings is just under one nat at the exchange. To compare different charges on the same axes divide both this prediction and the sharp value of @rtsharp by the charge. At the exchange the sharp value is zero at every charge.
+=fifteenheight \sigma^2=2c(4\log2/3) :: @variance at equal arcs
+> \mathcal G(0,\sigma)/c=\sqrt{8c\log2/3}/(c\sqrt{2\pi}) :: @fifteenexchange
+> =\sqrt{4\log2/(3\pi c)} :: move the positive denominator inside the root
+> \left.\mathcal G(0,\sigma)/c\right|_{c=64}\simeq0.067798 :: evaluate in nats per unit charge
+> \left.\mathcal G(0,\sigma)/c\right|_{c=256}\simeq0.033899 :: quadrupling the charge halves the height
+Figure 15.3 places this height over the horizontal coordinate one half. The vertical separation there is the entire positive prediction since the sharp value vanishes. The curves compare the two readings before the entropy residual enters.
+%rtcorner
+### A second test with the occupied waves
+At equal arcs we can compute the positive part on the ring of A1502 without assuming a normal law. The four arc matrices have identical entries in their own site coordinates by @fifteenring. The constants in @fifteenoccupation therefore cancel between the two positive and two negative terms. Their means cancel for the same reason. For the characteristic function use the matrix $U$ whose columns are the initially occupied hopping waves. Write $B(t)=e^{\mathrm i tH}$ for the one-particle phase. Let $e_j$ be orthonormal eigenvectors of $H$ with eigenvalues $\eta_j$. The subset $F$ in the occupation vector $|F\rangle$ can be any set of indices in this eigenbasis, independently of the columns used to form $U$.
+=fifteenringphase D_N|F\rangle=\left(\sum_{j\in F}\eta_j\right)|F\rangle :: number operators in @fifteenoccupation
+> e^{\mathrm i tD_N}|F\rangle=e^{\mathrm i t\sum_{j\in F}\eta_j}|F\rangle :: spectral action
+> =\left(\prod_{j\in F}e^{\mathrm i t\eta_j}\right)|F\rangle :: exponential of a sum
+Each occupied eigenvector acquires its individual phase. For any wave $u$ use the creation operator $a^*(u)$ defined before @ringwaves. Write $|{\rm empty}\rangle$ for the state with no particles. For a list of $r$ waves define the ket in the specified order.
+=fifteenlist [DEFINED] |u_1,\ldots,u_r\rangle=a^*(u_1)\cdots a^*(u_r)|{\rm empty}\rangle :: creation convention
+> \langle u_1,\ldots,u_r|=\langle{\rm empty}|a(u_r)\cdots a(u_1) :: reversed adjoint order
+> |u_1,\ldots,u_r\rangle=\sum_{j_1,\ldots,j_r}\left(\prod_{s=1}^r\langle e_{j_s},u_s\rangle\right)|e_{j_1},\ldots,e_{j_r}\rangle :: expand each wave by multilinearity
+The list terms with repeated indices vanish by @ringcar. The sign for placing a distinct list into increasing order occurs on both sides of @fifteenringphase. Applying that identity to the list expansion gives
+=fifteenlistevolve e^{\mathrm i tD_N}|u_1,\ldots,u_r\rangle=\sum_{j_1,\ldots,j_r}\left(\prod_{s=1}^r\langle e_{j_s},u_s\rangle e^{\mathrm i t\eta_{j_s}}\right)|e_{j_1},\ldots,e_{j_r}\rangle :: product of phases
+> =\sum_{j_1,\ldots,j_r}\left(\prod_{s=1}^r\langle e_{j_s},B(t)u_s\rangle\right)|e_{j_1},\ldots,e_{j_r}\rangle :: spectral action of H
+> =|B(t)u_1,\ldots,B(t)u_r\rangle :: @fifteenlist
+The initial list therefore evolves by applying $B(t)$ to the columns of $U$. Its overlap with the initial state gives the characteristic function.
+For two lists $u_1,\ldots,u_r$ and $w_1,\ldots,w_r$, denote their overlap by $P(u,w)$. For empty lists it equals one. For $r>0$ the bra in @fifteenlist ends with $a(u_1)$. Moving it through the creators by @ringwaves gives one possible contraction for each of the $r$ waves. The final term with the annihilator all the way on the right vanishes on the empty state. Let $u'$ omit the first wave and let $w^{(j)}$ omit the $j$th.
+=fifteenoverlap P(u,w)=\sum_{j=1}^r(-1)^{j-1}\langle u_1,w_j\rangle P(u',w^{(j)}) :: one minus sign per crossed creator
+> =\sum_{j=1}^r(-1)^{j-1}\langle u_1,w_j\rangle\det(\langle u_a,w_b\rangle)_{a>1,\ b\ne j} :: induction from empty determinant one
+> =\det(\langle u_a,w_b\rangle)_{a,b=1}^r :: first-row expansion
+Only a determinant on the occupied space remains. For the expression on all sites let $V$ contain the empty waves alone. Their union with the occupied waves gives the unitary matrix $[U\ V]$.
+=fifteenwaveblocks C_N[U\ V]=[U\ 0] :: projection onto the occupied space by @fifteenring
+> [U\ V]^* C_N[U\ V]=\begin{pmatrix}I&0\\0&0\end{pmatrix} :: orthonormality
+In this basis the left projection by $C_N$ keeps the first block of rows. Thus the determinant on all sites has an identity block on the empty subspace when we add $I-C_N$.
+=fifteenringchar [DEFINED] \chi_N(t)=\langle e^{\mathrm i tD_N}\rangle :: ring characteristic function
+> =\det(U^*B(t)U) :: @fifteenlistevolve and @fifteenoverlap
+> =\det\begin{pmatrix}U^*B(t)U&U^*B(t)V\\0&I\end{pmatrix} :: triangular determinant
+> =\det(I-C_N+C_N B(t)) :: return to the site basis
+> \chi_{N,c}(t)=\chi_N(t)^c :: c independent copies, c a positive integer
+Here $\chi_{N,c}$ is the characteristic function of the sum of the readings. The real part averages a cosine. An integral of the missing amount below one recovers the positive part for this centered sum. The coefficient follows by integrating first for one real value $u$ with a positive integration variable $t$.
+=fifteenlaplace \int_0^\infty s e^{-st}\,ds=t^{-2}\int_0^\infty v e^{-v}\,dv :: $v=st$
+> =t^{-2}\left([-v e^{-v}]_0^\infty+\int_0^\infty e^{-v}\,dv\right) :: integrate by parts
+> =t^{-2}\int_0^\infty e^{-v}\,dv :: both endpoint terms vanish
+> =t^{-2} :: exponential integral
+> \int_0^\infty e^{-st}\cos(tu)\,dt=\operatorname{Re}\int_0^\infty e^{-(s-\mathrm i u)t}\,dt :: real part for $s>0$
+> =\operatorname{Re}\frac1{s-\mathrm i u} :: convergent exponential integral
+> =\operatorname{Re}\frac{s+\mathrm i u}{s^2+u^2} :: multiply by the conjugate
+> =\frac{s}{s^2+u^2} :: real part
+The first identity replaces the inverse square by positive exponentials. Their integrals against the cosine in the second identity can then be taken first.
+=fifteencosintegral \int_0^\infty\frac{1-\cos(tu)}{t^2}\,dt=\int_0^\infty\int_0^\infty (1-\cos(tu))s e^{-st}\,ds\,dt :: @fifteenlaplace
+> =\int_0^\infty s\left(\int_0^\infty(1-\cos(tu))e^{-st}\,dt\right)ds :: nonnegative integrand
+> =\int_0^\infty s\left(\frac1s-\frac{s}{s^2+u^2}\right)ds :: @fifteenlaplace including zero frequency
+> =\int_0^\infty\frac{u^2}{s^2+u^2}\,ds :: common denominator
+> =|u|\int_0^\infty\frac{dv}{1+v^2} :: $s=|u|v$ if $u\ne0$
+> =\pi|u|/2 :: arctangent at the endpoints
+The integral for any nonzero reading is half of pi times the magnitude of that reading. Both sides vanish at zero as well. Now write $U_c$ for the reading on the independent rings. As in @outsideerror, the positive part of a centered variable averages half the mean absolute value.
+=fifteenringpositive \mathbb E(U_c)_+=\tfrac12\mathbb E|U_c| :: zero mean
+> =\frac1\pi\mathbb E\int_0^\infty(1-\cos(tU_c))t^{-2}\,dt :: @fifteencosintegral
+> =\frac1\pi\int_0^\infty(1-\operatorname{Re}\chi_{N,c}(t))t^{-2}\,dt :: finite sum over outcomes
+The numerator is nonnegative. For each outcome $u$ the limit of $(1-\cos(tu))/t^2$ at zero is $u^2/2$, by the cosine expansion. Summing over the finitely many readings gives the removable value before the factor $1/\pi$.
+=fifteenremovable \lim_{t\to0}\frac{1-\operatorname{Re}\chi_{N,c}(t)}{t^2}=\frac12\mathbb E U_c^2 :: sum the limits
+> =\tfrac12\operatorname{Var}U_c :: zero mean
+> =\tfrac c2\operatorname{Var}D_N :: independent copies
+Use this integrand, written $F_c(t)$, on a single interval $[0,R]$ without subdivisions. The numerical rule is Gauss–Legendre quadrature. For $n$ nodes take the roots $z_j$ of the degree-$n$ Legendre polynomial, the polynomial orthogonal on $[-1,1]$ with unit weight to every lower degree and normalized to one at one. The quadrature weight $w_j$ integrates the polynomial that equals one at $z_j$ and zero at all the other nodes.
+=fifteenrule [DEFINED] w_j=\int_{-1}^1\prod_{k\ne j}\frac{z-z_k}{z_j-z_k}\,dz :: node weights
+> \frac1\pi\int_0^R F_c(t)\,dt=\frac R{2\pi}\int_{-1}^1 F_c(R(1+z)/2)\,dz :: linear substitution
+> \simeq\frac R{2\pi}\sum_j w_j F_c(R(1+z_j)/2) :: numerical rule
+> \frac1\pi\int_R^\infty t^{-2}\,dt=\frac1{\pi R} :: integrate the constant numerator beyond R
+Beyond the quadrature interval we add the exact integral of the constant part of the numerator, weighted by the inverse square and divided by pi. We omit only the oscillatory part of that tail. Its magnitude has the following bound.
+=fifteenringtail \left|\frac1\pi\int_R^\infty\operatorname{Re}\chi_{N,c}(t)t^{-2}\,dt\right|\le\frac1\pi\int_R^\infty t^{-2}\,dt :: average of phases has magnitude at most one
+> =\frac1{\pi R} :: integrate the inverse square
+Even with $R=8$ the tail bound is about 0.040 nats, larger than either reported difference. We have no rigorous total error estimate for this quadrature. Using $(n,R)=(100,4)$ or $(120,8)$ with either logarithm cutoff of §15.1 gives the same positive-part values to four decimal places. The normal comparison uses the ring variance in @fifteenringnumbers multiplied by the number of copies.
+=fifteenringcompare \begin{array}{c|rr}N=160&c=64&c=256\\ \mathbb E(U_c)_+&4.3212&8.6672\\ \sqrt{c\operatorname{Var}D_N/(2\pi)}&4.3376&8.6752\end{array} :: @fifteenringpositive and @fifteenexchange, nats
+> \begin{array}{c|rr}\text{normal minus ring}&0.016&0.008\end{array} :: subtract before rounding to three decimal places
+The two differences are small compared with the mean positive readings. This is a test of the size of the error at two copy numbers. It cannot establish a uniform error estimate from the numerical quadrature.
+### The entropy residual at the exchange
+At zero the sharp detector gives zero while the soft logarithm gives $\log2$. To pass from one mean to the other we first bound the difference for every possible real reading. The logarithm in Chapter 14 has the plus sign in the exponential because the measured variable here is $D$.
+!Result|Soft against sharp|For every real $u$ the difference obeys @softcompare. In one vacuum theory obeying A1501, including two-interval duality A1107 and finite heat traces, @beforesewing holds for $0<x<1$, $c>0$, with the residual of @entropybound. The absolute errors denoted by $O(1)$ are bounded independently of $x,c$. The positive readings alone do not determine this residual.
+For a nonnegative reading the sharp contribution can be brought inside the logarithm by division. For a negative reading it vanishes.
+=fifteentwosigns \log(1+e^u)-u_+=\log(1+e^u)-u\quad(u\ge0) :: positive part
+> =\log(1+e^{-u}) :: @twosoft
+> \log(1+e^u)-u_+=\log(1+e^u)\quad(u<0) :: zero positive part
+> =\log(1+e^{-|u|}) :: $u=-|u|$ here
+Both differences depend on the magnitude alone. Their common expression decreases to zero with increasing magnitude, so the largest discrepancy is the one at zero. This agrees with the upper bound in @logweights.
+=softcompare 0< e^{-|u|}\le1 :: exponential of a nonpositive number
+> 1<1+e^{-|u|}\le2 :: add one
+> 0<\log(1+e^{-|u|})\le\log2 :: increasing logarithm
+> 0\le\log(1+e^u)-u_+\le\log2 :: @fifteentwosigns with a weak lower bound
+The difference therefore has finite mean for every law. For the field, write $b$ for the mean difference in the vacuum. It adds at most one binary unit of information to the approximation error.
+=beforesewing \langle D_+\rangle=\mathcal G(m,\sigma)+O(1) :: @centralerror, @fifteensmallcharge and @tailscale
+> 0\le b\le\log2 :: average @softcompare
+> I(A{:}C)=\langle\log(1+e^D)\rangle+E :: @entropybound
+> =\langle D_+\rangle+b+E :: definition of b
+> =\mathcal G(m,\sigma)+O(1)+b+E :: first line
+> =\mathcal G(m,\sigma)+E+O(1) :: include the bounded b in the error
+The bounded error controls the replacement of the soft reading by a normal positive part. The residual has no such estimate here. Return to the equal arcs on 160 sites. In the order $A,C,B,D_{\rm arc}$ used in @fifteenparity, $A\cup C$ occupies the first two consecutive blocks. Each marginal is the one in @fifteenoccupation and @fifteenpairlog supplies the ordinary product references on these two blocks and on the other two. This is the finite table case A1401.
+For an index set $S$ write $S_N(S)$ for the entropy computed by @ringentropy. The restriction of $C_N$ to the union uses all its rows and columns on those two arcs, including their off-diagonal blocks. At equal arcs the single-arc entropies agree. For the entropy sum the code uses $-z\log z$ only when $z>0$, separately for each eigenvalue and its complement. For either input, the product $-z\log z$ tends to zero as $z$ decreases to zero by @zeroentropy. The code uses this limiting value. The logarithm cutoff for $q_i$ is absent here. By @add the product eigenvalues give additive entropy, so every entropy in the information is multiplied by the number of independent rings.
+=fifteenringinformation S_{160}(A)\simeq1.920698973 :: forty sites in @ringentropy
+> S_{160}(A\cup C)\simeq3.610451729 :: union of opposite groups of forty
+> I_{160}=2S_{160}(A)-S_{160}(A\cup C) :: definition for one ring
+> \simeq0.230946217 :: subtract using unrounded values
+> I_{160}^{(64)}=64S_{160}(A)+64S_{160}(C)-64S_{160}(A\cup C) :: product preparation, @add
+> =64I_{160} :: factor out copy count
+> \simeq14.78056\ \text{nats} :: multiply
+The 64 rings therefore carry almost fifteen nats of mutual information between the observed groups. Write $P_{64}$ for the exact positive-part mean from @fifteenringpositive. The ring version of the residual is the information just computed minus the mean soft logarithm.
+=fifteenringerror P_{64}\le\mathbb E\log(1+e^{U_{64}})\le P_{64}+\log2 :: @softcompare
+> I_{160}^{(64)}-P_{64}-\log2\le E_{160}^{(64)}\le I_{160}^{(64)}-P_{64} :: subtract, @entropybound
+> P_{64}+\log2\simeq5.0143 :: @fifteenringcompare, unrounded estimate
+> I_{160}^{(64)}-P_{64}-\log2\simeq9.76621 :: lower endpoint in nats
+> I_{160}^{(64)}-P_{64}\simeq10.45936 :: upper endpoint in nats
+These numerical endpoints use the same quadrature estimates as @fifteenringcompare. The soft mean lies between endpoints estimated at about 4.32 and 5.01 nats. The residual is about ten nats. For independent repetitions denote the one-ring variance by $v$. It stays fixed as we add rings. The mean is still zero.
+=fifteenringgrowth \operatorname{Var}U_c=cv :: independence
+> 0\le\mathbb E(U_c)_+\le\sqrt{cv}/2 :: @outsideerror at mean zero
+> 0\le cI_{160}-E_{160}^{(c)}\le\sqrt{cv}/2+\log2 :: @softcompare and @entropybound
+> 0\le I_{160}-E_{160}^{(c)}/c\le\sqrt v/(2\sqrt c)+(\log2)/c :: divide by the copy count
+> E_{160}^{(c)}/c\longrightarrow I_{160} :: squeeze
+The positive coefficient can also be seen without numerical precision. Take sites 1 and 82 in the 160-site ring, lying in $A$ and $C$ respectively. In the occupation order of @fifteenparity the second annihilator carries the first parity operator $Z_A$. A product of the two single-arc marginals would give
+=fifteencrossring a_1^*a_{82}=(\widetilde a_1^*Z_A)\otimes\widetilde a_{82} :: @fifteenparity
+> \langle a_1^*a_{82}\rangle_{\rho_A\otimes\rho_C}=\langle\widetilde a_1^* Z_A\rangle_{\rho_A}\langle\widetilde a_{82}\rangle_{\rho_C} :: product expectation
+> =0 :: the second factor changes the number on C
+> |\sin(\pi(82-1)/2)|=1 :: odd separation
+The occupied-wave entry in @fifteenring therefore has nonzero numerator and finite nonzero denominator. This excludes a product state. The equality test @coincide for relative entropy excludes zero information. At fixed ring size the residual grows linearly with the number of copies, even though the positive-part mean can grow at most as its square root.
+### A comparison with the massless field
+!INPUT|A1506|
+For a separate continuum value take the massless free Dirac vacuum on the line with both chiralities and $c$ independent copies, with $c$ now a positive integer. The interval entropy formula of Casini and Huerta [^5] applies on a common spatial line in this model. Use their distance cutoff $\epsilon$ at both ends of every interval. In this comparison the two open intervals have ordered endpoints $w_1<w_2<w_3<w_4$. Write $V$ for their union or for either one alone and $V_\epsilon$ for the union of the shortened intervals $(a+\epsilon,b-\epsilon)$ over components $(a,b)$ of $V$. Take $0<\epsilon<\tfrac12\min(w_2-w_1,w_4-w_3)$. The cross ratio in this line chart is $x=(w_2-w_1)(w_4-w_3)/[(w_3-w_1)(w_4-w_2)]$ by @chordx. The source gives an integral per chirality and calls for doubling it for the spatial line.
+=fifteendirac [CITED] S_{\rm ch}(V;\epsilon)=\frac1{12}\int_{V_\epsilon}\sum_{(a,b)\subset V}^{\rm components}\left(\frac1{y-a}-\frac1{y-b}\right)dy :: [^5] section 4.1, integral in (63), regulated as below that equation
+> S_{\rm line}(V;\epsilon)=2S_{\rm ch}(V;\epsilon) :: [^5] both chiralities
+In the sum of the two single-interval entropies minus the union entropy all the terms in which the integrated interval supplies its own pair of endpoints cancel at the same cutoff. The other two integrals have continuous integrands on the closed intervals because there is a positive gap. We may remove their cutoffs. For the first interval integrate the terms coming from the second.
+=fifteencrossfirst \mathcal B_1=\int_{w_1}^{w_2}\left(\frac1{y-w_3}-\frac1{y-w_4}\right)dy :: first cross integral
+> =[\log|y-w_3|-\log|y-w_4|]_{w_1}^{w_2} :: primitives
+> =\log\frac{w_3-w_2}{w_4-w_2}-\log\frac{w_3-w_1}{w_4-w_1} :: evaluate on the left of both poles
+> =\log\frac{(w_3-w_2)(w_4-w_1)}{(w_4-w_2)(w_3-w_1)} :: combine logarithms
+> =\log(1-x) :: @complement
+This integral is negative. On the second interval both poles lie to the left and the same ratio occurs in a different order.
+=fifteencrosssecond \mathcal B_2=\int_{w_3}^{w_4}\left(\frac1{y-w_1}-\frac1{y-w_2}\right)dy :: second cross integral
+> =[\log|y-w_1|-\log|y-w_2|]_{w_3}^{w_4} :: primitives
+> =\log\frac{w_4-w_1}{w_4-w_2}-\log\frac{w_3-w_1}{w_3-w_2} :: evaluate
+> =\log\frac{(w_4-w_1)(w_3-w_2)}{(w_4-w_2)(w_3-w_1)} :: combine
+> =\log(1-x) :: @complement
+Subtracting the union makes both contributions positive. The factor of two for chirality and the copy count determine the coefficient.
+=fifteenfieldinformation I_{\rm line}=-\frac{2c}{12}(\mathcal B_1+\mathcal B_2) :: @fifteendirac and additivity
+> =-\frac{2c}{12}(2\log(1-x)) :: two cross integrals
+> =-\frac c3\log(1-x) :: simplify
+> I_{\rm line}(1/2)=\frac c3\log2 :: insert the exchange ratio
+> I_{\rm line}(1/2)\big|_{c=64}\simeq14.78714\ \text{nats} :: evaluate
+The continuum result at 64 copies is about 14.79 nats. The finite ring gave 14.78 nats. The two computations concern different preparations. Agreement to this accuracy cannot establish the hypotheses A1501 for fermion fields or identify the soft mean of the field with that of the finite ring.
+### Counting low excitations
+!INPUT|A1507|
+A uniform bound on light states faces a separate difficulty for many independent fermions. The dimension $\Delta$ here means the eigenvalue of $L_0+\overline L_0$. The count $N_{\rm light}(t)$ of @sevenlight includes all states of dimension at most $t$ with multiplicity, including equality. In the antiperiodic massless Dirac example assume the four independent mode labels in A1507, particle and antiparticle on each of two rays, each of dimension one half per copy. We require all the distinct even occupation lists of those modes to occur. This is an explicit input on the spectrum. The entropy integral and the finite ring calculation make no assertion about it.
+Take $c$ divisible by twelve and put $k=c/12$. Occupying $2k$ of these modes gives dimension exactly $k$. The occupation count $2k$ is even, so a restriction to even total parity retains them. At twelve copies we already have a choice of two out of 48.
+=fifteenfermionlists \binom{48}{2}=\frac{48\cdot47}2 :: unordered pair without repetition
+> =1128 :: evaluate
+> N_{\rm light}(k)\ge\binom{4c}{2k} :: choose the occupied modes in A1507
+> \frac{2k}{4c}=\frac{2(c/12)}{4c} :: threshold choice
+> =\frac1{24} :: cancel c
+For the logarithmic rate set $n=4c$, $m_0=2k$ and $p=m_0/n$. For $n$ independent binary trials of success probability $p$, denote the probability of $j$ successes by $b_j$. The most likely value is the integer $m_0$. We can locate it by comparing adjacent probabilities.
+=fifteenbinratio b_j=\binom njp^j(1-p)^{n-j} :: choose the successful positions
+> b_{j+1}/b_j=\frac{n-j}{j+1}\frac p{1-p}\quad(0\le j<n) :: cancel neighboring factors
+> b_{j+1}\ge b_j\ \Longleftrightarrow\ (n-j)p\ge(j+1)(1-p) :: multiply by positive denominators
+> \Longleftrightarrow\ np\ge j+1-p :: remove the common term $-jp$
+> \Longleftrightarrow\ m_0\ge j+1 :: $np=m_0$ integer and $0<p<1$
+The probabilities rise up to the exact number of occupied modes used in our count and fall afterward. The probability of that count is therefore the maximum. It lies between the average of all the probabilities and one. This controls the logarithm of the binomial coefficient to within a logarithm of the number of terms. Write $h_2(p)$ for the binary entropy in nats as in @ringentropy.
+=fifteenbinbound 1/(n+1)\le b_{m_0}\le1 :: maximum of a list summing to one
+> \log b_{m_0}=\log\binom n{m_0}+m_0\log p+(n-m_0)\log(1-p) :: take logs in @fifteenbinratio
+> =\log\binom n{m_0}-nh_2(p) :: $m_0=np$
+> \log\binom n{m_0}=nh_2(p)+\log b_{m_0} :: rearrange
+> nh_2(p)-\log(n+1)\le\log\binom n{m_0}\le nh_2(p) :: bounds on the maximum
+Thus the logarithmic rate per unit charge is four times the binary entropy at one twenty-fourth. Under A704, @sevenhyp bounds $N_{\rm light}(t)$ from above by $K(1+c)^d\exp(\mathcal L_c(t))$ throughout $0\le t\le c/12$ with $K>0,d$ fixed independently of charge. At the upper endpoint the integral uses $g(s)=\operatorname{asinh}(\sin(\pi s/2))$ on the entire unit interval by @lightcount. After division by twelve, the lower and upper sums in @sevenratioquad at one million panels both round to 0.388748.
+=fifteenlighttest 4h_2(1/24)-\frac{\log(4c+1)}c\le\frac1c\log\binom{4c}{c/6}\le4h_2(1/24) :: divide @fifteenbinbound by c
+> \lim_{12\mid c,\ c\to\infty}\frac1c\log\binom{4c}{c/6}=4h_2(1/24) :: squeeze
+> \simeq0.692821 :: nats per unit charge
+> \frac1c\mathcal L_c(c/12)=\frac23\int_0^1g(s)\,ds :: @lightcount
+> =\mathcal L_{12}(1)/12 :: same endpoints
+> \simeq0.388748 :: @sevenratioquad
+> \frac1c\log[K(1+c)^d]=\frac{\log K+d\log(1+c)}c :: power rule for $K>0$
+> \longrightarrow0 :: fixed K and d
+The polynomial factor therefore contributes zero to the limiting rate. If the proposed bound held along the multiples of twelve, the count at the endpoint would satisfy both inequalities below.
+=fifteenrates \frac{\log\binom{4c}{c/6}}c\le\frac{\log N_{\rm light}(c/12)}c :: @fifteenfermionlists
+> \le\frac{\log[K(1+c)^d\exp(\mathcal L_c(c/12))]}c :: @sevenhyp
+> =\frac{\log[K(1+c)^d]}c+\frac{\mathcal L_c(c/12)}c :: product logarithm
+> 4h_2(1/24)\le\mathcal L_{12}(1)/12 :: outer limits by @fifteenlighttest
+The contribution from just these occupation lists has rate about 0.693, above the allowed rate of about 0.389. Consequently a family with the spectra in A1507 along these charges violates @sevenhyp for every fixed choice of its constants. The auxiliary stress representations constructed here supply a law for the stress and no full spectrum of a local theory. No family with unbounded charge satisfying all the required uniform hypotheses is established here. The conclusion of this section is the bounded error for the normal approximation to the positive part. The entropy itself still includes the residual in @beforesewing.
+## exercises | Exercises
+### 1. Quarter turns
+In the symmetric quarter-turn chart at $x=1/2$ compute the first three nonzero terms of the series for $\kappa_2$ in @varmodes. Which modes survive? Compare the partial sum to the exact result.
+### 2. The first Gram matrix with two words
+Compute the level-two Gram matrix for $L_{-2}|h\rangle,L_{-1}^2|h\rangle$ with central charge $c_*$. Evaluate it at $h=1/2,c_*=3/2$, then at $h=0,c_*=3/2$. Identify the null word at zero.
+### 3. A test at the corner
+The variable $W$ is the sum of two independent fair signs divided by $\sqrt2$. Compute $\mathbb E W_+$ and the corresponding normal prediction, and compare their difference with @steinthree. For a pointer with the same standardized law, spread $2$ nats and zero mean, give both the exact mean positive part and the normal prediction.
+### 4. Saturating the variance estimate
+For a prescribed $m$ and $\sigma>0$, find a law attaining the upper bound $(\sqrt{m^2+\sigma^2}-|m|)/2$ on the excess over $m_+$ in @outsideerror. For $m=-3$ nats and $\sigma=4$ nats compare the exact excess with $\sigma^2/(4|m|)$ in @fifteenrational. What changes when $m=0$?
+## solutions | Worked solutions
+<details><summary>1. Quarter turns</summary>
+At the exchange $x=1/2$ use the symmetric arrangement of @fifteenchords. Each angle advances by $\pi/2$ and the jumps alternate. After extracting the first summand, the ratio of neighboring terms is the phase from advancing a quarter turn times the sign change.
+=fifteenquarterratio j_0=1/\sqrt{(1/2)(1-1/2)} :: @fifteenchords
+> =2 :: positive root
+> [DEFINED] r=-e^{\mathrm i n\pi/2} :: include the jump sign
+> S_n^{\rm jump}=-2e^{\mathrm i n\theta_1}(1+r+r^2+r^3) :: four successive terms of @varmodes
+> r^4=e^{2\pi\mathrm i n} :: fourth power
+> =1 :: integer n
+> (1-r)(1+r+r^2+r^3)=1-r^4 :: distribute
+> =0 :: fourth power one
+Thus for $r\ne1$ the sum vanishes. For $r=1$ the four terms in parentheses add to four. The required phase before the sign change is minus one, which occurs at indices congruent to two modulo four.
+=fifteenquarterterms n\pi/2=\pi+2\pi j :: phase condition
+> n=2+4j :: multiply by two over pi
+> |S_n^{\rm jump}|^2=|-2e^{\mathrm i n\theta_1}\cdot4|^2 :: surviving modes
+> =64 :: unit phase
+> \big(n(n^2-1)\big)_{n=2,6,10}=(2\cdot3,6\cdot35,10\cdot99) :: denominators of @varmodes
+> =(6,210,990) :: multiply
+Keeping those three modes underestimates the sum since all later contributions are nonnegative.
+=quartervariance \kappa_2^{(10)}=\frac{64}{12}\left(\frac16+\frac1{210}+\frac1{990}\right) :: @varmodes retaining levels through ten
+> \simeq0.91967 :: add
+> \kappa_2=\frac43\log2 :: @fifteentie
+> \simeq0.92420 :: evaluate
+> \kappa_2-\kappa_2^{(10)}\simeq0.00452 :: subtract before rounding
+For a tail bound independent of the closed expression, keep all indices beyond ten and give each the largest possible squared source. The denominator can be written as a difference of adjacent fractions.
+=fifteenquartertail \frac1{n(n-1)}-\frac1{n(n+1)}=\frac{(n+1)-(n-1)}{n(n^2-1)} :: common denominator
+> =\frac{2}{n(n^2-1)} :: subtract
+> \sum_{n=11}^M\frac1{n(n^2-1)}=\frac12\left(\frac1{10\cdot11}-\frac1{M(M+1)}\right) :: cancel adjacent fractions
+> \sum_{n=11}^\infty\frac1{n(n^2-1)}=\frac1{220} :: limit
+> 0\le\kappa_2-\kappa_2^{(10)}\le\frac{64}{12\cdot220} :: @fifteenquarterterms
+> <0.025 :: evaluate upward
+The missing variance coefficient of about 0.00452 is within this bound.
+</details>
+<details><summary>2. The first Gram matrix with two words</summary>
+Normalize $|h\rangle$ to length one with rotation energy $h$ and all positive modes annihilating it. For $h=0$ compute entries on the formal list before quotienting. Adjoints in the Gram matrix turn negative modes in the first slot into positive modes acting on the second vector. We first compute the contractions at the two possible mode indices.
+=fifteenexgram L_2L_{-2}|h\rangle=[L_2,L_{-2}]|h\rangle :: positive mode on the right vanishes
+> =(4L_0+c_*/2)|h\rangle :: @vir
+> =(4h+c_*/2)|h\rangle :: energy
+> L_1L_{-1}|h\rangle=[L_1,L_{-1}]|h\rangle :: annihilation
+> =2L_0|h\rangle :: @vir
+> =2h|h\rangle :: energy
+The first contraction gives the first squared length. The second gives the cross entry after one commutation with each of the two index-minus-one factors.
+=fifteengramcross L_2L_{-1}^2|h\rangle=[L_2,L_{-1}^2]|h\rangle :: annihilation
+> =([L_2,L_{-1}]L_{-1}+L_{-1}[L_2,L_{-1}])|h\rangle :: product rule for a commutator
+> =3(L_1L_{-1}+L_{-1}L_1)|h\rangle :: @vir
+> =3L_1L_{-1}|h\rangle :: discard the term ending in a positive mode
+> =6h|h\rangle :: @fifteenexgram
+For the remaining squared length, one commutation produces the energy operator. Acting on the raised vector raises its eigenvalue by one.
+=gramtwo L_1L_{-1}^2|h\rangle=[L_1,L_{-1}^2]|h\rangle :: annihilation
+> =([L_1,L_{-1}]L_{-1}+L_{-1}[L_1,L_{-1}])|h\rangle :: product rule
+> =2(L_0L_{-1}+L_{-1}L_0)|h\rangle :: @vir
+> =2((h+1)+h)L_{-1}|h\rangle :: @chsixlevel
+> =2(2h+1)L_{-1}|h\rangle :: add
+> L_1^2L_{-1}^2|h\rangle=2(2h+1)L_1L_{-1}|h\rangle :: apply the second positive mode
+> =4h(2h+1)|h\rangle :: @fifteenexgram
+The cross entry is real, so its conjugate equals it. The two squared lengths occupy the diagonal.
+=fifteengramvalue G_2(h)=\begin{pmatrix}4h+c_*/2&6h\\6h&4h(2h+1)\end{pmatrix} :: assemble
+> G_2(1/2)=\begin{pmatrix}2+3/4&3\\3&2(1+1)\end{pmatrix} :: $c_*=3/2$
+> =\begin{pmatrix}11/4&3\\3&4\end{pmatrix} :: simplify
+> \det G_2(1/2)=11-9 :: diagonal product minus cross product
+> =2 :: subtract
+> G_2(0)=\begin{pmatrix}3/4&0\\0&0\end{pmatrix} :: substitute weight zero at the same charge
+At $h=1/2,c_*=3/2$ both lengths are positive and the determinant is two. At zero weight the second word $L_{-1}^2|0\rangle$ has zero norm and is removed in the quotient. The first survives.
+</details>
+<details><summary>3. A test at the corner</summary>
+The signs agree in two of the four equally likely ordered outcomes. Opposite signs cancel and equal signs yield the two extreme values. Their probabilities give the variance and the positive part directly.
+=fifteenfairsigns \Pr(W=\sqrt2)=\Pr(W=-\sqrt2)=1/4 :: one ordered outcome each
+> \Pr(W=0)=2/4 :: two opposite outcomes
+> \mathbb E W=0 :: symmetry
+> \operatorname{Var}W=2/4+2/4 :: average squares
+> =1 :: add
+> \mathbb E W_+=\sqrt2/4 :: only two positive signs together contribute
+> \simeq0.35355 :: evaluate
+The normal reading has the same zero mean and unit variance. Only the density term occurs in its mean positive part. The error bound is the one for two summands in @fifteenfair.
+=fifteenfairsignsbound \mathcal G(0,1)=1/\sqrt{2\pi} :: @fifteenexchange
+> \simeq0.39894 :: evaluate
+> \mathcal G(0,1)-\mathbb E W_+\simeq0.04539 :: subtract
+> 3\sum_a\mathbb E|X_a|^3=3/\sqrt2 :: @fifteenfair at $n=2$
+> \simeq2.12132 :: evaluate
+The bound exceeds the actual discrepancy by a large factor. Multiplying the pointer readings by two nats multiplies both positive parts by the same amount.
+=fifteenfairpointer \mathbb E(2W)_+=2\sqrt2/4 :: positive scaling
+> \simeq0.70711\ \text{nat} :: evaluate
+> \mathcal G(0,2)=2/\sqrt{2\pi} :: @fifteenexchange
+> \simeq0.79788\ \text{nat} :: evaluate
+The normal prediction is larger by about nine hundredths of a nat.
+</details>
+<details><summary>4. Saturating the variance estimate</summary>
+The first bound in @outsideerror uses Cauchy–Schwarz on the magnitude of the reading against the constant one. For equality the magnitude must be constant. Its square is the second moment. Write $r=\sqrt{m^2+\sigma^2}$, which exceeds $|m|$ for positive spread. Use just the values $r,-r$ and give the first one probability $p$.
+=fifteensaturation m=pr-(1-p)r :: desired mean
+> =r(2p-1) :: collect
+> m/r=2p-1 :: divide by the positive magnitude
+> 1+m/r=2p :: add one
+> p=(1+m/r)/2 :: halve
+> 0<p<1 :: $|m|<r$
+> \operatorname{Var}U_{\rm test}=r^2-m^2 :: second moment minus squared mean
+> =\sigma^2 :: definition of r
+> \mathbb E(U_{\rm test})_+=pr :: only the positive reading survives
+> =(r+m)/2 :: insert p
+> \mathbb E(U_{\rm test})_+-m_+=(r+m)/2-(m+|m|)/2 :: subtract the sharp value
+> =(r-|m|)/2 :: cancel signed means
+Thus subtracting the positive part of the mean gives half the difference of the magnitude and the absolute mean, as required. For mean minus three nats and spread four nats this predicts a positive reading with probability one fifth.
+=fifteensaturationexample r=\sqrt{9+16} :: square the two inputs
+> =5\ \text{nats} :: positive root
+> p=(1-3/5)/2 :: @fifteensaturation
+> =1/5 :: simplify
+> \mathbb E(U_{\rm test})_+=5/5 :: multiply by the magnitude
+> =1\ \text{nat} :: divide
+> \sigma^2/(4|m|)=16/12 :: final bound in @fifteenrational
+> =4/3\ \text{nats} :: simplify
+The sharp value is zero here. The upper bound that divides by the magnitude of the mean therefore exceeds the attained excess of one nat. At zero mean the same construction has $p=1/2$ and $r=\sigma$. The average positive part is half the spread. The last bound would then divide by zero.
+</details>

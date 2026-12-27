@@ -1,0 +1,882 @@
+# Cones and relative entropy
+A spin detector records up four times as often as down in one preparation. In another the frequencies are reversed. An up count favors the first source by a factor of four. A down count favors the other by the same factor. Keeping the first source in the numerator, an up count contributes the logarithm of four and a down count its negative. Their sum over repeated trials measures the accumulated evidence in favor of the first preparation. The average per count depends on which source supplies the spins.
+Two detectors confined to complementary regions can compare their own data with separate reference preparations. For a pure preparation of the whole system the two comparisons are related. We will express their difference as a mean in that one preparation. The problem with writing down the two logarithms of density matrices is that a region need not admit a density matrix of its own. Chapter 10C gives an algebra of operations on one side and a commuting algebra on the other. The first step is to represent all the preparations by vectors in a common space, with a convention that fixes the phase.
+## 10.4 | Relative entropy in a region
+Use natural logarithms and express the information in nats. In the spin example the first source supplies probabilities $p=(4/5,1/5)$, and the comparison source has $q=(1/5,4/5)$. Each outcome contributes the logarithm of the first probability divided by the second, weighted by the frequency in the first source.
+=twologmean [DEFINED] m=\sum_i p_i\log(p_i/q_i) :: average log likelihood ratio
+> m=\tfrac45\log\frac{4/5}{1/5}+\tfrac15\log\frac{1/5}{4/5} :: insert the two rows
+> =\tfrac45\log4+\tfrac15\log(1/4) :: divide
+> =\tfrac45\log4-\tfrac15\log4 :: logarithm of the reciprocal
+> =\tfrac35\log4 :: collect coefficients
+> \simeq0.832\ \text{nat} :: round to three decimals
+Identical sources instead give zero on every trial. When the two density matrices have different eigenbases, both indices of the matrix in Chapter 2 are needed. The operations on rows and columns supply a model for what replaces that matrix.
+### The generated cone
+In the finite model A1040, write $\varrho=\operatorname{diag}(p_1,p_2)$ and $\Omega=\varrho^{1/2}$. The modular operator $\nabla$ of @tabletomita multiplies a matrix entry in row $i$, column $j$ by $p_i/p_j$. A positive matrix $a$ gives a vector $a\Omega$ which need not be Hermitian because its columns have been scaled by different factors. Sharing that weight equally between rows and columns restores positivity. The quarter power implements the sharing.
+=tdsandwich (\nabla^{1/4}a\Omega)_{ij}=(p_i/p_j)^{1/4}(a\Omega)_{ij} :: diagonalize on matrix units
+> =(p_i/p_j)^{1/4}a_{ij}p_j^{1/2} :: multiply on the right
+> =p_i^{1/4}a_{ij}p_j^{1/4} :: combine column powers
+> =(\varrho^{1/4}a\varrho^{1/4})_{ij} :: matrix multiplication
+The result is positive because its quadratic form at a vector $v$ is that of $a$ at $\varrho^{1/4}v$. Every positive matrix $X$ occurs by taking $a=\varrho^{-1/4}X\varrho^{-1/4}$. For a concrete check choose $a$ with all four entries one. The output has diagonal entries $2/\sqrt5,1/\sqrt5$ and both off-diagonal entries $\sqrt{2/5}$. Its determinant vanishes and its trace is positive. The matrix of a vector can therefore be positive even when it has zero eigenvalues. The requirement of faithfulness here was on the original density.
+Return to the cyclic separating unit vector of A1041 for a von Neumann algebra $\mathcal M$ on a Hilbert space $\mathcal H$. Use A907, linearity in the second slot. Its modular conjugation $\mathsf J$, reversal $\mathsf S$ and positive operator $\nabla$ are those of @tcpolar and @modpolar. The map $j(a)=\mathsf J a\mathsf J$ is conjugate linear, preserves products and adjoints and maps $\mathcal M$ onto the commutant $\mathcal M'$ by @modrules. In the matrix model $j(a)$ acts on the right by $a^*$ as in @tableflow.
+!Definition|Natural cone|The natural cone $\mathcal P$ is the norm closure of the vectors $\nabla^{1/4}a\Omega$ with $a\in\mathcal M$ positive. A cone here is closed under addition and multiplication by nonnegative real scalars. Both properties follow from linearity on the domain and persist on taking limits. [^1]
+The half powers enter because reversal is known first on the orbit of each algebra. For a spectral value $r>0$ of $\nabla$, the inequalities $r^{1/2}\le1+r$ and $r^{-1/2}\le1+r^{-1}$ follow by separating $r\le1$ from $r\ge1$. Thus square integrability of either half power implies square integrability of the corresponding quarter power by @funcdom under A924. Here is the domain table, with operators in the left column applied to $\Omega$. The signs reverse for the commutant because @othermod gives its modular operator as $\nabla^{-1}$.
+=tdpowers \begin{array}{c|c|c}\text{input}&\text{half power on its domain}&\text{quarter power defined}\\ a\Omega,\ a\in\mathcal M&\nabla^{1/2}a\Omega=\mathsf J a^*\Omega&\nabla^{1/4}\\ b'\Omega,\ b'\in\mathcal M'&\nabla^{-1/2}b'\Omega=\mathsf J b'^*\Omega&\nabla^{-1/4}\end{array} :: @tomitastart, @modpolar and @othermod
+No inverse power is being applied to an arbitrary vector. For a self-adjoint input the first row identifies its reflected vector with the half-power image. This lets us compare the left and right descriptions of the quarter-power vector.
+=tdquarter j(a)\Omega=\mathsf J a\Omega :: @tcfix
+> =\nabla^{1/2}a\Omega :: @tdpowers for $a=a^*$
+> \nabla^{-1/4}j(a)\Omega=\nabla^{-1/4}\nabla^{1/2}a\Omega :: substitute using the second row
+> =\nabla^{1/4}a\Omega :: add exponents on this domain
+> \mathsf J\nabla^{1/4}a\Omega=\nabla^{-1/4}\mathsf J a\Omega :: @modpolar by real spectral calculus
+> =\nabla^{-1/4}j(a)\Omega :: @tcfix
+> =\nabla^{1/4}a\Omega :: preceding equality
+Take a sequence of these quarter-power vectors converging in norm to a given cone vector. Conjugation is an isometry, so their conjugates converge to its conjugate. Each term was fixed by @tdquarter. Uniqueness of the norm limit fixes the cone vector as well. Since $j$ maps the positive operators onto the positive operators on the opposite side, the two cones agree. Pair a vector from each description. Moving the positive quarter power onto the second vector is legitimate because applying it after the negative quarter power returns the original vector by spectral multiplication.
+=conepair \langle\nabla^{1/4}a\Omega,\nabla^{-1/4}j(b)\Omega\rangle=\langle a\Omega,\nabla^{1/4}\nabla^{-1/4}j(b)\Omega\rangle :: self-adjoint quarter power, $a,b\ge0$
+> =\langle a\Omega,j(b)\Omega\rangle :: inverse on the range
+> =\langle\Omega,a j(b)\Omega\rangle :: $a=a^*$
+> =\langle\Omega,(\sqrt a)^2 j(\sqrt b)^2\Omega\rangle :: positive square roots
+> =\langle\Omega,(\sqrt a\,j(\sqrt b))^*(\sqrt a\,j(\sqrt b))\Omega\rangle :: commute the two sides
+> =\|\sqrt a\,j(\sqrt b)\Omega\|^2 :: adjoint pairing
+> \ge0 :: squared length
+Every pair of vectors in the closed cone thus has a nonnegative real pairing. Real modular time preserves the cone too. Its unitary commutes with the quarter power, fixes $\Omega$ and carries positive $a$ to positive $\sigma_t(a)$ by @modrules with A1044. The next description replaces the unbounded quarter power by the simultaneous action of two bounded operations.
+!Result|The generated cone|For a von Neumann algebra with the cyclic separating vector of A1041 the commutant gives the same natural cone. Products of an operation and its image under $j$ generate that cone and preserve it. This permits moving vectors between matrix entries without leaving the cone.
+In detector terms one side supplies a filter $a$ and the opposite side carries its conjugate. The pair takes a positive representative to another positive one even if the filter changes the total weight. This is a statement about vectors in the common representation. It does not require that a laboratory can operate the two filters jointly. In the spin table the product sends $\Omega$ to $a\Omega a^*$, positive even for a non-Hermitian $a$. We will prove the following two assertions also in the absence of a table.
+=conegenerate \mathcal P=\overline{\{a j(a)\Omega:a\in\mathcal M\}} :: proposed norm closure
+> a j(a)\mathcal P\subseteq\mathcal P :: proposed invariance
+A real modular motion cannot distribute a positive power of the density between the two sides. The required time is imaginary. We first make that substitution on operations whose modular motion extends to the entire complex plane, and then show convergence without needing any bound uniform in imaginary time.
+Call $d$ analytic when $\sigma_t(d)$ extends to an entire function $\sigma_z(d)$ in the operator norm. The Gaussian averages of @smoothmod with A1045 supply examples by the norm estimate @tcgausserror. Products and adjoints will be needed at nonreal times. Taking complex conjugates of the time in the adjoint restores holomorphy, as can be checked by adjointing a power series term by term. Each identity below holds first on the real axis and extends by uniqueness for all matrix elements.
+=tdanalytic \sigma_z(cd)=\sigma_z(c)\sigma_z(d) :: product of entire orbits
+> \sigma_z(d^*)=\sigma_{\bar z}(d)^* :: adjoint of the reflected orbit
+> \sigma_s(\sigma_z(d))=\sigma_{s+z}(d)\quad(s\in\mathbb R) :: real group law continued in z
+> \sigma_w(\sigma_z(d))=\sigma_{w+z}(d) :: the right side supplies the entire orbit in w
+These rules allow imaginary shifts of the bounded operations. We must still identify the shifted vector with a power of $\nabla$. Write $P_N$ for the spectral projection onto $|\log\nabla|\le N$. The truncated exponential is bounded and entire on every compact set of complex times. For real time we can first use the ordinary modular action.
+=tdcutanalytic P_N\sigma_t(d)\Omega=P_N\nabla^{\mathrm i t}d\Omega :: @modrules and @tcfix
+> =\nabla^{\mathrm i t}P_Nd\Omega :: spectral commutation
+> P_N\sigma_z(d)\Omega=\nabla^{\mathrm i z}P_Nd\Omega :: entire uniqueness in each pairing
+> P_Nd\Omega\longrightarrow d\Omega :: increasing spectral intervals
+> P_N\sigma_z(d)\Omega\longrightarrow\sigma_z(d)\Omega :: same projections on the output
+> \nabla^{\mathrm i z}d\Omega=\sigma_z(d)\Omega :: graph closed by the conclusion after @nbfuncclosed
+Both coordinates of a graph pair have converged. In particular the required power exists on this vector. For analytic $a$ put $b=\sigma_{\mathrm i/4}(a)$. The adjoint reflects the quarter shift, so shifting the product back leaves a half shift on its second factor.
+=conemove a j(a)\Omega=a\mathsf J a\Omega :: @tcfix
+> =a\nabla^{1/2}a^*\Omega :: @tdpowers
+> =a\,\sigma_{-\mathrm i/2}(a^*)\Omega :: @tdcutanalytic
+> =\sigma_{-\mathrm i/4}(b)\sigma_{-\mathrm i/4}(\sigma_{-\mathrm i/4}(a^*))\Omega :: translate twice by @tdanalytic
+> =\sigma_{-\mathrm i/4}(b)\sigma_{-\mathrm i/4}(b^*)\Omega :: adjoint rule
+> =\sigma_{-\mathrm i/4}(bb^*)\Omega :: product rule
+> =\nabla^{1/4}(bb^*)\Omega :: @tdcutanalytic
+This gives a positive input for the quarter power. Conversely, for analytic $b$ choose $a=\sigma_{-\mathrm i/4}(b)$, whose forward quarter shift is $b$. Thus the products formed with analytic $a$ give precisely the quarter-power vectors formed with $bb^*$ for analytic $b$.
+For arbitrary $a$ its Gaussian approximants $a_n$ and their adjoints converge strongly by the argument after @tcgausslimit using @tcgaussadj. At center zero @smoothmod bounds all their norms by $\|a\|$. Conjugation by $\mathsf J$ preserves strong convergence. If $x_n,y_n$ converge strongly to $x,y$ and $\|x_n\|\le K$, the error of the product on any fixed vector $v$ obeys
+=tdprodlimit x_ny_nv-xyv=x_n(y_n-y)v+(x_n-x)yv :: insert $x_nyv$
+> \|x_ny_nv-xyv\|\le\|x_n(y_n-y)v\|+\|(x_n-x)yv\| :: triangle inequality
+> \le K\|(y_n-y)v\|+\|(x_n-x)yv\| :: norm bound
+> \longrightarrow0 :: fixed inputs v and yv
+This proves that every vector generated by the two bounded operations lies in the closed cone. For the reverse inclusion write each positive input as $bb^*$ using its square root. The differences $d_n=b_nb_n^*-bb^*$ and their adjoints tend strongly to zero by the product estimate. Strong convergence alone on the original vector would give no control after an unbounded power. The half power is controlled here by adjoints.
+=coneapprox \|\nabla^{1/4}d_n\Omega\|^2=\langle d_n\Omega,\nabla^{1/2}d_n\Omega\rangle :: @tdpowers and spectral multiplication
+> \le\|d_n\Omega\|\,\|\nabla^{1/2}d_n\Omega\| :: @hilbertcs
+> =\|d_n\Omega\|\,\|\mathsf Jd_n^*\Omega\| :: @tdpowers
+> =\|d_n\Omega\|\,\|d_n^*\Omega\| :: antiunitarity
+> \longrightarrow0 :: strong convergence on both inputs
+The quarter-power generators are therefore norm limits of the products in @conegenerate. Finally $a j(a)b j(b)=ab j(a)j(b)$ by commutation, and $j(a)j(b)=j(ab)$ by multiplicativity. The bounded operator $a j(a)$ preserves the generating set and hence its closure.
+### A positive extension from commutant tests
+A cone is self-dual when its vectors are exactly those pairing to nonnegative real numbers with every member of the cone. In the table of matrices, a test against $\ket v\bra v$ reads $\langle v,Xv\rangle$ by the trace inner product. If all these numbers are nonnegative, $X$ is positive. In a general algebra rank-one projections might be unavailable. The replacement is to test against positive operations in the commutant.
+!INPUT|A1060|
+For an illustration use the spin and let $a$ multiply the up component by four and the down component by one. The vector $\eta=a\Omega$ passes the tests, because $a$ commutes with each positive $b'$ on the right and their product is positive. The rule sending $x'\Omega$ to $x'\eta$ then acts by $a$ itself. Its inverse after adding the identity has diagonal entries $1/5$ and $1/2$. An inverse of this kind is useful when the original rule is unbounded.
+!Result|The positive extension|Under A1041 and A1060, the map $T x'\Omega=x'\eta$ on $\mathcal M'\Omega$ has a positive self-adjoint extension $C^{-1}-\mathbf1$ for an injective positive contraction $C\in\mathcal M$. Bounded positive truncations $a_n\in\mathcal M$ of the extension satisfy $a_n\Omega\to\eta$. This supplies approximants from the left algebra.
+An actual operation has to use a finite gain if it is to be bounded. The result says that, for this input, raising a finite cap on the gain suffices to reproduce the proposed response to any prescribed vector accuracy. It does not promise one cap for all inputs.
+The domain $\mathcal D=\mathcal M'\Omega$ is dense by the argument after @tasupport, and the formula is unambiguous because $\Omega$ separates $\mathcal M'$ by @tavseparate. The test hypothesis gives positivity on this domain. For symmetry write $B(v,w)=\langle v,Tw\rangle$ and $q(v)=B(v,v)$.
+=tdpositive q(x'\Omega)=\langle x'\Omega,x'\eta\rangle :: definition of T
+> =\langle x'^*x'\Omega,\eta\rangle :: move the second multiplier
+> \ge0 :: A1060 for the positive product
+> q(v+w)-q(v)-q(w)=B(v,w)+B(w,v) :: expand the sum
+> q(v+\mathrm i w)-q(v)-q(w)=\mathrm i B(v,w)-\mathrm i B(w,v) :: expand the phased sum
+The last two left sides are real. Hence the imaginary parts of the two cross terms sum to zero and their real parts agree. This is $B(v,w)=\overline{B(w,v)}$. The additional form term below therefore gives an inner product. Denote by $\mathcal H_T$ the completion of $\mathcal D$ in that inner product, using the construction from @nineclasses through @nineclasslimit. This space satisfies A908.
+=tdform [DEFINED] \langle v,w\rangle_T=\langle v,w\rangle+\langle v,Tw\rangle :: add the positive form
+> \|v\|_T^2=\|v\|^2+q(v) :: take equal inputs
+> \ge\|v\|^2 :: @tdpositive
+Forgetting the extra part of the norm defines a contraction $R:\mathcal H_T\to\mathcal H$ extending $Rv=v$ on $\mathcal D$, since a Cauchy sequence in the stronger norm is Cauchy in the original one. Its range contains the dense original domain. The adjoint goes back into the completed space. This order of the two maps puts the product on the original Hilbert space.
+=tdextension [DEFINED] C=RR^* :: bounded positive product
+> \langle x,Cx\rangle=\|R^*x\|_T^2 :: move R
+> \le\|x\|^2 :: adjoint of a contraction
+> R^*x=0\ \Longrightarrow\ \langle Rv,x\rangle=0\quad(v\in\mathcal H_T) :: adjoint
+> \Longrightarrow x=0 :: dense range
+The product has zero kernel. Its spectrum can still approach zero, so taking its inverse requires a range test. For each $w\in\mathcal D$ the form identity specifies how the product acts on the sum of the old input and output.
+=positiveextend \langle v,R^*(\mathbf1+T)w\rangle_T=\langle Rv,(\mathbf1+T)w\rangle :: adjoint, $v\in\mathcal D$
+> =\langle v,(\mathbf1+T)w\rangle :: inclusion
+> =\langle v,w\rangle_T :: @tdform
+> R^*(\mathbf1+T)w=w :: density in the completed space
+> C(\mathbf1+T)w=Rw :: apply R
+> =w :: original domain
+> C^{-1}w=(\mathbf1+T)w :: inverse on the range
+> (C^{-1}-\mathbf1)w=Tw :: subtract w
+The multiplier $c^{-1}-1$ on $0<c\le1$ is allowed by A924 since $C$ has no kernel. It is real, so the adjoint rule after @nbfuncadj gives self-adjointness. Integrating its nonnegative values against a vector spectral measure gives positivity. Its domain is the range of $C$, because adding one leaves square integrability unchanged and the domain of the reciprocal consists exactly of vectors $Cx$. No bounded inverse was assumed.
+The approximants have to come from the algebra. Every unitary $u'$ in the commutant maps $\mathcal D$ onto itself and commutes there with $T$ since $T u'x'\Omega=u'x'\eta$. It preserves both terms of @tdform and thus also acts as a unitary $U_T$ in the completion.
+=tdintertwine RU_T=u'R :: equality on a dense set
+> U_T^*R^*=R^*u'^* :: adjoints
+> U_TR^*=R^*u' :: apply the preceding identity to the inverse unitary
+> u'C=RU_TR^* :: first equality
+> =Cu' :: substitute the adjoint identity
+Commutation with the unitaries suffices because they span the commutant. Indeed for a Hermitian contraction $z$ in it put $d=\sqrt{\mathbf1-z^2}$, which commutes with $z$ by functional calculus.
+=tdspan [DEFINED] u=z+\mathrm i d :: proposed unitary
+> u^*u=(z-\mathrm i d)(z+\mathrm i d) :: adjoint
+> =z^2+d^2 :: commute the factors
+> =\mathbf1 :: square of d
+> uu^*=u^*u :: commuting factors
+> z=(u+u^*)/2 :: add the expressions
+Scaling handles every bounded Hermitian element, and splitting into real and imaginary Hermitian parts handles every member. Thus $C\in(\mathcal M')'=\mathcal M$. Bounded spectral functions of $C$ also belong to $\mathcal M$, since they commute with the same unitaries by spectral calculus. Write $h(c)=1/c-1$ for positive $c$ and set $h(0)=0$ since the projection there vanishes. Let $\mu$ be the spectral law of $C$ in $\Omega$.
+=tdtruncate [DEFINED] a_n=\min(h,n)(C) :: cap each spectral value
+> \|(a_n-h(C))\Omega\|^2=\int|\min(h,n)-h|^2\,d\mu :: spectral norm
+> \le\int_{\{h>n\}}h^2\,d\mu :: error only above the cap
+> \longrightarrow0 :: $\Omega\in\mathcal D$ and @positiveextend
+The vectors $a_n\Omega$ therefore tend to $T\Omega=\eta$. In the spin example the cap at two replaces four by two and leaves the second entry unchanged. Its squared vector error is $(4-2)^2(4/5)=16/5$. From four onward there is no error.
+### Self-duality and standard form
+The test for the natural cone has a quarter power attached to each input. Removing it by applying an inverse quarter power directly to a proposed vector could be illegal. A positive average over real modular time produces vectors in the domain of both signs of every power, without changing the sign of any cone test.
+!Result|Self-duality|For A1041 with the modular objects of Chapter 10C, a vector lies in $\mathcal P$ exactly when it pairs to a nonnegative real number with every vector in $\mathcal P$. The conjugation $\mathsf J$ fixes the cone pointwise, and $j(z)=z^*$ for central $z$. These properties allow positivity to be checked by pairings. [^1]
+For a spin the rank-one tests at the beginning of the argument are precisely the tests of every spin direction on a candidate density matrix. The general pairing criterion replaces this family even when no rank-one projections are available. It does not identify a single detector reading with a test against every member of the cone.
+For an integer $n>0$ set $K=\log\nabla$ and use the modular Gaussian $G_n=\exp(-K^2/n)$. On the spin entry with modular ratio four it multiplies by $\exp[-(\log 4)^2/n]$, about $0.1463$ at one and $0.6185$ at four. The diagonal entries stay fixed. At a general spectral value $s$ of $K$, the Gaussian transform of @smoothfour in convention A941 gives its real-time weights.
+=tdgaussian \int_{\mathbb R}e^{\mathrm i ts}e^{-nt^2/4}\,dt=\sqrt{4\pi/n}\,e^{-s^2/n} :: @heatfree with quadratic coefficient $n/4$
+> \int_{\mathbb R}e^{\mathrm i ts}\sqrt{n/(4\pi)}\,e^{-nt^2/4}\,dt=e^{-s^2/n} :: normalize
+> G_n=\int_{\mathbb R}\nabla^{\mathrm i t}\sqrt{n/(4\pi)}\,e^{-nt^2/4}\,dt :: spectral calculus, absolute mass one
+Apply @tavpolar to the spectral projections to express any mixed pairing in terms of four positive finite measures. For each measure the phase has modulus one and the Gaussian weight has mass one. This gives absolute integrability, so the complex extension after @fubini under A906 permits exchanging the integrals. Each modular time preserves the cone by the argument after @conepair. The cone is closed under finite positive sums by definition. Integrals on compact intervals are norm limits on each vector of such sums by strong continuity, and the tail is bounded by the vector norm times the Gaussian tail. Thus $G_n$ preserves the closed cone. If $\xi$ passes every cone test then $G_n\xi$ does too, since the self-adjoint average can be moved to the test vector.
+The effect of smoothing on an arbitrary real power $r$ is read from the exponent of the product of the two multipliers.
+=tdpowerbound rs-s^2/n=-(s-nr/2)^2/n+nr^2/4 :: complete the square
+> \le nr^2/4 :: nonpositive first term
+> e^{rs-s^2/n}\le e^{nr^2/4} :: increasing exponential
+Thus $\nabla^rG_n$ is bounded for each fixed width. In particular the smoothed candidate lies in the inverse quarter-power domain. Moving this power to any positive commutant test $b'$ gives precisely the pairing for the positive extension.
+=conedual \langle b'\Omega,\nabla^{-1/4}G_n\xi\rangle=\langle\nabla^{-1/4}b'\Omega,G_n\xi\rangle :: @tdpowers and @tdpowerbound
+> =\langle G_n\nabla^{-1/4}b'\Omega,\xi\rangle :: self-adjoint average
+> \ge0 :: smoothed commutant cone vector
+By @tdtruncate there are positive $a_k\in\mathcal M$ with $a_k\Omega\to\nabla^{-1/4}G_n\xi$ at fixed $n$. The quarter power alone need not respect this limit. A second, fixed Gaussian makes the product with that power bounded. For a positive integer $m$ each approximating output lies in the cone, so the limit lies there too.
+=tdtwolimits \nabla^{1/4}G_m a_k\Omega=G_m\nabla^{1/4}a_k\Omega :: spectral commutation on @tdpowers
+> G_m\nabla^{1/4}a_k\Omega\in\mathcal P :: positive input and cone preservation
+> \nabla^{1/4}G_m\nabla^{-1/4}G_n\xi\in\mathcal P :: let k increase using @tdpowerbound
+> G_mG_n\xi\in\mathcal P :: multiply the spectral functions
+> G_n\xi\in\mathcal P :: let m increase by dominated convergence
+> \xi\in\mathcal P :: now let n increase
+The spectral factors are bounded by one and tend pointwise to one, giving norm convergence by the finite vector spectral measure. Together with @conepair this proves both implications of self-duality.
+A central element $z$ belongs to both algebras. Its vector can be reversed using either of the two cores of Chapter 10C. The second reversal is the adjoint of the first by @othermod.
+=tdcenter \mathsf S z\Omega=z^*\Omega :: @tomitastart
+> \mathsf S^*z^*\Omega=z\Omega :: commutant reversal
+> \nabla z\Omega=z\Omega :: @tcpolar
+> \nabla^{1/2}z\Omega=z\Omega :: positive square root at one
+> \mathsf J z\Omega=z^*\Omega :: first line and polar decomposition
+> j(z)\Omega=z^*\Omega :: @tcfix
+> j(z)=z^* :: both central by @modrules and $\Omega$ separating
+On the center, conjugating an operation by the modular conjugation is therefore the same as taking its adjoint. This rule, together with the self-dual cone, the antiunitary involution fixing the cone pointwise, the commutant exchange and @conegenerate, makes this representation a standard form. These properties determine a preferred vector for each positive preparation.
+### The distance between representatives
+Two vectors of the same length can represent the same preparation, for instance if they differ by a phase. The cone removes that freedom. In the spin example the square roots of the two densities are the diagonal matrices with entries $(2,1)/\sqrt5$ and $(1,2)/\sqrt5$. Their squared distance is $2/5$. The difference of the two states on a matrix $a$ is $3(a_{11}-a_{22})/5$, whose largest absolute value on contractions is $6/5$. Each entry has magnitude at most one, and the diagonal test with entries one and minus one attains both extremes. Thus the squared distance is below the difference in the states, which itself is below twice the distance, about $1.265$.
+For any $\xi$ let $\omega_\xi$ be the vector functional in A1013. Its norm as a functional is the supremum of its absolute value on operators of norm at most one, with the same convention for differences.
+!Result|The distance bound|In the standard form above, any $\xi,\eta\in\mathcal P$ satisfy $\Vert \xi-\eta\Vert ^2\le\Vert \omega_\xi-\omega_\eta\Vert \le(\Vert \xi\Vert +\Vert \eta\Vert )\Vert \xi-\eta\Vert $. The first inequality gives uniqueness of a cone representative. For this form of the Powers–Størmer bound see Araki, equation (5.10), and Hiai, Lemma 3.15. The second controls its readings under approximation. [^1]
+For two normalized preparations with equal prior probabilities, @tavbest makes the functional distance operational. If the optimal probability of correct identification exceeds one half by $\delta$, the functional distance is $4\delta$. The squared distance between the two preferred vectors is therefore at most $4\delta$. In the spin example the optimal success probability is $1/2+(6/5)/4=4/5$, as obtained by guessing the first source on up and the second on down.
+The diagonal spin test distinguishes the signs of the entries in the difference of the square roots. A general difference $w=\xi-\eta$ need not be a matrix. Its two signs will be distinguished instead by the support projections of two orthogonal vectors in the cone.
+The vectors fixed by $\mathsf J$ form a closed real Hilbert space, since antiunitarity makes their pairings real and the fixed set is closed under real linear combinations and limits. In that space let $u$ be the closest point in the closed convex cone to $w$, using the midpoint argument before @tcseparate. The first variation toward any other point $y$ of the cone is nonnegative for the squared error. Choices on the same ray force equality along that ray.
+=tdparts \langle y-u,w-u\rangle\le0 :: closest point inequality
+> \langle u,w-u\rangle\ge0 :: take y zero
+> \langle u,w-u\rangle\le0 :: take $y=2u$
+> \langle u,w-u\rangle=0 :: combine signs
+> \langle z,w-u\rangle\le0\quad(z\in\mathcal P) :: take $y=u+z$
+> [DEFINED] v=u-w :: opposite residual
+> v\in\mathcal P :: self-duality from @tdtwolimits
+> \langle u,v\rangle=0 :: orthogonality above
+> w=u-v :: rearrange
+Orthogonality of two arbitrary vectors would say nothing about the observables that support them. Here the product invariance in @conegenerate supplies extra tests. For $a\in\mathcal M$ and real $t$ put $d_t=\mathbf1+ta$. The real pairing below is nonnegative even when $t$ is negative.
+=tdpolynomial [DEFINED] f(t)=\langle u,d_t j(d_t)v\rangle :: pair two cone vectors
+> f(t)=\langle u,(\mathbf1+ta)(\mathbf1+t j(a))v\rangle :: real coefficients
+> =\langle u,v\rangle+t\langle u,av\rangle+t\langle u,j(a)v\rangle+t^2\langle u,a j(a)v\rangle :: expand
+> \langle u,j(a)v\rangle=\langle\mathsf J u,\mathsf J av\rangle :: @tdquarter and continuity
+> =\overline{\langle u,av\rangle} :: antiunitarity
+> f'(0)=2\operatorname{Re}\langle u,av\rangle :: linear coefficient
+> f'(0)=0 :: minimum since $f(0)=0$
+> \operatorname{Re}\langle u,av\rangle=0 :: divide by two
+> -\operatorname{Im}\langle u,av\rangle=0 :: repeat with $\mathrm i a$
+Both parts vanish. The conjugate pairing also vanishes, so this holds for every $j(a)$, hence for every commutant element. The support $e(u)$ denotes the projection in $\mathcal M$ onto the closure of $\mathcal M'u$ by @tasupport. The same definition applies to $v$.
+=tdsign \langle b'u,c'v\rangle=\langle u,b'^*c'v\rangle :: commutant inputs
+> =0 :: product belongs to the commutant
+> e(u)e(v)=0 :: closures remain orthogonal
+> [DEFINED] b=e(u)-e(v) :: signed test
+> b^2=e(u)+e(v) :: orthogonal projections
+> \|b\|\le1 :: square is a projection
+> bw=b(u-v) :: @tdparts
+> =u+v :: $bu=u$ and $bv=-v$
+The sign test has converted a difference to a sum. Its reading on the two preparations contains a product of that sum with the sum of the original vectors. In expanding the product the mixed terms become nonnegative by self-duality.
+=tdreal \operatorname{Re}\langle bw,\xi+\eta\rangle=\operatorname{Re}\langle b\xi-b\eta,\xi+\eta\rangle :: definition of w
+> =\omega_\xi(b)-\omega_\eta(b)+\operatorname{Re}(\langle b\xi,\eta\rangle-\langle b\eta,\xi\rangle) :: expand, $b=b^*$
+> =\omega_\xi(b)-\omega_\eta(b) :: cross terms are conjugates
+> \langle u,\xi\rangle=\langle u,\eta+u-v\rangle :: @tdparts
+> =\langle u,\eta\rangle+\|u\|^2 :: orthogonality
+> \langle v,\eta\rangle=\langle v,\xi-u+v\rangle :: @tdparts
+> =\langle v,\xi\rangle+\|v\|^2 :: orthogonality
+The functional norm is at least the reading on this particular contraction. The two diagonal contributions just calculated account for the entire squared length of the difference.
+=powerbound \|\omega_\xi-\omega_\eta\|\ge(\omega_\xi-\omega_\eta)(b) :: test with @tdsign
+> =\operatorname{Re}\langle bw,\xi+\eta\rangle :: @tdreal
+> =\langle u+v,\xi+\eta\rangle :: @tdsign and real pairings
+> =\langle u,\xi\rangle+\langle u,\eta\rangle+\langle v,\xi\rangle+\langle v,\eta\rangle :: distribute
+> =\|u\|^2+\|v\|^2+2\langle u,\eta\rangle+2\langle v,\xi\rangle :: @tdreal
+> \ge\|u\|^2+\|v\|^2 :: @conepair
+> =\|u-v\|^2 :: orthogonality
+> =\|\xi-\eta\|^2 :: @tdparts
+In particular equal functionals force equal cone vectors. The reverse estimate only needs boundedness of the test. Inserting the mixed pairing with the second vector on the left puts a difference in one slot at a time.
+=tdreversebound (\omega_\xi-\omega_\eta)(a)=\langle\xi-\eta,a\xi\rangle+\langle\eta,a(\xi-\eta)\rangle :: add and subtract the mixed pairing
+> |(\omega_\xi-\omega_\eta)(a)|\le|\langle\xi-\eta,a\xi\rangle|+|\langle\eta,a(\xi-\eta)\rangle| :: triangle inequality
+> \le\|\xi-\eta\|\,\|a\xi\|+\|\eta\|\,\|a(\xi-\eta)\| :: @hilbertcs
+> \le\|\xi-\eta\|\,\|\xi\|+\|\eta\|\,\|\xi-\eta\| :: $a$ a contraction
+> \|\omega_\xi-\omega_\eta\|\le(\|\xi\|+\|\eta\|)\|\xi-\eta\| :: take the supremum
+Thus norm convergence of cone vectors implies convergence of all their readings uniformly on the unit ball. This gives a way to pass from faithful states to preparations with missing outcomes.
+### Moving a preparation between two spaces
+A normal positive functional $\phi$ in the sense of A1015 has a finite mass $\phi(\mathbf1)$, which need not equal one. The zero functional is represented by the zero vector. For nonzero mass division by the mass gives a state, and multiplication of its vector by the square root of the mass restores the original readings. We begin with a faithful normal state. Use the separable representation of A1014 throughout the construction.
+!Result|The representative exists and is unique|In the standard form above with A1014, each normal positive functional $\phi$ on $\mathcal M$ has exactly one $\xi_\phi\in\mathcal P$ with $\phi(a)=\langle\xi_\phi,a\xi_\phi\rangle$ for all $a\in\mathcal M$. This also covers nonfaithful functionals and zero. Two preparations can therefore be compared in the same Hilbert space.
+This uniqueness refers to the entire collection of means on the detector algebra. For instance the phase of the up amplitude in a pure up state leaves every spin reading unchanged. The cone picks the same representative for all those phases. Data from only the up projection would not specify the coherences of a general spin preparation.
+A new state has a cyclic vector by the construction @gnsrep and the cyclicity argument after @tagnsstar, but that vector lives in its own representation. In the spin example the two square roots already fit in the same matrix space. Place the first in entry $(1,1)$ of a two-by-two array, with zeros elsewhere. A matrix unit $E_{ij}$ on the row index sends row $j$ to row $i$ and kills the other row. In this finite example conjugation of the array transposes its positions and adjoints its matrix entries. Thus $E_{21}$ moves the first square root down a row and the conjugated operation moves it across a column.
+=tdunit E_{ij}E_{kl}=\delta_{jk}E_{il} :: row multiplication as in @taunit
+> E_{21}E_{11}=E_{21} :: common middle index one
+> E_{21}E_{11}E_{12}=E_{22} :: common middle index one
+> E_{12}E_{22}E_{21}=E_{12}E_{21} :: reverse the row move inside a test
+> =E_{11} :: common middle index two
+The last two lines show how the expectation moves back to the original entry. A column change between different spaces cannot in general be described as ordinary matrix multiplication of vectors. The modular conjugation of the entire array provides the required operation.
+Take the first column in two copies of the cyclic space of $\phi$ with vector $\Omega_1=\Omega_\phi$, and the second in two copies of $\mathcal H$ with $\Omega_2=\Omega$. Write $\pi_1=\pi_\phi$ and $\pi_2$ for the original action. An array $X$ has entries $X_{ij}$ in the space of column $j$. For $A=(a_{ik})$ a two-by-two matrix of elements of $\mathcal M$, write $\widehat A$ for its action on the two columns.
+=tdarray [DEFINED] (\widehat A X)_{ij}=\sum_k\pi_j(a_{ik})X_{kj} :: row multiplication in column j
+> [DEFINED] \Xi_{ij}=\delta_{ij}\Omega_j :: diagonal vector
+> (\widehat A\Xi)_{ij}=\sum_k\pi_j(a_{ik})\delta_{kj}\Omega_j :: apply the action
+> =\pi_j(a_{ij})\Omega_j :: select row j
+Every entry varies independently on a dense orbit, proving cyclicity. If the array vanishes, faithfulness of each state gives $a_{ij}=0$ from $\|\pi_j(a_{ij})\Omega_j\|^2=0$. This gives separation. The vector has norm $\sqrt2$ and may be divided by it without changing the graph of reversal or the cone, since the orbit parameter can be rescaled by any positive constant.
+The acting matrices form a von Neumann algebra. Indeed a weak limit of a uniformly bounded net is determined on the second column by the four weak limits of entries in $\mathcal M$, which belong to $\mathcal M$ by weak closure. On the first column @tapairlimit extended by @tavdensepair gives the images of exactly the same four limits. The cross-column blocks remain zero. As in @taimageclosed, a contraction in the bicommutant can be approximated strongly by contractions of the algebra by @taoffdiag, so bounded weak closure suffices.
+The reversal $\widehat{\mathsf S}$ of the array interchanges the two positions of an off-diagonal entry. The input in any one position can be varied with the other three equal to zero.
+=tdentry (\widehat{\mathsf S}\widehat A\Xi)_{ji}=(\widehat{A^*}\Xi)_{ji} :: reversal on the orbit
+> =\pi_i((A^*)_{ji})\Omega_i :: @tdarray
+> =\pi_i(a_{ij}^*)\Omega_i :: adjoint matrix
+The graph is the orthogonal sum of the four entry graphs with the indicated output positions. The squared graph norm is the sum of the four squared graph norms, so convergence is equivalent to convergence in all four and the decomposition persists on closure. The adjoint reverses the position change, hence the squared modulus preserves each position. Functional calculus then preserves the positions for the modulus itself. In the polar decomposition the isometry on the range of the modulus must carry position $(i,j)$ to $(j,i)$ by @tdentry. This range is dense because the modulus is injective. The conjugation $\widehat{\mathsf J}$ therefore exchanges the positions and agrees with each original conjugation on its diagonal position.
+Positive diagonal inputs in just one position yield its entire individual cone inside the array cone by the quarter-power definition and closure. Conversely pairing an array cone vector with these individual vectors tests just its corresponding diagonal component. Self-duality in that individual space places the component in its own cone.
+Write $\Xi_1=E_{11}\Xi$ and $\widehat j(A)=\widehat{\mathsf J}A\widehat{\mathsf J}$ for a represented operation $A$. The vector $\Xi_1$ belongs to the array cone since the identity in the first component gives its cyclic vector by @tcfix. The conjugated row move maps the first column isometrically onto the second, because conjugation exchanges positions. Its initial projection is the first-column projection $\widehat j(E_{11})$. Let $\zeta=E_{21}\widehat j(E_{21})\Xi_1$. It lies entirely at $(2,2)$ and belongs to the second cone by @conegenerate. A test $aE_{22}$ acts as $a$ there.
+=coneexist \langle\zeta,a\zeta\rangle=\langle E_{21}\widehat j(E_{21})\Xi_1,(aE_{22})E_{21}\widehat j(E_{21})\Xi_1\rangle :: substitute the transported vector
+> =\langle\Xi_1,\widehat j(E_{12}) E_{12}(aE_{22})E_{21}\widehat j(E_{21})\Xi_1\rangle :: move adjoints
+> =\langle\Xi_1,\widehat j(E_{12})\widehat j(E_{21}) E_{12}(aE_{22})E_{21}\Xi_1\rangle :: row and commutant commute
+> =\langle\Xi_1,\widehat j(E_{11}) E_{12}(aE_{22})E_{21}\Xi_1\rangle :: multiply inside the conjugation
+> =\langle\Xi_1,\widehat j(E_{11})(aE_{11})\Xi_1\rangle :: @tdunit
+> =\langle\Xi_1,(aE_{11})\Xi_1\rangle :: first-column projection fixes the vector
+> =\phi(a) :: construction of the first cyclic space
+The move has left all the readings intact. For an arbitrary normal positive functional, including one that vanishes on some nonzero positive test, add $\epsilon\omega_\Omega$ for $\epsilon>0$. The sum is faithful because the added functional is faithful. Normalization followed by the preceding construction and rescaling yields a cone vector $\xi_\epsilon$ for the sum.
+=tdmass [DEFINED] \phi_\epsilon=\phi+\epsilon\omega_\Omega :: positive perturbation
+> \|\phi_\epsilon-\phi\|=\epsilon :: unit vector state has norm one
+> \|\xi_\epsilon-\xi_\delta\|^2\le\|\phi_\epsilon-\phi_\delta\| :: @powerbound
+> =|\epsilon-\delta| :: subtract the perturbations
+> \|\xi_\epsilon\|^2=\phi(\mathbf1)+\epsilon :: identity test
+As $\epsilon$ decreases to zero these vectors are Cauchy and bounded. Their limit belongs to the closed cone and represents $\phi$ by @tdreversebound. The lower bound @powerbound proves uniqueness. For a pure up spin the perturbed square root has entries $\sqrt{1+4\epsilon/5},\sqrt{\epsilon/5}$ and tends to the up projection, even though the latter has a zero column.
+### Reversal between two faithful preparations
+The spin preparation with density $p$ has a reversal sending $a\sqrt p$ to $a^*\sqrt p$, where a probability list in a matrix product denotes the corresponding diagonal matrix. Replacing the output density by $q$ compares two preparations. For example $e_{12}\sqrt p=\sqrt{1/5}\,e_{12}$ goes to $e_{21}\sqrt q=\sqrt{1/5}\,e_{21}$, with squared length ratio one. With the original density on both sides this ratio was four. A rule on matrices can be written by hand, but with arbitrary observables the graph must determine a closed operator. The two-column construction already supplies that graph.
+!INPUT|A1061|
+Write $\psi$ for the actual preparation, $\phi$ for the comparison state, and $\xi_\psi,\xi_\phi$ for their representatives. Use the antilinear adjoint convention A1042 throughout.
+!Result|The relative modular operator|For the faithful normal states of A1061 in the same standard form, the closure $\mathsf S_{\phi,\psi}$ of $a\xi_\psi\mapsto a^*\xi_\phi$ is $\mathsf J\Delta_{\phi,\psi}^{1/2}$ with $\Delta_{\phi,\psi}=\mathsf S_{\phi,\psi}^*\mathsf S_{\phi,\psi}$ injective and positive self-adjoint. Exchange of the two states gives $\Delta_{\psi,\phi}=\mathsf J\Delta_{\phi,\psi}^{-1}\mathsf J$. This fixes which weight appears in the denominator of each comparison.
+For the detector transition from down to up, the input weight is the frequency of down in the actual source. The output weight is the frequency of up in the comparison source. A unit ratio for this one transition therefore says nothing about agreement of all the other frequencies.
+The proof requires knowing that all faithful cone representatives use the same conjugation. A representative $\xi$ of a faithful state separates $\mathcal M$ by @tavseparate. It separates $\mathcal M'$ too, since $j(a)\xi=\mathsf J a\xi$ and $\mathsf J$ is injective. The argument after @tasupport applied on both sides gives density of both orbits. Let $\mathsf S_\xi$ be the closed reversal for $\xi$. Conjugation by the original $\mathsf J$ carries its graph on the orbit to the commutant reversal graph.
+=tdcommon \mathsf J\mathsf S_\xi\mathsf J\, j(a)\xi=\mathsf J\mathsf S_\xi a\xi :: $\mathsf J\xi=\xi$
+> =\mathsf J a^*\xi :: reversal
+> =j(a)^*\xi :: commutant action
+> \mathsf J\mathsf S_\xi\mathsf J=\mathsf S_\xi^* :: close both graphs by @othermod
+> (\mathsf J\mathsf S_\xi)^*=\mathsf S_\xi^*\mathsf J :: bounded antiunitary and A1042
+> =\mathsf J\mathsf S_\xi :: substitute and cancel the involution
+This self-adjoint operator is the candidate for the positive factor of reversal. The orbit is a core, meaning dense in the graph norm as in §9.2, because $\mathsf J$ preserves the length of every output. Positivity on this core follows from the invariance of the cone.
+=samej \langle a\xi,\mathsf J\mathsf S_\xi a\xi\rangle=\langle a\xi,\mathsf J a^*\xi\rangle :: reversal
+> =\langle a\xi,j(a^*)\xi\rangle :: $\mathsf J\xi=\xi$
+> =\langle\xi,a^*j(a^*)\xi\rangle :: move the adjoint
+> \ge0 :: @conegenerate and @conepair
+Pairing is continuous as both graph entries converge, so the operator is positive on the whole domain. By uniqueness of the polar decomposition the conjugation for $\xi$ is $\mathsf J$. Its cone is generated by $a j(a)\xi$ and hence lies in $\mathcal P$. Pairing any member of $\mathcal P$ with this smaller cone gives nonnegative real values. Self-duality of the smaller cone forces the reverse inclusion. A unitary intertwining two cyclic realizations of a faithful state also carries the orbit reversal graphs onto each other. Closure, polar decomposition and the quarter-power description consequently transport the modular objects and cones.
+Use the array of @tdarray with both columns in the original space. For the diagonal $(\Omega,\Omega)$ the entry reversals all equal $\mathsf S$, so the array conjugation is transposition of positions followed by $\mathsf J$ on each entry. The new diagonal $(\xi_\phi,\xi_\psi)$ lies in this cone by addition of the two individual cone vectors. It is cyclic separating by the orbit argument of @tdarray. Scaling a whole diagonal array by a positive constant leaves its reversal unchanged. Applying @samej to the array therefore keeps its conjugation fixed.
+On position $(1,2)$ the input comes from column two and the reversed output from column one. The closed entry graph is one of the four summands in @tdentry. The positive factor preserves that position, while the conjugation moves its output to $(2,1)$.
+=reltomita [DEFINED] \mathsf S_{\phi,\psi}=\overline{\{a\xi_\psi\mapsto a^*\xi_\phi:a\in\mathcal M\}} :: close the entry graph
+> [DEFINED] \Delta_{\phi,\psi}=\mathsf S_{\phi,\psi}^*\mathsf S_{\phi,\psi} :: squared modulus as in @tcpolar
+> \mathsf S_{\phi,\psi}=\mathsf J\Delta_{\phi,\psi}^{1/2} :: array polar decomposition on this position
+The positive operator in the middle line is the relative modular operator. Swapping input and output interchanges the two entry graphs because the set of adjoints is the full algebra. This exchange is continuous in the graph space and therefore persists on closure. The reverse map is single valued, so a zero output requires a zero input. The range is dense since it is the domain of the reverse map.
+=tdrelreverse \mathsf S_{\psi,\phi}=\mathsf S_{\phi,\psi}^{-1} :: exchange the graph entries
+> =\Delta_{\phi,\psi}^{-1/2}\mathsf J :: invert @reltomita on the range
+> =\mathsf J(\mathsf J\Delta_{\phi,\psi}^{-1/2}\mathsf J) :: insert the involution
+> \Delta_{\psi,\phi}^{1/2}=\mathsf J\Delta_{\phi,\psi}^{-1/2}\mathsf J :: unique positive factor as shown after @inversepolar
+> \Delta_{\psi,\phi}=\mathsf J\Delta_{\phi,\psi}^{-1}\mathsf J :: square by spectral calculus
+The inverse here can be unbounded. Its negative power is used only on the range specified by the inverse graph.
+### Comparing preparations on opposite sides
+The right detector acts on columns. In a state matrix $Y$ the observable $b$ on the physical second spin acts by $Yb^{\mathsf T}$, since its coefficient $b_{jk}$ carries the old column $k$ into column $j$. Thus the density written on the column copy is the transpose of the physical right density, just as in Chapter 2. In the diagonal spin example this leaves the entries unchanged. If the right state has column density $Q$ and $v=a Q^{1/2}$, the rule sending $Q^{1/2}b$ to $vb$ acts by left multiplication by $a$. For an up projection $a=e_{11}$, its product with its adjoint is the same projection, and the left preparation $p$ reads four fifths on it.
+!INPUT|A1062|
+For a normal state $Q$ on $\mathcal M'$ let $\xi_Q$ be its representative, using the same cone on the commutant. Write $\widetilde Q(a)=Q(j(a^*))$ for its state on the left. This is linear because both the adjoint and $j$ conjugate scalars. The fact that the vector is fixed by $\mathsf J$ identifies the left state directly.
+=tdtransfer \widetilde Q(a)=\langle\xi_Q,j(a^*)\xi_Q\rangle :: right state on the reflected operation
+> =\langle\mathsf J\xi_Q,\mathsf J a^*\xi_Q\rangle :: cone vector
+> =\langle a^*\xi_Q,\xi_Q\rangle :: antiunitarity
+> =\langle\xi_Q,a\xi_Q\rangle :: adjoint
+The same formula with the algebras exchanged gives the inverse correspondence. A faithful state gives a vector separating both algebras by the argument before @tdcommon. The state on the other side is then faithful as well.
+!Definition|Spatial derivative in standard form|For faithful normal references $P$ on $\mathcal M$ and $Q$ on $\mathcal M'$ put $\partial_{\mathcal M}(P\mid Q)=\Delta_{P,\widetilde Q}$. When the algebra is understood write $\partial(P\mid Q)$. This compares the two references in the original measurement space. [^2]
+Call $v$ bounded relative to $Q$ if the map sending $b'\xi_Q$ to $b'v$ on the commutant orbit extends to a bounded operator $R_v$. Separation gives well-definedness and cyclicity gives uniqueness. A bounded extension commutes with the commutant, as testing an additional multiplier shows.
+=tdbounded R_vc'b'\xi_Q=c'b'v :: apply the rule to the product
+> =c'R_vb'\xi_Q :: apply the rule to one factor
+> R_vc'=c'R_v :: equality on a dense orbit
+> R_v\in\mathcal M :: bicommutant property
+> v=R_v\xi_Q :: identity in the orbit
+Conversely if $v=a\xi_Q$ for $a\in\mathcal M$ then $b'v=ab'\xi_Q$ by commutation, so $R_v=a$. These bounded vectors thus form exactly the orbit on which the relative reversal starts.
+!Result|Reciprocity|For A1062 in the standard form above, the spatial derivative has quadratic form $P(aa^*)$ on the form core $v=a\xi_Q$. On the opposite algebra $\partial_{\mathcal M'}(Q\mid P)=\partial_{\mathcal M}(P\mid Q)^{-1}$. Thus reversing the two detector roles reverses the logarithm's sign.
+With a left up weight of four fifths and a right up weight of one fifth, the corresponding table entry has ratio four. Exchanging the sides gives one quarter. The negative logarithm of four is $-1.386$ nats. It is negative where the left weight is the larger one, and exchanging the sides changes its sign. The ratio compares two reference preparations and does not by itself specify how often the actual input occupies that entry.
+A form core of a positive operator $B$ means a core of $B^{1/2}$. It suffices to know $\|B^{1/2}v\|^2$ there and to complete the core in the norm with square $\|v\|^2+\|B^{1/2}v\|^2$. For the spatial derivative this is precisely the graph norm of reversal because its conjugation preserves lengths.
+=spatialform \|\partial(P\mid Q)^{1/2}v\|^2=\|\mathsf S_{P,\widetilde Q}v\|^2 :: @reltomita
+> =\|a^*\xi_P\|^2 :: orbit input $v=a\xi_Q$
+> =\langle\xi_P,aa^*\xi_P\rangle :: adjoint
+> =P(aa^*) :: representative
+> =P(R_vR_v^*) :: @tdbounded
+This is the spatial quadratic form. For a matrix table denote the two density matrices by the same letters as their functionals, with $Q$ already transposed as described above. The action on an arbitrary table $Y$ follows by solving for its left multiplier, then taking the table adjoint for $\mathsf J$. Both densities are invertible in this example.
+=tdratiotable Y=aQ^{1/2} :: orbit input
+> a=YQ^{-1/2} :: right inverse
+> a^*=Q^{-1/2}Y^* :: adjoint
+> \mathsf S_{P,\widetilde Q}Y=Q^{-1/2}Y^*P^{1/2} :: @reltomita
+> \partial(P\mid Q)^{1/2}Y=P^{1/2}YQ^{-1/2} :: apply the table adjoint
+> \partial(P\mid Q)Y=P^{1/2}(P^{1/2}YQ^{-1/2})Q^{-1/2} :: apply the square root again
+> =PYQ^{-1} :: multiply the powers
+Only the right density is inverted, as anticipated after @tabletomita. With $P=\operatorname{diag}(p)$ and $Q=\operatorname{diag}(q)$ the multipliers in row order are $4,1,1,1/4$. In particular the squared length of the half-power output on $v=e_{11}Q^{1/2}$ is $4/5$, the direct projection reading above.
+In general the closed form determines the operator uniquely. Polarization as in @nbpolarize determines all pairings $\langle B^{1/2}v,B^{1/2}w\rangle$ from squared norms by using sums, differences and the same tests after multiplying one input by $\mathrm i$. The graph projection equation @graphinverse for $A=\sqrt B$ specifies $C=(\mathbf1+B)^{-1}$ by these pairings. Indeed if $Cx$ and $C'x$ solve that equation for the same $x$, their difference $h$ satisfies $\langle v,h\rangle+\langle Av,Ah\rangle=0$ for every form input $v$. Taking $v=h$ forces $h=0$. Inverting on the range gives $B=C^{-1}-\mathbf1$. Changing the cyclic model of $Q$ composes $R_v$ on the right with a unitary by @tagnsunitary. This unitary cancels against its adjoint in @spatialform.
+For the opposite algebra write $b'=j(a)$. The reversal starting at the left reference, now read as the right denominator, acts on $b'\xi_P$. Its graph is the conjugate by $\mathsf J$ of the graph with left states in exchanged order, since both vectors are fixed under this conjugation.
+=tdswap \mathsf J\mathsf S_{\widetilde Q,P}\mathsf J\, b'\xi_P=\mathsf J\mathsf S_{\widetilde Q,P}a\xi_P :: $b'=j(a)$
+> =\mathsf J a^*\xi_Q :: reversal on the core
+> =b'^*\xi_Q :: reflected adjoint
+Therefore the two closed reversals are conjugate, and their squared moduli are conjugate too. The inverse rule on the same algebra includes a second conjugation, canceling the first.
+=reciprocate \partial_{\mathcal M'}(Q\mid P)=\mathsf J\Delta_{\widetilde Q,P}\mathsf J :: close @tdswap and take the squared modulus
+> =\mathsf J(\mathsf J\Delta_{P,\widetilde Q}^{-1}\mathsf J)\mathsf J :: @tdrelreverse
+> =\Delta_{P,\widetilde Q}^{-1} :: cancel the involutions
+> =\partial_{\mathcal M}(P\mid Q)^{-1} :: spatial definition
+A change of normalization adds a constant to the logarithm. If the positive functionals are multiplied by positive masses $w_P,w_Q$, the vectors scale by the positive square roots since $\langle\sqrt w\,\xi,a\sqrt w\,\xi\rangle=w\langle\xi,a\xi\rangle$ for $w>0$ and the scaled vector remains in the cone. On the same input the multiplier representing it must now be divided by $\sqrt{w_Q}$. Thus the ratio of the masses survives squaring.
+=tdscaling v=(a/\sqrt{w_Q})(\sqrt{w_Q}\xi_Q) :: same input
+> \mathsf S_{w_P P,w_Q\widetilde Q}v=\sqrt{w_P/w_Q}\,a^*\xi_P :: rescale the output vector
+> \partial(w_P P\mid w_Q Q)=(w_P/w_Q)\partial(P\mid Q) :: square the modulus on the common core and close the form
+> -\log\partial(w_P P\mid w_Q Q)=-\log\partial(P\mid Q)+\log(w_Q/w_P)\mathbf1 :: spectral calculus
+Doubling only the right weight adds $\log 2\simeq0.693$ nat to the negative logarithm. This rule allows faithful normal positive functionals of nonzero finite mass to be used in place of normalized references in the reversal and form calculations.
+### The reversal with a missing outcome
+A spin prepared up has density $e_{11}$. Its square root is the same projection, and the orbit $ae_{11}$ records only the first column of $a$. With the fair reference $\mathbf1/2$, a proposed reversal to $a^*/\sqrt2$ would send the zero input obtained with $a=e_{12}$ to $e_{21}/\sqrt2$. Projecting the output onto its first row removes this ambiguity. In particular the orbit input $e_{11}$ gives $e_{11}/\sqrt2$, with squared norm one half.
+!INPUT|A1063|
+Write $e=e(\xi_\psi)$ for the support of the actual state, the projection onto $\overline{\mathcal M'\xi_\psi}$. The orbit of the algebra itself has closure $j(e)\mathcal H$ since $\mathsf J$ interchanges the two orbits. Their projections need not agree. In the table $e$ keeps rows and $j(e)$ keeps columns.
+!Result|The reversal with a missing outcome|For A1063, the map $a\xi_\psi+z\mapsto e a^*\xi_\phi$ on $\mathcal M\xi_\psi+(\mathbf1-j(e))\mathcal H$ is well defined and closable. The relative modular operator, the squared modulus of its closure, has first moment $\phi(e)\le1$ in $\xi_\psi$. This moment controls the large spectral readings in the entropy integral.
+For a counter that only ever records up in the actual preparation, the mean in this result is the fraction of comparison counts that are up. It can be read without observing the discarded down column of any state matrix.
+The perpendicular part $z$ of the input is uniquely determined by the projection onto the complement of the orbit closure. We set the output of that part to zero. The domain is dense because it contains a dense subset of one subspace and all of its orthogonal complement.
+=relativezero [DEFINED] \mathsf S^0_{\phi,\psi}(a\xi_\psi+z)=e a^*\xi_\phi\quad(z\perp\mathcal M\xi_\psi) :: supported reversal
+> a\xi_\psi=0\ \Longrightarrow\ b'a\xi_\psi=0\quad(b'\in\mathcal M') :: left multiplication
+> \Longrightarrow ab'\xi_\psi=0 :: commutation
+> \Longrightarrow ae=0 :: continuity on the closed commutant orbit
+> \Longrightarrow e a^*=0 :: take the adjoint
+Two choices of the operation therefore give the same reversed output. For closability consider inputs $a_n\xi_\psi+z_n\to0$ whose outputs tend to $w$. Orthogonal projection onto the orbit closure gives $a_n\xi_\psi\to0$. Since every output is in $e\mathcal H$, the limit is there as well. A test vector $b'\xi_\psi$ lies in that same space.
+=relclose \langle b'\xi_\psi,e a_n^*\xi_\phi\rangle=\langle e b'\xi_\psi,a_n^*\xi_\phi\rangle :: self-adjoint support
+> =\langle b'\xi_\psi,a_n^*\xi_\phi\rangle :: support fixes the test
+> =\langle a_n b'\xi_\psi,\xi_\phi\rangle :: adjoint
+> =\langle b'a_n\xi_\psi,\xi_\phi\rangle :: commutant
+> \longrightarrow0 :: fixed bounded multiplier
+These tests are dense in $e\mathcal H$, so $w=0$. The closed graph of pairs obtained by taking limits thus specifies a single-valued operator $\mathsf S_{\phi,\psi}$. Write $\Delta_{\phi,\psi}=\mathsf S_{\phi,\psi}^*\mathsf S_{\phi,\psi}$ as in @reltomita. The graph norm of the closed reversal equals that of its modulus by the common-domain extension after @nbcommongraph applied to the linear operator in @tcconjspace, even with a kernel. Hence the original input space in @relativezero is a form core.
+The actual vector itself lies in that core. Use $\mu_x^B$ for the spectral measure of an operator $B$ in $x$. Its first moment for this positive operator is a quadratic form reading, which does not require the actual vector to lie in the operator domain.
+=relmoment \int\lambda\,d\mu_{\xi_\psi}^{\Delta_{\phi,\psi}}(\lambda)=\|\Delta_{\phi,\psi}^{1/2}\xi_\psi\|^2 :: @funcdom
+> =\|\mathsf S_{\phi,\psi}\xi_\psi\|^2 :: modulus
+> =\|e\xi_\phi\|^2 :: identity input in @relativezero
+> =\phi(e) :: projection test
+> \le1 :: comparison state
+This gives exactly one half in the up and fair example. Equality with one requires precisely that the comparison give probability one to the actual support. A faithful actual state suffices. When the comparison is faithful, equality requires the actual state to be faithful too. If both preparations always give up, neither is faithful and equality holds. In a vacuum pair cyclic for both algebras, both actual states are faithful by @tavseparate.
+The graph and core arguments allow positive normal functionals of finite mass as well. For positive masses divide both functionals by their own masses and undo the normalization as in @tdscaling. In particular the first moment in the unnormalized input vector still equals $\phi(e)$, bounded now by $\phi(\mathbf1)$. For zero numerator the reversal is zero, and for zero denominator the support is zero and the perpendicular summand is the whole space. In the entropy comparisons below the inputs are states.
+### The spectral logarithm
+A missing comparison outcome can make the entropy infinite even when the first moment is finite. For the pure up source and a comparison always giving down, the output on the up input vanishes. The relative operator therefore has spectral reading zero on the actual vector. As in A202 the logarithm assigns an infinite penalty to this event.
+!Definition|Araki relative entropy|For normal states in A1063, integrate the negative logarithm of the relative modular operator in the actual state. Use $-\log0=+\infty$. The comparison appears first in the operator, but second in the entropy. [^3]
+The following formula separates this convention from the question of integrability. Write $\mu=\mu_{\xi_\psi}^{\Delta_{\phi,\psi}}$, a probability measure. The integrand is positive below one, zero at one and negative above it.
+=araki [DEFINED] D_{\rm rel}(\psi\Vert\phi)=-\int\log\lambda\,d\mu(\lambda) :: actual spectral average
+> \int_{[1,\infty)}\log\lambda\,d\mu\le\int_{[1,\infty)}\lambda\,d\mu :: $\log\lambda\le\lambda$ on this interval
+> \le\phi(e) :: @relmoment
+> D_{\rm rel}(\psi\Vert\phi)\ge\int(1-\lambda)\,d\mu :: @logineq at one
+> =1-\phi(e) :: total mass and @relmoment
+> \ge0 :: projection probability
+Thus the negative part is finite. An atom at zero gives positive infinite entropy. Even with no atom there, integrability at small positive readings is a separate condition. If the actual support is not contained in the comparison support, let $p_0=\mathbf1-e(\xi_\phi)$. Then $\psi(p_0)>0$, since otherwise the comparison support would already support the actual state by @tasupport.
+=tdforbidden \mathsf S^0_{\phi,\psi}p_0\xi_\psi=e p_0\xi_\phi :: @relativezero on a projection
+> =0 :: comparison support
+> \Delta_{\phi,\psi}p_0\xi_\psi=0 :: apply the closed reversal's adjoint to zero
+> \langle p_0\xi_\psi,\xi_\psi\rangle=\psi(p_0) :: projection test
+> >0 :: missing comparison outcome
+The actual vector has nonzero projection on the kernel, proving the claim about the atom. For matrices the entire spectral law can be obtained without choosing a common eigenbasis. Let $r_j$ be the actual density eigenvalues with eigenvectors $u_j$ and $s_i$ the comparison eigenvalues with eigenvectors $v_i$. Denote the density matrices by $R$ and $F$ and use $R^{-1/2}$ only on the support, zero elsewhere. For an input $Y=aR^{1/2}$ the supported operation in the output is determined by $Y$.
+=tdmixedmatrix YR^{-1/2}=a e :: supported inverse
+> R^{-1/2}Y^*=e a^* :: adjoint
+> \mathsf S^0_{\phi,\psi}Y=R^{-1/2}Y^*F^{1/2} :: @relativezero
+> \mathsf J\mathsf S^0_{\phi,\psi}Y=F^{1/2}YR^{-1/2} :: table adjoint
+> F^{1/2}(\ket{v_i}\bra{u_j})R^{-1/2}=\sqrt{s_i/r_j}\ket{v_i}\bra{u_j} :: eigenvectors, $r_j>0$
+The last multiplier is nonnegative. It vanishes on the remaining columns by extension, so the displayed linear operator is the positive factor of the reversal. Its square has readings $s_i/r_j$ on supported columns. The coefficient of $R^{1/2}$ on each orthonormal matrix unit determines the probability of that reading, with equal readings combined.
+=tdmixedweights \Tr((\ket{v_i}\bra{u_j})^*R^{1/2})=\langle v_i,R^{1/2}u_j\rangle :: trace of a rank-one product
+> =\sqrt{r_j}\langle v_i,u_j\rangle :: actual eigenvector
+> |\langle v_i,R^{1/2}u_j\rangle|^2=r_j|\langle v_i,u_j\rangle|^2 :: modulus squared
+> D_{\rm rel}(\psi\Vert\phi)=\sum_{r_j>0,i}r_j|\langle v_i,u_j\rangle|^2\log(r_j/s_i) :: @araki, omit zero probability terms
+If the support of $R$ lies in that of $F$, each occupied $u_j$ is orthogonal to every $v_i$ with $s_i=0$. The remaining sum is the one in @klein and gives @rel. If containment fails, @tdforbidden gives an atom at zero and the entropy is infinite, in agreement with A202. In a common basis the only nonzero weights are the matched entries, giving @twologmean. For the fair reference and the pure up preparation the only reading of positive probability is one half, so the entropy is $\log 2$ nats. This illustrates the distinction between a lost reference outcome and an outcome absent only in the actual state.
+### A trial formula using only observable operations
+Discarding some detectors changes the algebra, so the two spectral measures in a comparison before and after restriction can live in different Hilbert spaces. A test specified by an operation in the smaller algebra makes sense in the larger one too. Kosaki's minimization of a quadratic expression supplies a way to replace a spectral average by a supremum over such tests. [^4]
+Consider the two spin sources again. At positive shift $t=1$, the inverse of the shifted relative operator gives a mean different from the logarithm but calculated from the same spectral probabilities. Its two readings before the shift are the ratios $q_i/p_i$.
+=tdtrialspin \sum_i\frac{p_i}{1+q_i/p_i}=\frac{4/5}{1+1/4}+\frac{1/5}{1+4} :: @tdmixedweights
+> =16/25+1/25 :: divide
+> =17/25 :: add
+The value is $0.68$, dimensionless. A test proportional to the identity cannot distinguish the two sources. Its best trial value at this shift will be only one half.
+!INPUT|A1064|
+!Result|The trial formula|For normal states $\psi,\phi$ in A1063, $B=\Delta_{\phi,\psi}$ and $t>0$, the mean of $(B+t)^{-1}$ in $\xi_\psi$ is the supremum of $2\operatorname{Re}\psi(a)-t\psi(a^*a)-\phi(aa^*)$ over $a\in\mathcal M$. The formula compares different detector sets without identifying their spectral spaces.
+For a fixed trial operation both quadratic terms are means of positive operations. The real part of the linear reading is the mean of $(a+a^*)/2$. Thus the formula asks for ordinary readings on the two preparations, although determining the supremum may require more trials than any finite list.
+The square completion works for any positive self-adjoint $B$ and any vector $x$. Write $B+t$ for $B+t\mathbf1$. Its square root $H$ has the same domain as $B^{1/2}$ because the shift adds only $t\|y\|^2$ to the squared form norm contribution at $y$. At spectral value $\lambda\ge0$ the inverse multiplier is bounded by $1/t$ and $\lambda/(\lambda+t)\le1$. Hence the inverse applied to any $x$ lies in the domain of $B$ by @funcdom.
+=tdtrialshift [DEFINED] H=(B+t)^{1/2} :: positive square root
+> [DEFINED] w=(B+t)^{-1}x :: bounded inverse
+> H^2 w=x :: inverse on the operator domain
+> \langle Hw,Hy\rangle=\langle H^2w,y\rangle :: self-adjointness, $y\in\operatorname{Dom}H$
+> =\langle x,y\rangle :: substitute
+> \|Hw\|^2=\langle x,w\rangle :: take $y=w$
+> \|Hy\|^2=\|B^{1/2}y\|^2+t\|y\|^2 :: add spectral weights
+The squared distance after applying the shifted square root has exactly the cross term needed to read the overlap with $x$. Its minimum is zero, attained at $w$.
+=relvar \|H(y-w)\|^2=\|Hy\|^2-2\operatorname{Re}\langle Hw,Hy\rangle+\|Hw\|^2 :: expand the squared norm
+> =\|Hy\|^2-2\operatorname{Re}\langle x,y\rangle+\langle x,w\rangle :: @tdtrialshift
+> \langle x,w\rangle-\|H(y-w)\|^2=2\operatorname{Re}\langle x,y\rangle-\|Hy\|^2 :: rearrange
+> =2\operatorname{Re}\langle x,y\rangle-t\|y\|^2-\|B^{1/2}y\|^2 :: @tdtrialshift
+> \langle x,(B+t)^{-1}x\rangle=\sup_y\{2\operatorname{Re}\langle x,y\rangle-t\|y\|^2-\|B^{1/2}y\|^2\} :: maximize on the form domain
+A sequence from any form core approaching $w$ in the graph norm of $B^{1/2}$ makes the subtracted square tend to zero by @tdtrialshift. The supremum is therefore unchanged on the core, even if its maximizing vector is absent there.
+Now use $x=\xi_\psi$ and the form core of @relativezero. Since $x$ lies in the orbit, the perpendicular part of $y$ contributes no overlap. It also has zero reversed output. Its sole effect is the negative quadratic term in the length.
+=tdtrialcore [DEFINED] y=a\xi_\psi+z\quad(z\perp\mathcal M\xi_\psi) :: core vectors
+> \langle\xi_\psi,y\rangle=\psi(a) :: orthogonality
+> \|y\|^2=\psi(a^*a)+\|z\|^2 :: Pythagoras
+> \|B^{1/2}y\|^2=\|ea^*\xi_\phi\|^2 :: @relativezero
+> =\langle\xi_\phi,aea^*\xi_\phi\rangle :: projection and adjoint
+> =\phi(aea^*) :: comparison functional
+The largest value for fixed $a$ thus occurs at $z=0$. Let $F_e(a)$ be the resulting objective and $F_1(a)$ the objective with the support projection replaced by the identity. Dropping that projection in the comparison increases the amount subtracted, but the operation $ae$ restores the original reading without changing the input.
+=tdsupporttrial [DEFINED] F_e(a)=2\operatorname{Re}\psi(a)-t\psi(a^*a)-\phi(aea^*) :: @tdtrialcore
+> aa^*-aea^*=a(\mathbf1-e)a^* :: factor
+> \ge0 :: complementary projection
+> F_1(a)\le F_e(a) :: positivity of the comparison
+> ae\xi_\psi=a\xi_\psi :: support
+> \psi((ae)^*ae)=\psi(a^*a) :: equal output lengths
+> (ae)(ae)^*=aea^* :: projection
+> F_1(ae)=F_e(a) :: unchanged overlap and the two quadratic terms
+Every value with the support inserted therefore occurs among the ordinary trials. Together with the pointwise upper bound this gives equality of suprema.
+=optrials \langle\xi_\psi,(B+t)^{-1}\xi_\psi\rangle=\sup_{a\in\mathcal M}F_e(a) :: @relvar and @tdtrialcore
+> =\sup_{a\in\mathcal M}F_1(a) :: @tdsupporttrial
+> =\sup_{a\in\mathcal M}\left[2\operatorname{Re}\psi(a)-t\psi(a^*a)-\phi(aa^*)\right] :: expand
+For the spin at unit shift, take $a=\operatorname{diag}(4/5,1/5)$. The linear term is twice $17/25$. Adding the two quadratic terms gives $(4/5+1/5)(4/5)^2+(1/5+4/5)(1/5)^2=17/25$. The resulting trial attains @tdtrialspin. For $a=u\mathbf1$ the objective is $2\operatorname{Re}u-2|u|^2=1/2-2|u-1/2|^2$, giving the announced maximum one half. The logarithm requires a comparison over every positive shift.
+### Relative entropy with fewer detectors
+Keep only operations in a unital von Neumann subalgebra $\mathcal N$ of $\mathcal M$. Restriction of a state means evaluating the original functional only on that set. In the extreme case of scalar operations both preparations predict the same reading, so the detector loses the full $0.832$ nat of @twologmean. Keeping every test loses nothing.
+!INPUT|A1065|
+!Result|Fewer detectors never help|For normal states $\psi,\phi$ under A1063 and a unital von Neumann subalgebra as in A1065 in the separable setting A1014, restriction cannot increase the Araki relative entropy. The inequality allows infinite values. It bounds what a detector can learn after measurements are removed.
+The subalgebra may no longer act cyclically with the original vector. Use its own cyclic representation from @gnsrep with cyclic vector as after @tagnsstar for the restriction of the state @tavfaithful. The tail argument and @tavfaithroot there give normality and faithfulness. The restricted state is still faithful, and normal because bounded increasing positive families have the same strong limit in both algebras. The represented cyclic vector is separating and the represented algebra is closed by @taimageclosed. The faithful representation reflects positivity by the continuous calculus for the negative part. As an order isomorphism onto its image it preserves least upper bounds in both directions, hence preserves normality of the transported states.
+The right side of @optrials uses only operations, their products and their readings. Thus the resolvent average is independent of the standard representation used in this construction. Write $R_{\mathcal A}(t)$ for this average in the actual state on $\mathcal A$ for either algebra. At each positive $t$ comparison of the sets of trials gives
+=tdfewer R_{\mathcal N}(t)=\sup_{a\in\mathcal N}F_1(a) :: @optrials on the smaller algebra
+> \le\sup_{a\in\mathcal M}F_1(a) :: subset of tests
+> =R_{\mathcal M}(t) :: @optrials on the original algebra
+The average of the inverse shifted operator cannot be larger for the restricted detector. The integral over positive shifts of an individual inverse diverges at infinity. Subtracting the value at spectral reading one from both sides leaves the comparison intact and makes the integral converge at infinity. For a fixed positive reading $\lambda$ and cutoff $R>0$ this gives
+=logres \int_0^R\left(\frac1{\lambda+t}-\frac1{1+t}\right)dt=[\log(\lambda+t)]_0^R-[\log(1+t)]_0^R :: two antiderivatives
+> =\log(\lambda+R)-\log\lambda-\log(1+R)+\log1 :: endpoints
+> =\log(\lambda+R)-\log\lambda-\log(1+R) :: $\log1=0$
+> =\log\frac{\lambda+R}{1+R}-\log\lambda :: log quotient
+> =\log\left(1+\frac{\lambda-1}{1+R}\right)-\log\lambda :: divide
+> \longrightarrow-\log\lambda :: continuity as R increases
+For $\lambda=0$ replace the lower endpoint by $\epsilon>0$. The first primitive contributes $-\log\epsilon$ at that endpoint while the other contributes $\log(1+\epsilon)$, so the limit is positive infinity. The logarithm on the whole spectrum is thus obtained with the convention of @araki.
+The sign of the integrand is fixed by the numerator $1-\lambda$ over the positive denominator $(\lambda+t)(1+t)$. Integrating the nonnegative parts first on $\lambda\le1$ and then the absolute value on $\lambda>1$ permits the exchange by @fubini under A906. The second resulting integral is finite by @araki. Consequently subtraction is legitimate even when the first is infinite. Denote the entropy for the two restricted preparations on either algebra by $D_{\mathcal A}$.
+=tdintegrated D_{\mathcal A}=\int\!\int_0^\infty\left(\frac1{\lambda+t}-\frac1{1+t}\right)dt\,d\mu_{\mathcal A}(\lambda) :: @logres for the corresponding spectral law
+> =\int_0^\infty\!\int\left(\frac1{\lambda+t}-\frac1{1+t}\right)d\mu_{\mathcal A}(\lambda)\,dt :: separate signs as above
+> =\int_0^\infty\left(R_{\mathcal A}(t)-\frac1{1+t}\right)dt :: spectral integral and unit total mass
+Both detector sets have the same scalar subtraction. The order at every shift therefore gives the required order of relative entropies.
+=restrictrel D_{\rm rel}(\psi\!\restriction_{\mathcal N}\Vert\phi\!\restriction_{\mathcal N})=D_{\mathcal N} :: restricted states
+> \le D_{\mathcal M} :: @tdfewer integrated by @tdintegrated
+> =D_{\rm rel}(\psi\Vert\phi) :: original states
+For scalar operations there is only one preparation, with relative operator one in the one-dimensional cyclic space. Its entropy vanishes by @araki. This verifies the loss claimed above without computing the integral for each scalar trial. A detector can also lose some operations without losing any information about a given pair of states.
+### Conditional expectation and equality
+Suppose a detector still records up and down but no longer measures coherences. Its operations are the diagonal matrices $\mathcal N$. Dropping the off-diagonal entries of any $a$ defines a linear map $\mathcal E$ onto $\mathcal N$. Each retained diagonal entry of a positive matrix is nonnegative, so this map preserves positivity. It keeps the identity and every operation already diagonal. Both spin preparations have diagonal densities, so it preserves both means. The restriction therefore keeps the two probability lists and all $0.832$ nat of their relative entropy even though the detector has lost operations.
+For diagonal $b,c$ the entry in position $i$ of $\mathcal E(bac)$ is $b_{ii}a_{ii}c_{ii}$, which is the same entry as in $b\mathcal E(a)c$. For a general input the positive test built from its output can lose part of the diagonal reading of its square. At the first spin outcome this loss is
+=tddiagonal (\mathcal E(a^*a))_{11}=(a^*a)_{11} :: keep the diagonal
+> =|a_{11}|^2+|a_{21}|^2 :: column norm
+> (\mathcal E(a)^*\mathcal E(a))_{11}=|a_{11}|^2 :: diagonal product
+> (\mathcal E(a^*a)-\mathcal E(a)^*\mathcal E(a))_{11}=|a_{21}|^2 :: subtract
+For $a=e_{21}$ this loses one at the first entry. That decrease in a squared term is useful in the trial formula, since the linear term remains unchanged for both preparations.
+!Definition|Conditional expectation|A positive unital linear projection $\mathcal E:\mathcal M\to\mathcal N$ onto a unital von Neumann subalgebra is a conditional expectation if $\mathcal E(bac)=b\mathcal E(a)c$ for $b,c\in\mathcal N$. It is normal if it preserves suprema of bounded increasing positive families. A state $\omega$ is preserved if $\omega(\mathcal E(a))=\omega(a)$ on the entire algebra. [^5]
+In the spin example real modular time for the first preparation conjugates by diagonal unitaries, leaving each diagonal matrix unchanged. In the general construction, invariance of the smaller algebra as a set suffices.
+!INPUT|A1066|
+Let $p$ be the orthogonal projection onto $\mathcal K=\overline{\mathcal N\Omega}$, the space reached from $\Omega$ with just the retained tests.
+!Result|Conditional expectation|Under A1041, A1014, A1065 and A1066, a normal conditional expectation onto $\mathcal N$ is given on $\mathcal K$ by compression, $\mathcal E(a)\!\restriction_{\mathcal K}=pap\!\restriction_{\mathcal K}$. It satisfies $\mathcal E(a)\Omega=pa\Omega$. Restriction preserves the relative entropy of any two normal states both preserved by $\mathcal E$.
+For the diagonal spin detector this says that no measurement of a coherence is needed to retain the distinction between the two diagonal sources. If only one source were diagonal, the same averaging could change the predictions of the other and this argument for equality would fail.
+The space $\mathcal K$ is invariant under $\mathcal N$ and its adjoints. Thus $p$ commutes with $\mathcal N$. The restriction of $\mathcal N$ to $\mathcal K$ is faithful since $\Omega$ is separating and lies in $\mathcal K$. It is the cyclic representation of its restricted state by @tagnsunitary and has closed image by @taimageclosed. The same space is invariant under modular time in both directions, since the cyclic vector is fixed and the smaller algebra is invariant.
+=tdmodspace \nabla^{\mathrm i t}b\Omega=\sigma_t(b)\Omega\quad(b\in\mathcal N) :: @modrules and @tcfix
+> \sigma_t(b)\Omega\in\mathcal N\Omega :: A1066
+> \nabla^{\mathrm i t}\mathcal K\subseteq\mathcal K :: continuity
+> \nabla^{\mathrm i t}\mathcal K=\mathcal K :: apply the inclusion at negative time
+> p\nabla^{\mathrm i t}=\nabla^{\mathrm i t}p :: unitary preserves both subspaces
+By uniqueness of the generator in @clocklaw with convention A926, the generator $\log\nabla$ is the direct sum of the generators of these two restricted unitary groups. Its spectral projections therefore commute with $p$. This allows restriction of the positive half power to its domain inside $\mathcal K$. Identifying that restriction with the smaller modular half power requires a graph core, not merely a dense set of vectors.
+Write $h=\nabla^{1/2}$ on the restricted domain and take $x$ in this domain. The Gaussian of @tdgaussian approximates both $x$ and $hx$ by dominated convergence. At fixed $n$ choose $b_k\in\mathcal N$ with $b_k\Omega\to x$. The estimate @tdpowerbound controls the half power after smoothing.
+=tdgraphapproach G_nx\longrightarrow x :: bounded multipliers tending to one
+> hG_nx=G_nhx :: spectral commutation
+> G_nhx\longrightarrow hx :: same bound on the output
+> G_nb_k\Omega\longrightarrow G_nx :: fixed n, bounded average
+> hG_nb_k\Omega\longrightarrow hG_nx :: @tdpowerbound with $r=1/2$
+Every smoothed approximant lies in the smaller orbit itself. Indeed the Gaussian average of $\sigma_t(b_k)$ is the strong limit of weighted sums in $\mathcal N$ with a common norm bound, by the compact-interval argument of @tdgaussian applied on each input. The strong closure keeps it in $\mathcal N$. Its value on $\Omega$ is the desired vector by @tdmodspace. Taking $n$ large to control the smoothing error on both entries and then $k$ large for the two approximation errors proves the core assertion.
+Since $h$ is injective and self-adjoint on $\mathcal K$, the orthogonal complement of its range is its zero kernel. Graph approximation makes the images of the core dense in that range. On the core $\mathsf J h b\Omega=b^*\Omega$, which ranges over the dense smaller orbit. Thus $\mathsf J$ takes $\mathcal K$ onto itself. The closure of this core reversal has polar factors the restricted $\mathsf J$ and $h$ by uniqueness. By @modrules the commutant of the restricted algebra in $\mathcal K$ is precisely the restriction of $j(\mathcal N)$.
+The involution $\mathsf J$ preserves both subspaces and commutes with $p$. Consequently $p$ commutes with $j(\mathcal N)$, just as $a\in\mathcal M$ does. The compression therefore commutes with every operation in the smaller commutant. By the bicommutant property and faithfulness there is a unique element of $\mathcal N$ realizing it.
+=compress [DEFINED] \mathcal E(a)\!\restriction_{\mathcal K}=pap\!\restriction_{\mathcal K} :: unique preimage
+> \mathcal E(a)\Omega=pap\Omega :: $\Omega\in\mathcal K$
+> =pa\Omega :: projection fixes the input
+> \langle\Omega,\mathcal E(a)\Omega\rangle=\langle\Omega,a\Omega\rangle :: projection fixes the test
+The vector state of $\Omega$ is preserved. Compression is linear, preserves the adjoint and the identity on the restricted space, and fixes the restriction of every member of $\mathcal N$ since $p$ commutes with it. Faithfulness transfers all four properties to the preimage. Positivity transfers as well, since any nonzero negative part in $\mathcal N$ would stay nonzero on restriction by faithfulness and continuous calculus. For a bounded increasing family $a_i\uparrow a$ as in A1012, the compressions increase to $pap$ strongly because $pa_i p v\to pap v$ for each $v$ by Chapter 10A. Faithful restriction preserves and reflects order, so the preimage of this least upper bound is the least upper bound of the preimages. This proves normality.
+The left and right multiplication rules follow because a retained operation passes through the projection. For $b,c\in\mathcal N$, read the following identities on $\mathcal K$.
+=tdmodule \mathcal E(bac)\!\restriction_{\mathcal K}=pbacp\!\restriction_{\mathcal K} :: @compress
+> =bpapc\!\restriction_{\mathcal K} :: commute b and c with p
+> =b\mathcal E(a)c\!\restriction_{\mathcal K} :: c preserves the space
+> \mathcal E(bac)=b\mathcal E(a)c :: faithful restriction
+The map is a conditional expectation. The analog of the missing squared entry in @tddiagonal is the squared norm of the component discarded when the output of an operation is projected back onto the smaller cyclic space. Inserting its orthogonal complement gives a positive square, again read on $\mathcal K$.
+=schwarzexpect [\mathcal E(a^*a)-\mathcal E(a)^*\mathcal E(a)]\!\restriction_{\mathcal K}=[pa^*ap-(pap)^*(pap)]\!\restriction_{\mathcal K} :: @compress
+> =[pa^*ap-pa^*pap]\!\restriction_{\mathcal K} :: multiply projections
+> =pa^*(\mathbf1-p)ap\!\restriction_{\mathcal K} :: factor
+> =[(\mathbf1-p)ap]^*[(\mathbf1-p)ap]\!\restriction_{\mathcal K} :: complementary projection
+> \ge0 :: squared norm on each test vector
+Order reflection lifts the inequality to $\mathcal N$. For two preserved normal states put $d=\mathcal E(a)$. Preservation gives $\psi(d)=\psi(a)$ and allows both quadratic terms in @optrials to be bounded in the needed direction.
+=tdbothcosts \psi(d^*d)\le\psi(\mathcal E(a^*a)) :: @schwarzexpect
+> =\psi(a^*a) :: preservation of the actual state
+> \phi(dd^*)\le\phi(\mathcal E(aa^*)) :: @schwarzexpect on the adjoint
+> =\phi(aa^*) :: preservation of the comparison state
+> F_1(d)\ge F_1(a) :: equal linear readings and negative coefficients on both quadratic terms
+Every full trial therefore has a smaller-algebra trial of at least the same value. The reverse inequality between the suprema already holds by @tdfewer. Integrating their equality by @tdintegrated proves equality in @restrictrel. In particular @compress preserves every state represented by a vector of $\mathcal K$ because the projection then fixes both vector slots. For the two diagonal spin states both square roots lie in the diagonal cyclic space. This recovers the direct frequency comparison even though the off-diagonal operation in @tddiagonal was lost.
+### The mean of a spatial logarithm
+Return to one pure preparation of the whole system and let $M=\Omega$ be the cyclic separating vacuum vector. Denote its left state on $\mathcal M$ by $\rho$ and its right state on $\mathcal M'$ by $\nu$. The two vector states are faithful by @tavseparate. Assume faithful normal references $P,Q$ on those respective algebras as in A1062. The four symbols now denote functionals. Pairing a reference with the actual state on the opposite side gives two different spatial derivatives. The third comparison uses both references.
+=spatialvars [DEFINED] U=\partial(P\mid\nu) :: replace the left state alone
+> [DEFINED] V=\partial(\rho\mid Q) :: replace the right state alone
+> [DEFINED] X=\log\partial(P\mid Q) :: compare both references
+> [DEFINED] D=-X :: sign of the entropy difference
+The logarithms are self-adjoint by spectral calculus on the positive spectrum, with no atom at zero by faithfulness. Brackets denote vacuum spectral averages. The following sign table uses @araki and @reciprocate. It lists which logarithm enters the mean on each side and the domain condition on the spectral law needed for a finite mean. The last condition is to be proved.
+=tdsigntable \begin{array}{c|c|c}\text{comparison}&\text{reading}&\text{finite mean requires}\\ \rho\ \text{against }P&-\log U&\langle|\log U|\rangle<\infty\\ \nu\ \text{against }Q&-\log(V^{-1})=\log V&\langle|\log V|\rangle<\infty\\ P\ \text{against }Q&-X&\langle|X|\rangle<\infty\end{array} :: right state uses the inverse
+The second row contains the inverse because $V$ is written with the actual left state in the numerator, while the right comparison has $Q$ in the numerator on $\mathcal M'$. Finiteness of a mean of an absolute logarithm requires only a first absolute moment. Having $M$ in the operator domain of that logarithm would require a second moment by @funcdom. In Xu's Lemma 3.1, equation (7), the operator-domain condition accompanies finiteness of the two relative entropies. Here the proof uses the unitary groups to work directly with the first moments. [^2]
+!INPUT|A1067|
+!Result|The difference identity|For the cyclic separating vacuum of A1041 in the separable setting A1014 with faithful normal references A1062 and finite relative entropies A1067, $\langle\lvert D\rvert\rangle<\infty$ and $\langle D\rangle=D_{\rm rel}(\rho\Vert P)-D_{\rm rel}(\nu\Vert Q)$. When the two sides describe the two pairs of arcs and admit the corresponding normal product references, subtracting the two opposite logarithmic averages in @continuumsub leaves the same residual on each side. The identity supplies no estimate for that residual.
+For an observer on either side the relative entropy compares the local data with the local reference. A positive mean of $D$ says that the first comparison gives more relative entropy than the second. The mean cannot determine either entropy separately. For example, taking the two references to be the actual states gives zero because $\partial(\rho\mid\nu)=\nabla$ and $\nabla M=M$. With the original spin frequencies on both sides and a fair reference on each, the two relative entropies are equal and positive, yet the difference is again zero.
+The three operators need not commute. The finite table nevertheless suggests an exact cancellation. In the product of two imaginary powers with the same right density, the right multipliers are mutual inverses. The remaining left operation does not depend on which right density was used. In the general case the freedom to change a column of the array in @tdentry replaces that cancellation.
+### Cancellation of the common column
+Use three copies of the space in each of three columns, with diagonal representatives of $\alpha_1=P,\alpha_2=\rho,\alpha_3=\widetilde Q$. The calculation @tdarray now sums over three rows. Each of the nine positions has an independent orbit entry, and @tdentry still exchanges its row and column. The finite sum of the nine squared graph norms again gives the full graph norm. Thus the modular group of the array acts on entry $(i,j)$ by $W_{ij}(t)=\Delta_{\alpha_i,\alpha_j}^{\mathrm i t}$ as in @reltomita.
+For a real time $t$ conjugate the row operation $E_{12}$ by this modular group. Denote the group by $\widehat W(t)$ and let $Z$ be an input array. The row operation keeps only row two and places it in row one. The input to this move has already undergone the backward motion.
+=tdcolumn (\widehat W(-t)Z)_{2j}=W_{2j}(-t)Z_{2j} :: entry group
+> (E_{12}\widehat W(-t)Z)_{1j}=W_{2j}(-t)Z_{2j} :: row move
+> (\widehat W(t)E_{12}\widehat W(-t)Z)_{1j}=W_{1j}(t)W_{2j}(-t)Z_{2j} :: forward motion in row one
+By @modrules the conjugated operation belongs to the left matrix algebra. A matrix there must multiply every column by the same matrix of operations. Hence $W_{1j}(t)W_{2j}(-t)$ is one element of $\mathcal M$, independent of $j$. This reasoning works for any pair of rows, including a diagonal test, with any finite number of columns in this square array construction. In a two-by-two array the same conclusion follows by using its four positions. Rescaling the diagonal vectors to finite positive masses preserves cyclicity and separation, so @tdscaling gives the same column independence for faithful normal positive functionals of positive mass.
+For the present array compare the third column with the second. The second diagonal has the actual modular operator because $\rho$ is represented by $M$ itself. At real time each power is unitary and the negative time gives the inverse.
+=spatialcancel W_{13}(t)W_{23}(-t)=W_{12}(t)W_{22}(-t) :: column independence after @tdcolumn for columns three and two
+> e^{\mathrm i tX}V^{-\mathrm i t}=U^{\mathrm i t}\nabla^{-\mathrm i t} :: @spatialvars
+> e^{\mathrm i tX}V^{-\mathrm i t}M=U^{\mathrm i t}\nabla^{-\mathrm i t}M :: apply to the vacuum
+> =U^{\mathrm i t}M :: vacuum spectral value one
+No generators have changed places. The product will give an identity of means once the size of each unitary increment is controlled. In @relmoment the support of the actual state $\rho$ is the identity, so the moment of $U$ is $P(\mathbf1)=1$. On $\mathcal M'$ take actual state $\nu$ and comparison $Q$. The operator is $V^{-1}$ by @tdsigntable. Since $\nu$ is faithful, @relmoment gives $Q(\mathbf1)=1$ there too. As in @araki, this controls the positive parts of their logarithms. The finite relative entropies in A1067 control the remaining parts. Both $\log U$ and $\log V$ therefore have finite absolute first moments.
+### A first moment from real-time increments
+A bound on the first moment of $X$ must come from the product identity. Integration over time can convert a squared length of a unitary increment into a first absolute moment, for which the factor of two pi depends on the Fourier convention. For real $a>0$ take $f_a$ to be one on $[0,a]$ and zero outside. It is both integrable and square integrable. At $t\ne0$ its transform in the frequency convention A941 is
+=tdphasefour (\mathscr F f_a)(t/(2\pi))=\int_0^a e^{-\mathrm i ts}\,ds :: @linefour
+> =\left[\frac{e^{-\mathrm i ts}}{-\mathrm i t}\right]_0^a :: antiderivative
+> =\frac{e^{-\mathrm i ta}-1}{-\mathrm i t} :: endpoints
+> |(\mathscr F f_a)(t/(2\pi))|^2=\frac{|e^{\mathrm i ta}-1|^2}{t^2} :: conjugation preserves magnitude
+At nonzero angular frequency the squared magnitude of the transform is the squared distance between the two endpoint phases divided by the squared angular frequency. At zero the transform equals the interval length, and changing the integrand at that single point leaves the integral unchanged. The squared Fourier norm measures the length because the original signal has amplitude one throughout the interval.
+=phaseintegral \int_{\mathbb R}\frac{|e^{\mathrm i ta}-1|^2}{t^2}\,dt=\int_{\mathbb R}|(\mathscr F f_a)(t/(2\pi))|^2\,dt :: @tdphasefour for positive a
+> =2\pi\int_{\mathbb R}|(\mathscr F f_a)(\xi)|^2\,d\xi :: $t=2\pi\xi$
+> =2\pi\int_{\mathbb R}|f_a(s)|^2\,ds :: @normfour
+> =2\pi a :: integrate the indicator
+> \int_{\mathbb R}\frac{|e^{\mathrm i ta}-1|^2}{t^2}\,dt=2\pi|a|\quad(a\in\mathbb R) :: reflection conjugates the increment and zero gives zero
+For example $a=-\log 2$ gives $2\pi\log 2\simeq4.355$ in these dimensionless units. A spectral reading of any self-adjoint $B$ can now replace the scalar. The squared length is the integral of a nonnegative function, so the order of the time and spectral integrals can be exchanged without assuming finiteness.
+=tdphaseaverage \int_{\mathbb R}\frac{\|(e^{\mathrm i tB}-\mathbf1)M\|^2}{t^2}\,dt=\int_{\mathbb R}\!\int_{\mathbb R}\frac{|e^{\mathrm i tr}-1|^2}{t^2}\,d\mu_M^B(r)\,dt :: bounded spectral function at each nonzero t
+> =\int_{\mathbb R}\!\int_{\mathbb R}\frac{|e^{\mathrm i tr}-1|^2}{t^2}\,dt\,d\mu_M^B(r) :: @fubini on a nonnegative measurable function
+> =\int_{\mathbb R}2\pi|r|\,d\mu_M^B(r) :: @phaseintegral
+> =2\pi\langle|B|\rangle :: spectral average
+The identity holds even for infinite values. The increment for the unknown logarithm is bounded by the two known increments after inserting the product of @spatialcancel between the final vector and its initial value.
+=logcontrol (e^{\mathrm i tX}-\mathbf1)M=(e^{\mathrm i tX}-e^{\mathrm i tX}V^{-\mathrm i t})M+(e^{\mathrm i tX}V^{-\mathrm i t}-\mathbf1)M :: insert the product
+> =e^{\mathrm i tX}(\mathbf1-V^{-\mathrm i t})M+(U^{\mathrm i t}-\mathbf1)M :: @spatialcancel
+> \|(e^{\mathrm i tX}-\mathbf1)M\|\le\|e^{\mathrm i tX}(\mathbf1-V^{-\mathrm i t})M\|+\|(U^{\mathrm i t}-\mathbf1)M\| :: triangle inequality
+> =\|(V^{-\mathrm i t}-\mathbf1)M\|+\|(U^{\mathrm i t}-\mathbf1)M\| :: unitarity
+> \|(e^{\mathrm i tX}-\mathbf1)M\|^2\le\big(\|(V^{-\mathrm i t}-\mathbf1)M\|+\|(U^{\mathrm i t}-\mathbf1)M\|\big)^2 :: square the nonnegative lengths
+> \le2\|(V^{-\mathrm i t}-\mathbf1)M\|^2+2\|(U^{\mathrm i t}-\mathbf1)M\|^2 :: $(r+s)^2\le2r^2+2s^2$ by $(r-s)^2\ge0$
+> 2\pi\langle|X|\rangle\le4\pi\langle|\log V|\rangle+4\pi\langle|\log U|\rangle :: integrate against $dt/t^2$ using @tdphaseaverage
+> \langle|X|\rangle\le2\langle|\log V|\rangle+2\langle|\log U|\rangle :: divide
+The two finite absolute moments thus force the third one to be finite. This licenses differentiation of scalar expectations at zero. Differentiating the vectors themselves would require more integrability.
+### Subtracting the two comparisons
+For any of the generators $B=X,\log U,-\log V$ and any real spectral value $r$, the change in a phase is bounded by the distance traveled along the unit circle and also by its diameter. These two bounds control different parts of the product expansion.
+=tdphasebound e^{\mathrm i tr}-1=\int_0^t\mathrm i r e^{\mathrm i sr}\,ds :: fundamental theorem of calculus
+> |e^{\mathrm i tr}-1|\le|t|\,|r| :: arc length
+> |e^{\mathrm i tr}-1|\le2 :: triangle inequality
+> |(e^{\mathrm i tr}-1)/t|\le|r|\quad(t\ne0) :: first bound
+> |e^{\mathrm i tr}-1|^2/|t|\le2|r| :: use the second bound on one factor
+The scalar quotient tends to $\mathrm i r$. The squared increment divided by absolute time tends to zero since the first bound alone puts it below $|t|r^2$ for each fixed reading. This last pointwise estimate is unnecessary as an integrable majorant. The bounds in @tdphasebound use only the finite first moment. Write $A_t(B)=e^{\mathrm i tB}-\mathbf1$.
+=tdincrements \frac{\langle M,A_t(B)M\rangle}{t}\longrightarrow\mathrm i\langle B\rangle :: dominated convergence with $|r|$
+> \frac{\|A_t(B)M\|^2}{|t|}\longrightarrow0 :: dominated convergence with $2|r|$
+> \|A_t(B)M\|=o(\sqrt{|t|}) :: positive square root
+The mixed term involves a product of two increments acting on the same vector. Moving the first increment to the other slot makes the product of the two small lengths available. Its adjoint just changes the time sign.
+=tdcross |\langle M,A_t(X)A_t(-\log V)M\rangle|=|\langle A_{-t}(X)M,A_t(-\log V)M\rangle| :: adjoint
+> \le\|A_{-t}(X)M\|\,\|A_t(-\log V)M\| :: @hilbertcs
+> =o(|t|) :: @tdincrements for both factors
+Consequently the mixed term makes no contribution to the first derivative in the vacuum. Expanding the ordered product keeps the sign of the right generator explicit.
+=spatialmean A_t(\log U)M=[(\mathbf1+A_t(X))(\mathbf1+A_t(-\log V))-\mathbf1]M :: @spatialcancel
+> =[A_t(X)+A_t(-\log V)+A_t(X)A_t(-\log V)]M :: expand
+> \mathrm i\langle\log U\rangle=\mathrm i\langle X\rangle-\mathrm i\langle\log V\rangle :: take the vacuum difference quotient by @tdincrements and @tdcross
+> \langle\log U\rangle=\langle X\rangle-\langle\log V\rangle :: divide by the imaginary unit
+> -\langle X\rangle=-\langle\log U\rangle-\langle\log V\rangle :: solve for the negative mean
+> \langle D\rangle=D_{\rm rel}(\rho\Vert P)-D_{\rm rel}(\nu\Vert Q) :: @tdsigntable
+A direct check keeps the actual right state as its own reference and uses a fair comparison on the left, with the two actual spin spectra both $(4/5,1/5)$. Only the diagonal entries of the pure matrix $\operatorname{diag}(\sqrt{4/5},\sqrt{1/5})$ have weight. The two ratios of left reference to right reference there are $5/8$ and $5/2$ by @tdratiotable.
+=tdmeancheck \langle D\rangle=-\tfrac45\log(5/8)-\tfrac15\log(5/2) :: average over the two diagonal entries
+> =\tfrac45\log(8/5)+\tfrac15\log(2/5) :: invert inside the logarithms
+> \simeq0.193\ \text{nat} :: evaluate
+This is exactly the direct log likelihood comparison on the left since the two ratios inside the last logarithms are actual frequency divided by one half. The right comparison vanishes, confirming the sign. The positive number by itself would not say which of the two references changed.
+### The continuum subtraction
+Let the left detector cover the separated arcs $A,C$ and the right cover $B,D_{\rm arc}$ in cyclic order. Identifying the entire commutant with the two gaps requires two-interval duality A1010. The product probabilities of the individual detectors must give normal states on the physical pair algebras for the following comparison.
+!INPUT|A1068|
+With these product references define $I(A{:}C)=D_{\rm rel}(\rho\Vert P)$ and $I(B{:}D_{\rm arc})=D_{\rm rel}(\nu\Vert Q)$, as in @irel and @rightrel. In a matrix model these are the mutual informations. The two averages to be subtracted use opposite signs because the observer in the gaps interchanges the two references.
+For any finite spectral reading $d$ the larger of one and $e^d$ bounds each term of their sum. The resulting estimate ensures that neither subtraction involves an infinite average.
+=tdsoftbound 1\le1+e^d\le2e^{|d|} :: bound each summand
+> 0\le\log(1+e^d)\le\log2+|d| :: increasing logarithm
+> 1+e^d=e^d(1+e^{-d}) :: factor
+> \log(1+e^d)=d+\log(1+e^{-d}) :: positive factors
+Both logarithms have finite means by @logcontrol. Taking the actual average of the identity and using @spatialmean replaces the signed mean by the difference of the two mutual informations.
+=continuumsub [DEFINED] E=I(A{:}C)-\langle\log(1+e^D)\rangle :: first subtraction
+> E=I(A{:}C)-\langle D\rangle-\langle\log(1+e^{-D})\rangle :: @tdsoftbound
+> =I(A{:}C)-[I(A{:}C)-I(B{:}D_{\rm arc})]-\langle\log(1+e^{-D})\rangle :: @spatialmean
+> =I(B{:}D_{\rm arc})-\langle\log(1+e^{-D})\rangle :: cancel
+Thus either observer obtains the same residual after the corresponding subtraction. In finite dimensions the entropy of the joint region less the two separate entropies is minus the mutual information. The corresponding continuum expression is $-\langle\log(1+e^D)\rangle-E$, even when none of those three entropies is separately finite.
+For a finite check give each region one spin. Prepare a Bell pair $(\ket{00}+\ket{11})/\sqrt2$ on $A,B$ and another on $C,D_{\rm arc}$. Each detector keeping two spins gets one member of each independent pair, so its reduced state is the product of two fair spins. Each reference is thus the actual state on that side. The four equal diagonal entries of each density allow a direct check of the subtraction against the separate entropies.
+=tdresidualcheck P=Q=\mathbf1_4/4 :: product of fair spin densities
+> \partial(P\mid Q)Y=(\mathbf1_4/4)Y(4\mathbf1_4) :: @tdratiotable
+> =Y :: cancel the scalar factors
+> D=0 :: negative logarithm of the identity
+> E=0-\log(1+1) :: @continuumsub with identical actual and product states
+> =-\log2 :: add
+This gives about $-0.693$ nat for the residual but zero for the subtracted entropy, since the two logarithms cancel. Directly the joint entropy is $\log4$ and the separate entropies sum to $2\log2$, with exactly zero difference. Pairing $A$ with $D_{\rm arc}$ and $C$ with $B$ gives the same individual detector states and the same subtraction. Thus this comparison alone cannot identify which spins were paired. Without duality a detector in the gaps may have access to only part of the commutant, so its mutual information cannot be substituted on the strength of commutation alone.
+The identity fixes the sign without bounding the residual.
+## 10.5 | The interval motion from the axioms of the net
+A detector confined to a diamond can use the vacuum as a clock. Section 10.3 made two geometric assumptions to say where that clock carries a detector mark. Equation @geomod gave the motion and its speed. Equation @georeflect identified modular conjugation with reflection at the ends of the interval. The algebraic clock by itself only permutes the operations in the laboratory. To convert its time to seconds, we need the path of the laboratory in spacetime.
+We can now derive both identifications for the cylinder net of §10.1. We will use the conditional expectation just proved, including separability A1014. This step explains the order of the argument. We will first establish that the clock preserves all operations in the opposite diamond. The expectation will then show that the opposite detector has access to the entire commutant.
+Take the open spatial arc $I=(a,b)$ with $a<b<a+2\pi$. Each point of its diamond $O$ has two light coordinates. The second runs in the opposite spatial direction on the initial slice. Use @doublecone and write
+=tdarc [DEFINED] J=(-b,-a),\qquad O=I\times J :: Take the two lifted light intervals of the spatial arc.
+> [DEFINED] \mathcal B=\mathcal A(O),\qquad \nabla=\nabla_O,\qquad \mathsf J=\mathsf J_O :: Use the vacuum operators of §10.3 for this algebra.
+> [DEFINED] G=\widetilde{\mathrm{PSL}}(2,\mathbb R)\times\widetilde{\mathrm{PSL}}(2,\mathbb R) :: Each factor covers the determinant-one fractional motions of a ray. Use the two commuting actions represented by $\mathcal U$ in A1007.
+The arc and its open complement both have room for a detector, as required in A1022. Thus §10.2 and @tbseparate give the cyclic separating vacuum $\Omega$ for $\mathcal B$. This verifies A1041 without either geometric identification.
+### Moving one end at a time
+Place marks on either ray, keeping the other ray fixed. For its interval $K$, equal to $I$ or $J$, write $Y=Y_K$ for the fractional coordinate of @logit. The initial end is zero, the final end infinity, and the interval consists of the positive values. A translation to the right moves the initial end inward and leaves infinity fixed. A translation in the reciprocal coordinate does the same job at the other end.
+=tdmoves [DEFINED] T_u(Y)=Y+u :: Add $u$ in the original chart.
+> [DEFINED] 1/S_u(Y)=1/Y+u :: Add $u$ in the reciprocal chart.
+> S_u(Y)=Y/(1+uY) :: Take the reciprocal, with the usual extension at infinity.
+> T_u(K)=(u,\infty)\quad(u>0) :: Use the endpoint values in the $Y$ chart.
+> S_u(K)=(0,1/u)\quad(u>0) :: Use the two endpoint limits of the increasing fraction.
+For example, at $u=1$ the first image is the part above the mark $Y=1$ and the second is the part below it. Both motions start at the identity. Along either lifted path the moving end stays between the original ends for every positive parameter. The image diamond therefore fits inside the original one.
+=tdinside \mathcal U(T_u)\mathcal B\mathcal U(T_u)^*=\mathcal A(T_u O) :: Covariance A1007, with the other ray fixed.
+> \mathcal A(T_u O)\subseteq\mathcal B\quad(u\ge0) :: Apply isotony A1004 to @tdmoves, including the identity.
+> \mathcal U(S_u)\mathcal B\mathcal U(S_u)^*\subseteq\mathcal B\quad(u\ge0) :: Apply A1007 and A1004 to the second image.
+The clock has a precise effect on such motions when the energy of each motion has one sign. A1008 gives this information for rotations. The two motions in @tdmoves have different signs and we need both.
+### Getting the signs from rotations
+A rotation in the chart $Y$ means the usual rotation in an angular coordinate whose half-angle tangent is $Y$. This is a conjugate of the original rotation. Indeed @logit is a ratio of two linear forms in the half-angle sine and cosine. Its determinant is positive.
+=tdchart [DEFINED] K=(\alpha,\beta),\qquad C_K=\begin{pmatrix}\cos(\alpha/2)&-\sin(\alpha/2)\\-\cos(\beta/2)&\sin(\beta/2)\end{pmatrix} :: Expand the numerator and denominator of @logit in the sine and cosine basis.
+> \det C_K=\sin((\beta-\alpha)/2)>0 :: Use sine subtraction and $0<\beta-\alpha<2\pi$.
+> \det(C_K/\sqrt{\det C_K})=1 :: A common positive scale leaves the fraction unchanged.
+By A1007 a change to this chart conjugates the rotation generator by a unitary. Its spectrum stays nonnegative by A1008. We can also conjugate by a dilation and run the clock more slowly by a positive factor. A slow rotation magnified near one end becomes a translation. To see the required magnification take $Y=\tan(\theta/2)$ in this chart.
+=tdvelocity \frac{dY}{d\theta}=\frac{1+Y^2}{2} :: Differentiate the tangent.
+> [DEFINED] D_s(Y)=e^sY :: Magnify the chart by a positive dilation.
+> e^s\frac{1+(e^{-s}Y)^2}{2}=\frac{e^s+e^{-s}Y^2}{2} :: Evaluate the rotation velocity at the old mark and multiply by the magnification.
+> 2e^{-s}\frac{e^s+e^{-s}Y^2}{2}=1+e^{-2s}Y^2 :: Rescale the rotation parameter by $2e^{-s}$.
+> 1+e^{-2s}Y^2\longrightarrow1 :: Let $s$ increase to infinity at a fixed finite mark.
+We need convergence of the motions themselves, including at infinity. In the matrices of @tbrotate the off-diagonal entries change scale in opposite directions.
+=tdrotlimit [DEFINED] F_s(u)=D_sR_{2e^{-s}u}D_s^{-1},\qquad w=e^{-s}u :: Use the rotation $R$ in the $Y$ chart.
+> F_s(u)=\begin{pmatrix}\cos w&e^s\sin w\\-e^{-s}\sin w&\cos w\end{pmatrix} :: Conjugate the matrix in @tbrotate by $\operatorname{diag}(e^{s/2},e^{-s/2})$.
+> e^s\sin w=u\,\frac{\sin w}{w}\longrightarrow u :: Extend the quotient by one at zero.
+> |e^{-s}\sin w|\le e^{-2s}|u|\longrightarrow0 :: Use $|\sin w|\le|w|$.
+> F_s(u)\longrightarrow\begin{pmatrix}1&u\\0&1\end{pmatrix}=T_u :: Both cosines tend to one.
+This convergence is uniform on each bounded parameter interval since $w$ then tends uniformly to zero. The paths start at the identity. Cover a compact segment of the limiting path by finitely many coordinate neighborhoods on which a lift is single valued after choosing its sheet. Divide the segment into short pieces each lying in one neighborhood. For large $s$ the approximating pieces lie there too. Starting with the identity fixes the lift on the first piece and the common endpoint fixes the choice on each next piece. Thus the lifted matrices converge as well.
+By A1007 their unitary actions converge on every vector. Why does the limit still have nonnegative energy? A detector sensitive only to negative frequencies has zero response at every stage. We can pass that zero through an ordinary Fourier integral. Use the sign convention A926 and denote the self-adjoint generators for $u$ by $H_s,H_T$. Choose a smooth nonnegative function $f$ supported on a compact subset of $(-\infty,0)$. Write $k$ for the kernel of its Fourier representation. We want an integrable bound independent of the rotation magnification $e^s$ so that we can take the limit inside the integral.
+The phase oscillates rapidly for large $|u|$. Each integration by parts transfers one derivative from the phase to the smooth function, giving one power of $u$ on the left. Two transfers will be enough.
+=tdkernel [DEFINED] k(u)=\frac1{2\pi}\int_{\mathbb R} f(x)e^{-\mathrm iux}\,dx :: Choose the sign so the inverse uses positive time phases.
+> \frac{d}{dx} e^{-\mathrm iux}=-\mathrm iu e^{-\mathrm iux} :: Differentiate at fixed $u$.
+> (\mathrm iu)k(u)=\frac1{2\pi}\int_{\mathbb R} f'(x)e^{-\mathrm iux}\,dx :: Integrate by parts. Compact support of $f$ kills the boundary term.
+> (\mathrm iu)^2 k(u)=\frac1{2\pi}\int_{\mathbb R} f''(x)e^{-\mathrm iux}\,dx :: Integrate by parts again. The derivative $f'$ also vanishes outside a compact interval.
+> u^2|k(u)|\le\frac1{2\pi}\int_{\mathbb R}|f''(x)|\,dx :: Take absolute values. The phase has modulus one.
+> |k(u)|\le\frac{\|f''\|_1}{2\pi u^2}\quad(u\ne0) :: Divide by the positive square.
+That bound becomes useless near zero. There we use the original integral, whose absolute value is bounded by the integrated magnitude of $f$ divided by $2\pi$.
+=tdintegrable |k(u)|\le\frac{\|f\|_1}{2\pi} :: Take absolute values in the definition of @tdkernel.
+> \int_{-1}^1|k(u)|\,du\le\frac{\|f\|_1}{\pi} :: The interval has length two.
+> \int_1^\infty u^{-2}\,du=1 :: Evaluate the antiderivative $-1/u$ at the ends.
+> \int_{|u|>1}|k(u)|\,du\le\frac{\|f''\|_1}{\pi} :: Use the last estimate of @tdkernel on both tails.
+> \|k\|_1\le\frac{\|f\|_1+\|f''\|_1}{\pi}<\infty :: Add the two bounds. Smooth compact support makes both norms finite.
+Section 9.3 measures frequency in cycles. Our generator uses the angle in the phase. One turn is $2\pi$ radians, so changing the frequency variable changes the integration weight too. We need the same conversion first to check the hypothesis of Fourier inversion and then to recover $f$.
+=tdcycles k(u)=\frac1{2\pi}(\mathscr F f)(u/(2\pi)) :: Compare @tdkernel to @linefour with A941.
+> \int_{\mathbb R}|(\mathscr F f)(\xi)|\,d\xi=\int_{\mathbb R}|(\mathscr F f)(u/(2\pi))|\,\frac{du}{2\pi} :: Substitute $u=2\pi\xi$.
+> =\|k\|_1<\infty :: Use the first line and @tdintegrable.
+> f(x)=\int_{\mathbb R}(\mathscr F f)(\xi)e^{2\pi\mathrm i\xi x}\,d\xi :: Apply @lineinverse. The function $f$ is continuous and integrable by smooth compact support, and the preceding line completes A942.
+> f(x)=\int_{\mathbb R}(\mathscr F f)(u/(2\pi))e^{\mathrm iux}\,\frac{du}{2\pi} :: Use the same substitution in the inverse.
+> f(x)=\int_{\mathbb R}k(u)e^{\mathrm iux}\,du :: Absorb the factor $1/(2\pi)$ into the kernel.
+Let $\mu_s$ be the spectral measure of $H_s$ at a vector $v$. For every magnification its mass is $\|v\|^2$. We will average the last formula against this measure, exchange the two integrals and use the sign of the rotation energy.
+=tdspectral \int_{\mathbb R}|k(u)e^{\mathrm iux}|\,d\mu_s(x)=|k(u)|\|v\|^2 :: The phase has modulus one.
+> \int_{\mathbb R}|k(u)|\|v\|^2\,du=\|k\|_1\|v\|^2<\infty :: Use @tdintegrable. This verifies absolute integrability for Fubini.
+> \langle v,f(H_s)v\rangle=\int_{\mathbb R}f(x)\,d\mu_s(x) :: Apply spectral calculus.
+> =\int_{\mathbb R}\left(\int_{\mathbb R}k(u)e^{\mathrm iux}\,du\right)d\mu_s(x) :: Substitute the inverse formula @tdcycles for $f(x)$.
+> =\int_{\mathbb R} k(u)\left(\int_{\mathbb R}e^{\mathrm iux}\,d\mu_s(x)\right)du :: Exchange the two integrals by Fubini.
+> =\int_{\mathbb R} k(u)\langle v,\mathcal U(F_s(u))v\rangle\,du :: Use @clocklaw for the group generated by $H_s$.
+The generator $H_s$ is $2e^{-s}$ times a unitary conjugate of a nonnegative rotation generator by A1007–A1008. Thus the detector supported at negative energies has zero response. To pass to the translation we keep the kernel fixed.
+=tdneg \langle v,f(H_s)v\rangle=0 :: The spectral measure is supported on the nonnegative half-line where $f$ vanishes.
+> |k(u)\langle v,\mathcal U(F_s(u))v\rangle|\le|k(u)|\|v\|^2 :: Use Cauchy–Schwarz and unitarity.
+> \langle v,f(H_T)v\rangle=\lim_{s\to\infty}\langle v,f(H_s)v\rangle :: Use @tdspectral for both generators, the strong limit @tdrotlimit and dominated convergence @ninedom.
+> \langle v,f(H_T)v\rangle=0 :: Each response in the limit is zero.
+For any compact negative interval choose $f$ nonnegative, smooth, equal to one on that interval and zero outside a slightly larger negative interval. The zero response then forces zero spectral mass on the smaller interval.
+=tdpositivegen [DEFINED] I_n=[-n,-1/n]\qquad(n=1,2,\ldots) :: Use these intervals to exhaust the negative half-line.
+> 0\le\langle v,\mathbf1_{I_n}(H_T)v\rangle\le\langle v,f(H_T)v\rangle=0 :: Use $\mathbf1_{I_n}\le f$ for the chosen function and @tdneg.
+> \langle v,\mathbf1_{(-\infty,0)}(H_T)v\rangle=0 :: The intervals increase to the whole negative half-line.
+> H_T\ge0 :: There is no negative spectral mass at any vector.
+The second sign needs no new limit. The half turn in the $Y$ chart is $H(Y)=-1/Y$ by @tbrotate. It is its own inverse on the circle. We keep the inverse lift when forming the conjugate.
+=tdsecond H T_u H^{-1}(Y)=-1/(-1/Y+u) :: Substitute the three fractional maps successively.
+> 1/(H T_u H^{-1}(Y))=1/Y-u :: Take the reciprocal.
+> H T_u H^{-1}=S_{-u} :: Use @tdmoves. Both paths lift from the identity at $u=0$.
+> -H_S=\mathcal U(H)H_T\mathcal U(H)^* :: Compare the generators in parameter $u$ by @clocklaw, writing $H_S$ for that of $S_u$.
+> H_S\le0 :: Unitary conjugation preserves the sign in @tdpositivegen.
+### What the two motions force
+We use Borchers' theorem in its two-sign form.[^6] It applies to a von Neumann algebra with a cyclic separating vector and a strongly continuous unitary group fixing that vector. The group must take the algebra into itself at every nonnegative parameter. Its generator must be nonnegative or nonpositive. Here A1004 gives the algebra, the conclusions after @tbdense and @tbseparate give cyclicity and separation, A1007 and A1009 give continuity and vacuum invariance, and @tdinside supplies the two inclusions. The signs were established in @tdpositivegen and @tdsecond. The conclusion fixes both the modular rescaling of the group parameter and its reversal by modular conjugation.
+=tdborchers [CITED] \nabla^{\mathrm it}\mathcal U(T_u)\nabla^{-\mathrm it}=\mathcal U(T_{u e^{-2\pi t}}) :: Borchers' theorem for the nonnegative generator, on either ray.[^6]
+> [CITED] \nabla^{\mathrm it}\mathcal U(S_u)\nabla^{-\mathrm it}=\mathcal U(S_{u e^{2\pi t}}) :: Use the nonpositive generator case with the same forward inclusion.[^6]
+> [CITED] \mathsf J\mathcal U(T_u)\mathsf J=\mathcal U(T_{-u}) :: The conjugation conclusion for the first group.[^6]
+> [CITED] \mathsf J\mathcal U(S_u)\mathsf J=\mathcal U(S_{-u}) :: The conjugation conclusion for the second group.[^6]
+For positive modular time the first parameter shrinks while the second grows. This is exactly what a common dilation does. Let $g_K(s)$ multiply $Y_K$ by $e^s$ as in §10.3. The following equalities are first checked as fractions and then lifted from $u=0$.
+=tdmatch [DEFINED] V(t)=\mathcal U(g_I(-2\pi t),g_J(-2\pi t)),\qquad d=e^{-2\pi t} :: Try the motion proposed in @geomod.
+> g_K(-2\pi t)T_ug_K(2\pi t)(Y)=d(Y/d+u) :: Dilate after translating the rescaled mark.
+> =T_{du}(Y) :: Distribute $d$.
+> \frac1{g_K(-2\pi t)S_ug_K(2\pi t)(Y)}=\frac1d(d/Y+u) :: Use the reciprocal coordinate in @tdmoves.
+> =1/S_{u/d}(Y) :: Distribute $1/d$.
+To compare the two actions on every motion, we must be able to build all lifted motions out of these two groups. Here is a matrix construction near the identity. First build a positive diagonal matrix by multiplying two scaled half turns.
+=tdgenerate [DEFINED] T_x=\begin{pmatrix}1&x\\0&1\end{pmatrix},\qquad S_y=\begin{pmatrix}1&0\\y&1\end{pmatrix} :: Write @tdmoves in fractional matrices.
+> T_r S_{-1/r}=\begin{pmatrix}0&r\\-1/r&1\end{pmatrix} :: Multiply for $r>0$.
+> W_r=T_r S_{-1/r}T_r=\begin{pmatrix}0&r\\-1/r&0\end{pmatrix} :: Multiply on the right once more.
+> W_r W_1^{-1}=\operatorname{diag}(r,1/r) :: Undo the unit half turn.
+At the identity the top left entry is positive and remains so close by. Denote this entry by $r$ and the two off-diagonal entries by $b_0,c_0$. The determinant condition fixes the fourth entry.
+=tdlocalgroup \operatorname{diag}(r,1/r)T_{b_0/r}=\begin{pmatrix}r&b_0\\0&1/r\end{pmatrix} :: Set the upper right entry.
+> S_{c_0/r}\operatorname{diag}(r,1/r)T_{b_0/r}=\begin{pmatrix}r&b_0\\c_0&(1+b_0c_0)/r\end{pmatrix} :: Set the lower left entry.
+The product in @tdgenerate uses the actual inverse of the chosen lift of $W_1$. At $r=1$ the two lifts therefore cancel. Our product gives a continuous lift through the identity of this whole neighborhood. The generated subgroup is open, since translating the neighborhood puts one around every element of the subgroup. Its other cosets are open too. Connectedness rules out a nonempty open complement. This proves generation on the covering group, including full turns.
+We can now multiply the conjugation formulas along any word in the generators on both rays. This determines the action of modular time on the implementing group. There might still be an extra unitary invisible to that action.
+=tdextra \nabla^{\mathrm it}\mathcal U(g)\nabla^{-\mathrm it}=V(t)\mathcal U(g)V(t)^*\quad(g\in G) :: Combine @tdborchers and @tdmatch using generation and A1007.
+> \nabla^{\mathrm is}V(t)\nabla^{-\mathrm is}=V(s)V(t)V(s)^* :: Apply the first line to the group element implementing $V(t)$.
+> \nabla^{\mathrm is}V(t)\nabla^{-\mathrm is}=V(t) :: Dilations in the same one-parameter group commute.
+> [DEFINED] z(t)=\nabla^{\mathrm it}V(t)^* :: Compare the two clocks.
+> z(t)\mathcal U(g)z(t)^*=V(t)^*\nabla^{\mathrm it}\mathcal U(g)\nabla^{-\mathrm it}V(t) :: Commute the two clocks.
+> =V(t)^*V(t)\mathcal U(g)V(t)^*V(t) :: Insert the first line.
+> =\mathcal U(g) :: Cancel both adjacent pairs.
+The extra unitary therefore commutes with every connected motion. We also need the way it combines at successive times.
+=tdextratime z(t)z(s)=\nabla^{\mathrm it}\nabla^{\mathrm is} V(t)^*V(s)^* :: Interchange the middle factors by @tdextra.
+> z(t)z(s)=z(t+s) :: Apply the two group laws.
+> z(t)\mathcal B z(t)^*=\mathcal B :: $V(t)$ preserves the diamond by A1007 and the modular group preserves its algebra by @modrules.
+> z(t)\mathcal A(gO)z(t)^*=z(t)\mathcal U(g)\mathcal B\mathcal U(g)^*z(t)^* :: Use covariance A1007.
+> =\mathcal U(g)z(t)\mathcal B z(t)^*\mathcal U(g)^* :: Commute the transports with the extra unitary by @tdextra.
+> =\mathcal U(g)\mathcal B\mathcal U(g)^* :: Use the base equality above.
+> =\mathcal A(gO) :: Apply covariance again.
+### The opposite laboratory
+The two laboratories now enter the argument together. The extra unitary preserves every transported algebra. To use that fact for the opposite laboratory we must reach the correct diamond on the cylinder, with both light intervals on the correct sheets.
+=tdopposite [DEFINED] I'=(b,a+2\pi) :: Take the complementary spatial arc.
+> [DEFINED] J'=(-a-2\pi,-b) :: Reverse the spatial direction for the second light coordinate by @doublecone.
+> [DEFINED] O'=I'\times J' :: Take the diamond of the complementary arc.
+> hO=O'\quad\text{for some }h\in G :: Apply the lifting argument after @tbendpoints separately to the two proper lifted intervals.
+The 1993 proof of Brunetti, Guido and Longo assumed a unitary mirror symmetry $P$ exchanging the two light rays. In the two-dimensional step of their Lemma 2.1 they used $R_1P$ in place of a transformation $R_2$ available with a second spatial direction. This supplied a wedge-preserving motion in their proof of agreement on the conformal group. Here we obtained agreement using the two motions on each ray in @tdmoves. On the cylinder @tdopposite reaches the other laboratory by moving the endpoints independently within the connected groups. Neither step requires a unitary exchanging the rays.[^7]
+Each interval dilation fixes both endpoints. Its lift from the identity fixes the chosen endpoints and every full-turn translate, since a continuously varying endpoint cannot jump by a whole turn. Thus it also preserves the opposite intervals.
+=tdkeep V(t)\mathcal A(O')V(t)^*=\mathcal A(O') :: Use the endpoint observation and A1007.
+> z(t)\mathcal A(O')z(t)^*=\mathcal A(O') :: Use @tdextratime with $g=h$ from @tdopposite.
+> \nabla^{\mathrm it}\mathcal A(O')\nabla^{-\mathrm it}=z(t)V(t)\mathcal A(O')V(t)^*z(t)^* :: Substitute the definition in @tdextra.
+> =z(t)\mathcal A(O')z(t)^* :: Use the first line.
+> =\mathcal A(O') :: Use the second line.
+The opposite operations commute with our operations by locality. Could there be more commuting operations? Apply the conditional expectation of @compress with the commutant as the large algebra. Here we need the separability assumption A1014.
+=tdcommute [DEFINED] \mathcal M=\mathcal B',\qquad \mathcal N=\mathcal A(O') :: Compare the commuting operations with the opposite laboratory.
+> \mathcal N\subseteq\mathcal M :: Locality A1005 gives the unital inclusion A1065.
+> \nabla_{\mathcal M}^{\mathrm it}=\nabla^{-\mathrm it} :: The commutant has the same cyclic separating vector by §10.3, verifying A1041. Use @othermod.
+> \nabla_{\mathcal M}^{\mathrm it}\mathcal N\nabla_{\mathcal M}^{-\mathrm it}=\mathcal N :: Use @tdkeep at negative time. This verifies A1066.
+All hypotheses of @compress now hold. The projection in the expectation is onto the states the opposite laboratory can prepare from the vacuum. That laboratory, too, has a cyclic vacuum.
+=tdentire \mathcal K=\overline{\mathcal N\Omega}=\mathcal H :: Apply §10.2 to the proper diamond $O'$ under A1022.
+> p=\mathbf1 :: Orthogonal projection onto the whole space fixes every vector.
+> \mathcal E(x)=pxp=x\quad(x\in\mathcal M) :: Apply @compress on $\mathcal K=\mathcal H$.
+> \mathcal A(O')=\mathcal A(O)' :: The range is $\mathcal N$ and every member of $\mathcal M$ is fixed.
+This is single-interval duality. Invariance alone would have given an expectation onto the smaller algebra. Cyclicity is the reason that no commuting operation is lost.
+### Comparing the two directions of time
+The opposite laboratory has two descriptions. As the commutant it has the reverse clock by @othermod. As the image under $h$ it has the transported clock. We first check how transport acts on the geometric part of that clock.
+In the fractional coordinates of $K$ and its opposite $K'$ the map $h$ on the chosen ray fixes zero and infinity in order. Why can it only multiply the coordinate by a positive number? Write its fractional expression between these two charts and impose the two endpoint conditions.
+=tdmult [DEFINED] h_0(Y)=\frac{a_0Y+b_0}{c_0Y+d_0},\qquad a_0d_0-b_0c_0=1 :: Use the determinant-one charts of @tdchart to write the action of $h$.
+> b_0=0 :: The image of zero is zero.
+> c_0=0 :: The image of infinity is infinity.
+> d_0=1/a_0 :: Use the determinant.
+> h_0(Y)=a_0^2Y :: Substitute the three entries.
+> [DEFINED] m=a_0^2>0 :: The determinant excludes $a_0=0$.
+The multiplier cancels when we conjugate a dilation. On the opposite arc, the fractional coordinate itself is the negative reciprocal of the old one. We must therefore distinguish transport to that arc from expressing the transported motion back in the original chart.
+=tdback Y_{K'}(g_{K'}(s)\theta)=e^sY_{K'}(\theta) :: Use the defining dilation on the opposite arc.
+> -1/Y_K(g_{K'}(s)\theta)=-e^s/Y_K(\theta) :: Use @tccompcoord. On the second ray $J'$ is the following complement shifted back one turn, which leaves the sine ratio unchanged.
+> Y_K(g_{K'}(s)\theta)=e^{-s}Y_K(\theta) :: Invert the two fractions.
+> Y_{K'}(h g_K(s)h^{-1}\theta)=m e^s Y_{K'}(\theta)/m :: Apply @tdmult to the two changes of chart.
+> =e^s Y_{K'}(\theta) :: Cancel $m$.
+> h g_K(s)h^{-1}=g_{K'}(s) :: Compare with the first line, starting the lifts at the identity.
+> h g_K(s)h^{-1}=g_K(-s) :: Use the reciprocal calculation. Both lifts start at the identity.
+> \mathcal U(h)V(t)\mathcal U(h)^*=V(-t) :: Apply this rule on both rays with $s=-2\pi t$.
+Transport also carries the Tomita operator to that of the opposite diamond. To see this, let $U=\mathcal U(h)$ and take $x\in\mathcal B$. The transported vectors form the entire defining core because the vacuum is invariant by A1009.
+=tdcarry \mathsf S_{O'}Ux\Omega=\mathsf S_{O'}(UxU^*)\Omega :: Insert $U^*\Omega=\Omega$.
+> =(UxU^*)^*\Omega :: Apply the defining reversal on $\mathcal A(O')$ by A1007.
+> =Ux^*U^*\Omega :: Reverse the product under the adjoint.
+> =Ux^*\Omega :: Use vacuum invariance A1009.
+> =U\mathsf S_O x\Omega :: Use the defining reversal on $\mathcal B$.
+> \mathsf S_{O'}=U\mathsf S_OU^* :: Close the two core graphs. The unitary maps convergent graph pairs in both directions.
+> \nabla_{O'}^{\mathrm it}=U\nabla^{\mathrm it}U^* :: Use uniqueness of the polar factors and spectral calculus.
+We can now compare the extra unitary in the two descriptions. Transport leaves it unchanged because it commutes with the whole represented group. Reversing the clock inverts it.
+=tdcancel \nabla_{O'}^{\mathrm it}=U z(t)V(t)U^* :: Substitute @tdextra in @tdcarry.
+> \nabla_{O'}^{\mathrm it}=z(t)UV(t)U^* :: Commute $z(t)$ through $U$ by @tdextra.
+> \nabla_{O'}^{\mathrm it}=z(t)V(-t) :: Use @tdback.
+> \nabla_{O'}^{\mathrm it}=\nabla^{-\mathrm it} :: Apply @othermod to the equality of algebras @tdentire.
+> \nabla_{O'}^{\mathrm it}=z(-t)V(-t) :: Use the definition at negative time.
+> z(t)=z(-t) :: Cancel the same unitary on the right of the two descriptions.
+> z(t)=z(t/2)z(t/2) :: Use the group law @tdextratime.
+> z(t)=z(t/2)z(-t/2) :: Apply the equality at opposite times to the second half step.
+> z(t)=z(0) :: Add the two opposite parameters by @tdextratime.
+> z(t)=\mathbf1 :: Both clocks start at the identity.
+Thus the modular clock itself gives the geometric motion. The conclusion holds on the full Hilbert space.
+### Reflection of the operations
+The modular conjugation in @tdborchers reverses the parameter of each generating motion. On the circle this is accomplished by negating the fractional coordinate on each ray. This reflection preserves the two ends individually and exchanges the open arcs between them.
+=tdreflect [DEFINED] r_K(Y)=-Y :: Use the $Y_K$ chart on each ray.
+> r_K T_u r_K^{-1}(Y)=-(-Y+u)=T_{-u}(Y) :: Conjugate the first translation.
+> 1/(r_K S_u r_K^{-1}(Y))=-(-1/Y+u)=1/S_{-u}(Y) :: Negation also negates the reciprocal coordinate.
+Choose the decreasing lift on the first ray fixing $b$ and the one on the second ray fixing $-b$. The other endpoint must go to the adjacent lift of the same circle point. Write $r=(r_I,r_J)$ for these two maps.
+=tdsheets r_I(a)=a+2\pi,\qquad r_I(b)=b :: The image of $a$ follows $b$ by less than a turn.
+> r_J(-a)=-a-2\pi,\qquad r_J(-b)=-b :: The image of $-a$ precedes $-b$ by less than a turn.
+> rO=O' :: Use the endpoints of @tdopposite.
+Each conjugated one-parameter path in @tdreflect starts at the identity, so its lift is the reversed path. Generation proved after @tdlocalgroup now gives the action on the group. Conjugating by an antiunitary preserves the order of products.
+=tdimage \mathsf J\mathcal U(g)\mathsf J=\mathcal U(rgr^{-1}) :: Multiply the last two identities of @tdborchers along a word for $g$.
+> \mathsf J\mathcal B\mathsf J=\mathcal A(O') :: Combine @modrules with @tdentire.
+> \mathsf J\mathcal A(gO)\mathsf J=\mathsf J\mathcal U(g)\mathcal B\mathcal U(g)^*\mathsf J :: Use covariance A1007.
+> =\mathcal U(rgr^{-1})\mathcal A(O')\mathcal U(rgr^{-1})^* :: Conjugate each factor using the first two lines.
+> =\mathcal A(rgr^{-1}O') :: Use covariance again.
+> =\mathcal A(rgO) :: Substitute $r^{-1}O'=O$ from @tdsheets.
+This identifies the laboratory in which the reflected operations lie. It leaves the transformation of individual field components unspecified.
+!Result|The interval motion from the axioms of the net|For the cylinder net of §10.1 on the separable space A1014, take a proper vacuum diamond as in @tdarc. The modular group is the geometric interval motion, the modular conjugation implements reflection on the net of diamond algebras and single-interval duality holds. Every proper diamond is a connected transport of this one by the lifting argument after @tbendpoints. The core argument @tdcarry transports the two polar factors and hence these statements to it.
+=intervalmotion10d \nabla_O^{\mathrm it}=\mathcal U(g_I(-2\pi t),g_J(-2\pi t)) :: Set $z(t)=\mathbf1$ in @tdextra by @tdcancel.
+> \mathsf J_O\mathcal A(gO)\mathsf J_O=\mathcal A(rgO)\quad(g\in G) :: Use @tdimage with the lifts @tdsheets.
+> \mathcal A(O')=\mathcal A(O)' :: Use @tdentire.
+The rate that converted modular time into proper time in §10.3 now follows from the net assumptions. In the straight wedge limit the ideal uniformly accelerated detector of A1049 has the temperature @tcunruh, about $0.364$ kelvin at invariant radius one millimeter for light speed in vacuum. That prediction uses the response of the moving detector. A stationary laboratory at the same distance has a different trajectory. On the finite ring @tcringrates gives an instantaneous clock rate. The proof concerns one interval and supplies neither duality for two disjoint intervals nor a bound on a heat trace.
+
+## exercises | Exercises
+### 1. A lost count
+For the pure up state and the fair comparison of @relmoment, maximize @optrials directly over two-by-two complex matrices. Compute the relative entropy and repeat if the detector sees only the identity.
+### 2. Moving the comparison
+Take the pure vector $\sqrt{3/4}\ket{00}+\sqrt{1/4}\ket{11}$ on two spins. Choose left reference $(1/2,1/2)$ and right reference $(1/4,3/4)$ in the indicated bases. Find the distribution of $D$ and its mean. Verify @spatialmean by computing the two relative entropies separately.
+## solutions | Worked solutions
+<details><summary>1. A lost count</summary>
+Write the entries of $a$ in row order as $u,v,w,z$ with up first. The actual preparation reads only the first diagonal entry. The comparison assigns equal weight to both diagonal entries of the output square.
+=tdlossterms \psi(a)=u :: up state
+> \psi(a^*a)=|u|^2+|w|^2 :: squared norm of the first column
+> (aa^*)_{11}=|u|^2+|v|^2 :: first row
+> (aa^*)_{22}=|w|^2+|z|^2 :: second row
+> \phi(aa^*)=\tfrac12(|u|^2+|v|^2+|w|^2+|z|^2) :: fair comparison
+Only one entry contributes to the linear term. All four appear in negative terms, so once $u$ is fixed, every other entry can be set to zero to reach the largest possible value.
+=lostcount F_1(a)=2\operatorname{Re}u-t(|u|^2+|w|^2)-\tfrac12(|u|^2+|v|^2+|w|^2+|z|^2) :: @optrials
+> =2\operatorname{Re}u-(t+1/2)(|u|^2+|w|^2)-(|v|^2+|z|^2)/2 :: collect
+> [DEFINED] q=t+1/2 :: positive coefficient
+> F_1(a)\le2\operatorname{Re}u-q|u|^2 :: discard nonpositive terms
+> =1/q-q(|u|^2-2\operatorname{Re}u/q+1/q^2) :: add and subtract the constant
+> =1/q-q|u-1/q|^2 :: squared distance
+> \le1/q :: $q>0$
+Taking $u=1/q$ and $v=w=z=0$ realizes the bound, so the resolvent average is $1/(t+1/2)$. Integrating with @logres gives $-\log(1/2)=\log2$ nats. With only scalar trials both diagonal entries must instead equal $u$. This changes the squared coefficient.
+=tdscalartrial F_1(u\mathbf1)=2\operatorname{Re}u-t|u|^2-|u|^2 :: both states read the unit with probability one
+> =2\operatorname{Re}u-(t+1)|u|^2 :: collect
+> =1/(t+1)-(t+1)|u-1/(t+1)|^2 :: square completion in @lostcount
+> \sup_u F_1(u\mathbf1)=1/(t+1) :: take the center
+The entire integrand in @tdintegrated vanishes. This detector has lost the full $\log2$ nats of relative entropy.
+</details>
+<details><summary>2. Moving the comparison</summary>
+Both reduced states have weights $3/4,1/4$ because the opposite basis vectors in the pure state are orthogonal. Only the diagonal entries have nonzero probability. The right weight occurs in the numerator of the logarithm because $D$ includes the minus sign in @spatialvars.
+=tdreadings d_{00}=\log[(1/4)/(1/2)] :: @tdratiotable and the sign of D
+> =\log(1/2) :: divide
+> =-\log2 :: reciprocal
+> d_{11}=\log[(3/4)/(1/2)] :: second diagonal entry
+> =\log(3/2) :: divide
+The negative reading occurs with probability three quarters, the positive one with probability one quarter. Their mean can be compared with two direct relative entropy calculations.
+=movingref \langle D\rangle=-\tfrac34\log2+\tfrac14\log(3/2) :: weighted readings
+> =-\tfrac34\log2+\tfrac14(\log3-\log2) :: quotient
+> =\tfrac14\log3-\log2 :: collect
+> D_{\rm rel}(\rho\Vert P)=\tfrac34\log\frac{3/4}{1/2}+\tfrac14\log\frac{1/4}{1/2} :: @tdmixedweights on the left
+> =\tfrac34\log(3/2)+\tfrac14\log(1/2) :: divide
+> =\tfrac34(\log3-\log2)-\tfrac14\log2 :: quotient rule
+> =\tfrac34\log3-\log2 :: collect
+> D_{\rm rel}(\nu\Vert Q)=\tfrac34\log\frac{3/4}{1/4}+\tfrac14\log\frac{1/4}{3/4} :: @tdmixedweights on the right
+> =\tfrac34\log3+\tfrac14\log(1/3) :: divide
+> =\tfrac34\log3-\tfrac14\log3 :: reciprocal
+> =\tfrac12\log3 :: collect
+> D_{\rm rel}(\rho\Vert P)-D_{\rm rel}(\nu\Vert Q)=\tfrac34\log3-\log2-\tfrac12\log3 :: subtract
+> =\tfrac14\log3-\log2 :: collect
+> \simeq-0.4185\ \text{nat} :: evaluate
+The two routes agree. The negative sign identifies the larger relative entropy as the one on the right.
+</details>

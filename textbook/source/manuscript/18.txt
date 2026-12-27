@@ -1,0 +1,500 @@
+# A sharp count near the threshold
+Suppose a spectrometer resolves four lines in a frequency window ten hertz wide. How many excited states lie in that window? The line positions alone cannot tell us. In the example below the spectrum of three rings gives ten states. Several have exactly the same energy. When two detectors on the ring compare their measurements, even states at the same energy can give different readings.
+We want to know how much information the detectors can share in the vacuum. Chapter 14 bounds the error in an entropy estimate by a fourth moment. Chapter 17 expressed the amplitude for one return around the ring as a scalar times a thermal trace. Chapter 20 will bound the scalar by comparing the two directions of return. The trace sums a weight for each intermediate state. A small weight for each of them gives little control unless we know how many can occur at nearly the same energy.
+The difficult window begins where the excitation energy just cancels the negative vacuum energy. At that threshold, varying the temperature in the estimate of Chapter 7 leaves an exponential factor of about $e^{0.135c}$ more than we can afford, where $c$ is the charge on one ray. At charge 120 this factor exceeds ten million.
+Section 18.1 continues the sharper light-state exponent of Chapter 7 across the threshold, giving a target for the number of states in each window. Section 18.2 constructs an analytic weight that compensates this exponential growth without missing any energy through a zero of the weight.
+## 18.1 | The cut strip
+We need an exponent that changes smoothly as we move a narrow frequency window across the threshold. The estimate from Chapter 7 optimizes a sum over all lower levels and loses precision just there.
+### Ten states in four lines
+Take three independent rings with identical circumference $L$ and speed $v$, each described by the diagonal Ising model. The excitation frequency $\nu$ is measured from the vacuum. The energy in the thermal sum includes the vacuum energy. We use a unit energy bin, including its lower end and excluding its upper end.
+!INPUT|A1801|
+The stress and finite-level assumptions A601, A602, A603 and A604 allow us to use the raising operators of Chapter 7. We use the charge, local coordinate and evolution conventions A605, A606 and A607 on the cylinder. The temperature convention is A701. The trace and inversion assumptions A702 and A703 concern all the states of these rings.
+!INPUT|A1803|
+In the notation of @sevenenergy write $R$ for the spectral scale and $a_*$ for the vacuum exponent. Choose a ratio $v/L$ of ten cycles per second for illustration. First convert the energy unit to a frequency.
+=eighteenunits [DEFINED] R=\sqrt{c/12},\qquad a_*=\pi c/6,\qquad u=\Delta-R^2 :: Use A1803 with the common charge of A1801.
+> E_{\rm physical}=2\pi\hbar(v/L)u :: Equation @sevenenergy for the cylinder.
+> E_{\rm physical}-E_{\rm vac}=2\pi\hbar(v/L)\Delta :: Subtract the value at $\Delta=0$.
+> \nu=(v/L)\Delta :: Divide by Planck's constant $2\pi\hbar$.
+> c=3/2,\qquad R^2=1/8 :: Sum the three charges in @sevenising and divide the sum by twelve.
+> [1/8,9/8)\ \longmapsto\ [1.25,11.25)\ {\rm Hz} :: Multiply the two dimension endpoints by $10\ {\rm Hz}$.
+Excitations on one ring have primary dimensions zero, one eighth and one by @sevenising under A706. Each positive descendant level adds at least one. The vacuum has no level-one descendant by @sevendesc. Two sums explain why only primaries occur in this bin, and why exciting one ring to dimension one leaves no room for a spin on another ring.
+=eighteenend 1/8+1=9/8 :: A level-one spin descendant is at the excluded endpoint.
+> 1+1/8=9/8 :: The dimension-one primary and a spin on another ring also reach this endpoint.
+Consequently each ring contributes one of three choices. The three rings are distinguishable, so we count the positions occupied by each excitation.
+=eighteenten \begin{array}{c|cccc}\Delta&1/8&2/8&3/8&1\\ \hline \nu\ ({\rm Hz})&1.25&2.50&3.75&10\\ \#&3&3&1&3\end{array} :: Choose one, two or three spin positions, or the position of the dimension-one excitation.
+> 3+3+1+3=10 :: Count states at all four frequencies.
+We can check the count without sorting the levels. Mark each eighth of dimension by a factor $z$ and ignore powers from nine onward. Multiplying the three single-ring polynomials counts all independent assignments.
+=eighteenpoly (1+z+z^8)^3=(1+z)^3+3z^8+O(z^9) :: At order eight one factor can supply $z^8$ only if the other two supply constants.
+> =1+3z+3z^2+z^3+3z^8+O(z^9) :: Expand the cube.
+> \sum_{j=1}^8 [z^j](1+z+z^8)^3=3+3+1+3=10 :: Here $[z^j]$ selects the coefficient of degree $j$.
+Both exact calculations give ten states. A spectrometer locating four lines would still need the multiplicities. For example a probe coupled to just one ring can miss states on the other two. The frequency scale here is a choice of speed and circumference. It gives us a solved model for comparison.
+### A measurement of multiplicity
+An experiment on a small island that confines electrons, called a quantum dot, shows how a second observation can reveal a multiplicity. The empty dot has just one state. When one electron enters the lowest orbital it can have either spin orientation. If both orientations have the same energy, a frequency measurement cannot split them. Their thermal probabilities are equal when the next orbital is too high to be populated.
+Hartman and colleagues measured how a charge sensor responded as the temperature oscillated. They fitted the asymmetry of the signal through the transition from zero to one electron. Their fit in Fig. 2c gave an entropy change of $(1.02\pm0.03)k_{\rm B}\log 2$, where $k_{\rm B}$ is Boltzmann's constant.[^1] We can convert that reading to a multiplicity by treating the occupied level as a set of $g$ equally probable states.
+=eighteendot S_0/k_{\rm B}=-1\log1=0 :: The empty dot is in one state with certainty.
+> S_1/k_{\rm B}=-\sum_{j=1}^g(1/g)\log(1/g) :: Use the entropy of the uniform distribution on the occupied level.
+> =\log g :: The $g$ equal terms cancel the denominator.
+> (S_1-S_0)/(k_{\rm B}\log 2)=\log g/\log 2 :: Subtract the empty entropy and use the authors' unit.
+> [DEFINED] g_{\rm fit}=2^{1.02}\simeq2.028 :: Invert this relation at the central value.
+> [1.02-0.03,1.02+0.03]=[0.99,1.05] :: Use the reported uncertainty on either side.
+> [2^{0.99},2^{1.05}]\simeq[1.986,2.071] :: Apply the increasing exponential to the two endpoints.
+The inferred range contains the spin multiplicity two. Its noninteger endpoints reflect uncertainty in a fitted entropy. For the rings the task is to bound the multiplicities in all the bins, even without an entropy measurement at each line.
+### The temperature estimate
+At fixed temperature the weight of a state in the thermal trace depends only on its shifted energy. To compare the light count with the temperature estimate we need the same constants for the whole family. As in §7.2, $\mathcal P(c)$ denotes a polynomial allowance that may increase between bounds.
+!INPUT|A1802|This is the light bound A704 with the coefficient denoted by $K_0$.
+Write $t$ for the dimension at the lower end of a bin. Below threshold the cumulative count through $t$ has the exponent $\mathcal L_c(t)$ of @lightcount. The bound includes states exactly at threshold.
+=eighteenlight [DEFINED] \alpha(t)=\sqrt{1-12t/c}\quad(0\le t\le R^2) :: Light branch in @lightcount.
+> [DEFINED] \mathcal L_c(t)=\frac{2c}{3}\int_{\alpha(t)}^1\operatorname{asinh}(\sin(\pi s/2))\,ds :: Same exponent as in §7.2.
+> [ASSUMED] \#\{\Delta\le t\}\le K_0(1+c)^d e^{\mathcal L_c(t)} :: A1802, throughout this closed interval.
+> \mathcal L_c(t)\le2\pi t :: Use @lightloose.
+For comparison recall the mechanism of §7.3. Thermal inversion makes the derivative of the trace vanish at period one. This gives a bound on the sum of positive energies with thermal weights. A small positive energy has very little weight in this derivative. The raising operator takes each such state to a state one level higher without losing multiplicity.
+=eighteenshift [ASSUMED] Z(y)=\sum_{\rm states}e^{-2\pi yu}=Z(1/y)<\infty\quad(y>0) :: A1801 and @torustrace.
+> \sum_{u>0}u e^{-2\pi u}=\sum_{u<0}|u| e^{-2\pi u} :: The differentiated identity @balance.
+> \sum_{u<0}|u| e^{-2\pi u}\le\mathcal P(c)e^{a_*} :: Use @lighttrace and $|u|\le R^2$ on negative energies.
+> [DEFINED] D=L_{-1}+\bar L_{-1} :: Use the raising operator in @sevenraise.
+> \|D\psi\|^2-\|D^*\psi\|^2=2\Delta :: Equation @seveninorm for a unit vector on the level $\Delta$.
+> \sum_{0<u<1}e^{-2\pi u}\le e^{2\pi}\sum_{1<u<2}e^{-2\pi u} :: Injection into the next level for $\Delta>0$, with the weight change of @smallband.
+The endpoint $u=0$ already belongs to @eighteenlight. Chapter 7 combined these results into the following two bounds. The first uses the trace at period one and inversion. The second uses period $R/\sqrt U$ for a cutoff $U$ in shifted energy.
+=eighteencoarse Z(y)\le\mathcal P(c)\exp[a_*\max(y,1/y)]\quad(y>0) :: Equations @traceenvelope and @seventhermal under A1801 and A1802.
+> \#\{u\le U\}\le\mathcal P(c)e^{4\pi R\sqrt U}\quad(U\ge R^2) :: The optimized bound @highcount.
+In particular there is a gap between zero shifted energy and the first cutoff where this second estimate applies. For the smaller cutoffs the best period in the argument of Chapter 7 is one. Compare the exponents of the two cumulative bounds exactly at threshold.
+=eighteensurplus 2\pi(0+R^2)=a_* :: Use @sevenbranches at shifted cutoff zero.
+> \mathcal L_c(R^2)/c=\frac23\int_0^1\operatorname{asinh}(\sin(\pi s/2))\,ds :: Set $\alpha=0$ in @eighteenlight.
+> \mathcal L_c(R^2)/c\simeq0.388748 :: End sums @sevenquad, with $10^7$ equal pieces.
+> a_*/c-\mathcal L_c(R^2)/c\simeq0.134851 :: Subtract the unrounded integral from $\pi/6$.
+> \exp[a_*-\mathcal L_c(R^2)]\simeq1.07\times10^7\quad(c=120) :: Compare just the exponential factors.
+Thus at charge 120 the temperature argument allows a factor of about ten million more in the exponential alone. The assumed light count stops here. The next bin includes states immediately above this point, for which we have no comparable hypothesis. We need a continuation of the sharper exponent.
+### A strip in the square root of energy
+One coordinate describes both sides of threshold. The vacuum lies at the top of the imaginary segment. As the energy increases we move down to zero and then to the right on the real axis. A function analytic near zero and even in the new coordinate can depend smoothly on the energy through this turn.
+!INPUT|A1804|
+The idea of using a strip with cuts and distributing zeros along the cuts comes from work on bounds on the lowest primary dimension.[^2] Here the count includes every descendant. A slit is a removed ray. Its upper and lower banks are the limits approached from positive and negative imaginary parts.
+=eighteenchart [DEFINED] b(t)^2=3(t-R^2)/c :: Choose the root as in A1803.
+> b(t)=\mathrm i\alpha(t)/2\quad(0\le t\le R^2) :: Use @sevenpotential.
+> b(t)=\sqrt{3(t-R^2)/c}\quad(t\ge R^2) :: Use the nonnegative root.
+> [DEFINED] b_0=\operatorname{asinh}(1)/\pi\simeq0.280550 :: This is the first positive $b$ at which $\sinh(\pi b)=1$.
+> [DEFINED] t_*=R^2+cb_0^2/3 :: Solve $b(t_*)=b_0$ for the dimension.
+> t_*\simeq13.14833\quad(c=120) :: Substitute $R^2=10$ and the unrounded value of $b_0$.
+We call $b_0$ the contact point. We seek an exponent that continues between threshold and contact, joining the square-root estimate in @eighteencoarse before its range of proof begins. The two cuts allow the continuation to have different derivatives on opposite banks while keeping the same value of the exponent.
+%strip18
+### The branch of the inverse sine
+The derivative of the function $W$ introduced on the imaginary segment in §7.2 came from differentiating the light exponent. The continuation needs this derivative throughout the cut strip. First check that the cuts remove precisely the trouble with the inverse sine. Write $b=x+\mathrm i y$ in this strip. For this calculation $y$ measures height in the strip, independently of the thermal period.
+=eighteenbranch \sinh(\pi b)=\sinh(\pi x)\cos(\pi y)+\mathrm i\cosh(\pi x)\sin(\pi y) :: Expand by the addition law.
+> \operatorname{Im}\sinh(\pi b)=0\ \Longleftrightarrow\ y=0 :: $\cosh(\pi x)>0$ and $|y|<1/2$.
+> |\sinh(\pi x)|\ge1\ \Longleftrightarrow\ |x|\ge b_0 :: Strict increase and oddness on the real line.
+The principal inverse sine has cuts on the real axis beyond one and minus one, including those endpoints. Their preimages are just the rays removed in A1804. Every point still in the strip can be joined to zero by the straight segment without meeting either ray. Shrinking a closed curve along these segments contracts it to a point, so an analytic derivative has a single-valued integral here.
+=eighteenpotential [DEFINED] \lambda=4\pi/3,\qquad V_0(b)=\pi^{-1}\arcsin(\sinh(\pi b)) :: Use A1804 to continue the branch at zero.
+> [DEFINED] W'(b)=\lambda V_0(b),\qquad W(0)=\mathcal L_c(R^2)/c :: Extend the derivative and initial value of @sevenpotential.
+> [DEFINED] A(b)=\operatorname{Re}W(b) :: The strip potential is the real part of this integral.
+> cA(\mathrm i\alpha(t)/2)=\mathcal L_c(t) :: Use @sevenpotentialder on the light segment.
+> W(\mathrm i/2)=0 :: The integral in @sevenpotentialder has the same upper and lower limits at $t=0$.
+Here and below the value on an edge is a limit from the interior. Near the top and bottom, the inverse sine stays analytic because its argument is purely imaginary there. We next check that the value of the potential is the same when we approach a cut from either side. The derivative has two symmetries.
+=eighteensym V_0(-b)=-V_0(b) :: Both analytic functions in the composition are odd at zero, so the identity continues throughout the domain.
+> W(-b)=W(b) :: The chain rule gives equal derivatives and the initial values coincide.
+> V_0(\bar b)=\overline{V_0(b)} :: The Taylor coefficients at zero are real.
+> W(\bar b)=\overline{W(b)} :: Integrate on reflected segments with the same real initial value.
+> A(x-\mathrm i y)=A(x+\mathrm i y) :: Conjugate values have the same real part.
+To take the one-sided limits near the positive ray, write $z=\sinh(\pi b)$. For real $z>1$ the two inverse sine values differ by the sign of their imaginary part. We need to know which one occurs above the cut. An inverse sine taking a small positive imaginary argument has positive imaginary part by §7.2. As the argument moves through the upper half-plane that sign cannot change, since the sine of a real number is real. The inverse sine remains finite at $z=1$, where the two values meet.
+=eighteenbank \sin(\pi/2+\mathrm i v)=\cosh v :: Sine addition at a real maximum.
+> v=\operatorname{arcosh} z\quad(z\ge1) :: Solve for the nonnegative $v$.
+> V_0(x+\mathrm i0)=\tfrac12+\tfrac{\mathrm i}{\pi}\operatorname{arcosh}(\sinh(\pi x))\quad(x\ge b_0) :: Approach from above by @eighteenbranch and use the sign just determined.
+> V_0(x-\mathrm i0)=\overline{V_0(x+\mathrm i0)} :: Equation @eighteensym.
+The notation $+\mathrm i0$ means a limit from positive height. On each finite stretch of the bank the derivative stays bounded, including the endpoint. Integrating down a short vertical segment thus gives a finite boundary value of $W$. By @eighteensym the two limiting values of $A$ agree and the same holds on the negative ray. The potential is continuous through both cuts.
+Along a horizontal line we use the real part of the derivative. Along a vertical line the extra factor of $\mathrm i$ changes this to the negative imaginary part.
+=eighteenpartials \partial_x A=\lambda\operatorname{Re} V_0,\qquad \partial_y A=-\lambda\operatorname{Im} V_0 :: Differentiate the real part along the two coordinate directions.
+> \sinh(\pi(x+\mathrm i/2))=\mathrm i\cosh(\pi x) :: Evaluate @eighteenbranch at the top.
+> V_0(x+\mathrm i/2)=\frac{\mathrm i}{\pi}\operatorname{asinh}(\cosh(\pi x)) :: Invert the sine using $\sin(\mathrm i v)=\mathrm i\sinh v$, continuing along the imaginary axis.
+> \partial_x A(x+\mathrm i/2)=0 :: This value of $V_0$ has zero real part.
+> A(x+\mathrm i/2)=0 :: Use the value at the top in @eighteenpotential.
+> A(x-\mathrm i/2)=0 :: Reflect by @eighteensym.
+On the positive ray the upper bank gives a constant horizontal slope. To recover the intercept we need one more piece of information. The zero at the top lets us calculate the value on the bank by integrating vertically down to it at large $x$.
+=eighteenslope \partial_x A(x+\mathrm i0)=\lambda/2\quad(x>b_0) :: Real part in @eighteenbank, which extends analytically from above locally away from the endpoint.
+> A(x)=2\pi x/3+C\quad(x\ge b_0) :: Integrate the constant derivative and use continuity at contact.
+For large $x$ we need an inverse formula valid all the way from the positive bank to the top. The following choice solves the hyperbolic cosine equation with a large positive real part. Use the square root near one and the logarithm continued from a large positive $z$ through the first quadrant.
+=eighteeninverse [DEFINED] h=z(1+\sqrt{1-z^{-2}}) :: Here $z=\sinh(\pi b)$ and $|z|>2$.
+> z^2(1+\sqrt{1-z^{-2}})(1-\sqrt{1-z^{-2}})=1 :: Difference of squares.
+> h^{-1}=z(1-\sqrt{1-z^{-2}}) :: Divide the product by $h$.
+> (h+h^{-1})/2=z :: Add the two expressions.
+> \cosh(\log h)=z :: Exponential definition of hyperbolic cosine.
+> V_0(b)=\tfrac12+\tfrac{\mathrm i}{\pi}\log h :: Use @eighteenbank on the positive bank and continue this inverse through the quadrant.
+At $x$ large and $0\le y\le1/2$, the magnitude of the growing exponential in $z$ is independent of height. This gives uniform control on both the root correction in $h$ and the error from dropping the other exponential.
+=eighteenlarge 2z=e^{\pi b}(1-e^{-2\pi b}) :: Hyperbolic sine in exponentials.
+> |2z|\ge e^{\pi x}(1-e^{-2\pi x}) :: Reverse triangle inequality.
+> z^{-2}=O(e^{-2\pi x}) :: Square and invert for sufficiently large $x$.
+> h=2z(1+O(e^{-2\pi x})) :: Taylor expansion of the root in @eighteeninverse.
+> h=e^{\pi b}(1+O(e^{-2\pi x})) :: Substitute the first line.
+> \log h=\pi b+O(e^{-2\pi x}) :: Expand the logarithm near one, fixing the branch by continuity from $y=0$.
+> V_0(x+\mathrm i y)=\tfrac12-y+\mathrm i x+O(e^{-2\pi x}) :: Insert the logarithm into @eighteeninverse.
+The imaginary part of the last expression is nearly constant along the whole vertical segment. Since we go down from the top, the minus sign in the vertical derivative cancels the reversal of the integration limits.
+=eighteenintercept A(x)=-\int_0^{1/2}\partial_y A(x+\mathrm i y)\,dy :: Use the zero at the top in @eighteenpartials.
+> =\lambda\int_0^{1/2}\operatorname{Im}V_0(x+\mathrm i y)\,dy :: Substitute the vertical derivative.
+> =\lambda x/2+O(e^{-2\pi x}) :: The uniform error in @eighteenlarge is integrated over length one half.
+> C=0 :: Compare with @eighteenslope and let $x$ tend to infinity.
+> A(x)=2\pi|x|/3\quad(|x|\ge b_0) :: Use evenness.
+This fixes the full exponent on both real rays. For a state there it has the same square-root dependence as the hot estimate of Chapter 7. We can now see where that estimate was sufficient for this purpose.
+=eighteenhot cA(b(t))=\tfrac{2\pi c}{3}\sqrt{3(t-R^2)/c}\quad(t\ge t_*) :: Substitute @eighteenchart into @eighteenintercept.
+> =4\pi R\sqrt{t-R^2} :: Use $R^2=c/12$.
+> b(2R^2)=1/2 :: Insert $t=2R^2$ in @eighteenchart.
+> b_0<1/2 :: $\operatorname{asinh}1\le1<\pi/2$ by @seventangent.
+The hot estimate begins at a shifted cutoff $R^2$, hence at dimension $2R^2$. The continuation has already joined its exponent at $t_*$. For charge 120 this happens at dimension $13.14833$ to five decimal places, well before the hot estimate begins at dimension twenty. We have identified a candidate exponent there. It remains to show that the number of states respects it.
+### How the potential counts zeros
+A small analytic weight can be built by multiplying factors with zeros. A zero exactly at an allowed energy would erase the contribution from that energy. We first work out how many zeros are needed and where, allowing a continuous density along the two rays. Section 18.2 will move the actual zeros off the spectrum.
+The change in vertical slope across a slit tells us which density to try. The normal derivative jump here means the derivative in the upward direction on the upper side minus the derivative in that same direction on the lower side. Write $s$ for the distance of a point on either slit from the origin.
+=eighteenjump [DEFINED] \mu(s)=\frac4{3\pi}\operatorname{arcosh}(\sinh(\pi s))\quad(s\ge b_0) :: This nonnegative function will be the zero density per unit charge.
+> \partial_y A(s+\mathrm i0)=-\frac{\lambda}{\pi}\operatorname{arcosh}(\sinh(\pi s)) :: Use @eighteenpartials and @eighteenbank.
+> \partial_y A(s-\mathrm i0)=-\partial_y A(s+\mathrm i0) :: Reflection in @eighteensym.
+> \partial_y A(s+\mathrm i0)-\partial_y A(s-\mathrm i0)=-2\pi\mu(s) :: Subtract the derivatives and substitute $\lambda=4\pi/3$.
+> A(-s+\mathrm i y)=A(s+\mathrm i y) :: Evenness followed by conjugation gives the same jump on the other slit.
+The factor $2\pi$ comes from the singular part of the negative log modulus at a simple zero. Factoring out the distance leaves the modulus of a nonvanishing analytic function. Its logarithm has a bounded gradient near the zero. The integral of the outward derivative of this regular part tends to zero as the circle shrinks. The singular part gives a fixed number. This distinguishes a point mass, also called an atom, from a continuous distribution of zeros.
+=eighteenatom \frac{d}{dr}(-\log r)=-1/r :: Radius $r>0$ from a single zero.
+> \int_0^{2\pi}(-1/r)\,r\,d\theta=-2\pi :: The element of length on the circle is $r\,d\theta$.
+> \left|\int_0^{2\pi}(\partial_r A)\,r\,d\theta\right|\le2\pi r\sup|\nabla A| :: Bound the radial derivative by the gradient norm on the two sides of the cut.
+> \longrightarrow0\quad(r\downarrow0) :: At either contact point @eighteenbank and @eighteenpartials give bounded derivatives.
+There is thus no additional point mass at contact. Direct integration tests both the density and its normalization. First build a factor with a simple zero on each slit. The hyperbolic cosine is even and takes purely imaginary values on the two horizontal edges.
+=eighteenfactor [DEFINED] q=\cosh(\pi b),\qquad C_s=\cosh(\pi s),\qquad T_s(b)=\frac{q-C_s}{q+C_s} :: Pair the two positions $s,-s$ in one factor.
+> q=\cosh(\pi x)\cos(\pi y)+\mathrm i\sinh(\pi x)\sin(\pi y) :: Addition at $b=x+\mathrm i y$.
+> \operatorname{Re} q\ge0\quad(|y|\le1/2) :: The cosine is nonnegative.
+> q+C_s\ne0 :: $C_s>1$ on the positive slit.
+> |q+C_s|^2-|q-C_s|^2=4C_s\operatorname{Re}q :: Expand the two squares.
+> |T_s(b)|\le1 :: Divide by the squared modulus of the denominator and take the root.
+> |T_s(x\pm\mathrm i/2)|=1 :: The real part of $q$ is zero there.
+For a zero we need $q$ to be the real number $C_s>1$. The imaginary part of $q$ vanishes on both axes in the strip. Only the real axis allows that large a value.
+=eighteenzeros \operatorname{Im}q=0\ \Longleftrightarrow\ x=0\ \text{or}\ y=0 :: Use the product in @eighteenfactor.
+> q=\cos(\pi y)\le1\quad(x=0) :: On the imaginary axis.
+> q=C_s\ \Longleftrightarrow\ x=\pm s\quad(y=0) :: Hyperbolic cosine is even and strictly increasing for positive argument.
+> \left.\frac{dq}{db}\right|_{b=\pm s}=\pm\pi\sinh(\pi s)\ne0 :: Differentiate and use $s>0$. Both zeros are simple.
+!Result|Integral for the strip potential|Under A1803 and A1804 the strip potential is the negative log modulus of these factors integrated against the density in @eighteenjump. The formula holds on the whole closed strip, counting both rays in one integral. It gives a rule for placing the zeros of the weight in §18.2.
+=eighteengreen A(b)=-\int_{b_0}^\infty\mu(s)\log|T_s(b)|\,ds :: We prove this representation below by comparing the derivatives on the imaginary axis.
+### The integral on the imaginary segment
+To use the identity theorem we need analytic functions on both sides. The real part of $W$ is already the left side. For the right side we need a branch of a complex logarithm. Reversing the numerator changes nothing in the absolute value but makes the argument of the logarithm positive on the imaginary segment. Write $\operatorname{Log}$ for the branch real on the positive axis, cut along the nonpositive axis.
+=eighteenlog -T_s(b)=(C_s-q)/(C_s+q) :: Reverse the numerator in @eighteenfactor.
+> \operatorname{Im}(-T_s(b))=\frac{-2C_s\operatorname{Im}q}{|C_s+q|^2} :: Multiply by the conjugate denominator.
+> \operatorname{Im}(-T_s(b))\ne0\quad(xy\ne0) :: Use @eighteenzeros in the strip.
+> q<C_s\quad(x=0\ \text{or}\ y=0,\ |x|<b_0) :: On the axes inside the cut domain use @eighteenzeros and $s\ge b_0$.
+> -T_s(b)>0\quad\text{there} :: Both $C_s-q$ and $C_s+q$ are positive.
+In the interior away from the slits we can therefore integrate the principal logarithm. To justify analyticity, first bound the tail uniformly while $b$ varies in a compact set. Denote the maximum of $|q|$ there by $Q$. The density grows at most linearly. The same bound controls the number of cells in §18.2.
+=eighteentail \sinh(\pi s)\le\cosh(\pi s) :: Their difference in the other order is $e^{-\pi s}$.
+> \operatorname{arcosh}(\sinh(\pi s))\le\pi s :: Apply the increasing inverse on $[1,\infty)$.
+> 0\le\mu(s)\le4s/3 :: Use @eighteenjump.
+> |-T_s(b)-1|=2|q|/|C_s+q| :: Subtract one in @eighteenlog.
+> \le 2Q/C_s :: The real part of $q$ is nonnegative.
+> \le 4Q e^{-\pi s} :: Retain the growing exponential in $C_s$.
+For large $s$ the last bound is below one half. The logarithm of a number this close to one is small too.
+=eighteenanalytic |\operatorname{Log}(1+w)|\le\sum_{n\ge1}|w|^n/n\quad(|w|\le1/2) :: Bound the Taylor series term by term.
+> \le |w|/(1-|w|) :: Increase each coefficient to one and sum.
+> \le 2|w| :: Use the restriction on $|w|$.
+> \mu(s)|\operatorname{Log}(-T_s(b))|\le(32Q/3)s e^{-\pi s} :: Apply @eighteentail for sufficiently large $s$.
+> [DEFINED] F(b)=-\int_{b_0}^\infty\mu(s)\operatorname{Log}(-T_s(b))\,ds :: The bound is integrable at infinity.
+On a finite interval of integration the integrand is continuous jointly in $s,b$ on each such compact set. Riemann sums therefore approximate the integral uniformly there. Adding the uniform tail estimate gives a locally uniform limit of analytic sums. Cauchy's formula passes to this limit on each interior disk, just as in @sevencircle. Thus $F$ is analytic in the cut strip. At the top of the imaginary segment $q=0$, so the logarithm is zero. The tail bound is still valid and the finite part is continuous, giving $F(\mathrm i/2)=0$.
+We compare $F$ with $W$ along the imaginary segment by using $q$ itself as a real variable. Here $0<y<1/2$. To distinguish this calculation from complex differentiation, write $F_q$ for the rate of change of $F(\mathrm i y)$ with $q$. The factor $C_s-q$ stays positive even when $q=1$.
+=eighteenalong [DEFINED] q=\cos(\pi y),\qquad p=\sin(\pi y) :: On the imaginary segment of @eighteenfactor.
+> -\operatorname{Log}(-T_s(\mathrm i y))=\log(C_s+q)-\log(C_s-q) :: Positive ratio by @eighteenlog.
+> \frac{d}{dq}[-\operatorname{Log}(-T_s(\mathrm i y))]=\frac1{C_s+q}+\frac1{C_s-q} :: Differentiate on the real interval.
+> =\frac{2C_s}{C_s^2-q^2} :: Use a common denominator.
+> C_s^2-q^2=\sinh^2(\pi s)+p^2 :: Substitute both trigonometric identities.
+> C_s^2-q^2\ge C_s^2/2 :: $C_s^2\ge C_{b_0}^2=2$ and $q^2\le1$.
+> 0\le\frac{2C_s}{C_s^2-q^2}\le\frac4{C_s} :: Divide by the lower bound on the denominator.
+> \mu(s)\frac4{C_s}\le\frac{32}3 s e^{-\pi s} :: Use @eighteentail and $C_s\ge e^{\pi s}/2$.
+This majorant is integrable on the ray. The mean value theorem gives this bound for difference quotients as well. We may integrate the derivative and use the hyperbolic sine as the next integration variable.
+=eighteenintegrate F_q=\int_{b_0}^\infty\mu(s)\frac{2C_s}{\sinh^2(\pi s)+p^2}\,ds :: Dominated convergence @ninedom using @eighteenalong and @eighteentail.
+> [DEFINED] r=\sinh(\pi s),\qquad dr=\pi C_s\,ds :: Match the factor in the numerator.
+> F_q=\frac{8}{3\pi^2}\int_1^\infty\frac{\operatorname{arcosh}r}{r^2+p^2}\,dr :: Substitute @eighteenjump and $r(b_0)=1$.
+The inverse hyperbolic cosine grows at infinity. For integration by parts choose a primitive for the other factor which tends to zero there. For $p>0$ such a primitive is a negative inverse tangent.
+=eighteenprimitive [DEFINED] H(r)=-\arctan(p/r)/p :: Choose $H(\infty)=0$ by continuity.
+> H'(r)=\frac1{r^2(1+p^2/r^2)} :: Differentiate by the chain rule.
+> =\frac1{r^2+p^2} :: Multiply out the denominator.
+> |H(r)|\le1/r :: The derivative of $\arctan$ is at most one and $\arctan0=0$.
+> \operatorname{arcosh}r=\log(r+\sqrt{r^2-1})\le\log(2r) :: Positive inverse of hyperbolic cosine.
+> |H(r)\operatorname{arcosh}r|\le\log(2r)/r\longrightarrow0 :: The logarithm grows more slowly than $r$, as in @sevenlogpoly.
+At the lower limit the inverse hyperbolic cosine itself vanishes. Its derivative has a square-root singularity there. Starting just above one and then taking the limit is harmless because the reciprocal square root is integrable.
+=eighteenparts \frac{d}{dr}\operatorname{arcosh}r=\frac1{\sqrt{r^2-1}} :: Differentiate the logarithm in @eighteenprimitive for $r>1$.
+> \frac{|H(r)|}{\sqrt{r^2-1}}\le\frac{1}{r\sqrt{r^2-1}} :: Apply @eighteenprimitive.
+> \int_1^\infty\frac{\operatorname{arcosh}r}{r^2+p^2}\,dr=\frac1p\int_1^\infty\frac{\arctan(p/r)}{\sqrt{r^2-1}}\,dr :: Integrate by parts. The majorant is $O((r-1)^{-1/2})$ near one and $O(r^{-2})$ at infinity.
+> r=\cosh v,\qquad dr=\sinh v\,dv :: Take $v\ge0$.
+> \sqrt{r^2-1}=\sinh v :: Use the nonnegative root.
+> \int_1^\infty\frac{\operatorname{arcosh}r}{r^2+p^2}\,dr=\frac1p\int_0^\infty\arctan(p/\cosh v)\,dv :: Substitute and cancel for $v>0$.
+The advantage of this new integral appears when we differentiate its numerator with respect to $p$. The derivative has a hyperbolic cosine on top. Changing to the hyperbolic sine then leaves an ordinary rational integral.
+=eighteenatan [DEFINED] J(p)=\int_0^\infty\arctan(p/\cosh v)\,dv :: Numerator after the substitution.
+> \frac{\partial}{\partial p}\arctan(p/\cosh v)=\frac{\cosh v}{\cosh^2v+p^2} :: Derivative of the inverse tangent.
+> 0\le\frac{\cosh v}{\cosh^2v+p^2}\le\frac1{\cosh v}\le2e^{-v} :: Drop $p^2$ and use the exponential formula.
+> J'(p)=\int_0^\infty\frac{\cosh v}{1+\sinh^2 v+p^2}\,dv :: Dominated convergence @ninedom for difference quotients by the mean value theorem.
+> =\int_0^\infty\frac{dw}{1+p^2+w^2} :: Set $w=\sinh v$.
+> =\frac1{\sqrt{1+p^2}}\int_0^\infty\frac{dt}{1+t^2} :: Scale $w=t\sqrt{1+p^2}$.
+> =\frac{\pi}{2\sqrt{1+p^2}} :: Evaluate the inverse tangent at both ends.
+> J(p)=\frac\pi2\operatorname{asinh}p :: Integrate from $J(0)=0$ using @seventangent.
+Substitution gives the derivative of the log integral. Compare it with the derivative of the light exponent already computed in §7.2. The height in that calculation was half the light parameter.
+=eighteenequal F_q=\frac8{3\pi^2}\frac{J(p)}p :: Use @eighteenintegrate and @eighteenparts.
+> =\frac4{3\pi}\frac{\operatorname{asinh}p}{p} :: Apply @eighteenatan.
+> \frac{d}{dy}W(\mathrm i y)=-\frac43\operatorname{asinh}p :: Use @sevenpotentialder at $\alpha=2y$ and multiply by two.
+> \frac{dq}{dy}=-\pi p :: Differentiate @eighteenalong.
+> W_q=\frac4{3\pi}\frac{\operatorname{asinh}p}{p} :: Divide the two derivatives for $0<y<1/2$.
+> F(\mathrm i y)=W(\mathrm i y) :: Integrate in $q$ from zero. Both values tend to zero at $y=1/2$.
+As $p$ decreases to zero the quotient $\operatorname{asinh}(p)/p$ tends to one by the derivative at zero. In the integral before the substitution, @eighteenprimitive bounds $\arctan(p/r)/p$ by $1/r$ uniformly down to $p=0$. Thus the apparent division by zero conceals no singularity.
+Two analytic functions on the connected cut strip now agree on a segment with an interior accumulation point. The identity theorem of §5.1 gives equality throughout that domain. Taking real parts proves @eighteengreen there. We still need to justify using this integral at a zero of the factor inside the logarithm, precisely where the spectral estimate will use it.
+### A level on the cut
+Factoring $T_s$ separates the two possible zeros. We use this factorization again when replacing the integral by a product.
+=eighteentanh [DEFINED] h(z)=\tanh(\pi z/2) :: One factor with a zero at zero.
+> \cosh(\pi b)-\cosh(\pi s)=2\sinh(\pi(b-s)/2)\sinh(\pi(b+s)/2) :: Difference of hyperbolic cosines.
+> \cosh(\pi b)+\cosh(\pi s)=2\cosh(\pi(b-s)/2)\cosh(\pi(b+s)/2) :: Sum of hyperbolic cosines.
+> T_s(b)=h(b-s)h(b+s) :: Divide the two expressions in @eighteenfactor.
+At any fixed height in this strip the modulus of $h$ is smallest at horizontal coordinate zero. We need a bound on the possible logarithmic singularity there that can be integrated uniformly as the observation point moves.
+=eighteenmodulus 2|\sinh(\pi(x+\mathrm i y)/2)|^2=\cosh(\pi x)-\cos(\pi y) :: Multiply by the conjugate using the exponential form.
+> 2|\cosh(\pi(x+\mathrm i y)/2)|^2=\cosh(\pi x)+\cos(\pi y) :: Change the sign between the two exponentials.
+> |h(x+\mathrm i y)|^2=\frac{\cosh(\pi x)-\cos(\pi y)}{\cosh(\pi x)+\cos(\pi y)} :: Divide.
+> |h(x+\mathrm i y)|^2\ge h(|x|)^2 :: Increasing $\cos(\pi y)$ to one decreases the numerator and increases the denominator.
+> |h(x+\mathrm i y)|\le1\quad(|y|\le1/2) :: The cosine is nonnegative.
+We first bound the real factor from below. Within one unit of zero use the chord of its graph, and beyond that use monotonicity.
+=eighteenchord h'(d)=\tfrac\pi2(1-h(d)^2) :: Differentiate the hyperbolic tangent.
+> h''(d)=-\pi h(d)h'(d)\le0\quad(d\ge0) :: Differentiate again and use $0\le h(d)<1$.
+> h(d)\ge d h(1)\quad(0\le d\le1) :: Concavity and $h(0)=0$.
+> h(1)=\frac{e^\pi-1}{e^\pi+1}>1/2 :: $e^\pi>3$.
+> |h(x+\mathrm i y)|\ge\tfrac12\min(|x|,1) :: Apply @eighteenmodulus and monotonicity.
+For $|x-s|<r<1$, only a small amount of the log integral can be hidden by the zero at $s$. Near any fixed observation point the density is bounded on these short intervals by some $M$. Extending the integration range to both sides gives an upper bound even at the first endpoint $b_0$.
+=eighteenshort -\log|h(b-s)|\le\log(2/|x-s|) :: Use @eighteenchord off the single point $s=x$.
+> -\int_{|s-x|<r,\ s\ge b_0}\mu(s)\log|h(b-s)|\,ds\le2M\int_0^r\log(2/d)\,dd :: Set $d=|x-s|$ on each side.
+> =2Mr(1+\log(2/r)) :: Integrate, using $d\log d\to0$ at zero.
+> \longrightarrow0\quad(r\downarrow0) :: The bound is uniform for $x$ in a fixed compact interval.
+For the second factor replace $x$ by $-x$. To see continuity at any point first choose short neighborhoods of its possible zeros. When the point moves by less than their radius, doubling that radius in @eighteenshort bounds all these contributions. The remaining finite interval stays away from the zeros for sufficiently small movements, so the integrand converges uniformly there. The infinite tail is uniformly small by @eighteenanalytic. This proves continuity on the closed strip and completes @eighteengreen, including the edges and cuts.
+The integral grows at most linearly with horizontal distance. One way to check this after identifying the integral with $A$ is to start from the top again. By reflection it suffices to take $x\ge0$, $0\le y\le1/2$.
+=eighteengrowth A(x+\mathrm i y)=\lambda\int_y^{1/2}\operatorname{Im}V_0(x+\mathrm i v)\,dv :: As in @eighteenintercept, stop at height $y$.
+> =\lambda x(1/2-y)+O(e^{-2\pi x}) :: Apply @eighteenlarge for large $x$, uniformly in $y$.
+> 0\le A(b)\le C(1+|x|) :: Nonnegativity by @eighteenfactor and @eighteengreen. Enlarge $C$ on the remaining compact rectangle by continuity.
+For example a positive real argument $b=1/2$ gives a logarithmic singularity right inside the integration range. The value can still be calculated from either side of @eighteengreen. For an independent numerical integral split the range at the singularity, taking fourth powers of a new variable for the distance to the split. The factor from the change of variable makes the integrand vanish at the split.
+=eighteenexample [DEFINED] d=|s-1/2|=v^4,\qquad dd=4v^3\,dv :: Use positive distances on the two pieces.
+> 4v^3\log(v^4)=16v^3\log v\longrightarrow0\quad(v\downarrow0) :: A positive power dominates a logarithm.
+> A(1/2)=\pi/3\simeq1.047198 :: Use @eighteenintercept.
+> -\int_{b_0}^{14.5}\mu(s)\log|T_s(1/2)|\,ds\simeq1.047198 :: Integrate on both pieces with the preceding substitution.
+The two values agree to six decimal places. The remaining tail can be bounded using @eighteenanalytic, since $Q=\cosh(\pi/2)<3$ at this point.
+=eighteentailnum \int_a^\infty s e^{-\pi s}\,ds=e^{-\pi a}(a/\pi+1/\pi^2) :: Integrate by parts for $a>0$.
+> \int_{14.5}^\infty\mu(s)\big|\log|T_s(1/2)|\big|\,ds\le32e^{-14.5\pi}(14.5/\pi+1/\pi^2) :: Use @eighteenanalytic since $4Q e^{-14.5\pi}<1/2$.
+> <10^{-16} :: Round the bound up.
+At $b=1/2$ we are testing the first cutoff where the hot estimate applies by @eighteenhot, at dimension $c/6$. The agreement tests the sign and scale of the integral, independently of how many states a theory actually has at that dimension.
+### Moving a bin by one level
+Define the exponent $D_c(t)=cA(b(t))$. It assigns a single number to the lower end of a bin. A state at the far end can have a different exponent. We need their difference to stay bounded even when the charge grows. On the light side @sevenpotentialshift already bounds the derivative by $2\pi$. On the heavy side differentiation of the square root introduces a denominator that vanishes at threshold.
+=eighteenspeed 2b\,\frac{db}{dt}=3/c :: Differentiate @eighteenchart above threshold.
+> D_c'(t)=c\,\partial_x A(b)\frac{db}{dt} :: The root is real for $t>R^2$.
+> =\frac{3\lambda}{2b}\operatorname{Re}V_0(b+\mathrm i0) :: Substitute the first line and @eighteenpartials.
+> =\frac{2\pi}{b}V_0(b)\quad(0<b<b_0) :: The derivative is real in the gap between the cuts.
+> D_c'(t)=\pi/b\quad(b>b_0) :: Use the real part in @eighteenbank.
+The small denominator is canceled by the first term of the inverse sine. At contact the slope of $V_0$ can become large, but the derivative of the exponent involves only its value.
+=eighteencorners \sinh(\pi b)=\pi b+O(b^3) :: Taylor series at zero.
+> V_0(b)=b+O(b^3) :: Use $\arcsin z=z+O(z^3)$ in @eighteenpotential.
+> \lim_{t\downarrow R^2}D_c'(t)=2\pi :: Substitute in @eighteenspeed.
+> \lim_{t\uparrow R^2}D_c'(t)=2\pi :: Use @sevenpotentialshift and $g(\alpha)/\alpha\to\pi/2$ by the chain rule at zero.
+> \lim_{b\uparrow b_0}\frac{2\pi V_0(b)}b=\pi/b_0 :: $\arcsin(1)=\pi/2$.
+> \lim_{b\downarrow b_0}\pi/b=\pi/b_0 :: $b_0>0$.
+The derivative limits agree from both sides of each join. Indeed, the difference quotient based at the join equals a derivative at an intermediate point by continuity and the mean value theorem. The middle formula is now continuous on the compact interval $0\le b\le b_0$, with its limiting value at zero. It is independent of $c$. The last formula in @eighteenspeed decreases thereafter. Let $K$ bound all three pieces.
+=eighteenmove |D_c(t')-D_c(t)|\le K|t'-t|\quad(t,t'\ge0) :: Mean value theorem with the common derivative bound.
+> -K\le D_c(t')-D_c(t)\le K\quad(|t'-t|\le1) :: Use the bin width.
+> e^{-K}\le e^{D_c(t')}/e^{D_c(t)}\le e^K :: Exponentiate.
+The target can therefore use a single exponent for the entire bin. We state it now to specify the precision needed from the product below. Write $n_c(t)$ for the actual number of states recorded by an ideal detector resolving multiplicities.
+=eighteenbins [DEFINED] n_c(t)=\#\{\Delta:t\le\Delta<t+1\}\quad(t\ge0) :: Half-open bin in unshifted dimension.
+> [DEFINED] H_c(t)=n_c(t)e^{-cA(b(t))} :: The desired bound is a polynomial upper bound on this ratio, uniformly in $t$.
+Equivalently, the target in Chapter 19 is $n_c(t)\le\mathcal P(c)\exp[cA(b(t))]$ under A1801 and A1802. The calculation so far supplies the candidate exponent, its integral representation and its stability within a detector bin.
+## 18.2 | Moving the zeros off the real axis
+We need a weight which is analytic through the real spectrum. A continuous density of zeros gave the right size in §18.1, but the cuts obstruct analytic continuation. Even a discrete product would miss a level if one of its zeros sat right on that level.
+Consider a detector assigned to a single narrow range of frequencies. To bound the number of states by a weighted sum, every state in that range must contribute at least a known positive amount. A zero in the range defeats this argument. We replace each pair of real zeros by two zeros at small opposite heights. Their factors multiply to a positive weight on the spectrum. We must check how much this replacement changes its size.
+### Intervals of equal mass
+The measure $c\mu(s)\,ds$ prescribes how many zeros should be placed on each piece of the positive ray. Call its mass on an interval the integral of this density over the interval. We divide the ray into cells of mass two. Since the density is smallest at the starting point, the first cell is the longest. We need the rate at which even that length shrinks as $c$ increases.
+=eighteenstart \sinh(\pi(b_0+h))=1+\pi\cosh(\pi b_0)h+O(h^2) :: Taylor expansion for small positive $h$ at @eighteenchart.
+> \cosh(\pi b_0)=\sqrt2 :: The square exceeds $\sinh^2(\pi b_0)=1$ by one.
+> \cosh v-1=\tfrac12v^2+O(v^4) :: Taylor series at zero.
+> \operatorname{arcosh}(1+z)\sim\sqrt{2z}\quad(z\downarrow0) :: Put $z=\cosh v-1$ and use $v\ge0$. The ratio tends to one.
+> \mu(b_0+h)\sim D\sqrt h,\qquad D=\frac4{3\pi}\sqrt{2\pi\sqrt2} :: Substitute the expansion in @eighteenjump.
+Both functions in the composition defining $\mu$ increase on the stated ranges. Farther along the ray, the first-order growth follows from the upper-bank calculation.
+=eighteenfar \operatorname{arcosh}(\sinh(\pi s))=\pi\operatorname{Im} V_0(s+\mathrm i0) :: Use @eighteenbank.
+> =\pi s+O(e^{-2\pi s}) :: Evaluate @eighteenlarge at height zero.
+> \mu(s)=4s/3+O(e^{-2\pi s}) :: Multiply by $4/(3\pi)$.
+> \mu(s)\ge s\quad(s\ge S) :: Choose $S$ large enough that the absolute error is at most $s/3$.
+> c\int_S^T\mu(s)\,ds\ge c(T^2-S^2)/2\longrightarrow\infty :: Integrate to $T>S$ and let $T$ increase.
+Thus the mass to the right of any finite point is infinite. The accumulated mass is continuous and strictly increasing, so each desired endpoint exists and is unique. Starting at $a_0=b_0$, put successive endpoints at the even integer masses. For each cell take the ordinary midpoint, halfway between the two coordinates. The two halves need not have equal mass.
+=eighteencells [DEFINED] c\int_{a_{j-1}}^{a_j}\mu(s)\,ds=2\quad(j=1,2,\ldots) :: Define the next endpoint by the required mass.
+> [DEFINED] s_j=(a_{j-1}+a_j)/2,\qquad \ell_j=a_j-a_{j-1} :: Midpoint and width of cell $j$.
+> c\int_{b_0}^{b_0+\ell_j}\mu(s)\,ds\le2 :: Move this cell left to $b_0$ and use monotonicity.
+> \ell_j\le\ell_1 :: The accumulated mass here increases strictly with length.
+For any fixed positive length the mass of the first interval increases in proportion to $c$. Thus $\ell_1$ tends to zero. For sufficiently large $c$ the entire first cell lies where the leading square root in @eighteenstart is accurate within a factor of two.
+=eighteenwidth 2\ge\frac{cD}2\int_0^{\ell_1}\sqrt h\,dh :: Lower bound the density on the first cell.
+> =\frac{cD}3\ell_1^{3/2} :: Integrate.
+> \ell_1\le(6/(cD))^{2/3} :: Isolate the positive length.
+> \max_j\ell_j=O(c^{-2/3}) :: Apply @eighteencells.
+From now on take $c\ge1$ large enough that every cell is at most one unit long. Every cell with midpoint in a unit interval lies within a half unit of that interval. Comparing their total mass with that of the enlarged interval bounds their number.
+=eighteennumber [DEFINED] n(a)=\#\{j:a\le s_j<a+1\}\qquad(a\ge0) :: Count the midpoints.
+> 2n(a)\le c\int_{\max(b_0,a-1/2)}^{a+3/2}\mu(s)\,ds :: All these cells lie in the integration interval.
+> \le2c\,\tfrac43(a+3/2) :: Its length is at most two and @eighteentail bounds its density.
+> n(a)=O(c(2+a)) :: Divide by the common mass.
+Here are the first two cells for $c=120$. To find their ends numerically one can increase a trial endpoint until the mass exceeds two, then halve the bracket repeatedly. Near the first endpoint use the square of the integration variable as the distance from $b_0$ to remove the square root.
+=eighteennumeric c\int_a^b\mu(s)\,ds=2c\int_0^{\sqrt{b-a}}v\mu(a+v^2)\,dv :: Put $s=a+v^2$.
+> \begin{array}{c|rrr}j&s_j&\ell_j&\ell_j/16\\\hline 1&0.316879&0.072658&0.004541\\2&0.374322&0.042227&0.002639\end{array} :: Solve @eighteencells and round each entry to six decimal places.
+The second interval is shorter because its density is higher. The last column gives the height of the upper zero. Reflection in the real axis supplies the other one.
+%cells18
+### The analytic product
+For one cell write $s,\ell$ for its midpoint and length. In @eighteenfactor replace the real parameter $s$ by the two complex numbers $s\pm\mathrm i\ell/16$. The argument $b$ is still free to move. The factorization in @eighteentanh stays valid, so the zeros at negative real part are built in as well.
+=eighteenproduct [DEFINED] \zeta_j^\pm=s_j\pm\mathrm i\ell_j/16 :: Place the zeros at equal distances from the spectrum.
+> [DEFINED] B(b)=\prod_{j\ge1}T_{\zeta_j^+}(b)T_{\zeta_j^-}(b) :: Multiply the two factors for each cell before taking the infinite product.
+Each factor is analytic even on a slightly larger strip. In fact the poles of the hyperbolic tangent in @eighteentanh are a full unit of height from the real line before displacement.
+=eighteenpoles \cosh(\pi z/2)=0\ \Longleftrightarrow\ e^{\pi z}=-1 :: Multiply the exponential sum by $e^{\pi z/2}$.
+> z=(2k+1)\mathrm i,\qquad k\in\mathbb Z :: Solve the exponential equation.
+> |\operatorname{Im} b|\ge1-\ell_j/16\quad\text{at any pole} :: Substitute $z=b\pm\zeta_j^\pm$ in the preceding line.
+> |\operatorname{Im} b|\ge15/16 :: All lengths are at most one.
+To pass from finite products to the infinite product fix a compact set with $|\operatorname{Im}b|<3/4$. The number $Q$ again bounds $|\cosh(\pi b)|$ there. As $s$ grows a single factor tends to minus one. We check that the errors are absolutely summable.
+=eighteenconverge |\cosh(\pi\zeta_j^\pm)|\ge(e^{\pi s_j}-e^{-\pi s_j})/2 :: Reverse triangle inequality for the exponentials.
+> |T_{\zeta_j^\pm}(b)+1|\le\frac{2Q}{\sinh(\pi s_j)-Q} :: Add one in @eighteenfactor and use the preceding bound for large $s_j$.
+> |T_{\zeta_j^\pm}(b)+1|\le C_Q e^{-\pi s_j} :: The denominator eventually exceeds $e^{\pi s_j}/4$.
+> \sum_{j\ge1} e^{-\pi s_j}\le\sum_{m\ge0} n(m)e^{-\pi m} :: Group midpoints by integer intervals.
+> \le C c\sum_{m\ge0}(2+m)e^{-\pi m}<\infty :: Use @eighteennumber and the ratio test.
+> |\operatorname{Log}(-T_{\zeta_j^\pm}(b))|\le 2 C_Q e^{-\pi s_j}\quad(j\ge J_Q) :: Choose $J_Q$ large enough that $C_Q e^{-\pi s_j}\le1/2$ and apply @eighteenanalytic.
+The sum of these analytic logarithms converges absolutely and uniformly on the compact set by the series comparison just proved. Its exponential gives a nonvanishing analytic tail. The two minus signs cancel in each pair. Including the finitely many initial factors proves locally uniform convergence of @eighteenproduct and analyticity beyond both horizontal edges.
+The hyperbolic cosine of $b$ with the factor of $\pi$ is real on both axes. The two factors in a pair are complex conjugates there and neither can vanish.
+=eighteenpositive \operatorname{Im}\cosh(\pi\zeta_j^+)=\sinh(\pi s_j)\sin(\pi\ell_j/16)>0 :: Positive midpoint and $0<\ell_j\le1$.
+> T_{\zeta_j^-}(b)=\overline{T_{\zeta_j^+}(b)}\quad(b\ \text{real or imaginary}) :: Conjugate @eighteenfactor with $q$ real.
+> T_{\zeta_j^+}(b)T_{\zeta_j^-}(b)=|T_{\zeta_j^+}(b)|^2>0 :: The nonreal hyperbolic cosine cannot equal $q$.
+> B(b)>0\quad(b\ \text{on either axis in the closed strip}) :: A finite positive product times a positive nonvanishing tail.
+> B(-b)=B(b) :: Each factor is even.
+At a zero in the strip away from these axes the log modulus is minus infinity. We can hope for an upper bound throughout, but cannot ask for a complementary lower bound everywhere. The lower bound on the real axis will let us count states above threshold.
+### Clipping a logarithm
+To compare the product with the integral, first imagine putting both zeros at the cell midpoint on the real line. Even for an observation point very close to that midpoint the resulting logarithm could be arbitrarily large in magnitude. We temporarily stop the logarithm at a finite negative value. This operation, called clipping, affects only the comparison. The analytic product itself stays as in @eighteenproduct.
+Use the two factors of @eighteentanh separately. For the factor with a zero at $s$ write $b=x+\mathrm i y$. For its partner with a zero at $-s$ replace $b$ by $-b$, using oddness inside the absolute value. It suffices to treat the first factor for either sign of $x$. Define the clipping level using the local horizontal scale, so that a denser part of the ray receives a smaller cutoff.
+=eighteenclip [DEFINED] X_0=|x|,\qquad \delta=\frac1{1000c(2+X_0)} :: Keep $b$ fixed in the closed strip and $c$ large as in @eighteenwidth.
+> [DEFINED] f(s)=\log|h(b-s)|,\qquad f_\delta(s)=\max(f(s),\log\delta) :: Set $\log0=-\infty$ before clipping.
+> \log\delta\le f_\delta(s)\le0 :: Use @eighteenmodulus.
+In each cell we compare the clipped value at its midpoint with the average over that cell. If the function increases steadily through many cells, the sum of the changes across the cells is only the total rise. For the function at hand the direction can switch only once. Indeed, for fixed height the squared modulus in @eighteenmodulus has a simple dependence on the distance to $x$.
+=eighteenvariation [DEFINED] H=\cosh(\pi(x-s)),\qquad a=\cos(\pi y)\ge0 :: The two terms in @eighteenmodulus.
+> |h(b-s)|^2=1-\frac{2a}{H+a} :: Rewrite the quotient.
+> \frac{d}{dH}\left(1-\frac{2a}{H+a}\right)=\frac{2a}{(H+a)^2}\ge0 :: Differentiate at fixed height.
+Thus the log modulus increases with distance from $x$, allowing equality on the horizontal edges. Clipping preserves this order. Recall the total variation from §12.1, the supremum of sums of absolute increments over increasing finite lists of points. Insert the turning point into a list whenever the list crosses it. The triangle inequality says this cannot reduce the sum. On either monotone part the absolute increments telescope to the absolute difference of the endpoint values, at most the distance between the two bounds in @eighteenclip.
+=eighteenquad \operatorname{Var} f_\delta\le2\log(1/\delta) :: At most two monotone parts on the ray.
+> [DEFINED] V_j=\operatorname{Var}_{[a_{j-1},a_j]}f_\delta :: Restrict the variation to cell $j$.
+> |f_\delta(s)-f_\delta(s_j)|\le V_j\qquad(a_{j-1}\le s\le a_j) :: A single increment is bounded by the variation.
+> \left|c\int_{a_{j-1}}^{a_j}\mu(s)f_\delta(s)\,ds-2 f_\delta(s_j)\right|\le2V_j :: Integrate the difference and use the cell mass in @eighteencells.
+> \sum_j2V_j\le2\operatorname{Var}f_\delta :: Concatenate the lists from any finite set of consecutive cells, then increase the set.
+> \sum_j2V_j\le4\log(1/\delta) :: Apply the first line.
+Even though there are infinitely many cells, the summed error in the midpoint rule grows only logarithmically. The remaining error in the integral comes from clipping itself. By @eighteenchord a change requires the horizontal distance to be very small. In that short interval we can control the density by its linear bound.
+=eighteendistance [DEFINED] d=|s-x| :: Horizontal distance from the original zero.
+> \tfrac12\min(d,1)<\delta\quad(f(s)<\log\delta) :: Apply @eighteenchord when clipping changes the value.
+> d<2\delta :: $2\delta<1$ by @eighteenclip.
+> \mu(s)\le\tfrac43(X_0+2\delta) :: Use $s\le |x|+d$ and @eighteentail.
+> 0\le f_\delta(s)-f(s)\le\log(2\delta/d) :: For $0<d<2\delta$ use @eighteenchord and the clipping rule.
+The last bound is integrable even though there is no finite upper bound at $d=0$. The local density and the width of the altered interval will cancel.
+=eighteenclipcost \int_0^{2\delta}\log(2\delta/d)\,dd=2\delta :: Integrate as in @eighteenshort.
+> 0\le c\int_{b_0}^\infty\mu(s)(f_\delta(s)-f(s))\,ds\le\tfrac{16}3c(X_0+2\delta)\delta :: Use @eighteendistance and include both sides of $x$.
+> \le16/3000 :: Replace $2\delta$ by two and insert @eighteenclip.
+This compares the continuous integral with the clipped midpoint sum. The sum converges absolutely because the integral of the nonpositive clipped function is finite by @eighteengreen and the errors in @eighteenquad are summable.
+### The change made by the two displacements
+Return to a single cell. Its two actual zeros sit above and below the midpoint. We compare their combined log modulus with twice the clipped value. Three distances require different estimates. Immediately over a midpoint the shifted zeros themselves could hit the observation point. Elsewhere we can integrate a derivative. Far away the derivative becomes exponentially small.
+=eighteendisplace [DEFINED] s=s_j,\qquad \ell=\ell_j,\qquad d_0=|x-s| :: In this calculation $s$ is a midpoint.
+> [DEFINED] z_\pm=b-s\pm\mathrm i\ell/16 :: Arguments of the two shifted factors.
+> [DEFINED] E_j=\log|h(z_+)|+\log|h(z_-)|-2f_\delta(s) :: Error of replacing the clipped midpoint pair by the actual pair.
+At $c=120$ and $b=s_1$ the unshifted midpoint would give zero. On the real axis the two new arguments are purely imaginary, and the pair contributes a finite amount. This is the effect we want from the displacement.
+=eighteensample |h(\mathrm i\ell_1/16)|=|\tan(\pi\ell_1/32)| :: Use the exponential formulas for tangent and hyperbolic tangent.
+> \log|h(z_+)|+\log|h(z_-)|=2\log|\tan(\pi\ell_1/32)| :: At $b=s_1$ the moduli agree.
+> \simeq-9.886 :: Use the first width in @eighteennumeric before rounding.
+For any midpoint within one unit of $x$, the length of its cell has a useful lower bound. No cell of mass two there can be much shorter than the reciprocal density.
+=eighteenlength s+\ell/2\le X_0+3/2\qquad(d_0\le1) :: $s\le X_0+1$ and $\ell\le1$.
+> 2\le\tfrac43 c(X_0+2)\ell :: Bound the density in @eighteencells by @eighteentail throughout this cell.
+> \ell\ge\frac3{2c(X_0+2)} :: Divide by the density bound.
+> \ell\ge1500\delta :: Substitute @eighteenclip.
+First take $d_0<\ell/4$. The point $x$ lies strictly inside that cell, so there is at most one such midpoint on this ray. Even a displaced factor cannot be arbitrarily large since the argument stays well below the first pole. In the formula for the modulus the cosine may now be negative. Its negative part is at most one half.
+=eighteennear |\operatorname{Im}z_\pm|\le\tfrac12+\tfrac1{16}=\tfrac9{16} :: The observation point is in the closed strip.
+> \cos(\pi\operatorname{Im}z_\pm)>-1/2 :: Use $9/16<2/3$ and the decrease of cosine on $[0,\pi]$.
+> |h(z_\pm)|^2\le\frac{\cosh(\pi d_0)+1/2}{\cosh(\pi d_0)-1/2} :: Use the quotient of @eighteenmodulus, whose algebra also holds here.
+> \le3 :: The hyperbolic cosine is at least one.
+> E_j\le\log3+2\log(1/\delta) :: Apply the lower bound on $f_\delta$ in @eighteenclip.
+For the reverse comparison restrict the observation point to the real axis. Its vertical distance from either displaced zero is then exactly $\ell/16$. At that height the smallest modulus occurs when the horizontal distance is zero.
+=eighteenreverse |h(z_\pm)|\ge\tan(\pi\ell/32)\quad(y=0) :: Use @eighteenvariation at height $\ell/16$ and @eighteensample.
+> \ge\pi\ell/32 :: The derivative of tangent is at least one up to this angle.
+> \ge\delta :: Use @eighteenlength.
+> E_j\ge-2\log(1/\delta) :: The clipped log modulus is nonpositive.
+At an observation point off the real axis a shifted zero can lie directly on that point. In this event only the upper inequality is valid, with log modulus interpreted as minus infinity.
+### Summing the errors away from the midpoint
+Suppose next that $\ell/4\le d_0\le1$. Clipping has no effect on the midpoint. To bound the change when its argument moves vertically, divide the derivative of the factor by the factor itself. The integration path does not meet a zero or a pole because its real part is nonzero.
+=eighteenlogder |h(b-s)|\ge d_0/2 :: Use @eighteenchord for $d_0\le1$.
+> \ge\ell/8 :: The distance is at least $\ell/4$.
+> >\delta :: Use @eighteenlength and $1500/8>1$.
+> \frac{h'(z)}{h(z)}=\frac{\pi}{2\sinh(\pi z/2)\cosh(\pi z/2)} :: Differentiate the hyperbolic tangent and divide.
+> =\frac{\pi}{\sinh(\pi z)} :: Double-angle formula.
+> |\sinh(\pi z)|^2=\sinh^2(\pi\operatorname{Re}z)+\sin^2(\pi\operatorname{Im}z) :: Expand as in @eighteenmodulus.
+> |\sinh(\pi z)|\ge\sinh(\pi d_0)\quad(|\operatorname{Re}z|=d_0) :: Discard the nonnegative second term.
+The logarithmic derivative therefore controls the change at every intermediate height. Write $z=b-s+\mathrm i v$ and take $v$ from zero to either displaced endpoint.
+=eighteenstep \left|\frac{d}{dv}\log|h(z)|\right|=\left|\operatorname{Re}\left(\mathrm i\frac{h'(z)}{h(z)}\right)\right| :: Differentiate a local logarithm along the vertical path.
+> \le\frac{\pi}{\sinh(\pi d_0)} :: Bound the real part by the modulus in @eighteenlogder.
+> |\log|h(z_\pm)|-f(s)|\le\frac{\pi\ell}{16\sinh(\pi d_0)} :: Integrate over length $\ell/16$.
+> |E_j|\le\frac{\pi\ell}{8\sinh(\pi d_0)} :: Add the two bounds with $f_\delta(s)=f(s)$.
+> |E_j|\le\frac{\ell}{8d_0} :: $\sinh r\ge r$ for $r\ge0$ by the derivative bound $\cosh r\ge1$.
+A separate constant error for each cell would accumulate with the charge. The factor $\ell$ lets us sum by comparison with an integral. Write $a$ for an arbitrary position in the cell. Its distance from $x$ might vanish even though the midpoint distance is positive. Adding $\delta$ keeps the comparison integral finite.
+=eighteencellbound |x-a|\le d_0+\ell/2 :: Triangle inequality inside the cell.
+> |x-a|\le3d_0 :: Use $\ell\le4d_0$.
+> \delta+|x-a|\le4d_0 :: $\delta\le\ell/1500\le d_0$ by @eighteenlength.
+> \frac{\ell}{8d_0}\le\frac12\int_{a_{j-1}}^{a_j}\frac{da}{\delta+|x-a|} :: Take reciprocals and integrate across the cell.
+All these cells lie within distance three of $x$ and have disjoint interiors. The integral over their union cannot exceed the integral over that full interval.
+=eighteenmiddle \sum_{\ell_j/4\le|x-s_j|\le1}|E_j|\le\frac12\int_{x-3}^{x+3}\frac{da}{\delta+|x-a|} :: Apply @eighteenstep and @eighteencellbound.
+> =\int_0^3\frac{dr}{\delta+r} :: Fold the two halves around $x$.
+> =\log(1+3/\delta) :: Evaluate at the endpoints.
+> \le\log4+\log(1/\delta) :: $\delta\le1$.
+Finally let $d_0>1$. The unshifted modulus is at least one half by @eighteenchord, so the first pair bound of @eighteenstep still applies without clipping. The exponential in the denominator now supplies a summable tail.
+=eighteenremote \frac1{\sinh(\pi d_0)}=\frac{2e^{-\pi d_0}}{1-e^{-2\pi d_0}} :: Exponential definition.
+> \le4e^{-\pi d_0} :: The subtracted exponential is below one half.
+> |E_j|\le\tfrac\pi2\ell e^{-\pi d_0} :: Use @eighteenstep.
+> |x-a|\le d_0+1/2 :: Every cell has width at most one.
+> e^{-\pi d_0}\le e^{\pi/2}e^{-\pi|x-a|} :: Rearrange and exponentiate.
+> \sum_{|x-s_j|>1}|E_j|\le\tfrac\pi2 e^{\pi/2}\int_{\mathbb R}e^{-\pi|x-a|}\,da :: Integrate over the disjoint cells and enlarge the region.
+> =e^{\pi/2} :: Each half of the integral contributes $1/\pi$.
+### Total logarithmic error
+We can now put the comparisons together. Start on the positive ray. Let $S_+$ be the sum of the log moduli of the two displaced factors $h$ in each cell. Adding and subtracting the clipped midpoint sum and the clipped integral separates the three sources of error.
+=eighteenerrors S_+-c\int\mu f=\sum_j E_j+\left(2\sum_j f_\delta(s_j)-c\int\mu f\right) :: Use @eighteendisplace, with integrals over $[b_0,\infty)$.
+> =\sum_j E_j+\left(2\sum_j f_\delta(s_j)-c\int\mu f_\delta\right)+c\int\mu(f_\delta-f) :: Add and subtract the clipped integral.
+> S_+-c\int\mu f\le C(1+\log(1/\delta)) :: Apply @eighteennear, @eighteenmiddle and @eighteenremote to the sum, @eighteenquad to the parentheses and @eighteenclipcost to the last integral.
+> S_+-c\int\mu f\ge-C(1+\log(1/\delta))\quad(y=0) :: For the near cell use @eighteenreverse. The other bounds are absolute.
+The negative ray uses $-b$ and the same $\delta$. Its two factors are the other half of each $T$ pair by @eighteentanh. Write $S_-$ for their log sum. The two integrals together are exactly the negative of the strip potential times the charge.
+=eighteensum S_++S_-=\log|B(b)| :: Take log moduli of @eighteenproduct using the factorization.
+> c\int_{b_0}^\infty\mu(s)\big(\log|h(b-s)|+\log|h(b+s)|\big)\,ds=-cA(b) :: Equation @eighteengreen.
+> \log(1/\delta)=\log1000+\log[c(2+X_0)] :: Use @eighteenclip.
+!Result|Uniform estimate for the displaced zeros|Under A1803 and A1804, for all sufficiently large $c$ the even analytic product in @eighteenproduct is positive on the real and imaginary axes in the closed strip. The log modulus has a uniform upper bound on that strip and a matching lower bound on the real axis. The constant below is independent of $b,c$.
+=eighteenapprox \log|B(b)|\le-cA(b)+C\log[c(2+X_0)]\quad(|\operatorname{Im}b|\le1/2) :: Add the two upper estimates in @eighteenerrors, absorbing constants since $c(2+X_0)\ge2$.
+> \log|B(b)|\ge-cA(b)-C\log[c(2+X_0)]\quad(b\in\mathbb R) :: Add the two lower estimates on the real axis.
+At an energy above threshold the weight therefore falls like the reciprocal of the proposed exponential count, up to powers of the charge and the observation coordinate. On a bounded interval of that coordinate only a polynomial in charge is lost. The hot estimate in @eighteencoarse is available for high energies. The missing step is a bound on how many states the weighted sum can contain.
+## exercises | Exercises
+### 1. Move the frequency window
+Keep the three independent Ising rings and the frequency scale in @eighteenunits. Count the states in $0\le\nu<10$ Hz. Which of the lines in @eighteenten leave the bin, and which line enters it? Also find the cumulative number through shifted energy zero.
+### 2. An estimate at the light endpoint
+For $c=120$ find the change in the proposed exponent in going from threshold to contact. Compare it with the maximum change for the same distance on the light side using @sevenpotentialshift. Give both changes in natural logarithm units, ignoring the polynomial allowance.
+### 3. Why a pair is used
+For a fixed cell of width $\ell$ compare the pair $T_{s+\mathrm i\ell/16}(b)T_{s-\mathrm i\ell/16}(b)$ with the undisplaced square $T_s(b)^2$ at $b=s$. Which would permit bounding a count by a positive weighted sum at this energy? Show also that the displaced pair has modulus one on the two horizontal edges.
+### 4. A smaller displacement
+Suppose the two displacements in every cell are $\pm\mathrm i\ell/32$ instead. Check whether @eighteenapprox still follows and indicate which estimates need to change.
+## solutions | Worked solutions
+<details><summary>1. Move the frequency window</summary>
+The new bin includes the vacuum. The primary of dimension one is exactly at the excluded endpoint. There are three independent choices of a ring for that primary.
+=eighteenanswerone [0,10)\ {\rm Hz}\ \longmapsto\ [0,1) :: Divide by the frequency scale in @eighteenunits.
+> n_c(0)=10-3+1 :: From @eighteenten remove the states at 10 Hz and add the vacuum.
+> =8 :: These are also the two choices of vacuum or spin on each of three rings.
+> \#\{u\le0\}=\#\{\Delta\le1/8\} :: Use @eighteenunits.
+> =1+3=4 :: Include the three states at the first positive frequency.
+</details>
+<details><summary>2. An estimate at the light endpoint</summary>
+On the upper side of the threshold the increment follows from the value at contact. On the lower side the derivative bound gives an upper estimate on the increment as one approaches the threshold.
+=eighteenanswertwo D_c(t_*)=120(2\pi b_0/3) :: Apply @eighteenintercept at contact.
+> \simeq70.50989 :: Use @eighteenchart with the unrounded contact point.
+> D_c(R^2)\simeq46.64974 :: Use the Appendix to Chapter 18, which evaluates the integral in @eighteensurplus by Gauss quadrature, and multiply by 120.
+> D_c(t_*)-D_c(R^2)\simeq23.86014 :: Use the unrounded difference.
+> [DEFINED] w=t_*-R^2=120 b_0^2/3 :: Distance in dimension by @eighteenchart.
+> D_c(R^2)-D_c(R^2-w)\le2\pi w :: Use @sevenpotentialshift, since $w<10=R^2$.
+> 2\pi w\simeq19.78154 :: Substitute the width.
+The light-side slope bound would underestimate the increase beyond the threshold.
+</details>
+<details><summary>3. Why a pair is used</summary>
+The real midpoint is a zero of the undisplaced factor. By @eighteenpositive the displaced pair gives a strictly positive weight there. Only the latter bounds the number at this energy by the sum of weights divided by the known weight per state.
+=eighteenanswerthree T_s(s)^2=0 :: The numerator vanishes in @eighteenfactor.
+> [DEFINED] z=\cosh(\pi(s+\mathrm i\ell/16)) :: The partner uses $\bar z$.
+> q=\pm\mathrm i\sinh(\pi x)\quad(b=x\pm\mathrm i/2) :: Evaluate @eighteenfactor on the edges.
+> \overline{q-z}=-q-\bar z :: $q$ is purely imaginary.
+> |q-z|=|q+\bar z| :: Take moduli.
+> |q-\bar z|=|q+z| :: Interchange the partners.
+> |T_{s+\mathrm i\ell/16}(b)T_{s-\mathrm i\ell/16}(b)|=1 :: The two numerator moduli cancel the two denominator moduli.
+</details>
+<details><summary>4. A smaller displacement</summary>
+The upper bound on pole proximity improves. The only possible loss is in the lower estimate at a near midpoint. Again take $d_0<\ell/4$ and $y=0$.
+=eighteenanswerfour |h(b-s\pm\mathrm i\ell/32)|\ge\tan(\pi\ell/64) :: Evaluate the minimum as in @eighteenreverse.
+> \ge\pi\ell/64 :: Tangent is at least its argument.
+> \ge(1500\pi/64)\delta :: Equation @eighteenlength.
+> >\delta :: Compare the constants.
+The bounds on the two more distant ranges used only the length of the vertical path and a derivative independent of height. Both path lengths are halved. The clipping and midpoint estimates are unchanged, so @eighteenapprox holds for this product too.
+</details>

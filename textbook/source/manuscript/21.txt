@@ -1,0 +1,458 @@
+# The conditional transition
+Two counters receive copies of the same random label. If there is only one possible label, neither observer learns anything from the other's reading. Give the source 144 equally likely alternatives and a single reading carries nearly five nats of information about the other. Put two more counters on the same source. In both experiments the first and third counters share exactly as much information as the second and fourth. Their difference is zero in either case.
+Place the four observers instead on four successive equal arcs of a circle in the vacuum. A quarter turn exchanges opposite pairs, so again the difference is zero. The quantity to estimate is the information shared by the two observed arcs. The shorter pairing of endpoints in @rtsharp gives zero at this tie. Under the hypotheses of §21.2 the smooth estimate gives about $0.54238\sqrt c$ nats, with an error of order $\log(2+c)$. Here $c$ is the charge on one ray. The estimate requires a bound on the number of states of low energy.
+The source of the positive term is a fluctuation. Even when the spatial log ratio has mean zero, a detector that discards its negative readings can still have a large average. A finite ring in Chapter 15 had a very accurate normal approximation to its mean positive reading. Its entropy residual grew faster than the average itself as copies were added. The estimate of the fourth power in Chapter 20 lets us exclude that growth in the vacuum under the count hypothesis.
+## 21.1 | The finite statement
+A factor of two in the fourth power allows one extra bit in the upper bound on the residual. This dependence holds even at fixed charge, before any count of states enters. The counters in the opening show how much of the information the residual can carry.
+### A reading close to five nats
+Use the pure preparation described just before @fourteenlabels. A measurement of each label gives the same joint frequencies as the copying experiment. The spatial log ratio is identically zero for any number $N$ of alternatives, because the two reference probabilities of every active cell agree. The soft logarithm in @residdef therefore contributes exactly $\log2$ nats.
+=labels21 [DEFINED] N=144 :: Number of matched labels in the pure table of A1401.
+> I(A{:}C)=\log144 :: Use @fourteenlabels.
+> \simeq4.970\ \text{nats} :: Evaluate the natural logarithm.
+> T=144/2 :: Use @fourteenlabelpower with the products of the marginals.
+> =72 :: Divide.
+> E=\log144-\log2 :: Subtract the soft reading in @fourteenlabels.
+> =\log72 :: Logarithm of a quotient.
+> \simeq4.277\ \text{nats} :: Evaluate.
+The support of the preparation occupies only 144 of the $144^2$ label pairs. The lower bound using the actual supports gives $E$ exactly by @fourteenlabelpower. Dropping that support information gives the wider interval in @entropybound.
+=labelroom21 -\log2\le E\le\log72+6\log2 :: Insert @labels21 in @entropybound.
+> \log72+6\log2\simeq8.436\ \text{nats} :: Evaluate the upper end.
+> -\log2\simeq-0.693\ \text{nat} :: Evaluate the lower end.
+Dixon and colleagues sent pairs of photons to two detectors. They scanned the pixels in the two image planes or in the two planes that sort by momentum. A coincidence gives one pixel label on each side. They computed the information in the joint frequencies, with the uncertainty in a count of $n$ taken to be $\sqrt n$ and propagated through the entropies. Their counting error estimate excludes dark counts. The maximum information for momentum was 7.2 bits per photon, with an uncertainty of 0.3 bit per photon. Conversion to nats lets us compare this with the copying experiment. [^1]
+=photon21 [CITED] I_{\rm pix}=(7.2\pm0.3)\ \text{bits per photon} :: Dixon et al., Results, p. 3.[^1]
+> I_{\rm pix}=(7.2\pm0.3)\log2\ \text{nats per photon} :: Change the unit of both the estimate and its uncertainty.
+> \simeq(4.99\pm0.21)\ \text{nats per photon} :: Evaluate and round.
+For the copying experiment the discrepancy from the central value is about a tenth of the quoted uncertainty. Use the natural logarithm of the label count to avoid intermediate rounding.
+=photonerror21 \frac{7.2\log2-\log144}{0.3\log2}=\frac{7.2-\log144/\log2}{0.3} :: Divide numerator and denominator by the positive conversion factor.
+> \simeq0.100 :: Evaluate the discrepancy in units of the reported uncertainty.
+A classical source of perfectly matched labels could reproduce this one number. For example, vary the weights continuously from the uniform law on 147 labels to the uniform law on 148, giving the last label zero initial weight. The entropy is continuous even at zero weight and $147<2^{7.2}<148$. Changing the measurement can change the joint frequencies. The value for one choice of pixels leaves the preparation undetermined. In the vacuum problem the information will compare states on the whole pair of arcs.
+### The data for a scalar calculation
+In the formal calculation the only part of the field theory available to the proof checker is a scalar record. It lists numbers, functions and a measure. The residual estimate uses two functions on strips. The identification of the fourth power with an integral requires a separate input. We can test both inputs on a record with just one level.
+!INPUT|A2103|
+Keep a list of dimensions $\Delta_i$ with distinct labels for repeated levels and a charge $c$. For each $0<x<1$ let $\mu_x$ give the distribution of a real reading $u$. Here $x$ is a parameter. In the field it will be the cross ratio. The soft logarithm and residual use the same sign as in @residdef.
+=residual21 [DEFINED] s(u)=\log(1+e^u) :: Convention of A2103.
+> [DEFINED] u_+=\max\{u,0\} :: Response that discards negative readings.
+> [DEFINED] E(x)=I(x)-\int s(u)\,d\mu_x(u) :: Subtract the soft prediction.
+The scalar record also supplies a fourth power $T(x)$ and two complex functions, an anomaly $a$ and a period $z$. They occur in a four-time torus integral. The arguments of $a$ and $z$ already incorporate the following alternating choice of tilts $r_j$. The four times $t_j$ vary independently. The two minus signs come from the adjoints in @fourtimes. In the integral each weight has mass two to the power minus one quarter, as in @betakernel.
+=integrand21 [DEFINED] r_j=\tfrac18+(-1)^{j+1}\mathrm i t_j,\qquad j=1,2,3,4 :: Times of @fourtimes in the convention of A2103.
+> [DEFINED] k(v)=\frac{|\Gamma(1/8+\mathrm i v)|^2}{2\pi\Gamma(1/4)} :: Kernel of @betakernel.
+> [DEFINED] Z(z)=\sum_i e^{-2\pi z(\Delta_i-c/12)} :: One term per label.
+> [DEFINED] F(x,\mathbf t)=e^{2c a(x,\mathbf t)}Z(z(x,\mathbf t)) :: Anomaly convention of A2103.
+> [DEFINED] \mathcal T(x)=\int_{\mathbb R^4} F(x,\mathbf t)\prod_{j=1}^4 k(t_j)\,d^4t :: Product of four real integration measures with their weights.
+The integrand in @integrand21 can be complex. Agreement of its integral with a positive real number places a condition on both parts. Consider one label exactly at the threshold, so that its shifted energy is zero. Give it constant period one and zero anomaly. The kernel is continuous and nonnegative by @betakernel. Each time axis with Lebesgue measure is a countable union of bounded intervals, so the product rule for nonnegative integrands applies.
+=record21 Z(1)=e^{-2\pi\cdot0} :: One shifted energy, equal to zero.
+> =1 :: Exponential at zero.
+> F(x,\mathbf t)=1 :: Zero anomaly in @integrand21.
+> \mathcal T(x)=\prod_{j=1}^4\int_{\mathbb R} k(t_j)\,dt_j :: Tonelli A906 as in @fubini on the four time axes.
+> =\left(\int_{\mathbb R} k(v)\,dv\right)^4 :: All four weights have the same integral.
+> =(2^{-1/4})^4 :: Finite mass in @betakernel.
+> =1/2 :: Multiply exponents.
+Take $\mu_x$ concentrated at zero and $I(x)=0$. This gives the soft reading and residual of the certain preparation in Chapter 14. We can exhibit the two functions needed by the scalar calculation without using any field operators.
+=recordstrip21 E=0-\log2 :: Evaluate @residual21 on the point mass.
+> [DEFINED] T=1/2,\qquad h=0 :: Choose the value in @record21 and zero extra slope.
+> [DEFINED] f(w)=e^{-w\log2},\qquad g(w)=e^{w\log2} :: Entire functions of the strip coordinate.
+> |f(w)|=2^{-\operatorname{Re}w},\qquad |g(w)|=2^{\operatorname{Re}w} :: Take the modulus.
+> |f(1/4+\mathrm i v)|=2^{-1/4} :: Use the first width.
+> \le 2\sqrt2\,T^{1/4} :: Substitute the chosen fourth power.
+> |g(1/2+\mathrm i v)|=\sqrt2 :: Use the second width.
+Both functions equal one at zero, have modulus one on the imaginary axis and are bounded on their closed strips. A small positive displacement from zero along the real axis goes into either strip. The inward slope is the derivative of the real part in this direction.
+=recordslopes21 \left.\frac{d}{dt}\operatorname{Re}f(t)\right|_{0+}=-\log2 :: Differentiate the first real exponential.
+> =E+h :: Use @recordstrip21.
+> \left.\frac{d}{dt}\operatorname{Re}g(t)\right|_{0+}=\log2 :: Differentiate the second.
+> =-E :: Change the sign of the residual.
+The certain preparation has zero information. Its residual cancels the whole soft contribution of one bit. For a general scalar record the second inward slope limits the size of this downward correction.
+### The inward slopes bound the residual
+!INPUT|A2104|
+Here are the quantitative conditions for the general argument. Use A2104 at each $x$ and suppress $x$ until the end. Write $d(H)$ for the right derivative of $t\mapsto\operatorname{Re}H(t)$ at zero. For each row the function is bounded and continuous on the closed strip $0\le\operatorname{Re}w\le b$, holomorphic inside, one at zero and bounded by one in modulus on the imaginary edge. The column $B$ bounds the modulus at the opposite edge for all imaginary parts. The first strip has width one quarter. Its slope includes a nonnegative addition $h$ to the residual. The other strip has width one half and its slope is the negative of the residual.
+=strips21 [ASSUMED] T>0,\qquad h\ge0 :: A2104.
+> [ASSUMED] \begin{array}{c|ccc} H& b&B&d(H)\\ \hline f&1/4&2\sqrt2\,T^{1/4}&E+h\\ g&1/2&\sqrt2&-E\end{array} :: Strip inputs of A2104.
+> [ASSUMED] \mathcal T=T\quad\text{in }\mathbb C :: Separate integral input of A2104, with convergence as stated there.
+!Result|The scalar residual at finite charge|For A2103 and A2104 the integral is positive real and the information lies between the two values obtained by adding the residual bounds in @finite21 to the mean soft logarithm. There is no hypothesis on the light count.
+Use the comparison in @slopeedge from the point where the inward expansion is available. That comparison uses the three-lines inequality @threelines. All its function and edge bounds are in @strips21 and the paragraph before it, with $B>0$ even if $T$ is very small. Here the required expansion of the real part is the definition of the given derivative. No derivative along the imaginary axis is required.
+=stripuse21 \operatorname{Re}H(t)=1+t\,d(H)+o(t)\quad(t\downarrow0) :: Right derivative and value one, A2104.
+> d(H)\le b^{-1}\log B :: Real-part comparison and inward limit of @slopeedge.
+> E+h\le4\log(2\sqrt2\,T^{1/4}) :: First row of @strips21.
+> =4\log(2^{3/2}T^{1/4}) :: Add the exponents of two.
+> =4\left(\log(2^{3/2})+\log(T^{1/4})\right) :: Product rule for positive factors.
+> =4\left(\tfrac32\log2+\tfrac14\log T\right) :: Power rule.
+> =6\log2+\log T :: Distribute the four.
+> -E\le2\log\sqrt2 :: Second row of @strips21.
+> =\log2 :: Power rule.
+The unknown $h$ can only improve the upper bound. The sign in the second row produces a lower bound because its slope is the negative of the residual.
+=finite21 I(x)=\int s\,d\mu_x+E(x) :: Add the integral in @residual21, finite by A2104.
+> \mathcal T(x)=T(x) :: Retain the equality in @strips21.
+> \operatorname{Re}\mathcal T(x)=T(x)>0 :: Real positive value in A2104.
+> -\log2\le E(x) :: Negate the last inequality in @stripuse21.
+> E(x)\le6\log2+\log T(x) :: Drop nonnegative $h$ on the left in @stripuse21.
+> =6\log2+\log(\operatorname{Re}\mathcal T(x)) :: Replace the positive argument.
+!LEDGER|R147|The archived formal result <code>RT.Boundary.exact_of_strips</code> is @finite21 for every interior $x$, conditional on the scalar inputs. It supplies neither a vacuum realization of the data nor a construction of the torus.
+The lower endpoint is attained in @recordstrip21. At the other end a doubling of $T$ raises the bound by $\log 2$ nats through the logarithm of a product. We can use that same bound in reverse to detect a large fourth power.
+### A ring in which the fourth power grows too quickly
+Use $n$ independent copies of the 160-site ring of A1502 in @fifteenringinformation. Denote the fourth power and residual of the full preparation by $T_n$ and $E_n$. For 64 rings the positive readings gave about $4.32$ nats by @fifteenringcompare, against information of about $14.78$ nats. The residual estimate @fifteenringerror allows for the difference between the soft and the positive readings. Its numerical endpoints depend on a quadrature. The conclusion about growth below uses no numerical integration. Write $I_{160}$ for the information on one ring and fix a positive rate $\epsilon$ strictly less than this information.
+=copy21 E_n\le\log T_n+6\log2 :: Finite preparation A1401 in @entropybound.
+> \log T_n\ge E_n-6\log2 :: Subtract the constant.
+> \frac{\log T_n}n\ge\frac{E_n}n-\frac{6\log2}n :: Divide by the positive copy count.
+> \liminf_{n\to\infty}\frac{\log T_n}n\ge I_{160} :: Use @fifteenringgrowth and the vanishing constant per copy.
+> I_{160}>0 :: Nonzero cross correlation by @fifteenring and @fifteencrossring and the equality test @coincide.
+> I_{160}\simeq0.23095\ \text{nat} :: Single-ring value in @fifteenringinformation.
+> \frac{\log T_n}n>\epsilon\quad(n\ge n_0) :: Definition of the lower limit and $0<\epsilon<I_{160}$.
+> \log T_n>n\epsilon :: Multiply by the positive number of copies.
+> T_n>e^{n\epsilon} :: Exponential is increasing.
+An accurate normal approximation to positive readings can therefore coexist with exponential growth of a fourth power. Excluding that growth in a vacuum theory will require information about its energy levels.
+### What was tried and failed
+The first formulation of the formal target, called TOP, included the following two inequalities in its starting data. They already bound the entropy error on both sides.
+=old21 [ASSUMED] -\log2\le E\le\log T+6\log2 :: Premise of the superseded formulation only.
+> E\le\log(\operatorname{Re}\mathcal T)+6\log2 :: Substitute the other premise $\mathcal T=T>0$.
+!LEDGER|R146|The first failed step was to count @old21 as an independent proof. Both inequalities were premises. The equality for the information follows by definition, and replacing the fourth power by the integral uses a supplied equality.
+In the revised statement @strips21 replaces the two inequalities by bounds on functions. Exercise 1 shows why a construction of the functions based on knowing the residual bounds would be circular too. For the field, §14.1 constructs the functions directly from the states. Section 14.2 calculates the slopes, using the passage to the inward limit at @arccontrol.
+## 21.2 | The large-charge statement
+In the field problem we can rule out the growth seen in @copy21 by counting energy levels. The assumed count stops at a specified low energy even though the fourth power involves the entire spectrum. The resulting bound will hold for all placements of the marks, including placements that change as the charge increases.
+### The two observed arcs
+!INPUT|A2101|
+Take a circle at fixed time in the vacuum theory of A1601 and A1701. The net has positive energy, a unique invariant vacuum ray and local algebras with scalar center. Operations commute at spacelike separation. The vacuum is cyclic for the global algebra and for each nonempty interval. We keep inner continuity, the split property and finite information at positive separation. We take the join of the algebras on the first and third arcs, in cyclic order $A,B,C,D_{\rm arc}$.
+=arcs21 [DEFINED] \mathcal M=\mathcal A(A)\vee\mathcal A(C) :: All operations generated by the observed pair.
+> [ASSUMED] \mathcal M'=\mathcal A(B)\vee\mathcal A(D_{\rm arc}) :: Two-interval duality A1107 in A2101.
+> [DEFINED] x=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}} :: Chord lengths between the four successive marks, @oddsfield.
+> 0<x<1 :: Both complementary ratios in @oddsfield have positive chord products.
+> [DEFINED] I(x)=S_{\rm rel}(\omega_{AC}\Vert\omega_A\otimes\omega_C) :: A2101, with the normal product of the actual marginal states.
+The input states agree on all operations confined to either arc alone. Joint observations can distinguish them. Indeed, a product vacuum law would make every centered operation on $C$ applied to the vacuum orthogonal to the whole orbit of the vacuum under the operations on $A$. That orbit is dense, so all those centered vectors would vanish. Cyclicity on $C$ would then make the space one-dimensional. But the level-two vector in @vacmode has squared norm $c/2>0$ and is orthogonal to the vacuum. The vacuum state and the product of its marginals are normal states on the separably represented join by A2101. This definition uses Araki relative entropy @araki to compare the states directly without assigning separate finite values to the entropies of the two continuum regions. A fixed choice of pixel measurements as in @photon21 gives only a distribution for those particular measurements.
+Writing $I(x)$ asserts that no other position coordinate is needed. Indeed in @threepoints the first, second and fourth marks can be moved to $0,1,\infty$. The remaining coordinate is $1/x$ by @fiveoneline. Two placements at the same $x$ are therefore related by a Möbius motion. Its unitary fixes the vacuum and carries each marginal to the corresponding new one. On products it thus carries the independent state to the new independent state. Normality and generation by products extend that identity to the whole join.
+Let $\alpha$ denote this isomorphism and $\rho,P$ the joint state and product reference. Use primes for the transported data. In the variational formula @optrials at shift $t>0$ each trial uses just one linear and two quadratic readings. They all agree in the two frames.
+=frame21 \rho'(\alpha(a))=\rho(a) :: Transport of the vacuum, A2101.
+> \rho'(\alpha(a)^*\alpha(a))=\rho'(\alpha(a^*a)) :: Preservation of products and adjoints.
+> =\rho(a^*a) :: Same transport.
+> P'(\alpha(a)\alpha(a)^*)=P'(\alpha(aa^*)) :: Preservation of products and adjoints.
+> =P(aa^*) :: Transport of the product reference.
+> R'(t)=R(t) :: Equal suprema in @optrials since the trials correspond bijectively.
+> I'=I :: Integrate the same resolvent averages by @tdintegrated.
+Here $R(t)$ denotes the resolvent average for the pair $\rho,P$, and $I'$ is the mutual information at the new marks. For the two gaps, shift the cyclic order by one mark and take the product reference on the second and fourth arcs. Each trial in @frame21 gives the same three readings in the two frames for this pair. The chord ratio of the gaps is $1-x$ by @oddsfield, so their information is $I(1-x)$.
+The motion and reflection for one interval follow from @intervalmotion10d. The equality of algebras in @arcs21 is an extra requirement. It ensures that the complementary product specifies a reference on the entire commutant. Smooth coordinate changes act by projective unitaries. A local change has its implementing unitary in the supporting algebra, and on an interior subarc the action depends only on the restriction of the change there. The Virasoro generators implement the infinitesimal changes. The two stresses commute, the second spatial coordinate is reflected and a full spatial turn acts trivially. The thermal trace counts all states at each dimension.
+=thermal21 [ASSUMED] c_{\rm L}=c_{\rm R}=c>0 :: A2101, with the charge on a single ray denoted by $c$.
+> [ASSUMED] e^{2\pi\mathrm i(L_0-\bar L_0)}=\mathbf1 :: Spatial turn in A2101.
+> [DEFINED] L=L_0+\bar L_0 :: Generator whose discrete levels are the $\Delta_i$ of A1801.
+> [ASSUMED] Z(y)=\operatorname{Tr}e^{-2\pi y(L-c/12)}<\infty\quad(y>0) :: A1801, including multiplicities.
+> [ASSUMED] Z(y)=Z(1/y)\quad(y>0) :: Thermal inversion in A1801.
+These assumptions on one theory put us in the field case of A1402 for the entropy and A1501 for the stress. The two product references determine the spatial log ratio $D$ of @fourteenvars. Write $\mu_x$ for its spectral law in the vacuum. Its mean $m$ measures the difference between the informations of the observed pair and its complement. Its standard deviation $\sigma$ sets the scale for the smoothing of the corner.
+=profile21 m=I(x)-I(1-x) :: Mean in @calibrated with @frame21.
+> =\frac c3\log\frac{x}{1-x} :: Vacuum value in @calibrated.
+> \sigma^2=-\frac{2c}{3}\left(\frac{\log x}{1-x}+\frac{\log(1-x)}x\right) :: Variance in @variance.
+> \sigma^2>0 :: Both logarithms are negative and the prefactor is negative.
+> [DEFINED] \sigma=\sqrt{\sigma^2} :: Positive standard deviation.
+> [DEFINED] y_* = m/\sigma :: Standardized mean, dimensionless.
+> [DEFINED] G(c,x)=\sigma\phi(y_*)+m\Phi(y_*) :: Normal positive part in @gausspositive, with density and cumulative probability from @normalfunctions.
+Here $m$ is signed. A negative value means that the two gaps share more information than the two observed arcs. The Gaussian profile $G$ averages the positive part after a normal fluctuation of width $\sigma$ has been added to this signed number. Its use as an estimate of the soft reading at one fixed theory follows already from @beforesewing.
+=single21 I(x)=G(c,x)+E(x)+O(1) :: Last line of @beforesewing under A1402 and A1501.
+> E(x)=I(x)-\int s(u)\,d\mu_x(u) :: Vacuum residual @residdef in the notation of @residual21.
+The bounded term is uniform in $x$ and $c$. All possible growth in the error is now confined to $E$.
+Evaluate @profile21 at charge 100 and cross ratio 0.4. The mean is about one standard deviation below zero. A small positive tail survives.
+=example21 m=(100/3)\log(2/3) :: Use @profile21 at the chosen ratio.
+> \simeq-13.516\ \text{nats} :: Evaluate.
+> \sigma^2=-\frac{200}{3}\left(\frac{\log0.4}{0.6}+\frac{\log0.6}{0.4}\right) :: Use both positive denominators.
+> \sigma\simeq13.673\ \text{nats} :: Evaluate the positive square root.
+> y_*\simeq-0.98849 :: Divide before rounding.
+> \phi(y_*)\simeq0.24476,\qquad\Phi(y_*)\simeq0.16146 :: Density and probability in @normalfunctions.
+> G(100,0.4)\simeq1.164\ \text{nats} :: Combine the two terms of @profile21 before rounding.
+Even a polynomial bound on $T$ can leave considerable uncertainty at a given charge. For illustration take a trial bound with coefficient one and exponent two on the sum of the charge and one.
+=trial21 [ASSUMED] T\le(1+100)^2 :: Trial bound for this example alone.
+> E\le\log(101^2)+6\log2 :: Apply the upper bound in @entropybound.
+> =2\log101+6\log2 :: Power rule.
+> \simeq13.389\ \text{nats} :: Evaluate.
+The allowed positive error already exceeds the predicted reading. The usefulness of polynomial control is in its growth rate. Neither its exponent nor its coefficient can be read off from this trial.
+### The same constants for every placement
+!INPUT|A2102|
+Choose the constants $K_0,d$ of A1802 once. The count of states includes the vacuum, every independent descendant and every state in a degenerate level. The exponent $\mathcal L_c(t)$ is the one used in @eighteenlight. At dimension zero the integral vanishes. At the last light dimension its lower limit has moved all the way to zero.
+=count21 [DEFINED] \alpha(t)=\sqrt{1-12t/c}\quad(0\le t\le c/12) :: Nonnegative branch from @lightcount.
+> [DEFINED] \mathcal L_c(t)=\frac{2c}{3}\int_{\alpha(t)}^1\operatorname{asinh}\!\left(\sin\frac{\pi s}2\right)\,ds :: Same exponent as in @lightcount.
+> [ASSUMED] \#\{i:\Delta_i\le t\}\le K_0(1+c)^d e^{\mathcal L_c(t)} :: A2102 for every $t$ in this closed interval.
+At charge 84 compare dimension seven with a level one tenth of an oscillator spacing higher. The count includes every independent state at the first level. The second gets a different test.
+=levelshift21 c/12=84/12=7 :: Upper endpoint of @count21.
+> 7.1-c/12=0.1 :: Subtract the threshold from the second dimension.
+> 0<0.1<1 :: Open range for the injection in §18.1.
+> 7.1+1=8.1 :: Dimension of each raised state by @sevenraise, with injectivity by @eighteenshift.
+The second level lies above the light count. Inversion and the injection enter the proof of @nineteenbins for every nonnegative real lower end of a unit bin. In particular the bound for a bin starting at $7.1$ follows whenever the required charge threshold is met.
+!Theorem|Mutual information of two intervals|Assume A2101 and A2102. With the charge large enough, a single constant bounds the error in @transition21 for every allowed theory and every $0<x<1$. The same constants $K_0,d$ must work for the entire comparison. No family of unbounded charge meeting all these conditions has been verified here.
+The field proof uses the finite inequalities in @entropybound. Near the round configuration @sixteenrowlimit gives a nonzero vacuum denominator. The realignment in @sixteenrowcompare then identifies the normalized row in @sixteenrow. The continuation in @seventeenextend and the treatment of zeros in @seventeenatzeros give both families of traces in @seventeencovers for independent tilts with real parts between zero and a quarter. The four integration lines in @fourtimes all have real part one eighth, so the one-cell integral in @twentyintegral lies in this domain. Chapter 20 bounds it using the two directions of repetition. The scalar factor $\beta$ there is used directly. The integrand of @integrand21 uses a prescribed exponential. A direct estimate of the modulus of the field scalar also covers its zeros.
+=power21 T>0 :: Nonvanishing of the averaged leg immediately after @fourtrace.
+> T\le\mathcal P(c) :: Use @twentycontour under @thermal21 and @count21 for all sufficiently large $c$.
+> [DEFINED] \mathcal P(c)=\sum_{j=0}^q a_j c^j :: Fixed polynomial upper bound from @twentycontour.
+> c^j\le(1+c)^q\quad(0\le j\le q) :: Nonnegative $c$, and $1+c\ge1$.
+> \mathcal P(c)\le\sum_{j=0}^q |a_j|(1+c)^q :: Termwise bound.
+> [DEFINED] D_0=\max\!\left(1,\sum_{j=0}^q |a_j|\right) :: Permit any signs of the coefficients.
+> T\le D_0(1+c)^q :: Factor the common power and use the coefficient bound.
+Both $D_0$ and $q$ are independent of $x$ and of the particular theory under the common count. We take the logarithm only after the four integrations, when positivity is available.
+=logpower21 \log T\le \log\!\left(D_0(1+c)^q\right) :: Increasing logarithm on the positive axis.
+> =\log D_0+\log\!\left((1+c)^q\right) :: Positive factors.
+> =\log D_0+q\log(1+c) :: Power rule.
+Only one part of the final error depends on the spectral estimate. The other parts are bounded in @beforesewing. Write $L_*$ for its common bound on the absolute error of the normal approximation to the positive reading. The vacuum law has finite first absolute moment by @profile21 and Cauchy–Schwarz. Thus $u_+$ and $s(u)$ are integrable by @softcompare.
+=losses21 [DEFINED] \delta=\int u_+\,d\mu_x-G(c,x) :: Error in the positive reading.
+> |\delta|\le L_* :: Uniform comparison in @beforesewing.
+> [DEFINED] b=\int(s(u)-u_+)\,d\mu_x :: Cost of changing the response.
+> 0\le b\le\log2 :: Integrate @softcompare against a probability measure.
+> I-G=\int s\,d\mu_x+E-G :: Use @entropybound with the spectral law.
+> =\int u_+\,d\mu_x+b+E-G :: Linearity and the definition of $b$.
+> =\delta+b+E :: Collect the first error.
+For the lower end we may discard $b$. At the upper end we must keep the full cost of one bit.
+=bracket21 I-G\ge -L_*+b+E :: Lower bound for $\delta$ from @losses21.
+> \ge-L_*+E :: Nonnegative $b$.
+> \ge-L_*-\log2 :: Lower residual bound in @entropybound.
+> I-G\le L_*+b+E :: Upper bound for $\delta$ from @losses21.
+> \le L_*+\log2+E :: Upper bound for $b$.
+> \le L_*+\log2+6\log2+\log T :: Upper residual bound in @entropybound.
+> =L_*+7\log2+\log T :: Add the two multiples of the same logarithm.
+> \le L_*+7\log2+\log D_0+q\log(1+c) :: Use @logpower21.
+The final upper end is at least the magnitude of the lower end since $D_0\ge1$ and $q\ge0$. We can absorb all constant errors in a multiple of the same logarithm, which stays positive even at zero charge.
+=constant21 [DEFINED] H=L_*+7\log2+\log D_0 :: Nonnegative constant in @bracket21.
+> |I-G|\le H+q\log(1+c) :: Both sides of @bracket21.
+> \le H+q\log(2+c) :: Increase the argument with $q\ge0$.
+> \le\frac{H}{\log2}\log(2+c)+q\log(2+c) :: Use $\log(2+c)\ge\log2>0$.
+> [DEFINED] C=H/\log2+q :: One coefficient independent of $x$.
+The three sources of error thus allow a common estimate in nats. The estimate applies as soon as the charge reaches the threshold in the fourth-power bound.
+=transition21 |I(x)-G(c,x)|\le C\log(2+c) :: Factor the bound in @constant21.
+> I(x)=G(c,x)+O(\log(2+c))\quad(0<x<1) :: Uniform absolute error for sufficiently large $c$.
+!LEDGER|R003|Under A2101 and A2102 the two-interval transition obeys @transition21. The polynomial bound on $T$ is a consequence. The only growth bound assumed on the number of states is the one in @count21.
+The uniform absolute error is in nats of relative entropy. It compares the joint vacuum state on the observed pair with independent preparations having the same marginal states. A single choice of detectors such as the pixels of @photon21 can miss correlations accessible to other observations. At charge 100 and ratio $0.4$ the prediction in @example21 rounds to $1.164$ nats. A separate numerical integration of the positive part against the normal density in the Appendix to Chapter 21 agrees with the unrounded prediction to within $10^{-11}$ nat. That checks the evaluation of the profile. The theorem would bound the information error by $C\log102$ nats if the hypotheses and the charge threshold were met there. As @trial21 illustrates, this can be too large to resolve the signal.
+### What was tried and failed
+Replacing the observed pair by three or more intervals changes the sewing problem. The four marks enter the construction of the periodic rows. In particular the trace of the marked torus in @seventeencovers uses a single period parameter and its reciprocal for the two directions. Applying the same trace estimate on a different surface would require identifying its amplitude and bounding it there first.
+!LEDGER|R009|The first failed step is to use the two-interval torus estimate for an arbitrary number of intervals. The proof supplies no corresponding higher-surface bound. The uniform range in @transition21 is the range of one cross ratio for two intervals.
+## 21.3 | The corner and the window
+At fixed placement away from equality the mean grows in proportion to $c$, while the spread grows only as $\sqrt c$. Moving the marks as the charge increases can keep these two scales comparable. We keep A2101 and A2102 whenever comparing $I$ with $G$ at large charge.
+### Fixed openings
+At cross ratio one quarter the mean is negative. Increasing the charge from 100 to 400 multiplies the magnitude of the mean by four and the spread by two. Thus the positive tail begins farther out in standard deviations. The table gives the smooth prediction in nats. The last column gives only the factor that multiplies the unknown error constant.
+=fixedexample21 \begin{array}{r|rrr} c& m/\sigma&G(c,1/4)&\log(2+c)\\ \hline 100&-2.590&0.02138&4.625\\400&-5.180&5.68\times10^{-7}&5.996\end{array} :: Evaluate @profile21 and the factor in @transition21.
+Even a small constant in front of the logarithm could leave a large relative uncertainty. Dividing by $c$ gives a more stable comparison with the sharp prescription @rtsharp. We first bound the logarithm on a scale smaller than $c$ so that the same estimate can be used at the tie.
+=logscale21 \log v=\int_1^v t^{-1}\,dt\quad(v\ge1) :: Fundamental theorem of calculus.
+> \le\int_1^v t^{-3/4}\,dt :: Increase the integrand for $t\ge1$.
+> =4(v^{1/4}-1) :: Integrate the power.
+> \log(2+c)\le4((2+c)^{1/4}-1) :: Set $v=2+c$.
+> \log(2+c)\le4(2+c)^{1/4} :: Drop the negative contribution $-4$ on the right.
+> \le4(3c)^{1/4}\quad(c\ge1) :: Use $2\le2c$.
+> 0\le\frac{\log(2+c)}{\sqrt c}\le4\cdot3^{1/4}c^{-1/4} :: Divide by the positive root.
+> \frac{\log(2+c)}{\sqrt c}\longrightarrow0 :: Squeeze.
+> \frac{\log(2+c)}{c}=\frac1{\sqrt c}\frac{\log(2+c)}{\sqrt c} :: Split the denominator.
+> \longrightarrow0 :: Both factors tend to zero.
+Now fix any interior $x$. The standard deviation divided by the square root of the charge, denoted by $s_x$, no longer depends on $c$ by @profile21. On either side of the exchange the bound in @fifteenexchange puts the normal prediction within half a standard deviation of the sharp one.
+=fixed21 0\le G(c,x)-m_+\le\sigma/2 :: Use @fifteenexchange at the mean and spread in @profile21.
+> \left|\frac{I(x)}c-\frac{m_+}c\right|\le\frac{|I(x)-G(c,x)|}c+\frac{|G(c,x)-m_+|}c :: Triangle inequality with positive denominator.
+> \le \frac{C\log(2+c)}c+\frac{\sigma}{2c} :: Use @transition21 and the first line.
+> =\frac{C\log(2+c)}c+\frac{s_x}{2\sqrt c} :: Substitute $\sigma=s_x\sqrt c$.
+> \longrightarrow0 :: Apply @logscale21 and keep $s_x$ fixed.
+!Result|The leading information per unit charge|At fixed $x$, under A2101 and A2102, the difference per unit charge between the information and the sharp prescription tends to zero. Both endpoint pairings in that prescription must use the same endpoint subtractions.
+=leading21 \frac{m_+}{c}=\frac13\left(\log\frac{x}{1-x}\right)_+ :: Pull positive $c/3$ through the positive part in @profile21.
+> =\frac{I_{\rm RT}}c :: Compare with @rtsharp.
+> \frac{I(x)}c\longrightarrow\frac13\left(\log\frac{x}{1-x}\right)_+ :: Use @fixed21.
+Below a half the sharp expression vanishes. A comparison at the scale of $c$ then gives no first nonzero term. Above a half it gives the coefficient of the term linear in $c$. At the exchange point, where the two pairings give equal lengths after subtraction, we can do better than the zero coefficient.
+### The common value at the tie
+By @calibrated the complementary informations have zero difference at $x=1/2$. Substituting the same arbitrary number for both would preserve that identity. The finite source in @labels21 illustrates this freedom. Even the spread of the reading leaves room for different positive averages. Take charge 84 as an argument of the field formula. Feed a detector either a normal reading or one of just two readings with equal probability.
+=twopoint21 [DEFINED] \sigma_{84}=\sqrt{8\cdot84\log2/3} :: Standard deviation at equal spacing in @fifteenheight.
+> \sigma_{84}\simeq12.461\ \text{nats} :: Positive root.
+> [DEFINED] \Pr(U=\sigma_{84})=\Pr(U=-\sigma_{84})=1/2 :: Symmetric test law.
+> \mathbb E U=(\sigma_{84}-\sigma_{84})/2=0 :: Equal weights.
+> \mathbb E U^2=\sigma_{84}^2 :: Every reading has this square.
+> \mathbb E U_+=\tfrac12\sigma_{84}+\tfrac12\cdot0 :: Test reading $U$ equally likely to be $\pm\sigma_{84}$.
+> \simeq6.230\ \text{nats} :: Evaluate.
+> G(84,1/2)=\sigma_{84}/\sqrt{2\pi} :: Normal prediction in @fifteenexchange.
+> \simeq4.971\ \text{nats} :: Evaluate.
+> \mathbb E U_+-G(84,1/2)\simeq1.26\ \text{nats} :: Subtract the unrounded means.
+The first two moments agree exactly. The positive averages differ by more than a nat. Scaling both laws by a further positive factor scales the difference by the same amount. This is why the estimate in @beforesewing needs information about the vacuum beyond its mean and variance.
+An independent check on the normal prediction uses a detector with discrete thresholds. Let $Z$ be standard normal. Set the spacing $\eta$ to one thousandth of a standard deviation and put the last of the 6,000 thresholds at six standard deviations. The detector counts how many positive thresholds a reading has reached. At negative readings both the exact response and the count vanish. Up to the last threshold rounding down costs less than one step. Above it the count stays fixed.
+=stair21 [DEFINED] R(z)=\eta\sum_{j=1}^{6000}\mathbf1_{\{z\ge j\eta\}} :: Each reached threshold contributes one step.
+> R(z)=\eta\lfloor z_+/\eta\rfloor\quad(z\le6) :: Count positive multiples at most $z_+$.
+> R(z)=6\quad(z>6) :: All thresholds reached.
+> 0\le z_+-R(z)\le\eta\mathbf1_{\{z>0\}}+z\mathbf1_{\{z>6\}} :: Bound the last excess by the whole reading.
+Positive readings occur half the time. For the small remaining tail the identity for the first moment of the normal density in @fifteentailnoise applies with threshold six.
+=stairmean21 \mathbb E R(Z)=\eta\sum_{j=1}^{6000}\Pr(Z\ge j\eta) :: Average the finite sum of indicators.
+> =\eta\sum_{j=1}^{6000}(1-\Phi(j\eta)) :: No probability mass at a threshold.
+> 0\le\mathbb E Z_+-\mathbb E R(Z)\le\eta/2+\int_6^\infty z\phi(z)\,dz :: Average @stair21.
+> =\eta/2+\phi(6) :: Integrate as in @fifteentailnoise.
+> 0\le G(84,1/2)-\sigma_{84}\mathbb E R(Z)\le\sigma_{84}(\eta/2+\phi(6)) :: Scale by the positive spread in @twopoint21.
+> \sigma_{84}\mathbb E R(Z)\simeq4.96792\ \text{nats} :: Evaluate the finite sum with normal tail probabilities.
+> \sigma_{84}\big(\eta/2+\phi(6)\big)<0.00624\ \text{nat} :: Convert the upper error bound to the same units.
+The discrete detector thus reproduces the normal prediction in @twopoint21 within its resolution. This numerical test, repeated in the Appendix to Chapter 21, concerns the evaluation of $G$. The uncertainty in replacing the vacuum information by $G$ comes separately from @transition21.
+!Result|The tie at equal spacing|With the assumptions of @transition21, the leading information at the exchange point grows as $\sqrt c$. The sharp curve still vanishes there.
+=tie21 m=0 :: Insert $x=1/2$ in @profile21.
+> \sigma^2=8c\log2/3 :: Equal spacing, @fifteenheight.
+> G(c,1/2)=c\sqrt{4\log2/(3\pi c)} :: Multiply the per-charge height in @fifteenheight by $c$.
+> =\sqrt{4c\log2/(3\pi)} :: Move positive $c$ under the root and cancel one power.
+> I(1/2)=\sqrt{4c\log2/(3\pi)}+O(\log(2+c)) :: Apply @transition21.
+> \frac{I(1/2)}{\sqrt c}=\sqrt{\frac{4\log2}{3\pi}}+O\!\left(\frac{\log(2+c)}{\sqrt c}\right) :: Divide by the positive root.
+> \frac{I(1/2)}{\sqrt c}\longrightarrow\sqrt{\frac{4\log2}{3\pi}} :: Error tends to zero by @logscale21.
+> \sqrt{\frac{4\log2}{3\pi}}\simeq0.54238 :: Coefficient in nats.
+The error grows more slowly than the positive prediction. At this one setting replacing the smooth estimate $G$ by $m_+$ would remove the entire leading term of the information. The uniform logarithmic estimate would fail.
+### Moving the marks as the charge grows
+We can keep the mean about one spread below zero by moving the marks toward the tie as $c$ grows. The first row of Figure 21.1 is @example21. The other rows halve the displacement from a half whenever the charge quadruples. Although the cross ratios become much closer to a half, their standardized means are almost unchanged.
+%window21
+The transition window consists of placements with $|m|/\sigma\le M$ for some fixed finite $M\ge0$. Near either endpoint both the spread and the magnitude of the mean grow. To exclude a second window there, compare the variance with the magnitude of the mean using @tailscale and its reflection from §15.3. First take $0<x\le1/4$ or $3/4\le x<1$.
+=outer21 [DEFINED] R_*=\tfrac43(1+1/\log4) :: Constant in @tailscale.
+> \left|\log\frac{x}{1-x}\right|\ge\log3 :: Odds at most $1/3$ or at least three.
+> |m|\ge c\log3/3>0 :: Multiply by $c/3$ in @profile21.
+> \sigma^2/(4|m|)\le R_* :: Use @tailscale or exchange the complementary ratios.
+> \sigma^2\le4R_*|m| :: The mean is nonzero in either outer quarter.
+> \frac{m^2}{\sigma^2}\ge\frac{m^2}{4R_*|m|} :: Divide by the larger positive denominator on the right.
+> =\frac{|m|}{4R_*} :: Cancel the nonzero mean magnitude.
+> \ge\frac{c\log3}{12R_*} :: Substitute the lower bound on $|m|$.
+> \frac{c\log3}{12R_*}\le M^2 :: Necessary for membership in the window.
+> c\le\frac{12R_*M^2}{\log3} :: Multiply by the positive reciprocal factor.
+Beyond this charge only the central half remains, where both $x$ and $1-x$ exceed a quarter. For the upper bound on the variance the first line of @fifteensmallcharge applies at every $c$. Only its subsequent lines use a small charge.
+=spread21 \frac{\sigma^2}{c}=2\kappa_2 :: Use @variance.
+> \ge 2\cdot\frac{1+1}3 :: Lower bound on $\kappa_2$ in @fifteenuniformerror.
+> =4/3 :: Multiply.
+> \frac{\sigma^2}c\le\tfrac23(4\log4+4\log4) :: First line of @fifteensmallcharge divided by $c$.
+> =\tfrac{16}3\log4 :: Collect the terms.
+> \sqrt{4/3}\le\sigma/\sqrt c\le\sqrt{(16/3)\log4} :: Positive roots.
+This also fixes the width in the horizontal direction of Figure 21.1. For $x$ in the central half compare the log odds with their value at the tie by the mean value theorem. Call the log odds $f(x)$ and the upper constant for the spread $s_{\max}$.
+=oddswidth21 f'(x)=1/x+1/(1-x) :: Differentiate the difference of logarithms.
+> =1/[x(1-x)] :: Common denominator.
+> x(1-x)=1/4-(x-1/2)^2 :: Complete the square.
+> 3/16\le x(1-x)\le1/4 :: $|x-1/2|\le1/4$.
+> 4\le f'(x)\le16/3 :: Take reciprocals of positive bounds.
+> 4|x-1/2|\le |f(x)|\le (16/3)|x-1/2| :: Mean value theorem with $f(1/2)=0$, equality at the tie.
+For a given charge the lower slope bound limits how far the marks can move while staying in the window. The upper slope bound gives a distance within which they are certain to stay in it. Both tests below use the central half of the interval.
+=width21 [DEFINED] s_{\min}=\sqrt{4/3},\qquad s_{\max}=\sqrt{(16/3)\log4} :: Constants of @spread21.
+> |m|\ge(4c/3)|x-1/2| :: Lower bound in @oddswidth21 times $c/3$.
+> |m|\le(16c/9)|x-1/2| :: Upper bound times the same factor.
+> \frac{|m|}{\sigma}\ge\frac{4c}{3s_{\max}\sqrt c}|x-1/2| :: Use the largest possible denominator in @spread21.
+> \frac{|m|}{\sigma}\le\frac{16c}{9s_{\min}\sqrt c}|x-1/2| :: Use the smallest one.
+> |x-1/2|\le\frac{9s_{\min}M}{16\sqrt c}\ \Longrightarrow\ |m|\le M\sigma :: Insert the distance in the upper bound.
+> |m|\le M\sigma\ \Longrightarrow\ |x-1/2|\le\frac{3s_{\max}M}{4\sqrt c} :: Solve the lower bound for the distance.
+At fixed $M>0$ each distance in the last two lines shrinks by half when $c$ quadruples. At $M=0$ only the tie is left.
+Even at the lowest allowed mean, a sufficiently large positive fluctuation crosses the threshold. With $y_*=m/\sigma$ and $Z$ standard normal, retain just the standardized fluctuations between $M+1$ and $M+2$. All of them survive the threshold with at least one unit to spare.
+=retain21 y_*+z\ge -M+(M+1)\quad(M+1\le z\le M+2) :: Lowest mean and left endpoint of the retained interval.
+> =1 :: Cancel.
+> G(c,x)/\sigma=\mathbb E(y_*+Z)_+ :: Factor $\sigma>0$ from @gausspositive.
+> \ge\int_{M+1}^{M+2}\phi(z)\,dz :: Restrict a nonnegative integral and use the first line.
+> \ge\phi(M+2) :: Unit interval, with the density decreasing on the positive axis.
+For the upper end, @fifteenexchange bounds the mean positive reading by the positive part of the mean plus half a standard deviation. The positive part of the mean is itself at most $M$ times the spread inside this window.
+=cap21 G(c,x)/\sigma\le m_+/\sigma+1/2 :: Divide the upper estimate of @fixed21 by $\sigma$.
+> \le M+1/2 :: Use $m_+\le |m|$ and the window condition.
+Multiplying by the spread per square root of the charge gives a comparison on the scale of the tie. Even if $M$ is large, the lower constant is strictly positive and independent of the charge.
+=window21 \sqrt{4/3}\,\phi(M+2)\le\frac{G(c,x)}{\sqrt c} :: Multiply the lower bounds in @retain21 and @spread21.
+> \frac{G(c,x)}{\sqrt c}\le\sqrt{(16/3)\log4}\,(M+1/2) :: Multiply @cap21 and the upper bound in @spread21.
+> \frac{|I(x)-G(c,x)|}{\sqrt c}\le C\frac{\log(2+c)}{\sqrt c} :: Divide @transition21.
+> \longrightarrow0 :: Use @logscale21.
+Throughout this window the smooth prediction stays between two positive multiples of the square root of the charge. The error divided by that root tends uniformly to zero. The leading contribution to the information survives even on the side where the sharp answer is zero. Keeping the ratio at a quarter as in @fixedexample21 eventually takes the placement outside the window.
+## 21.4 | The conditional implication in the formal archive
+The field proof used a vacuum state to produce a law of readings, and a trace on the same theory to supply an integral. The formal calculation takes the numerical data separately. This freedom allows a family with just one state at every charge to satisfy the scalar hypotheses.
+### Unbounded charge in a list of numbers
+Take a record for each positive integer $c$. Give it only one label, at dimension $c/12$. Use period one and zero anomaly as specified before @record21 for every $x$. In a vacuum theory there would have to be a state at dimension zero. Here there is none.
+=only21 [DEFINED] \Delta_1=c/12 :: Sole dimension of the record.
+> u_1=\Delta_1-c/12=0 :: Shift as in @nineteenspec.
+> Z(y)=e^{-2\pi y\cdot0}=1\quad(y>0) :: Single term of the thermal sum.
+> Z(1/y)=Z(y) :: The sum is constant.
+> \{i:0<u_i<1\}=\varnothing :: Zero is excluded in the shift condition.
+The empty map gives the required injection from that set. For $0\le t\le c/12$ the exponent $\mathcal L_c(t)$ is nonnegative. Indeed the integration interval in @count21 lies in $[0,1]$ and both the sine and its inverse hyperbolic sine there are nonnegative.
+=onlycount21 \#\{i:\Delta_i\le t\}=\begin{cases}0&t<c/12\\1&t=c/12\end{cases} :: Compare the only level with the threshold.
+> \#\{i:\Delta_i\le t\}\le1 :: Both alternatives.
+> \le e^{\mathcal L_c(t)} :: Exponent nonnegative.
+> \mathcal T(x)=1/2 :: Same level and scalar functions as in the example at @record21.
+> |\mathcal T(x)|\le1 :: Modulus of a positive real number.
+Thus $K=1,d=0$ work for the light count at every charge. The integral bound holds with coefficient one and exponent zero independently of any bin premise.
+Choose a different law from the certain reading in §21.1. Give $U$ a normal law with the mean and variance in @profile21. Its standardized variable $Z$ has mean zero and variance one. The law has been chosen independently of the single state in the list.
+=onlylaw21 [DEFINED] U=m+\sigma Z :: Choose the law separately at each $x$.
+> |U|\le |m|+\sigma |Z| :: Triangle inequality with $\sigma>0$.
+> \mathbb E|Z|\le\sqrt{\mathbb E Z^2}=1 :: Cauchy–Schwarz and unit second moment.
+> \mathbb E|U|\le |m|+\sigma<\infty :: Average the first bound at fixed $x$.
+> \mathbb E U=m+\sigma\mathbb E Z :: Linearity.
+> =m :: Centered $Z$.
+> \mathbb E(U-m)^2=\sigma^2\mathbb E Z^2 :: Square the centered variable.
+> =\sigma^2 :: Unit second moment.
+> \mathbb E U_+=G(c,x) :: Use @gausspositive.
+> 0\le s(U)\le U_++\log2 :: Apply @softcompare.
+> \mathbb E s(U)\le G(c,x)+\log2<\infty :: Average the upper bound.
+Set the information field equal to the mean soft reading. For this choice the constant strip functions meet the conditions for every member.
+=onlystrips21 [DEFINED] I(x)=\mathbb E s(U) :: Prescribe the number in the record.
+> E(x)=0 :: Use @residual21.
+> [DEFINED] h=0,\qquad f(w)=g(w)=1 :: Constant functions have zero slopes and modulus one.
+> 2\sqrt2\,T^{1/4}=2\sqrt2\,(1/2)^{1/4} :: Choose $T=\mathcal T=1/2$ using @onlycount21.
+> =2^{5/4}>1 :: Add powers of two.
+> \sqrt2>1 :: Second far bound.
+These functions are holomorphic, bounded, continuous on both closed strips and equal to one at zero. With $E=h=0$ both required slopes vanish. Thus the whole family satisfies the strip conditions. At $c=84$ and equal spacing the positive average is still $4.971$ nats to three decimals by @twopoint21. A spectrometer seeing a single level at dimension seven would have no way of inferring this law from its energy list.
+### The quantifiers in the bin estimate
+!INPUT|A2105|
+Now fix any indexed family of records with A2105. For each member require the thermal and shift conditions of @nineteendata. In particular the charge is positive, all dimensions are nonnegative and the thermal sum converges and is invariant under inversion for every positive real parameter. The shift is an injection on the labels with $0<\Delta_i-c/12<1$ and raises the dimension by one. The closed light count of @nineteendata will be tested separately on members of this family.
+Each member also has the strip and integral data A2104. The revised formal target uses two more conditions on the family as a whole. The first converts a bin estimate to an integral estimate. Write $\mathcal B(B,p)$ for the requirement on one member that the following holds at every real $t\ge0$. In this display $E(c,t)$ is the exponent from @nineteenreal, distinct from the entropy residual $E(x)$.
+=bin21 [DEFINED] S_t=\{i:t\le\Delta_i<t+1\} :: Half-open interval of unshifted dimensions.
+> [DEFINED] \mathcal B(B,p):\quad\mathcal C(S_t,B(1+c)^p e^{E(c,t)})\quad(t\ge0) :: Finiteness and the numerical bound together, @nineteenspec.
+The input called Section4 in the formal statement takes any $B>0$ and $p\ge0$. There must be a single choice of $D_0>0,q\ge0,c_4\ge1$ which makes the following implication hold throughout the family, for every interior $x$.
+=bridge21 [ASSUMED] c\ge c_4,\ \mathcal B(B,p)\quad\Longrightarrow\quad |\mathcal T(x)|\le D_0(1+c)^q :: Family condition in A2105, with $B,p$ supplied first.
+At charge 84 the level in @only21 belongs to every bin with $6<t\le7$. A bin starting at six excludes it because the right endpoint is open. The count is at most one in every bin, and a bin containing this state starts on the light side or at its endpoint. Consequently the premise with $B=1,p=0$ actually holds.
+=onlybin21 S_t\ne\varnothing\ \Longrightarrow\ c/12-1<t\le c/12 :: Solve $t\le c/12<t+1$ for the sole label.
+> E(c,t)=\mathcal L_c(t)\ge0\quad(S_t\ne\varnothing) :: For $t\ge0$ use @nineteenreal and @onlycount21.
+> \#S_t\le e^{E(c,t)} :: The nonempty bin contains one state, the empty bin none.
+> \mathcal B(1,0) :: Every set is finite and the inequality holds for all $t\ge0$.
+For any $B,p$ the same integral bound in @onlycount21 works for the entire family. In a general family the constants of @bridge21 may depend on $B,p$. Choosing fresh constants at each charge would change the hypothesis.
+The other family input, called Section5, concerns the reading law only. The first two integrals below must exist absolutely with the displayed values at every charge. For the last inequality one number $L_*\ge0$ works for every member of charge at least one and every interior $x$.
+=familymean21 [ASSUMED] \int u\,d\mu_x=m :: A2105 and the function of $c,x$ in @profile21.
+> [ASSUMED] \int (u-m)^2\,d\mu_x=\sigma^2 :: Center at the same prescribed mean, A2105.
+> [ASSUMED] \left|\int u_+\,d\mu_x-G(c,x)\right|\le L_*\quad(c\ge1) :: Common positive-part estimate of A2105.
+The two laws in @twopoint21 explain why there is a separate requirement on the positive part. A first and a second moment alone could leave a difference proportional to the spread.
+### The implication from the unit-bin premise
+!Result|The revised formal target|Assume the assertion called S3 in @nineteentarget. For every indexed family with A2105 the finite conclusion @finite21 holds for every member. For each pair of real constants $K,d$ there are common constants in @implication21 for all members of sufficiently large charge meeting that light count.
+The finite conclusion uses only A2103, A2104 and the argument of §21.1. For the large-charge conclusion fix $K,d$ after choosing the family. The unit-bin premise S3 concerns all scalar spectra, even those outside this family. It would supply the same $B,p,c_3$ for all spectra obeying its conditions.
+=s3use21 [ASSUMED] B>0,\quad p\ge0,\quad c_3\ge1 :: Take witnesses in @nineteentarget under the stated premise S3.
+> [ASSUMED] c\ge c_3,\ \text{Thermal, Light}(K,d),\ \text{Shift}\ \Longrightarrow\ \mathcal B(B,p) :: S3 with the tests of @nineteendata, including finiteness.
+> [DEFINED] c_0=\max\{c_3,c_4\} :: Use $c_4$ from @bridge21 for these $B,p$.
+Both thresholds are now fixed. Take any member with $c\ge c_0$ satisfying the light requirement with $K,d$. The other two spectral tests in @s3use21 are supplied by A2105. For example, the list @only21 passes all three tests with $K=1,d=0$, regardless of how the law of readings was chosen.
+=familybound21 \mathcal B(B,p) :: Apply @s3use21 since $c\ge c_3$.
+> |\mathcal T(x)|\le D_0(1+c)^q :: Apply @bridge21 since $c\ge c_4$.
+> T(x)=|\mathcal T(x)| :: Complex equality to a positive real number in @finite21.
+> [DEFINED] B'=\max\{1,D_0\} :: Make the coefficient at least one as in @power21.
+> T(x)\le B'(1+c)^q :: Increase the coefficient in the second line.
+The arithmetic from @logpower21 through @constant21 uses only a bound by a positive constant times a real power of $1+c$, the two residual inequalities and a probability law with a common bound for the positive-part error. These come from @familybound21, @finite21 and A2104 with @familymean21, respectively. The threshold $c_0\ge1$ permits the last estimate. The scalar inequality @softcompare applies to every reading. Thus we can take $B'$ in place of $D_0$ in @constant21.
+=implication21 [DEFINED] C=\frac{L_*+7\log2+\log B'}{\log2}+q :: Coefficient in @constant21.
+> |\mathcal T(x)|\le B'(1+c)^q :: Use @familybound21.
+> |I(x)-G(c,x)|\le C\log(2+c) :: Apply the comparison just verified with these scalar inputs.
+!LEDGER|R148|The archived formal result <code>RT.top_of_s3</code> proves the implication from S3 to revised TOP. The formal proof of S3 remains open as in §19.5. The analytic bin estimate @nineteenbins in the field argument and the conditional formal implication have different hypotheses.
+The constants can depend on the chosen family through @bridge21 and @familymean21. If the family has bounded charge, the last two bounds can hold above a threshold that no member reaches. Even an unbounded family of scalar records such as @only21 supplies no vacuum net. A test of the physical assumptions has to start with an actual theory and its full list of states.
+## exercises | Exercises
+### 1. A converse at finite charge
+Suppose the probability, integrability, positivity and torus conditions in A2104 hold, and the residual inequalities in @finite21 are known. Construct two functions that meet @strips21 with $h=0$. State what this construction would leave to prove if the inequalities had been the unknowns.
+### 2. The positive tail on the other side
+Take $c=100$ and replace $x=0.4$ in @example21 by $0.6$. Obtain $G(100,0.6)$ using only the numbers at $0.4$ and the positive-part identity for a reflected random variable. Compare the difference of the two predictions with the vacuum identity in @calibrated.
+### 3. A shrinking displacement
+Set $x=1/2-1/\sqrt c$ with $c>4$. Use @twelvetieslope to show that the standardized mean has a finite limit. Evaluate the limit to three decimal places and compare with Figure 21.1.
+### 4. A family of four records
+Take the records in @only21, @onlylaw21 and @onlystrips21 at charges $1,2,3,4$. Use the threshold $c_0=5$ to test the logical content of the large-charge conclusion. At the member $c=3$ and $x=1/2$, bound the information field using the explicit law, including the softening error. Identify which part of the formal conclusion still applies at $c=3$.
+## solutions | Worked solutions
+<details><summary>1. A converse at finite charge</summary>
+The functions in @recordstrip21 put the slope into an exponential. Choose the exponent separately at each $x$.
+=converse21 [DEFINED] f(w)=e^{Ew},\qquad g(w)=e^{-Ew} :: Use the real residual in @residual21.
+> d(f)=E,\qquad d(g)=-E :: Differentiate on the positive real axis at zero.
+> |f(1/4+\mathrm i v)|=e^{E/4} :: Modulus removes the phase.
+> \le e^{(\log T+6\log2)/4} :: Given upper residual bound.
+> =T^{1/4}2^{3/2} :: Split the exponential.
+> =2\sqrt2\,T^{1/4} :: Separate one power of two.
+> |g(1/2+\mathrm i v)|=e^{-E/2} :: Use the other exponent.
+> \le e^{(\log2)/2} :: Given lower residual bound.
+> =\sqrt2 :: Positive root.
+The functions are entire, are one at zero and have modulus one on the imaginary edge. On each closed strip the modulus depends continuously on the real coordinate alone, which ranges over a compact interval. This gives boundedness. The far-edge checks used both residual inequalities. Thus choosing these exponentials cannot establish those estimates without an independent proof of the far bounds.
+</details>
+<details><summary>2. The positive tail on the other side</summary>
+Reflection exchanges the two logarithms in the variance while reversing the mean in @profile21. The centered normal law is symmetric, so for the new prediction we can use $-U$ where $U=m+\sigma Z$ was the old normal reading.
+=reverse21 U_+-(-U)_+=U :: Check separately on each half-line.
+> \mathbb E U_+-\mathbb E(-U)_+=\mathbb E U :: Average the identity.
+> \mathbb E(-U)_+=\mathbb E U_+-\mathbb E U :: Solve for the reflected positive average.
+> G(100,0.6)=G(100,0.4)-m :: Use @gausspositive at the two settings.
+> \simeq14.680\ \text{nats} :: Use the unrounded @example21.
+The difference in the order $0.4$ then $0.6$ is exactly the old mean, as in @calibrated. Common shifts of both answers would preserve this check.
+</details>
+<details><summary>3. A shrinking displacement</summary>
+The logarithm in the mean is a difference of logarithms about one. Put $u=-1/\sqrt c$, so $|2u|<1$ as required in @twelvetieslope.
+=move21 \left|\log\frac{x}{1-x}+\frac4{\sqrt c}\right|\le\frac{2(2/\sqrt c)^3}{3(1-4/c)} :: Insert $u$ in @twelvetieslope.
+> \frac{\sqrt c}{3}\left|\log\frac{x}{1-x}+\frac4{\sqrt c}\right|\le\frac{2\sqrt c(2/\sqrt c)^3}{9(1-4/c)} :: Multiply by the positive factor $\sqrt c/3$.
+> \left|\frac m{\sqrt c}+\frac43\right|\le\frac{2\sqrt c(2/\sqrt c)^3}{9(1-4/c)} :: Distribute inside the modulus using @profile21.
+> =\frac{16}{9c(1-4/c)} :: Combine the powers of $c$.
+> m/\sqrt c\longrightarrow-4/3 :: The upper bound tends to zero.
+> \sigma^2/c\longrightarrow8\log2/3 :: In @profile21 both log arguments and denominators approach one half. Use @tie21.
+> \sigma/\sqrt c\longrightarrow\sqrt{8\log2/3} :: Positive root.
+> \frac m\sigma\longrightarrow\frac{-4/3}{\sqrt{8\log2/3}} :: Divide by the nonzero limit.
+> \frac{-4/3}{\sqrt{8\log2/3}}\simeq-0.981 :: Evaluate.
+The standard deviation grows while the displacement of the marks shrinks. The settings of Figure 21.1 approach the same negative standardized mean.
+</details>
+<details><summary>4. A family of four records</summary>
+No member has charge at least five. The large-charge conclusion therefore puts no restriction on this list for that threshold. The finite assertion @finite21 still applies to every member. For these particular records we know even more, since the information was defined by @onlystrips21.
+=fourrecords21 G(3,1/2)\le I(1/2)\le G(3,1/2)+\log2 :: Average @softcompare and use @onlylaw21 at charge three.
+> G(3,1/2)=\sqrt{4\log2/\pi} :: Use @fifteenexchange.
+> \simeq0.93944\ \text{nat} :: Evaluate the lower endpoint.
+> G(3,1/2)+\log2\simeq1.63258\ \text{nats} :: Evaluate the upper endpoint.
+These are predictions for a prescribed reading law. They impose no conditions on a field at charge three.
+</details>

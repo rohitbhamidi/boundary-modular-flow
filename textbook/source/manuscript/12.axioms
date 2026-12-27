@@ -1,0 +1,29 @@
+A04
+A05
+A202
+A601
+A602
+A603
+A604
+A605
+A609
+A702
+A904
+A905
+A907
+A908
+A920
+A921
+A922
+A924
+A925
+A926
+A1101
+A1102
+A1103
+A1104
+A1105
+A1106
+A1107
+A1201|Field assumption|Smooth local covariance|On the cylinder net of A1102–A1103 use a projective unitary representation of the two smooth lifted ray motions extending the stated Möbius action. It sends a diamond algebra by conjugation to that of the image. A motion equal to the identity on a diamond fixes every operation there. Near each motion choose strongly continuous unitary representatives for convergence of the lifts and all derivatives uniformly on a period.|In a line chart the local identity requirement is the one in Kawahigashi and Longo (2003), §2 immediately before Eq. (4). The assumption here applies to the lifted motions on the cylinder.|Preserving a region as a set does not force its individual operations to be fixed. Without pointwise fixation one cannot compare two implementations on an interior diamond.
+A1202|Field assumption|Polynomial motion on finite energies|For two real trigonometric polynomial velocities take representatives differentiable at zero on the common finite-energy space A602, with derivative the imaginary unit times their summed stress of A609 up to an imaginary scalar. The scalar is the same on the whole domain.|For constant profiles the lifted rotations have generators proportional to the two rotation energies, as in A603 and A1103.|A derivative on some unspecified dense space need not agree with the stress on the particular core used for its self-adjoint closure.

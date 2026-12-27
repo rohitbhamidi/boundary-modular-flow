@@ -1,0 +1,271 @@
+# Note numbers | first family name | journal or publisher, volume, year, pages | identifier | reading status | optional additional work | optional URL
+1.1|Everett|In The Many-Worlds Interpretation of Quantum Mechanics, Princeton University Press (1973), 3–140|10.1515/9781400868056-002
+1.2|Born|Zeitschrift für Physik 37 (1926), 863–867|10.1007/BF01397477
+1.3|Bell|Physics Physique Fizika 1 (1964), 195–200|10.1103/PhysicsPhysiqueFizika.1.195
+1.4|Neumann|Göttinger Nachrichten (1927), 245–272. A. Duncan translation, 2025|arXiv:2406.02149v2
+1.5|Landau|Collected Papers of L. D. Landau, Pergamon (1965), 8–18. Original published in 1927|10.1016/B978-0-08-010586-4.50007-9
+1.6,2.3|Schrödinger|Proceedings of the Cambridge Philosophical Society 31 (1935), 555–563|10.1017/S0305004100013554
+1.6|Werner|Physical Review A 40 (1989), 4277–4281|10.1103/PhysRevA.40.4277||R. F. Werner, Quantum states with Einstein–Podolsky–Rosen correlations admitting a hidden-variable model
+1.7|Shannon|Bell System Technical Journal 27 (1948), 379–423 and 623–656. Identifier for the July installment|10.1002/j.1538-7305.1948.tb01338.x
+1.8,4.1|Neumann|Göttinger Nachrichten (1927), 273–291. A. Duncan translation, 2025|arXiv:2406.02149v2
+1.9,2.7|Cerf|Physica D 120 (1998), 62–81|10.1016/S0167-2789(98)00045-1
+1.10,8.6,31.4|Ryu|Physical Review Letters 96 (2006), 181602|arXiv:hep-th/0603001v2
+1.10,5.5,8.6,8.7,36.6,31.5,45.2|Headrick|Physical Review D 82 (2010), 126010|arXiv:1006.0047v3||M. Headrick, Entanglement Rényi entropies in holographic theories
+1.11|Sakai|Physical Review Letters 97 (2006), 150405|10.1103/PhysRevLett.97.150405
+2.1|Greenberger|In Bell’s Theorem, Quantum Theory and Conceptions of the Universe, Kluwer (1989), 69–72|arXiv:0712.0921
+2.3,9D.1|Schmidt|Mathematische Annalen 63 (1907), 433–476. Chapter 2 uses G. W. Stewart’s preliminary translation (2011), §15, PDF p. 128|10.1007/BF01449770|Original text NOT OPENED
+2.3|Beltrami|Giornale di matematiche 11 (1873), 98–106. D. Boley translation (1990), 1–15|English translation||E. Beltrami, Sulle funzioni bilineari|https://www-users.cse.umn.edu/~boley/publications/papers/Beltrami.pdf
+2.3|Jordan|Journal de mathématiques pures et appliquées, series 2, 19 (1874), 35–54|NUMDAM JMPA_1874_2_19__35_0||C. Jordan, Mémoire sur les formes bilinéaires|https://www.numdam.org/item/JMPA_1874_2_19__35_0/
+2.4|Kullback|Annals of Mathematical Statistics 22 (1951), 79–86|10.1214/aoms/1177729694|NOT OPENED
+2.5|Umegaki|Proceedings of the Japan Academy 37 (1961), 459–461|10.3792/pja/1195523632
+2.5|Umegaki|Kōdai Mathematical Seminar Reports 14 (1962), 59–85|10.2996/kmj/1138844604||H. Umegaki, Conditional expectation in an operator algebra. IV. Entropy and information
+2.6|Klein|Zeitschrift für Physik 72 (1931), 767–775|10.1007/BF01341997|NOT OPENED
+2.6|Nussbaum|Annals of Statistics 37 (2009), 1040–1057|arXiv:quant-ph/0607216v2||M. Nussbaum and A. Szkoła, The Chernoff lower bound for symmetric quantum hypothesis testing
+2.7|Lindblad|Communications in Mathematical Physics 33 (1973), 305–322|10.1007/BF01646743|NOT OPENED
+2.8|Sackett|Nature 404 (2000), 256–259|10.1038/35005011
+3.1|Brun|Physical Review D 60 (1999), 123503|10.1103/PhysRevD.60.123503
+3.2,3.6|Noether|Göttinger Nachrichten (1918), 235–257. M. A. Tavel translation|arXiv:physics/0503066v3
+3.2|Alembert|Mémoires de l’Académie de Berlin, volume for 1747 (1750), 214–219|Historical scan|Scan opened, formula locator unverified|J. le Rond d’Alembert, Recherches sur la courbe que forme une corde tendue mise en vibration|https://webusers.imj-prg.fr/~david.aubin/cours/Textes/Dalembert-HAB-1747-cordes-vibrantes.pdf
+3.3|Einstein|Annalen der Physik 17 (1905), 891–921|10.1002/andp.19053221004
+3.4|Dirac|Proceedings of the Royal Society A 114 (1927), 243–265|10.1098/rspa.1927.0039
+3.5|Ilieva|Journal of Physics A 34 (2001), 3083–3094|10.1088/0305-4470/34/14/314
+3.7|Bosak|Physical Review B 75 (2007), 153408|10.1103/PhysRevB.75.153408
+3.8|Michel|Physical Review B 85 (2012), 094303|arXiv:1112.5544v1
+3.8|Nicklow|Physical Review B 5 (1972), 4951–4962|10.1103/PhysRevB.5.4951|NOT OPENED|R. Nicklow, N. Wakabayashi and H. G. Smith, Lattice Dynamics of Pyrolytic Graphite
+3.8|Dolling|Physical Review 128 (1962), 1120–1123|10.1103/PhysRev.128.1120|NOT OPENED|G. Dolling and B. N. Brockhouse, Lattice Vibrations in Pyrolitic Graphite
+4.1|Gibbs|Yale University Press (1902), xviii + 207 pp., Chapter IV, Eqs. (90)–(92)|Digital edition
+4.2|Planck|Annalen der Physik 309 (1901), 553–563|10.1002/andp.19013090310||M. Planck, Ueber das Gesetz der Energieverteilung im Normalspectrum
+4.2|Chin|Journal of Chemical Physics 159 (2023), 244104|10.1063/5.0181447||S. A. Chin, Analytical evaluations of the path integral Monte Carlo thermodynamic and Hamiltonian energies for the harmonic oscillator
+4.3|Mehler|Journal für die reine und angewandte Mathematik 66 (1866), 161–176|10.1515/crll.1866.66.161||F. G. Mehler, Ueber die Entwicklung einer Function von beliebig vielen Variablen nach Laplaceschen Functionen höherer Ordnung
+4.5|Segal|In Topology, Geometry and Quantum Field Theory, Cambridge University Press (2004), 432–575|10.1017/CBO9780511526398.019|NOT OPENED|G. Segal, The definition of conformal field theory
+4.6|Zou|Physical Review B 105 (2022), 125125|10.1103/PhysRevB.105.125125||Y. Zou and G. Vidal, Multi-boundary generalization of thermofield double states and their realization in critical quantum spin chains
+4.3|Dean|Physical Review A 94 (2016), 063622|arXiv:1609.04366v1
+4.4|Chin|Journal of Chemical Physics 159 (2023), 134109|arXiv:2310.18809v1
+4.5,5.3,31.6,30.2|Calabrese|Journal of Statistical Mechanics (2004), P06002|arXiv:hep-th/0405152v3
+4.6|Maldacena|Journal of High Energy Physics 04 (2003), 021|arXiv:hep-th/0106112v6
+4.7|Purdy|Physical Review A 92 (2015), 031802(R)|arXiv:1406.7247v1
+5.1,5.2,5.4,13.3,14.1,45.3|National Institute of Standards and Technology|NIST, online handbook, §§1.9–1.10, 5.2, 5.12, consulted 26 December 2026|Digital edition||National Institute of Standards and Technology, Digital Library of Mathematical Functions|https://dlmf.nist.gov/
+5.1|Riemann|Göttingen dissertation (1851), Arts. 1–4|Digital edition||B. Riemann, Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse|https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Grund/Grund.pdf
+5.1|Goursat|Transactions of the American Mathematical Society 1 (1900), 14–16|10.1090/S0002-9947-1900-1500519-7|NOT OPENED|É. Goursat, Sur la définition générale des fonctions analytiques, d’après Cauchy
+5.2|Cauchy|Comptes rendus 17 (1843), p. 940|Digital edition||A.-L. Cauchy, Note sur le développement des fonctions en séries convergentes ordonnées suivant les puissances entières des variables|https://www.e-rara.ch/download/pdf/5808471.pdf#page=22
+5.4|Longo|Reviews in Mathematical Physics 22 (2010), 331–354|10.1142/S0129055X10003977||R. Longo, P. Martinetti and K.-H. Rehren, Geometric modular action for disjoint intervals and boundary conformal field theory
+5.4|Eur|Author’s notes, undated, 1–19, p. 16. Consulted December 2026|Author’s PDF||C. Eur, Complex Analysis Notes|https://people.math.harvard.edu/~ceur/notes_pdf/Eur_ComplexAnalysis_Notes.pdf
+5.6|Cardy|Journal of Statistical Mechanics (2016), 123103|10.1088/1742-5468/2016/12/123103
+6.1,6.3,6.5|Belavin|Nuclear Physics B 241 (1984), 333–380|10.1016/0550-3213(84)90052-X
+6.2,12.6|Fewster|Reviews in Mathematical Physics 17 (2005), 577–612|arXiv:math-ph/0412028v2
+6.2|Gelfand|Functional Analysis and Its Applications 2 (1968), 342–343|10.1007/BF01075687|NOT OPENED|I. M. Gel’fand and D. B. Fuchs, The cohomologies of the Lie algebra of the vector fields in a circle
+6.2|Virasoro|Physical Review D 1 (1970), 2933–2936|10.1103/PhysRevD.1.2933|NOT OPENED|M. A. Virasoro, Subsidiary Conditions and Ghosts in Dual-Resonance Models
+6.4,12.6|Katsura|Journal of Physics A 45 (2012), 115003|arXiv:1110.2459v3
+6.4|Blöte|Physical Review Letters 56 (1986), 742–745|10.1103/PhysRevLett.56.742||H. W. J. Blöte, J. L. Cardy and M. P. Nightingale, Conformal Invariance, the Central Charge, and Universal Finite-Size Amplitudes at Criticality
+6.5,15.3|Langlands|In Infinite-dimensional Lie algebras and their applications, World Scientific (1988). Author’s copy, 1–3|No identifier in the copy||R. P. Langlands, On unitary representations of the Virasoro algebra|https://publications.ias.edu/sites/default/files/VirasoroAlg-ps.pdf
+6.6,12.1,12.2,15.2,25.3,26.7,37.5|Carpi|Communications in Mathematical Physics 258 (2005), 203–221|arXiv:math/0407190v1
+6.6|Goodman|Journal of Functional Analysis 63 (1985), 299–321|10.1016/0022-1236(85)90090-4|NOT OPENED|R. Goodman and N. R. Wallach, Projective unitary positive-energy representations of Diff(S¹)
+7.1,7.4|Hellerman|Journal of High Energy Physics 08 (2011), 127|arXiv:1007.0756v2
+7.1|Cardy|Nuclear Physics B 270 (1986), 186–204|10.1016/0550-3213(86)90552-3|NOT OPENED|J. L. Cardy, Operator content of two-dimensional conformally invariant theories
+7.2|Karch|Journal of High Energy Physics 04 (2021), 018|arXiv:2012.02067v2
+7.3,7.5,7.10,45.7|Hartman|Journal of High Energy Physics 09 (2014), 118|arXiv:1405.5137v2
+7.4|Hellerman|Journal of High Energy Physics 08 (2011), 130|arXiv:0902.2790v2
+7.6,15.1,32.9|Hammar|Physical Review B 59 (1999), 1008–1015|10.1103/PhysRevB.59.1008
+7.7,4.2,8.4|National Institute of Standards and Technology|NIST, CODATA wallet card (2022), pp. 1–2|No DOI or arXiv number on the card
+7.8|Johnston|Physical Review B 61 (2000), 9558–9606|10.1103/PhysRevB.61.9558
+7.9|Ginsparg|Les Houches, session XLIX (1988), Fields, Strings and Critical Phenomena, North-Holland (1990), 1–168|arXiv:hep-th/9108028v1
+7.10|Bañados|Physical Review Letters 69 (1992), 1849–1851|10.1103/PhysRevLett.69.1849||M. Bañados, C. Teitelboim and J. Zanelli, The Black Hole in Three Dimensional Spacetime
+8.1,8.2|Einstein|Annalen der Physik 354 (1916), 769–822|10.1002/andp.19163540702
+8.2|Einstein|Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin (1917), 142–152|1917SPAW.......142E||A. Einstein, Cosmological Considerations in the General Theory of Relativity|https://meelker.nl/pst-se/lib/einstein-kosmologische-1917.pdf
+8.2|Schwarzschild|Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin (1916), 189–196. L. Borissova and D. Rabounski translation (2008)|English translation||K. Schwarzschild, On the Gravitational Field of a Point-Mass, According to Einstein’s Theory|https://www.ipcms.fr/uploads/2023/11/On-the-Gravitational-Field-of-a-Point-Mass.pdf
+8.2|Finkelstein|Physical Review 110 (1958), 965–967|10.1103/PhysRev.110.965||D. Finkelstein, Past-Future Asymmetry of the Gravitational Field of a Point Particle
+8.3|Gibbons|Physical Review D 15 (1977), 2752–2756|10.1103/PhysRevD.15.2752
+8.3|Hawking|Communications in Mathematical Physics 43 (1975), 199–220|10.1007/BF02345020||S. W. Hawking, Particle Creation by Black Holes
+8.4|Bardeen|Communications in Mathematical Physics 31 (1973), 161–170|10.1007/BF01645742
+8.4|Bekenstein|Physical Review D 7 (1973), 2333–2346|10.1103/PhysRevD.7.2333||J. D. Bekenstein, Black Holes and Entropy
+8.5|Ryu|Journal of High Energy Physics 08 (2006), 045|arXiv:hep-th/0605073v3
+8.6|Maldacena|Advances in Theoretical and Mathematical Physics 2 (1998), 231–252|arXiv:hep-th/9711200v3
+8.6,31.4|Brown|Communications in Mathematical Physics 104 (1986), 207–226|10.1007/BF01211590||J. D. Brown and M. Henneaux, Central Charges in the Canonical Realization of Asymptotic Symmetries, an Example from Three Dimensional Gravity
+8.8|Delva|Physical Review Letters 121 (2018), 231101|10.1103/PhysRevLett.121.231101
+9A.1,9A.2|Tao|Graduate Studies in Mathematics 126, American Mathematical Society (2011). Preliminary version, §§1.4 and 1.7, including pp. 188–189|10.1090/gsm/126
+9A.1|Stieltjes|Annales de la Faculté des Sciences de Toulouse (1) 8, no. 4 (1894), J1–J122|NUMDAM AFST_1894_1_8_4_J1_0||T. J. Stieltjes, Recherches sur les fractions continues|https://www.numdam.org/article/AFST_1894_1_8_4_J1_0.pdf
+9A.1|Carathéodory|Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse (1914), 404–426|Mathdoc NGWGMP_1914__1914_58921|NOT OPENED|C. Carathéodory, Über das lineare Maß von Punktmengen – eine Verallgemeinerung des Längenbegriffs|https://geodesic.mathdoc.fr/item/NGWGMP_1914__1914_58921/
+9A.1|Lebesgue|Annali di Matematica Pura ed Applicata 7 (1902), 231–359|10.1007/BF02420592|NOT OPENED|H. Lebesgue, Intégrale, longueur, aire
+9A.2|Fubini|Atti dell’Accademia dei Lincei, Rendiconti (5) 16 (1907), 608–614|Biblioteca Matematica Italiana 74fubini07|NOT OPENED|G. Fubini, Sugli integrali multipli|https://archimede.dimai.unifi.it/archimede/matematicaitaliana/schede_opere/74fubini07.html
+9A.3,9B.1,9B.3,9B.4|Teschl|Graduate Studies in Mathematics 99, American Mathematical Society (2009), 12 February edition|ISBN 978-0-8218-4660-5
+9A.3|Riesz|Mathematische Annalen 69 (1910), 449–497|10.1007/BF01457637|NOT OPENED|F. Riesz, Untersuchungen über Systeme integrierbarer Funktionen
+9B.1|Neumann|Mathematische Annalen 102 (1930), 49–131|10.1007/BF01782338|NOT OPENED|J. von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren
+9B.2|Fejér|Mathematische Annalen 58 (1904), 51–69|Article scan
+9B.2|Herglotz|Berichte der Königlich Sächsischen Gesellschaft der Wissenschaften zu Leipzig, mathematisch-physische Klasse 63 (1911), 501–511|Leipzig archive|NOT OPENED|G. Herglotz, Über Potenzreihen mit positivem, reellen Teil im Einheitskreis|https://archiv.saw-leipzig.de/saw-archive/publikationen-quellen/publikationen/berichte-ueber-die-verhandlungen-der-koeniglich-saechsischen-gesellschaft-der-wissenschaften-zu-leipzig-mathematisch-physische-klasse-bd-1/berichte-ueber-die-verhandlungen-der-koeniglich-saechsischen-gesellschaft-der-wissenschaften-zu-leipzig-mathematisch-physische-klasse-bd-63/ueber-potenzreihen-mit-positivem-reellen-teil-im-einheitskreis
+9B.3|Stone|Annals of Mathematics 33 (1932), 643–648|10.2307/1968538|NOT OPENED|M. H. Stone, On One-Parameter Unitary Groups in Hilbert Space
+9B.4|Sebestyén|Acta Scientiarum Mathematicarum 80 (2014), 659–664|10.14232/actasm-013-283-x
+9B.4|Neumann|Annals of Mathematics 33 (1932), 294–310|10.2307/1968331|NOT OPENED|J. von Neumann, Über adjungierte Funktionaloperatoren
+9C.1|Fourier|Firmin Didot, Paris (1822), Chapter IX, Arts. 374–375|French transcription
+9C.1,9C.2|Tao|UCLA (6 April 2009), Eq. (8), Exercises 41–42, Theorem 43 and Exercise 44|Lecture notes||T. Tao, 245C, Notes 2, The Fourier transform|https://terrytao.wordpress.com/2009/04/06/the-fourier-transform/
+9C.2|Plancherel|Rendiconti del Circolo Matematico di Palermo 30 (1910), 289–335. The publisher also lists Mittag Leffler|10.1007/BF03014877|NOT OPENED|M. Plancherel, Contribution à l’étude de la représentation d’une fonction arbitraire par des intégrales définies
+9D.1,9D.2|Teschl|Author’s manuscript (7 February 2026), 106, 108, 112–113|Author’s PDF
+9D.2|Schatten|Annals of Mathematics 47 (1946), 608–630|10.2307/1969096|NOT OPENED|R. Schatten and J. von Neumann, The Cross-Space of Linear Transformations. II
+9D.2|Schatten|Ergebnisse der Mathematik und ihrer Grenzgebiete, second series 27, Springer (1960), 7–28, 29–45 and 54–79|10.1007/978-3-642-87652-3|Chapter texts NOT OPENED|R. Schatten, Norm Ideals of Completely Continuous Operators
+11.1,11.4,11.5,11.6|Haagerup|Colloques internationaux du CNRS 274 (1979), 175–184, Theorem 1.2(2) on p. 177, Definitions 1.7 and 1.10 on p. 178|Collected works scan||U. Haagerup, Lᵖ-spaces associated with an arbitrary von Neumann algebra|https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-haagerup/1970s/1979_Lp_spaces_associated_with_an_arbitrary_von_Neumann_algebra.pdf
+11.1|Terp|University of Copenhagen lecture notes (1981), Chapters I–II, 3–63 and Chapter IV, Theorem 12|Copenhagen notes|NOT OPENED|M. Terp, Lᵖ spaces associated with von Neumann algebras|https://www.fuw.edu.pl/~kostecki/scans/terp1981.pdf
+11.1,11.2,11.3,11.4,11.5,11.6,10C.1,10C.2,10C.3,10D.1,10D.2,10D.5,13.2,25.4,26.3,34.2,38.5,39.5,41.4,42.1,43.3|Hiai|Lecture notes (2020), pp. 10–15, 18, 26, 29, 34, 55–56, 89–123, 134 and 140|arXiv:2004.02383v1||F. Hiai, Concise lectures on selected topics of von Neumann algebras
+11.2|Takesaki|Acta Mathematica 131 (1973), 249–310|10.1007/BF02392041|NOT OPENED|M. Takesaki, Duality for crossed products and the structure of von Neumann algebras of type III
+11.2|Haagerup|Mathematica Scandinavica 43 (1978), 119–140|10.7146/math.scand.a-11769|NOT OPENED|U. Haagerup, On the dual weights for crossed products of von Neumann algebras II
+11.3,11.5,36.8|Fack|Pacific Journal of Mathematics 123 (1986), 269–300|10.2140/pjm.1986.123.269||T. Fack and H. Kosaki, Generalized s-numbers of τ-measurable operators
+11.3|Nelson|Journal of Functional Analysis 15 (1974), 103–116|10.1016/0022-1236(74)90014-7|NOT OPENED|E. Nelson, Notes on non-commutative integration
+11.7|Schroer|Annals of Physics 321 (2006), 435–479|10.1016/j.aop.2005.08.002
+11.7,25.2,35.13,43.1|Buchholz|Communications in Mathematical Physics 270 (2007), 267–293|10.1007/s00220-006-0127-9||D. Buchholz, C. D’Antoni and R. Longo, Nuclearity and Thermal States in Conformal Field Theory
+11.8,12.4,12.5,12.7,10D.2,35.14,22.4,38.10|Xu|Preprint (2026), §2.1, PDF pp. 3–4|arXiv:2612.01718v1
+11.8,10B.2|Longo|Lecture draft (November 25, 2008), §7.1.1, 109–110, PDF pp. 26–27|Lecture notes||R. Longo, Lectures on Conformal Nets, Part II, Nets of von Neumann Algebras|https://www.mat.uniroma2.it/~longo/Lecture-Notes_files/LN-Part2.pdf#page=26
+11.8,10B.2|Doplicher|Inventiones Mathematicae 75 (1984), 493–536|10.1007/BF01388641|NOT OPENED|S. Doplicher and R. Longo, Standard and split inclusions of von Neumann algebras
+10A.1|Neumann|Mathematische Annalen 102, no. 1 (1930), 370–427|10.1007/BF01782352|NOT OPENED|J. von Neumann, Zur Algebra der Funktionaloperationen und Theorie der normalen Operatoren
+10A.1,10A.2,10A.4,10A.5|Jones|Berkeley lecture notes (November 29, 2010), §§3.2, 5.2, 6.2, 7.1 and 8.1|Berkeley notes||V. F. R. Jones, Von Neumann Algebras|https://math.berkeley.edu/~vfr/MATH20909/VonNeumann2009.pdf
+10A.2|Kaplansky|Pacific Journal of Mathematics 1, no. 2 (1951), 227–232|10.2140/pjm.1951.1.227||I. Kaplansky, A theorem on rings of operators
+10A.3|Haag|Journal of Mathematical Physics 5 (1964), 848–861|10.1063/1.1704187|Full text NOT OPENED|R. Haag and D. Kastler, An Algebraic Approach to Quantum Field Theory
+10A.3,12.3,35.6|Kawahigashi|Communications in Mathematical Physics 244 (2004), 63–97|10.1007/s00220-003-0979-1||Y. Kawahigashi and R. Longo, Classification of Two-dimensional Local Conformal Nets with c < 1 and 2-cohomology Vanishing for Tensor Categories
+10A.4|Gelfand|Recueil Mathématique (Matematicheskii Sbornik), N.S. 12(54), no. 2 (1943), 197–217|MathNet sm6155||I. Gelfand and M. Neumark, On the imbedding of normed rings into the ring of operators in Hilbert space|https://www.mathnet.ru/eng/sm6155
+10A.4|Segal|Bulletin of the American Mathematical Society 53, no. 2 (1947), starting p. 73|10.1090/S0002-9904-1947-08742-5|NOT OPENED|I. E. Segal, Irreducible representations of operator algebras
+10A.5|Dixmier|Bulletin de la Société Mathématique de France 81 (1953), 9–39|10.24033/bsmf.1436||J. Dixmier, Formes linéaires sur un anneau d’opérateurs
+10B.1|Fewster|Lecture notes (November 18, 2019), §5.2, 25–26|arXiv:1904.04051v2||C. J. Fewster and K. Rejzner, Algebraic Quantum Field Theory – an introduction
+10B.1|Reeh|Il Nuovo Cimento 22 (1961), 1051–1068|10.1007/BF02787889|NOT OPENED|H. Reeh and S. Schlieder, Bemerkungen zur Unitäräquivalenz von lorentzinvarianten Feldern
+12.4,12.7|Xu|Transactions of the American Mathematical Society 373 (2020), 3515–3539|arXiv:1812.01119v2||F. Xu, On Relative Entropy and Global Index
+12.4,35.15,40.5,44.6|Longo|Advances in Mathematics 337 (2018), 139–170|arXiv:1712.07283v1||R. Longo and F. Xu, Relative Entropy in CFT
+12.5|Hollands|Letters in Mathematical Physics 110 (2020), 713–733|arXiv:1903.07508v2||S. Hollands, Relative entropy for coherent states in chiral CFT
+12.5,37.6|Panebianco|Letters in Mathematical Physics 110 (2020), 2363–2381|arXiv:1911.10136v3||L. Panebianco, A formula for the relative entropy in chiral CFT
+12.7,25.6,22.3|Dong|Advances in Mathematics 206 (2006), 279–306|arXiv:math/0411499v2||C. Dong and F. Xu, Conformal Nets Associated with Lattices and Their Orbifolds
+12.7,36.4,22.3,38.11|Kawahigashi|Advances in Mathematics 206 (2006), 729–751|arXiv:math/0407263v2||Y. Kawahigashi and R. Longo, Local conformal nets arising from framed vertex operator algebras
+10C.1|Takesaki|Lecture Notes in Mathematics 128, Springer, Berlin (1970), 31–52 and 60–63|10.1007/BFb0065832|NOT OPENED|M. Takesaki, Tomita’s Theory of Modular Hilbert Algebras and its Applications
+10C.2|Van Daele|Journal of Functional Analysis 15 (1974), 378–393|10.1016/0022-1236(74)90029-9|NOT OPENED|A. Van Daele, A new approach to the Tomita-Takesaki theory of generalized Hilbert algebras
+10C.2|Van Daele|In C*-Algebras and Their Applications to Statistical Mechanics and Quantum Field Theory, North-Holland, Amsterdam (1976), 19–28|Hiai, p. 159, reference 67|NOT OPENED|A. Van Daele, The Tomita-Takesaki theory for von Neumann algebras with a separating and cyclic vector|https://arxiv.org/pdf/2004.02383v1#page=159
+10C.4,10D.7|Brunetti|Communications in Mathematical Physics 156 (1993), 201–220|10.1007/BF02096738||R. Brunetti, D. Guido and R. Longo, Modular Structure and Duality in Conformal Quantum Field Theory
+10C.3|Kubo|Journal of the Physical Society of Japan 12 (1957), 570–586|10.1143/JPSJ.12.570||R. Kubo, Statistical-Mechanical Theory of Irreversible Processes. I. General Theory and Simple Applications to Magnetic and Conduction Problems
+10C.3|Martin|Physical Review 115 (1959), 1342–1373|10.1103/PhysRev.115.1342||P. C. Martin and J. Schwinger, Theory of Many-Particle Systems. I
+10C.3|Haag|Communications in Mathematical Physics 5 (1967), 215–236|10.1007/BF01646342|NOT OPENED|R. Haag, N. M. Hugenholtz and M. Winnink, On the equilibrium states in quantum statistical mechanics
+10C.5|Crispino|Reviews of Modern Physics 80 (2008), 787–838|10.1103/RevModPhys.80.787||L. C. B. Crispino, A. Higuchi and G. E. A. Matsas, The Unruh effect and its applications
+12.8|Joshi|Preprint, May 31, 2023|arXiv:2306.00057v1||M. K. Joshi et al., Exploring Large-Scale Entanglement in Quantum Simulation
+10D.1|Haagerup|Mathematica Scandinavica 37 (1975), 271–283|10.7146/math.scand.a-11606||U. Haagerup, The standard form of von Neumann algebras
+10D.1|Powers|Communications in Mathematical Physics 16 (1970), 1–33|10.1007/BF01645492|NOT OPENED|R. T. Powers and E. Størmer, Free states of the canonical anticommutation relations
+10D.1|Araki|Pacific Journal of Mathematics 50, no. 2 (1974), 309–354|10.2140/pjm.1974.50.309||H. Araki, Some properties of modular conjugation operator of von Neumann algebras and a non-commutative Radon-Nikodym theorem with a chain rule
+10D.2,34.2|Connes|Journal of Functional Analysis 35 (1980), 153–164|10.1016/0022-1236(80)90002-6||A. Connes, On the spatial theory of von Neumann algebras
+10D.3|Araki|Publications of the Research Institute for Mathematical Sciences 11 (1976), 809–833|10.2977/PRIMS/1195191148||H. Araki, Relative Entropy of States of von Neumann Algebras
+10D.3|Araki|Publications of the Research Institute for Mathematical Sciences 13, no. 1 (1977), 173–192|10.2977/PRIMS/1195190105||H. Araki, Relative Entropy for States of von Neumann Algebras II
+10D.4|Kosaki|Journal of Operator Theory 16, no. 2 (1986), 335–348|Journal scan||H. Kosaki, Relative entropy of states: a variational expression|https://www.theta.ro/jot/archive/1986-016-002/1986-016-002-010.pdf#page=2
+10D.4,25.5,26.4,36.3,37.4,39.1,44.3|Hiai|Journal of Mathematical Physics 59 (2018), 102202|10.1063/1.5039973||F. Hiai, Quantum f-divergences in von Neumann algebras I. Standard f-divergences
+10D.5|Tomiyama|Proceedings of the Japan Academy 33, no. 10 (1957), 608–612|10.3792/pja/1195524885||J. Tomiyama, On the projection of norm one in W*-algebras
+10D.5|Takesaki|Journal of Functional Analysis 9, no. 3 (1972), 306–321|10.1016/0022-1236(72)90004-3|NOT OPENED|M. Takesaki, Conditional expectations in von Neumann algebras
+10C.6|Peterson|Lecture notes, April 27, 2020, p. 26 and §2.3.2, pp. 28–29|Proposition 2.3.9||J. Peterson, Notes on operator algebras|https://math.vanderbilt.edu/peters10/teaching/spring2020/OperatorAlgebras.pdf#page=28
+13.1|Hadamard|Bulletin de la Société Mathématique de France 24 (1896), society proceedings, p. 186|Numdam BSMF_1896__24__184_1||J. Hadamard, Sur les fonctions entières|https://www.numdam.org/item/BSMF_1896__24__184_1.pdf#page=4
+13.1,13.2|Daws|New York Journal of Mathematics 27 (2021), 164–204, revised preprint (2024)|arXiv:1907.03661v4||M. Daws, One-parameter isometry groups and inclusions between operator algebras
+13.3|Euler|E19 (1738), §§14–16, translated by A. Aycock|Euler Archive E19||L. Euler, De progressionibus transcendentibus|https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Euler-Kreis%20Mainz/E19RevisedVersion1.pdf#page=11
+13.3|Ramanujan|Messenger of Mathematics 44 (1915), 10–18|Electronic transcription, Eq. (2)||S. Ramanujan, Some definite integrals|https://ramanujan.sirinudi.org/Volumes/published/ram11.html
+13.6|Berkson|Preprint (2020), Theorem 2.3, p. 5|arXiv:2003.07906v1||E. Berkson, T. A. Gillespie and J. L. Torrea, Vector Valued Transference
+13.4,14.2,35.11,16.2,17.1,45.1,20.1|Islam|Nature 528 (2015), 77–83|arXiv:1509.01160v1||R. Islam et al., Measuring entanglement entropy through the interference of quantum many-body twins
+13.5|Dudovich|Physical Review Letters 86 (2001), 47–50|arXiv:physics/0302014v1||N. Dudovich, B. Dayan, S. M. G. Faeder and Y. Silberberg, Transform-limited pulses are not optimal for resonant multiphoton transitions
+14.1|Ahlfors|AMS Chelsea reprint (2010) of the 1973 edition, §3-1, pp. 37–38, and Figure 3-1, p. 40|ISBN 978-0-8218-5270-5||L. V. Ahlfors, Conformal Invariants. Topics in Geometric Function Theory|https://www.math.stonybrook.edu/~bishop/classes/math638.F20/Ahlfors-Conformal-Invariants.pdf#page=48
+10D.6|Borchers|Journal of Mathematical Physics 41 (2000), 3604–3673|10.1063/1.533323||H.-J. Borchers, On revolutionizing quantum field theory with Tomita’s modular theory
+10D.6,25.9|Morinelli|Communications in Mathematical Physics 371 (2019), 619–650|arXiv:1807.04707v1||V. Morinelli and Y. Tanimoto, Scale and Möbius covariance in two-dimensional Haag-Kastler net
+15.3|Carpi|Communications in Mathematical Physics 244 (2004), 261–284|10.1007/s00220-003-0988-0||S. Carpi, On the Representation Theory of Virasoro Nets|https://arxiv.org/pdf/math/0306425#page=8
+15.3|Weiner|Communications in Mathematical Physics 352 (2017), 759–772|10.1007/s00220-016-2824-3||M. Weiner, Local equivalence of representations of Diff⁺(S¹) corresponding to different highest weights|https://arxiv.org/pdf/1606.00344#page=7
+15.4|Stein|In Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability, volume II, Probability Theory (1972), 583–602|Berkeley record 113245||C. Stein, A bound for the error in the normal approximation to the distribution of a sum of dependent random variables|https://digicoll.lib.berkeley.edu/record/113245/files/math_s6_v2_article-34.pdf#page=3
+15.4|Chen|The Annals of Statistics 49 (2021), 1850–1863|10.1214/21-AOS2083||L. H. Y. Chen, Stein’s method of normal approximation. Some recollections and reflections|https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/3/10976/files/2021/10/AOS2083.pdf#page=4
+15.5,43.9|Casini|Classical and Quantum Gravity 26 (2009), 185005|10.1088/0264-9381/26/18/185005||H. Casini and M. Huerta, Reduced density matrix and internal dynamics for multicomponent regions|https://arxiv.org/pdf/0903.5284v3#page=10
+18.1,25.1|Hartman|Nature Physics 14 (2018), 1083–1086|arXiv:1905.12388v1|||https://arxiv.org/pdf/1905.12388v1
+18.2|Claude|Preprint (November 2026)|Hexagon 2611.00174v1|||https://hexagonmath.org/pdf/2611.00174v1
+19.1|Parthey|Physical Review Letters 107 (2011), 203001|arXiv:1107.3101v1|||https://arxiv.org/pdf/1107.3101v1
+24.1|Mika|New Journal of Physics 20 (2018), 093002|arXiv:1801.10555v3|||https://arxiv.org/pdf/1801.10555v3
+24.2|Goldstein|Journal of Statistical Physics 125 (2006), 1193–1221|arXiv:quant-ph/0309021v4|||https://arxiv.org/pdf/quant-ph/0309021v4
+24.3|Penington|Journal of High Energy Physics 03 (2022), 205|arXiv:1911.11977v2|||https://arxiv.org/pdf/1911.11977v2
+24.4|Page|Physical Review Letters 71 (1993), 3743–3746|arXiv:hep-th/9306083v2|||https://arxiv.org/pdf/hep-th/9306083v2
+25.7,26.2|Carpi|Analysis and Mathematical Physics 11 (2021), 12|arXiv:1808.02384v3|||https://arxiv.org/pdf/1808.02384v3
+25.8|Collier|Preprint (2021)|arXiv:2112.00750v2|||https://arxiv.org/pdf/2112.00750v2
+26.1|Jezouin|Science 342 (2013), 601–604|arXiv:1502.07856v1|||https://arxiv.org/pdf/1502.07856v1
+26.5|Ecker|SciPost Physics 6 (2019), 036|10.21468/SciPostPhys.6.3.036|||https://research-portal.uu.nl/files/70207280/SciPostPhys_6_3_036.pdf
+26.6|Camassa|Communications in Mathematical Physics 315 (2012), 771–802|arXiv:1109.2064v3|||https://arxiv.org/pdf/1109.2064v3
+35.1,38.3,40.4|Bischoff|Documenta Mathematica 20 (2015)|arXiv:1410.8848v2|||https://arxiv.org/pdf/1410.8848v2
+35.2,38.1,40.3,43.8|Kawahigashi|Communications in Mathematical Physics (2001)|arXiv:math/9903104v2|||https://arxiv.org/pdf/math/9903104v2
+35.3|Hauru|Physical Review B 94 (2016), 115125|arXiv:1512.03846v3|||https://arxiv.org/pdf/1512.03846v3
+35.4|Kawahigashi|Annals of Mathematics 160 (2004)|arXiv:math-ph/0201015v3|||https://arxiv.org/pdf/math-ph/0201015v3
+35.5,37.3,38.2,40.2|Kac|Communications in Mathematical Physics 253 (2005), 723–764|arXiv:math/0312512v2|||https://arxiv.org/pdf/math/0312512v2
+35.7,40.10|Longo|Communications in Mathematical Physics (2004)|arXiv:math/0309366v3|||https://arxiv.org/pdf/math/0309366v3
+35.8|Guido|Preprint (1995)|arXiv:hep-th/9505059v1|||https://arxiv.org/pdf/hep-th/9505059v1
+35.9,38.4|Longo|Reviews in Mathematical Physics (1995)|arXiv:hep-th/9411077v2|||https://arxiv.org/pdf/hep-th/9411077v2
+35.10|Belin|Journal of Physics A (2017)|arXiv:1704.08250v1|||https://arxiv.org/pdf/1704.08250v1
+35.12|Kusuki|Preprint (2026)|arXiv:2612.21074v1|||https://arxiv.org/pdf/2612.21074v1
+36.1|Cheng|Asian Winter School lecture notes, OIST (2016)|OIST, January 2016|||https://groups.oist.jp/sites/default/files/imce/u100265/lecture_notes_OKINAWA_Cheng.pdf
+36.2,45.5|Bantay|Letters in Mathematical Physics 63 (2003)|arXiv:hep-th/0004025v1|||https://arxiv.org/pdf/hep-th/0004025v1
+36.5,38.12|Zagier|The 1-2-3 of Modular Forms (2008)|Lecture notes, pp. 21–22, 71|||https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf
+36.7,28.1|Brydges|Science 364 (2019), 260–263. Corrected April 9, 2020|10.1126/science.aau4963|||https://arxiv.org/pdf/1806.05747v2
+16.1|Gilbarg|Springer, Classics in Mathematics, second edition, revised third printing, 2001 reprint|10.1007/978-3-642-61798-0||
+16.3|Ahlfors|Annals of Mathematics 72 (1960), 385–404|10.2307/1970141||
+21.1|Dixon|Physical Review Letters 108 (2012), 143603|10.1103/PhysRevLett.108.143603||P. Ben Dixon, G. A. Howland, J. Schneeloch and J. C. Howell, Quantum Mutual Information Capacity for High-Dimensional Entangled States|https://arxiv.org/pdf/1107.5245v1#page=3
+22.1|Rugango|New Journal of Physics 17 (2015), 035009|arXiv:1412.0782v1
+22.2|Naaijkens|Journal of Mathematical Physics 54 (2013), 081901|arXiv:1303.4420v2
+31.1|Lenggenhager|Nature Communications 13 (2022), 4373|10.1038/s41467-022-32042-4||P. M. Lenggenhager et al., Simulating hyperbolic space on a circuit board|https://arxiv.org/pdf/2109.01148v2#page=5
+31.2,33.4|Alexander|Graduate Studies in Mathematics 236, American Mathematical Society (2024)|arXiv:1903.08539v6||S. Alexander, V. Kapovitch and A. Petrunin, Alexandrov geometry: foundations|https://arxiv.org/pdf/1903.08539v6#page=26
+31.3|Steif|Physical Review D 53 (1996), 5527–5532|10.1103/PhysRevD.53.5527||A. R. Steif, Time-Symmetric Initial Data for Multi-Body Solutions in Three Dimensions|https://arxiv.org/pdf/gr-qc/9511053v3#page=2
+31.7|Sheikh-Jabbari|Physical Review D 94 (2016), 126006|10.1103/PhysRevD.94.126006||M. M. Sheikh-Jabbari and H. Yavartanoo, Excitation Entanglement Entropy in 2d Conformal Field Theories|https://arxiv.org/pdf/1605.00341v1#page=3
+34.1,37.8,38.8|Hensen|Nature 526 (2015), 682–686|arXiv:1508.05949v1||B. Hensen et al., Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km
+27.1|Terhal|Journal of Mathematical Physics 43 (2002), 4286–4298|arXiv:quant-ph/0202044v3||B. M. Terhal, M. Horodecki, D. W. Leung and D. P. DiVincenzo, The entanglement of purification|https://arxiv.org/pdf/quant-ph/0202044v3#page=2
+27.2|Akers|Physical Review D 109 (2024), L101902|arXiv:2306.06163v1||C. Akers, T. Faulkner, S. Lin and P. Rath, Entanglement of Purification in Random Tensor Networks|https://arxiv.org/pdf/2306.06163v1#page=2
+27.2|Dutta|Journal of High Energy Physics 03 (2021), 178|arXiv:1905.00577v1||S. Dutta and T. Faulkner, A canonical purification for the entanglement wedge cross-section|https://arxiv.org/pdf/1905.00577v1#page=42
+27.3|Zhou|Physical Review A 78 (2008), 012112|arXiv:0805.1468v2||X.-Q. Zhou et al., Greenberger-Horne-Zeilinger-type violation of local realism by mixed states|https://arxiv.org/pdf/0805.1468v2#page=3
+27.4|Sen|Physical Review Letters 77 (1996), 1–3|arXiv:hep-th/9601132v1||S. Sen, Average Entropy of a Subsystem|https://arxiv.org/pdf/hep-th/9601132v1#page=2
+37.1|Longo|Communications in Mathematical Physics 303 (2011), 213–232|arXiv:1004.0616v1||R. Longo and E. Witten, An Algebraic Construction of Boundary Quantum Field Theory|https://arxiv.org/pdf/1004.0616v1#page=15
+37.2|Böckenhauer|Communications in Mathematical Physics 177 (1996), 265–304|arXiv:hep-th/9407079v2||J. Böckenhauer, Localized Endomorphisms of the Chiral Ising Model|https://arxiv.org/pdf/hep-th/9407079v2#page=13
+37.7|Haagerup|Transactions of the American Mathematical Society 362 (2010), 2125–2165|arXiv:0806.3635v2||U. Haagerup, M. Junge and Q. Xu, A reduction method for noncommutative Lp-spaces and applications|https://arxiv.org/pdf/0806.3635v2#page=6
+38.6,44.7|Kosaki|Seoul National University Lecture Notes Series 43 (1998), 29–30|Lecture Notes Series 43||H. Kosaki, Type III Factors and Index Theory|https://pages.uoregon.edu/njp/lec-f.pdf#page=29
+38.7|Gabbiani|Communications in Mathematical Physics 155 (1993), 576–579|Journal scan, pp. 576–579||F. Gabbiani and J. Fröhlich, Operator algebras and conformal field theory|https://glab.research.bcm.edu/wp/wp-content/uploads/2016/07/GabbianiFrohlich93.pdf#page=11
+38.9,42.2|Hollands|Letters in Mathematical Physics 111 (2021), 136|arXiv:2009.05024v3||S. Hollands, Variational approach to relative entropies (with application to QFT)|https://arxiv.org/pdf/2009.05024v3#page=5
+38.13,39.4,44.5|Correa da Silva|Preprint (2026)|arXiv:2607.05195v1||R. Correa da Silva, M. B. Fröb, G. Lechner and L. Sangaletti, Integral representations of f-divergences for general von Neumann algebras|https://arxiv.org/pdf/2607.05195v1#page=12
+38.14|Xu|Preprint (2000)|arXiv:math/0004150v1||F. Xu, Algebraic Orbifold Conformal Field Theories|https://arxiv.org/pdf/math/0004150v1#page=12
+39.2|Hiai|Preprint (2024)|arXiv:2404.07617v2||F. Hiai and A. Jenčová, α-z-Rényi divergences in von Neumann algebras, data processing inequality, reversibility, and monotonicity properties in α, z|https://arxiv.org/pdf/2404.07617v2#page=4
+39.3|Myerson|Physical Review Letters 100 (2008), 200502|arXiv:0802.1684v2||A. Myerson and colleagues, High-fidelity readout of trapped-ion qubits|https://arxiv.org/pdf/0802.1684v2#page=2
+40.1|Barreiro|Nature Physics 4 (2008), 282–286|arXiv:1009.5128v1||J. T. Barreiro, T.-C. Wei and P. G. Kwiat, Beating the channel capacity limit for linear photonic superdense coding|https://arxiv.org/pdf/1009.5128v1#page=3
+40.6|Holevo|IEEE Transactions on Information Theory 44 (1998), 269–273|arXiv:quant-ph/9611023v1||A. S. Holevo, The Capacity of Quantum Channel with General Signal States|https://arxiv.org/pdf/quant-ph/9611023v1#page=3
+40.7|Ogawa|Preprint (2001)|arXiv:quant-ph/0110125v1||T. Ogawa and M. Hayashi, A New Proof of the Direct Part of Stein's Lemma in Quantum Hypothesis Testing|https://arxiv.org/pdf/quant-ph/0110125v1#page=2
+40.8,43.7|Hayashi|IEEE Transactions on Information Theory 49 (2003), 1753–1768|arXiv:quant-ph/0206186v4||M. Hayashi and H. Nagaoka, General formulas for capacity of classical-quantum channels|https://arxiv.org/pdf/quant-ph/0206186v4#page=9
+40.9|Qi|Journal of Physics A 51 (2018), 444002|arXiv:1704.01361v4||H. Qi, Q. Wang and M. M. Wilde, Applications of position-based coding to classical communication over quantum channels|https://arxiv.org/pdf/1704.01361v4#page=7
+41.1|Mosley|Preprint (2007), pp. 3–4, Fig. 4a|arXiv:0711.1054v1||P. J. Mosley et al., Heralded generation of ultrafast single photons in pure quantum states|https://arxiv.org/pdf/0711.1054v1#page=3
+41.2|Barrella|Preprint (2013), pp. 23, 29|arXiv:1306.4682v2||T. Barrella, X. Dong, S. A. Hartnoll and V. L. Martin, Holographic entanglement beyond classical gravity|https://arxiv.org/pdf/1306.4682v2#page=23
+41.3|Lin|Preprint (2023), pp. 1–2|arXiv:2303.05444v1||T.-C. Lin and J. McGreevy, Conformal field theory ground states as critical points of an entropy function|https://arxiv.org/pdf/2303.05444v1#page=1
+42.3|Bostelmann|Reviews in Mathematical Physics 23 (2011), 1115–1156|arXiv:1105.2781v2||H. Bostelmann, G. Lechner and G. Morsella, Scaling limits of integrable quantum field theories|https://arxiv.org/pdf/1105.2781v2#page=33
+42.4|Monz|Physical Review Letters 106 (2011), 130506|arXiv:1009.6126v2||T. Monz and colleagues, 14-qubit entanglement, creation and coherence|https://arxiv.org/pdf/1009.6126v2#page=2
+42.5,44.4|Faulkner|Letters in Mathematical Physics 112 (2022), 26|arXiv:2010.05513v1||T. Faulkner and S. Hollands, Approximate recoverability and relative entropy II, 2-positive channels of general von Neumann algebras|https://arxiv.org/pdf/2010.05513v1#page=5
+43.2|Hayden|Physical Review D 87 (2013), 046003|arXiv:1107.2940v2||P. Hayden, M. Headrick and A. Maloney, Holographic Mutual Information is Monogamous|https://arxiv.org/pdf/1107.2940v2#page=7
+43.2|Calabrese|Preprint (2010), §§2.3, 3.2.2|arXiv:1011.5482v1||P. Calabrese, J. Cardy and E. Tonni, Entanglement entropy of two disjoint intervals in conformal field theory II|https://arxiv.org/pdf/1011.5482v1#page=4
+43.4|Audenaert|Physical Review Letters 98 (2007), 160501|arXiv:quant-ph/0610027v1||K. M. R. Audenaert, J. Calsamiglia, Ll. Masanes, R. Muñoz-Tapia, A. Acín, E. Bagan and F. Verstraete, The Quantum Chernoff Bound|https://arxiv.org/pdf/quant-ph/0610027v1#page=2
+43.5|Sen|Sādhanā 46 (2021)|arXiv:1806.07278v3||P. Sen, Unions, intersections and a one-shot quantum joint typicality lemma|https://arxiv.org/pdf/1806.07278v3#page=22
+43.6|Winter|Communications in Mathematical Physics 347 (2016)|arXiv:1507.07775v6||A. Winter, Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints|https://arxiv.org/pdf/1507.07775v6#page=2
+43.10|Erven|Nature Photonics 8 (2014), 292–296|arXiv:1309.1379v1||C. Erven et al., Experimental three-photon quantum nonlocality under strict locality conditions|https://arxiv.org/pdf/1309.1379v1#page=3
+44.1|Bourin|Preprint (2020), Theorem 2.5, p. 4|arXiv:2004.09993v1||J.-C. Bourin and E.-Y. Lee, Clarkson–McCarthy inequalities with unitary and isometry orbits|https://arxiv.org/pdf/2004.09993v1#page=4
+44.2|Mosonyi|Preprint (2013), Lemma II.2 and Eq. (16)|arXiv:1309.3228v5||M. Mosonyi and T. Ogawa, Quantum hypothesis testing and the operational interpretation of the quantum Rényi relative entropies|https://arxiv.org/pdf/1309.3228v5#page=4
+44.8|Clarke|Physical Review A 64 (2001), 012303|arXiv:quant-ph/0008028v2||R. B. M. Clarke and collaborators, Experimental realization of optimal detection strategies for overcomplete states|https://arxiv.org/pdf/quant-ph/0008028v2#page=11
+45.2|Lunin|Preprint (2000), Eq. (7.49)|arXiv:hep-th/0006196v3||O. Lunin and S. D. Mathur, Correlation functions for M^N/S_N orbifolds|https://arxiv.org/pdf/hep-th/0006196v3#page=51
+45.4|Haehl|Preprint (2014), Eq. (6.4) and Theorem 6|arXiv:1412.2759v3||F. M. Haehl and M. Rangamani, Permutation orbifolds and holography|https://arxiv.org/pdf/1412.2759v3#page=29
+45.4|Bantay|Preprint (1998), Eqs. (1)–(2), (7)|arXiv:hep-th/9808023||P. Bantay, Orbifoldization, covering surfaces and uniformization theory|https://arxiv.org/pdf/hep-th/9808023#page=2
+45.5|Belin|Preprint (2025), Eqs. (2.11)–(2.13)|arXiv:2502.01734v3||A. Belin, S. Bintanja, A. Castro and W. Knop, Symmetric product orbifold universality and the mirage of an emergent spacetime|https://arxiv.org/pdf/2502.01734v3#page=9
+45.6|Belin|Preprint (2014), Eq. (61)|arXiv:1412.7159||A. Belin, C. A. Keller and A. Maloney, String universality for permutation orbifolds|https://arxiv.org/pdf/1412.7159#page=17
+45.6|Belin|Preprint (2015), §2.3|arXiv:1509.01256v1||A. Belin, C. A. Keller and A. Maloney, Permutation orbifolds in the large N limit|https://arxiv.org/pdf/1509.01256v1#page=11
+23.1|Diermaier|Nature Communications 8, 15749 (2017)|10.1038/ncomms15749||M. Diermaier et al., In-beam measurement of the hydrogen hyperfine splitting and prospects for antihydrogen spectroscopy|https://doi.org/10.1038/ncomms15749
+28.2|Hastings|Physical Review A 76 (2007), 032315|10.1103/PhysRevA.76.032315||M. B. Hastings, Random Unitaries Give Quantum Expanders|https://arxiv.org/pdf/0706.0556v1#page=2
+29.1|Pan|Physical Review Letters 86 (2001), 4435–4438|10.1103/PhysRevLett.86.4435||J.-W. Pan, M. Daniell, S. Gasparoni, G. Weihs and A. Zeilinger, Experimental Four-photon Entanglement and High-fidelity Teleportation|https://arxiv.org/pdf/quant-ph/0104047v1#page=3
+29.2|Meckes|Electronic Communications in Probability 18 (2013), no. 78, 1–13|10.1214/ECP.v18-2551||E. Meckes and M. Meckes, Spectral measures of powers of random matrices|https://arxiv.org/pdf/1210.2681v3#page=13
+30.1|Häffner|Nature 438 (2005), 643–646|10.1038/nature04279||H. Häffner et al., Scalable multi-particle entanglement of trapped ions|https://arxiv.org/pdf/quant-ph/0603217v1#page=17
+30.3,32.2|Casini|Journal of High Energy Physics 05 (2011), 036|10.1007/JHEP05(2011)036||H. Casini, M. Huerta and R. C. Myers, Towards a derivation of holographic entanglement entropy|https://arxiv.org/pdf/1102.0440v2#page=8
+30.4|Zou|Physical Review Letters 126 (2021), 120501|10.1103/PhysRevLett.126.120501||Y. Zou et al., Universal tripartite entanglement in one-dimensional many-body systems|https://arxiv.org/pdf/2011.11864v2#page=4
+30.5|Wang|Preprint (2026)|arXiv:2608.02600v4||Q. Wang, A Unified Complexity Framework for Quantum Property Testing|https://arxiv.org/pdf/2608.02600v4#page=37
+30.6|Chen|IEEE Transactions on Information Theory 72 (2026), 7578–7603|10.1109/TIT.2026.3697790||K. Chen, Q. Wang and Z. Zhang, Local Test for Unitarily Invariant Properties of Bipartite Quantum States|https://arxiv.org/pdf/2404.04599v4#page=28
+30.6|O’Donnell|Preprint (2015)|arXiv:1501.05028v1||R. O’Donnell and J. Wright, Quantum Spectrum Testing|https://arxiv.org/pdf/1501.05028v1#page=56
+32.1|Faulkner|JHEP 08 (2017), 057|arXiv:1705.03026v1||T. Faulkner, F. M. Haehl, E. Hijano, O. Parrikar, C. Rabideau and M. Van Raamsdonk, Nonlinear Gravity from Entanglement in Conformal Field Theories|https://arxiv.org/pdf/1705.03026v1#page=22
+32.3|Faulkner|Preprint (2015)|arXiv:1412.5648v2||T. Faulkner, Bulk Emergence and the RG Flow of Entanglement Entropy|https://arxiv.org/pdf/1412.5648v2
+32.4|Klebanov|Preprint (1999)|arXiv:hep-th/9905104v2||I. R. Klebanov and E. Witten, AdS/CFT Correspondence and Symmetry Breaking|https://arxiv.org/pdf/hep-th/9905104v2#page=7
+32.5|Ma|Preprint (2026)|arXiv:2611.12715v2||C.-T. Ma, Bulk Energy and Volume Response of Entanglement Wedge Polygons from Interval Entropies|https://arxiv.org/pdf/2611.12715v2#page=22
+32.6|Tong|Lecture notes (2012)|arXiv:0908.0333v3||D. Tong, Lectures on String Theory|https://arxiv.org/pdf/0908.0333v3#page=140
+32.7|Sárosi|Preprint (2017)|arXiv:1705.01486v3||G. Sárosi and T. Ugajin, Modular Hamiltonians of excited states, OPE blocks and emergent bulk fields|https://arxiv.org/pdf/1705.01486v3#page=7
+32.8|Pappadopulo|Preprint (2015)|arXiv:1208.6449v3||D. Pappadopulo, S. Rychkov, J. Espin and R. Rattazzi, OPE Convergence in Conformal Field Theory|https://arxiv.org/pdf/1208.6449v3#page=4
+32.10|Peschel|Preprint (2002)|arXiv:cond-mat/0212631v1||I. Peschel, Calculation of reduced density matrices from correlation functions|https://arxiv.org/pdf/cond-mat/0212631v1#page=3
+32.11|Graham|Preprint (1999)|arXiv:math/9909042v1||C. R. Graham, Volume and Area Renormalizations for Conformally Compact Einstein Metrics|https://arxiv.org/pdf/math/9909042v1#page=4
+33.1|Hubeny|JHEP 07 (2007) 062|arXiv:0705.0016v3||V. E. Hubeny, M. Rangamani and T. Takayanagi, A covariant holographic entanglement entropy proposal|https://arxiv.org/pdf/0705.0016v3#page=26
+33.2|Kundić|Astrophysical Journal 482 (1997) 75|arXiv:astro-ph/9610162v2||T. Kundić et al., A robust determination of the time delay in 0957+561A,B and a measurement of the global value of Hubble's constant|https://arxiv.org/pdf/astro-ph/9610162v2.pdf#page=22
+33.3|Wall|Classical and Quantum Gravity 31 (2014) 225007|arXiv:1211.3494v4||A. C. Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy|https://arxiv.org/pdf/1211.3494v4#page=6
+33.5|Bartnik|Acta Mathematica 161 (1988), 145–181|10.1007/BF02392297||R. Bartnik, Regularity of variational maximal surfaces|https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6422-11511_2006_Article_BF02392297.pdf#page=33
+33.6|Koeller|Physical Review D 94 (2016) 024026|arXiv:1512.06109v2||J. Koeller and S. Leichenauer, Holographic proof of the quantum null energy condition|https://arxiv.org/pdf/1512.06109v2#page=6
+33.7|Allais|JHEP 01 (2012) 102|arXiv:1110.1607v1||A. Allais and E. Tonni, Holographic evolution of the mutual information|https://arxiv.org/pdf/1110.1607v1#page=4
+33.8|Callan|JHEP 06 (2012) 081|arXiv:1204.2309v1||R. Callan, J.-Y. He and M. Headrick, Strong subadditivity and the covariant holographic entanglement entropy formula|https://arxiv.org/pdf/1204.2309#page=16
+33.9|Harvard Math 212b|Handout, January 28, 2005|Rademacher’s theorem|||https://abel.math.harvard.edu/archive/212b_spring_05/handouts/Rademacher.pdf#page=6
+33.10|MIT 18.156|Lecture 16, April 13, 2004|Elliptic regularity|||https://ocw.mit.edu/courses/18-156-differential-analysis-spring-2004/001210200bdd9ab37d9c20bf897d605f_da5.pdf#page=2

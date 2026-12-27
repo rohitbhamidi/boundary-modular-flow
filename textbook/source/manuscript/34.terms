@@ -1,0 +1,10 @@
+34-win|win bit|-|34.1|A binary record of whether the measured signs satisfy the prescribed relation for the chosen settings.||win counts
+34-tie|tie|x=1/2|34.1|A placement with equal candidate costs for the two endpoint pairings. Four equal arcs give this placement.||equal cost
+34-allowance|allowance|B(c)|34.5|The upper estimate for the positive-part mean in excess of the normal value at the tie.||
+34-kappa|variance per unit chiral charge|\kappa|34.2|The coefficient in the variance of the two-ray signed reading at the tie, using the charge of one ray as the unit.||
+34-normal|normal prediction at the tie|G(c)|34.2|Mean positive part of a centered normal variable with the same variance as the signed vacuum reading at equal cost.||normal value at the tie
+34-standardmoment|standardized fourth moment|M|34.3|The fourth moment of a centered reading divided by the square of its variance. Here the symbol denotes the supremum of that ratio over the indicated auxiliary charges.||
+34-lowerlimit|lower limit|\liminf|34.4|The limit of the infima over successive tails of a sequence.||
+34-upperlimit|upper limit|\limsup|34.5|The limit of the suprema over successive tails of a sequence.||
+34-seed|seed|-|34.6|The original theory before taking copies.||seed vacuum
+34-copies|ordinary copies|-|34.6|Independent preparations with all detector labels retained and with the whole product algebra available.||ordinary independent copies

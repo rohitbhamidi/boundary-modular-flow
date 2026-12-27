@@ -1,0 +1,9 @@
+43-window|Threshold kernel|K(z)|43.1|Change of the gain on a ramp as its starting position moves by a fixed positive amount. Equivalently the length of the overlap in the moving-window calculation.||
+43-false|False acceptance mass|q|43.1|Trace of the unnormalized comparison against the accepting effect. The comparison may have total mass below one.||
+43-ordered|Ordered correlation|\chi_m|43.3|Vacuum expectation of a product of exponentials of readings in a prescribed order on a block of independent copies. The order matters if two readings act on a common system.||
+43-wiring|Wiring|X|43.4|Pair of permutations sending each row of the first bank to a position in each of the other two.||
+43-assign|Position pair|X_i|43.4|Two destinations of a given row in the three-bank assignment problem.||
+43-match|Matched entropy|S|43.5|Sum of three single-arc log costs with matched endpoint subtractions, less the full total correlation divided by one third of the charge. The gap presentation gives the same number.||
+43-gumbel|Centered Gumbel variable|G_i|43.6|Negative logarithm of an exponential variable of mean one with its own mean subtracted.||
+43-flip|Flip|f_{ijkl}|43.6|Difference between the score noises of the two noncrossing matchings on four ordered marks.||
+43-signed|Signed density|f(g)|43.6|Integrable function giving a signed measure when multiplied by Lebesgue measure. It can assign a negative integral to a set.||

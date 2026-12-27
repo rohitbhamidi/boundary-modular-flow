@@ -1,0 +1,807 @@
+# Comparing a joint state with a product
+Leave both spin detectors running, but delay the record from $C$ by one pulse. The entry from $A$ on pulse $n$ is now paired with the entry from $C$ on pulse $n-1$. Apart from the unmatched ends, each detector still reports its old tally. A technician with the pulse labels could recover the original coincidences. An observer with only the delayed pairs must draw conclusions from a different table.
+Set both detectors vertically and use the singlet of @singlet on every pulse. The two readings from one emission never agree. After the delay an agreement involves two independent emissions (A06), each of which gives either sign with probability one half at the detector we use.
+=twodelay \Pr(00)=\tfrac12\cdot\tfrac12 :: vertical singlet marginals @singtab, independent emissions A06
+> =1/4 :: multiply
+> \Pr(11)=\tfrac12\cdot\tfrac12 :: second outcome of each spin, A04 and A06
+> =1/4 :: multiply
+> \Pr(\text{match})=1/4+1/4 :: disjoint alternatives, A04
+> =1/2 :: add
+Each delayed pair agrees with probability one half. Consecutive delayed pairs still share one emission. The same change occurs before measurement if we deliver the spin at $A$ from one emission and the spin at $C$ from another. Even a joint apparatus now receives independently prepared inputs, although every single-spin experiment gives the old probabilities. The comparison between the original joint state and the one prepared independently should tell us what this substitution loses. In the ring example the two spins also have neighbors, so we shall first have to find the state of the observed pair alone.
+## 2.1 | Amplitudes as a matrix
+Put one spin in each of the four regions of the ring in §1.4. Our detectors retain the spins at $A$ and $C$. Summing over the discarded spins will be simpler if all the alternatives for the two gaps occupy one row for each fixed observed pair. Denote the fourth arc by $D_{\rm arc}$, reserving $D$ alone for an operator in §2.3, and abbreviate the two gaps together by $BD$. Use $0$ for up and $1$ for down. In physical order $A,B,C,D_{\rm arc}$ the four digits run from $0000$ through $1111$, with the last changing fastest. Moving $C$ beside $A$ makes the observed pair a row label and the gap pair a column label. This only relabels the tensor factors in A01.
+=tworeorder [DEFINED] \ket{abcd}\longmapsto\ket{ac}\otimes\ket{bd} :: group the observed and gap labels
+> \ket{0000}\longmapsto\ket{00}\otimes\ket{00} :: all up
+> \ket{1111}\longmapsto\ket{11}\otimes\ket{11} :: all down
+The all-up state occupies the first cell and the all-down state the last. A fair choice between them and a superposition with equal weights would put the same probabilities in those two cells. Only in the superposition do we have a definite relative phase between the amplitudes. We shall use a single vector for the whole preparation, as in the four-spin state of Greenberger, Horne and Zeilinger, abbreviated GHZ. [^1] Their spin labels and sign differ from ours. Their state takes our form if we interchange the labels on the last two spins and change the phase of one basis vector on the first. The symbol $\propto$ leaves an overall nonzero scalar unspecified.
+!INPUT|A201|
+=twoghzphase [CITED] \ket{\psi_{\rm source}}\propto\ket{0011}-\ket{1100} :: physical order, [^1]
+> \longmapsto \ket{0000}-\ket{1111} :: interchange up and down at sites three and four
+> \longmapsto \ket{0000}+\ket{1111} :: reverse the phase of down at site one
+> \|\ket{0000}+\ket{1111}\|^2=1+1 :: orthonormal product basis, A01
+> =2 :: add
+In our convention the two terms now have the same sign. Their sum has squared length two, so we divide by the square root of two before reading off the amplitudes in our new order.
+=ghz \ket{\psi_{\rm GHZ}}=(\ket{0000}+\ket{1111})/\sqrt2 :: divide by the positive length, A201
+> =(\ket{00}\otimes\ket{00}+\ket{11}\otimes\ket{11})/\sqrt2 :: @tworeorder
+Each of the two occupied cells thus has amplitude one over the square root of two. When more cells are occupied we need a way to keep their phases as well as their magnitudes until the measurement has been specified.
+!Definition|State matrix|In chosen orthonormal bases write $M_{ij}$ for the coefficient of the left label $i$ on $AC$ and the right label $j$ on $BD$. Either label can be a string. The matrix can be rectangular. Its transpose interchanges indices. Its adjoint also conjugates entries.
+The sum of the squared moduli must still be one after regrouping the labels. The two entries of the GHZ matrix provide a direct check.
+=state \ket\psi=\sum_{ij}M_{ij}\ket i\otimes\ket j :: expand in the product basis, A01
+> \sum_{ij}|M_{ij}|^2=\langle\psi|\psi\rangle :: orthonormality, @amplitudes
+> =1 :: A201
+> [DEFINED] (M^{\mathsf T})_{ji}=M_{ij} :: transpose
+> [DEFINED] (M^*)_{ji}=\overline{M_{ij}} :: adjoint
+> M_{\rm GHZ}=\frac{1}{\sqrt2}\begin{array}{c|cccc}AC\backslash BD&00&01&10&11\\ \hline 00&1&0&0&0\\01&0&0&0&0\\10&0&0&0&0\\11&0&0&0&1\end{array} :: coefficients from @ghz
+> \sum_{ij}|M_{ij}|^2=|1/\sqrt2|^2+|1/\sqrt2|^2 :: occupied pairs $(00,00)$ and $(11,11)$
+> =1/2+1/2 :: square the moduli
+> =1 :: add
+The squared moduli add to one and give equal probabilities to the two ends of the diagonal. In a simultaneous vertical measurement each group therefore sees $00$ or $11$ with probability one half by A02, and the gap record predicts the entire observed pair. Predictions along other axes require the density operator on each side.
+### The transpose on the right
+Discarding the gaps contracts column labels in the amplitude and its complex conjugate. Discarding the observed spins instead contracts row labels. In the second calculation ordinary matrix multiplication places the conjugate on the other index from the one in the physical density. The interpretation of the matrix product therefore depends on the choice of right coordinates.
+!INPUT|A203|
+!Result|Side densities|Under A01–A03 and A201 the left density is $\rho=MM^*$ and the physical right density is $(M^*M)^{\mathsf T}$. We use the right density $\nu=M^*M$ on a copy with conjugated coordinates, by A203. This lets us use ordinary matrix multiplication on both sides. [^2]
+Write $\varrho$ for the full density. In a pair of basis indices, a comma separates the row and column of an operator. Taking each partial trace in turn will show where the two conjugations fall.
+=sides \varrho_{ij,kl}=\langle ij|\psi\rangle\langle\psi|kl\rangle :: pure projector, @density
+> =M_{ij}\overline{M_{kl}} :: @state
+> \rho_{ik}=\sum_j\varrho_{ij,kj} :: discard the right by @partial
+> =\sum_j M_{ij}\overline{M_{kj}} :: insert projector entries
+> =\sum_j M_{ij}(M^*)_{jk} :: adjoint in @state
+> =(MM^*)_{ik} :: matrix multiplication
+> (\varrho_{BD})_{jl}=\sum_i\varrho_{ij,il} :: discard the left by @partial
+> =\sum_i M_{ij}\overline{M_{il}} :: insert projector entries
+> =\sum_i M_{ij}(M^*)_{li} :: adjoint
+> =\sum_i(M^*)_{li}M_{ij} :: commute scalar factors
+> =(M^*M)_{lj} :: matrix multiplication
+> =((M^*M)^{\mathsf T})_{jl} :: interchange indices
+> [DEFINED] \nu=\varrho_{BD}^{\mathsf T} :: copied right density, A203
+> =M^*M :: transpose twice
+The ordinary left product gives the physical density directly. On the right we obtain its counterpart only after transposing the product. Keeping the product itself requires a corresponding change to the test vector.
+!Definition|Conjugate space|Represent a right vector $\ket v$ by a vector $\ket{\bar v}$ with conjugated coordinates in the copied basis. Addition is preserved. Multiplying the original vector by a scalar multiplies its copy by the conjugate scalar. The matrix $M$ acts linearly on the copy.
+Selecting one right outcome leaves a list of left amplitudes. The conjugated coordinates enter because this selection uses a bra on the right. For a unit vector $\ket v$ with coordinates $v_j$, let $a_i$ be the resulting unnormalized left coefficient.
+=twocopy a_i=\langle i,v|\psi\rangle :: projection, A02 and A03
+> =\sum_j M_{ij}\langle v|j\rangle :: expand on the right, @state
+> =\sum_j M_{ij}\overline{v_j} :: bra coordinates
+> =(M\ket{\bar v})_i :: matrix product
+> \overline{\varrho_{BD}}=\varrho_{BD}^{\mathsf T} :: Hermiticity, @partialherm
+> =\nu :: @sides
+Multiplication by the state matrix takes the conjugated test vector to the selected left column. Its squared length gives the original outcome probability. We also want to use the copied density to calculate entropy, which requires the whole list of eigenvalues. If $\varrho_{BD}\ket v=\mu\ket v$, conjugating the equation preserves its real eigenvalue.
+To check that the copied vectors still form an orthonormal basis, take $\ket{v_k}$ and $\ket{v_l}$ from a complete orthonormal set of eigenvectors, called an eigenbasis, and compare their overlaps before and after conjugation.
+=twocopyeig \overline{\varrho_{BD}}\ket{\bar v}=\bar\mu\ket{\bar v} :: conjugate both sides
+> \nu\ket{\bar v}=\bar\mu\ket{\bar v} :: @twocopy
+> =\mu\ket{\bar v} :: real eigenvalue, §1.2 finite spectral theorem
+> \langle\bar v_k|\bar v_l\rangle=\overline{\langle v_k|v_l\rangle} :: conjugate coordinates
+> =\delta_{kl} :: orthonormal basis has real overlaps
+Here $\delta_{kl}$ is one for equal indices and zero otherwise. An eigenbasis therefore gives an eigenbasis of the copy with the same list of eigenvalues.
+Real amplitudes would conceal the error of keeping the original test vector on the copy. Take instead the row $M=(1,\mathrm i)/\sqrt2$ and the physical test vector $b=(1,\mathrm i)^{\mathsf T}/\sqrt2$. The single left basis vector factors out of the ket. Since the physical right ket is precisely $b$, the test must succeed with certainty. Compare testing the copied density with $b$ and with its copy $\bar b$.
+=twocopyexample \Pr(b)=|\langle b|b\rangle|^2 :: physical test, A02
+> =1 :: unit length
+> \langle\bar b|b\rangle=(1+\mathrm i^2)/2 :: conjugate the coordinates of the copied ket in the bra
+> =(1-1)/2 :: imaginary unit squared
+> =0 :: subtract
+> \langle b|\nu|b\rangle=|\langle\bar b|b\rangle|^2 :: @sides for this row
+> =0 :: wrong test vector on the copy
+> \langle\bar b|\nu|\bar b\rangle=|\langle\bar b|\bar b\rangle|^2 :: use the copied vector
+> =1 :: norm preserved
+Using the original test vector on the copy changes certainty into probability zero. Conjugating the vector restores probability one. Exercise 2 checks the two matrices entry by entry.
+### Bases for the two sides
+The transpose has left the eigenvalues unchanged. We still seem to have to diagonalize one matrix for the observed pair and another for the gaps. A way to find both lists at once is to ask which right outcomes leave mutually orthogonal left vectors. Schmidt treated paired eigenfunctions of a nonsymmetric kernel, and Schrödinger wrote a quantum state in paired bases for two separated systems. We give the finite argument, allowing the two sides to have different dimensions.
+!Result|Schmidt decomposition|For a finite pure state on two sides, A01 and A201, one can choose bases in which $M$ has only positive entries at paired diagonal positions and zeros elsewhere. This is its singular value decomposition. The positive entries are the singular values, also called Schmidt coefficients of the ket. Their squares give the positive eigenvalues of both physical densities, with multiplicities. This computes the two entropies from one list. [^3]
+The rank of $M$ is the dimension of its range. The search for as many pairs as this rank begins on the copied right side, where the squared length $\langle x|x\rangle$ of a vector $x$ can be compared with its squared length after applying $M$. The operator in this second quadratic form must be Hermitian and positive if we are to take square roots of its eigenvalues.
+=twogram \nu^*=(M^*M)^* :: @sides
+> =M^*M :: reverse the factors and take adjoints
+> \langle x|\nu|x\rangle=\langle x|M^*M|x\rangle :: @sides
+> =\langle Mx|Mx\rangle :: adjoint property
+> =\|Mx\|^2 :: squared length
+> \ge0 :: nonnegative norm
+The quadratic form of the copied density is exactly the squared output length and is therefore nonnegative. Choose a complete orthonormal eigenbasis $\ket{\bar v_k}$ of this Hermitian matrix by §1.2, @finiteroot and @finitecomplement. Let $\mu_k$ be the corresponding eigenvalues. The output length tells us which of these directions can have a partner.
+=twonull \|M\ket{\bar v_k}\|^2=\langle\bar v_k|\nu|\bar v_k\rangle :: @twogram
+> =\mu_k\langle\bar v_k|\bar v_k\rangle :: eigenvalue equation
+> =\mu_k :: normalization
+> \mu_k\ge0 :: nonnegative squared length
+> M\ket{\bar v_k}=0\quad(\mu_k=0) :: zero norm
+An eigenvector with zero eigenvalue gives zero on the left. Every other output has length equal to the positive square root of the eigenvalue. Divide by that length and check the overlaps, since unit length alone does not make these vectors a basis. In this calculation positive indices $k,l$ mean indices with positive eigenvalues.
+=leftbasis [DEFINED] \ket{u_k}=\frac{M\ket{\bar v_k}}{\sqrt{\mu_k}} :: normalize by @twonull
+> \langle u_l|u_k\rangle=\frac{\langle M\bar v_l|M\bar v_k\rangle}{\sqrt{\mu_l}\sqrt{\mu_k}} :: insert normalized vectors
+> =\frac{\langle\bar v_l|M^*M|\bar v_k\rangle}{\sqrt{\mu_l}\sqrt{\mu_k}} :: adjoint
+> =\frac{\langle\bar v_l|\nu|\bar v_k\rangle}{\sqrt{\mu_l}\sqrt{\mu_k}} :: @sides
+> =\frac{\mu_k\langle\bar v_l|\bar v_k\rangle}{\sqrt{\mu_l}\sqrt{\mu_k}} :: eigenvalue equation
+> =\frac{\mu_k\delta_{lk}}{\sqrt{\mu_l}\sqrt{\mu_k}} :: orthonormality
+> =\delta_{lk} :: zero off diagonal and equal positive factors on diagonal
+The normalized outputs are orthonormal. Their weights in the left density follow from the right eigenvalue equation once the left density has been moved through the state matrix.
+=twoleftaction \rho\ket{u_k}=\frac{\rho M\ket{\bar v_k}}{\sqrt{\mu_k}} :: @leftbasis
+> =\frac{(MM^*)M\ket{\bar v_k}}{\sqrt{\mu_k}} :: @sides
+> =\frac{M(M^*M)\ket{\bar v_k}}{\sqrt{\mu_k}} :: associate
+> =\frac{M\nu\ket{\bar v_k}}{\sqrt{\mu_k}} :: @sides
+> =\frac{M\mu_k\ket{\bar v_k}}{\sqrt{\mu_k}} :: eigenvalue equation
+> =\mu_k\frac{M\ket{\bar v_k}}{\sqrt{\mu_k}} :: pull scalar out
+> =\mu_k\ket{u_k} :: @leftbasis
+The left partners have exactly the same eigenvalues as the right vectors we retained. Resolving the identity on the copied right space, including its zero directions, tests whether these pairs account for the entire matrix. In the following sums the condition $+$ on an index means $\mu_k>0$.
+=svd M=M\sum_k\ket{\bar v_k}\bra{\bar v_k} :: complete basis, @resolutionone
+> =\sum_k M\ket{\bar v_k}\bra{\bar v_k} :: distribute
+> =\sum_{k:+} M\ket{\bar v_k}\bra{\bar v_k} :: remove zero images by @twonull
+> =\sum_{k:+}\sqrt{\mu_k}\ket{u_k}\bra{\bar v_k} :: @leftbasis
+> M_{ij}=\sum_{k:+}\sqrt{\mu_k}\langle i|u_k\rangle\langle\bar v_k|\bar j\rangle :: take entry
+> =\sum_{k:+}\sqrt{\mu_k}\langle i|u_k\rangle\overline{\langle\bar j|\bar v_k\rangle} :: adjoint
+> =\sum_{k:+}\sqrt{\mu_k}\langle i|u_k\rangle\langle j|v_k\rangle :: undo coordinate conjugation
+The expansion expresses every output as a combination of the $u_k$, each of which belongs to the range by @leftbasis. Their number is therefore the rank. The only possible source of further eigenvalues would be the extra vectors needed to complete an orthonormal basis on the left. For any such vector $b$, consider every component of its image under the adjoint in the copied basis.
+=twocomplete \langle\bar v_j|M^*|b\rangle=\langle M\bar v_j|b\rangle :: adjoint
+> =0 :: image zero by @twonull or orthogonal by @leftbasis
+> M^*\ket b=0 :: all coordinates vanish
+> \rho\ket b=M(M^*\ket b) :: @sides
+> =0 :: apply $M$ to zero
+Every component of the adjoint output vanishes, so the left density kills each added vector. The two sides can require different numbers of added vectors. For an example with one extra direction on the right, take two rows and three columns with first entry one and the rest zero. Write $e_i$ for the left coordinate vectors and $f_j$ for the copied right coordinate vectors, counting from one.
+Here $\operatorname{diag}$ places the listed numbers on the diagonal and zeros elsewhere.
+=tworect M=\begin{pmatrix}1&0&0\\0&0&0\end{pmatrix} :: example
+> M^*M=\operatorname{diag}(1,0,0) :: column inner products
+> MM^*=\operatorname{diag}(1,0) :: row inner products
+> Mf_1=e_1 :: first column
+> Mf_2=0 :: second column
+> Mf_3=0 :: third column
+> M^*e_2=0 :: missing left direction
+Only the first directions are paired, with singular value one. Add $e_2$ on the left and $f_2,f_3$ on the right. The extra zero on the right creates no further pair. The general expansion @svd still refers to the copy, whereas the ket describes the physical spaces. The bra of the copied right vector supplies the original right coordinates because it conjugates them a second time.
+=schmidt \ket\psi=\sum_{ij}\sum_{k:+}\sqrt{\mu_k}\langle i|u_k\rangle\langle j|v_k\rangle\ket i\otimes\ket j :: @svd in @state
+> =\sum_{k:+}\sqrt{\mu_k}\sum_{ij}\langle i|u_k\rangle\langle j|v_k\rangle\ket i\otimes\ket j :: reorder finite sums
+> =\sum_{k:+}\sqrt{\mu_k}\sum_j\langle j|v_k\rangle\ket{u_k}\otimes\ket j :: sum over left coordinates
+> =\sum_{k:+}\sqrt{\mu_k}\ket{u_k}\otimes\ket{v_k} :: sum over physical right coordinates
+In these bases the ket contains only matched pairs, with a positive coefficient $c_k=\sqrt{\mu_k}$ for each. Its projector still contains products of different pairs. A direct partial trace shows why these cross terms disappear from both densities. By @partial each discarded bra contracts with the corresponding ket.
+=twoschmidttrace \varrho=\sum_{k,l:+}c_kc_l\ket{u_k}\bra{u_l}\otimes\ket{v_k}\bra{v_l} :: @schmidt and real coefficients
+> \rho=\sum_{k,l:+}c_kc_l\ket{u_k}\bra{u_l}\langle v_l|v_k\rangle :: trace the right
+> =\sum_{k,l:+}c_kc_l\ket{u_k}\bra{u_l}\delta_{lk} :: orthonormality
+> =\sum_{k:+}c_k^2\ket{u_k}\bra{u_k} :: contract $l$
+> \varrho_{BD}=\sum_{k,l:+}c_kc_l\langle u_l|u_k\rangle\ket{v_k}\bra{v_l} :: trace the left
+> =\sum_{k,l:+}c_kc_l\delta_{lk}\ket{v_k}\bra{v_l} :: @leftbasis
+> =\sum_{k:+}c_k^2\ket{v_k}\bra{v_k} :: contract $l$
+Both traces eliminate the cross terms by orthogonality, leaving the same list of positive squared coefficients. Entropy ignores the extra zeros by @zeroentropy, so this common list determines both entropies.
+=equal S(AC)=-\sum_{k:+}\mu_k\log\mu_k :: @von and $c_k^2=\mu_k$
+> =S(BD) :: @twoschmidttrace and zero terms contribute zero by @zeroentropy
+Thus the entropies on opposite sides of a pure whole agree, even for unequal dimensions. The all-up product gives $-\log1=0$ on each side. For GHZ the matrix in @state is already diagonal, so the increase comes from the second occupied cell.
+=twoghzent \rho=\operatorname{diag}(1/2,0,0,1/2) :: square row lengths in @state, distinct rows orthogonal
+> \nu=\operatorname{diag}(1/2,0,0,1/2) :: square column lengths, distinct columns orthogonal
+> S(AC)=-2(1/2)\log(1/2) :: @von
+> =-\log(1/2) :: multiply
+> =\log2 :: reciprocal
+> \simeq0.69315\ \text{nat} :: numerical value
+The two equal weights give the natural logarithm of two in nats on each side. Tracing the two product terms of @ghz gives the same positive weights, since the gap strings are orthogonal and the cross terms vanish on tracing the gaps. Changing the squared coefficients to $p,1-p$ gives the binary entropy @classical down to either product endpoint. A classical fair choice between all up and all down has the same two reduced densities. No measurement restricted to either pair distinguishes these preparations, yet the full density of the classical choice lacks the off-diagonal terms and fails A201.
+### Four trapped ions
+In a four-ion experiment Sackett and colleagues had to distinguish just this coherence from a population of the two extreme states. They used two internal levels of each trapped ion for the two spin labels. [^8] The distribution of fluorescence photon counts over repeated preparations let them infer how many ions were in the down level. The extreme probabilities $P_0,P_4$ give the populations of all up and all down, but to test the superposition we also need the magnitude $r$ of the density matrix entry joining them. An additional rotation through $\pi/2$ with variable phase makes this coherence visible in the parity, the probability of an even number down minus the probability of an odd number down. Under their pulse and detection model the amplitude at four times the scanned phase is $2r$. [^8] The populations and the coherence together give a single test of the target.
+!Definition|Fidelity to a pure target|For an experimental density $\sigma$ and a unit target ket $G$, use the dimensionless projection probability $F=\langle G|\sigma|G\rangle$. Here the relative phase of the target matches the measured coherence. We absorb that phase in the basis of one spin.
+Write $a$ and $b$ for the all-up and all-down vectors and $G=(a+b)/\sqrt2$ in this basis. Let $\sigma_{ab}=\langle a|\sigma|b\rangle$, with other subscripts read in the same way. Expanding the projection probability will show why the coherence enters twice, once for each order of the two extreme states.
+=twoions F=(\bra a+\bra b)\sigma(\ket a+\ket b)/2 :: insert target, A02
+> =(\sigma_{aa}+\sigma_{ab}+\sigma_{ba}+\sigma_{bb})/2 :: distribute
+> =(P_0+P_4+\sigma_{ab}+\sigma_{ba})/2 :: identify populations
+> =(P_0+P_4+2\operatorname{Re}\sigma_{ab})/2 :: Hermiticity
+> =(P_0+P_4+2r)/2 :: aligned phase, [^8] Eq. (6)
+> [CITED] (P_0,P_4,r)=(0.35,0.35,0.215) :: four-ion entries, [^8] Table 1
+> F=(0.35+0.35+2\cdot0.215)/2 :: substitute displayed central values
+> =(0.70+2\cdot0.215)/2 :: add populations
+> =(0.70+0.43)/2 :: double coherence
+> =1.13/2 :: add
+> =0.565 :: divide
+> [CITED] F_{\rm reported}=0.57\pm0.02 :: published value and uncertainty, [^8] p. 257
+The tabulated entries give 0.565, consistent with the reported 0.57 and its uncertainty of 0.02. The ideal pure target has $F=1$ by normalization, so the reported central value falls short by $1-0.57=0.43$ with the same published uncertainty. The authors’ test excludes mixtures of states that factor across a division into two nonempty groups when $F>1/2$ under their model. [^8] The reported value lies above that threshold and gives evidence of four-ion entanglement. It leaves purity, equality of the two pair entropies and their ideal value $\log2$ undetermined. The extreme populations and their coherence leave other matrix entries free. Counts with two ions down, for instance, do not specify which two are down, information needed for a partial trace. The preceding entropy calculation concerns the ideal ket.
+### The independent preparations
+The original delay broke the correlations between $A$ and $C$. Grouping them in one row has kept those correlations in the left density, which is the quantity to compare with the result of the delay. Make the corresponding replacement within the gaps. By @product summing over all results at one station gives the original probabilities at the other because the discarded probabilities sum to one. We call these two preparations the product references.
+=refs [DEFINED] P=\varrho_A\otimes\varrho_C :: left product, @product
+> [DEFINED] Q=(\varrho_B\otimes\varrho_{D_{\rm arc}})^{\mathsf T} :: right product in copied coordinates, A203
+Each reference is a tensor product of the individual densities, with the right product transposed on the copy. A comparison by logarithms encounters a difficulty wherever the reference gives zero probability. The eigenvalues of a positive matrix distinguish those directions.
+!Definition|Support|The kernel of an operator consists of the vectors it sends to zero. The support of a positive operator $R$, written $\operatorname{supp}R$, is the span of its eigenvectors with positive eigenvalues. By the finite spectral theorem of §1.2 this is the perpendicular complement of its kernel. Write $\mathbf1_R$ for the orthogonal projector onto the support.
+A logarithm has no finite value at zero. If a prediction excludes an event that can actually occur, its contribution to the mean surprise cannot be evaluated by ordinary finite arithmetic. We therefore specify where the finite logarithm is used before comparing the two states.
+!INPUT|A202|
+!Result|Impossible outcomes|For finite density operators under A01–A04 every actual support lies inside its product reference support on that side. Purity A201 is unnecessary. This permits finite logarithmic comparison under A202. A product can assign positive weight to an outcome excluded by correlations.
+The zero directions of a product are simplest to locate in a product basis. Choose eigenbases $\ket i,\ket j$ of the two left marginals with eigenvalues $\lambda_i,\mu_j$, respectively. In the next calculation $ij$ labels one row of $M$. Use $\ket b,\ket d$ on the physical right with eigenvalues $\beta_b,\gamma_d$ and $\ket{\bar b\bar d}$ on its copy. Multiplication of the individual weights exposes all the zeros.
+=twoprodeigen P\ket{ij}=\lambda_i\mu_j\ket{ij} :: @eigprod
+> P=\sum_{ij}\lambda_i\mu_j\ket{ij}\bra{ij} :: insert complete basis
+> Q\ket{\bar b\bar d}=\beta_b\gamma_d\ket{\bar b\bar d} :: @eigprod followed by @twocopyeig
+> Q=\sum_{bd}\beta_b\gamma_d\ket{\bar b\bar d}\bra{\bar b\bar d} :: insert complete copied basis
+A product is zero exactly when at least one factor is zero. Such a direction must also be absent from the actual joint state for the comparison to be finite. For a pure whole let $t_{ij}$ denote the corresponding diagonal entry of $\rho$. A marginal weight is a sum of these entries, and each entry can be written as a squared length.
+=zero t_{ij}=\langle ij|MM^*|ij\rangle :: @sides
+> =\|M^*\ket{ij}\|^2 :: adjoint
+> \lambda_i=\langle i|\varrho_A|i\rangle :: normalized eigenvector
+> =\sum_j t_{ij} :: @partial
+> =\sum_j\|M^*\ket{ij}\|^2 :: insert diagonal
+> \mu_j=\langle j|\varrho_C|j\rangle :: normalized eigenvector
+> =\sum_i t_{ij} :: @partial
+> =\sum_i\|M^*\ket{ij}\|^2 :: insert diagonal
+If $\lambda_i=0$ every term in its row sum vanishes by nonnegativity. If $\mu_j=0$ the column sum forces every term there to vanish. In either case the zero diagonal entry gives a zero vector under the adjoint of the amplitude matrix. This lets us test the action of the whole density, including off-diagonal entries.
+=twokill M^*\ket{ij}=0 :: zero squared norm in @zero
+> \rho\ket{ij}=M(M^*\ket{ij}) :: @sides
+> =0 :: insert zero vector
+The actual left density kills each direction excluded by the left product. For the right side the physical probability $r_{bd}$ of label $bd$ takes the form of a squared length once it has been transferred to the copy.
+=twokillright r_{bd}=\langle bd|\varrho_{BD}|bd\rangle :: A02 and @mean
+> =\langle\bar b\bar d|\nu|\bar b\bar d\rangle :: @twocopy and real diagonal
+> =\langle\bar b\bar d|M^*M|\bar b\bar d\rangle :: @sides
+> =\|M\ket{\bar b\bar d}\|^2 :: adjoint
+> \beta_b=\sum_d r_{bd} :: @partial in the $B$ eigenbasis
+> =\sum_d\|M\ket{\bar b\bar d}\|^2 :: insert diagonal
+> \gamma_d=\sum_b r_{bd} :: @partial in the fourth eigenbasis
+> =\sum_b\|M\ket{\bar b\bar d}\|^2 :: insert diagonal
+> M\ket{\bar b\bar d}=0\quad(\beta_b\gamma_d=0) :: a zero sum forces each squared norm to vanish
+> \nu\ket{\bar b\bar d}=0\quad(\beta_b\gamma_d=0) :: apply $M^*$ and use @sides
+Thus the copied right density also kills every excluded direction. For a mixed whole the diagonal sums still hold by @partial, but we may lack a single amplitude matrix. Either density $R=\rho,\nu$ yields a squared length directly if we take the nonnegative square roots of its eigenvalues in its eigenbasis. The resulting positive square root $R^{1/2}$ squares to $R$. A zero marginal again forces a zero diagonal for every affected unit vector $x$.
+=twomixedzero 0=\langle x|R|x\rangle :: nonnegative diagonal terms in a zero marginal
+> =\langle x|R^{1/2}R^{1/2}|x\rangle :: spectral square root
+> =\|R^{1/2}x\|^2 :: Hermitian square root
+> R^{1/2}x=0 :: zero norm
+> Rx=0 :: apply the square root again
+The square root kills the vector, and hence so does the density. The excluded product vectors span the entire reference kernel on either side. Passing from the kernels to their perpendicular complements will tell us where the logarithms can be taken.
+=nest \ker P\subseteq\ker\rho :: span the zero product vectors, @twoprodeigen and @twomixedzero
+> \ker Q\subseteq\ker\nu :: same argument on the copied basis in @twokillright
+> \operatorname{supp}\rho\subseteq\operatorname{supp}P :: perpendicular complements reverse inclusion
+> \operatorname{supp}\nu\subseteq\operatorname{supp}Q :: take complements on the copy
+On both sides the reference support contains the actual support. The reverse inclusion can fail when correlations exclude pairs of readings that are individually possible. In @ghz each spin marginal is diagonal. Summing over its partner in @twoghzent gives $1/2+0$ for up and $0+1/2$ for down. Each product therefore has four weights $(1/2)(1/2)=1/4$. Opposite readings illustrate the change in probabilities, while the entire lists of weights give the entropy change.
+=twomissing \Pr_\rho(01)=0 :: @twoghzent
+> \Pr_P(01)=1/4 :: independent fair spins
+> S(P)=-4(1/4)\log(1/4) :: @von
+> =\log4 :: reciprocal logarithm
+> S(P)-S(AC)=\log4-\log2 :: @twoghzent
+> =\log2 :: log quotient
+The particular outcome up at the first detector and down at the second goes from impossible to a probability of one quarter. The independent replacement increases the pair entropy by the natural logarithm of two in nats. Here $S(P)$ denotes the entropy of the reference itself. The independent and actual supports have dimensions four and two. For all up, $01$ requires a down result at $C$, absent even from that marginal. Its product probability is $1\cdot0=0$. Both supports have dimension one and both entropies vanish. The Appendix to Chapter 2 checks the ideal pair spectra by tracing the four-spin projector and independently squaring singular values. In an experiment one could test the difference of $\log2$ nats predicted for GHZ by reconstructing the pair before and after the delay. Independent pulses A06 and a fixed preparation are needed. This test of pair correlations alone would also accept the incoherent fair choice described above.
+## 2.2 | Relative entropy of two preparations
+Suppose an observer has learned the independent probabilities in @others from the delayed records. A technician corrects the delay without telling her. With both detectors vertical, she continues to assign probability one quarter to each pair of readings from the singlet. In fact only the two opposite pairs occur and each has probability one half. How much more surprised is she on every trial than someone with the correct table? We measure the excess in nats by A05.
+=twoexcess J(1/4)-J(1/2)=-\log(1/4)-[-\log(1/2)] :: @surprise
+> =\log(1/2)-\log(1/4) :: collect signs
+> =\log[(1/2)/(1/4)] :: log quotient
+> =\log2 :: divide
+> \simeq0.69315\ \text{nat} :: numerical value
+The excess is the natural logarithm of two, about 0.69315 nat per trial. Here the error is the same for both possible outcomes. For an arbitrary prediction the errors can differ in size and even in sign, so each error enters the mean with its actual probability of occurrence.
+### A mistaken probability table
+!Definition|Classical relative entropy|Let $p_i$ be actual probabilities and $q_i$ the reference probabilities used for prediction on the same finite outcome list. The mean excess surprise per trial is the relative entropy of $p$ with respect to $q$. [^4]
+Only outcomes that occur contribute to the average. Their labels form the occupied set $J=\{i:p_i>0\}$. An outcome with $p_i=0$ contributes nothing even when $q_i=0$, whereas a zero prediction on the occupied set gives infinite relative entropy by A202. Begin with $q_i>0$ throughout that set. In $J(p)$ the argument continues to distinguish the surprise function from the set of indices.
+=kl [DEFINED] D_{\rm rel}(p\Vert q)=\sum_{i\in J}p_i[J(q_i)-J(p_i)] :: excess surprise, A04
+> =\sum_{i\in J}p_i[-\log q_i-(-\log p_i)] :: @surprise
+> =\sum_{i\in J}p_i[\log p_i-\log q_i] :: collect signs
+> =\sum_{i\in J}p_i\log(p_i/q_i) :: logarithm of quotient
+The mean is thus the average logarithm of the ratio of the actual to the predicted probability. The infinite value assigned to a zero prediction has a limiting interpretation. Hold the actual table fixed and let one prediction at an occupied index decrease to zero. Even if the remaining predictions change, each of them is bounded above by one.
+=twodiverge p_i\log(p_i/q_i)=p_i(\log p_i-\log q_i) :: logarithm of quotient
+> =p_i\log p_i-p_i\log q_i :: distribute
+> \ge p_i\log p_i :: $q_i\le1$ by A04
+> -p_i\log q_i\longrightarrow+\infty :: positive fixed weight
+The contribution at the selected index diverges and the other terms have finite lower bounds, so none can cancel that divergence. If a spin is certain to be up and the prediction for up is $q_0$, the sole term is $\log(1/q_0)=-\log q_0$. Predicting up with probability 0.9 gives 0.10536 nat per trial. The excess vanishes at one, grows to about 4.60517 nats at 0.01 and is infinite at zero. This last possibility occurs when we reverse the detector comparison. A predictor of perfect anticorrelation excludes every match, yet matches occur after the delay. In less extreme cases the predictor can assign too much weight to one occupied outcome, giving it a negative excess. The sign of the mean is therefore in question.
+!Result|The least mean surprise|For finite probability lists, A04, A05 and A202, classical relative entropy is nonnegative and vanishes exactly for a correct prediction. This tests the entire probability table even when a single outcome is cheaper under the wrong prediction.
+A useful lower bound on each logarithm would leave us with a sum of probabilities, since we know the normalization of both lists. Look at the logarithm of a positive real number $u$. Its tangent at one is linear in $u$, and the sign of the derivative of the difference tells us which function lies above the other.
+=logineq [DEFINED] f(u)=u-1-\log u :: difference from the tangent
+> f'(u)=1-1/u :: differentiate
+> =(u-1)/u :: common denominator
+> f'(u)<0\quad(0<u<1) :: negative numerator
+> f'(u)>0\quad(u>1) :: positive numerator
+> f(1)=1-1-\log1 :: substitute
+> =0 :: evaluate
+> u-1-\log u\ge0 :: unique minimum at one by derivative signs
+> -\log u\ge1-u :: subtract the tangent
+The logarithm lies below its tangent with equality only at one. Apply this inequality to the predicted probability divided by the actual one. The minus sign in the excess surprise then gives a lower bound, and the actual weight in the average cancels the denominator. We keep track also of predictions for outcomes outside $J$.
+=positive \log(p_i/q_i)=-\log(q_i/p_i) :: reciprocal
+> \ge1-q_i/p_i :: @logineq
+> p_i\log(p_i/q_i)\ge p_i(1-q_i/p_i) :: multiply by positive $p_i$
+> D_{\rm rel}(p\Vert q)\ge\sum_{i\in J}p_i(1-q_i/p_i) :: sum and use @kl
+> =\sum_{i\in J}(p_i-q_i) :: distribute
+> =\sum_{i\in J}p_i-\sum_{i\in J}q_i :: split sums
+> =1-\sum_{i\in J}q_i :: actual normalization, A04
+> =\sum_i q_i-\sum_{i\in J}q_i :: predicted normalization
+> =\sum_{i\notin J}q_i :: remove occupied terms
+> \ge0 :: A04
+What remains as a lower bound is the total predicted probability outside the occupied set. This proves nonnegativity. A zero mean requires equality in each tangent bound with positive weight, so $q_i/p_i=1$ on $J$. The complementary sum must vanish as well. Its terms are nonnegative, so the lists agree everywhere. Conversely, identical lists give $\log1=0$ at every occupied index. Equation @twoexcess illustrates strict positivity.
+### States without a common eigenbasis
+The ordered eigenvalue lists of a pure up spin and a pure transverse plus spin are identical, both $1,0$. Yet the transverse minus result, impossible for the second, occurs with probability one half on the first by @spinvert. A comparison of preparations must retain the directions to which they assign their eigenvalues. Umegaki’s trace expression for information does this through the logarithms of the operators. We use it in finite dimension with the support convention A202.
+!Definition|Quantum relative entropy|The support condition for two density operators $\varrho,\varrho'$ on the same finite space is $\operatorname{supp}\varrho\subseteq\operatorname{supp}\varrho'$. If it fails set the cost to $+\infty$. Otherwise use the trace difference below. The matrix logarithm replaces each positive eigenvalue by its logarithm in its own eigenbasis. [^5]
+The first trace uses each actual probability with its own logarithm. For the second trace we keep the same actual state and replace the logarithm by the one belonging to the prediction.
+=rel [DEFINED] D_{\rm rel}(\varrho\Vert\varrho')=\Tr(\varrho\log\varrho)-\Tr(\varrho\log\varrho') :: finite case, A202
+In the first trace extend the product itself by zero on the kernel, as in @von. In the second trace compute the logarithm on the full reference support first, since the actual support vectors need not be its eigenvectors. Only matrix elements between those vectors enter the trace. The two distinct pure spin lines above fail containment and hence have infinite relative entropy. When there is a common eigenbasis with eigenvalues $p_i,q_i$ in that order and containment holds, the classical comparison gives a check on the prescription.
+=twocommon D_{\rm rel}(\varrho\Vert\varrho')=\sum_{i\in J}p_i\log p_i-\sum_{i\in J}p_i\log q_i :: diagonal traces on occupied indices
+> =\sum_{i\in J}p_i(\log p_i-\log q_i) :: collect each index
+> =D_{\rm rel}(p\Vert q) :: @kl
+In a common basis the trace difference is exactly the relative entropy of the two probability lists. Without a common basis the same positivity argument would still work if both preparations could be described for this calculation by probabilities on a single list of labels.
+!Result|Klein’s inequality for states|For finite density operators with convention A202 the quantum relative entropy is nonnegative. It vanishes exactly for equal density operators. This will test equality with a product by a single number. [^6]
+It suffices to treat the finite case. Let $u_i$ and $v_j$ run over complete eigenbases of $\varrho$ and $\varrho'$ with eigenvalues $\lambda_i,\mu_j$, including zeros. The overlap $a_{ij}=\langle u_i|v_j\rangle$ relates their directions. Its squared modulus is the probability of finding the first direction in the second, or the second in the first. We check both normalizations because we shall want to start from either eigenvalue list.
+=overlap \sum_j|a_{ij}|^2=\sum_j\langle u_i|v_j\rangle\langle v_j|u_i\rangle :: conjugate product
+> =\langle u_i|\Big(\sum_j\ket{v_j}\bra{v_j}\Big)|u_i\rangle :: factor the fixed vectors
+> =\langle u_i|u_i\rangle :: @resolutionone
+> =1 :: unit norm
+> \sum_i|a_{ij}|^2=\sum_i\langle v_j|u_i\rangle\langle u_i|v_j\rangle :: conjugate product
+> =\langle v_j|\Big(\sum_i\ket{u_i}\bra{u_i}\Big)|v_j\rangle :: factor
+> =\langle v_j|v_j\rangle :: @resolutionone
+> =1 :: unit norm
+Every row and column of the squared overlaps sums to one. Nussbaum and Szkoła used such overlaps to construct two probability tables in their study of quantum hypothesis testing. [^6] Weight the rows with the actual eigenvalues for one table, and the columns with the predicted eigenvalues for the other. Both tables use the same pairs of indices even though they refer to different preparations. They require no simultaneous measurement of two incompatible observables.
+=compare [CITED] p_{ij}=\lambda_i|a_{ij}|^2 :: first table, [^6] Eq. (11)
+> [CITED] q_{ij}=\mu_j|a_{ij}|^2 :: second table, [^6] Eq. (11)
+> \sum_j p_{ij}=\lambda_i\sum_j|a_{ij}|^2 :: factor
+> =\lambda_i :: @overlap
+> \sum_{ij}p_{ij}=\sum_i\lambda_i :: sum over rows
+> =1 :: trace of $\varrho$
+> \sum_i q_{ij}=\mu_j\sum_i|a_{ij}|^2 :: factor
+> =\mu_j :: @overlap
+> \sum_{ij}q_{ij}=\sum_j\mu_j :: sum over columns
+> =1 :: trace of $\varrho'$
+Both lists have total mass one. We also need to know that the second never assigns zero to an occupied entry of the first. A zero overlap kills both entries. When $\lambda_i>0$ and $\mu_j=0$, the first vector lies in the reference support by the assumed support containment and the second in its kernel, so their overlap vanishes. Thus on $K=\{(i,j):p_{ij}>0\}$ both eigenvalues and the overlap magnitude are positive. Each actual eigenvalue in the first trace is the sum of its row, which brings in the first table. In the second trace isolate the matrix element of the reference logarithm we still have to evaluate.
+=twotraces \Tr(\varrho\log\varrho)=\sum_{\lambda_i>0}\lambda_i\log\lambda_i :: trace in the first basis
+> =\sum_{\lambda_i>0}\Big(\sum_jp_{ij}\Big)\log\lambda_i :: @compare
+> =\sum_{(i,j)\in K}p_{ij}\log\lambda_i :: distribute over occupied entries
+> \Tr(\varrho\log\varrho')=\sum_{\lambda_i>0}\langle u_i|\varrho\log\varrho'|u_i\rangle :: trace on actual support
+> =\sum_{\lambda_i>0}\lambda_i\langle u_i|\log\varrho'|u_i\rangle :: left eigenvector
+> \log\varrho'=\sum_{\mu_j>0}(\log\mu_j)\ket{v_j}\bra{v_j} :: reference support, A202
+The first trace now averages the logarithm of the row eigenvalue against the first table. For the second trace the logarithm is diagonal in the column basis. Inserting its spectral expansion between the row vectors produces one overlap and its conjugate.
+=twocross \Tr(\varrho\log\varrho')=\sum_{\lambda_i>0,\mu_j>0}\lambda_i(\log\mu_j)a_{ij}\overline{a_{ij}} :: insert last line of @twotraces
+> =\sum_{\lambda_i>0,\mu_j>0}\lambda_i|a_{ij}|^2\log\mu_j :: multiply overlap factors
+> =\sum_{\lambda_i>0,\mu_j>0}p_{ij}\log\mu_j :: @compare
+> =\sum_{(i,j)\in K}p_{ij}\log\mu_j :: discard zero weights
+The second trace averages the logarithm of the column eigenvalue against that same first table. Subtracting leaves the logarithm of an eigenvalue ratio. On $K$ the shared overlap factor is positive, so it cancels from the ratio of the two tables.
+=klein \frac{p_{ij}}{q_{ij}}=\frac{\lambda_i|a_{ij}|^2}{\mu_j|a_{ij}|^2} :: @compare
+> =\lambda_i/\mu_j :: cancel positive factor
+> D_{\rm rel}(\varrho\Vert\varrho')=\sum_Kp_{ij}\log\lambda_i-\sum_Kp_{ij}\log\mu_j :: @rel, @twotraces and @twocross
+> =\sum_Kp_{ij}(\log\lambda_i-\log\mu_j) :: collect
+> =\sum_Kp_{ij}\log(\lambda_i/\mu_j) :: log quotient
+> =\sum_Kp_{ij}\log(p_{ij}/q_{ij}) :: substitute ratio
+> =D_{\rm rel}(p\Vert q) :: @kl
+> \ge0 :: @positive
+This converts the full trace difference to a classical relative entropy and proves its sign. If it vanishes, @positive requires $p_{ij}=q_{ij}$ even at zeros. For a nonzero overlap divide by $|a_{ij}|^2$ to get $\lambda_i=\mu_j$, also when one eigenvalue is zero. At zero overlap the eigenvalues need not match. Whether this freedom allows any difference between the operators can be settled by testing $R=\varrho-\varrho'$ with a row vector from one basis and a column vector from the other.
+=coincide \langle u_i|R|v_j\rangle=\langle u_i|\varrho|v_j\rangle-\langle u_i|\varrho'|v_j\rangle :: distribute
+> =\lambda_i a_{ij}-\langle u_i|\varrho'|v_j\rangle :: left eigenvector
+> =\lambda_i a_{ij}-\mu_j a_{ij} :: right eigenvector
+> =(\lambda_i-\mu_j)a_{ij} :: factor
+> =0 :: either zero overlap or equal eigenvalues
+> R=\sum_i\ket{u_i}\bra{u_i}R :: resolve identity on left
+> =\sum_{ij}\ket{u_i}\langle u_i|R|v_j\rangle\bra{v_j} :: resolve identity on right
+> =0 :: each matrix element vanishes
+Every such matrix element vanishes, either because the two eigenvalues coincide or because the vectors are orthogonal. Completeness of both bases then gives equality of the operators. Conversely identical operators give identical traces in @rel. For a pure spin compared with $\mathbf1_2/2$, the first trace is $\log1=0$, the second $\log(1/2)$ and the difference $\log2$ nats. Giving its direction weight one makes that difference zero.
+### An example with two different spin axes
+For an example with noncommuting states, keep the up projector as the actual state and predict a mixture of transverse plus and minus with weights $3/4,1/4$. The actual basis is $(\ket0,\ket1)$ and the reference basis $(\ket+,\ket-)$ from @trans. In the vertical basis the reference has a nonzero off-diagonal entry $(3/4-1/4)/2=1/4$. Multiplying by the up projector on the left keeps the top row, while multiplying on the right keeps the first column. The products differ. The two tables avoid any need to diagonalize these matrices together, since each squared overlap is one half.
+=twononcomm (|a_{ij}|^2)=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix} :: square overlaps in @trans
+> (p_{ij})=\begin{pmatrix}1/2&1/2\\0&0\end{pmatrix} :: scale rows by $1,0$ in @compare
+> (q_{ij})=\begin{pmatrix}3/8&1/8\\3/8&1/8\end{pmatrix} :: scale overlap columns by $3/4,1/4$
+> D_{\rm rel}(p\Vert q)=\tfrac12\log\frac{1/2}{3/8}+\tfrac12\log\frac{1/2}{1/8} :: @kl
+> =\tfrac12\log(4/3)+\tfrac12\log\frac{1/2}{1/8} :: first ratio
+> =\tfrac12\log(4/3)+\tfrac12\log4 :: second ratio
+> =\tfrac12\log(16/3) :: log product
+> \simeq0.83699\ \text{nat} :: numerical value
+The relative entropy is about 0.83699 nat. The Appendix to Chapter 2 obtains this value directly from the eigenvectors of the two matrices and compares it with the result from the two auxiliary tables.
+### Correlations lost in the delay
+The relative entropy now measures the change due to the delay even when the joint density and its product reference do not commute. The product uses the original single-region states, so its logarithm should bring their two entropies into the answer. This gives a way to test whether the trace comparison measures the same correlation as the three entropies in @info.
+!Result|Mutual information as relative entropy|Under A01–A04 and A202, a finite pair has $I(A{:}C)=D_{\rm rel}(\rho\Vert P)\ge0$, with equality precisely for the product of its own marginals. The identity applies to mixed pairs and lets us quantify the cost of the independent replacement. [^7]
+The comparison is finite by @nest. In the product eigenbasis of @twoprodeigen let $t_{ij}$ again denote the simultaneous measurement probabilities of the two individual regions. These indices describe the single system $AC$ and $t$ is distinct from the auxiliary tables of @compare. The logarithm of the reference separates into one term for each region, so we first find the sums of this table over the other region.
+=twomarginal [DEFINED] t_{ij}=\langle ij|\rho|ij\rangle :: joint diagonal, A02 and A03
+> \sum_j t_{ij}=\langle i|\varrho_A|i\rangle :: @partial
+> =\lambda_i :: marginal eigenbasis
+> \sum_i t_{ij}=\langle j|\varrho_C|j\rangle :: @partial
+> =\mu_j :: marginal eigenbasis
+The row sums give the eigenvalues of the first marginal and the column sums those of the second. We use positive marginal eigenvalues throughout the next calculation. Each zero eigenvalue in @twomarginal removes only zero entries of $t$ because the entries in its row or column are nonnegative. In the reference logarithm each row term can now be summed against a whole row and each column term against a whole column.
+=productlog \Tr(\rho\log P)=\sum_{ij}\langle ij|\rho\log P|ij\rangle :: trace on product support, A202
+> =\sum_{ij}t_{ij}\log(\lambda_i\mu_j) :: @twoprodeigen and @twomarginal
+> =\sum_{ij}t_{ij}(\log\lambda_i+\log\mu_j) :: product logarithm
+> =\sum_{ij}t_{ij}\log\lambda_i+\sum_{ij}t_{ij}\log\mu_j :: distribute
+> =\sum_i\Big(\sum_jt_{ij}\Big)\log\lambda_i+\sum_j\Big(\sum_i t_{ij}\Big)\log\mu_j :: group by common factors
+> =\sum_i\lambda_i\log\lambda_i+\sum_j\Big(\sum_i t_{ij}\Big)\log\mu_j :: row sums in @twomarginal
+> =\sum_i\lambda_i\log\lambda_i+\sum_j\mu_j\log\mu_j :: column sums
+> =-S(A)-S(C) :: @von for each marginal
+The second trace is the negative of the sum of the two single-region entropies. The first trace instead uses the joint density for both factors and gives the negative joint entropy. Subtracting them brings in exactly the three quantities in @info.
+=irel D_{\rm rel}(\rho\Vert P)=\Tr(\rho\log\rho)-\Tr(\rho\log P) :: @rel
+> =-S(AC)-\Tr(\rho\log P) :: @von
+> =-S(AC)-[-S(A)-S(C)] :: @productlog
+> =S(A)+S(C)-S(AC) :: distribute minus sign
+> =I(A{:}C) :: @info
+> \ge0 :: @klein
+The relative entropy is therefore the mutual information of the observed pair, and @coincide shows that it vanishes precisely when $\rho=P$. The gap calculation involves an extra conjugation on the right. Their probabilities $r_{bd}$ in @twokillright are real diagonal entries, so they agree in the physical and copied bases. Restrict to positive $\beta_b,\gamma_d$ and use these entries to weight the two terms in the product logarithm.
+=rightrel \Tr(\nu\log Q)=\sum_{bd}\langle\bar b\bar d|\nu\log Q|\bar b\bar d\rangle :: trace on copied support
+> =\sum_{bd}r_{bd}\log(\beta_b\gamma_d) :: @twoprodeigen and @twokillright
+> =\sum_{bd}r_{bd}(\log\beta_b+\log\gamma_d) :: log product
+> =\sum_{bd}r_{bd}\log\beta_b+\sum_{bd}r_{bd}\log\gamma_d :: distribute
+> =\sum_b\Big(\sum_d r_{bd}\Big)\log\beta_b+\sum_d\Big(\sum_b r_{bd}\Big)\log\gamma_d :: group by marginal
+> =\sum_b\beta_b\log\beta_b+\sum_d\Big(\sum_b r_{bd}\Big)\log\gamma_d :: first marginal, @twokillright
+> =\sum_b\beta_b\log\beta_b+\sum_d\gamma_d\log\gamma_d :: fourth-region marginal
+> =-S(B)-S(D_{\rm arc}) :: @von
+> D_{\rm rel}(\nu\Vert Q)=\Tr(\nu\log\nu)-\Tr(\nu\log Q) :: @rel
+> =-S(BD)-\Tr(\nu\log Q) :: @twocopyeig preserves eigenvalues
+> =-S(BD)-[-S(B)-S(D_{\rm arc})] :: insert trace
+> =S(B)+S(D_{\rm arc})-S(BD) :: signs
+> =I(B{:}D_{\rm arc}) :: @info
+The gap comparison also gives the mutual information of its two regions. Conjugating the density has preserved both the diagonal probabilities used in the product term and the eigenvalues used in the joint entropy.
+### What the two detectors test
+The vertical record of @observedpair has counts $0,499,501,0$ in a thousand pulses. These counts weight the excess surprise in @twoexcess with the probabilities in that formula fixed by the ideal singlet and the delay. The two occupied cells occur a different number of times. Their predicted excesses are identical, so only their total count should enter the average.
+=twotally \overline J_{\rm excess}=\frac{499\log2+501\log2}{1000} :: sum per-pulse excesses from @twoexcess
+> =\frac{(499+501)\log2}{1000} :: factor
+> =\log2 :: divide total counts by run length
+Each recorded pair contributes the natural logarithm of two in nats, so the small imbalance leaves that average unchanged. The state comparison uses the entire ideal singlet projector from @singlet. Determining the value by reconstructing the matrices in @rel requires enough settings to obtain the pair density, including its off-diagonal entries, and marginal measurements to construct the product. Here the two equal marginal weights make the product a scalar matrix, while the projector has only one positive eigenvalue.
+=twosingletcost P=\mathbf1_4/4 :: @left and @rightswap in @refs
+> \Tr(\rho\log\rho)=\log1 :: one positive eigenvalue equal to one
+> =0 :: evaluate
+> \Tr(\rho\log P)=\log(1/4)\Tr\rho :: scalar logarithm on the full space
+> =\log(1/4) :: trace one
+> D_{\rm rel}(\rho\Vert P)=0-\log(1/4) :: @rel
+> =\log4 :: reciprocal
+> =2\log2 :: logarithm of a square
+> \simeq1.38629\ \text{nats} :: numerical value
+The singlet has state relative entropy about 1.38629 nats, twice the excess in the vertical record. The fair mixture of opposite spins from @coinshared gives the same record excess of $\log2$ but has pair entropy $\log2$, reducing its state relative entropy to $\log2$ by @three and @irel. Conversely, changing only the relative phase of the two singlet amplitudes preserves both marginals and the pure pair entropy. Both the vertical record excess and the state relative entropy then stay fixed. With independent emissions, a physical delay gives $\rho=P$ and hence zero state relative entropy against the product. Memory between pulses would undermine that prediction. The Appendix to Chapter 2 checks the ideal values by the trace calculation and by the three entropy spectra separately.
+## 2.3 | Logarithms on opposite sides
+Suppose the observers on one side use the independent preparation $P$, and those on the other use $Q$. On any given trial we would like to know which side assigned the smaller probability to its own result and by how much the two surprises differ. Subtracting the two matrix logarithms directly can be meaningless. With two observed spins and three gap spins, for instance, $\log P$ is a four-by-four matrix and $\log Q$ is eight by eight when both products have full rank. The amplitude table supplies a common space, because one matrix can act on the rows and the other on the columns.
+### Weights for the rows and columns
+Both predictions can be read from a single cell in the eigenbases of the references. Choose an eigenbasis $u_i$ of $P$ and an eigenbasis $\bar v_j$ of $Q$, so the physical right vector is $v_j$. The superscripts in $p_i^P,q_j^Q$ identify the two products whose positive eigenvalues give the weights. We retain the vertical bases in examples when they diagonalize the products. If all the eigenvalues on a side coincide we are free to use any basis there, although the occupied cells may change with that choice.
+The amplitude in the new row and column follows from the original coefficients $M^{\rm old}_{kl}$ by taking the left inner product followed by the physical right one. The latter supplies the conjugate needed for multiplication on the right.
+=change (\bra{u_i}\otimes\mathbf1)\ket\psi=\sum_{kl}\langle u_i|k\rangle M^{\rm old}_{kl}\ket l :: @state and A01
+> \langle u_i,v_j|\psi\rangle=\sum_{kl}\langle u_i|k\rangle M^{\rm old}_{kl}\langle v_j|l\rangle :: apply right bra
+> =\sum_{kl}\langle u_i|k\rangle M^{\rm old}_{kl}\overline{\langle l|v_j\rangle} :: conjugate symmetry
+> =\sum_{kl}\langle u_i|k\rangle M^{\rm old}_{kl}\langle\bar l|\bar v_j\rangle :: copied coordinates, @twocopy
+> =\langle u_i|M|\bar v_j\rangle :: matrix product in old bases
+The new coefficient is obtained by applying the old matrix to the copied column and testing the result against the new row vector. From now on write $M_{ij}$ for that coefficient. Division by a reference weight and taking its logarithm both require a positive weight. Omitting a row or column with weight zero is justified only if this leaves the state unchanged. The sums of the squared amplitudes in @sides test this directly.
+=tworestrict \sum_j|M_{ij}|^2=\rho_{ii} :: diagonal of @sides
+> =0\quad(u_i\in\ker P) :: @nest
+> \sum_i|M_{ij}|^2=\nu_{jj} :: diagonal of @sides
+> =0\quad(\bar v_j\in\ker Q) :: @nest
+Every summand in a vanishing sum of squares is zero. The table can therefore be restricted to the two product supports without losing any probability, retaining even rows or columns there with no amplitudes. The remaining probabilities still add to one. For instance the GHZ table retains four rows and four columns even though it has just two occupied cells. Both reference weights are now positive in each retained cell. Dividing the row weight by the column weight will let us turn their ratio into a difference by one logarithm.
+!Definition|Left and right actions|A table $Y$ of this restricted shape takes copied right vectors to left vectors. Left multiplication by $P$ acts on the output and right multiplication by $Q$ acts on the input. The spatial derivative $\Delta(P\mid Q)$ is a linear map on the space of such tables. It uses $P$ on the left and the inverse of $Q$ on the right. [^2]
+The action on a general table $Y$ shows whether it changes the position of an entry as well as its size.
+=actions (PY)_{ij}=\sum_k p_i^P\delta_{ik}Y_{kj} :: multiply by diagonal $P$
+> =p_i^P Y_{ij} :: select $k=i$
+> (YQ)_{ij}=\sum_lY_{il}q_j^Q\delta_{lj} :: multiply by diagonal $Q$
+> =q_j^Q Y_{ij} :: select $l=j$
+> (YQ^{-1})_{ij}=\sum_lY_{il}(q_j^Q)^{-1}\delta_{lj} :: positive eigenvalue inverse, A203
+> =Y_{ij}/q_j^Q :: select $l=j$
+> [DEFINED] \Delta(P\mid Q)Y=PYQ^{-1} :: spatial derivative on product supports
+> [\Delta(P\mid Q)Y]_{ij}=p_i^P(YQ^{-1})_{ij} :: row action
+> =(p_i^P/q_j^Q)Y_{ij} :: inverse column action
+Each entry stays in its own cell and acquires a scalar factor, its multiplier. For a row of weight $1/4$ and a column of weight $1/2$ it is $(1/4)/(1/2)=1/2$. Equal weights give one. Interpreting this action as an observable requires an inner product for which the state matrix is a unit vector. The ordinary amplitude sum has this property. It is conjugate linear in the first table and linear in the second, and has a convenient expression as a matrix trace.
+=matrixip [DEFINED] \langle M,Y\rangle=\Tr(M^*Y) :: inner product of tables
+> =\sum_j(M^*Y)_{jj} :: trace
+> =\sum_j\sum_i(M^*)_{ji}Y_{ij} :: multiplication
+> =\sum_j\sum_i\overline{M_{ij}}Y_{ij} :: adjoint
+> \langle M,M\rangle=\sum_{ij}|M_{ij}|^2 :: take equal arguments
+> =1 :: @state and @tworestrict
+The trace pairs equal cells, so the squared length of the state is its total probability, one. Since each cell retains its position, a candidate eigenvector is the matrix unit $F_{kl}$ with a single one in cell $kl$ and zeros elsewhere. These tables span because the coefficients of a linear combination are the entries themselves. It remains to check their overlaps and their multipliers.
+=twounits [DEFINED] (F_{kl})_{ij}=\delta_{ik}\delta_{jl} :: matrix unit
+> \langle F_{ab},F_{kl}\rangle=\sum_{ij}\delta_{ia}\delta_{jb}\delta_{ik}\delta_{jl} :: @matrixip
+> =\delta_{ak}\delta_{bl} :: only cell $ab$ contributes
+> [\Delta(P\mid Q)F_{kl}]_{ij}=(p_i^P/q_j^Q)\delta_{ik}\delta_{jl} :: @actions
+> =(p_k^P/q_l^Q)\delta_{ik}\delta_{jl} :: restrict to the only possible nonzero cell
+> \Delta(P\mid Q)F_{kl}=(p_k^P/q_l^Q)F_{kl} :: reassemble entries
+The single-cell tables form an orthonormal basis. Each is an eigenvector of the spatial derivative with eigenvalue the row weight divided by the column weight. All these numbers are strictly positive, so the logarithm is defined on this entire table space.
+### A random reading and the operator giving that reading
+!Definition|Spatial log ratio|Apply functions to the map in @twounits by applying them to each eigenvalue in that orthonormal basis. Use $X$ for its logarithm and $D$ for the negative logarithm, A203. The fourth region retains its subscript in $D_{\rm arc}$. For a map $H$ write $\langle H\rangle=\langle M,HM\rangle$ for its state average.
+A smaller row probability gives a larger row surprise. For the sign to record the excess of the row surprise over the column surprise, we therefore take the negative logarithm of the ratio. Its mean must weight each cell by the probability in the actual state.
+=dratio [DEFINED] X=\log\Delta(P\mid Q) :: positive spectrum by @twounits
+> [DEFINED] D=-X :: sign convention A203
+> D_{ij}=-\log(p_i^P/q_j^Q) :: eigenvalue of $D$ on $F_{ij}$
+> =-(\log p_i^P-\log q_j^Q) :: log quotient
+> =\log q_j^Q-\log p_i^P :: change signs
+> \langle D\rangle=\langle M,DM\rangle :: state average
+> =\sum_{ij}\overline{M_{ij}}(DM)_{ij} :: @matrixip
+> =\sum_{ij}\overline{M_{ij}}D_{ij}M_{ij} :: diagonal action
+> =\sum_{ij}|M_{ij}|^2D_{ij} :: conjugate product
+A positive $D_{ij}$ therefore means the row prediction has greater surprise. The operator fixes the possible readings, while the amplitudes determine how often they occur. In the chosen physical product bases the probability of cell $ij$ is $|M_{ij}|^2$ by A02. Several cells can give the same number $d$, so its probability is the sum over all those cells. For GHZ both occupied cells have equal row and column weights.
+=twolaw \Pr(D=d)=\sum_{ij:D_{ij}=d}|M_{ij}|^2 :: disjoint outcomes, A04
+> \Pr(D=0)=1/2+1/2\quad(\text{GHZ}) :: two cells in @state with equal product weights
+> =1 :: add
+Thus GHZ gives only the reading zero, with probability one. Reversing the convention would replace each $d$ by $-d$ and reverse the mean. Measuring the distribution generally requires pairing the left and right labels. The mean alone can be found without the pairings, because a difference of two readings averages to the difference of their separate averages.
+!Result|Mean difference|For finite products of the single-region marginals under A01–A04 and A201–A203, the mean of $D$ is the left mutual information minus the right mutual information. The two pairs need only supply their own densities for this calculation. Purity of all four groups enters the last cancellation.
+Group each logarithm with the sum of the cell probabilities along its row or column. This gives the two reference traces computed in §2.2. Converting them to mutual informations will leave a difference of joint entropies, which is determined by the paired bases of §2.1.
+=logmean \langle D\rangle=\sum_{ij}|M_{ij}|^2(\log q_j^Q-\log p_i^P) :: @dratio
+> =\sum_{ij}|M_{ij}|^2\log q_j^Q-\sum_{ij}|M_{ij}|^2\log p_i^P :: distribute
+> =\sum_j\Big(\sum_i|M_{ij}|^2\Big)\log q_j^Q-\sum_i\Big(\sum_j|M_{ij}|^2\Big)\log p_i^P :: group by common factor
+> =\sum_j\nu_{jj}\log q_j^Q-\sum_i\Big(\sum_j|M_{ij}|^2\Big)\log p_i^P :: column sums by @sides
+> =\sum_j\nu_{jj}\log q_j^Q-\sum_i\rho_{ii}\log p_i^P :: row sums
+> =\Tr(\nu\log Q)-\sum_i\rho_{ii}\log p_i^P :: copied right trace in eigenbasis of $Q$
+> =\Tr(\nu\log Q)-\Tr(\rho\log P) :: left trace in eigenbasis of $P$
+> =-S(B)-S(D_{\rm arc})-\Tr(\rho\log P) :: @rightrel
+> =-S(B)-S(D_{\rm arc})+S(A)+S(C) :: @productlog
+> =I(A{:}C)+S(AC)-S(B)-S(D_{\rm arc}) :: @info for left pair
+> =I(A{:}C)+S(AC)-I(B{:}D_{\rm arc})-S(BD) :: @info for right pair
+> =I(A{:}C)-I(B{:}D_{\rm arc}) :: @equal under A201
+Since the whole state is pure, its two joint entropies cancel. The mean is the mutual information within the observed pair less that within the gaps. For GHZ each equals $\log2+\log2-\log2=\log2$ by @twoghzent. Its zero mean in @twolaw thus coexists with correlations within each pair.
+For a check of the sign when the two informations differ, place the singlet @singlet in $AC$ and the pure pair $00$ in $BD$, independently. Each pair has just one positive eigenvalue, one, so both pair entropies vanish. The left mutual information is $\log4$ by @twosingletcost and the right one vanishes by @irel. A direct test of this prediction uses the readings in the only column retained by the gap preparation.
+=twopairmean P=\mathbf1_4/4 :: singlet marginals, @twosingletcost
+> Q=\ket{00}\bra{00} :: both gap spins up, @refs
+> D_{ij}=\log1-\log(1/4) :: only retained column, @dratio
+> =\log4 :: reciprocal
+> \Pr(D=\log4)=1/2+1/2 :: rows $01,10$ from @singlet
+> =1 :: add
+> \langle D\rangle=1\cdot\log4 :: single reading
+> \simeq1.38629\ \text{nats} :: numerical value
+Both occupied rows give the natural logarithm of four, about 1.38629 nats. The mean is therefore positive and equals the entire mutual information of the left pair, in agreement with the separate calculation.
+### Adding the two weights
+The ratio distinguishes the two sides. Adding the two reference weights before taking a negative logarithm treats them alike. Their sum is positive on each retained cell, although it need not be a probability. For the all-up product each weight is one and the sum is two. To relate the new expression to the row surprise we have already averaged, factor out the row weight. What remains depends only on the ratio, hence only on the difference of surprises.
+=factorlog -\log(p_i^P+q_j^Q)=-\log[p_i^P(1+q_j^Q/p_i^P)] :: factor the row weight
+> =-\log p_i^P-\log(1+q_j^Q/p_i^P) :: log product
+> \exp D_{ij}=\exp(\log q_j^Q-\log p_i^P) :: @dratio
+> =\exp(\log q_j^Q)/\exp(\log p_i^P) :: exponential of a difference
+> =q_j^Q/p_i^P :: exponential inverts logarithm
+> -\log(p_i^P+q_j^Q)=-\log p_i^P-\log(1+\exp D_{ij}) :: substitute ratio
+The negative logarithm of the sum is the row surprise reduced by a function of that difference. When the row surprise far exceeds the column surprise we would expect a reduction close to the difference, and in the reverse situation a reduction close to zero. This suggests comparing the function with the positive part of its argument.
+!Definition|Soft positive part|The positive part of $u$ on the real line $\mathbb R$ is $\max(0,u)$. Its smooth approximation here is $s_{\log}(u)=\log(1+\exp u)$, where $\exp u=e^u$.
+We check first the tie, then large negative differences. For large positive differences it is the error after subtraction of the argument that should tend to zero.
+=twosoft s_{\log}(0)=\log(1+1) :: exponential at zero
+> =\log2 :: add
+> \lim_{u\to-\infty}s_{\log}(u)=\log(1+0) :: exponential tends to zero and log is continuous at one
+> =0 :: log of one
+> s_{\log}(u)=\log[e^u(1+e^{-u})] :: factor out $e^u$
+> =u+\log(1+e^{-u}) :: log product
+> s_{\log}(u)-u=\log(1+e^{-u}) :: subtract
+> \longrightarrow0\quad(u\to+\infty) :: preceding negative limit with argument $-u$
+At the tie the reduction is the natural logarithm of two. Far to the negative side it tends to zero, and far to the positive side its difference from the argument tends to zero. The fraction of the sum supplied by the row, called the logistic weight $w$, expresses the reduction in terms of the original weights. Its logarithm can be calculated by dividing through by that row weight. In a sum with a map, one denotes the identity map.
+=weight [DEFINED] w=(1+\exp D)^{-1} :: diagonal function of @dratio
+> w_{ij}=1/(1+\exp D_{ij}) :: evaluate on a cell
+> =1/(1+q_j^Q/p_i^P) :: @factorlog
+> =p_i^P/(p_i^P+q_j^Q) :: multiply numerator and denominator by row weight
+> \log w_{ij}=-\log(1+\exp D_{ij}) :: log reciprocal
+> =-s_{\log}(D_{ij}) :: definition before @twosoft
+The negative logarithm of the row fraction gives exactly the soft positive part. The average row surprise alone exceeds the joint entropy by the left mutual information, by @productlog and @info. Reducing that surprise cell by cell therefore leaves us to compare the mean reduction with this mutual information.
+!Definition|Entropy residual|Subtract the mean soft positive part from the left mutual information to define the residual $E_{\rm res}$, in nats. We derive the relation to the two-reference entropy subtraction [^2] below.
+The remainder can be written either as a difference involving the smooth function or as a sum involving the logarithm of the fraction.
+=res [DEFINED] E_{\rm res}=I(A{:}C)-\langle s_{\log}(D)\rangle :: remainder
+> =I(A{:}C)-\sum_{ij}|M_{ij}|^2s_{\log}(D_{ij}) :: diagonal average as in @dratio
+> =I(A{:}C)+\sum_{ij}|M_{ij}|^2\log w_{ij} :: @weight
+> =I(A{:}C)+\langle\log w\rangle :: state average
+The two expressions for the residual agree on every normalized table under consideration. Averaging the negative logarithm of the sum with the original cell probabilities settles which sign accompanies this remainder.
+!Result|The subtracted identity|For a finite pure state with product references under A01–A04 and A201–A203, subtracting $E_{\rm res}$ from the average negative logarithm of the sum of reference weights gives $S(AC)$. This separates a quantity computed from paired labels from a residual. An estimate of the entropy from the first quantity requires a separate bound on the residual.
+Write $C_{\rm sum}$ for that average. After we separate the row surprise from its reduction, the first term is constant within each row, while the reduction in general depends on the column as well. The average row surprise is the negative reference trace from §2.2.
+=softid [DEFINED] C_{\rm sum}=-\sum_{ij}|M_{ij}|^2\log(p_i^P+q_j^Q) :: A02 and @state
+> =\sum_{ij}|M_{ij}|^2[-\log p_i^P-s_{\log}(D_{ij})] :: @factorlog
+> =-\sum_{ij}|M_{ij}|^2\log p_i^P-\sum_{ij}|M_{ij}|^2s_{\log}(D_{ij}) :: distribute
+> =-\sum_i\Big(\sum_j|M_{ij}|^2\Big)\log p_i^P-\sum_{ij}|M_{ij}|^2s_{\log}(D_{ij}) :: group row cost
+> =-\sum_i\Big(\sum_j|M_{ij}|^2\Big)\log p_i^P-\langle s_{\log}(D)\rangle :: identify second mean
+> =-\sum_i\rho_{ii}\log p_i^P-\langle s_{\log}(D)\rangle :: @sides
+> =-\Tr(\rho\log P)-\langle s_{\log}(D)\rangle :: trace in eigenbasis of $P$
+> =S(A)+S(C)-\langle s_{\log}(D)\rangle :: @productlog
+> =S(AC)+I(A{:}C)-\langle s_{\log}(D)\rangle :: @info
+> =S(AC)+E_{\rm res} :: @res
+> S(AC)=C_{\rm sum}-E_{\rm res} :: subtract
+Subtracting the residual from this average recovers the joint entropy. The identity by itself gives no estimate of the residual. In the all-up preparation the only occupied cell gives zero difference of surprises and the left mutual information vanishes. GHZ gives the same distribution of differences even though its left mutual information is positive. The value of the smooth function at zero checks the subtraction in both cases.
+=twoequalres E_{\rm res}^{\rm up}=0-\log2 :: @res and @twosoft
+> S_{\rm up}(AC)=-\log(1+1)-(-\log2) :: @softid for unit weights
+> =0 :: cancel
+> E_{\rm res}^{\rm GHZ}=\log2-\log2 :: @twolaw and GHZ information
+> =0 :: subtract
+> S_{\rm GHZ}(AC)=-\log(1/4+1/4) :: @softid and @twomissing
+> =-\log(1/2) :: add
+> =\log2 :: reciprocal
+For all up the residual is minus the natural logarithm of two, exactly canceling the negative logarithm of the sum and leaving zero entropy. For GHZ the residual vanishes and the entropy is the natural logarithm of two. Thus even the entire distribution of the difference cannot determine the left mutual information. In the unequal case @twopairmean both occupied cells give the same positive reading and the same logistic weight, so the second form of @res requires just one logarithm.
+=bellres w_{ij}=(1/4)/(1/4+1) :: @weight and @twopairmean
+> =(1/4)/(5/4) :: add
+> =1/5 :: divide
+> E_{\rm res}=\log4+\log(1/5) :: @res and @twosingletcost
+> =\log(4/5) :: log product
+> \simeq-0.22314\ \text{nat} :: numerical value
+> S(AC)=-\log(5/4)-\log(4/5) :: @softid
+> =-\log[(5/4)(4/5)] :: log product
+> =-\log1 :: cancel factors
+> =0 :: evaluate
+The row supplies one fifth of the total weight. Its logarithm leaves a residual of about −0.22314 nat, and subtracting it gives the required zero pair entropy. Nonnegativity in @irel applies to the entire mutual information, allowing the residual to be negative. Exercise 4 exchanges the roles of the two unequal weights.
+### Inverses on the support
+In comparing actual and independent preparations it is useful to replace just one reference at a time by the corresponding actual density. This can reintroduce zero eigenvalues. In GHZ the right product $Q$ has four positive eigenvalues, whereas the actual right density $\nu$ vanishes on two directions. Putting the latter in the denominator of @actions changes the space on which the inverse exists.
+!Definition|Inverse on the support|A superscript $+$ on a positive matrix means invert each positive eigenvalue and put zero on its kernel by A203. A state is faithful on a specified space when its density has full rank there, meaning the entire space is its range.
+In @twoghzent the vector labeled $01$ is in the kernel. Since no vector can be sent to it by $\nu$, an ordinary inverse fails. We check what remains of the identity when we compose this density with its inverse on the support.
+=twodiaginv \nu^+=\operatorname{diag}(2,0,0,2) :: reciprocals on positive entries of @twoghzent
+> \nu\nu^+=\operatorname{diag}(1,0,0,1) :: multiply diagonal entries
+> =\mathbf1_\nu :: support projector
+> \nu^+\nu=\mathbf1_\nu :: diagonal factors commute
+The composition is the projector retaining only the first and last directions. The projector onto a missing direction tests whether the state gives it any weight. More generally, the same question can be asked about any positive observable.
+!Result|A test for faithfulness|A finite density is faithful on its space exactly when every nonzero positive observable there has strictly positive mean. This explains why omitting a direction of a faithful reference costs positive weight.
+Let $R$ have eigenvalues $\lambda_i$ with orthonormal eigenvectors $e_i$. The positive square root of a nonzero positive observable $H$ expresses its diagonal values as squared lengths. Then no positive contribution to the mean can be canceled by any other.
+=twofaithful \Tr(RH)=\sum_i\langle e_i|RH|e_i\rangle :: trace
+> =\sum_i\lambda_i\langle e_i|H|e_i\rangle :: left eigenvectors
+> =\sum_i\lambda_i\|H^{1/2}e_i\|^2 :: positive square root as in @twomixedzero
+Some squared norm is positive because if the square root killed an entire basis then its square would vanish. When every $\lambda_i>0$ the corresponding term is positive and all others are nonnegative. Conversely a unit kernel vector gives a rank-one projector with zero mean since multiplying the projector by the density gives the zero operator, with zero trace by @mean. The projector onto $01$ has zero mean in $\nu$ by @twodiaginv and mean $1/4$ in $Q$ by the marginal calculation before @twomissing.
+### Two mixed spatial derivatives
+Keep the two product supports from @tworestrict. Of the two mixed spatial derivatives $U,V$, each uses one actual density and one reference. For $U$ put the actual density in the denominator and allow input columns only on the support of $\nu$, so $Y=Y\mathbf1_\nu$. For $V$ put the actual density in the numerator and restrict the output rows to the support of $\rho$, so $Y=\mathbf1_\rho Y$. We impose the second restriction because we also want to invert $V$. These operations project onto subspaces, so omitting rows or columns may require a change of basis. Both averages are available only if $M$ satisfies the respective restrictions.
+=twoadmit M\mathbf1_\nu=\sum_{k:+}\sqrt{\mu_k}\ket{u_k}\bra{\bar v_k}\mathbf1_\nu :: @svd
+> =M :: each copied singular vector belongs to the support
+> \mathbf1_\rho M=\sum_{k:+}\sqrt{\mu_k}\mathbf1_\rho\ket{u_k}\bra{\bar v_k} :: @svd
+> =M :: @twoleftaction
+Each projection leaves the whole state matrix unchanged, since the expansion uses only positive $\mu_k$ and their paired singular vectors $u_k,\bar v_k$. These vectors need not diagonalize the products. Reversing the multipliers on both sides gives a candidate inverse for $V$. In the next formulas $Q^{-1}$ is the ordinary inverse on its product support.
+=mixedmaps [DEFINED] U(Y)=PY\nu^+ :: restrict columns as above
+> [DEFINED] V(Y)=\rho YQ^{-1} :: restrict rows as above
+> [DEFINED] W(Y)=\rho^+YQ :: candidate inverse of $V$ on the same rows
+> V(W(Y))=\rho(\rho^+YQ)Q^{-1} :: substitute
+> =(\rho\rho^+)Y(QQ^{-1}) :: associate
+> =(\rho\rho^+)Y :: cancel on product support
+> =\mathbf1_\rho Y :: positive spectral factors cancel
+> =Y :: row restriction
+> W(V(Y))=\rho^+(\rho YQ^{-1})Q :: substitute
+> =(\rho^+\rho)Y(Q^{-1}Q) :: associate
+> =(\rho^+\rho)Y :: cancel right factors
+> =\mathbf1_\rho Y :: spectral inverse
+> =Y :: row restriction
+> V^{-1}=W :: both compositions are identities
+Both compositions give the identity on the restricted rows because the support projector preserves every table there. In the state averages these same projectors will tell us which directions of the reference receive a contribution.
+!Result|Restricted averages|For finite pure states under A01, A201 and A203 with products as in @refs, $\langle U\rangle$ is the weight $P$ assigns to the support of $\rho$ and $\langle V^{-1}\rangle$ is the weight $Q$ assigns to the support of $\nu$. Both are at most one. Each is one exactly for full rank of the actual density on its product support. This tests whether replacing a restricted inverse by an ordinary one would discard a support condition. [^2]
+The average of $U$ involves the product of $M$, the restricted inverse on the right and the adjoint of $M$. To recognize a projector, use $c_k=\sqrt{\mu_k}$ as before and take adjoints in @svd. Each positive squared coefficient will meet its reciprocal.
+=projections M^*=\sum_{l:+} c_l\ket{\bar v_l}\bra{u_l} :: adjoint, real coefficients
+> M\nu^+M^*=\sum_{k,l:+}c_kc_l\ket{u_k}\langle\bar v_k|\nu^+|\bar v_l\rangle\bra{u_l} :: insert both singular expansions
+> =\sum_{k,l:+}c_kc_l\mu_l^{-1}\ket{u_k}\langle\bar v_k|\bar v_l\rangle\bra{u_l} :: positive spectral inverse
+> =\sum_{k,l:+}c_kc_l\mu_l^{-1}\delta_{kl}\ket{u_k}\bra{u_l} :: orthonormality
+> =\sum_{k:+}c_k^2\mu_k^{-1}\ket{u_k}\bra{u_k} :: contract $l$
+> =\sum_{k:+}\mu_k\mu_k^{-1}\ket{u_k}\bra{u_k} :: square coefficients
+> =\sum_{k:+}\ket{u_k}\bra{u_k} :: cancel positive eigenvalues
+> =\mathbf1_\rho :: @twoschmidttrace
+The inverse on the right has produced the projector onto the actual left support. The average of the inverse of $V$ involves the projector on the copy. The inverse on the left now sits between the adjoint matrix and the original one.
+=twoprojectcopy M^*\rho^+M=\sum_{k,l:+}c_kc_l\ket{\bar v_k}\langle u_k|\rho^+|u_l\rangle\bra{\bar v_l} :: @svd and @projections
+> =\sum_{k,l:+}c_kc_l\mu_l^{-1}\ket{\bar v_k}\langle u_k|u_l\rangle\bra{\bar v_l} :: @twoleftaction and A203
+> =\sum_{k,l:+}c_kc_l\mu_l^{-1}\delta_{kl}\ket{\bar v_k}\bra{\bar v_l} :: @leftbasis
+> =\sum_{k:+}c_k^2\mu_k^{-1}\ket{\bar v_k}\bra{\bar v_k} :: contract $l$
+> =\sum_{k:+}\mu_k\mu_k^{-1}\ket{\bar v_k}\bra{\bar v_k} :: square coefficients
+> =\sum_{k:+}\ket{\bar v_k}\bra{\bar v_k} :: cancel positive eigenvalues
+> =\mathbf1_\nu :: complete positive eigenbasis
+This time the copied singular vectors remain, giving precisely the right support projector. Inserting the left projector in the first average requires moving a rectangular factor from one end of a trace to the other. For $M,Y$ of the same rectangular size the products $M^*Y$ and $YM^*$ are square on different spaces. Expanding both traces will tell us whether the change of space affects their values.
+=cycle \Tr(M^*Y)=\sum_j(M^*Y)_{jj} :: right trace
+> =\sum_j\sum_i(M^*)_{ji}Y_{ij} :: expand
+> =\sum_i\sum_j(M^*)_{ji}Y_{ij} :: interchange finite sums
+> =\sum_i\sum_jY_{ij}(M^*)_{ji} :: commute scalars
+> =\sum_i(YM^*)_{ii} :: matrix product
+> =\Tr(YM^*) :: left trace
+Each trace sums the same scalar products in a different order. In @tworect with $Y=M$, for instance, the two traces are $1+0+0$ and $1+0$. For square factors on one space this gives ordinary cyclicity. Use the rectangular exchange in the first average and ordinary cyclicity in the second to place each reference beside the projector just obtained.
+=supportmass \langle U\rangle=\Tr(M^*U(M)) :: @matrixip and @twoadmit
+> =\Tr(M^*PM\nu^+) :: @mixedmaps
+> =\Tr(PM\nu^+M^*) :: rectangular exchange, @cycle
+> =\Tr(P\mathbf1_\rho) :: @projections
+> \langle V^{-1}\rangle=\Tr(M^*V^{-1}(M)) :: @matrixip
+> =\Tr(M^*\rho^+MQ) :: @mixedmaps
+> =\Tr(\mathbf1_\nu Q) :: @twoprojectcopy
+> =\Tr(Q\mathbf1_\nu) :: ordinary cyclicity
+Each average is the weight assigned by one reference to the corresponding actual support. The product support is the appropriate space for bounding that weight for each pair $(R,H)=(P,\mathbf1_\rho)$ or $(Q,\mathbf1_\nu)$. By @nest there is a basis $e_i$ starting with the range of $H$. Calling those initial indices $J_H$ allows us to compare the partial sum with the full trace of the reference.
+=twomassbound \Tr(RH)=\sum_i\langle e_i|RH|e_i\rangle :: trace
+> =\sum_{i\in J_H}\langle e_i|R|e_i\rangle :: projector kills remaining directions
+> \le\sum_i\langle e_i|R|e_i\rangle :: add nonnegative terms
+> =1 :: normalized reference
+Each weight is at most one. By the argument after @twofaithful each omitted rank-one projector has positive mean in the reference on its own support, so equality requires and follows from retaining every direction there. For all up, the reference spaces are already one-dimensional and both weights equal one. For GHZ, the two densities in @twoghzent retain the first and fourth entries as in @twodiaginv. The product weights computed before @twomissing give $1/4+1/4=1/2$. For @twopairmean, the rank-one singlet projector in $\mathbf1_4/4$ has weight $1/4$ while the gap projector has weight one. Any rank-one direction in the uniform four-dimensional reference has weight $1/4$, so this number cannot identify the singlet.
+<details><summary>Optional on a first reading · A zero eigenvalue reached by a limit</summary>
+To see whether a small positive eigenvalue can be treated as zero in these averages, mix the diagonal GHZ pair on $AC$ with weight $1-p$ and the independent fair pair with weight $p$, where $0\le p\le1$. Denote the probabilities of $00,11$ by $a$ each and those of $01,10$ by $b$ each. We first check that the product reference stays fixed while the rare probabilities change.
+=raised a=(1-p)/2+p/4 :: A04, @twoghzent and @twomissing
+> =[2(1-p)+p]/4 :: common denominator
+> =(2-p)/4 :: collect
+> b=(1-p)0+p/4 :: mismatched spins
+> =p/4 :: drop zero
+> a+b=(2-p+p)/4 :: add
+> =1/2 :: simplify
+> P=\mathbf1_4/4 :: every row and column sum equals $a+b$
+Every marginal remains fair, so the product still assigns one quarter to each outcome. The pure-state calculation applies to this mixed pair once we have a purification, a pure state on a larger system whose marginal is the specified mixed state. Write $(r_1,r_2,r_3,r_4)=(a,b,b,a)$ in the order $00,01,10,11$. If we give each term a distinct orthogonal label on the gap pair, tracing the gaps should remove all cross terms.
+=twopurify [DEFINED] \ket{\Psi_p}=\sum_{i=1}^4\sqrt{r_i}\ket i_{AC}\otimes\ket i_{BD} :: diagonal amplitudes
+> \|\Psi_p\|^2=\sum_i r_i :: orthonormal labels
+> =2(a+b) :: repeated entries
+> =1 :: @raised
+> \rho=\sum_{i,j}\sqrt{r_ir_j}\ket i\bra j\langle j|i\rangle :: trace out gaps, @partial
+> =\sum_{i,j}\sqrt{r_ir_j}\delta_{ij}\ket i\bra j :: orthonormality
+> =\sum_i r_i\ket i\bra i :: contract
+> =\operatorname{diag}(a,b,b,a) :: ordered basis
+The trace gives precisely the desired mixture, so this realizes A201 for the combined system and leaves every $AC$ measurement unchanged. It makes no assertion about how the original mixture was generated. We may now compare the support weight as the mixing probability approaches zero from above with its value exactly at zero.
+=twolimit a\ge1/4 :: $p\le1$ in @raised
+> b>0\quad(p>0) :: @raised
+> \mathbf1_\rho=\mathbf1_4\quad(p>0) :: all four positive
+> \Tr(P\mathbf1_\rho)=4(1/4)\quad(p>0) :: sum four entries
+> =1 :: multiply
+> \lim_{p\downarrow0}\Tr(P\mathbf1_\rho)=1 :: constant positive branch
+> \mathbf1_\rho\big|_{p=0}=\operatorname{diag}(1,0,0,1) :: $b=0$ at endpoint
+> \Tr(P\mathbf1_\rho)\big|_{p=0}=2(1/4) :: only two retained entries
+> =1/2 :: multiply
+The limiting weight is one, whereas the weight at zero is only one half. At $p=0.001$ each rare probability is $0.00025$. Classifying all probabilities below $0.001$ as zero would retain only half of the reference mass even though the exact support retains all of it. This difference of one half comes from the classification rule. An empty count in a finite run does not prove that an eigenvalue is exactly zero. The Appendix to Chapter 2 compares the support test with explicit matrix products and checks the reference weights in the figure by rational arithmetic.
+%support
+</details>
+## exercises | Exercises
+### 1. An asymmetric cost
+A preparation gives up and down with probabilities $3/4,1/4$. A second gives $1/2,1/2$. Compute the classical relative entropy of these vertical records in each direction to three decimals in nats. Which direction becomes infinite as the first preparation approaches certain up?
+### 2. A complex column label
+Let the left system be one-dimensional and the right system a spin. Use the row $M=(1,\mathrm i)/\sqrt2$. Compute $\rho$, $\nu$ and the physical right density. Find the probability of the right outcome $(\ket0+\mathrm i\ket1)/\sqrt2$ using the physical density. What would you obtain if you used $\nu$ directly?
+### 3. A biased four-spin state
+Replace the two coefficients in @ghz, in order, by $\sqrt p$ and $\sqrt{1-p}$, with $p=1/4$. Find $I(A{:}C)$, the occupied multipliers of $D$, the entropy residual, and both averages in @supportmass. Check @softid by computing its left side. What happens as $p$ tends to zero?
+### 4. Exchanging the pairs
+Put the singlet on $BD$ and the all-up product on $AC$. Find the mean of $D$, the residual, and the two averages in @supportmass. Compare the residual with @bellres. Prove that exchanging the two sides leaves the residual unchanged for any pure finite state. You may use @softid and @equal.
+## solutions | Worked solutions
+<details><summary>1. An asymmetric cost</summary>
+Write $p$ for the first list and $q$ for the second. Keep the two directions separate.
+=costs D_{\rm rel}(p\Vert q)=\tfrac34\log\frac{3/4}{1/2}+\tfrac14\log\frac{1/4}{1/2} :: @kl
+> =\tfrac34\log(3/2)+\tfrac14\log\frac{1/4}{1/2} :: first ratio
+> =\tfrac34\log(3/2)+\tfrac14\log(1/2) :: second ratio
+> =\tfrac34(\log3-\log2)+\tfrac14\log(1/2) :: log quotient
+> =\tfrac34(\log3-\log2)-\tfrac14\log2 :: reciprocal
+> =\tfrac34\log3-\tfrac34\log2-\tfrac14\log2 :: distribute
+> =\tfrac34\log3-\log2 :: collect
+> \simeq0.131\ \text{nat} :: numerical value
+=tworeversecost D_{\rm rel}(q\Vert p)=\tfrac12\log\frac{1/2}{3/4}+\tfrac12\log\frac{1/2}{1/4} :: @kl
+> =\tfrac12\log(2/3)+\tfrac12\log\frac{1/2}{1/4} :: first ratio
+> =\tfrac12\log(2/3)+\tfrac12\log2 :: second ratio
+> =\tfrac12[\log(2/3)+\log2] :: common factor
+> =\tfrac12\log[(2/3)2] :: log product
+> =\tfrac12\log(4/3) :: multiply
+> \simeq0.144\ \text{nat} :: numerical value
+As $p_1$ tends to zero, $p_0$ tends to one. In the forward direction the first contribution is $p_0\log(2p_0)$. The argument of its logarithm tends to two, so the contribution tends to $\log2$. The second vanishes.
+=twocostlimit p_1\log(2p_1)=p_1(\log2+\log p_1) :: split
+> =p_1\log2+p_1\log p_1 :: distribute
+> \longrightarrow0 :: linear term and @zeroentropy
+> \tfrac12\log[(1/2)/p_1]=\tfrac12[\log(1/2)-\log p_1] :: reverse contribution
+> \longrightarrow+\infty :: @twodiverge
+The other reverse contribution tends to $\tfrac12\log(1/2)$, so only the reverse comparison diverges.
+</details>
+<details><summary>2. A complex column label</summary>
+Take $M=(1,\mathrm i)/\sqrt2$ as in @twocopyexample.
+=complex \overline M=(1,-\mathrm i)/\sqrt2 :: conjugate
+> M^*=(1,-\mathrm i)^{\mathsf T}/\sqrt2 :: transpose
+> \rho=MM^* :: @sides
+> =\tfrac12(1+\mathrm i(-\mathrm i)) :: row times column
+> =\tfrac12(1+1) :: imaginary unit squared
+> =1 :: simplify
+> \nu=M^*M :: @sides
+> =\tfrac12\begin{pmatrix}1&\mathrm i\\-\mathrm i&-\mathrm i^2\end{pmatrix} :: column times row
+> =\tfrac12\begin{pmatrix}1&\mathrm i\\-\mathrm i&1\end{pmatrix} :: imaginary unit squared
+> \nu^{\mathsf T}=\tfrac12\begin{pmatrix}1&-\mathrm i\\\mathrm i&1\end{pmatrix} :: physical right density, A203
+Call the physical test vector $\ket b=(1,\mathrm i)^{\mathsf T}/\sqrt2$.
+=complexprob \nu^{\mathsf T}\ket b=\tfrac1{2\sqrt2}\begin{pmatrix}1-\mathrm i^2\\\mathrm i+\mathrm i\end{pmatrix} :: matrix product
+> =\tfrac1{2\sqrt2}\begin{pmatrix}1+1\\\mathrm i+\mathrm i\end{pmatrix} :: $\mathrm i^2=-1$
+> =\tfrac1{2\sqrt2}\begin{pmatrix}2\\2\mathrm i\end{pmatrix} :: add
+> =\ket b :: cancel two
+> \langle b|\nu^{\mathsf T}|b\rangle=\langle b|b\rangle :: take inner product
+> =1 :: unit norm
+> \nu\ket b=\tfrac1{2\sqrt2}\begin{pmatrix}1+\mathrm i^2\\-\mathrm i+\mathrm i\end{pmatrix} :: matrix product without transpose
+> =\tfrac1{2\sqrt2}\begin{pmatrix}1-1\\-\mathrm i+\mathrm i\end{pmatrix} :: $\mathrm i^2=-1$
+> =0 :: cancellation
+> \langle b|\nu|b\rangle=0 :: take inner product
+The mistaken prediction assigns zero to a certain result. A test on the copy must conjugate the physical vector as at @twocopyexample.
+</details>
+<details><summary>3. A biased four-spin state</summary>
+Take $p=1/4$ after writing the general weights. The two amplitudes are real and diagonal.
+=biasprod M=\operatorname{diag}(\sqrt p,0,0,\sqrt{1-p}) :: replace coefficients in @state
+> \rho=\operatorname{diag}(p,0,0,1-p) :: $MM^*$ in @sides
+> \nu=\operatorname{diag}(p,0,0,1-p) :: $M^*M$ in @sides
+> \varrho_A=\varrho_C=\varrho_B=\varrho_{D_{\rm arc}}=\operatorname{diag}(p,1-p) :: trace out each partner, @partial
+> P=\operatorname{diag}(p^2,p(1-p),(1-p)p,(1-p)^2) :: tensor product, @refs
+> Q=P :: identical real marginal matrices in ordered bases
+> P=\operatorname{diag}(1,3,3,9)/16 :: insert $p=1/4$
+The two occupied entries are $00,00$ and $11,11$ in the paired labels.
+=twobiasedlaw |M_{00,00}|^2=p :: first amplitude squared
+> |M_{11,11}|^2=1-p :: last amplitude squared
+> D_{00,00}=-\log(p^2/p^2) :: @dratio
+> =0 :: unit ratio
+> D_{11,11}=-\log[(1-p)^2/(1-p)^2] :: @dratio
+> =0 :: unit ratio
+> \langle s_{\log}(D)\rangle=p\log2+(1-p)\log2 :: @twosoft
+> =\log2 :: weights sum to one
+Each marginal and the observed pair have the two positive eigenvalues $p,1-p$. Their common entropy is the binary entropy $h_{\rm bin}(p)$.
+=biasres I(A{:}C)=2h_{\rm bin}(p)-h_{\rm bin}(p) :: @info and @biasprod
+> =h_{\rm bin}(p) :: subtract
+> =\log4-\tfrac34\log3 :: @biasedval at $1/4$
+> \simeq0.56234\ \text{nat} :: numerical value
+> E_{\rm res}=h_{\rm bin}(p)-\log2 :: @res and @twobiasedlaw
+> =\log4-\tfrac34\log3-\log2 :: @biasedval
+> \simeq-0.13081\ \text{nat} :: numerical value
+=twobiasmass \mathbf1_\rho=\operatorname{diag}(1,0,0,1) :: positive diagonal positions of @biasprod
+> \mathbf1_\nu=\operatorname{diag}(1,0,0,1) :: same support on copy
+> \langle U\rangle=p^2+(1-p)^2 :: @supportmass keeps first and last entries of $P$
+> \langle V^{-1}\rangle=p^2+(1-p)^2 :: keep first and last entries of $Q$
+> p^2+(1-p)^2=(1+9)/16 :: @biasprod
+> =5/8 :: reduce
+Compute the paired logarithmic sum directly.
+=biassum C_{\rm sum}=-p\log(2p^2)-(1-p)\log[2(1-p)^2] :: occupied weights from @biasprod
+> =-p[\log2+2\log p]-(1-p)\log[2(1-p)^2] :: first logarithm
+> =-p[\log2+2\log p]-(1-p)[\log2+2\log(1-p)] :: second logarithm
+> =-[p+(1-p)]\log2-2p\log p-2(1-p)\log(1-p) :: collect coefficients
+> =-\log2-2p\log p-2(1-p)\log(1-p) :: add weights
+> =-\log2+2h_{\rm bin}(p) :: @classical
+> =h_{\rm bin}(p)+[h_{\rm bin}(p)-\log2] :: split
+> =S(AC)+E_{\rm res} :: @biasres
+> \simeq0.43152\ \text{nat} :: evaluate before rounding
+As $p$ tends to zero the binary entropy vanishes by @zeroentropy. The information vanishes and the residual tends to $-\log2$. Each mass tends to $0^2+1^2=1$. At zero the sole occupied cell still joins identical reference weights. The lost direction has zero limiting product weight here, unlike the rare cells in @twolimit.
+</details>
+<details><summary>4. Exchanging the pairs</summary>
+The new left pair is all up. Its product is the projector onto $00$, and the right product is uniform by @twopairmean. The two occupied cells now have the same row and distinct columns.
+=swap D_{ij}=\log(1/4)-\log1 :: @dratio
+> =\log(1/4) :: $\log1=0$
+> =-\log4 :: reciprocal
+> \langle D\rangle=(1/2+1/2)(-\log4) :: equal singlet weights
+> =-\log4 :: add
+> \simeq-1.38629\ \text{nats} :: numerical value
+> E_{\rm res}=0-\log(1+\exp(-\log4)) :: @res and product on left
+> =-\log(1+1/4) :: inverse exponential
+> =-\log(5/4) :: add
+> =\log(4/5) :: reciprocal, agreeing with @bellres
+> \langle U\rangle=1 :: @supportmass retains entire left product
+> \langle V^{-1}\rangle=1/4 :: right rank-one projector against $\mathbf1_4/4$
+For a general finite pure state choose the old physical right basis for the new left, and the old physical left basis for the new right. A prime denotes the new quantity. Passing to the copied space preserves eigenvalues by @twocopyeig.
+=twoexchange M'_{ji}=M_{ij} :: swap tensor factors in @state
+> |M'_{ji}|^2=|M_{ij}|^2 :: square magnitudes
+> (p')_j=q_j^Q :: transfer old right product to physical left
+> (q')_i=p_i^P :: transfer old left product to copy
+> D'_{ji}=\log p_i^P-\log q_j^Q :: @dratio
+> =-D_{ij} :: reverse subtraction
+=swapall C'_{\rm sum}=-\sum_{j,i}|M'_{ji}|^2\log((p')_j+(q')_i) :: @softid
+> =-\sum_{j,i}|M_{ij}|^2\log(q_j^Q+p_i^P) :: @twoexchange
+> =-\sum_{i,j}|M_{ij}|^2\log(q_j^Q+p_i^P) :: exchange finite sums
+> =-\sum_{i,j}|M_{ij}|^2\log(p_i^P+q_j^Q) :: commute scalar addition
+> =C_{\rm sum} :: @softid
+> E'_{\rm res}=C'_{\rm sum}-S(BD) :: new left entropy in @softid
+> =C_{\rm sum}-S(BD) :: invariance of the sum
+> =C_{\rm sum}-S(AC) :: purity by @equal
+> =E_{\rm res} :: @softid
+</details>

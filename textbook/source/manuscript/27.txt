@@ -1,0 +1,1553 @@
+# One region and the three pair tests
+Alice, Bob and Claire each receive two qubits. The source claims to have sent a Bell pair along each of the three edges joining their laboratories. Each observer should see four equally likely outcomes when reading both qubits in the standard basis. Even complete tomography in each laboratory agrees with that prediction. Can the observers conclude that they share three independent links?
+A second source makes the difficulty clear. It sends all three laboratories the same four-letter record, in a coherent superposition of its four possible values. Locally the two preparations look identical. When Alice and Bob compare both of their bits the difference becomes visible. In the second preparation Alice knows both of Bob’s readings. In the first she knows only the reading on their shared edge.
+We will test a pair without having to guess which qubit is attached to which edge. We compare two entropies computed by adjoining extra registers to the pair. The gap in §27.2 is zero for a triangle of Bell pairs and $\log4$ nats for the shared record. One zero gap will already identify a particular link with equal positive Schmidt probabilities. Three zero gaps will identify all three links in a common choice of local coordinates.
+Section 27.1 first asks what an entropy estimate can tell us when we see only one division of the laboratories into two groups. Sections 27.2 and 27.3 develop the stronger pair test and evaluate it on several sources. Sections 27.4 and 27.5 recover links, including in a superposition of preparations whose labels each laboratory can read. Sections 27.6 and 27.7 ask how much freedom this allowance gives us for many copies of one uneven link. A laboratory that holds no part of that link will decide the answer.
+## 27.1 | Two dominated terms approximate a state on one cut
+We first want to see which information the two sources hide from a single laboratory. Take the cut separating Alice from everyone else. Label the three edge bits $i,j,k$, in order $AB,AC,BC$. Write each four-letter record as two bits $ij$. A Bell pair gives equal amplitudes to $00$ and $11$. Use one basis vector for each pair of bits received in a laboratory.
+=sources27 [DEFINED] \ket{\psi_{\rm edges}}=\frac1{\sqrt8}\sum_{i,j,k=0}^1\ket{ij}_A\ket{ik}_B\ket{jk}_C :: three independent Bell pairs
+> [DEFINED] \ket{\psi_{\rm record}}=\frac12\sum_{i,j=0}^1\ket{ij}_A\ket{ij}_B\ket{ij}_C :: four coherent records
+> \rho_A^{\rm edges}=\frac18\sum_{i,j,k}\ket{ij}\bra{ij} :: distinct triples give orthogonal states at $BC$
+> =\frac14\sum_{i,j}\ket{ij}\bra{ij} :: the two values of $k$
+> =\rho_A^{\rm record} :: trace the four orthogonal records at $BC$
+> =I_4/4 :: complete basis
+> S(A)=-4(1/4)\log(1/4) :: either spectrum in @equal
+> =\log4 :: nats
+> \rho_B^{\rm edges}=\frac18\sum_{i,j,k}\ket{ik}\bra{ik} :: the discarded $ij,jk$ at $A,C$ distinguish every triple
+> =\frac28\sum_{i,k}\ket{ik}\bra{ik} :: two choices of $j$ for each $ik$
+> =I_4/4 :: complete basis at Bob’s laboratory
+> \rho_C^{\rm edges}=\frac18\sum_{i,j,k}\ket{jk}\bra{jk} :: the discarded $ij,ik$ at $A,B$ distinguish every triple
+> =\frac28\sum_{j,k}\ket{jk}\bra{jk} :: two choices of $i$ for each $jk$
+> =I_4/4 :: complete basis at Claire’s laboratory
+> \rho_B^{\rm record}=\rho_C^{\rm record}=\frac14\sum_{i,j}\ket{ij}\bra{ij} :: either discarded pair carries four orthogonal records
+> =I_4/4 :: complete basis in each laboratory
+All three laboratories therefore see the same local state for the two sources. For example, after seeing $ij$ in the first preparation Alice predicts Bob’s first bit $i$ with certainty. Bob’s second bit $k$ is still fair. In the second preparation he must see $ij$. The entropy on Alice’s cut cannot measure this difference.
+### What it means for a reference to cover a detector
+!INPUT|A2701|
+Use a finite amplitude matrix $X$ for a pure state on a left and a right system. The right system could contain both Bob and Claire. In the convention of @sides the right matrix acts on the copied space, where its entries are the transpose of those of the physical right density. We write $P,Q$ for two positive semidefinite references on the row and copied column spaces. Their combined trace is at most two. Either one can vanish.
+Consider a unit vector $v$ defining a yes-or-no test on the left. A term $U$ in a sum of amplitude matrices can carry a large reading in this direction even if $P$ assigns it little weight. Left domination at scale $L$ limits this discrepancy simultaneously for every setting.
+=detector27 \|\bra v U\|_2^2=\langle v,UU^*v\rangle :: square the row of amplitudes
+> [DEFINED] UU^*\le LP\quad\Longleftrightarrow\quad \langle v,UU^*v\rangle\le L\langle v,Pv\rangle\ \text{for every unit }v :: left domination as a quadratic form
+> [DEFINED] V^*V\le LQ :: right domination of a term $V$ by the same rule on its adjoint
+We seek two such terms whose sum approximates $X$. Only their sum has to be normalized. The terms can interfere, so their individual squared amplitudes need not add to the probabilities of a measurement on $X$.
+The reference in Chapter 14 assigned cell $(i,j)$ the sum of two weights. Here we can use a basis that diagonalizes $P$ on the left and independently one that diagonalizes $Q$ on the right. The same sum of weights occurs as an eigenvalue of an operator on matrices. Use $\langle X,Y\rangle=\Tr(X^*Y)$, linear in its second argument by A907. The name $D$ in this chapter denotes this positive operator.
+=cost27 [DEFINED] D(Z)=PZ+ZQ :: act on a matrix $Z$
+> D(\ket i\bra j)=(p_i+q_j)\ket i\bra j :: reference eigenvalues $p_i,q_j$
+> [DEFINED] C(X)=-\langle X,\log D\,X\rangle :: mean cost on the support, A2701
+> =-\sum_{i,j:\,p_i+q_j>0}|X_{ij}|^2\log(p_i+q_j) :: spectral expansion for finite cost
+> [DEFINED] E(X)=C(X)-S(X^*X) :: residual as in Chapter 14
+If a cell of zero total weight has a nonzero amplitude, the cost and the residual are infinite. We omit cells of zero amplitude in sums over occupied cells.
+Take two perfectly matched channels with a reference on each side accounting for just one of them. The two references have disjoint lists of occupied indices. Here is the proposed split and the residual we use to predict it.
+=twoterms27 [DEFINED] X=I_2/\sqrt2,\qquad P=\operatorname{diag}(1/2,0),\qquad Q=\operatorname{diag}(0,1/2) :: two equal channels
+> D(X)=(P+Q)/\sqrt2 :: identity amplitude times a scalar
+> =X/2 :: each diagonal entry of $P+Q$ is $1/2$
+> C(X)=-\log(1/2) :: one eigenvalue on this unit input
+> S(X^*X)=\log2 :: two equal probabilities
+> E(X)=0 :: subtract
+> [DEFINED] U=\operatorname{diag}(1,0)/\sqrt2,\qquad V=\operatorname{diag}(0,1)/\sqrt2 :: separate the two channels
+> U+V=X :: add diagonal entries
+> UU^*=P,\qquad V^*V=Q :: square, giving scale one
+The surprising part is that an upper bound on a single average residual provides some scale for all settings, even when the bases of the reduced states and the references disagree. The scale below can be very large. Its useful feature is independence of the sizes of the two laboratories. We use $e$ for an error tolerance and write $\exp$ for the exponential function.
+!LEDGER|R042|Under A2701 let $E(X)\le k<\infty$ and $0<e<1$. Set $\ell=\log L=8(k+4\log2)/e^2$. There exist $U,V$ with $\|U+V\|_2=1$, $\|X-U-V\|_2<e$, $UU^*\le LP$ and $V^*V\le LQ$.
+### Large reference readings can hide a missing channel
+Keep the same $X$ and assign an enormous reference weight to the first channel and almost none to the second. This time there is no second reference to help. We suspend only the trace bound of A2701.
+=tracesubsidy [DEFINED] P=\operatorname{diag}(\exp(500),\exp(-125)),\qquad Q=0 :: total trace exceeds two
+> C(X)=-\tfrac12\log\exp(500)-\tfrac12\log\exp(-125) :: @cost27 for the matched cells
+> =-(500-125)/2 :: inverse functions
+> =-187.5 :: divide
+> E(X)=-187.5-\log2<0 :: subtract the same entropy as in @twoterms27
+> \ell=8(4\log2)/(1/2)^2 :: proposed scale for $k=0$, $e=1/2$
+> =128\log2 :: simplify
+Now test just the second channel. The right term has to vanish since $V^*V\le0$. In the second row every squared amplitude is bounded by the squared length of the whole row.
+=missing27 |U_{22}|^2\le(UU^*)_{22} :: one entry of the row
+> \le L\exp(-125) :: left domination
+> |U_{22}|\le\exp((\ell-125)/2) :: take the positive root
+> \|X-U-V\|_2\ge|1/\sqrt2-U_{22}| :: retain the second diagonal entry
+> \ge1/\sqrt2-\exp((\ell-125)/2) :: reverse triangle inequality
+> >0.70710676 :: insert @tracesubsidy, rounding down
+> >1/2 :: exceeds the tolerance
+!LEDGER|R154|A bound for unrestricted references fails. In a block of trace greater than two the lower bound $E\ge-\log2$ can fail, so a large negative contribution can offset a poorly approximated block.
+### How much can hide in one outcome
+Restore A2701. Imagine a pair of two-outcome measurements that keep very little of either reference when they both say yes. If those two yes answers are common in $X$, the residual should be large. We will show this first for arbitrary binary projective measurements and then choose the directions of their projections.
+For a unit amplitude table on any occupied block let $T$ denote the sum of the two reference traces there. The lower estimate in Chapter 14 depends on that sum. We need its value when the sum is much smaller than two and when one of the references has a kernel. Let $d_1,d_2$ be the two dimensions, and for $\eta>0$ adjust both references to be strictly positive.
+=mass27 [DEFINED] P_\eta=P+\eta I_{d_1}/2,\qquad Q_\eta=Q+\eta I_{d_2}/2 :: split the added weight
+> [DEFINED] T_\eta=\Tr P_\eta+\Tr Q_\eta :: combined mass
+> =T+\eta(d_1+d_2)/2 :: trace each identity
+> P_\eta Z+ZQ_\eta=D(Z)+\eta Z :: combine the two shifts
+> [DEFINED] D_\eta=\frac2{T_\eta}(D+\eta I) :: scale both references together
+> \frac2{T_\eta}\Tr P_\eta+\frac2{T_\eta}\Tr Q_\eta=2 :: total mass after scaling
+The two rescaled traces can be unequal. The proof at @fourteenmatched and @fourteenlogsum needs only their sum at most two, since the matched diagonal entries are bounded in sum by the two traces together. We can thus apply its conclusion to $D_\eta$ on the normalized table.
+=tracebound27 -\langle X,\log D_\eta\,X\rangle-S(X^*X)\ge-\log2 :: @fourteenlogsum with @mass27
+> -\langle X,\log(D+\eta I)\,X\rangle-\log(2/T_\eta)-S(X^*X)\ge-\log2 :: unit vector and scalar multiple
+> -\langle X,\log(D+\eta I)\,X\rangle-S(X^*X)\ge-\log T_\eta :: combine logarithms
+> E(X)\ge-\log T :: let $\eta$ decrease to zero on the finitely many occupied eigenvalues
+> k\ge-\log2 :: original table, $0<T\le2$
+> \ell\ge8(-\log2+4\log2)/e^2 :: prescribed scale
+> =24\log2/e^2 :: combine constants
+Here and below the unit input is assumed to have finite cost. It then has some positive reference weight, hence $T>0$. The estimates apply to each normalized block separately once we know its cost is finite.
+Choose projections $R$ on the left and $H$ on the copied right. Index a yes by one and a no by zero. We will keep the full amplitude matrix for now. Remove only those entries of the references that couple different outcomes.
+=outcomes27 [DEFINED] R_1=R,\quad R_0=I-R,\qquad H_1=H,\quad H_0=I-H :: complementary outcomes
+> [DEFINED] w_{ij}=\|R_i X H_j\|_2^2 :: joint probability
+> \sum_{i,j} w_{ij}=\|X\|_2^2=1 :: four orthogonal blocks
+> [DEFINED] P'=\sum_i R_i P R_i,\qquad Q'=\sum_j H_j Q H_j :: block diagonal references
+> [DEFINED] D'(Z)=P'Z+ZQ' :: corresponding cost operator before taking the logarithm
+Testing these references can lose interference between the two parts of a detector direction. The largest extra factor in its squared reading is two.
+=pinch27 \langle v,Pv\rangle=\|\sqrt P R_0v+\sqrt P R_1v\|^2 :: sum the two projections
+> \le2\sum_i\|\sqrt P R_i v\|^2 :: squared triangle inequality and scalar Cauchy–Schwarz
+> =2\langle v,P'v\rangle :: definition of $P'$
+> P\le2P',\qquad Q\le2Q' :: every direction, then repeat on the right
+> \langle Z,DZ\rangle=\Tr(Z^*PZ)+\Tr(ZQZ^*) :: cycle the right term
+> \le2\Tr(Z^*P'Z)+2\Tr(ZQ'Z^*) :: compare each column and row
+> D\le2D' :: quadratic forms on every $Z$
+To pass this comparison through a logarithm use @fourteensquare. A larger positive quadratic penalty gives a smaller maximum over the same trial vectors. The integral in @logres then compares the negative logarithms. We record the rule for any positive semidefinite matrices $A\le B$ since we will also use it on the outcome densities.
+=logorder27 (A+(\eta+t)I)^{-1}\ge(B+(\eta+t)I)^{-1} :: @fourteensquare for $\eta>0$, $t\ge0$
+> -\log(A+\eta I)\ge-\log(B+\eta I) :: @logres with the same scalar subtraction on both sides
+> \ker B\subseteq\ker A :: $\langle v,Av\rangle\le0$ for every $v$ in the kernel of $B$
+> \langle v,-\log A\,v\rangle\ge\langle v,-\log B\,v\rangle\quad(v\perp\ker A) :: take the finite spectral limits on this vector
+Apply the rule to $D$ and $2D'$. Finite cost puts $X$ perpendicular to the kernel of $D$ and therefore to the kernel of $D'$. Each occupied block of the latter operator has finite cost on its own component of $X$.
+=outcomecost27 [DEFINED] X_{ij}=R_i X H_j/\sqrt{w_{ij}}\quad(w_{ij}>0) :: normalize within the block
+> [DEFINED] S_{ij}=S(X_{ij}^*X_{ij}) :: entropy of the conditional state
+> [DEFINED] T_{ij}=\Tr(R_iP)+\Tr(H_jQ) :: combined trace in the two outcome spaces
+> [DEFINED] E_{ij}=-\langle X_{ij},\log D'\,X_{ij}\rangle-S_{ij} :: use the restriction of $D'$ to this block
+> E_{ij}\ge-\log T_{ij} :: @tracebound27 on this unit input
+In sums of conditional quantities omit every joint outcome with $w_{ij}=0$, and every row outcome of zero probability. We can now bound the increase in cost from discarding the off-diagonal entries of the references. The log of the factor two costs just one bit.
+=pinchcost27 C(X)\ge-\langle X,\log(2D')\,X\rangle :: @pinch27 and @logorder27
+> =-\langle X,\log D'\,X\rangle-\log2 :: unit norm
+> =-\sum_{i,j}w_{ij}\langle X_{ij},\log D'\,X_{ij}\rangle-\log2 :: block diagonal logarithm
+> =\sum_{i,j}w_{ij}(E_{ij}+S_{ij})-\log2 :: @outcomecost27
+### The cost of keeping the outcome labels
+There are two quantities in the residual. We just bounded the first. To subtract the entropy we need an upper bound on how far the measurement can reduce it on average. Losing a label in a mixture can add at most the information in that label.
+Take density matrices $\rho_i$ with probabilities $p_i>0$. Write $H(p)=-\sum_i p_i\log p_i$. The following comparison works even when the states overlap and no perfect reading of the label is possible.
+=mix27 [DEFINED] \rho=\sum_i p_i\rho_i :: ignore zero probabilities
+> \rho\ge p_i\rho_i :: all other terms are nonnegative
+> -\Tr(p_i\rho_i\log\rho)\le-\Tr[p_i\rho_i\log(p_i\rho_i)] :: @logorder27 in every occupied eigenvector of $\rho_i$
+> =p_i S(\rho_i)-p_i\log p_i :: split the logarithm on the support and use unit trace
+> S(\rho)\le\sum_i p_i S(\rho_i)+H(p) :: sum over labels
+Start with the row test alone. If the result is ignored the right observer still sees $X^*X$. Given a row result, move to the left side and ignore the column outcome in the same way. Denote the row probabilities by $r_i$ and the conditional column probabilities by $s_{j|i}$.
+=conditional27 [DEFINED] r_i=\sum_j w_{ij},\qquad s_{j|i}=w_{ij}/r_i\quad(r_i>0) :: read the two tests in order
+> [DEFINED] X_i=R_iX/\sqrt{r_i} :: normalized row outcome
+> \sum_i r_i X_i^*X_i=\sum_i X^*R_iX :: square each projected matrix
+> =X^*X :: sum the two projections
+> \sum_j s_{j|i}X_{ij}X_{ij}^*=\sum_j X_i H_j X_i^* :: conditional column projections
+> =X_i X_i^* :: sum on the right
+The entropy of the two records is particularly simple. Each recorded pair has probability $r_i s_{j|i}$. Its negative log probability is the sum of the two successive costs.
+=recordcost27 H(w)=-\sum_{i,j}w_{ij}(\log r_i+\log s_{j|i}) :: split the logarithm on occupied outcomes
+> =-\sum_i r_i\log r_i-\sum_i r_i\sum_j s_{j|i}\log s_{j|i} :: sum the first cost over columns
+> =H(r)+\sum_i r_i H(s_{\cdot|i}) :: conditional record entropies
+> H(w)\le\log4 :: @radiationrange24 with at most four records
+> =2\log2 :: two bits
+We can now estimate the entropy we have to subtract. The switch of sides uses purity of the conditional amplitude matrix, with no assumption that the two reference measurements are compatible with a Schmidt basis.
+=entblocks27 S(X^*X)\le H(r)+\sum_i r_i S(X_i^*X_i) :: @mix27 and @conditional27
+> =H(r)+\sum_i r_i S(X_i X_i^*) :: @equal on each row outcome
+> \le H(r)+\sum_i r_i\left[H(s_{\cdot|i})+\sum_j s_{j|i}S(X_{ij}X_{ij}^*)\right] :: @mix27 on the conditional column outcomes
+> =H(w)+\sum_{i,j}w_{ij}S_{ij} :: @recordcost27 and @equal on each joint outcome
+> \le 2\log2+\sum_{i,j}w_{ij}S_{ij} :: two recorded bits at most
+One bit came from the change of references and two from the possible outcomes. All the conditional entropies cancel from our estimate.
+=blocks27 E(X)\ge\sum_{i,j}w_{ij}(E_{ij}+S_{ij})-\log2-S(X^*X) :: @pinchcost27
+> \ge\sum_{i,j}w_{ij}(E_{ij}+S_{ij})-\log2-2\log2-\sum_{i,j}w_{ij}S_{ij} :: @entblocks27
+> =\sum_{i,j}w_{ij}E_{ij}-3\log2 :: cancel
+> \ge-\sum_{i,j}w_{ij}\log T_{ij}-3\log2 :: @outcomecost27
+This holds for every pair of binary projective tests. A joint outcome with very small reference trace makes a large contribution per click to the last sum. We now have to find tests tied to the error of our best approximation.
+### A nearest sum identifies the two tests
+Think of all the candidate amplitude tables as a set in an ordinary Euclidean space of real and imaginary entries. We allow two-term sums without fixing their norm at first. Choose a smaller scale $M$ so that we can normalize later without exceeding $L$.
+=candidates27 [DEFINED] t=3\ell/4,\qquad M=\exp(t) :: reserve a quarter of the logarithmic scale
+> [DEFINED] \mathcal K=\{\sqrt M(\sqrt P A+B\sqrt Q):\|A\|\le1,\ \|B\|\le1\} :: candidate sums with operator norm bounds
+> [DEFINED] U_0=\sqrt M\sqrt P A,\qquad V_0=\sqrt M B\sqrt Q :: separate the two terms
+> U_0U_0^*=M\sqrt P AA^*\sqrt P :: adjoint of a product
+> \le MP :: $AA^*\le I$
+> V_0^*V_0=M\sqrt Q B^*B\sqrt Q :: reverse the order for the column bound
+> \le MQ :: $B^*B\le I$
+It suffices to find one good sum in this set. It is compact and convex as a linear image of two finite-dimensional closed norm balls. Take $Z\in\mathcal K$ nearest to $X$ and put $d=\|X-Z\|_2$. If $d=0$ then $Z=X$ has norm one already and both terms obey the required bounds.
+Otherwise the direction $Y$ pointing from $Z$ to $X$ gives a single detector of the error. Its real inner product with a candidate is largest at $Z$ by the closest point inequality of @tcseparate. The real part of the trace inner product serves as the Euclidean inner product here.
+=direction27 [DEFINED] Y=(X-Z)/d :: unit error direction for $d>0$
+> \operatorname{Re}\langle Y,Z'\rangle\le\operatorname{Re}\langle Y,Z\rangle\quad(Z'\in\mathcal K) :: @tcseparate with residual $dY$
+> \operatorname{Re}\langle Y,Z\rangle=\sup_{Z'\in\mathcal K}\operatorname{Re}\langle Y,Z'\rangle :: $Z$ itself is allowed
+> \langle Y,\sqrt P A+B\sqrt Q\rangle=\langle\sqrt P Y,A\rangle+\langle Y\sqrt Q,B\rangle :: cycle the second trace
+For each term @tracepair gives the maximum over a contraction. Its maximizing polar factor gives a nonnegative real pairing. For rectangular matrices use the two spaces as orthogonal summands and put the matrix in the block from the second to the first. For a rectangular $W=U|W|$ use its polar partial isometry $U$ in that same block.
+=rectangular27 [DEFINED] \widetilde W=\begin{pmatrix}0&W\\0&0\end{pmatrix},\qquad \widetilde U=\begin{pmatrix}0&U\\0&0\end{pmatrix} :: enlarge the spaces
+> \widetilde W^*\widetilde W=0\oplus W^*W :: block multiplication
+> \|\widetilde W\|_1=\|W\|_1 :: extra zeros in the singular values
+> \|\widetilde U\|=\|U\|\le1 :: same block calculation for the largest singular value
+> \widetilde U^*\widetilde W=0\oplus |W| :: $U^*W=|W|$ on the occupied support
+> \operatorname{Re}\langle W,U\rangle=\operatorname{Re}\Tr(\widetilde U^*\widetilde W) :: conjugation preserves the real part
+> =\|W\|_1 :: trace the positive block, attaining @tracepair
+The choices of contraction for the two terms in @direction27 are independent. We can therefore attain both maxima at once.
+=separator27 [DEFINED] f=\|\sqrt P Y\|_1+\|Y\sqrt Q\|_1 :: sum of the two maxima
+> \operatorname{Re}\langle Y,Z\rangle=\sqrt M f :: @direction27, @tracepair and @candidates27
+> d=\operatorname{Re}\langle Y,X-Z\rangle :: $X-Z=dY$
+> =\operatorname{Re}\langle Y,X\rangle-\sqrt M f :: subtract
+> \le1-\sqrt M f :: Cauchy–Schwarz on two unit vectors
+> f<M^{-1/2} :: $d>0$
+The error direction therefore has very little overlap with either reference. We want an actual yes-or-no measurement at each end that sees the direction and nearly misses the reference.
+### Testing for the missing direction
+For two positive semidefinite matrices $A,B$ on one space we let yes stand for $A$. A no on $A$ is a missed detection. A yes on $B$ is a false alarm. Use the positive spectral space of $A-B$ for yes. The two matrices need not have equal traces.
+=spectraltest27 [DEFINED] J=\mathbf1_{(0,\infty)}(A-B) :: positive spectral projection
+> \Tr J(A-B)=\sum_{\lambda>0}\lambda :: eigenvalues of $A-B$ with multiplicities
+> =\tfrac12\sum_\lambda(\lambda+|\lambda|) :: positive part of a number
+> =\tfrac12[\Tr(A-B)+\|A-B\|_1] :: Hermitian singular values
+> \Tr[(I-J)A+JB]=\Tr A-\Tr J(A-B) :: sum of both errors
+> =\tfrac12[\Tr(A+B)-\|A-B\|_1] :: substitute and collect
+We will bound the sum using the distance between the two functionals in Chapter 10D. First identify their cone vectors. The entrywise calculation of @tdsandwich used a faithful two-level reference. It holds in any finite dimension $d$, since each entry uses only its row and column weights. Take the faithful reference $\varrho=I_d/d$. For either $C=A$ or $C=B$ choose a positive matrix $a$ to generate the desired vector.
+=testcone27 [DEFINED] a=\sqrt d\sqrt C :: positive even if $C$ has a kernel
+> \varrho^{1/4}a\varrho^{1/4}=d^{-1/4}\sqrt d\sqrt C\,d^{-1/4} :: @tdsandwich with equal reference weights
+> =\sqrt C :: cancel the scalar powers
+> \langle\sqrt C,X\sqrt C\rangle=\Tr(\sqrt C X\sqrt C) :: matrix inner product for an observable $X$
+> =\Tr(CX) :: cyclicity
+Thus the two cone vectors represent the required functionals at their actual masses. Their functional distance is the trace norm by @tracepair.
+=test27 \|A-B\|_1\ge\|\sqrt A-\sqrt B\|_2^2 :: @powerbound on those cone vectors
+> =\Tr(A+B)-2\Tr(\sqrt A\sqrt B) :: expand the square and cycle one term
+> \Tr[(I-J)A+JB]\le\Tr(\sqrt A\sqrt B) :: @spectraltest27
+> \le\|\sqrt A\sqrt B\|_1 :: @tracepair with the identity
+Use the test on the left to compare $YY^*$ to $P$ and on the right to compare $Y^*Y$ to $Q$. The trace norms from these tests are exactly those in $f$. One can see this by comparing the squares that determine the singular values.
+=testsides27 (\sqrt{YY^*}\sqrt P)^*(\sqrt{YY^*}\sqrt P)=\sqrt P YY^*\sqrt P :: square the first test product
+> =(\sqrt P Y)(\sqrt P Y)^* :: factor
+> \|\sqrt{YY^*}\sqrt P\|_1=\|\sqrt P Y\|_1 :: equal positive singular values
+> (\sqrt{Y^*Y}\sqrt Q)^*(\sqrt{Y^*Y}\sqrt Q)=\sqrt Q Y^*Y\sqrt Q :: square the second test product
+> =(Y\sqrt Q)^*(Y\sqrt Q) :: factor
+> \|\sqrt{Y^*Y}\sqrt Q\|_1=\|Y\sqrt Q\|_1 :: same singular values
+Call the two yes projections $R,H$. Their joint yes outcome has combined reference trace $T_{11}$ as in @outcomecost27. We can define this trace even if the probability of the outcome on $X$ is zero. Losing either yes discards part of $Y$. Count the lost row first, then the lost column among the retained rows.
+=kept27 \|(I-R)Y\|_2^2+\Tr(RP)\le\|\sqrt P Y\|_1 :: @test27 and @testsides27 on the left
+> \|Y(I-H)\|_2^2+\Tr(HQ)\le\|Y\sqrt Q\|_1 :: same test on the right
+> \|Y-RYH\|_2^2=\|(I-R)Y\|_2^2+\|RY(I-H)\|_2^2 :: orthogonal rows
+> \le\|(I-R)Y\|_2^2+\|Y(I-H)\|_2^2 :: projection cannot increase length
+> \|Y-RYH\|_2^2+T_{11}\le f :: add the two test bounds
+> <M^{-1/2} :: @separator27
+Most of the error direction lies in that joint block. Its overlap with $X$ is therefore bounded by the length of $X$ in that block and the small discarded length.
+=blockerror27 d\le\operatorname{Re}\langle Y,X\rangle :: @separator27 and $f\ge0$
+> \le|\langle RYH,RXH\rangle|+|\langle Y-RYH,X\rangle| :: split and project the first pairing
+> \le\|RYH\|_2\|RXH\|_2+\|Y-RYH\|_2\|X\|_2 :: Cauchy–Schwarz
+> \le\sqrt{w_{11}}+M^{-1/4} :: @outcomes27, @kept27 and unit norms
+To finish the argument we have to bound the yes probability for $X$, which may have very different amplitudes from $Y$. This is what the entropy estimate @blocks27 was designed to do. If $w_{11}=0$ there is no such term. Otherwise $T_{11}>0$ and we can take its logarithm.
+=blockmass27 T_{11}<\exp(-t/2) :: @kept27 and @candidates27
+> -\log T_{11}>t/2 :: increasing logarithm followed by a sign reversal
+> -\log T_{ij}\ge-\log2 :: each occupied block uses at most the full reference trace
+> k\ge w_{11}t/2-(1-w_{11})\log2-3\log2 :: @blocks27 with the two bounds
+> \ge w_{11}t/2-4\log2 :: remaining probability at most one
+> w_{11}\le2(k+4\log2)/t :: $t>0$
+> =e^2/3 :: $t=6(k+4\log2)/e^2$
+The second term in @blockerror27 decreases rapidly at small tolerance. To compare it directly with $e$ we bound the ratio at its largest value.
+=leak27 M^{-1/4}=\exp(-3\ell/16) :: @candidates27
+> \le\exp[-9\log2/(2e^2)] :: @tracebound27
+> [DEFINED] b(e)=-9\log2/(2e^2)-\log e :: logarithm of the ratio to the tolerance
+> b'(e)=9\log2/e^3-1/e :: differentiate
+> =(9\log2-e^2)/e^3>0 :: $0<e\le1$
+> M^{-1/4}/e\le\exp b(1)=2^{-9/2} :: increasing upper bound
+> <1/16 :: $9/2>4$
+> d<e(1/\sqrt3+1/16) :: @blockmass27 and @blockerror27
+> <2e/3 :: $1/\sqrt3+1/16<0.64$
+### Normalizing the sum
+Our candidate is now within the requested tolerance, but it may have the wrong length. Bounding the change of length and the initial error separately would lose too much. First check that the scale remaining after the projection is sufficient for normalization.
+=reservescale27 [DEFINED] a=\|Z\|_2 :: length before normalization
+> a\ge1-d :: reverse triangle inequality
+> >1/3 :: @leak27 and $e<1$
+> L/M=\exp(\ell/4) :: @candidates27
+> \ge\exp(6\log2) :: @tracebound27 and $e<1$
+> =64 :: power of two
+> M/a^2<9M<L :: combine the length and scale bounds
+Now compare $X$ to the normalized vector directly. The component of the old error due to length alone is removed by the division.
+=length27 d^2=1+a^2-2\operatorname{Re}\langle X,Z\rangle :: expand $\|X-Z\|_2^2$
+> \|X-Z/a\|_2^2=2-2\operatorname{Re}\langle X,Z\rangle/a :: two unit vectors
+> =2-(1+a^2-d^2)/a :: substitute the first identity
+> =[d^2-(1-a)^2]/a :: collect terms
+> 2ad^2-d^2+(1-a)^2=(a-1+d^2)^2+d^2(1-d^2) :: complete the square in $a$
+> \ge0 :: $d<1$
+> \|X-Z/a\|_2^2\le2d^2 :: compare the numerator before dividing by $a$
+> <8e^2/9 :: @leak27
+Take the two summands given by @candidates27 for this nearest $Z$. The same normalization must be applied to both.
+=twodominated [DEFINED] U=U_0/a,\qquad V=V_0/a :: normalize the sum
+> \|U+V\|_2=\|Z\|_2/a=1 :: @reservescale27
+> UU^*\le(M/a^2)P\le LP :: @candidates27 and @reservescale27
+> V^*V\le(M/a^2)Q\le LQ :: column bound at the same scale
+> \|X-U-V\|_2<e :: @length27 and $8/9<1$
+We have controlled every detector direction for the two terms on a chosen cut. For the two sources at the start of the chapter we could even use Alice’s exact state as the entire reference. Both would then pass with equality.
+=alice27 P=I_4/4,\qquad Q=0 :: Alice’s density in @sources27
+> D(X)=X/4 :: left multiplication
+> E(X)=-\log(1/4)-\log4 :: @cost27 and @sources27
+> =0 :: equal cost and entropy
+> XX^*=P :: either source on Alice’s cut
+> U=X,\quad V=0 :: exact split at scale one
+The same test works for Bob and for Claire. To decide what links these laboratories actually share we need to look at pairs.
+## 27.2 | A readable record forces a purification gap
+Alice’s observations on her own could not distinguish our two sources. What can Alice and Bob learn if they reconstruct the pair density matrix $\rho$ by joint tomography? A record that both of them can read may force entanglement across their laboratories in every pure preparation of $\rho$. To make that argument work we must allow them to keep whatever additional registers help them prepare the pair at least cost.
+!INPUT|A2702|
+### Two ways to give the pair a pure preparation
+A purification of $\rho$ is a unit vector on $ABA'B'$ with density $\rho$ after discarding $A'B'$. Alice keeps $A'$, Bob keeps $B'$. We want the least entropy across the cut $AA':BB'$, called the entanglement of purification. A convenient alternative is to take the entries of $W=\sqrt\rho$ as the amplitudes of a vector. Its extra registers copy $A$ and $B$ in the conjugate bases of Chapter 2. This is the canonical purification.
+=canon27 [DEFINED] E_P(A{:}B)=\inf_{\ket v:\,\Tr_{A'B'}\ket v\bra v=\rho} S(AA')_v :: all finite splits under A2702, following [^1]
+> [DEFINED] \ket W=\sum_{a,b,a',b'} W_{ab,a'b'}\ket{ab}\ket{\overline{a'b'}} :: canonical choice of the two extra registers
+> \Tr_{A'B'}\ket W\bra W=WW^* :: row density in @sides
+> =\rho :: positive square root
+> \|\ket W\|^2=\Tr\rho=1 :: total probability
+The same entries now form a different matrix when we group each laboratory with its own copy. This reordering is called realignment. We calculate the purity on the doubled Alice side and take its negative logarithm. The resulting entropy is called the reflected entropy of order two. Its comparison with twice the least cost defines the purification gap. [^2]
+=realign27 [DEFINED] M_{aa',bb'}=W_{ab,a'b'} :: realignment across the laboratories
+> \rho_{A\bar A}=MM^* :: left density in @sides
+> [DEFINED] Q_R=\Tr[(MM^*)^2] :: reflected purity
+> [DEFINED] R(A{:}B)=-\log Q_R :: reflected entropy of order two
+> [DEFINED] G(A{:}B)=2E_P(A{:}B)-R(A{:}B) :: gap in nats
+For example, suppose that each laboratory holds one bit of a fair shared record. Tracing out Claire removes the terms between distinct records. The two nonzero entries of $W$ stay on different rows and columns when we realign them.
+=fairrecord27 \rho=\tfrac12\ket{00}\bra{00}+\tfrac12\ket{11}\bra{11} :: pair from $(\ket{000}+\ket{111})/\sqrt2$
+> W=(\ket{00}\bra{00}+\ket{11}\bra{11})/\sqrt2 :: take the positive root on the two orthogonal directions
+> M_{00,00}=M_{11,11}=1/\sqrt2 :: @realign27, other entries zero
+> Q_R=(1/2)^2+(1/2)^2=1/2 :: purity of the left density
+> R=\log2 :: negative logarithm
+> E_P\le\log2 :: this purification has two equal Schmidt probabilities
+A different split of the additional registers might cost less. We can limit the search in two ways. The first limits the size of the registers. The second uses reflected entropy to bound the possible saving.
+### A finite pair has a minimizing purification
+Terhal and collaborators give a finite size bound for a minimizing pair of registers. [^1] We derive it here because the dimension of Alice’s enlarged space will control the error when the records sometimes disagree.
+Start with any density $\rho$ of rank $s$ on $AB$. Give an extra register $E$ one basis vector for each strictly positive eigenvalue. This is the minimal Schmidt space needed on the purifying side. For any other purification take the same physical eigenbasis, even within degenerate eigenspaces. Its partner vectors are then orthonormal by @schmidt.
+=purifiers27 [DEFINED] d=d_A d_B,\qquad s=\operatorname{rank}\rho\le d :: physical dimensions
+> [DEFINED] \ket\omega=\sum_{j=1}^s\sqrt{\lambda_j}\ket{u_j}_{AB}\ket j_E :: $\rho=\sum_j\lambda_j\ket{u_j}\bra{u_j}$
+> \ket v=\sum_{j=1}^s\sqrt{\lambda_j}\ket{u_j}_{AB}\ket{v_j}_{A'B'} :: any other purification in this basis
+> [DEFINED] V\ket j=\ket{v_j},\qquad V^*V=I_s :: send the Schmidt partners to the new ones
+> \ket v=(I_{AB}\otimes V)\ket\omega :: compare the expansions
+We can minimize $S(BB')$ instead by @equal. Write $\tau$ for the density on $BE$ in the initial purification. There is one map $K_i$ from $E$ to $B'$ for each basis outcome $i$ on $A'$.
+=maps27 Vz=\sum_i\ket i_{A'}\otimes K_i z :: expand the output of the isometry
+> \sum_i K_i^*K_i=I_s :: orthogonal basis and $V^*V=I_s$
+> [DEFINED] B_i=I_B\otimes K_i :: include the retained system
+> \rho_{BB'}=\sum_i B_i\tau B_i^* :: discard $A'$ by summing equal basis indices
+Our goal is to reduce the number of nonzero maps without raising this last entropy. A change of basis on $A'$ mixes the maps by a unitary matrix. Choose one that diagonalizes their Gram matrix. To see the effect, use orthonormal eigenvectors $v_a$ of $\Gamma$ as coefficient columns. They give rows of a unitary on the list of maps.
+=mapbasis27 [DEFINED] \Gamma_{ij}=\Tr(K_i^*K_j) :: matrix inner products
+> [DEFINED] K'_a=\sum_i(v_a)_i K_i :: new list
+> \Tr[(K'_a)^*K'_b]=v_a^*\Gamma v_b :: expand both combinations
+> =\gamma_b\delta_{ab} :: $\Gamma v_b=\gamma_b v_b$
+> K'_a=0\quad(\gamma_a=0) :: zero squared norm
+> \sum_a(v_a)_i\overline{(v_a)_j}=\delta_{ij} :: complete orthonormal eigenbasis
+> \sum_a(K'_a)^*K'_a=\sum_i K_i^*K_i :: expand and use the preceding identity
+> \sum_a(I_B\otimes K'_a)\tau(I_B\otimes K'_a)^*=\sum_i B_i\tau B_i^* :: same unitary change, zero terms can be dropped
+After deleting zeros and dropping primes we have an independent list of length $l$. If $l>s$ we can continuously change the weights and mixtures of these maps while keeping the normalization in @maps27. Use an $l$ by $l$ positive semidefinite coefficient matrix $C$. Write $C=\sum_a\gamma_a v_a v_a^*$ on its positive spectrum with $\gamma_a>0$. There is now just one map for each positive eigenvalue.
+=mapweights27 [DEFINED] L_a=\sqrt{\gamma_a}\sum_i(v_a)_i K_i :: combine the old maps
+> \sum_a L_a^*L_a=\sum_{i,j}\left[\sum_a\gamma_a(v_a)_i\overline{(v_a)_j}\right]K_j^*K_i :: multiply, then sum
+> [DEFINED] \mathcal L(C)=\sum_{i,j}C_{ij}K_j^*K_i :: this is the new normalization operator
+> [DEFINED] \omega(C)=\sum_a(I_B\otimes L_a)\tau(I_B\otimes L_a)^* :: output of @maps27 for these maps
+> =\sum_{i,j}C_{ij} B_i\tau B_j^* :: expand the same combinations
+For $\mathcal L(C)=I_s$, the new list gives an allowed isometry. Its output density $\omega(C)$ is linear in $C$. We will move away from the identity in a direction that leaves $\mathcal L$ unchanged.
+Work with $\mathcal L$ as a real linear map on the Hermitian matrices $\mathcal H_l$. The range is contained in the Hermitian matrices $\mathcal H_s$. Counting the real parameters will show that its kernel contains a nonzero Hermitian direction $F$.
+=mapkernel27 \mathcal L(C)^*=\sum_{ij}\overline{C_{ij}}K_i^*K_j :: take adjoints
+> =\mathcal L(C)\quad(C=C^*) :: use $\overline{C_{ij}}=C_{ji}$ and interchange the indices
+> \dim_{\mathbb R}\mathcal H_l=l+2l(l-1)/2=l^2 :: one real diagonal entry per row and two parameters per off-diagonal pair
+> \dim_{\mathbb R}\mathcal H_s=s^2 :: same count in the target
+> \dim_{\mathbb R}\ker\mathcal L\ge l^2-s^2>0 :: rank at most the dimension of the output space
+> \mathcal L(I_l+tF)=\mathcal L(I_l) :: linearity and $\mathcal L(F)=0$
+> =I_s :: original normalization
+> \Tr\mathcal L(C)=\sum_a\|L_a\|_2^2>0\quad(C\ge0,\ C\ne0) :: at least one positive coefficient in @mapweights27 and independent maps
+> F\not\ge0,\qquad -F\not\ge0 :: both have zero image
+The two signs of $F$ give two endpoints where a coefficient eigenvalue vanishes. At each such endpoint we need at least one fewer map than before.
+=reduce27 [DEFINED] t_-=-1/\lambda_{\max}(F)<0,\qquad t_+=-1/\lambda_{\min}(F)>0 :: first zeros on either side
+> [DEFINED] C_\pm=I_l+t_\pm F :: endpoint matrices
+> 1+t_\pm\lambda_j(F)\ge0 :: every eigenvalue lies between the extremes
+> \operatorname{rank} C_\pm<l :: equality to zero at the corresponding extreme
+> [DEFINED] a=t_+/(t_+-t_-)\in(0,1) :: weight on the negative endpoint
+> a t_-+(1-a)t_+=0 :: substitute
+> a C_-+(1-a)C_+=I_l :: cancel the direction
+> a\omega(C_-)+(1-a)\omega(C_+)=\omega(I_l) :: linear output in @mapweights27
+The decision between the two smaller preparations depends on the entropy of their mixture. Our earlier estimate @mix27 gave an upper bound. The lower bound that we need here is called concavity of entropy. Every state of positive weight lies on the support of the mixture by the kernel comparison in @logorder27.
+=concavity27 [DEFINED] \omega=\sum_i p_i\omega_i :: normalized mixture with positive weights
+> 0\le\sum_i p_i D_{\rm rel}(\omega_i\Vert\omega) :: @klein and @positive
+> =-\sum_i p_i S(\omega_i)-\sum_i p_i\Tr(\omega_i\log\omega) :: @rel
+> =S(\omega)-\sum_i p_i S(\omega_i) :: linearity of trace
+> S(\omega)\ge\min_i S(\omega_i) :: weighted mean at least the minimum
+Apply this bound to @reduce27. Choose an endpoint with no larger entropy and repeat until there are at most $s$ maps. Each map has domain of dimension $s$. We need only the span of their ranges in $B'$.
+=mapdimensions27 \dim A'_{\rm used}\le s\le d :: one basis vector per map
+> \dim B'_{\rm used}\le\sum_i\operatorname{rank}K_i :: span of the remaining ranges
+> \le s^2\le d^2 :: each rank at most $s$
+> [DEFINED] d_{A'}=d,\qquad d_{B'}=d^2 :: pad the unused dimensions
+> [DEFINED] N=d_A d_{A'}=d_A^2d_B :: dimension of $AA'$
+All purifications in these fixed registers form a closed subset of the finite unit sphere. Suppose their amplitude matrices $X_l$ on the cut $AA':BB'$ converge to $X$. We need continuity of the eigenvalues of the reduced state even if the rank changes. The bound in @measurable24 uses the trial-matrix comparison of @fourteenrectrank in both orders. It applies to arbitrary matrices of the same size.
+=purifierlimit27 |s_j(X_l)-s_j(X)|\le\|X_l-X\| :: first line of @measurable24
+> \le\|X_l-X\|_2\longrightarrow0 :: largest singular value bounded by the second norm
+> s_j(X_l)^2\longrightarrow s_j(X)^2 :: square to get the eigenvalues of the two reduced states
+The entropy summands are continuous even at zero by @zeroentropy. Compactness therefore gives a minimum, and the reduction proves that it is the infimum in @canon27.
+### A swap measures the reflected purity
+Our second bound comes from discarding one register at a time from the minimizing purification. We will show that the reflected entropy can only decrease during this process.
+Take two copies of the canonical vector. Swapping Alice and her copy register between the two preparations measures the purity of their common reduced density. In the first line below $i,j$ are doubled row labels and $k,l$ doubled column labels. Write $S_A$ for the swap of just the two original Alice registers.
+=swap27 Q_R=\sum_{i,j,k,l}M_{ik}\overline{M_{jk}}M_{jl}\overline{M_{il}} :: multiply out @realign27
+> =\langle W\otimes W,(S_A\otimes\overline{S_A})(W\otimes W)\rangle :: exchange both Alice indices in the two copied vectors
+> =\Tr[(W\otimes W)^* S_A(W\otimes W)S_A^*] :: return to the original systems as rows, copied systems as columns
+> [DEFINED] U=\rho\otimes\rho,\qquad V=S_A U S_A^* :: two density matrices
+> \sqrt U=W\otimes W :: positive square root of the tensor product
+> \sqrt V=S_A(W\otimes W)S_A^* :: conjugate by the same swap
+> Q_R=\Tr(\sqrt U\sqrt V) :: substitute
+The swap is a real permutation of the chosen bases. In the third line the swap on the copied indices becomes right multiplication by its adjoint. The last expression is the overlap of the two square roots.
+We can compare these overlaps using the resolvents of Chapter 10D. For arbitrary densities $U,V$, set $\Delta=\Delta_{U,V}$. The actual state in that comparison has density $V$ and the reference has density $U$. We allow kernels.
+=overlap27 [DEFINED] \xi=\sqrt V,\qquad s_V=\mathbf1_{(0,\infty)}(V) :: actual cone vector and its support
+> \Delta^{1/2}\xi=\sqrt U\,s_V :: @tdmixedmatrix on the supported columns
+> \langle\xi,\Delta^{1/2}\xi\rangle=\Tr(\sqrt V\sqrt U\,s_V) :: trace inner product
+> =\Tr(\sqrt U\sqrt V) :: cycle and use $s_V\sqrt V=\sqrt V$
+> [DEFINED] r(t)=\langle\xi,(\Delta+t I)^{-1}\xi\rangle\quad(t>0) :: resolvent mean
+Suppose we retain only the first tensor factor of the system of $U,V$, and call the partial traces $U_0,V_0$. Denote the corresponding quantities by a subscript zero. Keeping the first factor restricts the algebra to operations of the form $a\otimes I$. These include the identity. All spaces are finite, so the standard forms and positive shifts required by @tdfewer are available.
+=affinity27 r_0(t)\le r(t) :: @tdfewer for the restricted algebra
+> 1-t r_0(t)\ge1-t r(t) :: multiply by a negative scalar and add one
+> 1-t r(t)=\langle\xi,\Delta(\Delta+t I)^{-1}\xi\rangle :: $\|\xi\|_2=1$
+> \int_0^\infty[1-t r(t)]\frac{dt}{\pi\sqrt t}=\langle\xi,\Delta^{1/2}\xi\rangle :: @heavyroot on the finite spectral sum, including zero
+> \Tr(\sqrt{U_0}\sqrt{V_0})\ge\Tr(\sqrt U\sqrt V) :: integrate the second line using @overlap27 on each side
+Thus discarding a register can only increase the square-root overlap. In @swap27 discard one of Bob’s registers in each of the two preparations. Alice’s swap acts on neither discarded register.
+=discard27 [DEFINED] \rho_0=\Tr_{B'}\rho :: Bob initially holds $BB'$
+> U_0=\rho_0\otimes\rho_0 :: discard both copies of $B'$
+> V_0=S_A U_0 S_A^* :: swap commutes with discarding on Bob’s side
+> Q_R(\rho_0)\ge Q_R(\rho) :: @affinity27 and @swap27
+> R(A{:}B)\le R(A{:}BB') :: negative logarithm
+> R(A{:}B)=R(B{:}A) :: same positive Schmidt probabilities for the two halves of @canon27
+> R(A{:}B)\le R(AA'{:}B) :: exchange the parties before discarding
+### Why the gap is nonnegative
+On a pure input across $X:Y$ the square root of the density is the same rank-one projector. The canonical vector is then a product of the source vector and its conjugate. If $q$ is the Schmidt probability list of the source, we obtain two independent copies of that list on the doubled left side.
+=purecopy27 [DEFINED] H_2(q)=-\log\sum_i q_i^2 :: collision entropy, the negative log probability of two equal independent draws
+> \sqrt{\ket v\bra v}=\ket v\bra v :: unit vector, projector
+> \ket W=\ket v\otimes\ket{\bar v} :: vectorize the entries of the projector in @canon27
+> \operatorname{spec}_+(\rho_{X\bar X})=(q_i q_j)_{i,j:\,q_iq_j>0} :: product spectrum @eigprod
+> Q_R=\sum_{i,j}q_i^2q_j^2 :: square the probabilities
+> =\left(\sum_i q_i^2\right)^2 :: independent indices
+> R(X{:}Y)=2H_2(q) :: logarithm of the square
+The collision entropy cannot exceed the ordinary entropy. To see the equality condition, draw index $i$ with probability $q_i$ and use $q_i$ itself as the positive random variable. We omit all zero weights.
+=collision27 H_2(q)=-\log\sum_i q_i q_i :: @purecopy27
+> \le-\sum_i q_i\log q_i :: @jensen24 with the sign reversed
+> =H(q) :: ordinary entropy
+Strict concavity of the logarithm makes equality possible only if all occupied $q_i$ coincide. The minimum for a pure pair equals its ordinary entanglement entropy, as we will verify for the more general case of a pure link with two local densities in @linktrial27.
+Now let $X=AA'$ and $Y=BB'$ in the optimizer of @canon27. Use $q$ for its positive Schmidt probabilities. We keep both possible orders of discarding because §27.4 will need the intermediate states.
+=nonnegative27 R(A{:}B)\le R(X{:}B)\le R(X{:}Y) :: @discard27, drop $B'$ first
+> R(A{:}B)\le R(A{:}Y)\le R(X{:}Y) :: drop $A'$ first
+> R(X{:}Y)=2H_2(q) :: @purecopy27 for the optimizer
+> E_P(A{:}B)=H(q) :: @equal at the minimum
+> G(A{:}B)\ge2[H(q)-H_2(q)] :: subtract the reflected upper bound
+> \ge0 :: @collision27
+This is the order-two bound of Akers, Faulkner, Lin and Rath. The discard comparison above is the order-two case of a result of Dutta and Faulkner for integer orders. [^2] We used only the square root in @swap27 and the positive-shift comparisons. No limit in the entropy order was taken.
+### Letting all three detectors read a record
+A general measurement has positive effects $M_i$ whose sum is the identity. We can store each outcome coherently in an additional basis register and delay the reading. This multiplies the local dimension by the number of labels. Let $\mathcal V$ denote the embedding at one site.
+=measurement27 [DEFINED] \mathcal V z=\sum_i\ket i\otimes\sqrt{M_i}\,z :: coherent measurement
+> \|\mathcal V z\|^2=\sum_i\langle z,M_i z\rangle :: orthogonal labels
+> =\|z\|^2 :: effects sum to the identity
+> \|(\bra i\otimes I)\mathcal V z\|^2=\langle z,M_i z\rangle :: the desired outcome probability
+We must check that such an embedding does not alter the gap. For the pair write $T=T_A\otimes T_B$ for any two local isometries. Every purification of the embedded state lies in the physical image of $T$. To see this, project a purification $v$ of the new state onto the orthogonal complement of that image.
+=physicalimage27 [DEFINED] \rho'=T\rho T^* :: embed both physical registers
+> \|((I-TT^*)\otimes I_{A'B'})v\|^2=\Tr[(I-TT^*)\rho'] :: probability of leaving the physical image
+> =\Tr[(I-TT^*)T\rho T^*]=0 :: $T^*T=I$
+> (TT^*\otimes I_{A'B'})v=v :: projection leaves the vector fixed
+Consequently applying $T^*$ on the physical registers recovers a purification of the original pair. In either direction the positive Schmidt probabilities across the laboratories are unchanged.
+=isometries27 E_P(\rho')=E_P(\rho) :: purifications correspond on the occupied supports
+> (TWT^*)^2=T W^2 T^* :: $T^*T=I$
+> \sqrt{\rho'}=TWT^* :: the right side is positive and squares to $\rho'$
+> \ket{W'}=(T\otimes\overline T)\ket W :: transform both matrix indices in @canon27
+> R(\rho')=R(\rho) :: each copy travels with its own site, preserving the Schmidt probabilities
+> G(\rho')=G(\rho) :: @realign27
+An isometry on Claire’s side disappears when we trace her out. We may thus use projections $A_i,B_i,C_i$ for the three readouts, including any added local registers. Suppose first that they always agree. Let $p_i$ be the common probability for label $i$, and write $\psi$ for the full state.
+=agreed27 [DEFINED] P_i=A_i\otimes B_i :: matched pair outcome
+> [DEFINED] \ket{\psi_i}=(P_i\otimes C_i)\ket\psi/\sqrt{p_i}\quad(p_i>0) :: conditional vector
+> \ket\psi=\sum_i\sqrt{p_i}\ket{\psi_i} :: agreement has probability one
+> [DEFINED] \rho_i=\Tr_C\ket{\psi_i}\bra{\psi_i} :: normalized pair within one label
+> \rho=\bigoplus_i p_i\rho_i :: Claire’s orthogonal records remove cross terms
+The last expression uses orthogonal supports at Alice’s site and at Bob’s. We say the label is readable at both sites. The rest of the argument applies to every pair density of this block form.
+An orthogonal block of weight $p_i$ and normalized eigenvalues $\lambda_{ij}$ contributes one set of eigenvalues to the full density. Write $\omega_i$ for the normalized density in block $i$.
+=labelentropy27 S\left(\bigoplus_i p_i\omega_i\right)=-\sum_{i,j}p_i\lambda_{ij}\log(p_i\lambda_{ij}) :: union of the block spectra
+> =H(p)+\sum_i p_i S(\omega_i) :: @recordcost27 with $r_i=p_i$ and $s_{j|i}=\lambda_{ij}$ for the first three lines
+Take any purification $\ket v$ of the pair. Its projections into the occupied blocks purify their respective densities after normalization. Bob’s physical label already removes cross terms when computing Alice’s enlarged state. Write $E_i,R_i,G_i$ for the three pair quantities of $\rho_i$.
+=labelminimum27 [DEFINED] \ket{v_i}=(P_i\otimes I_{A'B'})\ket v/\sqrt{p_i} :: project the purification
+> \Tr_{A'B'}\ket{v_i}\bra{v_i}=P_i\rho P_i/p_i :: physical projection
+> =\rho_i :: block form
+> \rho_{AA'}^v=\bigoplus_i p_i\rho_{AA'}^{v_i} :: Bob loses the label upon tracing, Alice keeps it
+> S(AA')_v=H(p)+\sum_i p_i S(AA')_{v_i} :: @labelentropy27
+> \ge H(p)+\sum_i p_i E_i :: each conditional vector is an allowed trial
+To attain the lower bound choose a minimizing purification $\ket{u_i}$ in each block, padding the registers to common sizes. Superpose these purifications with an extra copy of the label on Alice’s purifying side. This extra copy removes cross terms when both laboratories discard the purifying registers.
+=record27 [DEFINED] \ket{u}=\sum_i\sqrt{p_i}\ket{u_i}\ket i_{A''} :: additional register $A''$
+> \Tr_{A'B'A''}\ket u\bra u=\sum_i p_i\rho_i :: orthogonal extra labels
+> =\rho :: @agreed27
+> S(AA'A'')_u=H(p)+\sum_i p_i E_i :: @labelentropy27 with the minimizing blocks
+> E_P(\rho)=H(p)+\sum_i p_i E_i :: combine with @labelminimum27
+The canonical calculation also separates. In bases adapted to the readable labels the doubled Alice rows of different blocks are disjoint and so are the doubled Bob columns. The positive square roots carry amplitudes $\sqrt{p_i}$.
+=labelpurity27 \sqrt\rho=\bigoplus_i\sqrt{p_i}\sqrt{\rho_i} :: positive block roots
+> M=\bigoplus_i\sqrt{p_i}M_i :: realignment on the occupied rows and columns
+> MM^*=\bigoplus_i p_i M_iM_i^* :: different column blocks are orthogonal
+> e^{-R}=\sum_i p_i^2 e^{-R_i} :: trace the square, @realign27
+For two laboratory records we therefore have to average the reflected purities with squared weights. The following estimate allows them to differ from block to block.
+=perfect27 R=-\log\sum_i p_i(p_i e^{-R_i}) :: @labelpurity27
+> \le-\sum_i p_i\log(p_i e^{-R_i}) :: @jensen24 with the sign reversed
+> =H(p)+\sum_i p_iR_i :: split logarithms
+> G\ge2H(p)+2\sum_i p_i E_i-H(p)-\sum_i p_i R_i :: @record27
+> =H(p)+\sum_i p_iG_i :: combine like terms
+> \ge H(p) :: @nonnegative27 for each block
+For the fair shared bit in @fairrecord27 both blocks are product states. The minimum in @record27 is exactly one bit. The canonical choice was already optimal in this case.
+=fairequality27 E_P=\log2+\tfrac12(0+0)=\log2 :: two pure product blocks
+> G=2\log2-\log2 :: @fairrecord27
+> =\log2 :: one shared bit in nats
+The estimate can also be sharp at unequal weights. Suppose the labels occur with probabilities $4/5,1/5$. In the first block give Alice and Bob a Bell pair. In the second give them a pure product. Both pure pairs have equal probabilities on their respective Schmidt supports, so their ordinary and collision entropies agree.
+=sharprecord27 E_1=\log2,\qquad E_2=0 :: pure blocks of ranks two and one
+> R_1=2\log2,\qquad R_2=0 :: @purecopy27
+> p_1e^{-R_1}=(4/5)/4=1/5 :: Bell pair
+> p_2e^{-R_2}=1/5 :: product
+> G=H(p) :: equal inputs in @perfect27 and zero gaps within both blocks
+> =-(4/5)\log(4/5)-(1/5)\log(1/5) :: insert probabilities
+> \simeq0.500402\ {\rm nats} :: natural logarithms
+Now replace the Bell pair by a product state, leaving every label probability unchanged. This erases the entanglement within the first block and makes the gap larger.
+=productrecord27 E_P=H(p) :: @record27, no entanglement in either block
+> e^{-R}=(4/5)^2+(1/5)^2=17/25 :: @labelpurity27 with unit block purities
+> G=2H(p)+\log(17/25) :: @realign27
+> \simeq0.615142\ {\rm nats} :: unrounded entropy from @sharprecord27
+A measurement that reads only the label cannot tell these preparations apart. The gap measures an additional property of the pair. We next ask how much of the lower bound survives when the three readings sometimes disagree.
+### What entropy can change when a few labels change
+Two probability lists $p,q$ on the same $n$ labels are close in total variation when only a small amount of mass has to move. We want to know how much their entropies can then differ. A useful device is to construct two records $I,J$ with these laws on the same probability space.
+=coupling27 [DEFINED] b=\tfrac12\sum_i|p_i-q_i|,\qquad a_i=\min(p_i,q_i) :: total variation and common weights
+> a_i=(p_i+q_i-|p_i-q_i|)/2 :: minimum of two numbers
+> \sum_i a_i=1-b :: unit masses
+> \sum_i(p_i-a_i)=\sum_i(q_i-a_i)=b :: remaining masses
+> (p_i-a_i)(q_i-a_i)=0 :: one list attains the minimum at $i$
+When $b=0$ take identical records. Otherwise put the common masses on the diagonal. On the remaining mass draw independently from the two normalized remainders. The last line guarantees that these two draws disagree.
+=jointrecord27 \Pr(I=i,J=j)=a_i\mathbf1_{i=j}+\frac{(p_i-a_i)(q_j-a_j)}b :: $b>0$, product on the remaining mass
+> \Pr(I=i)=a_i+(p_i-a_i)b/b=p_i :: sum over $j$
+> \Pr(J=j)=a_j+(q_j-a_j)b/b=q_j :: sum over $i$
+> \Pr(I\ne J)=1-\sum_i a_i=b :: only the first term contributes to agreement
+Let $H(I|J)$ be the mean entropy of the conditional laws of $I$ given $J$. This is the second term of @recordcost27 with $J$ read first and $I$ second. For $n>1$ introduce the mismatch indicator $B=\mathbf1_{I\ne J}$ and write $h_2(b)$ for the binary entropy of @classical with endpoint values in @coinentropy.
+=mismatch27 H(I|J)=H(B,I|J) :: knowing $I,J$ fixes $B$
+> =H(B|J)+H(I|B,J) :: @recordcost27 within each value of $J$
+> H(B|J)\le h_2(b) :: @concavity27 on the conditional binary laws
+> H(I|B,J)\le(1-b)\cdot0+b\log(n-1) :: the value is fixed on agreement, at most $n-1$ choices otherwise by @radiationrange24
+> H(I|J)\le h_2(b)+b\log(n-1) :: add
+> H(J|I)\le h_2(b)+b\log(n-1) :: reverse the readings
+We will often know only that the mismatch probability is at most $t$. The right side reaches its maximum before $b$ reaches one. For example, when a binary pair always disagrees either record fixes the other.
+=continuity27 H(p)-H(q)=H(I|J)-H(J|I) :: expand the joint entropy in both orders by @recordcost27
+> |H(p)-H(q)|\le h_2(b)+b\log(n-1) :: @mismatch27 and nonnegative conditional entropies
+> \frac d{db}[h_2(b)+b\log(n-1)]=\log\frac{(1-b)(n-1)}b :: @bmax for $0<b<1$
+> (1-b)(n-1)\ge b\quad\Longleftrightarrow\quad b\le1-1/n :: collect terms
+> [DEFINED] b_t=\min(t,1-1/n) :: maximum over feasible distances at most $t$
+> [DEFINED] F_n(t)=h_2(b_t)+b_t\log(n-1) :: nondecreasing envelope for $n>1$, with $F_1(t)=0$ separately
+> |H(p)-H(q)|\le F_n(t)\quad(b\le t) :: include endpoints by continuity
+The same bound will control the entropy of two density matrices of dimension $n$. We first compare the distance before and after a measurement. Recall that trace distance is half the trace norm of the difference. Its operational interpretation in @tavbest uses the best binary experiment on two equally likely inputs.
+=tracedistance27 [DEFINED] T(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1 :: A2702
+> T(\rho,\sigma)=\sup_{0\le E\le I}\Tr[E(\rho-\sigma)] :: @tavguess, @tavbest and @tracepair
+> T(\rho_A,\sigma_A)\le T(\rho,\sigma) :: every retained effect lifts to $E_A\otimes I$
+> \tfrac12\sum_i|p_i-q_i|=\sum_{i:p_i>q_i}(p_i-q_i) :: total difference zero for two probability lists
+> =\Tr\left[\left(\sum_{i:p_i>q_i}M_i\right)(\rho-\sigma)\right] :: measure both with effects $M_i$
+> \le T(\rho,\sigma) :: the partial sum is an effect
+A complete basis measurement can only raise entropy when we retain the classical record alone. Indeed, let $\omega_{\rm diag}$ keep just the diagonal of $\omega$ in the chosen basis. Every basis vector with zero diagonal weight lies in the kernel of $\omega$ by positivity. Thus the following comparison has finite entries.
+=diagentropy27 0\le D_{\rm rel}(\omega\Vert\omega_{\rm diag}) :: @klein
+> =-S(\omega)-\Tr(\omega\log\omega_{\rm diag}) :: @rel
+> =-S(\omega)-\Tr(\omega_{\rm diag}\log\omega_{\rm diag}) :: the logarithm is diagonal on the support
+> =S(\omega_{\rm diag})-S(\omega) :: @von
+Measure both states in an eigenbasis of the one with smaller entropy, say $\rho$. The smaller entropy then stays fixed and the larger one can only rise.
+=matrixcontinuity27 0\le S(\sigma)-S(\rho)\le H(q)-H(p) :: @diagentropy27 in the eigenbasis of $\rho$
+> H(q)-H(p)\le F_n(T(\rho,\sigma)) :: @tracedistance27 and @continuity27
+> |S(\sigma)-S(\rho)|\le F_n(t)\quad(T(\rho,\sigma)\le t) :: exchange the roles if needed
+To apply this bound after preparing two pure states, it suffices to know their overlap. Write $v,w$ for the unit vectors and $P_v,P_w$ for their projectors. Their difference has rank at most two and trace zero, so its eigenvalues on their span are $\lambda,-\lambda$ with $\lambda\ge0$, allowing an extra zero in the coincident case.
+=puredistance27 2\lambda^2=\Tr[(P_v-P_w)^2] :: sum the squared eigenvalues
+> =\Tr P_v+\Tr P_w-2\Tr P_vP_w :: projections and trace cyclicity
+> =2-2|\langle v,w\rangle|^2 :: rank-one projectors
+> T(P_v,P_w)=\lambda=\sqrt{1-|\langle v,w\rangle|^2} :: half the sum of the two absolute values
+> T(P_v,P_w)^2\le 2(1-|\langle v,w\rangle|) :: factor the difference of squares and use $1+|\langle v,w\rangle|\le2$
+> \le\|v-w\|^2 :: real part at most the modulus
+### How much of the canonical vector survives agreement
+When disagreements are rare we want to keep a large part of the canonical purification with exactly matching records. This gives a pair density of the block form needed for @perfect27. The reflected purity can be tiny, so a small absolute error in it could lead to a large change of its logarithm. We will instead estimate the ratio of purities.
+!LEDGER|R043|Under A2702 use three local measurements of $m$ outcomes with agreement probability $s\ge1-\delta>0$. Put $u=1-(1-\delta)^2$, $N=d_A^2d_B$ for the dimensions after the coherent measurements, and let $p$ be Alice’s law. Then $G\ge H(p)-F_m(u)-2F_N(\sqrt u)+4\log(1-\delta)$.
+Use @measurement27 on all three sites. Again put $P_i=A_i\otimes B_i$. These projections enforce agreement of the two original labels. The canonical vector has two more labels on its copies. To retain label $i$ in all four places, compress $W$ by $P_i$ on both sides. Call the resulting total squared length $q$.
+=match27 [DEFINED] W_i=P_i W P_i,\qquad W_0^{\rm keep}=\sum_i W_i :: keep the matched rows and columns together
+> [DEFINED] q_i=\Tr(W_i^2),\qquad q=\sum_i q_i :: squared lengths
+> \Tr[(W_0^{\rm keep})^2]=q :: different blocks have zero product
+> [DEFINED] \alpha_i=\Tr_C[(I\otimes C_i)\ket\psi\bra\psi(I\otimes C_i)] :: unnormalized pair after Claire reads $i$
+> \sum_i\alpha_i=\rho :: sum the partial traces over an orthogonal resolution
+> s=\sum_i\Tr(P_i\alpha_i) :: probability of three equal readings
+Claire’s conditional states connect the probability of agreement to the surviving mass $q$. A Cauchy–Schwarz comparison works if we divide the density factors evenly on the two sides. The inverse powers below act only on the support of $\rho$. Each $\alpha_i$ is supported there since $0\le\alpha_i\le\rho$.
+=agreementpair27 [DEFINED] L_i=\rho^{1/4}P_i\rho^{1/4},\qquad K_i=\rho^{-1/4}\alpha_i\rho^{-1/4} :: two positive lists
+> \Tr(L_i K_i)=\Tr(P_i s_\rho\alpha_i s_\rho) :: cycle and cancel powers, $s_\rho$ the support projection
+> =\Tr(P_i\alpha_i) :: support inclusion
+> \Tr L_i^2=\Tr(P_i W P_i W) :: join each pair of quarter powers
+> =q_i :: cycle one projection in @match27
+The squared lengths in the second list have a different bound. Compare the conditional state with the unconditioned one before undoing the density weights.
+=agreementlength27 \rho^{-1/2}\alpha_i\rho^{-1/2}\le s_\rho :: conjugate $\alpha_i\le\rho$
+> \Tr K_i^2=\Tr[\alpha_i(\rho^{-1/2}\alpha_i\rho^{-1/2})] :: cycle the two outer roots
+> \le\Tr(\alpha_i s_\rho) :: test the first inequality against a positive operator
+> =\Tr\alpha_i :: support inclusion
+> s^2\le\left(\sum_i\Tr L_i^2\right)\left(\sum_i\Tr K_i^2\right) :: @agreementpair27 and Cauchy–Schwarz on the list
+> \le q\sum_i\Tr\alpha_i :: insert the two length bounds
+> =q :: unit total mass
+This gives a lower bound on the surviving mass. There is also an upper bound for each label individually. Removing a projection on the copied labels can only increase the squared length.
+=agreementlaw27 q_i=\|P_i W P_i\|_2^2 :: @match27
+> \le\|P_i W\|_2^2 :: right projection
+> =\Tr(P_i\rho) :: cycle the square root
+> \le\Tr[(A_i\otimes I)\rho]=p_i :: Alice’s label alone
+> (1-\delta)^2\le q\le1 :: @agreementlength27 and sum the upper bounds
+> [DEFINED] t_i=q_i/q :: probability of a label among surviving outcomes
+> \sum_i\min(p_i,t_i)\ge\sum_i q_i=q :: each entry dominates $q_i$
+> \tfrac12\sum_i |p_i-t_i|\le1-q :: @coupling27
+### Comparing the two purifications after the projection
+For brevity set $W_*=W_0^{\rm keep}$. Its blocks are positive. The new normalized pair has a positive square root whose matrix we already know.
+=agreepair27 [DEFINED] \sigma=W_*^2/q :: pair from the retained vector
+> \sqrt\sigma=W_*/\sqrt q :: positive root
+> \sigma=\bigoplus_{i:q_i>0} t_i W_i^2/q_i :: split the normalized blocks
+> G(\sigma)\ge H(t) :: @perfect27 with the readable label law $t$
+First compare the reflected purities. Choose bases adapted to the record projections. In the realigned matrix let $J_i$ retain rows where Alice and her copy both have label $i$. Let $K'_i$ retain columns where Bob and his copy both have that label. The matrix of $W_*$ keeps only blocks with a common value of $i$ on the two sides. To see its effect on the fourth norm, first compress to all the retained rows and columns.
+=agreecompress27 [DEFINED] M_*=\sum_i J_i M K'_i :: realignment of $W_*$
+> [DEFINED] M'=\left(\sum_i J_i\right)M\left(\sum_i K'_i\right) :: first keep the labels within each laboratory
+> \|M'\|_4\le\|M\|_4 :: each sum is a projection, @ndideal at $p=4$
+Now use independent fair signs $\epsilon_i$, one per label. Multiply row block $i$ and column block $i$ by the same sign. Each such multiplication is unitary on its retained space. We can discard all unlike pairs by averaging.
+=agreesigns27 [DEFINED] M_\epsilon=\sum_{i,j}\epsilon_i\epsilon_j J_i M K'_j :: sign changes on the two sides of $M'$
+> \|M_\epsilon\|_4=\|M'\|_4 :: unchanged singular values
+> \mathbb E M_\epsilon=\sum_i J_i M K'_i=M_* :: $\mathbb E\epsilon_i\epsilon_j=\mathbf1_{i=j}$
+> \|M_*\|_4\le\mathbb E\|M_\epsilon\|_4 :: @ndtriangle at $p=4$ for the finite average
+> \le\|M\|_4 :: @agreecompress27
+The mass $q$ is a squared length. Its square therefore enters the fourth power before we take the logarithm.
+=retained27 e^{-R(\rho)}=\|M\|_4^4 :: @realign27
+> \ge\|M_*\|_4^4 :: @agreesigns27
+> =q^2\|M_*/\sqrt q\|_4^4 :: rescale
+> =q^2e^{-R(\sigma)} :: @agreepair27
+> R(\rho)\le R(\sigma)-2\log q :: negative logarithm
+For the minimum entropy we may be comparing two quite different optimizers. We need only one. Transform the canonical vector of $\rho$ into a minimizer by the isometry matching the Schmidt partners in @purifiers27. Its target has room for an isometry on the entire copy space since the first register in @mapdimensions27 alone has dimension $d$. Extend the map by matching additional orthonormal vectors. Apply this same isometry to the canonical vector of $\sigma$. It gives a trial purification for $\sigma$.
+=agreeoverlap27 \langle W,W_*/\sqrt q\rangle=\sum_i\Tr(W P_i W P_i)/\sqrt q :: trace pairing
+> =\sum_i q_i/\sqrt q :: @agreementpair27
+> =\sqrt q :: total squared length
+> T(P_v,P_w)=\sqrt{1-q} :: @puredistance27 for the two images $v,w$ under the same isometry
+> T(\rho_{AA'}^v,\rho_{AA'}^w)\le\sqrt{1-q} :: @tracedistance27
+> E_P(\rho)=S(AA')_v :: $v$ is the optimizer
+> \ge S(AA')_w-F_N(\sqrt{1-q}) :: @matrixcontinuity27 in the dimension of @mapdimensions27
+> \ge E_P(\sigma)-F_N(\sqrt{1-q}) :: $w$ is a trial for $\sigma$
+The two comparisons have the directions needed for a lower bound on the gap. We finish by replacing the surviving label law with Alice’s actual one.
+=sharedlabel G(\rho)\ge 2E_P(\sigma)-2F_N(\sqrt{1-q})-R(\sigma)+2\log q :: @agreeoverlap27 and @retained27
+> =G(\sigma)-2F_N(\sqrt{1-q})+2\log q :: @realign27
+> \ge H(t)-2F_N(\sqrt{1-q})+2\log q :: @agreepair27
+> \ge H(p)-F_m(1-q)-2F_N(\sqrt{1-q})+2\log q :: @continuity27 and @agreementlaw27
+> [DEFINED] u=1-(1-\delta)^2\ge1-q :: @agreementlaw27
+> G(\rho)\ge H(p)-F_m(u)-2F_N(\sqrt u)+4\log(1-\delta) :: nondecreasing envelopes and $q\ge(1-\delta)^2$
+A laboratory may instead know a target law $p_0$ from an external record. If it is within total variation $\eta$ of Alice’s law we subtract the additional entropy allowance below. As an example, suppose that each laboratory differs from the external label with probability at most $r$. Write $I_A,I_B,I_C$ for the three readings and $I_0$ for the external label.
+=external27 H(p)\ge H(p_0)-F_m(\eta) :: @continuity27
+> \sum_i\min(p_i,(p_0)_i)\ge\sum_i\Pr(I_A=I_0=i) :: joint event lies in both marginal events
+> \ge1-r :: Alice’s error guarantee
+> \tfrac12\sum_i|p_i-(p_0)_i|\le r :: @coupling27
+> 1-s\le\sum_{J=A,B,C}\Pr(I_J\ne I_0) :: disagreement requires at least one error
+> \le3r :: add the three bounds
+We may therefore use $\eta=r$ and $\delta=3r$ if $3r<1$. The estimate from a noisy record can become negative in large dimensions, leaving @nonnegative27 as the useful guarantee. For a perfectly shared record the lower bound is its entire entropy. The gap can also be measured on states without any prescribed record, which we investigate next.
+## 27.3 | Five preparations distinguish the gap from ordinary entanglement
+We can now compare the sources at the start of the chapter. Section 27.2 gave a lower bound when everyone can read a record, but the Bell triangle shares a different bit along each edge. We will compute both gaps, look at a source that sends just one excitation and see what changes if the source adds an independent shared record to any preparation. Our fifth test uses a random state, for which minimizing over all possible purifiers looks especially difficult.
+### A record with or without an additional source
+The Greenberger–Horne–Zeilinger state, abbreviated GHZ, is a coherent superposition of a common label. Its branches may have different probabilities $p_i$. Suppose that the laboratories also receive a pure tripartite state $T$, independent of the record. Write $\tau$ for the pair density of this additional state and $E_T,R_T,G_T$ for its pair quantities. A fixed product state stands for no additional source.
+=ghz27 [DEFINED] \ket{\mathrm{GHZ}(p)}=\sum_i\sqrt{p_i}\ket{iii} :: common labels at $A,B,C$
+> \rho=\sum_i p_i\ket{ii}\bra{ii}\otimes\tau :: discard both of Claire’s registers
+> E_P=H(p)+\sum_i p_i E_T :: @record27 and @isometries27, adjoining a fixed local label in each branch
+> =H(p)+E_T :: unit mass
+> e^{-R}=e^{-R_T}\sum_i p_i^2 :: @labelpurity27
+> R=R_T+H_2(p) :: negative logarithm
+> G=G_T+2H(p)-H_2(p) :: @realign27
+This minimum allows the purifying registers of the two sources to mix. For a uniform record of $h$ letters the cost and the reflected entropy rise by the same amount. The cost occurs twice in the gap.
+=ghzuniform27 H(p)=-h(1/h)\log(1/h)=\log h :: uniform law
+> H_2(p)=-\log[h(1/h)^2]=\log h :: equal positive probabilities
+> G-G_T=2\log h-\log h :: @ghz27
+> =\log h :: one extra copy of the cost
+> G_{\rm record}=\log4 :: @sources27 with $h=4$ and a trivial additional state
+The coherent state and an incoherent mixture of these labels have the same pair density. A measurement on all three sites can give different statistics on the two preparations. Consider the two target states below, with horizontal and vertical photon polarizations labeled $0$ and $1$. A projector onto one target gives a phase-sensitive test.
+=target27 [DEFINED] \ket{\Psi_\pm}=(\ket{000}\pm\ket{111})/\sqrt2 :: two signs of a fair GHZ state
+> [DEFINED] \omega=(\ket{000}\bra{000}+\ket{111}\bra{111})/2 :: incoherent preparation
+> \langle\Psi_\pm|\omega|\Psi_\pm\rangle=\tfrac12|\langle000|\Psi_\pm\rangle|^2+\tfrac12|\langle111|\Psi_\pm\rangle|^2 :: test the mixture
+> =\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12 :: the sign disappears
+In a four-photon experiment Zhou and collaborators conditioned the state of the first three photons on the polarization of photon four. The diagonal outcome $D$ selected the positive target and the antidiagonal outcome $A$ selected the negative target. Their reported fidelity in each selected sample is the probability of its target projector. [^3]
+=photons27 [CITED] F_{+|D}=0.74\pm0.01,\qquad F_{-|A}=0.72\pm0.01 :: [^3] p. 3, conditioned fidelities
+> F_{+|D}-1/2=0.24\pm0.01 :: subtract @target27
+> F_{-|A}-1/2=0.22\pm0.01 :: the same baseline for the other sign
+The excesses test coherence. Estimating the gap of the actual sources would require more information about their pair densities. Our ideal value for a fair shared bit in @fairequality27 concerns the target state.
+### A pure link in a triangle
+Suppose now that each edge carries an independent pure link. The pair density includes a pure state $\ket v$ on the edge from Alice to Bob, with Schmidt probabilities $w$. Each also has a local density from the link to Claire. Denote these densities by $\tau_A,\tau_B$ and their local systems by $A_0,B_0$. In any purification of the pair the pure edge must have Schmidt rank one against everything else. Call the vector on everything else $\ket z$.
+=linktrial27 \rho=\ket v\bra v\otimes\tau_A\otimes\tau_B :: discard Claire’s two ends
+> \ket u=\ket v\otimes\ket z :: pure factor in any purification
+> S(AA')_u=H(w)+S(A_0A')_z :: @add on the two factors
+> \ge H(w) :: nonnegative entropy
+> S(A_0A')_z=0\quad\text{for }\ket z=\ket{z_A}_{A_0A'}\ket{z_B}_{B_0B'} :: purify the two local densities separately
+The positive root also separates. In the canonical vector the extra local factors are pure within one doubled laboratory apiece.
+=purelink27 E_P=H(w) :: lower bound attained in @linktrial27
+> \sqrt\rho=\ket v\bra v\otimes\sqrt{\tau_A}\otimes\sqrt{\tau_B} :: positive tensor root
+> R=2H_2(w) :: @purecopy27 for $v$, each extra local vector has a single Schmidt probability one
+> G=2[H(w)-H_2(w)] :: @realign27
+For three Bell links we can now compare the optimal split with giving both of Claire’s qubits to one laboratory.
+=belltriangle27 H(w)=H_2(w)=\log2 :: @ghzuniform27 on the two probabilities of the tested link
+> G_{\rm edges}=2(\log2-\log2)=0 :: @purelink27
+> S(A)=S(B)=\log4 :: @sources27 and symmetry
+> S(AA')=\log4 :: either $A'$ is empty or $B'$ is empty, by @equal
+> S(AA')-E_P=\log4-\log2=\log2 :: cost of keeping the two additional qubits together
+Thus the pair test distinguishes the sources in @sources27 even if nobody tells the observers which qubit belongs to which edge. The zero gap persists for any triangle whose tested edge is uniform on its occupied directions, including the case of just one direction.
+### A single excitation
+Instead of sending one label to all three sites, send one excitation in a superposition of all three locations. This is called the W state. We use a subscript on the vector to distinguish it from our matrix $W=\sqrt\rho$.
+=oneexcitation27 [DEFINED] \ket{W_3}=(\ket{100}+\ket{010}+\ket{001})/\sqrt3 :: equal amplitudes
+> [DEFINED] \ket{b_+}=(\ket{10}+\ket{01})/\sqrt2 :: excitation on the pair
+> \ket{W_3}=\sqrt{2/3}\ket{b_+}\ket0+\sqrt{1/3}\ket{00}\ket1 :: separate Claire’s bit
+> \rho=\tfrac23\ket{b_+}\bra{b_+}+\tfrac13\ket{00}\bra{00} :: trace out Claire
+> \rho_A=\tfrac13\ket1\bra1+\tfrac23\ket0\bra0 :: trace out Bob
+Both occupied vectors of the pair are fixed by interchanging Alice and Bob. By @purifiers27 every purification is fixed by that interchange on the physical registers alone. We will use this symmetry to show that every pure preparation costs at least Alice’s entropy.
+For systems $D,E$ put $S(D|E)=S(DE)-S(E)$, the conditional entropy. We need to see how much it changes when we keep an additional system $F$.
+Use the relative entropy comparison @restrictrel in Chapter 10D with a finite system $DEF$. Take the reference to be the product of the two marginals on $D$ and $EF$. The support condition is @nest. Both states are normal and the algebra of $DE$ acts with the same identity as the full algebra.
+=data27 I(D{:}EF)=D_{\rm rel}(\rho_{DEF}\Vert\rho_D\otimes\rho_{EF}) :: @irel
+> \ge D_{\rm rel}(\rho_{DE}\Vert\rho_D\otimes\rho_E) :: @restrictrel, discard $F$
+> =I(D{:}E) :: @irel on the retained pair
+> S(D)-S(D|EF)\ge S(D)-S(D|E) :: expand both mutual informations
+> S(D|E)\ge S(D|EF) :: cancel the common entropy
+For later use, discard the two extra registers of an optimizer in @canon27. The full state is pure.
+=infolower27 I(A{:}B)\le I(AA'{:}B) :: @data27 after exchanging the parties
+> \le I(AA'{:}BB') :: @data27 once more
+> =S(AA')+S(BB') :: zero entropy on the full system
+> =2E_P(A{:}B) :: @equal on the optimizer
+Return to the state of one excitation. For any purification of its pair, the conditional entropy of $A'$ given $A$ can only decrease if we also give $B'$.
+=weak27 S(A'|A)\ge S(A'|AB') :: @data27 with $D=A'$, $E=A$, $F=B'$
+> S(A'|AB')=S(B)-S(A'B) :: purity of $AA'BB'$
+> =-S(A'|B) :: definition
+> S(A'|A)=S(A'|B) :: interchange symmetry on the physical registers
+> 2S(A'|A)\ge0 :: add equal terms using the first inequality
+> S(AA')\ge S(A) :: expand the conditional entropy
+Giving the entire purifier to Bob attains the last bound. For the reflected purity we need the square root in the physical basis. The two nonzero eigenspaces from @oneexcitation27 give the following coefficients.
+=wroot27 W=\tfrac1{\sqrt3}\ket{00}\bra{00}+\sqrt{2/3}\ket{b_+}\bra{b_+} :: positive spectral root
+> [DEFINED] a=1/\sqrt3,\qquad b=\sqrt{2/3}/2=1/\sqrt6 :: coefficients after expanding the second projector
+> W_{00,00}=a,\qquad W_{10,10}=W_{10,01}=W_{01,10}=W_{01,01}=b :: nonzero entries
+> M_{00,00}=a,\qquad M_{11,00}=M_{10,01}=M_{01,10}=M_{00,11}=b :: @realign27
+Put the equal doubled bits $00,11$ first and then $01,10$. Realignment keeps these two groups apart. The Gram matrix on the doubled Alice side has the same two groups.
+=wthree27 M=\begin{pmatrix}a&b\\b&0\end{pmatrix}\oplus\begin{pmatrix}0&b\\b&0\end{pmatrix} :: @wroot27
+> MM^*=\begin{pmatrix}a^2+b^2&ab\\ab&b^2\end{pmatrix}\oplus b^2 I_2 :: multiply
+> Q_R=(a^2+b^2)^2+2a^2b^2+3b^4 :: sum the squared entries
+> =(a^2+2b^2)^2 :: expand and collect terms
+> =(1/3+2/6)^2=4/9 :: substitute
+> R=\log(9/4) :: negative logarithm
+Alice sees one excitation with probability $1/3$. We can finally compare the two entropies.
+=wcost27 E_P=-\tfrac13\log(1/3)-\tfrac23\log(2/3) :: @weak27 and @oneexcitation27
+> =\log3-\tfrac23\log2 :: split the logarithms
+> G=2\log3-\tfrac43\log2-\log(9/4) :: @wthree27
+> =\tfrac23\log2 :: cancel $2\log3$
+This gives an intermediate gap. Exchange symmetry controlled the cost of every purification. For a random source, the whole support of the pair density will play that role.
+!LEDGER|R044|In A2702 the GHZ vector, a flat-link triangle, the W state and a GHZ factor times any pure state give @ghz27, @purelink27 and @wcost27. For the random family A2704 below all three equal legs of size $d$ give a gap between $\log3-1-o(1)$ and $\log3+o(1)$ with probability tending to one.
+### A random support and all its purifications
+!INPUT|A2704|
+Let the source send a uniformly random pure state to the laboratories. Alice’s dimension is $m$, Bob’s is $n$ and Claire’s is $r$. We assume $m\le n$. All three dimensions grow. We will show that for three equal dimensions there is a positive gap with probability tending to one. The two entropies compared in the gap both grow without bound, so we need enough precision to see a constant difference.
+First we bound the minimum. Imagine measuring both additional registers of a purification in fixed orthonormal bases. This leaves a random pure state on $AB$. Every possible result lies in the support of $\rho$. To see how much entanglement remains, measure $A'$ first. Use $i$ for the result, $p_i$ for its probability and $v_i$ for the normalized remaining state on $ABB'$. Next measure $B'$ with conditional probabilities $p_{j|i}$ and final states $v_{ij}$ on $AB$. Ignore all zero weights.
+=localread27 \rho^v_{BB'}=\sum_i p_i\rho^{v_i}_{BB'} :: discard Alice’s outcome register
+> S(AA')_v=S(BB')_v :: @equal
+> \ge\sum_i p_i S(BB')_{v_i} :: @concavity27
+> =\sum_i p_i S(A)_{v_i} :: conditional pure states
+> \rho^{v_i}_A=\sum_j p_{j|i}\rho^{v_{ij}}_A :: discard Bob’s outcome register
+> S(AA')_v\ge\sum_{i,j} p_i p_{j|i}S(A)_{v_{ij}} :: @concavity27 on each conditional mixture
+The support restriction follows from positivity. A test vector $z$ in the kernel of $\rho$ has no overlap with any of the possible outcomes.
+=supporttrial27 \rho=\sum_{i,j}p_i p_{j|i}\ket{v_{ij}}\bra{v_{ij}} :: discard both records
+> 0=\sum_{i,j}p_i p_{j|i}|\langle z,v_{ij}\rangle|^2 :: test against $z$
+> v_{ij}\in\operatorname{ran}\rho :: all terms vanish, for every $z$ in the kernel
+> E_P\ge\min_{\|w\|=1,\ w\in\operatorname{ran}\rho} S(A)_w :: @localread27 for every purification
+> E_P\le S(A)\le\log m :: give Claire to Bob, then @radiationrange24
+The hard part is the minimum on the right. Even if a typical vector in the support has high entropy, an exceptional direction might have very little. We need a probability estimate strong enough to rule out such a direction anywhere in a growing space.
+### The probability of an exceptional direction
+On the real unit sphere in $D$ dimensions suppose $f$ is $K$-Lipschitz. This means that a change of Euclidean distance $t$ changes $f$ by at most $Kt$. We first prove a bound on the probability of a deviation from its mean. We will apply it twice, first to the entropy and then to a rescaled fourth norm.
+Start in the ambient space with two independent standard normal vectors $X,Y$ in $\mathbb R^D$. A rotation gives a path between them. At every angle its position and velocity stay independent.
+=rotation27 [DEFINED] Z_s=X\cos s+Y\sin s,\qquad 0\le s\le\pi/2 :: path from $X$ to $Y$
+> \dot Z_s=-X\sin s+Y\cos s :: derivative
+> \|Z_s\|^2+\|\dot Z_s\|^2=\|X\|^2+\|Y\|^2 :: orthogonal rotation
+> p(Z_s,\dot Z_s)=(2\pi)^{-D}e^{-\|Z_s\|^2/2}e^{-\|\dot Z_s\|^2/2} :: joint density in the new coordinates, Jacobian one
+Let $F$ be a smooth bounded real function on the ambient space with Lipschitz constant $L$. Its gradient has length at most $L$ by taking directional derivatives. The derivative of $F(Z_s)$ is normal when we condition on the position. For a fixed vector $v$ and a standard normal $Y$ the exponential average is easy to compute.
+=gaussshift27 t v\cdot y-\|y\|^2/2=-\|y-tv\|^2/2+t^2\|v\|^2/2 :: complete the square for real $t$
+> \mathbb E e^{t v\cdot Y}=e^{t^2\|v\|^2/2} :: translate the normalized density
+> \mathbb E[e^{t\nabla F(Z_s)\cdot\dot Z_s}\mid Z_s]\le e^{t^2L^2/2} :: apply this with $v=\nabla F(Z_s)$ using @rotation27
+A useful form of @jensen24 follows by taking the logarithm of the exponential average. Use it first to replace the mean by a second sample. Use it again on the uniform angle to move the exponential inside the path integral.
+=rotatebound27 e^{\mathbb E B}\le\mathbb E e^B :: exponentiate @jensen24 on $e^B$ for integrable $B$ with finite exponential mean
+> \mathbb E e^{t(F(Y)-\mathbb EF)}\le\mathbb E e^{t(F(Y)-F(X))} :: average in $X$ first with $Y$ fixed
+> F(Y)-F(X)=\int_0^{\pi/2}\nabla F(Z_s)\cdot\dot Z_s\,ds :: chain rule
+> \mathbb E e^{t(F(Y)-F(X))}\le\frac2\pi\int_0^{\pi/2}\mathbb E e^{(\pi t/2)\nabla F(Z_s)\cdot\dot Z_s}\,ds :: average over the angle with total mass one, then Tonelli
+> \le\exp(\pi^2t^2L^2/8) :: @gaussshift27 at $\pi t/2$
+We also need bounded Lipschitz functions without a derivative. Smooth $F$ by averaging translates using a smooth probability density $\eta_\epsilon$ supported on the ball of radius $\epsilon$. Such a density is obtained by normalizing $\exp[-1/(\epsilon^2-\|x\|^2)]$ inside the ball and setting it to zero outside. The exponential vanishes faster than every power at the boundary. In the second integral below differentiation of the smooth factor is allowed by boundedness of $F$ and compact support locally in $x$.
+=spheremollify27 [DEFINED] F_\epsilon(x)=\int F(x-z)\eta_\epsilon(z)\,dz :: average of translates
+> =\int F(y)\eta_\epsilon(x-y)\,dy :: substitute $y=x-z$
+> |F_\epsilon(x)-F_\epsilon(y)|\le\int L\|x-y\|\eta_\epsilon(z)\,dz=L\|x-y\| :: same shift in both values
+> |F_\epsilon(x)-F(x)|\le L\epsilon :: each translation has length at most $\epsilon$
+> \mathbb E e^{t(F(Y)-\mathbb EF)}\le e^{2|t|L\epsilon}\mathbb E e^{t(F_\epsilon(Y)-\mathbb EF_\epsilon)} :: allow the error in both terms
+> \mathbb E e^{t(F(Y)-\mathbb EF)}\le e^{\pi^2t^2L^2/8} :: @rotatebound27 followed by $\epsilon\downarrow0$
+To turn the bound into a tail estimate write $B=F(Y)-\mathbb E F$. Assume $L>0$ since a constant has zero deviations. On the event $B>u$ we have a lower bound for the exponential. Take $u,t>0$.
+=gausstail27 \mathbf1_{\{B>u\}}\le e^{t(B-u)} :: check on the event and its complement
+> \Pr(B>u)\le\exp(-tu+\pi^2t^2L^2/8) :: average and apply @spheremollify27
+> -tu+\pi^2t^2L^2/8=\tfrac{\pi^2L^2}8(t-4u/(\pi^2L^2))^2-\tfrac{2u^2}{\pi^2 L^2} :: complete the square
+> \Pr(|B|>u)\le 2e^{-2u^2/(\pi^2L^2)} :: choose the zero of the square and repeat for $-F$
+### Passing from the normal vector to the sphere
+The direction $\Theta=Y/\|Y\|$ is uniform and independent of the radius. Write $d\Omega$ for the surface area measure on the unit sphere and $A_D$ for its total area. In polar coordinates one radial length is unchanged, while each of the $D-1$ tangential lengths acquires a factor $r$.
+=spheredensity27 \Pr(Y\in dy)=(2\pi)^{-D/2}e^{-r^2/2}r^{D-1}\,dr\,d\Omega :: $y=r\Theta$ and the polar volume factor
+> =\big[A_D(2\pi)^{-D/2}e^{-r^2/2}r^{D-1}\,dr\big]\frac{d\Omega}{A_D} :: separate the uniform direction
+> \Pr(\|Y\|\in I,\Theta\in E)=\Pr(\|Y\|\in I)\,\Omega(E)/A_D :: integrate each factor
+We want an ambient function equal to the centered spherical test on directions at large enough radius. Near zero we let its size shrink with the radius. This keeps nearby points on different rays from producing an arbitrarily large ratio of change to distance.
+=sphereextend27 [DEFINED] g=f-\mathbb E f(\Theta),\qquad R_0=\sqrt D/2 :: center the test and choose a radius
+> |g(v)|\le2K :: compare $f(v)$ with each value on the sphere of diameter two
+> [DEFINED] a(r)=\min(1,r/R_0),\qquad F(rv)=a(r)g(v) :: $r\ge0$ and $\|v\|=1$
+> \mathbb E F(Y)=\mathbb E a(\|Y\|)\mathbb E g(\Theta)=0 :: independence
+For two points $rv,sw$ take $0\le r\le s$ and write $d=\|rv-sw\|$. Both $v,w$ are unit vectors. Change the direction first at the smaller radius.
+=spherelip27 s-r\le d :: reverse triangle inequality
+> r\|v-w\|\le d+(s-r)\le2d :: insert $sw$
+> |F(rv)-F(sw)|\le a(r)K\|v-w\|+2K|a(s)-a(r)| :: @sphereextend27
+> \le K r\|v-w\|/R_0+2K(s-r)/R_0 :: slope bound on $a$
+> \le4K d/R_0 :: first two lines
+> [DEFINED] L=8K/\sqrt D :: substitute $R_0$
+We will use $D\ge4$. The probability of a radius at least $R_0$ is then at least one half. We check this with a decreasing exponential.
+=sphereradius27 \Pr(\|Y\|^2<D/4)\le e^{D/8}\mathbb E e^{-\|Y\|^2/2} :: bound the indicator as in @gausstail27
+> =e^{D/8}\left(\int_{\mathbb R}e^{-y^2}\frac{dy}{\sqrt{2\pi}}\right)^D :: independent standard normals
+> =(e^{1/8}/\sqrt2)^D :: Gaussian integral
+> \le e^{1/2}/4<1/2 :: $D\ge4$
+At larger radii the two tests agree. The independence of radius and direction lets us keep this part without changing the distribution of the spherical test.
+=sphere27 \tfrac12\Pr(|g(\Theta)|>u)\le\Pr(\|Y\|\ge R_0,\ |g(\Theta)|>u) :: @sphereradius27
+> \le\Pr(|F(Y)|>u) :: $a(r)=1$ at these radii
+> \le2\exp[-2u^2/(\pi^2L^2)] :: @gausstail27 and the zero mean in @sphereextend27
+> \Pr(|f(\Theta)-\mathbb E f|>u)\le4\exp[-c_0 D u^2/K^2] :: @spherelip27 for $K>0$, $c_0=1/(32\pi^2)$
+The dependence on dimension is the useful feature. The exponent is proportional to the size of the ambient space. The smaller space whose directions we will test has dimension only $2r$.
+### The rate of change of the entropy
+For a unit vector in $\mathbb C^m\otimes\mathbb C^n$ write $X$ for its $m$ by $n$ amplitude matrix. Its entropy on the first system is the sum of $-s_i^2\log s_i^2$ over singular values $s_i$. Differentiating in the singular value instead of the probability removes the logarithmic divergence at zero. We must still compare the singular values of two different matrices. A single Hermitian matrix will let us do this by working with two orthonormal eigenbases.
+=hermitian27 [DEFINED] A_X=\begin{pmatrix}0&X\\X^*&0\end{pmatrix} :: Hermitian on the direct sum of the two spaces
+> A_X\binom{u_i}{\pm v_i}=\binom{\pm s_i u_i}{s_i v_i} :: singular vectors $Xv_i=s_i u_i$ and $X^*u_i=s_i v_i$
+> =\pm s_i\binom{u_i}{\pm v_i} :: collect the common eigenvalue
+> \|A_X-A_Y\|_2^2=2\|X-Y\|_2^2 :: both off-diagonal blocks contribute
+By the singular value decomposition these account for the entire nonzero spectrum. More generally take two Hermitian matrices $A,B$ of the same size. Let their complete eigenbases be $e_i,f_j$ with respective eigenvalues $a_i,b_j$. The squared overlaps have row and column sums one.
+=hermitianbasis27 [DEFINED] c_{ij}=|\langle e_i,f_j\rangle|^2 :: two orthonormal bases
+> \langle e_i,(A-B)f_j\rangle=(a_i-b_j)\langle e_i,f_j\rangle :: act to the left and to the right
+> \|A-B\|_2^2=\sum_{ij}(a_i-b_j)^2 c_{ij} :: squared entries in those bases
+> \Tr h(A)-\Tr h(B)=\sum_{ij}[h(a_i)-h(b_j)]c_{ij} :: sum the two spectra using the unit sums
+We next bound the scalar difference on the last line when $h$ gives the entropy. To cover the two signs, put $h(0)=b(0)=0$ in the definitions below. The function $b$ bounds the derivative, up to a numerical factor.
+=entropyslope27 [DEFINED] h(t)=-t^2\log t^2,\qquad b(u)=u(1-\log u) :: $0<|t|\le1$ and $0<u\le1$
+> h'(t)=-2t(\log t^2+1) :: product rule
+> |h'(t)|\le4b(|t|) :: $\log |t|\le0$
+> h'(0)=\lim_{t\to0}(-2t\log |t|)=0 :: @zeroentropy
+> b'(u)=-\log u\ge0 :: differentiate
+> |h(s)-h(t)|\le4|s-t|[b(|s|)+b(|t|)] :: mean value theorem and monotonicity
+Bound the sum of the squared derivative estimates before comparing the two spectra. Write $p_i=s_i^2$ for the positive Schmidt probabilities and take $m\ge3$. There are at most $m$ of them. For the smallest probabilities the product of the probability and the squared logarithm increases with the probability itself.
+=smallentropy27 \tfrac d{dp}(p\log^2p)=(\log p)(\log p+2) :: product rule
+> \ge0\quad(0<p\le m^{-2}) :: $2\log m\ge2$
+> \sum_{p_i\le m^{-2}}p_i\log^2p_i\le m\cdot m^{-2}(2\log m)^2 :: use the largest possible summand
+> \sum_{p_i>m^{-2}}p_i\log^2p_i\le(2\log m)^2 :: bound the logarithm and sum the probabilities
+> \sum_{a_i\in\operatorname{spec} A_X} b(|a_i|)^2=2\sum_i p_i(1-\tfrac12\log p_i)^2 :: both signs in @hermitian27, with multiplicities
+> \le4+\sum_i p_i\log^2p_i :: $(x+y)^2\le2x^2+2y^2$
+> \le4+4(1+1/m)\log^2m :: insert the two bounds
+For two unit amplitude matrices $X,Y$, write $S_X,S_Y$ for their first-system entropies. Use $A=A_X,\ B=A_Y$ in @hermitianbasis27. The factor one half compensates for the two signs of each positive singular value.
+=lipentropy27 |S_X-S_Y|=\tfrac12|\Tr h(A)-\Tr h(B)| :: @hermitian27
+> \le2\sum_{ij}c_{ij}|a_i-b_j|[b(|a_i|)+b(|b_j|)] :: @entropyslope27
+> \le2\|A-B\|_2\left(\sum_{ij}c_{ij}[b(|a_i|)+b(|b_j|)]^2\right)^{1/2} :: Cauchy–Schwarz and @hermitianbasis27
+> \le2\|A-B\|_2\left(2\sum_i b(|a_i|)^2+2\sum_j b(|b_j|)^2\right)^{1/2} :: square bound and unit sums
+> \le4\sqrt2\,\|X-Y\|_2\sqrt{4+4(1+1/m)\log^2m} :: @smallentropy27 twice
+> \le20\log m\,\|X-Y\|_2 :: $\log m\ge1$ and $m\ge3$
+### Controlling every direction at once
+Set $N=mn$ for the rest of this section. A complex $N$ by $r$ matrix $Z$ of independent circular Gaussians from A2402, divided by its second norm, gives the unit vector of A2704 in the cut $AB:C$. The real and imaginary coordinates are independent normals of common variance. Their joint density is radial. The support of the pair density is the column space.
+=haarspace27 \rho=ZZ^*/\|Z\|_2^2 :: @sides
+> \ker\rho=\ker Z^* :: test the quadratic form
+> \operatorname{ran}\rho=\operatorname{ran} Z :: orthogonal complements
+For large $N$, A2704 gives $r<N$. The columns are almost surely independent. Given the earlier columns their span has real dimension less than $2N$, hence zero probability for the next column with its continuous density. Orthonormalize the columns in order and call the resulting isometry $J$. Unitary transformations preserve all the inner products and lengths in this procedure. Thus each fixed direction maps to a uniform direction in $\mathbb C^N$.
+=haarembed27 J(UZ)=U J(Z) :: orthonormalization under left multiplication by a unitary $U$
+> U J(Z)v\ \overset{\rm law}= J(Z)v :: $UZ$ and $Z$ have the same law
+> \|J(Z)v\|=1\quad(\|v\|=1) :: orthonormal columns
+To identify this law with the uniform real sphere law of @spheredensity27, write $Z_0=J(Z)v$ and add an independent circular Gaussian $\epsilon G$. Its radial density $\varphi_\epsilon$ gives the following density for the sum.
+=haarradial27 p_\epsilon(Ux)=\mathbb E\varphi_\epsilon(Ux-Z_0) :: condition on $Z_0$
+> =\mathbb E\varphi_\epsilon(x-U^*Z_0) :: $U$ preserves lengths
+> =p_\epsilon(x) :: @haarembed27 with $U^*$
+A unitary can carry any nonzero point to any other of the same norm, so this density is radial. Its direction is uniform by the separation in @spheredensity27, which works for any radial density. Take a bounded continuous test $f$ on the sphere.
+=haarlimit27 [DEFINED] \Theta_\epsilon=(Z_0+\epsilon G)/\|Z_0+\epsilon G\| :: nonzero denominator almost surely
+> \Theta_\epsilon\longrightarrow Z_0 :: $\epsilon\downarrow0$ and $\|Z_0\|=1$
+> \mathbb E f(Z_0)=\lim_{\epsilon\downarrow0}\mathbb E f(\Theta_\epsilon) :: bounded convergence
+> =\int f\,d\Omega/A_{2N} :: each direction is uniform
+Such tests determine probability laws on the sphere, hence the image of each fixed direction has the required uniform law.
+For one fixed unit vector $v$ in $\mathbb C^r$, the mean entropy of its image is given by Sen’s formula for the smaller of the two systems of a uniform complex pure state. [^4] The conditions are met by @haarembed27 and $m\le n$. Compare the harmonic sum with integrals using the decreasing function $1/x$.
+=pagemean27 [CITED] \mu=\mathbb E S_{Jv}=\sum_{j=n+1}^{mn}\frac1j-\frac{m-1}{2n} :: [^4] Eq. (9), natural logarithms
+> \int_{n+1}^{mn+1}\frac{dx}x\le\sum_{j=n+1}^{mn}\frac1j\le\int_n^{mn}\frac{dx}x :: unit intervals to the right and left
+> \log m-\log(1+1/n)\le\sum_{j=n+1}^{mn}\frac1j\le\log m :: evaluate the integrals and use $mn+1\ge mn$
+> \mu=\log m-m/(2n)+O(1/n) :: @logineq at $1+1/n$
+To cover all possible directions, put $K=20\log m$ from @lipentropy27. Let $u=N^{-\delta/4}$ with $\delta$ from A2704. Choose unit vectors in $\mathbb C^r$ successively at distances greater than $u/K$ from all earlier choices, until no further vector can be added. The volume estimate below bounds even a partial collection of $L$ vectors. Write $V_{2r}$ for the volume of the real unit ball of dimension $2r$.
+=netvolume27 L V_{2r}(u/(2K))^{2r}\le V_{2r}(1+u/(2K))^{2r} :: disjoint balls of radius $u/(2K)$ lie in the larger ball at the origin
+> L\le(1+2K/u)^{2r} :: divide out the small ball volume
+The process terminates with a net, meaning that every unit vector is within $u/K$ of a chosen vector. Take this collection independently of $J$. For each of its points the exceptional probability is exponentially small. We can add these bounds even though all images use the same isometry.
+=net27 \Pr(\max_{i\le L}|S_{Jv_i}-\mu|>u)\le4L\exp[-2c_0Nu^2/K^2] :: @sphere27 in $2N$ real dimensions and the union bound
+> \log L\le 2r\log(1+2K/u) :: @netvolume27
+> \le C N^{1-\delta}\log N :: A2704, $K\le20\log N$ and the choice of $u$
+> Nu^2/K^2\ge N^{1-\delta/2}/(400\log^2N) :: substitute
+> \frac{\log L}{Nu^2/K^2}\le C' N^{-\delta/2}\log^3 N\longrightarrow0 :: the fixed positive power dominates the logarithm
+In particular the negative exponent dominates, and its magnitude tends to infinity since $0<\delta<1$. Indeed $\delta\ge1$ would bound $r$ by one in A2704 even though $r$ grows. With probability tending to one all chosen directions have entropy within $u$ of $\mu$. For an arbitrary unit vector $v$ choose a nearby $v_i$.
+=allsupport27 \|Jv-Jv_i\|=\|v-v_i\|\le u/K :: isometry and net
+> |S_{Jv}-\mu|\le |S_{Jv}-S_{Jv_i}|+|S_{Jv_i}-\mu| :: triangle inequality
+> \le K(u/K)+u=2u :: @lipentropy27 and @net27
+> E_P\ge\mu-2u :: @supporttrial27 and @haarspace27
+> \log m-m/(2n)-o(1)\le E_P\le\log m :: @pagemean27 and @supporttrial27
+We have controlled every purification of the same density. It remains to estimate the reflected entropy. In this case we have only one prescribed purification, but its entries are those of a square root and are strongly dependent.
+### Four copies of the square root
+We estimate the reflected purity first. Its scale will be set by three contributions, one for each dimension of the source. As a guide, the positive root of a maximally mixed pair is proportional to the identity. After realignment its vector is a product of two local vectors. An identity component in a random square root can therefore have a large effect on the purity.
+Write $P_\pi$ for the operator permuting four tensor factors, placing the old factor $j$ in position $\pi(j)$. We want to express @swap27 in terms of four identical matrices $W=\sqrt{\rho}$, so that a common rotation of the basis acts the same way on all of them. Write $i=aa',j=cc'$ for the doubled row indices and $k=bb',l=dd'$ for the doubled columns.
+=copyentry27 M_{ik}\overline{M_{jk}}M_{jl}\overline{M_{il}}=W_{ab,a'b'}\overline{W_{cb,c'b'}}W_{cd,c'd'}\overline{W_{ad,a'd'}} :: @realign27
+> =W_{ab,a'b'} W_{c'b',cb} W_{cd,c'd'} W_{a'd',ad} :: $W$ Hermitian
+On Alice’s side the four row indices are $a,c',c,a'$ and the column indices are $a',c,c',a$. On Bob’s they are $b,b',d,d'$ and $b',b,d',d$. Thus the two index patterns are different pairings of the four positions.
+=copyfour27 [DEFINED] \alpha=(14)(23),\qquad\beta=(12)(34) :: Alice and Bob permutations
+> Q_R=\Tr[W^{\otimes4}(P_\alpha^A\otimes P_\beta^B)] :: sum @copyentry27 with @swap27
+In general write $c(\pi)$ for the number of cycles, including fixed points. Tracing a permutation times identical matrices gives one trace per cycle. This follows immediately in a common eigenbasis of the matrices, since the indices must be constant along each cycle.
+=copycycles27 \Tr[P_\pi^* W^{\otimes4}]=\prod_{C\text{ cycle of }\pi}\sum_{i=1}^N\lambda_i^{|C|} :: eigenvalues $\lambda_i$ of $W$, independent index on each cycle
+> [DEFINED] t_\pi=\prod_{C\text{ cycle of }\pi}\Tr W^{|C|} :: the previous product
+> \Tr P_\pi=N^{c(\pi)} :: replace every matrix by the identity
+For a fixed $W$ introduce an independent random unitary $U$ obtained by orthonormalizing all $N$ columns of a new square Gaussian matrix. As in @haarembed27 the columns are linearly independent with probability one, and the law of $U$ is unchanged by left multiplication by any fixed unitary. In the original ensemble the replacement $W\mapsto U W U^*$ also preserves the law by @haarspace27. We may therefore average over this extra unitary first and over $W$ afterward.
+=copyaverage27 [DEFINED] Z=\mathbb E_U (U W U^*)^{\otimes4} :: hold $W$ fixed
+> V^{\otimes4}Z(V^*)^{\otimes4}=\mathbb E_U (VU W U^*V^*)^{\otimes4} :: conjugate each factor
+> =Z :: $VU$ has the same law for every fixed unitary $V$
+> \Tr(P_\pi^* Z)=t_\pi :: @copycycles27, unchanged eigenvalues
+### Why only twenty-four coefficients remain
+We give a short finite-dimensional proof that $Z$ is a linear combination of the twenty-four permutation operators. It also works for two copies, which we will need shortly. Use $k=2$ or $4$ and $N\ge k$. Let $Z$ commute with every $V^{\otimes k}$ for unitary $V$. First test its action on $e=e_1\otimes\cdots\otimes e_k$ with distinct basis vectors.
+=copyphases27 [DEFINED] V e_j=e^{\mathrm i\theta_j}e_j :: diagonal phases chosen independently
+> V^{\otimes k}Ze=Z V^{\otimes k}e :: commutation
+> =e^{\mathrm i(\theta_1+\cdots+\theta_k)}Ze :: action on the test vector
+> Ze=\sum_\pi a_\pi P_\pi e :: any nonzero basis coefficient must contain each of $1,\ldots,k$ exactly once to have these phases
+> [DEFINED] Z_0=Z-\sum_\pi a_\pi P_\pi :: removes the action on $e$
+The vectors $P_\pi e$ are orthonormal, so this determines the coefficients uniquely. The remainder $Z_0$ still commutes with the common action, since permutations only change its order. We extend the commutation from unitaries to arbitrary invertible matrices using positive matrices.
+=copycontinue27 Z_0(e^{\mathrm itH})^{\otimes k}=(e^{\mathrm itH})^{\otimes k} Z_0 :: Hermitian $H$, real $t$
+> Z_0(e^H)^{\otimes k}=(e^H)^{\otimes k}Z_0 :: continue each entire entry to $t=-\mathrm i$ by @fiveidentity
+> Z_0 A^{\otimes k}=A^{\otimes k}Z_0 :: polar decomposition $A=V e^H$ for invertible $A$
+> Z_0(Ae_1\otimes\cdots\otimes Ae_k)=A^{\otimes k} Z_0e=0 :: @copyphases27
+We can prescribe the first $k$ columns of a matrix $A$ arbitrarily. Even if they are dependent, $A+\epsilon I$ is invertible apart from finitely many $\epsilon$ since its determinant is a monic polynomial. Continuity of the last identity therefore gives zero on every simple tensor. These span the whole space, so $Z_0=0$.
+### The trace equations for the coefficients
+Return to $k=4$. Normalize the permutation coefficients by $N^{-4}$ so that their trace equations have diagonal entries one. The identity permutation will be denoted by $1$. Use $P_\pi=P_\pi^A\otimes P_\pi^B$ on the full copies.
+=gramfour27 Z=N^{-4}\sum_\pi b_\pi P_\pi :: @copycontinue27 and the spanning argument
+> t_\sigma=N^{-4}\sum_\pi b_\pi\Tr(P_\sigma^*P_\pi) :: @copyaverage27
+> =\sum_\pi N^{c(\sigma^{-1}\pi)-4}b_\pi :: @copycycles27
+> [DEFINED] (I+F)_{\sigma\pi}=N^{c(\sigma^{-1}\pi)-4} :: coefficient matrix
+> (I+F)b=t :: system of twenty-four equations
+For the purity the trace splits into an Alice part and a Bob part. The pairings $\alpha,\beta$ are their own inverses.
+=copyweights27 [DEFINED] f_\pi=\Tr[(P_\alpha^A\otimes P_\beta^B)^* P_\pi] :: two local index patterns
+> =m^{c(\alpha^{-1}\pi)}n^{c(\beta^{-1}\pi)} :: @copycycles27 on the two sites
+> \mathbb E_U Q_R(U\rho U^*)=\Tr[(P_\alpha^A\otimes P_\beta^B)^* Z] :: @copyfour27 on the rotated state
+> =N^{-4}\sum_\pi b_\pi f_\pi :: @gramfour27
+First estimate $b$. The matrix $F$ has diagonal zero. Every other entry contains at least one inverse power of $N$, since a nonidentity permutation of four letters has at most three cycles. Use the maximum norm for coefficient lists and its induced norm, the largest absolute row sum, for matrices.
+=copybounds27 \|F\|_\infty\le23/N :: twenty-three other entries per row
+> \Tr W^2=1,\qquad\operatorname{rank}W\le r :: normalized density with purifier of dimension $r$
+> \Tr W\le\sqrt{r\Tr W^2}=\sqrt r :: Cauchy–Schwarz on the support
+> \Tr W^j\le1\quad(j\ge2) :: every eigenvalue lies in $[0,1]$
+> t_1=(\Tr W)^4\le r^2 :: four fixed points
+> 0\le t_\pi\le r\quad(\pi\ne1) :: at most two fixed points and the higher power bounds
+For $N\ge46$ the norm of $F$ is at most one half. We can solve the equations to first order with an error that tends to zero even when the rank grows. All bounds below are uniform in $W$.
+=coeff27 \|b\|_\infty\le\|t\|_\infty+\|F\|_\infty\|b\|_\infty :: $b=t-Fb$ by @gramfour27
+> \le r^2+\tfrac12\|b\|_\infty :: @copybounds27
+> \|b\|_\infty\le2r^2 :: solve
+> b=t-Ft+F^2 b :: substitute $b=t-Fb$ on the right
+> \|F^2 b\|_\infty\le 2r^2(23/N)^2 :: apply the norm twice
+> =o(1) :: $r/N\le N^{-\delta}$
+For the first-order term separate the identity column, since its $t_1$ can be much larger than the other entries.
+=copycoeff27 |(Ft)_\pi|\le |F_{\pi1}|r^2+23r/N :: @copybounds27
+> b_1=t_1+o(1) :: $F_{11}=0$ and @coeff27
+> b_\pi=t_\pi+o(1)\quad(c(\pi)\le2) :: $F_{\pi1}\le N^{-2}$ in these rows
+> |b_\pi|\le r+r^2/N+23r/N+o(1)\quad(c(\pi)=3) :: remaining nonidentity rows
+> =O(r)\quad(c(\pi)=3) :: $r\le N$
+### How close the occupied probabilities are to equal
+The identity coefficient requires a more precise value of $(\Tr W)^4$ than the upper bound in @copybounds27. The needed lower bound comes from the ordinary purity $P=\Tr\rho^2$ of the pair. When $P$ is close to $1/r$, almost the whole available rank contributes to the trace of the root.
+Write $\Pi$ for the rank-one projector of the full random preparation in dimension $Nr$ and $S$ for the exchange of its two copies. By the two-copy version of @copyphases27 and @copycontinue27 there are just two coefficients in the mean below. Write $S_{AB}$ for the exchange on $AB$ alone and $S_C$ for that on $C$.
+=twocopies27 \mathbb E\Pi^{\otimes2}=a I+b S :: unitary invariance of A2704
+> S\Pi^{\otimes2}=\Pi^{\otimes2} :: identical tensor factors span the range
+> a S+b I=a I+b S :: average and use $S^2=I$
+> a=b :: compare coefficients
+> 1=a[(Nr)^2+Nr] :: trace and count cycles
+> \mathbb E\Pi^{\otimes2}=\frac{I+S}{Nr(Nr+1)} :: solve
+Exchanging just the $AB$ registers measures $P$. Indeed one can first trace out the two copies of Claire.
+=typicalweight27 \Tr[\Pi^{\otimes2}(S_{AB}\otimes I_{C^{\otimes2}})]=\Tr[\rho^{\otimes2} S_{AB}] :: partial trace
+> =\Tr\rho^2=P :: a single cycle of length two
+> S(S_{AB}\otimes I_{C^{\otimes2}})=I_{(AB)^{\otimes2}}\otimes S_C :: both local exchanges make the full one
+> \mathbb E P=\frac{Nr^2+N^2r}{Nr(Nr+1)} :: @twocopies27 and the two local traces
+> =\frac{N+r}{Nr+1} :: cancel
+> \mathbb E[rP-1]=\frac{r^2-1}{Nr+1}\longrightarrow0 :: $r/N\to0$
+To see the implication for the identity coefficient, use $p_i$ for the strictly positive eigenvalues of $\rho$. The following estimate works for each draw.
+=rootweight27 2\log\Tr W=2\log\sum_i p_i p_i^{-1/2} :: $W=\sqrt\rho$
+> \ge2\sum_i p_i\log p_i^{-1/2} :: @jensen24
+> =H(p) :: multiply by two
+> \ge-\log P :: @collision27
+> 1/P\le(\Tr W)^2\le r :: exponentiate and apply @copybounds27
+> rP\ge1 :: multiply by $P>0$
+This gives a direct estimate of the mean by an error with known expectation.
+=rootaverage27 0\le1-t_1/r^2\le1-(rP)^{-2} :: square @rootweight27 and divide by $r^2$
+> =(rP-1)[(rP)^{-1}+(rP)^{-2}] :: factor
+> \le2(rP-1) :: $rP\ge1$
+> \mathbb E t_1=(1+o(1))r^2 :: @typicalweight27
+### Which of the twenty-four terms survive
+We now have enough precision to identify the leading terms of @copyweights27. Start with the identity and the pairings $\alpha,\beta$. Their cycle counts can be read off directly.
+=threecopies27 \alpha^{-1}\beta=(13)(24) :: compose the two pairings
+> f_1=m^2 n^2=N^2 :: two cycles on each side
+> f_\alpha=m^4 n^2=N^2m^2,\qquad f_\beta=m^2 n^4=N^2n^2 :: one side has four cycles
+> t_\alpha=t_\beta=(\Tr W^2)^2=1 :: two cycles of length two
+> \mathbb E\sum_{\pi\in\{1,\alpha,\beta\}}b_\pi f_\pi=N^2(r^2+m^2+n^2)(1+o(1)) :: @copycoeff27 and @rootaverage27
+Two more permutations have three cycles in both local counts. Each of $\alpha^{-1}\pi$ and $\pi^{-1}\beta$ must then be a transposition. Their product is the double transposition above. Only disjoint transpositions can move all four letters. This leaves just the two possible orders of its factors.
+=middletwo27 \alpha(13)=(1234),\qquad\alpha(24)=(1432) :: compose to find the intermediate permutations
+> f_\pi=m^3 n^3=N^3 :: both counts three
+> t_\pi=\Tr W^4=P :: one cycle of length four
+> \mathbb E b_\pi=\frac{N+r}{Nr+1}+o(1)=o(1) :: @copycoeff27 and @typicalweight27, $N,r\to\infty$
+> \frac{|\mathbb E b_\pi| f_\pi}{N^2(m^2+n^2)}\le\tfrac12|\mathbb E b_\pi| :: $2N=2mn\le m^2+n^2$
+For all remaining permutations the two counts have the same parity since $\alpha$ and $\beta$ are both even. A cycle of length $j$ is a product of $j-1$ transpositions. The sign on four letters thus equals $(-1)^{4-c(\pi)}$. Neither count can be four now. We have already disposed of the case where both are three.
+=remainder27 f_\pi\in\{m^3 n,m n^3,m n,m^2n^2\} :: odd counts $3,1$ or $1,3$ or $1,1$, even counts $2,2$
+> f_\pi\le N(m^2+n^2) :: $N=mn$ and $2mn\le m^2+n^2$
+> |b_\pi|\le C r :: @copycoeff27 and @copybounds27
+> \frac{\sum_{\rm remaining}|\mathbb E b_\pi| f_\pi}{N^2(m^2+n^2)}\le19 C r/N :: nineteen remaining permutations
+> \longrightarrow0 :: A2704
+Averaging over the original $W$ now removes the auxiliary rotation. When all three dimensions are equal, the three leading terms have the same order.
+=meanpurity27 \mathbb E Q_R=N^{-4}\sum_\pi f_\pi\mathbb E b_\pi :: @copyweights27 and unitary invariance
+> =N^{-2}(m^2+n^2+r^2)(1+o(1)) :: @threecopies27, @middletwo27 and @remainder27
+> [DEFINED] q_0=(m^2+n^2+r^2)/N^2 :: leading purity
+> q_0=3/d^2\quad(m=n=r=d) :: $N=d^2$
+### From the mean purity to one draw
+Taking the negative logarithm of a mean could mask rare states with unusually large purity. We return to @sphere27, now with a function of the entire vector. Take its amplitude matrix $X$ across $AB:C$, so $W_X=\sqrt{XX^*}$. We will estimate how far this root can move under a small change of $X$.
+For Hermitian matrices the absolute value cannot increase the distance in second norm. Check this in the two eigenbases of @hermitianbasis27. We can then use the block matrix @hermitian27 to compare two roots.
+=absolutematrix27 \big\||A|-|B|\big\|_2^2=\sum_{ij}(|a_i|-|b_j|)^2c_{ij} :: absolute values have the same eigenvectors
+> \le\sum_{ij}(a_i-b_j)^2 c_{ij}=\|A-B\|_2^2 :: reverse triangle inequality
+> A_X^2=XX^*\oplus X^*X :: block multiplication
+> |A_X|=W_X\oplus\sqrt{X^*X} :: take the positive root
+> \|W_X-W_Y\|_2\le\big\||A_X|-|A_Y|\big\|_2 :: discard the second block
+> \le\sqrt2\|X-Y\|_2 :: apply the first comparison and @hermitian27
+Write $M_X$ for the realignment of $W_X$. The fourth root of the purity is a norm, so its change is controlled by the norm of the difference.
+=puritylip27 |Q_R(X)^{1/4}-Q_R(Y)^{1/4}|=\big|\|M_X\|_4-\|M_Y\|_4\big| :: @realign27
+> \le\|M_X-M_Y\|_4 :: @ndtriangle at $p=4$, applied in both directions
+> \le\|M_X-M_Y\|_2 :: sum of fourth powers at most the square of the sum of squares
+> =\|W_X-W_Y\|_2 :: rearrangement preserves the sum of squared entries
+> \le\sqrt2\|X-Y\|_2 :: @absolutematrix27
+Normalize the fourth root by its predicted scale. The dimension in the concentration exponent grows faster than the squared Lipschitz constant.
+=puritytail27 [DEFINED] Y_*=(Q_R/q_0)^{1/4} :: rescaled purity
+> \operatorname{Lip}(Y_*)\le\sqrt2\,q_0^{-1/4} :: @puritylip27
+> \le\sqrt{2m} :: $q_0\ge n^2/N^2=1/m^2$
+> \Pr(|Y_*-\mathbb E Y_*|>t)\le4\exp[-c_0(2mnr)t^2/(2m)] :: @sphere27 in $2mnr$ real coordinates
+> =4e^{-c_0 nrt^2} :: cancel
+The estimate controls a fourth moment as well. Put $B=|Y_*-\mathbb E Y_*|$ and $\lambda=c_0nr$.
+=puritymoment27 \mathbb E B^4=\mathbb E\int_0^B4t^3\,dt :: integrate
+> =\int_0^\infty4t^3\Pr(B>t)\,dt :: Tonelli
+> \le16\int_0^\infty t^3 e^{-\lambda t^2}\,dt :: @puritytail27
+> =\frac8{\lambda^2}\int_0^\infty v e^{-v}\,dv :: $v=\lambda t^2$
+> =\frac8{\lambda^2}\longrightarrow0 :: unit exponential mean and $nr\to\infty$
+We use the fourth norm on random variables in the next display. The fourth-norm triangle inequality in @ndscalarfour applies with expectations in place of sums. Its two inputs, Cauchy–Schwarz on the squared magnitudes in @ndscalarproduct and the second-norm triangle inequality, hold for these integrals by @hilbertcs and @ninetriangle. All variables are bounded at fixed dimensions. The norm of a constant is its absolute value. Thus the mean of the fourth root is close to the fourth root of the mean in this regime.
+=puritytypical27 \|Y_*\|_4=(\mathbb E Q_R/q_0)^{1/4}\longrightarrow1 :: @meanpurity27
+> |\|Y_*\|_4-\mathbb E Y_*|\le\|B\|_4 :: Minkowski’s triangle inequality in both directions and $Y_*\ge0$
+> \mathbb E Y_*\longrightarrow1 :: @puritymoment27 and the first line
+> Y_*\longrightarrow1\quad\text{in probability} :: @puritytail27 for each fixed $t>0$
+> Q_R/q_0=Y_*^4\longrightarrow1\quad\text{in probability} :: continuity of fourth powers
+In the following estimates $o(1)$ for a random quantity means that the probability of exceeding any fixed positive tolerance in absolute value tends to zero. The logarithm is continuous near one. This permits us to subtract the large terms while controlling the remaining constant.
+=pairhaargap q_0=m^{-2}\big[1+(m/n)^2+(r/n)^2\big] :: @meanpurity27 and $N=mn$
+> [DEFINED] D_*=\log\big[1+(m/n)^2+(r/n)^2\big] :: scale of the correction
+> R=-\log q_0-\log(Q_R/q_0) :: @realign27
+> =2\log m-D_*+o(1) :: @puritytypical27
+> 2\log m-m/n-o(1)\le2E_P\le2\log m :: @allsupport27
+> \max(0,D_*-m/n-o(1))\le G\le D_*+o(1) :: subtract $R$ and use @nonnegative27
+Now compare equal and unequal dimensions. In the equal case the two leading logarithms cancel completely. The discrepancy in their constant terms is large enough to leave a strictly positive gap.
+=gapfamilies D_*=\log3\quad(m=n=r=d) :: @pairhaargap with two ratios equal to one
+> \log3-1-o(1)\le G\le\log3+o(1) :: $m/n=1$
+> \log3-1\simeq0.098612,\qquad \log3\simeq1.098612 :: limiting bounds in nats
+> \Pr(\text{some pair misses the bounds})\le\sum_{AB,AC,BC}\Pr(\text{that pair misses}) :: union bound at any fixed extra tolerance
+> \longrightarrow0 :: equal dimensions give each pair the same estimate
+For example, let Claire’s dimension grow as $d^{3/2}$ while the other two dimensions stay equal to $d$. We take $d$ to be a perfect square.
+=unequalgap27 r=d^{3/2}=N^{3/4} :: A2704 with $\delta=1/4$
+> D_*=\log(2+d) :: @pairhaargap
+> G\ge\log(2+d)-1-o(1) :: same lower bound on the purification cost
+Here the gap grows with the system size. We now know that a gap can remain positive even in the absence of a prescribed shared label. We next ask what an exactly vanishing gap reveals about the original state.
+## 27.4 | A vanishing gap fixes the tested link
+Section 27.3 gave zero gap for the Bell triangle. We now work backward from Alice and Bob’s zero reading to the state of all three laboratories. The precise conclusion concerns the link between the two laboratories that took the reading. Their other links can have very different spectra.
+Call a pure link flat if all its positive Schmidt probabilities agree. A rank-one link counts as flat. Take a Bell pair on $AB$, an independent $AC$ link with probabilities $3/4,1/4$ and a trivial $BC$ link. For the $AC$ link write $w=(3/4,1/4)$.
+=unevenexample27 G_{AB}=0 :: @purelink27 for a Bell pair
+> H(w)=-\tfrac34\log(3/4)-\tfrac14\log(1/4) :: ordinary entropy
+> =\log4-\tfrac34\log3 :: collect terms
+> H_2(w)=-\log[(3/4)^2+(1/4)^2]=\log(8/5) :: @purecopy27
+> G_{AC}=2[\log4-\tfrac34\log3-\log(8/5)] :: @purelink27
+> \simeq0.184663\ \mathrm{nats} :: numerical logarithms
+!LEDGER|R166|Under A2702, $G_{AB}=0$ exactly when one can write the original pure state after local isometries as a product of three pure links, with uniform positive Schmidt probabilities on AB. The AC and BC links may have arbitrary spectra.
+The first step will locate a flat spectrum in a minimizing purification of the pair. In that setup part of the entanglement could be in the purifying registers. We will use the two intermediate entropies of @nonnegative27 to show how to separate those registers from the tested link.
+### The cost of both discard operations
+Take an optimizer $\ket u$ with $X=AA'$, $Y=BB'$ and positive Schmidt probabilities $q_i$ for $1\le i\le r$. Equality of the two endpoint entropies forces equality in each intermediate inequality.
+=equalpair27 0=G_{AB}\ge2[H(q)-H_2(q)]\ge0 :: @nonnegative27
+> q_i=1/r\quad(1\le i\le r) :: equality condition of @collision27
+> H(q)=H_2(q)=\log r :: @ghzuniform27
+> R(A{:}B)=2E_P=2\log r :: vanishing gap
+> R(X{:}Y)=2H_2(q)=2\log r :: @purecopy27
+> R(X{:}B)=R(A{:}Y)=2\log r :: both orders of discarding in @nonnegative27
+> \rho_X=I_r/r,\qquad \rho_Y=I_r/r :: on the occupied spaces in their Schmidt bases
+Consider the first intermediate pair, $X$ and $B$. Write $\tau=\rho_{XB}$ and let $D$ be the density on $X\bar X$ in the canonical purification of $\tau$. We can work inside the occupied space of $X$ by @nest and @isometries27. This leaves $r^2$ dimensions for $D$. The reflected entropy determines its purity.
+=doubledrank27 \Tr D^2=e^{-R(X{:}B)}=r^{-2} :: @realign27 and @equalpair27
+> \Tr(D-I_{r^2}/r^2)^2=\Tr D^2-2\Tr D/r^2+\Tr I_{r^2}/r^4 :: expand
+> =r^{-2}-2r^{-2}+r^2/r^4=0 :: unit mass
+> D=I_{r^2}/r^2 :: Hermitian difference of zero second norm
+A particular outcome in this doubled laboratory will tell us what was lost on discarding $B'$. Project onto the unit vector corresponding to a normalized identity matrix. Contracting it with the canonical vector traces out $X$ in the square root of $\tau$.
+=identitytest27 [DEFINED] f=r^{-1/2}\sum_{i=1}^r\ket{i\bar i} :: unit vector of the normalized identity
+> \langle f,Df\rangle=1/r^2 :: @doubledrank27
+> \left[(\bra f\otimes I)\ket{\sqrt\tau}\right]_{bb'}=r^{-1/2}\sum_i(\sqrt\tau)_{ib,ib'} :: canonical amplitudes in @canon27
+> =r^{-1/2}(\Tr_X\sqrt\tau)_{bb'} :: partial trace
+> \langle f,Df\rangle=\|\Tr_X\sqrt\tau\|_2^2/r :: square the projected vector
+> \|\Tr_X\sqrt\tau\|_2^2=1/r :: compare the two probabilities
+### What the outcome reveals about the missing register
+Expand $\tau$ in orthonormal eigenvectors $z_j$ with positive eigenvalues $\lambda_j$. Each $z_j$ lives on $X B$. Its marginal $B_j$ has rank at most $r$ because $X$ has only $r$ occupied directions. Call its positive eigenvalues $b_{jk}$ and their number $r_j$.
+=rankbound27 [DEFINED] B_j=\Tr_X\ket{z_j}\bra{z_j} :: normalized state on Bob’s original register
+> 1=\left(\sum_k b_{jk}\right)^2\le r_j\sum_k b_{jk}^2 :: Cauchy–Schwarz with the constant list
+> \Tr B_j^2\ge1/r_j\ge1/r :: $r_j\le r$
+> \Tr B_j B_l=\Tr(\sqrt{B_l}B_j\sqrt{B_l}) :: cycle one square root
+> =\|\sqrt{B_j}\sqrt{B_l}\|_2^2\ge0 :: second norm
+Now combine the two bounds. Even if different $B_j$ contribute to the same outcome, all their cross terms have the same sign.
+=ranktest27 \Tr_X\sqrt\tau=\sum_j\sqrt{\lambda_j}\,B_j :: positive spectral root
+> 1/r=\sum_{j,l}\sqrt{\lambda_j\lambda_l}\,\Tr B_j B_l :: @identitytest27 and the squared norm
+> \ge\sum_j\lambda_j\Tr B_j^2 :: omit nonnegative off-diagonal terms by @rankbound27
+> \ge\sum_j\lambda_j/r :: diagonal lower bound
+> =1/r :: trace one
+Both inequalities must be equalities. Since each coefficient is strictly positive, every diagonal term attains its lower bound and each off-diagonal term is zero.
+=rankconsequence27 \Tr B_j^2=1/r,\qquad r_j=r :: equality in both rank bounds
+> b_{jk}=1/r :: equality in Cauchy–Schwarz in @rankbound27
+> \Tr_B\ket{z_j}\bra{z_j}=I_r/r :: same Schmidt spectrum on $X$
+> \sqrt{B_j}\sqrt{B_l}=0\quad(j\ne l) :: zero cross term in @rankbound27
+> \operatorname{ran}B_l\subseteq\ker B_j\quad(j\ne l) :: the positive root has the same range and kernel
+To trace out $B$ in the original optimizer, expand each $z_j$ in its Schmidt basis. Write $a_{jk},v_{jk}$ for the partner vectors on $X,B$. Different values of $j$ use orthogonal subspaces on $B$.
+=crosstrace27 \ket{z_j}=r^{-1/2}\sum_k\ket{a_{jk}}\ket{v_{jk}} :: @rankconsequence27
+> \Tr_B\ket{z_j}\bra{z_l}=r^{-1}\sum_{k,h}\langle v_{lh},v_{jk}\rangle\ket{a_{jk}}\bra{a_{lh}} :: partial trace in the Schmidt expansions
+> =\mathbf1_{j=l} I_r/r :: cross terms vanish, diagonal marginal from @rankconsequence27
+In the Schmidt expansion of $\ket u$ across $XB:B'$ the vectors $z_j$ are the occupied partners on $XB$. Thus the unobserved register $B'$ is independent of the entire enlarged laboratory $X$.
+=independent27 \ket u=\sum_j\sqrt{\lambda_j}\ket{z_j}\ket j_{B'} :: @purifiers27 on the pair $XB$
+> \rho_{XB'}=\sum_j\lambda_j(I_r/r)\otimes\ket j\bra j :: @crosstrace27
+> =\rho_X\otimes\rho_{B'} :: factor out the common state
+> \rho_{A'Y}=\rho_{A'}\otimes\rho_Y :: exchange the laboratories and use $R(A{:}Y)$ in @equalpair27
+The last application has the same rank $r$ on the occupied space of $Y$ by @equalpair27. Symmetry of reflected entropy is @discard27. We have obtained both products from the very same optimizer.
+### Removing the optimizing registers leaves three links
+We will use the following consequence of @purifiers27. A product of two densities has a purification obtained by purifying each separately. From any other purification we can reach that one by an isometry on the purifying register. Match the two orthonormal lists of partner vectors on their occupied subspaces. If needed, add unused output dimensions so that the isometry extends to the entire register.
+First take $B$ as the purifying register of $\rho_{XB'}$. Replace it by $B_1 B_2$, with $B_1$ purifying $X$ and $B_2$ purifying $B'$. Apply this same change to the second product of @independent27. It acts on the $Y$ factor alone.
+=firstsplit27 \ket u\longmapsto\ket v_{AA'B_1}\otimes\ket w_{B_2B'} :: purify $\rho_X$ and $\rho_{B'}$ separately
+> \rho_{A'B_1B_2B'}=\rho_{A'}\otimes\rho_{B_1B_2B'} :: image of $\rho_{A'Y}$ under Bob’s isometry
+> \rho_{A'B_1}=\rho_{A'}\otimes\rho_{B_1} :: discard $B_2B'$
+The last density is the marginal of $\ket v$. This time take $A$ as its purifying register and split it into $A_1 A_2$. We then have one pure link and two local densities in the pair.
+=flatpair \ket v\longmapsto\ket x_{A_1B_1}\otimes\ket y_{A_2A'} :: purify the second product in @firstsplit27 separately
+> \rho_{AB}=\ket x\bra x\otimes\rho_{A_2}\otimes\rho_{B_2} :: discard $A'B'$ in the new coordinates
+> \rho_{B_1}=I_r/r :: $B_1$ purified $\rho_X$ in @firstsplit27, on its support
+> G_{AB}=2[\log r-\log r]=0 :: @purelink27 for the flat link $x$
+The last line also proves the converse for every triangle with a flat tested link. The untested links have unrestricted spectra. To return to the original pure input, Claire’s register purifies the displayed pair density. Use the same matching of purification partners once more, acting on $C$ only. This puts $y$ and $w$ on the physical links to Claire. In these coordinates the state is
+=originaltriangle27 \ket\psi\longmapsto\ket x_{A_1B_1}\otimes\ket y_{A_2C_1}\otimes\ket w_{B_2C_2} :: @purifiers27 with $C_1,C_2$ in the places of $A',B'$
+We can therefore read off the existence of all three links from a single zero gap. If the gap is small, can we still separate a pure link and bound the dimension of the remaining system?
+### A rare flag can control a very large link
+Suppose Alice and Bob obtain a small positive gap instead of zero. They might try to replace their state by one with an independent $AC$ link, allowing Alice to keep a small residual register for any additional correlations. Figure 27.1 shows the obstruction. Bob reads one of two outcomes. His outcome decides whether there is a link between Alice and Claire at all.
+%links27
+!LEDGER|R167|At any fixed positive bound $G_{AB}\le k$ an independent pure AC link can require arbitrarily large residual dimension on A at a fixed vector accuracy. The inference from a small gap to the independent factor of @originaltriangle27 with bounded residual dimension fails.
+Take $0<p\le1/2$ and an integer $D\ge2$. In the second branch give Alice and Claire a flat link with $D$ occupied directions, orthogonal to their local zero states. Each laboratory can read the branch label. On the tested pair the second branch is a product between a mixed density on Alice’s side and a pure bit on Bob’s.
+=switch27 [DEFINED] \ket\psi=\sqrt{1-p}\ket{000}+\sqrt{p/D}\sum_{j=1}^D\ket{j,1,j} :: orthogonal branches
+> [DEFINED] P=\ket0\bra0,\qquad J_D=\sum_{j=1}^D\ket j\bra j :: two orthogonal projections at Alice
+> \rho_{AB}=(1-p)P\otimes\ket0\bra0+p(J_D/D)\otimes\ket1\bra1 :: trace Claire’s orthogonal basis
+> E_P(A{:}B)=h_2(p) :: @record27, both product blocks have zero cost by @linktrial27
+> e^{-R(A{:}B)}=(1-p)^2+p^2 :: @labelpurity27 with both block purities one
+> G_{AB}=2h_2(p)+\log[(1-p)^2+p^2] :: @realign27
+> \lim_{p\downarrow0}G_{AB}=0 :: @zeroentropy and continuity of the logarithm at one
+Fix a positive upper bound $k$ and choose $p$ small enough for @switch27 to meet it. Keep $p$ fixed as $D$ grows. We will compare $\ket\psi$ with any candidate $\ket\chi$ of the following form, allowing separate local isometries of both states into common spaces. Continue to use $P,J_D$ for the projections onto the embedded input directions.
+=flagmodel27 [DEFINED] \ket\chi=(U_A\otimes U_B\otimes U_C)(\ket\omega_{A_L C_L}\otimes\ket\tau_{A_0 B C_0}) :: independent pure link and arbitrary pure remainder
+> [DEFINED] R_0=\dim A_0,\qquad \omega_L=\Tr_{C_L}\ket\omega\bra\omega :: Alice’s residual dimension and link marginal
+> [DEFINED] \omega_L v=\lambda v,\qquad\lambda=\|\omega_L\|,\qquad\|v\|=1 :: a most probable direction on that link
+Bob tests the projection $B_0$ onto his embedded input zero and its complement $B_1$. Write $q_i$ for his probability of result $i$ in the candidate. We can apply this test before the embedding by using the effect $U_B^*B_i U_B$ on his residual system. Only $\tau$ participates, so Alice’s link marginal is unchanged in either outcome.
+=flagconditional27 [DEFINED] \tau_i=\Tr_{B C_0}\big[(I\otimes U_B^*B_i U_B\otimes I)\ket\tau\bra\tau\big] :: positive unnormalized state on $A_0$, by cycling on the traced system
+> \Tr\tau_i=q_i :: probability of the result
+> [DEFINED] \sigma_i=U_A(\omega_L\otimes\tau_i)U_A^* :: unnormalized candidate at Alice after Bob’s result
+> \|\sigma_i\|=\lambda\|\tau_i\| :: largest product eigenvalue
+> \le\lambda q_i :: positive matrix bounded by its trace
+We want a detector which has small probability on the input regardless of the fitted model. In branch zero look for an outcome outside the true zero direction. In branch one look for the most probable link direction of the model, allowing the whole residual register. The latter projection has rank only $R_0$.
+=flagtest27 [DEFINED] \Pi=U_A(\ket v\bra v\otimes I_{A_0})U_A^* :: model link test at Alice
+> [DEFINED] F=(I-P)\otimes B_0+\Pi\otimes B_1 :: choose Alice’s test using Bob’s bit
+> F^2=F=F^* :: orthogonal outcomes at Bob
+> \langle F\rangle_\psi=(1-p)\Tr[(I-P)P]+(p/D)\Tr(\Pi J_D) :: @switch27
+> \le(p/D)\Tr\Pi :: first term zero, $J_D\le I$
+> =pR_0/D :: rank of the model test
+For the model to fit well in branch zero, $\lambda$ must be large. But then the same $\lambda$ makes the branch-one test likely to accept the model.
+=flagaccept27 \Tr[(I-P)\sigma_0]=q_0-\Tr(P\sigma_0) :: linearity and $\Tr\sigma_0=q_0$ by @flagconditional27
+> \ge(1-\lambda)q_0 :: @flagconditional27 and $\Tr P=1$
+> \Tr(\Pi\sigma_1)=\langle v,\omega_L v\rangle\Tr\tau_1 :: cancel the isometry
+> =\lambda q_1 :: @flagmodel27
+> \langle F\rangle_\chi\ge(1-\lambda)q_0+\lambda q_1 :: sum the two outcomes
+> \ge\min(q_0,q_1) :: convex combination
+We will compare square roots of detector probabilities. This keeps the error small enough even when one of the probabilities is tiny. Choose the phase of $\ket\chi$ so that $\|\psi-\chi\|\le e$. For any effect $0\le T\le I$ we have
+=detectordistance27 \left|\sqrt{\langle T\rangle_\psi}-\sqrt{\langle T\rangle_\chi}\right|=\big|\|\sqrt T\psi\|-\|\sqrt T\chi\|\big| :: positive square root
+> \le\|\sqrt T(\psi-\chi)\| :: reverse triangle inequality
+> \le e :: contraction and distance bound
+First use Bob’s outcomes and then use $F$. His smaller true probability is $p$. Thus a candidate that approximates the state closely has to reproduce a substantial part of the branch-one rank in its residual register.
+=unfixedlink \min_i\sqrt{q_i}\ge\sqrt p-e :: @detectordistance27 with $B_i$ and $1-p\ge p$
+> \sqrt{pR_0/D}\ge\sqrt{\langle F\rangle_\psi} :: @flagtest27
+> \ge\sqrt{\langle F\rangle_\chi}-e :: @detectordistance27
+> \ge\sqrt p-2e :: @flagaccept27 and the first line
+> \sqrt{R_0/D}\ge(1-2e/\sqrt p)_+ :: divide and use nonnegativity
+> R_0\ge D(1-2e/\sqrt p)_+^2 :: square and multiply by $D$
+> R_0\ge D/4\quad(e=\sqrt p/4) :: substitute the fixed tolerance
+For example take $p=1/4$ and $D=64$. The required residual dimension is already large compared with the original two possible values of Bob’s flag.
+=flagexample27 e=\sqrt{1/4}/4=1/8 :: @unfixedlink
+> R_0\ge64/4=16 :: rank bound
+> \log R_0-E_P(A{:}B)\ge\log D-\log4-h_2(p) :: general $D$ at the same rule for $e$, by @switch27
+> \longrightarrow+\infty :: fixed $p$ and increasing $D$
+Consequently even an arbitrarily large finite allowance depending on $k,e$ alone cannot bound the excess log dimension. The obstruction arose because the same link had to remain independent of the flag in both branches. Allowing a separate link in each readable branch changes the conclusion.
+## 27.5 | Three zero gaps give flat links inside each branch
+In Figure 27.1 Bob has enough information to tell Alice and Claire which link to prepare. Give his two outcomes equal probability and put four occupied directions in the second link. Before reading the flag, Alice and Claire see a mixture of a product and a flat link, with orthogonal supports at both sites. Even though each link passes the zero gap test, the full mixture fails it.
+=flagmixture27 E_P(A{:}C)=\log2+\tfrac12\log4 :: @record27 with branch costs from @purelink27
+> =\log4 :: two equal contributions
+> e^{-R(A{:}C)}=\tfrac14+\tfrac14 e^{-2\log4} :: @labelpurity27 and @purelink27
+> =\tfrac14+\tfrac1{64}=17/64 :: add the squared block contributions
+> G_{AC}=2\log4+\log(17/64) :: @realign27
+> =\log(17/4) :: combine logarithms
+A laboratory allowed to select its link using the flag has a different task. Each choice here is easy. The challenge is to implement all choices coherently, since recording an outcome irreversibly could spoil a test such as @target27.
+!INPUT|A2703|
+Let $\ket\psi$ be the original pure state, and $\ket\phi$ a proposed approximation with a readable label. Each site has one fixed measurement returning $j$ with certainty on every readable branch $\phi_j$. We omit zero weights and choose the phase of the proposal to minimize the distance.
+=branchdata27 [ASSUMED] \ket\phi=\sum_j\sqrt{p_j}\ket{\phi_j},\qquad\|\psi-\phi\|\le e :: A2703, all input vectors normalized
+> [ASSUMED] H(p)\le h :: entropy allowance for a local record
+> [ASSUMED] G_{AB}(\phi_j)=G_{BC}(\phi_j)=G_{AC}(\phi_j)=0 :: test on each occupied branch separately
+!LEDGER|R045|Under A2702 and A2703 with @branchdata27, one local isometry at each site gives a coherent sum of triangles of flat links. The probabilities and the error are unchanged. The residual factor in every branch can have dimension one. Conversely, each branch of such a sum has zero gaps on all three pairs.
+### One set of coordinates for the three links
+Fix a single $j$. Apply @originaltriangle27 using the zero gap on $AB$. There is now a flat link on $AB$ and a pure link on each other edge, possibly uneven. All three gaps still vanish by @isometries27. Denote the three lists of positive Schmidt probabilities by $w_{j,b}$ for $b$ in $\{AB,AC,BC\}$. A pair keeps its own pure link. Tracing the remaining site leaves independent local states at the ends of the two other links.
+=branchlinks27 0=G_b(\phi_j)=2[H(w_{j,b})-H_2(w_{j,b})] :: @purelink27 in these same coordinates
+> H(w_{j,b})=H_2(w_{j,b}) :: divide by two and rearrange
+> w_{j,b}=(1/r_{j,b},\ldots,1/r_{j,b}) :: equality in @collision27 on the $r_{j,b}$ occupied entries
+> [DEFINED] \ket{\Phi_r}=r^{-1/2}\sum_{i=1}^r\ket{i,i} :: choose Schmidt bases at the ends of a flat link
+> [DEFINED] \ket{T_j}=\bigotimes_b\ket{\Phi_{r_{j,b}}} :: the three links of this branch
+The converse follows from the same calculation, since a uniform list has equal entropies by @ghzuniform27. A link of rank one is a product, so the rule includes absent links. There is no remaining correlation to supply. A one-dimensional extra factor has only Schmidt probability one on each cut and gives both reflected entropy and twice the smaller site entropy zero by @purelink27.
+The calculation used a single triangle. Running the extraction three times could have assigned two different decompositions to Alice’s register, with no prescription for satisfying both. For example, if only the $AC$ link is uneven, the other two gaps are still zero. The test on $AC$ checks that very link in the first decomposition.
+### Preserving the phases
+Each laboratory can embed its readout using @measurement27. Keep the outcome in the laboratory, with no observation by the outside world. In these coordinates write $P_{L,j}$ for the projection onto label $j$ at site $L$. A projection with probability one fixes the vector.
+=branchproject27 \|[(I-P_{L,j})\otimes I]\phi_j\|^2=1-\langle P_{L,j}\rangle_{\phi_j} :: complementary projection, identities on the other sites
+> =0 :: perfect reading at $L$
+> (P_{L,i}\otimes I)\ket{\phi_j}=\delta_{ij}\ket{\phi_j} :: orthogonal outcome projections
+We continue to use the same vector names after this embedding. Within each label sector take the extraction maps $U_{L,j}$ found above. The endpoint spaces can be enlarged by unused directions so they fit into a common output. A branch phase can be absorbed into $U_{A,j}$. Put the local maps side by side using an orthogonal output register for the label.
+=branchmap27 [DEFINED] V_L=\sum_j\ket j\otimes U_{L,j}P_{L,j} :: use the map belonging to the occupied sector
+> V_L^*V_L=\sum_{i,j}\langle i|j\rangle P_{L,i}U_{L,i}^*U_{L,j}P_{L,j} :: multiply
+> =\sum_j P_{L,j}U_{L,j}^*U_{L,j}P_{L,j} :: orthogonal output records
+> =\sum_jP_{L,j} :: each map preserves lengths on its sector
+Extend $V_L$ on the orthogonal complement by mapping an orthonormal basis there to fresh orthonormal outputs. Call the resulting isometry $U_L$, and write $U=U_A\otimes U_B\otimes U_C$.
+=flatbranches U\ket{\phi_j}=\ket{jjj}\otimes\ket{T_j} :: @branchproject27 and the three chosen maps
+> U\ket\phi=\sum_j\sqrt{p_j}\ket{jjj}\otimes\ket{T_j} :: linearity in @branchdata27
+> \|U\psi-U\phi\|=\|U(\psi-\phi)\| :: linearity on the full space
+> =\|\psi-\phi\|\le e :: product of isometries
+Composing with the initial readout embeddings gives one map at each site. The error from assembling the branches is zero. In particular the amplitudes retain their relative phases.
+### Counting the cost of the flag once
+Consider a cut separating a nonempty proper set $I$ of the sites from its complement. Each side contains a label. Tracing out one side removes all cross terms by @agreed27. Write $\rho_I^{T_j}$ for the marginal of the three links on the retained side, without the label. A link inside one side is pure there or traced away completely. A crossing link leaves a uniform list of probabilities.
+=cutflags27 S_I(T_j)=\sum_{b\ {\rm crossing}\ I}H(w_{j,b}) :: @add for the product and zero entropy for intact links
+> =\sum_{b\ {\rm crossing}\ I}\log r_{j,b} :: @branchlinks27 and @ghzuniform27
+> S_I(\phi)=S\!\left(\bigoplus_j p_j\rho_I^{T_j}\right) :: @flatbranches and invariance of the occupied spectrum under local isometries
+> =H(p)+\sum_j p_j S_I(T_j) :: @labelentropy27
+> =H(p)+\sum_j p_j\sum_{b\ {\rm crossing}\ I}\log r_{j,b} :: substitute the branch values
+The flag contributes at most $h$ on each of the six nontrivial choices of $I$. The full and empty sets have zero entropy by purity. For the example @flagmixture27 the only possible crossing link at Alice is the one to Claire.
+=cutexample27 S_A(\phi)=\log2+\tfrac12\log1+\tfrac12\log4 :: @cutflags27 for the fair flag
+> =\log4 :: add
+Half the entropy comes from the label. Dephasing the labels would leave this marginal unchanged because tracing Bob already removes coherence between his two outcomes.
+The error estimate for the original state uses the smaller side $J$ of the cut in the common input spaces of A2703, before any readout or link extraction. Let its dimension be $n$. Write $P_\psi,P_\phi$ for the two full pure densities and $\rho_J^\psi,\rho_J^\phi$ for their marginals there.
+=cuterror27 T(\rho_J^\psi,\rho_J^\phi)\le T(P_\psi,P_\phi) :: @tracedistance27
+> \le\|\psi-\phi\|\le e :: @puredistance27 and @branchdata27
+> |S_I(\psi)-S_I(\phi)|=|S_J(\psi)-S_J(\phi)| :: @equal on each pure state
+> \le F_n(e) :: @matrixcontinuity27 with the envelope in @continuity27
+This bound is zero for a one-dimensional side. In larger dimensions its dependence on the original size avoids charging for unused output directions. Applying the whole construction requires a perfect local reading at all three sites. A pair may have a label of low entropy which its spectator cannot read.
+## 27.6 | The gap adds on identical uneven links
+Alice and Bob make two copies of a link with Schmidt probabilities $3/4,1/4$. Claire has a fixed pure state. If Alice reads both letters in the Schmidt basis, the ordered outcomes have the following probabilities. We use $0$ for the more likely symbol and $1$ for the rare one.
+=twocount27 P_{00}=(3/4)^2=9/16 :: independent copies
+> P_{01}=P_{10}=(3/4)(1/4)=3/16 :: one rare letter
+> P_{11}=(1/4)^2=1/16 :: two rare letters
+Suppose Alice instead tests only for exactly one rare letter. On success the two orders still have equal amplitudes. Use the orthogonal projection onto the span of her two possible words, leaving the order undisturbed. Denote the input on the two endpoints by $\ket v$ and the projection by $\Pi$.
+=countbell27 p_{\rm one}=3/16+3/16=3/8 :: add the two accepted probabilities in @twocount27
+> (\Pi\otimes I)\ket v=\sqrt{3/16}\big(\ket{01,01}+\ket{10,10}\big) :: keep the matching Schmidt words
+> \frac{(\Pi\otimes I)\ket v}{\sqrt{p_{\rm one}}}=\frac{\ket{01,01}+\ket{10,10}}{\sqrt2} :: normalize the selected vector
+Alice and Bob have obtained a Bell pair in the two word bases. Each of the other two counts selects a product. All selected states therefore pass the zero gap test on every pair. We shall compare their gaps with the gap of the state before selection.
+!INPUT|A2705|
+!LEDGER|R168|For A2702 and A2705 the $AB$ gap of $n$ unmodified copies equals $2n[H(w)-H_2(w)]>0$. The two endpoints can separate flat states by a label of entropy at most $(d-1)\log(n+1)$, where $d$ is the number of positive weights. The pure spectator cannot read this label.
+### Cost before selection
+For general $n$ write the one-link state in Schmidt bases with positive probabilities $w_i$. Number the symbols from one to $d$. A word $x$ gives the ordered results on the copies at a single site.
+=words27 [DEFINED] \ket\chi=\sum_{i=1}^d\sqrt{w_i}\ket{i,i},\qquad\ket v=\ket\chi^{\otimes n} :: single link and repeated link
+> [DEFINED] P_x=\prod_{j=1}^n w_{x_j},\qquad x=(x_1,\ldots,x_n) :: probability of a word
+> \ket v=\sum_x\sqrt{P_x}\ket{x,x} :: multiply the amplitudes
+> H(P)=nH(w) :: @add on Alice’s product marginal
+> \sum_xP_x^2=\sum_{x_1,\ldots,x_n}\prod_{j=1}^n w_{x_j}^2 :: square each word probability
+> =\left(\sum_i w_i^2\right)^n :: sum each index separately
+> H_2(P)=nH_2(w) :: negative logarithm
+An extra copy raises the minimum purification cost and the reflected entropy by fixed amounts. Since the link is uneven, twice the first increment exceeds the second.
+=rawcopies G_{AB}=2[H(P)-H_2(P)] :: @purelink27 on the full word state
+> =2n[H(w)-H_2(w)] :: @words27
+> >0 :: strict inequality in @collision27
+> G_{AC}=G_{BC}=0 :: @purelink27 with rank one and local densities, since Claire is independent
+> G_{AB}\simeq2\cdot0.184663\ \mathrm{nats} :: @unevenexample27 with the uneven link on $AB$ and $n=2$
+> \simeq0.369326\ \mathrm{nats} :: multiply
+Thus repeating even this simple source will eventually exceed any fixed gap bound. The order information that Alice left untouched in @countbell27 suggests a way to group many copies.
+### Which sites can read the count
+The Schmidt type $t=(t_1,\ldots,t_d)$ of a word is its list of symbol counts. Denote by $T_t$ the words of that type and by $M_t$ their number. Imagine first distinguishing all $n$ letters with tags. The $n!$ possible orders overcount each untagged word by the number of ways of permuting the tags within each symbol.
+=types27 M_t\prod_i t_i!=n! :: count the tagged orders
+> M_t=\frac{n!}{\prod_i t_i!} :: divide out the repetitions
+> P_x=\prod_i w_i^{t_i}\quad(x\in T_t) :: collect identical factors in @words27
+> p_t=\sum_{x\in T_t}P_x=M_t\prod_i w_i^{t_i} :: probability of the type
+> [DEFINED] \ket{\Phi_t}=M_t^{-1/2}\sum_{x\in T_t}\ket{x,x} :: normalized equal amplitudes
+> \sum_{x\in T_t}\sqrt{P_x}\ket{x,x}=\sqrt{p_t/M_t}\sum_{x\in T_t}\ket{x,x} :: constant probability on the type
+> =\sqrt{p_t}\ket{\Phi_t} :: use the normalized vector
+> \ket v=\sum_t\sqrt{p_t}\ket{\Phi_t} :: partition the words in @words27
+Here the subscript on $\Phi_t$ is the type. The rank of the flat link is $M_t$, possibly one. Distinct types use disjoint word sets on both sides. The type projection at either end keeps all the order amplitudes belonging to its outcome.
+=typelocal27 [DEFINED] \Pi_s=\sum_{x\in T_s}\ket x\bra x :: local projection
+> (\Pi_s\otimes I)\ket{\Phi_t}=(I\otimes\Pi_s)\ket{\Phi_t}=\delta_{st}\ket{\Phi_t} :: matching words from @types27
+> t_d=n-\sum_{i<d}t_i :: every word has length $n$
+> \#\{t\}\le(n+1)^{d-1} :: each of the first $d-1$ counts belongs to $\{0,\ldots,n\}$
+> H(p)\le\log\#\{t\} :: @radiationrange24 on the type distribution
+> \le(d-1)\log(n+1) :: substitute the count bound
+The record entropy thus grows at most logarithmically. Claire’s apparatus faces a different restriction. Let $E$ be any one of its outcome effects and write $\ket0_C$ for her fixed initial state. Even if Alice keeps only runs with a specified count, the outcome probability at Claire is independent of the count.
+=typeblind27 \rho_{C|t}=\Tr_{AB}\big(\ket{\Phi_t}\bra{\Phi_t}\otimes\ket0\bra0_C\big) :: selected state
+> =\ket0\bra0_C :: unit trace of the flat link
+> \Pr(E\mid t)=\Tr(E\rho_{C|t})=\langle0|E|0\rangle :: same number for all types
+At least two different constant words occur because the uneven list contains at least two positive weights. They give distinct counts. No outcome in @typeblind27 can have probability one for the first count and zero for the second. This prevents the direct use of @flatbranches on these states.
+## 27.7 | Approximation reduces the required gap to square-root growth
+The missing record in §27.6 rules out one particular choice of labels. Alice and Bob could try a different grouping or even change their preparation slightly. We will find the least order of growth of the gap bound that can work at fixed accuracy, with Claire free to read as many different labels as the proposal requires.
+First check the cost of simply supplying Claire with a record. After discarding her new orthogonal labels Alice and Bob can test the remaining state by projecting onto the original word vector $\ket v$. It would have passed with certainty. Write $\rho^{\rm rec}$ for the pair density after supplying the record.
+=typereader \rho^{\rm rec}=\sum_t p_t\ket{\Phi_t}\bra{\Phi_t} :: @types27 with an orthogonal label traced out as in @agreed27
+> \langle v|\rho^{\rm rec}|v\rangle=\sum_t p_t|\langle v|\Phi_t\rangle|^2 :: average the acceptance probabilities
+> =\sum_t p_t^2 :: orthonormal type vectors in @types27
+> =(9/16)^2+(6/16)^2+(1/16)^2 :: two copies by @twocount27 and @countbell27
+> =(81+36+1)/256=118/256 :: square and add
+Fewer than half the runs pass. Any isometry on Claire alone would leave this acceptance unchanged at one. The change in the pair state is an observable effect of supplying her with information.
+!LEDGER|R047|Assigning the type to the unchanged spectator contradicts @typeblind27. Even unlimited readable label entropy cannot give a fixed gap allowance for all copy numbers at the fixed error of A2705.
+Allow arbitrary pure branches with local readouts as in A2703. Each branch can have a mixed $AB$ state. Let $k$ bound all three pair gaps separately on every occupied branch. For an entropy allowance $h\ge0$, define the best bound by
+=budgetdef27 [DEFINED] \psi_n=\ket v\otimes\ket0_C :: @words27 with the spectator
+> [DEFINED] k_{\min}(n,e,h)=\inf\{k\ge0:\exists\,\phi\ \text{admissible at }k,h\text{ with }\|\psi_n-\phi\|\le e\} :: compare in common spaces after phase alignment
+!LEDGER|R046|Under A2702, A2703 and A2705, $k_{\min}(n,e,h)$ lies between positive multiples of $\sqrt n$ for all sufficiently large $n$. The constants and the threshold depend only on $w,e$. The bound holds even when $h$ varies with $n$.
+The upper bound keeps Claire’s state unchanged and removes words of very unusual probability. The lower bound comes from two different restrictions on the Schmidt probabilities of a purification. A small gap forces most of their negative logarithms into a narrow interval. A good overlap with the input requires a spread comparable to that of the input itself.
+### One branch suffices for the upper bound
+The negative logarithm of the probability of a sampled word is its surprisal in nats. Draw each letter with its Schmidt probabilities. Write $Y_j$ for the surprisal of letter $j$ and $Y$ for the reading of the whole word.
+=wordspread27 [DEFINED] Y_j=-\log w_{x_j},\qquad Y=-\log P_x :: @words27
+> Y=\sum_{j=1}^n Y_j :: logarithm of the product
+> \mathbb E Y_j=-\sum_i w_i\log w_i=H(w) :: letter law
+> \mathbb E Y=nH(w) :: sum the means
+> [DEFINED] \sigma^2=\operatorname{Var}(Y_1)>0 :: two distinct positive probabilities give two distinct readings
+> \operatorname{Var}(Y)=\sum_{j=1}^n\operatorname{Var}(Y_j) :: independence, as in @tailmass24
+> =n\sigma^2 :: identical distributions
+Retain the words within a prescribed distance $L$ of the mean, and let $b$ be the retained probability. The squared deviation bounds the probability of losing a word by the indicator argument in @tailmass24.
+=clip27 [DEFINED] L=2\sigma\sqrt n/e,\qquad B=\{x:|Y-nH(w)|\le L\} :: half width and retained set
+> [DEFINED] b=\sum_{x\in B}P_x :: retained mass
+> 1-b\le n\sigma^2/L^2 :: @wordspread27 and the squared deviation bound
+> =e^2/4 :: substitute $L$
+> b\ge1-e^2/4>0 :: $0<e<1$
+Keep the original phases and normalize the remaining amplitudes. The discarded probability gives the following bound on vector error.
+=cliperror27 [DEFINED] r_x=P_x/b\quad(x\in B),\qquad\ket{v_b}=\sum_{x\in B}\sqrt{r_x}\ket{x,x} :: normalize
+> \langle v|v_b\rangle=\sum_{x\in B}P_x/\sqrt b :: matching letters
+> =\sqrt b :: definition of $b$
+> \|v-v_b\|^2=2-2\sqrt b :: expand the squared norm
+> \le2(1-b) :: $\sqrt b\ge b$
+> \le e^2/2<e^2 :: @clip27
+The gap of this link compares two entropies. We can bound them by opposite ends of the retained range of surprisal. Normalization adds the same constant to each reading.
+=cliprange27 -\log r_x=Y+\log b :: @cliperror27
+> nH(w)-L+\log b\le-\log r_x\le nH(w)+L+\log b :: @clip27
+> H(r)\le nH(w)+L+\log b :: average the upper bound
+> \sum_{x\in B}r_x^2\le(\max_{x\in B}r_x)\sum_{x\in B}r_x :: bound one factor
+> =\max_{x\in B}r_x :: normalization
+> H_2(r)\ge-\log\max_{x\in B}r_x :: negative logarithm reverses the inequality
+> \ge nH(w)-L+\log b :: lower endpoint of the range
+Claire stays in her initial state. There is just one branch, so all sites can return the single possible label at zero entropy cost. The two gaps involving Claire vanish as in @rawcopies.
+=clipcost27 k_{\min}(n,e,h)\le 2[H(r)-H_2(r)] :: @purelink27 and the admissible error @cliperror27
+> \le2[(nH(w)+L+\log b)-(nH(w)-L+\log b)] :: @cliprange27
+> =4L :: cancel the common shift and mean
+> =8\sigma\sqrt n/e :: @clip27
+In the binary example the two possible readings differ by $\log3$. Centering gives one negative deviation and a positive deviation three times as large. These determine the scale of clipping.
+=clipsize27 Y_1-H(w)=\begin{cases}-(\log3)/4&w_{x_1}=3/4\\3(\log3)/4&w_{x_1}=1/4\end{cases} :: subtract the mean in @unevenexample27
+> \sigma^2=\tfrac34(\log3)^2/16+\tfrac14\,9(\log3)^2/16 :: average squared deviations
+> =3(\log3)^2/16 :: collect
+> 8\sigma/e=2\sqrt3\log3/0.8\quad(e=0.8) :: positive square root
+> \simeq4.757131\ \mathrm{nats} :: evaluate
+For this example the upper bound on the gap grows like the square root of the number of copies, even though leaving all amplitudes unchanged gave linear growth. A more general approximation could also alter the Schmidt bases or mix states within each label. We next allow both changes.
+### A successful approximation must have a successful branch
+Test an arbitrary proposal $\ket\phi=\sum_j\sqrt{p_j}\ket{\phi_j}$ in @budgetdef27 with the projector onto $\ket v$ on $AB$. Here and below the vectors $\ket v$ and $\ket0_C$ include any initial local embeddings. Use @branchproject27 at Claire alone, keeping the readout coherent. Her orthogonal labels remove the cross terms in the test. Write $\rho_j$ for the pair marginal of $\phi_j$.
+=goodbranch27 [DEFINED] a=1-e^2/2>0 :: A2705
+> 2-2\operatorname{Re}\langle\psi_n|\phi\rangle=\|\psi_n-\phi\|^2\le e^2 :: unit vectors
+> |\langle\psi_n|\phi\rangle|\ge a :: rearrange and bound the real part
+> \sum_j p_j\langle v|\rho_j|v\rangle=\langle\phi|(\ket v\bra v\otimes I_C)|\phi\rangle :: orthogonal records on $C$
+> \ge|\langle\psi_n|\phi\rangle|^2 :: restricting $C$ further to $\ket0_C$ can only lower acceptance
+> \ge a^2 :: square the overlap bound
+> \max_j\langle v|\rho_j|v\rangle\ge a^2 :: maximum dominates the average
+Choose a branch achieving the maximum. Take a minimizing purification $\ket u$ of $\rho_j$ on $AA'BB'$, whose existence follows from @mapdimensions27 and the compactness argument at @purifierlimit27. Projecting this vector onto $\ket v$ on the physical registers leaves a possible entangled state on the auxiliary ones.
+=auxiliary27 [DEFINED] z=(\bra v\otimes I_{A'B'})\ket u :: leave both purifying registers
+> \|z\|^2=\langle u|(\ket v\bra v\otimes I_{A'B'})|u\rangle :: take the squared norm
+> =\langle v|\rho_j|v\rangle :: partial trace
+> \ge a^2 :: @goodbranch27
+> [DEFINED] \ket\omega=z/\|z\| :: nonzero vector
+> \langle v\otimes\omega|u\rangle=\langle\omega|z\rangle :: contract on $AB$ first
+> =\|z\|\ge a :: normalization
+The high overlap now concerns two pure vectors on the same cut. In one of them the branch gap constrains the spectrum. In the other the original copy distribution is a factor, however entangled the remaining vector $\omega$ may be.
+### A small gap confines the optimizer’s readings
+Write $q_i$ for the positive Schmidt probabilities of $u$ across $AA':BB'$. Sample $i$ according to $q$. Center its surprisal at the collision entropy $s$. The branch gap bounds the mean of the resulting signed variable $Z$. Its negative tail can be controlled separately by an exact exponential moment.
+=surprisalmoment27 [DEFINED] s=H_2(q),\qquad Z=-\log q_i-s :: collision centering
+> \mathbb E_q Z=H(q)-s :: mean surprisal
+> \le G_{AB}(\phi_j)/2 :: @nonnegative27 on the minimizing purification
+> \le k/2 :: branch bound
+> \mathbb E_q\exp(-Z)=\sum_i q_i\exp(\log q_i+s) :: average
+> =\exp(s)\sum_i q_i^2 :: separate the exponential
+> =1 :: definition of $s$
+In particular, a long negative tail cannot cancel a large positive part. Use $1+y\le\exp(y)$, which follows by inserting $\exp(y)$ into @logineq.
+=surprisalparts27 (-Z)_+\le\exp(-Z) :: positive exponential and the tangent bound
+> \mathbb E_q(-Z)_+\le1 :: @surprisalmoment27
+> \mathbb E_q Z_+=\mathbb E_q Z+\mathbb E_q(-Z)_+ :: split the signed variable
+> \le k/2+1 :: apply the two mean bounds
+For a positive half width $t$ use the positive part to control the upper tail and the exponential for the lower tail.
+=surprisaltail27 t\mathbf1_{Z>t}\le Z_+ :: compare on and off the event
+> \Pr_q(Z>t)\le(1+k/2)/t :: average using @surprisalparts27 and divide by $t$
+> \exp(t)\mathbf1_{Z<-t}\le\exp(-Z) :: monotonicity
+> \Pr_q(Z<-t)\le\exp(-t) :: average using @surprisalmoment27 and divide
+> \Pr_q(|Z|>t)\le(1+k/2)/t+\exp(-t) :: add disjoint tails
+The tails are small whenever the width is large compared to $k$ and to one nat. We now show that a short interval of this kind cannot carry much of the probability in $v\otimes\omega$.
+### How many words fit into one nat
+The spread in @wordspread27 alone would allow a large variance caused by a few rare outcomes. We require a stronger estimate, uniform in the location of an interval. We will obtain it by looking at only two letters at a time.
+Choose two symbols $\alpha,\beta$ for which the probabilities are unequal. Let $m$ count positions containing one of them. Set $\gamma=w_\alpha+w_\beta$, $u_0=w_\alpha/\gamma$ and $\Delta=|\log(w_\alpha/w_\beta)|>0$. At each position the indicator of the chosen pair has mean $\gamma$. The indicators are independent.
+=paircount27 [DEFINED] I_j=\mathbf1_{x_j\in\{\alpha,\beta\}},\qquad m=\sum_{j=1}^n I_j :: record positions of the pair
+> \mathbb E m=n\gamma :: sum of indicator means
+> \operatorname{Var}(I_j)=\gamma-\gamma^2 :: $I_j^2=I_j$
+> \operatorname{Var}(m)=n\gamma(1-\gamma) :: add independent variances
+> \Pr(m<n\gamma/2)\le\frac{n\gamma(1-\gamma)}{(n\gamma/2)^2} :: squared deviation argument of @tailmass24
+> =\frac{4(1-\gamma)}{n\gamma} :: simplify
+Condition on these positions and the letters outside them. Call this information $\mathcal D$, and denote the product of the specified outside probabilities by $p_{\rm out}$, taking the empty product to be one. Fix one assignment of the chosen letters, with $j$ occurrences of $\alpha$ in the $m$ positions.
+=givenpositions27 \Pr(\mathcal D)=p_{\rm out}\gamma^m :: each chosen position has either letter
+> \Pr(\text{assignment}\mid\mathcal D)=\frac{p_{\rm out} w_\alpha^j w_\beta^{m-j}}{p_{\rm out}\gamma^m} :: independent positions before conditioning
+> =(w_\alpha/\gamma)^j(w_\beta/\gamma)^{m-j} :: cancel and divide by one factor of $\gamma$ per position
+> =u_0^j(1-u_0)^{m-j} :: the two conditional probabilities
+The remaining positions therefore have independent letters with chance $u_0$ of $\alpha$. In the next displays probabilities are conditional. Let $J$ count occurrences of $\alpha$, and let $y_0$ be the surprisal from outside the chosen positions.
+=pairspacing27 \Pr(J=j)=\binom mj u_0^j(1-u_0)^{m-j} :: choose the $j$ positions occupied by $\alpha$
+> Y=y_0-J\log w_\alpha-(m-J)\log w_\beta :: @wordspread27
+> =y_0-m\log w_\beta-J\log(w_\alpha/w_\beta) :: collect
+> |Y(j)-Y(j')|=|j-j'|\Delta :: subtract the values at two counts
+> \#\{j:Y(j)\in[z,z+1]\}\le1+\lfloor1/\Delta\rfloor :: extreme counts differ by at most $1/\Delta$
+For the binary link of @twocount27 the two symbols exhaust the list. Then $m=n$, and $\Delta=\log3>1$ allows at most one count per unit interval. Many words can give this count. We need a bound on its full probability, including the multiplicity.
+### An upper bound on any binomial point probability
+Use the fact that an oscillating exponential averaged over a whole number of periods vanishes. Multiplication by a compensating phase before averaging selects one count. For an integer $r$ the averaging identity follows from the gate integral in Chapter 9C.
+=frequency27 \frac1{2\pi}\int_{-\pi}^{\pi}\exp(\mathrm i r y)\,dy=\int_{-1/2}^{1/2}\exp(2\pi\mathrm i r x)\,dx :: $y=2\pi x$
+> =\mathbf1_{r=0} :: @ninecsine at frequency $-r$
+> (1-u_0+u_0\exp(\mathrm i y))^m=\sum_{l=0}^m\Pr(J=l)\exp(\mathrm i l y) :: binomial theorem and @pairspacing27
+> \frac1{2\pi}\int_{-\pi}^{\pi}(1-u_0+u_0\exp(\mathrm i y))^m\exp(-\mathrm i j y)\,dy=\sum_{l=0}^m\Pr(J=l)\mathbf1_{l=j} :: average frequency $l-j$
+> =\Pr(J=j) :: only one surviving term
+For $m>0$ estimate the integral by its absolute integrand. The magnitude of the single-position factor drops away from zero frequency. The sine on $[0,\pi/2]$ lies above the straight line joining its endpoints by concavity, since its second derivative there is nonpositive.
+=decaycount27 \sin(|y|/2)\ge |y|/\pi\quad(|y|\le\pi) :: endpoint line
+> |1-u_0+u_0\exp(\mathrm i y)|^2=(1-u_0)^2+u_0^2+2u_0(1-u_0)\cos y :: multiply by the conjugate
+> =1-2u_0(1-u_0)(1-\cos y) :: collect
+> =1-4u_0(1-u_0)\sin^2(y/2) :: half angle
+> \le1-4u_0(1-u_0)y^2/\pi^2 :: sine bound
+> \le\exp[-4u_0(1-u_0)y^2/\pi^2] :: exponential tangent as in @surprisalparts27
+> |1-u_0+u_0\exp(\mathrm i y)|^m\le\exp[-2m u_0(1-u_0)y^2/\pi^2] :: raise both sides to $m/2$
+The narrowing of the resulting Gaussian gives the square root in the estimate. Its coefficient is positive since both selected weights are positive.
+=binpoint27 [DEFINED] A=2m u_0(1-u_0)/\pi^2 :: exponent coefficient
+> \Pr(J=j)\le\frac1{2\pi}\int_{-\pi}^{\pi}\exp(-A y^2)\,dy :: triangle inequality in @frequency27 and @decaycount27
+> \le\frac1{2\pi}\int_{\mathbb R}\exp(-A y^2)\,dy :: enlarge the region
+> =\frac1{2\pi}\sqrt{\pi/A} :: @gaussian without a linear term
+> =\frac{\sqrt\pi}{2\sqrt{2m u_0(1-u_0)}} :: insert $A$
+When $m$ is at least half its mean, sum this bound over the counts permitted in one nat by @pairspacing27. Otherwise allow the interval to have conditional probability one. Averaging over the conditioning data gives an unconditional bound.
+=wordmass27 [DEFINED] D_w=1+\lfloor1/\Delta\rfloor :: maximum number of relevant counts
+> \Pr(Y\in[z,z+1])\le\Pr(m<n\gamma/2)+\frac{D_w\sqrt\pi}{2\sqrt{n\gamma u_0(1-u_0)}} :: @binpoint27 with $2m\ge n\gamma$
+> \le\frac{4(1-\gamma)}{n\gamma}+\frac{D_w\sqrt\pi}{2\sqrt{n\gamma u_0(1-u_0)}} :: @paircount27
+> [DEFINED] C_w=\frac{4(1-\gamma)}{\gamma}+\frac{D_w\sqrt\pi}{2\sqrt{\gamma u_0(1-u_0)}} :: fixed choice of letters for $w$
+> \Pr(Y\in[z,z+1])\le C_w/\sqrt n :: $1/n\le1/\sqrt n$
+Use $\lambda_l$ for the positive Schmidt probabilities of the auxiliary vector $\omega$. Let $P$ be the full list of probabilities for $v\otimes\omega$, with the word weights still denoted by $P_x$. In the product law, conditioning on the auxiliary outcome shifts the whole interval by a constant. Its location did not enter @wordmass27.
+=unitmass27 P_{x,l}=P_x\lambda_l :: @eigprod on the left marginal
+> -\log P_{x,l}=Y-\log\lambda_l :: split the product
+> \Pr_P(-\log P_{x,l}\in[z,z+1])=\sum_l\lambda_l\Pr(Y\in[z+\log\lambda_l,z+1+\log\lambda_l]) :: condition on the last index
+> \le\sum_l\lambda_l C_w/\sqrt n :: @wordmass27 for each shifted interval
+> =C_w/\sqrt n :: total auxiliary probability one
+This estimate is independent of the auxiliary dimensions. We have two bounds on distributions, @surprisaltail27 and @unitmass27, but their index sets belong to different Schmidt bases. The next calculation makes it possible to compare them.
+### Comparing two different Schmidt bases
+Arrange the lists $P_i$ and $q_j$ separately in decreasing order and pad the shorter one with zeros. Write $N$ for their common length. Complete the shorter Schmidt lists by orthonormal vectors on each side as necessary. Use left and right Schmidt vectors $a_i,b_i$ for the first state and $c_j,d_j$ for the second, across the same enlarged laboratories.
+=overlapmatrix27 [DEFINED] L_{ij}=\langle a_i,c_j\rangle,\qquad R_{ij}=\langle b_i,d_j\rangle :: left and right changes of basis
+> [DEFINED] D_{ij}=|L_{ij}R_{ij}| :: magnitudes of the product overlaps
+> \langle v\otimes\omega|u\rangle=\sum_{i,j}\sqrt{P_i}L_{ij}R_{ij}\sqrt{q_j} :: Schmidt expansions
+> |\langle v\otimes\omega|u\rangle|\le\sum_{i,j}\sqrt{P_i}D_{ij}\sqrt{q_j} :: triangle inequality
+Squared basis overlaps sum to one along any full row or column as in @hermitianbasis27. Keeping only part of a basis can only decrease those sums. Consequently the total contribution of $D$ in a rectangle is limited by both of its dimensions.
+=rectangles27 \sum_j D_{ij}\le\sqrt{\sum_j|L_{ij}|^2}\sqrt{\sum_j|R_{ij}|^2}\le1 :: Cauchy–Schwarz on one row
+> \sum_i D_{ij}\le\sqrt{\sum_i|L_{ij}|^2}\sqrt{\sum_i|R_{ij}|^2}\le1 :: Cauchy–Schwarz on one column
+> \sum_{i\le b,j\le c}D_{ij}\le\min(b,c) :: sum the row or the column bounds
+> \min(b,c)=\sum_{i=1}^N\mathbf1_{i\le b}\mathbf1_{i\le c} :: count indices common to the two initial segments
+The last sum is exactly the rectangle sum for the identity matrix. Both lists of amplitudes can be built from initial segments with nonnegative coefficients, so this one comparison works at every level simultaneously. Set $P_{N+1}=q_{N+1}=0$.
+=prefixes27 [DEFINED] f_b=\sqrt{P_b}-\sqrt{P_{b+1}}\ge0,\qquad g_c=\sqrt{q_c}-\sqrt{q_{c+1}}\ge0 :: decreasing lists
+> \sum_{b=1}^N f_b\mathbf1_{i\le b}=\sum_{b=i}^N(\sqrt{P_b}-\sqrt{P_{b+1}}) :: restrict to segments containing $i$
+> =\sqrt{P_i} :: telescope
+> \sum_{c=1}^N g_c\mathbf1_{i\le c}=\sqrt{q_i} :: the same identity for the other list
+Substitute both expansions in the overlap bound and use the rectangle comparison before adding the segments back.
+=sorted27 |\langle v\otimes\omega|u\rangle|\le\sum_{b,c}f_b g_c\sum_{i\le b,j\le c}D_{ij} :: @overlapmatrix27 and @prefixes27
+> \le\sum_{b,c}f_b g_c\sum_i\mathbf1_{i\le b}\mathbf1_{i\le c} :: @rectangles27 with nonnegative weights
+> =\sum_i\left(\sum_{b\ge i}f_b\right)\left(\sum_{c\ge i}g_c\right) :: interchange finite sums
+> =\sum_i\sqrt{P_i q_i} :: @prefixes27
+A choice of different bases can therefore never increase the overlap above the value for aligned Schmidt vectors. Only the two lists of probabilities remain in the upper bound.
+### The overlap requires a wide interval
+Fix $t>0$. Omit indices on which either probability vanishes, since they add nothing to the overlap. Write $Z_i=-\log q_i-s$ as in @surprisalmoment27, and put $Y_i'=-\log P_i-s$. Split the remaining indices into three disjoint sets.
+=splitoverlap27 [DEFINED] A_1=\{i:|Z_i|>t\} :: optimizer outside its interval
+> [DEFINED] A_2=\{i:|Z_i|\le t,\ |Y_i'|\le2t\} :: input inside the wider interval
+> [DEFINED] A_3=\{i:|Z_i|\le t,\ |Y_i'|>2t\} :: separated readings
+> [DEFINED] B_j=\sum_{i\in A_j}\sqrt{P_iq_i} :: contribution of set $j$
+> B_j\le\sqrt{\sum_{i\in A_j}P_i}\sqrt{\sum_{i\in A_j}q_i} :: Cauchy–Schwarz
+For the first set use the small tail probability of $q$. For the second, cover the interval for the input readings by unit intervals and use @unitmass27. These bounds apply also when one of the sets is empty.
+=twomasses27 B_1\le\sqrt{\sum_{i\in A_1}q_i} :: @splitoverlap27 with $P$ mass at most one
+> \le\sqrt{(1+k/2)/t+\exp(-t)} :: @surprisaltail27
+> B_2^2\le\sum_{i\in A_2}P_i :: @splitoverlap27 with $q$ mass at most one
+> \le\Pr_P(-\log P_i\in[s-2t,s+2t]) :: definition of $A_2$
+> \le\lceil4t\rceil C_w/\sqrt n :: cover the length $4t$ and use @unitmass27
+> \le(4t+2)C_w/\sqrt n :: round up by less than two
+On the third set the probabilities have very different magnitudes. In their geometric mean the smaller probability therefore suppresses the contribution from the larger one.
+=separated27 \log\frac{\max(P_i,q_i)}{\min(P_i,q_i)}=|Y_i'-Z_i| :: log of the ratio
+> \ge |Y_i'|-|Z_i|>t :: reverse triangle inequality on $A_3$
+> \min(P_i,q_i)\le\exp(-t)\max(P_i,q_i) :: exponentiate and rearrange
+> \sqrt{P_iq_i}\le\exp(-t/2)\max(P_i,q_i) :: multiply by the maximum and take square roots
+> B_3\le\exp(-t/2)\sum_{i\in A_3}(P_i+q_i) :: bound the maximum by the sum
+> \le2\exp(-t/2) :: both lists have mass one
+The sum of these three estimates must still allow the overlap guaranteed by the successful branch.
+=overlapcost27 a\le|\langle v\otimes\omega|u\rangle| :: @auxiliary27
+> \le B_1+B_2+B_3 :: @sorted27 and @splitoverlap27
+> \le\sqrt{(1+k/2)/t+\exp(-t)}+\sqrt{(4t+2)C_w/\sqrt n}+2\exp(-t/2) :: @twomasses27 and @separated27
+Choose the half width proportional to $\sqrt n$, with a coefficient small enough to leave at least half the required overlap to the first term. The coefficient depends on the original probabilities and the tolerance alone.
+=width27 [DEFINED] t=\frac{a^2\sqrt n}{64C_w} :: positive, tending to infinity
+> (4t+2)C_w/\sqrt n=a^2/16+2C_w/\sqrt n :: substitute
+> \sqrt{(4t+2)C_w/\sqrt n}+2\exp(-t/2)\longrightarrow a/4 :: positive square root and exponential decay
+> \sqrt{(4t+2)C_w/\sqrt n}+2\exp(-t/2)\le a/2 :: all sufficiently large $n$
+> \exp(-t)\le a^2/8 :: increase the threshold if necessary
+The surviving term bounds $k$ from below. In particular its order cannot be improved by increasing the number of readable labels.
+=unevenbudget a/2\le\sqrt{(1+k/2)/t+\exp(-t)} :: subtract the last two terms using @width27 in @overlapcost27
+> a^2/4\le(1+k/2)/t+\exp(-t) :: square
+> (1+k/2)/t\ge a^2/8 :: subtract the exponential by @width27
+> k\ge a^2 t/4-2 :: multiply by $2t$ and subtract two
+> =\frac{a^4}{256 C_w}\sqrt n-2 :: substitute the half width
+> \frac{a^4}{256 C_w}\sqrt n-2\le k_{\min}(n,e,h)\le8\sigma\sqrt n/e :: take the infimum and apply @clipcost27
+> k_{\min}(n,e,h)=\Theta_{w,e}(\sqrt n) :: the positive leading term eventually dominates the constant subtraction
+The lower bound used only Claire’s reading and the $AB$ gap on the selected branch. The example began with one pure link, so the difficulty does not arise from arranging many links in a complicated network. The pair test detects the spread of the link’s Schmidt probabilities, even when the arrangement of the links is already known.
+## exercises | Exercises
+### 1. Trace on the second channel
+In @tracesubsidy replace $\exp(-125)$ by $\exp(-b)$, keeping $b\le500$. For what range of $b$ does the second diagonal entry alone force error greater than $1/2$ when $k=0$ and $e=1/2$? Check that the residual stays nonpositive.
+### 2. A sharp record
+Give three record blocks flat $AB$ links of ranks one, two and three. Choose positive label probabilities so the gap of the full pair equals the entropy of the label. Calculate the reflected entropy.
+### 3. Sensing one untested link
+Give a triangle independent links of weights $(1/2,1/2)$ on $AB$, $(3/4,1/4)$ on $AC$ and $(1)$ on $BC$. Compute the single-party entropies and all three gaps. Which single-party measurement would expose the untested spectrum if $AB$ alone had been examined?
+### 4. Adding a spectator record
+Take three copies of the $AC$ link alone from Exercise 3, with Bob initially in a fixed pure state. Give Bob an orthogonal record of the number of rare outcomes. Calculate the acceptance probability of the original $AC$ projector. Could an isometry on Bob alone have attached that record?
+### 5. Clipping a band
+For $w=(3/4,1/4)$, $n=4$ and $e=0.9$ find the types retained by @clip27. Determine the exact squared error and the gap of the retained state.
+## solutions | Worked solutions
+<details><summary>1. Trace on the second channel</summary>
+The scale is unchanged at the prescribed $k,e$. The bound from @missing27 uses only the second row. Replace the exponent by the new value, then solve for the point at which the lower bound on the error exceeds the tolerance.
+=traceanswer27 E(X)=(b-500)/2-\log2 :: @tracesubsidy with the changed exponent
+> \le-\log2<0 :: $b\le500$
+> \ell=128\log2 :: same scale as @tracesubsidy
+> |1/\sqrt2-U_{22}|\ge1/\sqrt2-\exp((\ell-b)/2) :: @missing27 with the new second weight
+> 1/\sqrt2-\exp((\ell-b)/2)>1/2\quad\Longleftrightarrow\quad \exp((\ell-b)/2)<1/\sqrt2-1/2 :: rearrange
+> \Longleftrightarrow\quad(\ell-b)/2<\log(1/\sqrt2-1/2) :: both sides positive before taking logarithms
+> \Longleftrightarrow\quad b>128\log2-2\log(1/\sqrt2-1/2) :: solve for $b$ and insert $\ell$
+> 128\log2-2\log(1/\sqrt2-1/2)\simeq91.871881 :: evaluate
+Thus the second entry by itself suffices above this threshold through $500$. At and below the threshold the second entry can have error exactly one half. Give it the smallest positive amplitude attaining that error, and use the large first reference to normalize.
+=tracethreshold27 [DEFINED] z=1/\sqrt2-1/2,\qquad U=\operatorname{diag}(\sqrt{1-z^2},z),\qquad V=0 :: unit second norm
+> z^2\le L\exp(-b) :: at or below the threshold in @traceanswer27
+> 1-z^2\le1<L\exp(500) :: $L>1$
+> UU^*\le LP :: both diagonal bounds
+> |1/\sqrt2-U_{22}|=1/2 :: subtract
+The full error can still include the first entry.
+</details>
+<details><summary>2. A sharp record</summary>
+By @purelink27 and @ghzuniform27 each conditional gap vanishes. Equality in @perfect27 then reduces to equality in its logarithm estimate. The argument of the logarithm must have the same value $z$ in all occupied blocks. Number the blocks by their ranks $i=1,2,3$.
+=recordanswer27 R_i=2\log i :: @purelink27 and @ghzuniform27
+> p_i\exp(-R_i)=p_i/i^2=z :: equality in @perfect27
+> p_i=i^2z :: multiply
+> 1=(1+4+9)z :: sum the three probabilities
+> z=1/14 :: divide
+> (p_1,p_2,p_3)=(1,4,9)/14 :: substitute
+> \exp(-R)=\sum_i p_i[p_i\exp(-R_i)] :: @labelpurity27
+> =z :: constant bracket and total probability one
+> R=\log14 :: negative logarithm
+The more highly entangled branch has smaller reflected purity. It receives greater probability in the distribution giving equality.
+</details>
+<details><summary>3. Sensing one untested link</summary>
+Write $h=h_2(1/4)$. Each laboratory has independent ends of its incident links, so their entropies add. For the gaps we can use the tested-link calculation even for the uneven edge.
+=senseanswer27 S_A=\log2+h :: @add on the two nontrivial ends
+> S_B=\log2+0=\log2 :: the $BC$ end is pure
+> S_C=h+0=h :: the other $BC$ end is also pure
+> G_{AB}=G_{BC}=0 :: @purelink27 and @ghzuniform27 for ranks two and one
+> G_{AC}=2[h-\log(8/5)] :: @unevenexample27
+> \simeq0.184663\ \mathrm{nats} :: same uneven probabilities
+Claire’s measurement in the Schmidt basis of the $AC$ link reads its two probabilities directly. The second link at her site contributes only a fixed pure factor.
+</details>
+<details><summary>4. Adding a spectator record</summary>
+Let $j$ count the rare letters. Their locations can be chosen in $\binom3j$ ways. Bob’s new record removes interference between counts when we test the other two sites.
+=countanswer27 p_j=\binom3j(3/4)^{3-j}(1/4)^j :: @types27 with three copies
+> =\binom3j 3^{3-j}/64 :: combine denominators
+> (p_0,p_1,p_2,p_3)=(27,27,9,1)/64 :: multiplicities $1,3,3,1$
+> \Pr(\text{accept})=\sum_j p_j^2 :: @typereader with $B$ as spectator
+> =(729+729+81+1)/4096 :: square the four weights
+> =385/1024 :: add and reduce
+An isometry at Bob’s site preserves the entire $AC$ density. It would leave acceptance one. Hence no such isometry can supply the record.
+</details>
+<details><summary>5. Clipping a band</summary>
+For a word with $j$ rare outcomes use the individual centered readings in @clipsize27. The half width is just short of two spacings between successive counts.
+=bandwidth27 Y-4H(w)=(4-j)(-\log3/4)+j(3\log3/4) :: sum the four centered values by @wordspread27
+> =(j-1)\log3 :: collect
+> L/\log3=\frac{2\sqrt4}{0.9}\frac{\sqrt3}4 :: @clip27 with the spread from @clipsize27
+> =\sqrt3/0.9\simeq1.924501 :: simplify
+> |j-1|\le\sqrt3/0.9\quad\Longleftrightarrow\quad j\in\{0,1,2\} :: integer counts from zero through four
+We must distinguish the total probability of a count from the probability of a single word within it. The first gives the retained mass, and the second is an eigenvalue after normalization.
+=bandanswer27 (M_0,M_1,M_2)=(1,4,6) :: @types27 for counts zero through two
+> P_x=3^{4-j}/256 :: @words27 for this binary law
+> b=(81+4\cdot27+6\cdot9)/256 :: sum the retained probabilities
+> =243/256 :: add
+> \|v-v_b\|^2=2-2\sqrt{243/256} :: @cliperror27
+> \simeq0.051443 :: evaluate
+> (r_0,r_1,r_2)=(81,27,9)/243 :: divide each individual word weight by $b$
+> =(1/3,1/9,1/27) :: reduce
+Here $r_j$ denotes the probability of any one word in the indicated count after normalization. Use the multiplicities again for each entropy.
+=bandgap27 H(r)=\left(\tfrac13+\tfrac{4\cdot2}9+\tfrac{6\cdot3}{27}\right)\log3 :: sum the individual log costs
+> =\tfrac{17}9\log3 :: add the coefficients
+> \exp[-H_2(r)]=1/9+4/81+6/729 :: sum of squared word probabilities
+> =41/243 :: common denominator and reduction
+> G_{AB}=2[\tfrac{17}9\log3+\log(41/243)] :: @purelink27
+> \simeq0.591334\ \mathrm{nats} :: natural logarithms
+The two other gaps remain zero by @rawcopies because Claire is still independent.
+</details>

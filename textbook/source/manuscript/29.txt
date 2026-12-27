@@ -1,0 +1,1355 @@
+# Reconstructing trees and testing rings
+Four laboratories receive repeated preparations of a pure state. In one example the source uses the two random tensors of §28.3 and sends Alice’s two outputs to different laboratories. How much can they infer about the links inside the source? The cut formula assigns a number $C(D)$ to a set $D$ of laboratories, the least sum of log link dimensions needed to separate it from the others. The measured quantity here is the cut deficit $C(D)-S(D)$ in nats. For four qubits it can be a whole bit even when the formula gets every single link right.
+If the laboratories know the amplitudes up to an overall phase, they can construct the smallest bonds on any prescribed tree. If they know only entropies and purification costs, they can still locate a hidden edge for the random source in §§29.2–3. The ring in §§29.4–5 gives the opposite warning. All its prescribed cuts agree exactly with the entropies, yet the largest allowed rank misses too much probability to reproduce the vector. Sections 29.6–8 ask how much of that distinction remains for two random sources when the laboratories can also measure parts of each site.
+## 29.1 | The smallest bonds on a prescribed tree
+Given a vector and a tree, can we choose every link as small as the vector permits? The following example distinguishes this question from asking whether every entropy equals its cut cost.
+!INPUT|A2901|
+### A repeated bit can overfill a cut estimate
+Take the coherent four-qubit state of @ghz in the order $1,2,3,4$. Use a tree whose first internal vertex meets sites 1 and 2, whose second meets 3 and 4, with one bond joining the two vertices. A bond is an index summed over in contracting the tensors at its ends. Use values zero and one on every edge. At each vertex set the coefficient to zero unless its three incident indices agree. For matching indices put $1/\sqrt2$ at the first vertex and one at the second. Each leaf outputs its incident bit.
+=treesame \langle i_1i_2i_3i_4|\psi\rangle=2^{-1/2}\sum_{j=0}^1\delta_{i_1j}\delta_{i_2j}\delta_{i_3j}\delta_{i_4j} :: sum over the middle bond
+> \ket\psi=(\ket{0000}+\ket{1111})/\sqrt2 :: both allowed words
+> \rho_D=\tfrac12(\ket{0_D}\bra{0_D}+\ket{1_D}\bra{1_D}) :: @twoschmidttrace for any nonempty proper $D$, orthogonal discarded words
+> S(D)=\log2\simeq0.693147 :: two equal probabilities, @twoghzent
+Here $0_D$ and $1_D$ are the all-zero and all-one strings on $D$. Each single edge splits the leaves into two nonempty sets. The entropy for its split equals the logarithm of the edge dimension. The set $13$ is different. Removing just one edge can isolate one laboratory or the pair $12$, up to complements. No one edge separates $13$ from $24$. Cutting the two edges ending at 1 and 3 does so.
+=treedeficit C(13)=\log2+\log2 :: two edges necessary and sufficient
+> =2\log2\simeq1.386294 :: sum in nats
+> C(13)-S(13)=\log2 :: @treesame
+The two cut edges carry the same bit. Counting their capacities separately has counted the bit twice. Another limitation of the entropy data is that every proper reduction in @treesame survives unchanged if we multiply the second amplitude by an arbitrary phase. Tracing even one bit removes the cross terms.
+### Photon polarization reveals the coherence
+A measurement on all four laboratories can see that coherence. Pan and colleagues selected fourfold coincidences, with one photon in each of four outputs. [^1] Their ideal superposition has two polarization strings, $HVVH$ and $VHHV$. Name $H$ zero and $V$ one, reversing these names at the two middle outputs. This gives @treesame. Interchanging the two names leaves the plus vector fixed and changes the sign of the minus vector, so the following measurement probabilities also apply in the original labeling.
+=treepatterns [DEFINED] \ket\pm=(\ket0\pm\ket1)/\sqrt2 :: the two diagonal polarizations
+> \langle w|0000\rangle=(1/\sqrt2)^4=1/4 :: any pattern $w$ of four signs
+> \langle w|1111\rangle=(-1)^j/4 :: $j$ minus signs in $w$
+> \langle w|\psi\rangle=\frac{1+(-1)^j}{4\sqrt2} :: add amplitudes in @treesame
+> P_{++++}=4/32=1/8 :: square with $j=0$
+> P_{+++-}=0 :: cancellation at $j=1$
+For a classical fair mixture the two strings contribute probabilities without interference. The contrast between these settings then disappears. At zero delay the two middle photons in the experiment arrived together at a polarizing beam splitter. The comparison uses the reported visibility at that setting.
+=treevisibility P_{\rm mix}(w)=\tfrac12(1/4)^2+\tfrac12(1/4)^2=1/16 :: @treepatterns, either setting
+> [DEFINED] V_{\rm ideal}=\frac{P_{++++}-P_{+++-}}{P_{++++}+P_{+++-}} :: normalized contrast
+> =\frac{1/8-0}{1/8+0}=1 :: coherent target
+> [CITED] V_{\rm obs}=0.79\pm0.06 :: fourfold data, Fig. 4 and accompanying text [^1]
+> (1-0.79)/0.06=3.5 :: difference in units of the quoted uncertainty
+This last ratio describes the size of the discrepancy without a probability model for the errors. Suppression of the odd pattern tests coherence. To reconstruct amplitudes up to a phase, the laboratories could use enough settings to determine the full rank-one density.
+### Turning the vector into tensors
+Suppose those amplitudes are known. Let $r_e$ be the Schmidt rank of the vector on the split obtained by removing an edge $e$ of a given tree. The task is to attain all these dimensions in one representation.
+!LEDGER|R172|For A2901 the minimum bond dimensions on a prescribed tree are the edge Schmidt ranks, attainable together. The entropy of one edge split equals the log rank exactly when the occupied Schmidt probabilities are equal.
+In any tensor representation, leave open the indices cut by a separation. Once their values are fixed, every remaining summation is local to one side. Let $j$ stand for the tuple of open indices and $n_e$ for each severed dimension. The coefficient matrix $F$ on the two groups uses an ordinary transpose because tensor contraction multiplies amplitudes.
+=treebound \ket\psi=\sum_j x_j\otimes y_j :: collect the two factors at each tuple
+> F=\sum_j x_jy_j^T :: entries in product bases
+> \operatorname{ran}F\subseteq\operatorname{span}\{x_j\} :: each column is a linear combination
+> \operatorname{rank}F\le\prod_{e\ {\rm cut}} n_e :: count tuples
+> r_e\le n_e :: @svd and @schmidt on a one-edge cut
+For one isolated site store the vector itself. With just one edge use @schmidt, assigning its positive coefficients to one endpoint. Otherwise choose any internal vertex as root. For each edge let $D$ be the leaves reached by following it away from the root. Write $H_D$ for the support of their reduced state. At an internal vertex the children have disjoint leaf sets $D_1,\ldots,D_s$ with union $D$. At the root use all leaves as $D$.
+To recover the parent basis from the child bases we need one inclusion. Group the children successively into the next child and all remaining children. Each step uses the support inclusion for a bipartite density, including a mixed density.
+=treebasis [DEFINED] E_j=\bigcup_{i=j}^s D_i :: successive unions
+> H_{E_j}\subseteq H_{D_j}\otimes H_{E_{j+1}}\quad(j<s) :: @nest on the reduction to $E_j$ and the product of its marginals
+> H_D\subseteq\bigotimes_{i=1}^s H_{D_i} :: iterate from $E_1=D$ to $E_s=D_s$
+For one child the two spaces are equal. Choose an orthonormal basis $h_j^D$ in each support. At the root there is just one basis vector, $\psi$. Define the vertex tensor to be the coordinates of each parent basis vector in the product basis from @treebasis.
+=treevertex [DEFINED] b_{\mathbf i}=\bigotimes_{k=1}^s h^{D_k}_{i_k} :: child basis with tuple $\mathbf i$
+> [DEFINED] T^D_{\mathbf i,j}=\langle b_{\mathbf i},h_j^D\rangle :: coefficient for parent index $j$
+> \sum_{\mathbf i} T^D_{\mathbf i,j} b_{\mathbf i}=\sum_{\mathbf i} b_{\mathbf i}\langle b_{\mathbf i},h_j^D\rangle :: contract with the child outputs
+> =h_j^D :: orthogonal expansion in the containing space
+A leaf tensor outputs its own basis vectors as columns in the physical space. Thus @treevertex first reconstructs the bases immediately above the leaves. Whenever the child bases have been reconstructed, the calculation produces the next parent basis. At the root this gives $\psi$.
+The edge index has as many values as the support dimension. Its entropy compares to this dimension through the probability list $p$ on the occupied support.
+=treeedge n_e=\dim H_D=r_e :: @twoschmidttrace and @treevertex
+> \log n_e-S(D)=D_{\rm rel}(p\Vert\mathbf1/r_e)\ge0 :: @radiationrange24 on the positive probabilities
+> \log n_e=S(D)\ \Longleftrightarrow\ p_i=1/r_e\ \text{for all occupied }i :: equality in @positive
+Each edge attains its individual lower bound in @treebound. A cut deficit can still remain when several edges are cut at once. The vector has supplied both the bond sizes and the necessary bases. The photon example shows why a list of entropies alone cannot perform this last step.
+## 29.2 | Two growing gaps reveal a split
+The previous construction requires a specified tree and the amplitudes. Suppose both are hidden. For the random source of §28.3, opening its grouped terminal into two separate laboratories gives enough additional purification tests to identify the split. We need to know which tests to rank and how accurately their values estimate the size of the bond.
+!INPUT|A2902|
+Write $u,B,v,C$ in the true order, unknown to the observer. Their dimensions are $a,b,a,b$ with $a=m^2$, $b=m^{5/2}$. The pair $uB$ is attached to the first tensor and $vC$ to the second. We continue to use natural logarithms, writing $L=\log m$. At $m=16$ two predicted sizes illustrate the separation.
+=treeexample L=\log16=4\log2\simeq2.772589 :: proposed growing signal in nats
+> c=\log2\simeq0.693147 :: upper scale of the other ten tests of the specified type
+> L-c\simeq2.079442 :: subtract at this setting
+These two predictions illustrate limiting formulas at one size. They carry no specified finite-size confidence. In the growing family we compare a group of two terminals, a doubleton, with a single terminal outside it. Trace out the untested fourth terminal.
+!LEDGER|R170|Under A2902, exactly two of the twelve doubleton against singleton tests have growing gaps. Their doubletons recover the two sites, and the exponential of their mean estimates the bond dimension with relative error tending to zero in probability. Two singleton pairs outside this list also have growing gaps.
+### The full list of readings
+For any two disjoint nonempty groups $X,Y$ trace out the remaining sites. As in @canon27 write $E=E_P$ for the minimum of $S(XX')$ over pure extensions on $XX'YY'$. The paragraph after @purifierlimit27 gives attainment. For the second reading, treat the entries of the positive square root of the pair density as amplitudes. The row now joins each $X$ index to its copy, and the column does the same for $Y$. We write $\|\cdot\|_p$ for the $p$-norm of the singular values and $\|\cdot\|$ for the operator norm on matrices.
+=treegapdef [DEFINED] \mathcal R(M)_{ii',jj'}=M_{ij,i'j'} :: realignment from @realign27
+> R=-\log\|\mathcal R(\sqrt{\rho_{XY}})\|_4^4 :: reflected collision entropy in @realign27
+> G=2E-R\ge0 :: @nonnegative27
+> R/2\le E\le\min(S(X),S(Y)) :: rearrange and use the two one-sided trials in @supporttrial27
+On a pair containing all four sites the state is pure. Its positive Schmidt probabilities $p$ determine both readings. There is a further useful trial whenever $X\subseteq uB$ and $Y\subseteq vC$. Assign every untested terminal to its original tensor side.
+=treetrial E=H(p),\qquad R=2H_2(p)\quad(XY\ \text{pure}) :: @purelink27 with trivial extra factors
+> E(X{:}Y)\le S(uB)\quad(X\subseteq uB,\ Y\subseteq vC) :: original state purifies the pair across the bond
+> S(uB)\le L :: @treebound and @radiationrange24 on rank at most $m$
+This last estimate gives an upper bound on a minimum. A lower bound will require control over every purification. We can interchange the two tested groups without changing either reading because the corresponding pure vectors have matching Schmidt probabilities on their two sides. The list therefore counts unordered pairs.
+=treecount 4+\tfrac12\binom42=7 :: one against three or two against two with nothing discarded
+> \binom42\cdot2=12 :: doubleton and either remaining singleton
+> \binom42=6 :: two singletons
+> 7+12+6=25 :: all tests
+Figure 29.1 collects the predictions to be proved. Use @probability28 for the error notation. In particular $o_{\mathbb P}(1)$ tends to zero in probability and $O_{\mathbb P}(1)$ is bounded in probability. Adding failure probabilities covers a finite table simultaneously. Every entry and endpoint allows an additive $o_{\mathbb P}(1)$ unless a larger error is indicated.
+%treegroups
+The two large entries in the middle group have order $L$ in spite of tracing out a site. To explain this we first find all the nearly uniform spectra. They allow us to replace a square root of a density by a multiple of the density itself. The two crossed singleton tests at the bottom require a different calculation because that approximation fails there.
+### The bond and the nearly uniform marginals
+This draw is the one in @tensorstate. The terminal called $A$ there is now resolved into $u,v$. In the order $u,B,v,C$ the entries of the unnormalized vector $x$ involve independent $b$ by $a$ slices $L_i,R_i$ of independent circular complex Gaussians of variance $1/b$. Normalizing the two source vectors separately has no effect after the contraction is normalized.
+=treegaussian x_{sjtk}=\frac1{a\sqrt m}\sum_{i=1}^m (L_i)_{js}(R_i)_{kt} :: @tensorstate with $s,t$ on $u,v$
+> \nu=\|x\|^2,\quad \psi=x/\sqrt\nu,\quad \mathbb E\nu=1 :: @tensorstate, $\nu>0$ almost surely
+> [DEFINED] \widehat\rho_T=\Tr_{T^c}\ket x\bra x=\nu\rho_T :: raw and normalized reductions
+The estimate @tensorflat covers $uv,B,C$ and the normalization because all dimensions and the contraction agree. Its last line also covers $u,v$ by partial trace. On events of probability tending to one take $\epsilon=O(m^{-1/8})$ bounding all five relative errors and $|\nu-1|$.
+=treeflat29 (1-\epsilon)I\le d_T\rho_T\le(1+\epsilon)I :: @tensorflat for $T=uv,B,C$ and dimensions $a^2,b,b$
+> (1-\epsilon)I_u\le a\rho_u\le(1+\epsilon)I_u :: @tensorflat, last line for the first small terminal
+> (1-\epsilon)I_v\le a\rho_v\le(1+\epsilon)I_v :: @tensorflat, last line for the second small terminal
+> d_{uv}=m^4,\quad d_B=d_C=m^{5/2},\quad d_u=d_v=m^2 :: insert the five dimensions from A2902
+On the bond we need a sharper rate for §29.3. View each $L_i$ as one long column, with $s$ preceding $j$, and each $R_i$ as one column with $t$ preceding $k$. Use the right normalization to give each column mean squared length one.
+=treecolumns [DEFINED] (J_L)_{sj,i}=(L_i)_{js}/\sqrt a,\quad (J_R)_{tk,i}=(R_i)_{kt}/\sqrt a :: $ab$ rows and $m$ columns
+> [DEFINED] F=J_LJ_R^T/\sqrt m :: flatten @treegaussian on $uB{:}vC$
+> \widehat\rho_{uB}=FF^*=J_L(J_R^*J_R)^T J_L^*/m :: multiply and use the row reduction @sides
+Each column matrix has independent entries of variance $1/(ab)$. Thus $\sqrt{ab}\,J$ for either $J$ has the $ab$ rows, $m$ columns and standard entries of @splitbond. Set $r=\sqrt{m/(ab)}=m^{-7/4}$ and take $m$ large enough that $12r<1$, ensuring both Gram matrices are invertible on the good event.
+=treegram (\sqrt{ab}\,J)^*(\sqrt{ab}\,J)/(ab)=J^*J :: cancel both scale factors
+> \Pr(\|J^*J-I\|>12r)\le2\exp[-(9-2\log9)m] :: @splitbond for each rescaled column matrix
+> \Pr(\text{either bound fails})\le4\exp[-(9-2\log9)m]\to0 :: union bound and $2\log9<9$
+Both matrices have full column rank on this event of small deviations. In fact the first $m$ rows have nonzero determinant almost surely by @polynomialzero28, since the identity gives a nonzero value on those Gaussian coordinates. Put $H=(J_L^*J_L)^{1/2}$. To read the spectrum on a space of dimension $m$, remove an isometry from $J_L$.
+=treepolar [DEFINED] V=J_L H^{-1},\qquad V^*V=H^{-1}H^2H^{-1}=I :: invert on the full column space
+> [DEFINED] Z=H(J_R^*J_R)^T H :: positive $m$ by $m$ matrix
+> \widehat\rho_{uB}=VZV^*/m :: @treecolumns with $J_L=VH$
+> \nu=\Tr Z/m :: trace and use $V^*V=I$
+> p_i=\lambda_i(Z)/(m\nu) :: all positive eigenvalues on the isometric image
+Uniform control of both Gram matrices now transfers to these probabilities. Transposing a Hermitian matrix conjugates its eigenvectors and preserves its eigenvalues. Write $\eta=12r$.
+=treebond29 (1-\eta)H^2\le Z\le(1+\eta)H^2 :: @treegram for $J_R$, multiply by $H$ on both sides
+> (1-\eta)^2 I\le Z\le(1+\eta)^2 I :: @treegram for $J_L$
+> (1-\eta)^2\le\nu\le(1+\eta)^2 :: average eigenvalues
+> \left(\frac{1-\eta}{1+\eta}\right)^2\le mp_i\le\left(\frac{1+\eta}{1-\eta}\right)^2 :: @treepolar
+> 1-mp_i\le1-\left(\frac{1-\eta}{1+\eta}\right)^2 :: subtract the lower endpoint from one
+> =4\eta/(1+\eta)^2 :: factor the difference of squares
+> \le4\eta/(1-\eta)^2 :: $0<1-\eta\le1+\eta$
+> mp_i-1\le\left(\frac{1+\eta}{1-\eta}\right)^2-1 :: subtract one from the upper endpoint
+> =4\eta/(1-\eta)^2 :: factor the difference of squares
+> \max_i|mp_i-1|\le4\eta/(1-\eta)^2 :: both signs obey this bound for every index
+> \le16\eta :: $1-\eta\ge1/2$ for all sufficiently large $m$
+> =O(m^{-7/4}) :: $\eta=12m^{-7/4}$
+The complementary side $vC$ has the same positive eigenvalues by @twoschmidttrace. For a rank-$d$ probability list with relative errors at most $\delta$ the collision entropy already gives a sufficient lower bound on ordinary entropy.
+=treeuniform \sum_i p_i^2\le(\max_i p_i)\sum_i p_i\le(1+\delta)/d :: relative upper bound
+> \log d-\log(1+\delta)\le H_2(p)\le H(p)\le\log d :: @collision27 and @radiationrange24
+> 0\le2H(p)-2H_2(p)\le2\log(1+\delta) :: subtract then double
+Thus @treetrial gives every complementary row except $uC{:}vB$ from @treeflat29 and @treebond29. Rank $a^2$ applies to $uv$ and hence to $BC$ on the event of small errors. Here and below the notation for a flat spectrum refers only to its positive part.
+For the two small terminals alone, their joint density is close to a uniform product. Use the canonical vector as a trial purification. Realignment only rearranges entries, so its distance to the corresponding product trial is a Frobenius norm.
+=treesmall [DEFINED] H_0=I_{uv}/a,\qquad H_1=\sqrt{\rho_{uv}} :: roots of the uniform and actual densities
+> \|H_1-H_0\|_2^2=a^{-2}\sum_i(\sqrt{1+\epsilon_i}-1)^2 :: diagonalize, $|\epsilon_i|\le\epsilon$ by @treeflat29
+> \sqrt{1+\epsilon_i}-1=\frac{\epsilon_i}{\sqrt{1+\epsilon_i}+1} :: multiply by the conjugate factor
+> \sqrt{1+\epsilon_i}+1\ge1 :: the scaled eigenvalue is nonnegative
+> (\sqrt{1+\epsilon_i}-1)^2\le\epsilon_i^2 :: square the quotient, then bound its denominator below by one
+> \|H_1-H_0\|_2^2\le a^{-2}\sum_i\epsilon_i^2 :: substitute in the sum
+> \le a^{-2}\sum_i\epsilon^2 :: $|\epsilon_i|\le\epsilon$ for every index
+> =\epsilon^2 :: count the $a^2$ eigenvalues with multiplicities
+> \|H_1-H_0\|_2\le\epsilon :: take nonnegative square roots
+> \ket{H_0}=\ket{I_u/\sqrt a}\otimes\ket{I_v/\sqrt a} :: @canon27, group each site with its copy
+> E(u{:}v)\le S(u\bar u)_{H_1}\le20\log(a^2)\epsilon :: product trial has entropy zero, @lipentropy27 in dimension $a^2\ge3$
+> =o(1) :: $m^{-1/8}\log m\to0$ on the good events
+Since $0\le R\le2E$ by @treegapdef, both $R$ and $G$ vanish in probability in this row.
+### A shared fourth power
+For a doubleton $D$ and the other terminals $s,t$, there are three pairs of groups. We can compute one fourth power before taking any positive square roots. The pure vector $x$ need not have unit norm for the identity @tensorindex. It gives the same raw fourth power whichever of $D,s,t$ we leave out.
+=treeraw [DEFINED] W_D=\|\mathcal R(\widehat\rho_{st})\|_4^4 :: start with the singleton pair
+> =\|\mathcal R(\widehat\rho_{Ds})\|_4^4=\|\mathcal R(\widehat\rho_{Dt})\|_4^4 :: @tensorcommon on these three groups
+> e^{-R(X{:}Y)}=(1+o_{\mathbb P}(1))\,k^2 W_D/\nu^4 :: @tensororder when the omitted group is relatively flat of rank $k$
+For the last step the positive spectrum of the retained pair equals that of the omitted group by @twoschmidttrace. The order comparison applies on their occupied supports, with zero modes left zero. It applies to every doubleton against singleton test by @treeflat29. When the omitted group itself is a doubleton it applies to $uB,vC,uv,BC$. The crossed exceptions need a separate estimate.
+Here is the loop count for the mean of $W_D$. Let $g_i$ be the permutation prescribing how terminal $i$ connects copies to conjugate copies. A traced terminal has the identity permutation. In @treeraw use the first expression with four copies. Put $\alpha=(14)(23)$ on $s$, $\beta=(12)(34)$ on $t$, in terminal order outside $D$, as in @tensorindex.
+We keep the number of copies $j$ general because the crossed cut will require higher powers. At the first tensor a pairing gives a permutation $\pi$ matching the $j$ copies with their conjugates, and at the other a permutation $\sigma$. The rule @tensorwick includes all these matchings even when coordinates coincide. Matching a label under two prescriptions forces it to be constant on each cycle of their relative permutation.
+=treewick [DEFINED] d(p,q)=j-\#\operatorname{cycles}(p^{-1}q),\quad |p|=d(1,p) :: transposition distance @tensorlength
+> [DEFINED] (\pi_u,\pi_B,\pi_v,\pi_C)=(\pi,\pi,\sigma,\sigma) :: pairing at each incident tensor
+> [DEFINED] (\ell_u,\ell_B,\ell_v,\ell_C)=(2,5/2,2,5/2) :: $d_i=m^{\ell_i}$ physical dimensions
+> \#\text{free assignments}=m^{j-d(\pi,\sigma)}\prod_i d_i^{j-d(\pi_i,g_i)} :: one free value per cycle on each edge
+> (a\sqrt m)^{-2j} b^{-2j}=m^{-j}\prod_i d_i^{-j} :: @treegaussian and $2j$ Gaussian pair variances
+> [DEFINED] f=d(\pi,\sigma)+\sum_i\ell_i d(\pi_i,g_i) :: exponent lost to matching conditions
+> \mathbb E W_D=\sum_{\pi,\sigma\in S_4}m^{-f} :: multiply the two counts at $j=4$
+A larger exponent gives a smaller term. Each fourth power has only $24^2$ terms, so the leading coefficient counts the pairs minimizing $f$. For $D=uv$ these are precisely the two terms giving exponent ten in @tensorleading. We work through the other groupings to see how the observed sizes change.
+### Finding the minimum exponents
+For $D=uB$ both legs of the first tensor carry identity. Moving its permutation away from identity costs more on those legs than the largest possible saving on the bond.
+=treeleft f(\pi,\sigma)-f(1,\sigma)=\tfrac92|\pi|+d(\pi,\sigma)-|\sigma| :: @treewick
+> \ge\tfrac72|\pi| :: triangle inequality for transposition distance
+> \min_{\pi} f(\pi,\sigma)=|\sigma|+2d(\sigma,\alpha)+\tfrac52 d(\sigma,\beta) :: unique choice $\pi=1$
+The two remaining distances sum to at least two, the distance between $\alpha$ and $\beta$. Their sum is even since each transposition reverses permutation parity and both endpoints are even. If the sum exceeds two the last two terms already cost at least eight. For sum two use the endpoints and two midpoints from @threecopies27 and @middletwo27. These depend only on the same four-copy permutations.
+=treeright \alpha^{-1}\beta=(13)(24) :: @threecopies27
+> f(1,\alpha)=2+0+5=7 :: two swaps to $\beta$
+> f(1,\beta)=2+4+0=6 :: two swaps to $\alpha$
+> |\alpha(13)|=|\alpha(24)|=3 :: the two four-cycles in @middletwo27
+> f(1,\alpha(13))=f(1,\alpha(24))=3+2+5/2 :: one step from each endpoint
+> \min f=6 :: only $(1,\beta)$ attains six
+For $D=BC$ each tensor has the heavier leg fixed to identity. For $D=uC$ one of the heavier legs is exposed. The two changes from the identity pair can be compared using one triangle inequality for each exposed leg.
+=treetied d(\pi,\alpha)-2\ge-|\pi|,\quad d(\sigma,\beta)-2\ge-|\sigma| :: each endpoint has length two
+> f_{BC}(\pi,\sigma)-8\ge\tfrac12(|\pi|+|\sigma|)+d(\pi,\sigma) :: subtract the possible savings of weight two from the fixed legs of weight $5/2$
+> f_{uC}(\pi,\sigma)-9\ge-\tfrac12|\pi|+\tfrac12|\sigma|+d(\pi,\sigma) :: exposed $B$ has weight $5/2$, exposed $v$ has weight two
+> \ge\tfrac12 d(\pi,\sigma) :: $|\pi|\le|\sigma|+d(\pi,\sigma)$
+For $BC$ attaining the lower bound $f_{BC}=8$ forces both permutations to be identity. For $uC$ attaining $f_{uC}=9$ forces $\pi=\sigma$ and both first-line distance bounds to be equalities. The shared permutation must then lie on shortest paths from identity to both $\alpha$ and $\beta$. Besides the endpoints, the only choices on the first path are $(14),(23)$ and on the second $(12),(34)$. Only identity occurs on both paths.
+Exchanging the independent tensors swaps $u$ with $v$ and $B$ with $C$. The two exposed labels may then reverse order. Conjugating all the permutations by $(24)$ exchanges $\alpha$ and $\beta$ and preserves all distances. Thus we have the following minima $f_D$ and multiplicities $c_D$ for all six choices.
+=treemin \begin{array}{c|rrrr}D&uB,vC&uv&BC&uC,vB\\ \hline f_D&6&10&8&9\\ c_D&1&2&1&1\end{array} :: @treeright, @tensorleading and @treetied
+> m^{f_D}\mathbb E W_D=c_D+O(m^{-1/2}) :: remaining exponents separated by at least a half in @treewick
+### A lower bound controls fluctuations
+Computing an average alone would leave open the possibility of very different typical values. We show that a deterministic lower bound already accounts for the leading term in that average. For $BC$ and $uC$ test the realigned raw density between vectorized identity matrices of norm one, as in @identitycontact28.
+=treeidentity \|\mathcal R(\widehat\rho_{st})\|\ge\Tr\widehat\rho_{st}/\sqrt{d_s d_t} :: normalized identities on $s,t$
+> W_D\ge\nu^4/(d_s d_t)^2 :: fourth sum dominates the largest singular value to the fourth
+> W_{BC}\ge\nu^4m^{-8} :: $d_s d_t=a^2$
+> W_{uC}\ge\nu^4m^{-9} :: $d_s d_t=ab$
+For $D=uB$ the raw complementary density has rank at most $m$. Let $s_j$ denote the singular values of its realignment. Their squares sum to the squared Frobenius norm of that density because the realignment only rearranges entries.
+=treerank \nu^2=(\Tr\widehat\rho_{vC})^2\le m\Tr\widehat\rho_{vC}^2 :: @treebound and Cauchy–Schwarz on the occupied spectrum
+> \sum_j s_j^2=\Tr\widehat\rho_{vC}^2\ge\nu^2/m :: Frobenius norm
+> (\sum_j s_j^2)^2\le a^2\sum_j s_j^4 :: Cauchy–Schwarz, at most $a^2$ realignment rows
+> W_{uB}\ge\nu^4/(m^2a^2)=\nu^4m^{-6} :: solve for the fourth sum
+Apply @treeidentity to $vB$ with $d_s d_t=ab$, and @treerank to $vC$ with $uB$ as the complement of rank at most $m$. For $uv$ the lower bound in @tensorlower includes the second leading contribution. We use the excess above these bounds before dividing by the random normalization.
+=treeexcess [DEFINED] b_D=1\ (D\ne uv),\quad b_{uv}=1+(m-1)/(m+1) :: @treeidentity, @treerank and @tensorlower
+> [DEFINED] Y=m^{f_D}W_D-b_D\nu^4\ge0 :: all six lower bounds
+> \mathbb E\nu^4\ge(\mathbb E\nu)^4=1 :: convexity and @treegaussian
+> \mathbb E Y\le c_D-b_D+O(m^{-1/2}) :: @treemin
+> =O(m^{-1/2}) :: $c_D-b_D$ is zero or $2/(m+1)$
+> \Pr(Y>m^{-1/8})\le m^{1/8}\mathbb E Y=O(m^{-3/8}) :: Markov
+> m^{f_D}W_D/\nu^4=c_D+o_{\mathbb P}(1) :: $Y/\nu^4\le16Y$ when $\nu\ge1/2$, @treebond29
+With a flat omitted group of rank $k=m^\ell$, take the negative logarithm of the last line in @treeraw. This converts the powers just found into an entropy.
+=treereflect e^{-R}=(c_D+o_{\mathbb P}(1))m^{2\ell-f_D} :: @treeexcess and @treeraw
+> R=(f_D-2\ell)L-\log c_D+o_{\mathbb P}(1) :: @probability28 at positive $c_D$
+We show the substitution in each class. In the next three displays the equalities for $R$ omit an additive $o_{\mathbb P}(1)$. When the tested doubleton is one whole vertex, the untested site is the other leg at the opposite vertex.
+=treevertexrows R(uB{:}v)=(6-5)L=L :: omit $C$ of dimension $b$
+> R(uB{:}C)=(6-4)L=2L :: omit $v$ of dimension $a$
+> R(v{:}C)=(6-2)L=4L :: omit $uB$ of occupied rank $m$
+The second row reaches twice the bond trial cost to vanishing error. The third reaches twice the smaller singleton cost. Their gaps therefore vanish by @treegapdef and @treetrial. The first row gives only half of the lower bound on $E$ we need.
+For the small pair and the large pair the substitution recovers the three tests of @tensorgaps as well as the other three.
+=treeparallel R(uv{:}B)=R(uv{:}C)=(10-5)L-\log2 :: either large terminal omitted
+> R(B{:}C)=(10-8)L-\log2 :: omit $uv$ of rank $a^2$
+> R(BC{:}u)=R(BC{:}v)=(8-4)L=4L :: either small terminal omitted
+> R(u{:}v)=(8-8)L=0 :: omit $BC$ of rank $a^2$
+The first line has the upper trial $5L/2$ from either large terminal, and the second has the upper trial $L$ from the bond. Thus each of these three gaps is bounded above by $\log2+o_{\mathbb P}(1)$. The third line reaches twice the smaller terminal cost. The fourth already has a vanishing trial by @treesmall.
+For a crossed doubleton, the omitted singleton is still nearly uniform. The relative flatness of the doubleton itself is never needed for these tests.
+=treecrossgroups R(uC{:}v)=(9-5)L=4L :: omit $B$
+> R(uC{:}B)=(9-4)L=5L :: omit $v$
+Both reach twice the singleton cost. Swapping the two tensors in @treevertexrows and @treecrossgroups gives the four other doubleton tests and the pair $u{:}B$ with the stated errors. This is a statement about the law, without an equality between two finite readings on a given draw.
+### The growing gaps identify both sides
+For $uB{:}v$ we have the upper bound $L$ on $E$. To raise the lower bound from $L/2$ to nearly $L$ we study the entire support of the pair. Before applying $J_L$ on the bond, the right tensor is a Gaussian vector on the bond, $v$ and $C$. Tracing $C$ gives a random support of dimension $b$ inside dimension $ma$.
+=treesupport [DEFINED] n=a,\quad r_0=b,\quad \delta=1/6 :: parameters for @allsupport27
+> r_0=m^{5/2}=(ma)^{1-\delta} :: allowed support dimension
+> m/n=1/m\to0 :: smaller side is the bond
+> \inf_w S(v)_w\ge L-m/(2a)-o(1) :: unit vectors of this support, @allsupport27 and @pagemean27
+The support has that law because its $b$ columns are independent equal-variance Gaussian vectors in dimension $ma$, as in @haarspace27. Its entropy on $v$ equals that on the smaller side by @equal. The bound holds on events of probability tending to one.
+Let $\sigma$ denote this unfiltered density and $J=J_L\otimes I_v$. The physical pair density is proportional to $J\sigma J^*$ by @treegaussian. To control every direction after this change we must identify its whole support.
+=treeimage \operatorname{ran}(J\sigma J^*)=\operatorname{ran}(J\sqrt\sigma) :: @svd for $J\sqrt\sigma$ and its squared singular values
+> =J(\operatorname{ran}\sigma) :: the positive square root has the same range
+> \|J_L-V\|=\|H-I\|\le\|J_L^*J_L-I\| :: @treepolar and $|\sqrt x-1|\le|x-1|$ for $x\ge0$
+> \le12m^{-7/4} :: @treegram on the good event
+For a unit vector $w$ of the original support put $w_0=(V\otimes I_v)w$. Local isometry preserves $S(v)$. The normalized image of $w$ is close to $w_0$ uniformly in the choice of $w$.
+=treefilter \left\|\frac{Jw}{\|Jw\|}-w_0\right\|\le|1-\|Jw\||+\|Jw-w_0\| :: insert $Jw$, nonzero by @treegram
+> \le2\|Jw-w_0\|\le24m^{-7/4} :: reverse triangle inequality and @treeimage
+> S(v)_{Jw/\|Jw\|}\ge S(v)_{w_0}-480m^{-7/4}\log a :: @lipentropy27 on dimension $a\ge3$
+> \ge L-o(1) :: @treesupport and both losses vanish
+Every unit vector in the actual support is such a normalized image. The support bound @supporttrial27 applies to every purification, while assigning the spare terminal $C$ to $v$ realizes the upper bound in @treetrial.
+=treegaps L-o_{\mathbb P}(1)\le E(uB{:}v)\le L :: @treefilter on the full support
+> G(uB{:}v)=2L-L+o_{\mathbb P}(1)=L+o_{\mathbb P}(1) :: @treevertexrows
+> G(vC{:}u)=L+o_{\mathbb P}(1) :: exchange $J_L,J_R$ and $u,B$ with $v,C$ in @treesupport through @treefilter
+> [DEFINED] \widehat L=\tfrac12[G(uB{:}v)+G(vC{:}u)] :: mean of these two readings
+> \widehat L-L=o_{\mathbb P}(1) :: finite sum
+> \exp(\widehat L)/m=\exp(\widehat L-L)\to1\ \text{in probability} :: exponential has bounded derivative near zero
+The other ten gaps in this subtable are at most $\log2+o_{\mathbb P}(1)$. Thus with probability tending to one the two largest recover the complementary doubletons without using any names or dimensions. We still have to explain the crossed entries of Figure 29.1. The remaining two singleton tests can also grow, making their inclusion in the ranking risky.
+### A tied cut has a different spectrum
+Across $uC{:}vB$ both sides have dimension $D=ab=m^{9/2}$. Here $D$ denotes the dimension throughout the crossed calculation. If the eigenvalues were all $1/D$, multiplying the reduced density by $D$ would give second moment one under the normalized trace. The actual limiting second moment is two. The resulting pure gap will be about $0.386294$ nat even as the rank grows.
+=treecrossmatrix [DEFINED] \rho=\rho_{uC},\quad T=D\rho,\quad \widehat T=D\widehat\rho_{uC} :: scale to mean eigenvalue one after normalization
+> [DEFINED] \langle f\rangle_T=D^{-1}\Tr f(T) :: average over all $D$ eigenvalues, including zeros
+> \langle x\rangle_T=1,\qquad \widehat T=\nu T :: trace one and @treegaussian
+To obtain the moments, use @treewick with $g$ on $u$, $h$ on $C$ and identities on the traced legs $B,v$. Assume $|g|=|h|=k$. We separate two triangle inequalities from the extra cost of separating $\pi$ and $\sigma$. Write $p=d(\pi,g)$ and $q=d(\sigma,h)$ for this calculation.
+=treecrosspower f=2p+\tfrac52|\pi|+2|\sigma|+\tfrac52q+d(\pi,\sigma) :: @treewick for the two exposed legs
+> =2(p+|\pi|+|\sigma|+q)+\tfrac12(|\pi|+d(\pi,\sigma)+q)+\tfrac12d(\pi,\sigma) :: regroup
+> p+|\pi|\ge k,\qquad|\sigma|+q\ge k :: paths from identity to $g,h$
+> |\pi|+d(\pi,\sigma)+q\ge k :: path from identity through both to $h$
+> f\ge\tfrac92k+\tfrac12d(\pi,\sigma) :: add the bounds
+Equality at $9k/2$ requires $\pi=\sigma$ on shortest paths from identity to both $g$ and $h$. Conversely those conditions give equality in all three path bounds. The leading term thus counts permutations at which two shortest paths can meet.
+### Counting the shortest paths through a permutation
+Take one final permutation $\omega$. We count possible intermediate permutations, counting each once even if many paths pass through it. Read a shortest path backward from $\omega$ to identity. A transposition either splits a cycle or joins two. Every step must split a cycle because the total number of steps is the deficit in the cycle count.
+=treesplitcycle (a_1\,\dots\,a_j)(a_r\,a_j)=(a_1\,\dots\,a_r)(a_{r+1}\,\dots\,a_j) :: right multiplication redirects only the images of $a_r,a_j$
+> \#\text{cycles after one split}=\#\text{cycles before}+1 :: two nonempty circular intervals, $1\le r<j$
+Thus different final cycles never mix on the backward path. Within one cycle the blocks of the intermediate permutation inherit their order from the circle. They cannot cross, meaning there are no four points alternating between two blocks. Indeed the first split separating the blocks puts them into disjoint intervals of their common ancestor's circular order. Later splits retain that order.
+Conversely, any partition without crossings can be obtained by splits. Cut the circle at one place to form a list and choose a block of shortest span from its first to its last point. A gap between consecutive points of that block would contain a whole other block. Otherwise one point inside and one outside the gap would alternate with the two bounding points. The whole block inside would have shorter span, which is impossible. The chosen block is therefore consecutive.
+If this block is proper, rotate the current cycle to put it first, then split it off by @treesplitcycle. Remove the block from consideration and repeat on the remaining cycle. A single remaining block requires no further division. This reaches exactly the desired cycles in their inherited orders. Continuing to singletons gives a shortest path, proving the converse.
+Let $C_j$ count partitions without crossings on one cycle of length $j$, with $C_0=1$ for an empty interval. If the block containing the first point has size $l$, it leaves $l$ ordered gaps, including the one after its last point. Other blocks cannot meet two different gaps without crossing that block. The gap lengths determine the positions of the $l$ points, and the gap partitions can be chosen independently.
+=treecountcycles C_j=\sum_{l=1}^j\ \sum_{n_1+\cdots+n_l=j-l}\prod_{i=1}^l C_{n_i} :: $n_i\ge0$ are gap lengths
+> [DEFINED] C(z)=\sum_{j\ge0}C_j z^j :: use coefficients of each finite degree
+> C(z)=1+\sum_{l\ge1}z^l C(z)^l :: multiply the $l$ gap series
+> =1+\frac{zC(z)}{1-zC(z)} :: geometric series with zero constant in $zC(z)$
+> C(z)=1+zC(z)^2 :: multiply by $1-zC(z)$
+The quadratic has a unique power series solution with constant one. At any positive degree the recurrence in the last line determines its coefficient from strictly earlier ones. We can read the coefficients from the root finite at zero.
+=treecatalan C(z)=\frac{1-\sqrt{1-4z}}{2z} :: quadratic formula with this constant
+> C_j=-\tfrac12\binom{1/2}{j+1}(-4)^{j+1} :: Taylor coefficient of the square root
+> =\frac{2^j(1\cdot3\cdots(2j-1))}{(j+1)!} :: expand the binomial coefficient, empty product one
+> =\frac{(2j)!}{j!(j+1)!}=\frac1{j+1}\binom{2j}j :: insert the even factors
+> (C_0,C_1,C_2,C_3,C_4)=(1,1,2,5,14) :: initial Catalan numbers
+For two disjoint final cycles of length $j$ each, the two partitions give $C_j^2$ distinct intermediate permutations. This will make the variance vanish.
+### From moments to averages of continuous functions
+For $\Tr\widehat\rho_{uC}^j$ the right indices of each matrix factor meet the left indices of the next. Taking the trace closes the chain. Thus $g=h$ is a $j$-cycle on both exposed legs. Squaring this trace uses two disjoint cycles on $2j$ copies. The factors from scaling by $D$ cancel the least exponents in @treecrosspower.
+=treeempirical [DEFINED] A_j=D^{-1}\Tr\widehat T^j=D^{j-1}\Tr\widehat\rho_{uC}^j :: $j\ge1$
+> \mathbb E A_j=C_j+O_j(m^{-1/2}) :: $k=j-1$, leading factor $D^{j-1}m^{-9k/2}=1$
+> \mathbb E A_j^2=C_j^2+O_j(m^{-1/2}) :: $k=2j-2$, factor $D^{2j-2}m^{-9k/2}=1$
+> \mathbb E(A_j-C_j)^2\longrightarrow0 :: expand the square, cancel the constant terms
+> A_j\longrightarrow C_j\ \text{in probability} :: Markov on the square
+> \langle x^j\rangle_T=\nu^{-j}A_j\longrightarrow C_j\ \text{in probability} :: @treebond29 and @probability28
+For fixed $j$ the number of terms is bounded by $((2j)!)^2$, and every nonleading exponent loses at least a half-power. No estimate uniform in $j$ has been used.
+We record also a second source with these moments. Take a uniform pure state on two spaces of equal dimension $D$ tending to infinity, formed by normalizing a square complex Gaussian matrix $Y$ with independent circular entries of variance $D^{-2}$. Its real and imaginary coordinates become independent standard real Gaussians after multiplication by $D\sqrt2$. The scalar cancels on normalization, giving the uniform direction by @spheredensity27 as in the discussion before @polynomialzero28. Its unnormalized left density is $YY^*$. A single pairing permutation replaces the two in @treecrosspower.
+=treebalancedwick D^{-2j}D^{j-|\pi|}D^{j-d(\pi,g)}=D^{-|\pi|-d(\pi,g)} :: @tensorwick, traced and exposed leg counts
+> |\pi|+d(\pi,g)\ge|g| :: triangle inequality
+> \mathbb E[D^{j-1}\Tr(YY^*)^j]=C_j+O_j(D^{-1}) :: one $j$-cycle, @treecatalan at equality
+> \mathbb E[(D^{j-1}\Tr(YY^*)^j)^2]=C_j^2+O_j(D^{-1}) :: two cycles, integer loss at least one
+> \Tr YY^*\to1\ \text{in probability} :: variance argument of @treeempirical at $j=1$
+> T=DYY^*/\Tr YY^*\ \Longrightarrow\ \langle x^j\rangle_T\to C_j\ \text{in probability} :: @treeempirical with $\nu=\Tr YY^*$
+In particular this case covers a central tensor on four legs of dimension $P$ grouped into two pairs, with $D=P^2$. Only the central tensor is involved in this application.
+To identify a density with the computed moments, use $x=4\sin^2 t$ on $0<t<\pi/2$. On the right we will use ordinary integrals on this interval.
+=treedensity [DEFINED] d\mu(x)=\frac1{2\pi}\sqrt{(4-x)/x}\,\mathbf1_{0<x<4}\,dx :: candidate probability law
+> dx=8\sin t\cos t\,dt :: differentiate the substitution
+> d\mu=\frac4\pi\cos^2 t\,dt :: square root equals $\cot t$
+> \int d\mu=1 :: integral of $\cos^2t$ is $\pi/4$
+To find the $j$th moment write $I_j=\int_0^{\pi/2}\sin^{2j}t\,dt$. Integrating the last sine factor in $I_{j+1}$ gives a recursion with zero boundary terms at both ends.
+=treemuint I_{j+1}=(2j+1)\int_0^{\pi/2}\sin^{2j}t\cos^2t\,dt :: derivative of $\sin^{2j+1}t$, primitive $-\cos t$
+> =(2j+1)(I_j-I_{j+1}) :: replace $\cos^2t$
+> I_{j+1}=\frac{2j+1}{2j+2}I_j :: solve
+> I_j=\frac\pi2\frac{(2j)!}{4^j(j!)^2} :: multiply ratios starting with $I_0=\pi/2$
+> \int x^j\,d\mu=\frac{4^{j+1}}\pi(I_j-I_{j+1}) :: @treedensity
+> =\frac{4^{j+1}}\pi\frac{I_j}{2j+2}=C_j :: substitute and use @treecatalan
+The moments suffice for every continuous function $f$ on $[0,\infty)$ of at most polynomial growth. This means $|f(x)|\le C(1+x^h)$ for some constants $C,h\ge0$. We must control eigenvalues outside the support of $\mu$ as well. Choose a polynomial $F$ within $\epsilon$ of $f$ on $[0,8]$ by @powererror after rescaling to the unit interval. Once $F$ is fixed choose $B>0$ and an integer $l$ such that $|f(x)-F(x)|\le Bx^l$ for $x\ge8$.
+=treetail x^l\le8^{l-j}x^j\quad(x\ge8,\ j>l) :: divide by the extra powers
+> \langle |f-F|\rangle_T\le\epsilon+B8^{l-j}\langle x^j\rangle_T :: split at eight
+> \le\epsilon+B8^{l-j}(C_j+1) :: fixed $j$ on events of probability tending to one
+> \le\epsilon+B8^{l-j}(4^j+1) :: @treecatalan, binomial term bounded by the full sum
+Choose $j$ large enough for this second term to be below $\epsilon$, then hold that $j$ fixed while increasing the dimension. In the limiting integral no tail term occurs.
+=treebalanced |\langle f\rangle_T-\int f\,d\mu|\le\langle|f-F|\rangle_T+|\langle F\rangle_T-\int F\,d\mu|+\epsilon :: triangle inequality on the two measures
+> \le3\epsilon+|\langle F\rangle_T-\int F\,d\mu| :: @treetail on the good events
+> \langle f\rangle_T\longrightarrow\int f\,d\mu\ \text{in probability} :: finite polynomial convergence, arbitrary $\epsilon>0$
+This applies both to the crossed cut and to the equal-dimensional Haar state. The functions needed below are $x^2$, $x\log x$ with value zero at zero, $\sqrt x$, and $x/(x+1/2)$. To prepare for approximating a positive root, it also applies to the squared difference of that root and any fixed polynomial.
+### The entropy deficit on the tied cut
+The second moment is $C_2=2$. The half moment will give the reflected entropy. The last bounded function will test any proposed purification. We compute both before turning to the logarithm.
+=treehalf \int\sqrt x\,d\mu=\frac8\pi\int_0^{\pi/2}\sin t\cos^2t\,dt :: @treedensity
+> =\frac8\pi[-\cos^3t/3]_0^{\pi/2}=\frac8{3\pi} :: integrate
+For the bounded function set $z=\tan t$. The Jacobian and the factor $\cos^2 t$ supply two powers of $1+z^2$ in the denominator. In the next integral the limits are zero and infinity.
+=treeresolvent \frac{x}{x+1/2}=\frac{8z^2}{1+9z^2} :: $x=4z^2/(1+z^2)$
+> \pi\int\frac{x}{x+1/2}\,d\mu=\int_0^\infty\frac{32z^2\,dz}{(1+z^2)^2(1+9z^2)} :: @treedensity and $dt=dz/(1+z^2)$
+> \frac{32z^2}{(1+z^2)^2(1+9z^2)}=\frac{1/2}{1+z^2}+\frac4{(1+z^2)^2}-\frac{9/2}{1+9z^2} :: common denominator
+> \int_0^\infty\frac{dz}{(1+z^2)^2}=\int_0^{\pi/2}\cos^2t\,dt=\frac\pi4 :: undo the tangent
+> \pi\int\frac{x}{x+1/2}\,d\mu=\frac\pi4+\pi-\frac{3\pi}4=\frac\pi2 :: arctangents in the first and last terms
+> \int\frac{x}{x+1/2}\,d\mu=\tfrac12 :: divide by $\pi$
+For the entropy integral write $J=\int_0^{\pi/2}\log(\sin t)\,dt$. The logarithmic singularity is integrable because $\sin t/t\to1$ at zero. Reflection about the midpoint replaces the sine by a cosine and leaves the integral unchanged.
+=treelogs 2J=\int_0^{\pi/2}\log(\sin t\cos t)\,dt :: add the two forms
+> =\tfrac12\int_0^\pi\log(\sin u)\,du-\tfrac\pi2\log2 :: put $u=2t$
+> =J-\tfrac\pi2\log2 :: reflect the second half using $\sin(\pi-u)=\sin u$
+> \int_0^{\pi/2}\log(2\sin t)\,dt=J+\tfrac\pi2\log2=0 :: solve for $J$
+The factor $x$ converts the remaining weight into a constant minus one cosine. In integrating the cosine term by parts the endpoint at zero gives no contribution, since $t\log t\to0$. At the upper endpoint $\sin(4t)$ vanishes.
+=treelogmoment \int x\log x\,d\mu=\frac4\pi\int_0^{\pi/2}(1-\cos4t)\log(2\sin t)\,dt :: @treedensity and $8\sin^2t\cos^2t=1-\cos4t$
+> =\frac1\pi\int_0^{\pi/2}\sin(4t)\cot t\,dt :: @treelogs and integration by parts
+> =\frac4\pi\int_0^{\pi/2}\cos^2t\cos(2t)\,dt :: double-angle formula
+> =\frac2\pi\int_0^{\pi/2}(\cos2t+\cos^22t)\,dt :: replace $\cos^2t$
+> =\frac2\pi(0+\pi/4)=\tfrac12 :: integrate over a half period of the cosine
+For an eigenvalue $x$ of $T$ the corresponding probability is $x/D$. Thus the crossed entropies follow by applying @treebalanced to these averages. These formulas apply also to the balanced Haar case of @treebalancedwick.
+=treecross29 S(\rho)=\log D-\langle x\log x\rangle_T :: sum $-(x/D)\log(x/D)$
+> =\log D-\tfrac12+o_{\mathbb P}(1) :: @treelogmoment
+> \Tr\rho^2=D^{-1}\langle x^2\rangle_T :: square the scaled eigenvalues
+> S_2(\rho)=\log D-\log2+o_{\mathbb P}(1) :: @treemuint for $j=2$
+> G(uC{:}vB)=2\log2-1+o_{\mathbb P}(1) :: pure pair in @treetrial
+At the original crossed cut $\log D=9L/2$. This completes the complementary rows. The reflected reading on $u{:}C$ depends also on how the eigenvectors sit across the two sites. The distribution of eigenvalues alone does not compute a realignment.
+### Realigning the positive square root
+The positive root is a function of the density. Replace $\sqrt x$ for a moment by a real polynomial $F$ with zero constant term. For such a polynomial we can use Gaussian pairings before normalizing. We show that only one number, the mean of $F$ under $\mu$, survives in the limiting fourth power.
+Each term in the expansion uses four matrix powers, of positive orders $j_1,\ldots,j_4$. Each power forms a chain, since every column index inside the product is summed against the next row index. More explicitly, a label $a_i$ or $b_i$ in the next display contains both a $u$ and a $C$ index.
+=treechains (\widehat\rho^{\,j_i})_{a_i b_i}=\sum_{k_1,\ldots,k_{j_i-1}}\widehat\rho_{a_i k_1}\cdots\widehat\rho_{k_{j_i-1} b_i} :: expand a matrix power, one entry if $j_i=1$
+> [DEFINED] J=j_1+j_2+j_3+j_4 :: total number of copies of $\widehat\rho=\widehat\rho_{uC}$
+> D^{-2}\prod_{i=1}^4 D^{j_i}=D^{J-2} :: four factors from $F(\widehat T)/\sqrt D$
+In the last line the four divisors together give $D^2$. To see how the chains join, expand the fourth realignment power as in @swap27. Each conjugated matrix entry may be read in reverse index order because every power is Hermitian. To check the endpoint matching, call the four powers $M_1,\ldots,M_4$. The indices displayed next are summed. In each pair of indices the first belongs to $u$, the second to $C$.
+=treechainentry (M_1)_{ij,i'j'}\overline{(M_2)_{kj,k'j'}}(M_3)_{kl,k'l'}\overline{(M_4)_{il,i'l'}} :: alternating factors of @swap27 with powers inserted
+> =(M_1)_{ij,i'j'}(M_2)_{k'j',kj}(M_3)_{kl,k'l'}(M_4)_{i'l',il} :: Hermitian reversal in the second and fourth
+> (i',k,k',i)\mapsto(4,3,2,1) :: destinations of the four outgoing $u$ indices among the row slots
+> (j',j,l',l)\mapsto(2,1,4,3) :: destinations of the outgoing $C$ indices
+Thus at $u$ the end of chain $i$ joins the start of chain $\alpha(i)$, and at $C$ the corresponding destination is $\beta(i)$. Along a chain both sites move one step forward. The two final permutations $g,h$ therefore have the following cycles, written as concatenated lists of chains.
+=treechaincycles g=(1\,4)(2\,3),\qquad h=(1\,2)(3\,4) :: each numeral represents the entire ordered chain at that position
+> |g|=|h|=J-2 :: two cycles on $J$ positions
+> D^{J-2}m^{-(9/2)(J-2)}=1 :: leading exponent in @treecrosspower
+The two cycles of $g$ meet the two cycles of $h$ in the four individual chains. A permutation on both shortest paths preserves every intersection by @treesplitcycle. Within each chain its blocks cannot cross and must have the inherited order. Conversely give each chain any such partition. Since each chain is consecutive in both cycles containing it, different chains cannot introduce a crossing. The converse construction preceding @treecountcycles then applies to both endpoints.
+=treechaincount \#\text{leading pairs}=\prod_{i=1}^4 C_{j_i} :: @treecatalan independently on each chain
+> [DEFINED] F(x)=\sum_{j=1}^k a_j x^j,\qquad A_F(U)=\mathcal R(F(U)/\sqrt D) :: fixed real coefficients
+> \mathbb E\|A_F(\widehat T)\|_4^4\longrightarrow\sum_{j_1,\ldots,j_4=1}^k\prod_{i=1}^4 a_{j_i}C_{j_i} :: finite expansion, nonleading powers vanish by @treecrosspower
+> =(\sum_{j=1}^k a_j C_j)^4 :: distribute four factors
+> =(\int F\,d\mu)^4 :: @treemuint
+The signed coefficients cause no difficulty because this is a finite sum. To prove concentration, compare the realignment with just its matrix element between the two normalized identity vectors. The matrix $F(\widehat T)$ is Hermitian, which suffices for this comparison.
+=treechainexcess [DEFINED] Y=\|A_F(\widehat T)\|_4^4-\langle F\rangle_{\widehat T}^{\,4}\ge0 :: @identitycontact28, identity entry $\Tr F(\widehat T)/D$
+> \mathbb E\langle F\rangle_{\widehat T}^{\,4}\ge(\mathbb E\langle F\rangle_{\widehat T})^4 :: convex fourth power on the real line
+> \mathbb E\langle F\rangle_{\widehat T}\to\int F\,d\mu :: first-moment line of @treeempirical term by term
+> \mathbb E Y\to0 :: squeeze by @treechaincount and the preceding two lines
+> \|A_F(\widehat T)\|_4^4\to(\int F\,d\mu)^4\ \text{in probability} :: Markov on $Y$, polynomial convergence for the raw moments
+For the passage to normalized matrices we need a stability bound. Multiplying on one side by a matrix of operator norm $c$ increases a Frobenius norm by at most the factor $c$, by summing the squared column estimates, or the row estimates for multiplication on the right. In particular for rectangular matrices $A,B$ of the same size,
+=treefourstable \|A\|_4^2=\|AA^*\|_2 :: singular values of the product
+> |\|A\|_4^2-\|B\|_4^2|\le\|AA^*-BB^*\|_2 :: reverse triangle inequality
+> \le\|(A-B)A^*\|_2+\|B(A-B)^*\|_2 :: insert $BA^*$
+> \le(\|A\|_2+\|B\|_2)\|A-B\|_2 :: multiplication bounds and operator norm below Frobenius norm
+For each fixed power Frobenius norm is unchanged by realignment. Its normalized size stays bounded in probability by the corresponding even moment.
+=treerootnorm \|\mathcal R(\widehat T^j/\sqrt D)\|_2^2=D^{-1}\Tr\widehat T^{2j} :: entries rearranged
+> =O_{\mathbb P}(1) :: @treeempirical at $2j$
+> \|A_F(T)-A_F(\widehat T)\|_2\le\sum_j |a_j|\,|\nu^{-j}-1|\sqrt{A_{2j}} :: $T=\widehat T/\nu$ and $A_{2j}$ in @treeempirical
+> =o_{\mathbb P}(1) :: finite sum and @probability28
+> \|A_F(T)\|_4^2\to(\int F\,d\mu)^2\ \text{in probability} :: @treefourstable, both Frobenius norms bounded by the finite power sums
+Choose such an $F$ approximating $\sqrt x$ to within $\epsilon$ on $[0,4]$. The polynomials from @powererror after rescaling have the exact endpoint value zero because all weight at zero lies at the first sample. The following squared difference has polynomial growth.
+=treerooterror [DEFINED] A=\mathcal R(\sqrt T/\sqrt D)=\mathcal R(\sqrt\rho) :: desired canonical matrix
+> \|A-A_F(T)\|_2^2=\langle(\sqrt x-F(x))^2\rangle_T :: diagonalize before realignment
+> \longrightarrow\int(\sqrt x-F(x))^2\,d\mu\le\epsilon^2 :: @treebalanced for this fixed $F$
+> \|A\|_2^2=\Tr\rho=1 :: norm of the canonical vector
+> \|A_F(T)\|_2\le1+2\epsilon :: triangle inequality on events with error at most $2\epsilon$
+First let $D$ grow with $F$ fixed. On events of probability tending to one the stability bound and the error of the integral then give
+=treecrossroot |\|A\|_4^2-\|A_F(T)\|_4^2|\le(2+2\epsilon)2\epsilon :: @treefourstable and @treerooterror
+> |\int F\,d\mu-8/(3\pi)|\le\epsilon :: support of $\mu$ and @treehalf
+> \|A\|_4^2\to(8/(3\pi))^2\ \text{in probability} :: @treerootnorm and arbitrary $\epsilon$
+> R(u{:}C)=4\log(3\pi/8)+o_{\mathbb P}(1) :: negative logarithm of the fourth power at a positive limit
+This is a constant to leading order. It only forces a constant lower bound on the purification cost. To show that the gap grows, we need to rule out an inexpensive purification even if its registers are very large.
+### Centering the local matrices
+Consider any purification of the crossed pair. If it had low entropy, a short initial part of its Schmidt list might carry almost all the probability. We limit the probability that can fit there by testing the reduced state of that initial part against $T$. The useful estimate separates purely local fluctuations from correlations involving both sites.
+In @treegaussian sum over the $B,v$ indices to obtain the reduction on $u,C$. Here $i,j$ label bond values in the amplitude and its conjugate. Define matrices $F_{ij}$ on $u$ and $G_{ij}$ on $C$ by subtracting the means of the resulting two factors.
+=treecentered \sum_{\ell=1}^b(L_i)_{\ell s}\overline{(L_j)_{\ell s'}}=((L_j^*L_i)^T)_{ss'} :: discard $B$
+> \sum_{t=1}^a(R_i)_{kt}\overline{(R_j)_{k't}}=(R_iR_j^*)_{kk'} :: discard $v$
+> T=\frac b{ma\nu}\sum_{i,j}(L_j^*L_i)^T\otimes R_iR_j^* :: $D=ab$ times the normalized reduction
+> [DEFINED] F_{ij}=(L_j^*L_i)^T-\delta_{ij}I_a :: $b$ terms of variance $1/b$ when indices match
+> [DEFINED] G_{ij}=R_iR_j^*-(a/b)\delta_{ij}I_b :: $a$ such terms
+The product of the two means gives $I/\nu$. Keeping one fluctuation gives two local terms. Keeping both gives a correlation matrix $K$ estimated after realignment.
+=treecenterexpand [DEFINED] K=\frac b{ma\nu}\sum_{ij}F_{ij}\otimes G_{ij} :: product of centered factors
+> [DEFINED] Q_L=m^{-1}\sum_i F_{ii},\qquad Q_R'=\frac b{ma}\sum_i G_{ii} :: local corrections
+> [DEFINED] Q=(\nu^{-1}-1)I+\nu^{-1}(Q_L\otimes I_b+I_a\otimes Q_R') :: absorb the normalization error
+> T=I+Q+K :: expand @treecentered
+Each $L_i$ is tall. Put $R_*=[R_1\ \cdots\ R_m]$ so the adjoint of $R_*$ is tall as well. Their smaller-to-larger dimension ratios both equal $m^{-1/2}$. Use $\zeta=m^{-1/8}$ in @splitmesh.
+=treelocalerror \Pr(\max_i\|F_{ii}\|>2\zeta)\le 2m\cdot9^{2a}e^{-b\zeta^2/4} :: $b$ by $a$ slices, union over $m$
+> \|Q_L\|\le\max_i\|F_{ii}\| :: norm of an average
+> Q_R'=\frac b{ma}R_*R_*^*-I_b :: concatenate the columns
+> \Pr(\|Q_R'\|>2\zeta)\le2\cdot9^{2b}e^{-ma \zeta^2/4} :: apply @splitmesh to $\sqrt b\,R_*^*$
+> b\zeta^2/a=ma \zeta^2/b=m^{1/4} :: both failure probabilities vanish
+> \|Q\|=o_{\mathbb P}(1) :: @treecenterexpand and $\nu\to1$
+We still need the product of fluctuations. Put the vectorized $F_{ij}$ and $G_{ij}$ into columns of matrices $\mathcal F$ and $\mathcal G$ in identical order. Ordinary transpose enters once more.
+=treerealproduct \mathcal R(F_{ij}\otimes G_{ij})=\operatorname{vec}(F_{ij})\operatorname{vec}(G_{ij})^T :: row and column indices in @treegapdef
+> \mathcal R(K)=\frac b{ma\nu}\mathcal F\mathcal G^T :: sum matching columns
+> \|\mathcal R(K)\|\le\frac b{ma\nu}\|\mathcal F\|\,\|\mathcal G\| :: transpose preserves singular values
+Bounding the columns one at a time would lose too much. We next estimate a whole column matrix by summing independent maps.
+### A matrix bound from counting repeated indices
+For this estimate only, let $(s,N)$ be $(a,b)$ or $(b,a)$. Take $N$ independent $s$ by $m$ matrices $Y_l$ with independent circular Gaussian entries of variance $1/s$. Each determines a linear map between spaces of matrices with the Frobenius inner product. In matrix-unit bases the columns of this map are its values on the $m$ by $m$ units $E_{ij}$.
+=treemap [DEFINED] D_l(Z)=Y_l ZY_l^* :: map from dimension $m^2$ to $s^2$
+> \mathbb E D_l(E_{ij})=\delta_{ij}I_s/s :: independent columns and covariance $I_s/s$
+> \|D_l(Z)\|_2\le\|Y_l\|^2\|Z\|_2 :: multiplication bound of @treefourstable
+We want the sum of these maps after subtracting their means. To get bounded terms, set each map to zero on its own event $\|Y_l\|>2$. This retains independence. Write $\widetilde D_l$ for the truncated map. We first estimate the probability of any change and the shift of the mean.
+=treemaptruncate [DEFINED] p_s=2\cdot9^{2m}e^{-s/16} :: @splitmesh with $z=1/2$
+> \Pr(\|Y_l\|>2)\le p_s :: such a norm implies $\|Y_l^*Y_l-I\|>1$
+> \Pr(\text{any change})\le Np_s :: union bound
+> \mathbb E\|Y_l\|_2^4=sm(sm+1)/s^2 :: sum of $sm$ unit exponentials divided by $s$, @expmoments24
+> \|\mathbb E\sum_l(D_l-\widetilde D_l)\|\le N\sqrt{m(m+1/s)}\sqrt{p_s} :: @treemap and Cauchy–Schwarz against each discarded indicator
+> =o(1) :: $s\ge m^2$, $N\le m^{5/2}$ and exponential decay
+Both the change probability and the centering error vanish. For a rectangular map subtract its truncated mean and place it in a Hermitian block matrix. Squaring that matrix allows us to estimate its largest singular value using an even trace power.
+=treedilation [DEFINED] H_l=\widetilde D_l-\mathbb E\widetilde D_l :: independent centered maps
+> \|H_l\|\le4+4=8 :: @treemap after truncation
+> [DEFINED] X_l=\begin{pmatrix}0&H_l\\H_l^*&0\end{pmatrix},\quad d_*=s^2+m^2 :: Hermitian matrices of size $d_*$
+> (\sum_l X_l)^2=\begin{pmatrix}HH^*&0\\0&H^*H\end{pmatrix},\quad H=\sum_l H_l :: block multiplication
+> \|\sum_l X_l\|=\|H\|,\qquad \|X_l\|=\|H_l\| :: largest eigenvalues of the squares
+Let $k=\lceil6\log m\rceil$, eventually between one and $N$. In the expansion of the trace of the $2k$th power, a term is a word of $2k$ indices. An index occurring just once gives zero expectation. Holding all the others fixed leaves that factor linear and centered. Every remaining word therefore uses at most $k$ different indices. We can enlarge its index set to size $k$ and overcount.
+=treewords \#\text{remaining words}\le\binom Nk k^{2k} :: choose an allowed set and fill each position
+> \binom Nk(k/N)^k\le(1+k/N)^N\le e^k :: one binomial term and @logineq
+> \binom Nk k^{2k}\le(eNk)^k :: multiply by $(Nk)^k$
+> |\Tr X_{i_1}\cdots X_{i_{2k}}|\le d_*8^{2k} :: bound each diagonal entry by the product of norms
+> \mathbb E\Tr(\sum_l X_l)^{2k}\le d_*8^{2k}(eNk)^k :: sum absolute bounds
+Each eigenvalue contributes a nonnegative even power, so a large norm would force at least one large contribution to the trace.
+=treemaptail \Pr(\|H\|>16\sqrt{eNk})\le\frac{\mathbb E\Tr(\sum_l X_l)^{2k}}{16^{2k}(eNk)^k} :: @treedilation and Markov
+> \le d_*4^{-k} :: @treewords
+> \le2m^{5-6\log4}\to0 :: $d_*\le2m^5$ and the choice of $k$
+> \|\sum_l(D_l-\mathbb E D_l)\|=O_{\mathbb P}(\sqrt{N\log m}) :: undo @treemaptruncate, including the centering error
+To obtain $\mathcal F$ take one matrix per row of the $L_i$. To obtain $\mathcal G$ take one per column of the $R_i$. The factor in the first choice changes the entry variance from $1/b$ to $1/a$. Distinct rows or distinct columns respectively use disjoint Gaussian entries.
+=treemapapply (Y_l)_{hi}=\sqrt{b/a}\,(L_i)_{lh}\quad(s=a,N=b) :: variance $1/a$
+> F_{ij}=(a/b)\sum_l(D_l-\mathbb E D_l)(E_{ij}) :: first line of @treecentered with this scaling
+> \|\mathcal F\|=O_{\mathbb P}(a\sqrt{\log m/b}) :: @treemaptail times $a/b$
+> (Y_l)_{hi}=(R_i)_{hl}\quad(s=b,N=a) :: variance $1/b$
+> G_{ij}=\sum_l(D_l-\mathbb E D_l)(E_{ij}) :: second line of @treecentered
+> \|\mathcal G\|=O_{\mathbb P}(\sqrt{a\log m}) :: @treemaptail
+> \|\mathcal R(K)\|=O_{\mathbb P}(\sqrt D\,\log m/m) :: multiply in @treerealproduct with $D=ab$ and $\nu\to1$
+### A test that covers every purification
+Take a unit purification $\xi$ on $uU{:}CV$ for arbitrary additional registers $U,V$. List its positive Schmidt probabilities $p_i$ in decreasing order. Let $A_i,B_i$ be the amplitude matrices of its two unit Schmidt vectors, with the physical indices as rows. Keep the first $r$ terms, or all if fewer, without renormalizing. Write $\eta$ for this truncated vector and $z$ for its squared norm.
+=treeprefix \ket\xi=\sum_i\sqrt{p_i}\ket{A_i}\ket{B_i} :: @schmidt across the enlarged laboratories
+> [DEFINED] \ket\eta=\sum_{i\le r}\sqrt{p_i}\ket{A_i}\ket{B_i} :: retain the leading terms
+> z=\langle\eta,\xi\rangle=\|\eta\|^2=\sum_{i\le r}p_i :: orthonormal Schmidt vectors
+> [DEFINED] \tau=\Tr_{UV}\ket\eta\bra\eta :: physical reduction of trace $z$
+> \tau=\sum_{i,j\le r}\sqrt{p_i p_j}\,A_iA_j^*\otimes B_iB_j^* :: trace the ancillary column indices
+Although the additional dimensions are unrestricted, each physical marginal is nearly uniform. Its positivity constrains each individual Schmidt term.
+=treeprefixmarg p_i A_iA_i^*\le\sum_j p_j A_jA_j^*=\rho_u :: @twoschmidttrace and trace over $U$
+> p_i B_iB_i^*\le\sum_j p_j B_jB_j^*=\rho_C :: trace over $V$ instead
+> \|A_i\|^2\le(1+\epsilon)/(ap_i) :: @treeflat29 on $u$
+> \|B_i\|^2\le(1+\epsilon)/(bp_i) :: @treeflat29 on $C$
+The Frobenius norm of each amplitude matrix is one. In a product we can use the operator norm on either factor. Choose the factor with the larger Schmidt probability.
+=treeprefixproduct \|A_iA_j^*\|_2\le\min(\|A_i\|\|A_j\|_2,\|A_i\|_2\|A_j\|) :: multiplication bound in @treefourstable
+> \le\sqrt{\frac{1+\epsilon}{a\max(p_i,p_j)}} :: @treeprefixmarg
+> \|B_iB_j^*\|_2\le\sqrt{\frac{1+\epsilon}{b\max(p_i,p_j)}} :: use the second marginal and unit Frobenius norms
+> \sqrt{p_i p_j}\,\|A_iA_j^*\|_2\|B_iB_j^*\|_2\le\frac{1+\epsilon}{\sqrt D} :: geometric mean bounded by maximum
+Realignment preserves the entrywise inner product. The realignment of each product in @treeprefix has rank at most one. For any vectors $a',b'$ and matrix $Y$ of matching dimensions the pairing with $a'(b')^T$ is bounded using the operator norm of $Y$. This is the reason for estimating the realigned correlation matrix.
+=treeprefixbound |\Tr[(a'(b')^T)^*Y]|=|(a')^*Y\bar b'| :: trace the outer product
+> \le\|a'\|\|b'\|\|Y\| :: Cauchy–Schwarz
+> |\Tr K\tau|\le r^2(1+\epsilon)\|\mathcal R(K)\|/\sqrt D :: @treeprefixproduct and @treerealproduct on each summand, $\tau$ Hermitian
+> =O_{\mathbb P}(r^2\log m/m) :: @treemapapply
+> |\Tr Q\tau|\le z\|Q\|=o_{\mathbb P}(1) :: diagonalize positive $\tau$, then @treelocalerror
+Choose $r$ so the first error also vanishes. All constants so far depend only on the physical input. Thus the estimates hold on one event for all possible purifications without a choice of basis or a bound on their dimensions.
+=treeweight [DEFINED] r=\lfloor\sqrt m/\log m\rfloor :: grows without bound
+> r^2\log m/m\le1/\log m\to0 :: square the upper bound
+> \Tr T\tau=z+o_{\mathbb P}(1) :: @treecenterexpand and @treeprefixbound
+> [DEFINED] W=T+I/2 :: strictly positive matrix on $uC$
+> \Tr W\tau=3z/2+o_{\mathbb P}(1) :: add half the trace
+> \Tr W^{-1}\rho=\langle x/(x+1/2)\rangle_T :: $\rho=T/D$
+> =1/2+o_{\mathbb P}(1) :: @treebalanced and @treeresolvent
+These are the two factors in a weighted Cauchy–Schwarz inequality. Extend $W$ by the identity on the additional registers. Insert the square root on the truncated vector and its inverse on the full vector.
+=treeoverlap z^2=|\langle W^{1/2}\eta,W^{-1/2}\xi\rangle|^2 :: @treeprefix and cancellation
+> \le\|W^{1/2}\eta\|^2\,\|W^{-1/2}\xi\|^2 :: Cauchy–Schwarz
+> =(\Tr W\tau)(\Tr W^{-1}\rho) :: reduce to the physical registers
+> \le3z/4+o_{\mathbb P}(1) :: @treeweight with $0\le z\le1$
+> \tfrac34(z-\tfrac34)\le z(z-\tfrac34)\quad(z>3/4) :: both factors positive
+> z\le3/4+o_{\mathbb P}(1) :: combine with the case $z\le3/4$, no division by $z$
+At least a quarter of the probability, up to a vanishing error, lies outside the retained terms. Every omitted probability is at most $1/r$, since the first $r$ probabilities each dominate the omitted one.
+=treecrosscost H(p)\ge\sum_{i>r}p_i\log(1/p_i) :: drop nonnegative terms
+> r p_i\le\sum_{j\le r}p_j=z\le1\quad(i>r) :: probabilities listed in decreasing order
+> H(p)\ge(1-z)\log r :: omitted mass and previous inequality
+> r=(\sqrt m/L)(1+O(L/\sqrt m)) :: rounding by less than one
+> \log r=L/2-\log L+o(1) :: expand the logarithm at one
+> E(u{:}C)\ge(1/8-o_{\mathbb P}(1))L :: @treeoverlap for every purification and $\log L=o(L)$
+> E(u{:}C)\le L :: bond trial @treetrial
+> G(u{:}C)\ge(1/4-o_{\mathbb P}(1))L :: double the lower bound and absorb the bounded reading @treecrossroot
+> G(u{:}C)\le2L-4\log(3\pi/8)+o_{\mathbb P}(1) :: subtract the reading from twice the upper bound
+Exchanging the independent tensors carries $u{:}C$ to $v{:}B$ with the same law, so both bounds hold together by a union bound. The coefficient of growth for these singleton pairs remains uncertain. Ranking all twenty-five entries could therefore confound the detector. The twelve doubleton against singleton tests alone give the split and the relative size estimate in @treegaps.
+## 29.3 | The graph and its size can be recovered while the vector remains unknown
+Which parts of the source can four laboratories infer if they exchange only numbers? Section 29.2 gave a relative estimate of the bond dimension. Even a tiny relative error can leave many possible integers. We first ask what ordinary entropies determine about the tree. We then use a gap tending to zero to distinguish neighboring allowed sizes. Finally we test whether even infinitely precise values could replace the amplitudes.
+!LEDGER|R171|For the two tensors in A2902 a fit of the entropy cuts to errors small compared with $L$ forces the split among the specified trees. In this ensemble a sufficiently precise bond gap recovers the integer $m$. Conjugate inputs have identical spectral and purification data, yet their best overlap after local isometries tends to zero in probability.
+### A cheap cut fixes the tree
+Imagine the three costs below at $m=16$. These are the terms retained in the entropy estimates. They illustrate how a fit works, without assigning a confidence level at that size.
+=treefitexample [DEFINED] L_0=\log16\simeq2.772589 :: trial value in nats
+> 4L_0\simeq11.090355 :: prediction for $uv$
+> (9/2)L_0-1/2\simeq11.976649 :: prediction for $uC$
+> 2L_0\simeq5.545177 :: smaller singleton prediction
+Even the smallest single laboratory has higher entropy than the joint group $uB$ with predicted entropy $L_0$. This reversal constrains the graph. In the growing family we have the following readings up to simultaneous additive errors tending to zero in probability.
+=treeinverse (S(u),S(v))=(2L,2L)+o_{\mathbb P}(1) :: @treeuniform with @treeflat29 on both small legs
+> (S(B),S(C))=(5L/2,5L/2)+o_{\mathbb P}(1) :: @treeuniform with @treeflat29 on the larger legs
+> S(uB)=L+o_{\mathbb P}(1) :: @treeuniform with @treebond29 on the occupied support
+> S(uv)=4L+o_{\mathbb P}(1) :: @treeuniform with @treeflat29 on the joint small legs
+> S(uC)=9L/2-1/2+o_{\mathbb P}(1) :: @treecross29 on the tied cut
+Every other nontrivial group is a complement of one in @treeinverse and has its entropy by @equal. An admissible fit assigns a nonnegative cost to each edge. Color the leaves in the selected group black and the others white. Minimize the sum of the costs along edges of different colors over the colors of the interior vertices. Denote this minimum by $C(D)$ for a tested group $D$.
+For the original tree give each pendant edge, the edge ending at a leaf, the logarithm of its leaf dimension. Give the interior edge cost $L$. In the next array the two bits at the top are the colors of the $uB$ vertex and the $vC$ vertex in that order, with one for black. The row for $uC$ illustrates a degeneracy. Either constant coloring gives the least cost.
+=treecolors C_{10}(uC)/L=5/2+5/2+1 :: pay for $B,C$ and the bond
+> C_{01}(uC)/L=2+2+1 :: pay for $u,v$ and the bond
+> C_{00}(uC)/L=2+5/2 :: pay for $u,C$
+> C_{11}(uC)/L=5/2+2 :: pay for $B,v$
+> \begin{array}{c|rrrr}D&00&11&10&01\\ \hline u&2&7&7/2&15/2\\ B&5/2&13/2&3&8\\ uB&9/2&9/2&1&10\\ uv&4&5&11/2&11/2\\ uC&9/2&9/2&6&5\end{array} :: add opposite-colored edge costs in units of $L$
+> \max_D|C(D)-S(D)|=\tfrac12+o_{\mathbb P}(1) :: row minima, @treeinverse and exchange the two vertices for $v,C$
+Now allow the weights and even the tree to change. Work on events where the errors in @treeinverse are bounded by a deterministic tolerance tending to zero, as in @probability28. Suppose all fitted errors are $o(L)$. In the candidate tree let $k$ count the internal vertices. Every tree of at least two vertices loses one edge and one vertex when a leaf is removed. Repeating until one vertex remains gives one fewer edge than vertices.
+=treetopology \#\text{edges}=k+3 :: four leaves
+> \sum_{\rm internal}\deg=2(k+3)-4 :: count each edge end and subtract the leaves
+> \sum_{\rm internal}(\deg-2)=2 :: subtract $2k$
+> k\in\{1,2\} :: each internal degree at least three by A2902
+The alternatives are a single vertex of degree four or two vertices of degree three joined by one edge. A pendant edge is always a candidate cut for its leaf. This bounds its cost from below even though another cut might at first seem cheaper.
+=treeweights w_i\ge C(i)\ge 2L-o(L) :: singleton readings, $i=u,B,v,C$
+> C(uB)=L+o(L)<\min_i w_i :: @treeinverse for large $m$
+> w_{\rm interior}=C(uB) :: no pendant affordable, a nonempty cut required
+Only the tree with two vertices is possible, with one vertex for $uB$ and the other for $vC$. To isolate a leaf while keeping its pendant intact, its neighbor must have the leaf's color. This cuts the sibling's pendant. Keeping the interior edge intact would cut both pendants at the far vertex.
+=treependant C_{\rm avoid}(i)\ge 2L-o(L)+\min\{L-o(L),4L-o(L)\} :: @treeweights, costs nonnegative
+> \ge3L-o(L) :: lower endpoint of each alternative
+> >5L/2+o(L)\ge C(i) :: largest fitted singleton for large $m$
+> w_i=C(i) :: the pendant by itself attains the minimum
+Thus even an approximate fit fixes each edge cost to the precision of the corresponding reading. Subdividing any bond with identity tensors would preserve all cuts if two-valent vertices were allowed.
+### An integer from a small gap
+Suppose the detector supplies the gap for the pure split identified in §29.2. None of the local dimensions need be supplied. If they were known, $a=m^2$ alone would suffice. The positive Schmidt probabilities on this split are nearly equal. The first nonzero term in their spread will specify the required resolution.
+=treefinetest G_{\rm trial}=2\cdot16^{-7/2}=1/8192 :: put $m=16$ in the leading term derived below
+> (2/G_{\rm trial})^{1/7}=4 :: seventh root
+> 4^2=16 :: square after rounding to the nearest integer
+The leading term comes from fluctuations of the two Gram matrices in @treebond29. Put $N=ab$ for the number of rows in each matrix of bond columns. This $N$ is local to §29.3. The ordinary transpose on the right is essential because the two tensors are contracted without complex conjugation.
+=treefluct [DEFINED] A=J_L^*J_L-I,\quad B_0=(J_R^*J_R)^T-I :: $m$ by $m$ centered Gram matrices
+> [DEFINED] r=\sqrt{m/N}=m^{-7/4} :: $N=m^{9/2}$
+> \|A\|+\|B_0\|=O_{\mathbb P}(r) :: operator norm estimate @treegram for both column matrices, transpose preserves singular values
+> [DEFINED] H=(I+A)^{1/2},\quad Z=H(I+B_0)H :: positive square root and positive matrix
+> m p_i=\lambda_i(Z)/(\tau Z),\quad \tau Z=\Tr Z/m :: positive probabilities from @treepolar after normalization
+The first-order error in $Z$ is a sum of independent centered matrices. We need the next error in operator norm because the individual deviations will be squared. Use the estimate on the square root from the support calculation in §29.2.
+=treelinear \|H-I\|\le\|J_L^*J_L-I\|=\|A\| :: @treeimage with $H$ and $A$ as in @treefluct
+> \|H\|\le 1+\|A\|=O_{\mathbb P}(1) :: triangle inequality and @treefluct
+> Z=I+A+HB_0H :: $H^2=I+A$
+> HB_0H-B_0=(H-I)B_0H+B_0(H-I) :: insert $B_0H$
+> \|HB_0H-B_0\|\le\|H-I\|\|B_0\|(\|H\|+1) :: product inequality
+> Z=I+D+O_{\mathbb P}(r^2),\quad D=A+B_0 :: @treefluct and @probability28
+The columns of $J_L,J_R$ are independent Gaussian samples scaled by $1/\sqrt N$. Forming a Gram matrix adds one outer product per row. Coordinate conjugation preserves the circular Gaussian law, so both centered matrices supply the same type of summand. There are twice as many summands as in one matrix, still divided by $N$.
+=treerows D\ \overset{\rm law}{=}\ \frac1N\sum_{\ell=1}^{2N}H_\ell :: independent rows of the two matrices
+> [DEFINED] H_\ell=z_\ell z_\ell^*-I,\qquad s_\ell=z_\ell^*z_\ell :: standard complex Gaussian columns of length $m$
+> \mathbb E H_\ell=0 :: covariance $I$
+> \Tr H_\ell=s_\ell-m :: trace the outer product
+> \Tr H_\ell^2=s_\ell^2-2s_\ell+m :: multiply the two factors first
+Dropping the index, $s$ is the sum of $m$ independent unit-mean exponentials. Its integer moments also enter the ring problem. At nonnegative integer $j$, list the multiplicities of the $m$ coordinates in a product of $j$ factors.
+=treeradial \mathbb E s^j=\sum_{k_1+\cdots+k_m=j}\frac{j!}{\prod_i k_i!}\prod_i\mathbb E|z_i|^{2k_i} :: multinomial expansion and independence
+> =\sum_{k_1+\cdots+k_m=j} j! :: @expmoments24 iterated to order zero
+> =j!\binom{m+j-1}{j} :: arrange $j$ marks and $m-1$ dividers
+> =\prod_{i=0}^{j-1}(m+i) :: cancel factorials
+> \mathbb E s=m,\quad \operatorname{Var}s=m :: first two moments
+The diagonal terms in the square of the matrix sum are independent. For one such term let $T=\Tr H_\ell^2$. Its variance involves moments through order four.
+=treerowvariance \mathbb E T=m(m+1)-2m+m=m^2 :: @treerows and @treeradial
+> T^2=s^4-4s^3+(4+2m)s^2-4ms+m^2 :: square the polynomial
+> \mathbb E T^2=m(m+1)[(m+2)(m+3)-4(m+2)+4+2m]-3m^2 :: @treeradial
+> =m(m+1)(m^2+3m+2)-3m^2 :: collect terms
+> \operatorname{Var}T=4m^3+2m^2+2m :: expand and subtract $m^4$
+An off-diagonal term $U_{ij}=\Tr H_i H_j$ for $i<j$ is real, since taking the adjoint reverses the factors and the trace permits a cyclic shift. Hold $H_i$ fixed and use its eigenbasis, with eigenvalues $\lambda_l$. The coordinates $w_l$ of $z_j$ remain independent standard complex Gaussians in that basis.
+=treeoffdiag U_{ij}=z_j^*H_i z_j-\Tr H_i :: @treerows
+> =\sum_l\lambda_l(|w_l|^2-1) :: diagonal basis
+> \mathbb E[U_{ij}\mid H_i]=0 :: each square has mean one
+> \mathbb E[U_{ij}^2\mid H_i]=\sum_l\lambda_l^2 :: independence and unit variance
+> \mathbb E U_{ij}^2=\mathbb E\Tr H_i^2=m^2 :: @treerowvariance
+Two distinct unordered pairs either are independent or share one index. In the second case condition on that index. The two remaining rows are independent, and each conditional mean vanishes by @treeoffdiag. A diagonal term involving the shared row is fixed in this conditioning, so its covariance with the off-diagonal term also vanishes. Hence the variances add with the off-diagonal coefficient squared.
+=treesecond \tau(D^2)=\frac{\sum_i\Tr H_i^2+2\sum_{i<j} U_{ij}}{mN^2} :: expand @treerows under normalized trace
+> \mathbb E\tau(D^2)=2Nm^2/(mN^2)=2r^2 :: @treerowvariance and @treeoffdiag
+> \operatorname{Var}(\tau(D^2))=\frac{2N\operatorname{Var}T+4\binom{2N}{2}m^2}{m^2N^4} :: uncorrelated terms
+> =O(m/N^3+1/N^2)=O(1/N^2) :: @treerowvariance and $m\le N$
+> \mathbb E(\tau D)^2=\frac{2Nm}{m^2N^2}=\frac{2}{mN} :: variance of the centered sum of traces in @treerows
+For a centered real variable of variance $v$, its probability of exceeding $K\sqrt v$ in absolute value is at most $1/K^2$ by applying Markov to its square when $v>0$. A zero variance makes the variable zero almost surely. This gives the precision needed for the first two traces.
+=treescales \tau(D^2)=2r^2+O_{\mathbb P}(1/N) :: @treesecond
+> =2r^2+O_{\mathbb P}(r^2/m) :: $r^2=m/N$
+> (\tau D)^2=O_{\mathbb P}(1/(mN)) :: Markov on the last line of @treesecond
+> =O_{\mathbb P}(r^2/m^2) :: substitute $N$
+Trace normalization removes the mean deviation. For the normalized trace of any matrix the absolute value is at most its operator norm, by averaging diagonal entries. We may therefore take the trace of the norm estimate @treelinear.
+=treecenter [DEFINED] t=\tau Z-1=\tau D+O_{\mathbb P}(r^2) :: @treelinear
+> t=O_{\mathbb P}(r) :: @treefluct
+> (1+t)^{-1}=1-t+t^2/(1+t) :: exact identity on $|t|\le1/2$
+> =1-\tau D+O_{\mathbb P}(r^2) :: denominator at least $1/2$ with probability tending to one
+> [DEFINED] D'=Z/(\tau Z)-I :: eigenvalues $x_i=mp_i-1$ by @treefluct
+> D'=D-(\tau D)I+O_{\mathbb P}(r^2) :: multiply the expansions and subtract $I$
+Set $D_0=D-(\tau D)I$. In squaring $D'$ every product with a remainder is smaller by at least one power of $r$ than the leading square. This remains true when the matrices do not commute.
+=treevariance \|(D')^2-D_0^2\|\le(\|D'\|+\|D_0\|)\|D'-D_0\| :: insert $D'D_0$
+> =O_{\mathbb P}(r^3) :: @treecenter
+> [DEFINED] v_2=\tau((D')^2)=\frac1m\sum_i x_i^2 :: diagonalize
+> v_2=\tau(D^2)-(\tau D)^2+O_{\mathbb P}(r^3) :: expand $\tau(D_0^2)$
+> =2r^2(1+O_{\mathbb P}(1/m)) :: @treescales and $r=m^{-7/4}$
+The Shannon and collision entropies have different coefficients of this variance. Work on the event that every $|x_i|\le1/2$, of probability tending to one by @treecenter. For $f(x)=(1+x)\log(1+x)$ the third derivative controls the remainder uniformly there.
+=treeentropy f'(x)=1+\log(1+x),\qquad f''(x)=1/(1+x) :: differentiate
+> |f'''(x)|=(1+x)^{-2}\le4 :: on the stated interval
+> f(x)=x+x^2/2+O(|x|^3) :: Taylor expansion at zero
+> L-H(p)=\frac1m\sum_i f(x_i) :: $p_i=(1+x_i)/m$
+> =v_2/2+O_{\mathbb P}(r^3) :: $\sum_i x_i=0$ and $\max_i |x_i|=\|D'\|$
+> m\sum_i p_i^2=\frac1m\sum_i(1+x_i)^2=1+v_2 :: zero linear average
+> L-H_2(p)=\log(1+v_2)=v_2+O_{\mathbb P}(r^4) :: bounded second derivative near zero
+Both deficits are positive to leading order. The larger deficit is the collision deficit. The gap subtracts the smaller one from it and then doubles.
+=treefine G_* =2[H(p)-H_2(p)] :: @purelink27 on $uB{:}vC$
+> =2[(L-H_2(p))-(L-H(p))] :: add and subtract $L$
+> =v_2+O_{\mathbb P}(r^3) :: @treeentropy
+> =2m^{-7/2}(1+O_{\mathbb P}(1/m)) :: @treevariance
+A detector supplies a number $g$ for this entry. Suppose its extra absolute error is $o(m^{-4})$. Restrict to the event that the split has been identified correctly. Its complement has probability tending to zero by @treegaps.
+=treeround \frac{g-G_*}{2m^{-7/2}}=o(m^{-1/2}) :: divide the error by the leading gap
+> \frac g{2m^{-7/2}}=1+o_{\mathbb P}(m^{-1/2}) :: @treefine
+> (2/g)^{1/7}=\sqrt m\,(1+o_{\mathbb P}(m^{-1/2})) :: bounded derivative of $z^{-1/7}$ near one
+> =\sqrt m+o_{\mathbb P}(1) :: multiply the error by $\sqrt m$
+The reading is therefore positive with probability tending to one. The distance to the integer $\sqrt m$ is less than a half with probability tending to one. Rounding and squaring then gives $m$. This accuracy requires a much finer measurement than the one used to locate the split.
+### The amplitudes fix a minimum factorization
+If a record of the amplitudes is available, place $uB$ on the rows and $vC$ on the columns of its matrix $F$. The $m$ positive singular values go into the diagonal matrix $\Sigma$ of a compact singular value decomposition. The physical right ket carries a conjugation when its columns are written as entries of a tensor.
+=treefactor F=U\Sigma V^* :: @svd with the positive singular values only
+> [DEFINED] X=U\sqrt\Sigma,\qquad Y=\overline V\sqrt\Sigma :: split each singular value evenly
+> XY^T=U\sqrt\Sigma\sqrt\Sigma V^*=F :: sum over the bond
+Suppose $F=X_1Y_1^T$ uses the minimum of $m$ columns. Each factor has full column rank, since a smaller rank would force $F$ to have rank below $m$. Any two such left factors are bases of the same space.
+=treegauge \operatorname{ran}F\subseteq\operatorname{ran}X_1,\qquad \dim\operatorname{ran}F=\dim\operatorname{ran}X_1=m :: product and rank
+> \operatorname{ran}X_1=\operatorname{ran}F=\operatorname{ran}X :: apply both inclusions with equal dimensions
+> X_1=XT :: invertible change of basis $T$
+> XT Y_1^T=XY^T :: equality of products
+> T Y_1^T=Y^T :: multiply by $(X^*X)^{-1}X^*$
+> Y_1=Y(T^{-1})^T :: solve and transpose
+The state fixes the two minimum factors up to this change of bond coordinates. A scalar in the unnormalized contraction also disappears on normalization if it is positive. A complex scalar of modulus one changes only the overall phase.
+An error bound for smaller ranks extends this argument beyond trees. For example, a target with Schmidt probabilities $3/4,1/4$ has squared overlap at most $3/4$ with a normalized product. An unnormalized product can match the first amplitude but must still miss squared norm at least $1/4$.
+Let $p_i$ be the target probabilities in decreasing order and $q_i$ those of a unit vector $w$ of rank at most $k$. Pad the lists by zeros. Local isometries into common spaces preserve these lists, since they carry orthonormal Schmidt families to orthonormal families. Invoke the ordered overlap bound with the additional state in @sorted27 taken one-dimensional.
+=treecap29 |\langle w,\psi\rangle|\le\sum_{i\le k}\sqrt{p_i q_i} :: @sorted27 on the two sides of this cut
+> \le\sqrt{\sum_{i\le k}p_i} :: Cauchy–Schwarz and $\sum_iq_i=1$
+> [DEFINED] h_k=\sum_{i\le k}p_i :: retained probability
+> \|\psi-\lambda w\|^2\ge1+|\lambda|^2-2|\lambda|\sqrt{h_k} :: expand the squared norm
+> =1-h_k+(|\lambda|-\sqrt{h_k})^2 :: complete the square
+> \ge1-h_k :: includes $\lambda=0$
+Keeping the first $k$ Schmidt terms gives squared error exactly $1-h_k$ by orthogonality. Dividing that truncation by $\sqrt{h_k}$ gives a unit vector attaining the overlap bound whenever $h_k>0$.
+### Identical readings from distant vectors
+Without the amplitudes we could try to infer the state from all reduced spectra, all reflected spectra and all purification costs. Fix product bases and conjugate each amplitude. Conjugation commutes with the partial trace because the latter sums entries. The positive square root is carried to the positive square root by conjugating an eigenbasis.
+=treecopies \rho_D(\bar\psi)=\overline{\rho_D(\psi)} :: trace out every complementary index
+> \sqrt{\rho_D(\bar\psi)}=\overline{\sqrt{\rho_D(\psi)}} :: nonnegative eigenvalues are real
+> \mathcal R(\sqrt{\rho_D(\bar\psi)})=\overline{\mathcal R(\sqrt{\rho_D(\psi)})} :: reordering entries
+> \operatorname{spec}_+(\bar M M^T)=\operatorname{spec}_+(MM^*) :: conjugate an eigenbasis, $M$ the realigned matrix
+This preserves all the stated spectra. Conjugating any purification gives a purification for the conjugate pair with the same entropy. A second conjugation gives the inverse correspondence, so even the sets of attainable costs agree. The conjugate is itself a draw from A2902 in distribution, since all Gaussian coordinates are circular and the Bell contraction has real coefficients.
+Could a choice of local complex-linear isometries undo conjugation on this particular vector? A bound for one choice would leave open the possibility of choosing better isometries after measuring the source. We estimate the supremum over all choices. For each site $j$ let $U_j,V_j$ embed its space of dimension $d_j$ into a common space of any dimension. All overlaps reduce to tests on the original spaces.
+=treelocal [DEFINED] K_j=U_j^*V_j,\quad K=\bigotimes_{j=1}^4 K_j :: compare the two embeddings
+> \|K_j\|\le1,\qquad\|K\|\le1 :: isometries have norm one and tensor singular values multiply
+> \langle(\bigotimes_j U_j)\psi,(\bigotimes_j V_j)\bar\psi\rangle=\langle\psi,K\bar\psi\rangle :: move the first embedding to its adjoint
+It suffices to allow every contraction $K_j$ on the original site. To keep most of the randomness available, condition only on the second tensor. Use @splitdata for A2902 in terminal order $u,B,v,C$. The first tensor is a uniform unit vector $g$ in complex dimension $n=abm$. The second tensor scaled by $\sqrt m$ gives a map $V$ from the bond to $vC$. Its singular values lie in $[1/2,2]$ on an event of probability tending to one. Fix any such $V$.
+=treeconditional [DEFINED] W=I_{uB}\otimes V,\qquad \psi(g)=Wg/\|Wg\| :: @splitdata after normalization
+> \|Wg\|\ge1/2,\qquad\|W\|\le2 :: bounds on the singular values
+> \|\psi(g)-\psi(h)\|\le\frac{\|Wg-Wh\|+|\|Wh\|-\|Wg\||}{\|Wg\|} :: insert $Wh/\|Wg\|$ for unit $h$
+> \le4\|W(g-h)\| :: reverse triangle inequality and lower bound
+> \le8\|g-h\| :: upper bound
+The complex overlap has zero mean even at this fixed $V$. A quarter turn of the first tensor leaves its distribution unchanged and multiplies both the bra and the conjugate ket by $-i$.
+=treelip [DEFINED] f_K(g)=\langle\psi(g),K\overline{\psi(g)}\rangle :: fixed contractions in @treelocal
+> f_K(ig)=(-i)^2 f_K(g)=-f_K(g) :: $\psi(ig)=i\psi(g)$
+> \mathbb E_g f_K=0 :: uniform direction
+> |f_K(g)-f_K(h)|\le2\|\psi(g)-\psi(h)\| :: change the bra and then the ket
+> \le16\|g-h\| :: @treeconditional
+Both real components obey this last bound. Concentration on the sphere controls each one. Write $c_0=1/(32\pi^2)$ as in @sphere27 and use real dimension $2n$.
+=treeoneoverlap |f_K|>t/2\ \Longrightarrow\ \max(|\Re f_K|,|\Im f_K|)>t/(2\sqrt2) :: sum of two squares
+> \Pr_g(|f_K|>t/2)\le8\exp[-c_0(2n)t^2/(8\cdot16^2)] :: @sphere27 twice and @treelip
+> =8\exp[-c_0nt^2/1024] :: simplify
+For a finite test list take a net of mesh $t/16$ in Frobenius norm on each site's contraction ball, with centers inside the ball. The operator norm is bounded by the Frobenius norm. A matrix contraction has at most $d_j$ singular values, all at most one. Thus the containing ball in real dimension $2d_j^2$ has radius $\sqrt{d_j}$. Apply the separated-ball count of @netvolume27, rescaling this radius to one.
+=treeclosenet \#\mathcal N_j\le(1+32\sqrt{d_j}/t)^{2d_j^2} :: mesh $t/(16\sqrt{d_j})$ after rescaling
+> \|K-\bigotimes_j K_j'\|\le\sum_j\|K_j-K_j'\| :: replace the four factors successively, other norms at most one
+> \le4t/16=t/4 :: choose $K_j'\in\mathcal N_j$
+> |f_K-f_{\otimes_j K_j'}|\le t/4 :: unit bra and ket
+The list must be fixed before the first tensor is drawn. Its logarithmic size is smaller than the concentration exponent because each laboratory is smaller than the sphere of the first tensor by a sufficient power.
+=treeconjugate [DEFINED] t=m^{-1/5},\quad N_*=\prod_j\#\mathcal N_j :: one choice per site
+> \log N_*\le8m^5\log(1+32m^{5/4}/t) :: @treeclosenet with $d_j\le m^{5/2}$
+> =O(m^5\log m) :: substitute $t$
+> nt^2=m^{11/2-2/5}=m^{51/10} :: $n=abm$
+> \Pr_g(\sup_K |f_K|>t)\le8N_*\exp[-c_0m^{51/10}/1024] :: a net test must exceed $t/2$, @treeoneoverlap
+> \longrightarrow0 :: $m^5\log m=o(m^{51/10})$
+The bound holds for every conditioned tensor on the good event. Adding that event's vanishing failure probability removes the conditioning. The freedom to change an overall phase means we can maximize the real part of the overlap by maximizing its modulus.
+=treedistance \inf_{U,V}\|U\psi-V\bar\psi\|^2=2-2\sup_{U,V}|\langle U\psi,V\bar\psi\rangle| :: unit vectors and phase choice, product embeddings
+> =2+o_{\mathbb P}(1) :: @treelocal and @treeconjugate
+Thus the same numbers can describe vectors whose best distance tends to $\sqrt2$. A detector reading the prescribed scalars can identify the tree and, at sufficient resolution, its integer size. Even perfect accuracy on these scalars leaves the amplitudes undetermined.
+## 29.4 | A ring example with eighteen small gaps
+The tree test used two large gaps. What could small gaps tell us on a ring? We give four laboratories a state whose entropies agree exactly with the cut costs of a proposed ring. All eighteen purification gaps obtained by treating two sites as one laboratory are small. To know this we must minimize over all purifications, including those that combine different parts of the source. The final calculation asks how much a coherent choice among many rings could help. The cut cost allows severing a physical output leg for $\log X$, as well as an internal edge for $\log M$. The enlarged cap $100M$ applies only to the internal bonds of competitors.
+!INPUT|A2903|
+!LEDGER|R174|In A2903 the eighteen minima can be evaluated and every corresponding gap is below $0.00025$ nats. Perfectly readable common labels at the two opposite sites reduce approximation to a single branch, which the rank bound of §29.5 excludes at vector error $10^{-3}$.
+### The probabilities and the phase
+Each laboratory holds four kinds of registers. Two layers carry phases, one layer carries links between neighbors and a fourth layer has no correlations on any pair. The dimensions can be large even with the link rank $N$ set to one. This $N$ now labels the ring family and is independent of the row count in §29.3.
+=phaseexample [DEFINED] d=16384,\quad q=2dN+1 :: A2903 with positive integer $N$
+> [DEFINED] X=(dN)^2q,\qquad M=(d+1)Nq :: physical leg at each site, internal edge at the prescribed cut cost
+> N=1\ \Longrightarrow\ q=32769 :: substitute
+> X=8796361457664,\quad M=536920065 :: multiply the factors at this setting
+> [DEFINED] h=2\log(1+1/d)\simeq0.000122067 :: small entropy in nats, independent of $N$
+We need one large probability and a uniform distribution over the remaining outcomes. The total weight $p$ of these small probabilities will determine a phase angle. The small solution of the entropy equation is about $5.34358\cdot10^{-6}$. A bracket suffices for every bound.
+=phaseprob [DEFINED] P=(1-p,p/(d-1),\ldots,p/(d-1)) :: $d$ entries
+> H(P)=-(1-p)\log(1-p)-p\log(p/(d-1)) :: collect the equal entries
+> \frac{dH(P)}{dp}=\log((1-p)(d-1)/p) :: differentiate
+> >0\quad(0<p<1-1/d) :: argument greater than one
+The tangent inequality for the logarithm, applied both to $1+1/d$ and its reciprocal, traps the desired entropy. Applied to the reciprocal of $1-p$ it also controls the contribution of the largest probability.
+=phasebracket \log(1+1/d)<1/d :: @logineq away from equality
+> -\log(1+1/d)<d/(d+1)-1 :: @logineq on the reciprocal
+> 2/(d+1)<h<2/d :: multiply and use @phaseexample
+> -\log(1-p)\le1/(1-p)-1 :: @logineq
+> -(1-p)\log(1-p)\le p :: multiply by $1-p$
+To check the endpoints using small integers, the exponential series through order six exceeds $2.718$. The absolute tail is at most the first omitted term times a geometric factor.
+=phasee \sum_{j=0}^{6}1/j!=1957/720>2.718 :: common denominator
+> \sum_{j\ge7}1/j!\le\frac1{7!}\sum_{k\ge0}8^{-k} :: every subsequent ratio at most $1/8$
+> =\frac8{7\cdot7!} :: sum the geometric series
+> 2.718<\mathrm e<2.719 :: add the two bounds
+The entropy at the lower endpoint lies below $h$. At the upper endpoint even the small entries alone supply more than $h$.
+=phaseends [DEFINED] p_-=53/10^7,\qquad p_+=6/10^6 :: candidate endpoints
+> (d-1)/p_-<2.718^{22}<\mathrm e^{22} :: integer powers and @phasee
+> H(P(p_-))<23p_- :: @phaseprob with @phasebracket
+> 23p_-<2/(d+1)<h :: cross multiplication and @phasebracket
+> (d-1)/p_+>2.719^{21}>\mathrm e^{21} :: integer powers and @phasee
+> H(P(p_+))>21p_+ :: keep just the smaller probabilities
+> 21p_+>2/d>h :: cross multiplication and @phasebracket
+The entropy is continuous on this closed interval of positive weights. The endpoint inequalities give a root of $H(P)=h$, and the positive derivative in @phaseprob makes it unique there. Use this $p$ throughout. To realize the probabilities by phases we need a sine between zero and one.
+=phaseangle 0<p<p_+<4(d-1)/d^2 :: substitute $d$
+> 0<d\sqrt p/(2\sqrt{d-1})<1 :: positive square root
+> [DEFINED] \theta=2\arcsin(d\sqrt p/(2\sqrt{d-1})) :: angle in $(0,\pi)$
+> 4(d-1)\sin^2(\theta/2)/d^2=p :: invert the sine
+### The registers at each site
+Number sites in cyclic order $1,2,3,4$. In a ket the four entries follow that order. For the first layer pick two indices and repeat each on an adjacent pair. Give equal indices an extra phase. Rotate the pattern by one site for the second layer. The two layers are tensor factors, so their summation indices are independent.
+=phaselayers [DEFINED] z_{ij}=\exp(\mathrm i\theta\,\mathbf1_{i=j}) :: the phase applies to equal labels
+> [DEFINED] \ket\phi=d^{-1}\sum_{i,j=1}^d z_{ij}\ket{i,i,j,j} :: first layer
+> [DEFINED] \ket{\phi'}=d^{-1}\sum_{i,j=1}^d z_{ij}\ket{j,i,i,j} :: rotate one site forward
+> \|\phi\|^2=\|\phi'\|^2=d^2/d^2=1 :: distinct words with amplitudes of modulus $1/d$
+Give each edge one independent flat link. The remaining layer uses addition modulo the odd integer $q$. Here $a,b$ denote residue classes, unrelated to the dimensions in the tree problem.
+=phasefour [DEFINED] \ket{\Omega_N}=N^{-1/2}\sum_{k=1}^N\ket{k,k} :: a unit Bell pair
+> [DEFINED] \ket Q=q^{-1}\sum_{a,b\in\mathbb Z_q}\ket{a,b,a+b,a+2b} :: last layer
+> \|Q\|^2=q^2/q^2=1 :: first two coordinates distinguish the words
+> [DEFINED] \ket\psi=\ket\phi\ket{\phi'}\ket Q\bigotimes_{j=1}^4\ket{\Omega_N}_{j,j+1} :: separate registers, site five means site one
+> \dim\mathcal H_j=d\cdot d\cdot q\cdot N^2=X :: two incident links
+In the last layer any two coordinates suffice to reconstruct the entire word. To verify this even when $q$ is composite, take the two corresponding rows of the coefficient matrix. We need determinants that are units modulo $q$.
+=phaseperfect [DEFINED] A=\begin{pmatrix}1&0\\0&1\\1&1\\1&2\end{pmatrix} :: the word in @phasefour is $A(a,b)^T$
+> (\det A_{12},\det A_{13},\det A_{14})=(1,1,2) :: rows containing the first
+> (\det A_{23},\det A_{24},\det A_{34})=(-1,-1,1) :: other row pairs in increasing order
+> 2\cdot(q+1)/2\equiv1\pmod q :: inverse of two since $q$ is odd
+> \rho_{st}(Q)=I_{q^2}/q^2 :: each pair and its complement label all words bijectively
+Indeed the adjugate divided by the determinant in modular arithmetic inverts each two-row matrix. A two-against-two flattening has exactly one nonzero entry $1/q$ in every row and column. This absence of pair correlations will let us split the purifying registers into independent links.
+In the first phase layer the split $12{:}34$ sees only the repeated words $\ket{ii}$ on each side. Write $e$ for the uniform unit column in this $d$-dimensional space. The all-ones matrix is $d\,ee^*$. The phase correction affects only the diagonal.
+=phaseblock [DEFINED] T=ee^*+(e^{i\theta}-1)I_d/d :: coefficient matrix on the two repeated-word spaces
+> Te=(d-1+e^{i\theta})e/d :: $e^*e=1$
+> Tw=(e^{i\theta}-1)w/d\quad(w\perp e) :: the projection vanishes
+> |e^{i\theta}-1|^2/d^2=4\sin^2(\theta/2)/d^2 :: squared modulus
+> =p/(d-1) :: @phaseangle
+> \|Te\|^2=1-(d-1)p/(d-1)=1-p :: total squared singular values one by @phaselayers
+Both repeated-word reductions have eigenvalues $P$ in @phaseprob. They have the same real spectral projections $ee^*$ and $I-ee^*$ because $T$ is a linear combination of these orthogonal projections. On either other split each side reads one copy of each index. There is one amplitude of modulus $1/d$ in every row and column, so the pair density is uniform of rank $d^2$. The rotation moves the exceptional split to $23{:}41$. Every single phase register is therefore uniform, by tracing one member of a uniform pair.
+### Which parts of a purification can be separated
+Form three groups, a doubleton $D$ and two remaining sites $s,t$. For example take $D=12,s=3,t=4$. In that grouping only $\phi$ has the exceptional split. In $\phi'$ and $Q$ the singletons have a product density. A pure state with such a uniform product reduction can be split into a link from $D$ to each singleton by a choice of basis within $D$.
+=phaselinks \rho_{st}=I_k/k\otimes I_l/l :: uniform product with local dimensions $k,l$
+> \ket w=(kl)^{-1/2}\sum_{i,j}\ket{h_{ij}}_D\ket i_s\ket j_t :: @schmidt in the product eigenbasis
+> \langle h_{ij},h_{i'j'}\rangle=\delta_{ii'}\delta_{jj'} :: @twoschmidttrace on the occupied support
+> h_{ij}\longmapsto\ket i_{D_1}\ket j_{D_2} :: identify the two orthonormal bases
+> \ket w\longmapsto\ket{\Omega_k}_{D_1s}\ket{\Omega_l}_{D_2t} :: separate the two sums
+This is a local identification on the support. For any pure extension the squared norm outside this support equals the expectation of the complementary projection, which is zero by the reduced density. Thus purifications can be transported in either direction. Reflected spectra also persist because the unitary change of basis on the support acts on the canonical vector together with its conjugate.
+We need only two rules for the purification minimum on products. A pure factor shared between the tested laboratories must factor out of every purification, as in @linktrial27. Write $v$ for this link, $\rho$ for the remaining pair density and $S_v$ for the entropy of either link end.
+=phasepure \ket{\xi}=\ket v\ket{\eta} :: the pure reduction has Schmidt rank one against all remaining registers
+> \Tr_{\rm extra}\ket\eta\bra\eta=\rho :: discard the link and the extra registers
+> S_{\rm left}(\xi)=S_v+S_{\rm left}(\eta) :: @add for the product across laboratories
+> \ge S_v+E_P(\rho) :: @canon27
+> E_P(\ket v\bra v\otimes\rho)=S_v+E_P(\rho) :: tensor $v$ with a minimizer from the paragraph after @purifierlimit27
+Additional local states can always be purified at their respective laboratories. Conversely, in any preparation with these additional states one can declare their physical registers to be extra registers when only $\rho$ is requested. This keeps each register on its own side.
+=phaselocal [DEFINED] \rho'=\rho\otimes\tau_L\otimes\tau_R :: extra local states
+> E_P(\rho')\le E_P(\rho) :: adjoin pure local preparations on the two sides
+> E_P(\rho)\le E_P(\rho') :: reclassify the registers of $\tau_L,\tau_R$
+> E_P(\rho')=E_P(\rho) :: both bounds
+No general additivity of the purification minimum is needed. For reflected entropy a tensor product always separates, since the tensor product of positive roots is positive and squares to the product density.
+=phasereflect \ket{\sqrt{\rho\otimes\sigma}}=\ket{\sqrt\rho}\otimes\ket{\sqrt\sigma} :: @canon27 with registers rearranged locally
+> Q_R(\rho\otimes\sigma)=Q_R(\rho)Q_R(\sigma) :: @realign27 and product trace
+> R(\rho\otimes\sigma)=R(\rho)+R(\sigma) :: take negative logarithms
+> G(\Omega_k)=2\log k-2\log k=0 :: @purelink27 for a uniform link
+The minimum and the reflected entropy of a product of local states are both zero by @purelink27 with a rank-one link. Consequently only the exceptional phase layer can contribute a nonzero gap.
+### The singleton pair in the exceptional layer
+Use $D=12$ and first retain $s=3,t=4$. Their pair density lives on the repeated words $\ket{jj}$. It can have coherences between these words. The diagonal weights are all $1/d$, since each column of $T$ has $d$ entries of modulus $1/d$. Take an arbitrary purification with additional registers $s',t'$.
+=phasesingle \ket{\xi}=\sum_j\ket{jj}_{st}\ket{w_j}_{s't'} :: no support on unequal physical labels
+> \|w_j\|^2=1/d :: prescribed diagonal
+> [DEFINED] \sigma_j=d\,\Tr_{t'}\ket{w_j}\bra{w_j} :: normalized state on $s'$
+> \rho_{ss'}=\bigoplus_j \sigma_j/d :: trace $t$ to remove cross terms, then $t'$
+> S(ss')=\log d+\frac1d\sum_j S(\sigma_j)\ge\log d :: @labelentropy27
+> E_P(s{:}t)=\log d :: @supporttrial27 gives the matching upper bound from $S(s)$
+For the canonical purification keep the off-diagonal entries of the positive square root. They matter to the answer. On the occupied space of repeated words use the two projections in @phaseblock.
+=phaseroot [DEFINED] a_0=\sqrt{1-p},\qquad b_0=\sqrt{p/(d-1)} :: positive singular values of $T$
+> \sqrt{\rho_{st}}=b_0I+(a_0-b_0)ee^* :: @phaseblock on that space, zero elsewhere
+> [DEFINED] A=a_0+(d-1)b_0,\qquad B=a_0-b_0 :: scale the entries by $d$
+> (\sqrt{\rho_{st}})_{jj,jj}=b_0+(a_0-b_0)/d=A/d :: diagonal of $ee^*$ is $1/d$
+> (\sqrt{\rho_{st}})_{jj,kk}=B/d\quad(j\ne k) :: off-diagonal of $ee^*$ is $1/d$
+Realignment now puts the ordered pair $(j,k)$ on both sides of each nonzero entry. The diagonal realigned matrix has $d$ entries of the first size and $d(d-1)$ of the second. Its singular values enter to the fourth power.
+=phasegapone Q_R=d(A/d)^4+d(d-1)(B/d)^4 :: @realign27
+> =[A^4+(d-1)B^4]/d^3 :: cancel one power
+> [DEFINED] g_1=2\log d+\log Q_R :: @phasesingle for this layer
+> =\log\frac{A^4+(d-1)B^4}{d} :: combine logarithms
+> \simeq0.0000281653 :: small root from @phaseends
+For a strict bound use only the upper endpoint for $p$. The order of $a_0,b_0$ follows from $p<1-1/d$.
+=phaseboundone 0<B<1 :: @phaseroot
+> A\le1+\sqrt{(d-1)p_+}<1.32 :: $p_+=6\cdot10^{-6}$ and $d=16384$
+> 0\le g_1\le\frac{A^4+(d-1)B^4}{d}-1 :: @nonnegative27 and @logineq
+> <(1.32^4-1)/d<0.00025 :: substitute the bounds
+### The doubleton and a singleton in the exceptional layer
+Retain $D$ and $s$, tracing out $t$. Both singletons held the same physical label in @phaselayers. This time tracing out $t$ already makes the retained pair block diagonal in $s$. Given the remaining label $j$, the doubleton is pure.
+=phaseconditional [DEFINED] \ket{v_j}=d^{-1/2}\sum_i z_{ij}\ket{ii}_D :: normalized column direction of $T$
+> \ket\phi=d^{-1/2}\sum_j\ket{v_j}_D\ket j_s\ket j_t :: group terms in @phaselayers
+> \rho_{Ds}=d^{-1}\sum_j\ket{v_j}\bra{v_j}\otimes\ket j\bra j :: orthonormal labels on $t$
+> S(D)=h :: @phaseblock and @phaseprob
+Any purification projected on $s=j$ must contain $v_j$ as a pure factor, leaving a normalized vector $w_j$ on the extra registers. Tracing out the physical $s$ removes any cross term between distinct $j$. Append a new classical record $J$ to the resulting mixture.
+=phaserecord \ket\xi=d^{-1/2}\sum_j\ket{v_j}_D\ket j_s\ket{w_j}_{D's'} :: @phaseconditional and the rank-one factor argument of @phasepure
+> [DEFINED] \sigma_j=\Tr_{s'}\ket{w_j}\bra{w_j} :: state on $D'$
+> \rho_{DD'}=d^{-1}\sum_j\ket{v_j}\bra{v_j}\otimes\sigma_j :: trace $s,s'$
+> [DEFINED] \omega_{DD'J}=d^{-1}\sum_j\ket{v_j}\bra{v_j}\otimes\sigma_j\otimes\ket j\bra j_J :: extension with orthogonal records
+> \Tr_J\omega=\rho_{DD'} :: discard the new record
+The vectors $v_j$ need not be orthogonal. It is the extra record that permits the use of the block entropy formula. Conditioning on more registers can only reduce the quantum conditional entropy.
+=phaseconditioncost S(D'|D)_{\rho}\ge S(D'|DJ)_\omega :: @data27 with $D',D,J$
+> S(D'|DJ)_\omega=S(DD'J)_\omega-S(DJ)_\omega :: conditional entropy
+> =\left(\log d+d^{-1}\sum_j S(\sigma_j)\right)-\log d :: @labelentropy27 twice, each $v_j$ pure
+> =d^{-1}\sum_j S(\sigma_j)\ge0 :: nonnegative entropy
+> S(DD')_\rho\ge S(D)_\rho=h :: @phaseconditional
+> E_P(D{:}s)=h :: @supporttrial27 assigns the entire purifier to $s$ for equality
+The positive square root acts separately in each $j$ block of @phaseconditional. Each block is a scaled pure projector. In the canonical vector it gives one copy of $v_j$ and one conjugate copy, both with label $j$.
+=phasecopy [DEFINED] w_j^{\rm can}=v_j\otimes\bar v_j :: vectorize the rank-one projector
+> \rho_{D\bar D}^{\rm can}=d^{-1}\sum_j\ket{w_j^{\rm can}}\bra{w_j^{\rm can}} :: discard the two orthogonal label registers
+> \langle v_j,v_k\rangle=(d-2+2\cos\theta)/d\quad(j\ne k) :: two conjugate phases among $d$ products
+> =1-4\sin^2(\theta/2)/d :: half-angle identity
+> [DEFINED] c_\theta=1-dp/(d-1) :: substitute @phaseangle for the last value
+> |\langle w_j^{\rm can},w_k^{\rm can}\rangle|^2=c_\theta^4\quad(j\ne k) :: multiply the two overlaps and square
+To obtain purity multiply the mixture by itself and trace. The equal-index contribution is one for each of $d$ terms. The other terms use the fourth power in @phasecopy.
+=phasegaptwo Q_R=d^{-2}\sum_{j,k}|\langle w_j^{\rm can},w_k^{\rm can}\rangle|^2 :: @realign27
+> =[1+(d-1)c_\theta^4]/d :: count the two kinds of terms
+> [DEFINED] g_2=2h+\log Q_R\simeq0.000222759 :: @phaseconditioncost and @phaseends
+> 0\le g_2\le2h :: @nonnegative27 and $Q_R\le1$
+> 2h<4/d<0.00025 :: @phasebracket
+Exchanging $s$ and $t$ fixes the vector in @phaseconditional term by term. Thus the other doubleton test has exactly this minimum and gap.
+### Combining the layers
+Return to the full source. With $D$ adjacent, one phase layer is exceptional and the other supplies a link of rank $d$ to each singleton by @phaselinks. The last layer supplies another of rank $q$. The two singletons share one rank-$N$ edge and each has one rank-$N$ edge to $D$. A rotation of one position exchanges the two phase layers, since $z_{ij}=z_{ji}$ makes a half turn preserve each layer. Every two-against-two split of $Q$ gives the uniform product from @phaseperfect. This accounts for all four adjacent choices of $D$.
+=phaseadjacent29 E_P(s{:}t)=\log d+\log N :: @phasesingle with the shared edge, other ends local by @phaselocal
+> =\log(dN) :: combine
+> E_P(D{:}s)=h+\log d+\log q+\log N :: @phaseconditioncost and three links by @phasepure
+> =h+\log(dNq) :: combine
+> E_P(D{:}t)=h+\log(dNq) :: identical exceptional cost and one link of each rank
+> (G(s{:}t),G(D{:}s),G(D{:}t))=(g_1,g_2,g_2) :: @phasereflect and zero link gaps
+For either opposite doubleton both phase layers give uniform products on the singletons. No ring edge joins the two singletons. The original edge links now give two ends at each singleton, both connected to $D$.
+=phaseopposite29 \rho_{st}=I_X/X\otimes I_X/X :: @phaseperfect, two uniform phase pairs and four separate edge ends
+> E_P(s{:}t)=0 :: @phaselocal for a product
+> E_P(D{:}s)=2\log d+\log q+2\log N :: @phaselinks and @phasepure
+> =\log X :: @phaseexample
+> E_P(D{:}t)=\log X :: two phase links, one $q$ link and two edge links at $t$
+> G(s{:}t)=G(D{:}s)=G(D{:}t)=0 :: @phasereflect and @purelink27
+Each choice of $D$ gives three tests. The only nonzero contributions to the gaps are the two just computed. The bounds apply to arbitrary purifying registers because the lower bounds were obtained before choosing them.
+=phasecosts \#\text{tests}=4\cdot3+2\cdot3=18 :: adjacent and opposite doubletons
+> \max G=\max\{g_1,g_2,0\}<0.00025 :: @phaseboundone and @phasegaptwo
+### Independent readers concentrate on a single branch
+An alternative source could prepare a coherent sum $\xi$ of ring states. Suppose each term has its own label and the same label can be read without error by projective measurements at opposite sites 1 and 3. An accurate sum of this type must contain a single term of nearly equal accuracy. For example at vector error $10^{-3}$ the squared error we obtain for the single term will be at most $10^{-6}+10^{-12}$.
+Work after any local isometries into common spaces. The target $\psi$ still has a product marginal on 1 and 3 by @phaseopposite29. Write $P_i,Q_i$ for the orthogonal projectors that read label $i$ at these two sites. Include any unused subspace as another outcome, adding zero branches as needed. Each projection below acts as the identity on unmentioned sites.
+=phasematch [DEFINED] E_i=P_i\otimes Q_i,\qquad D_0=\sum_i E_i :: mutually orthogonal matching events
+> D_0\xi=\xi :: all branches have matching labels
+> [DEFINED] \delta=\|(I-D_0)\psi\|^2 :: target probability of disagreement
+> \delta=\|(I-D_0)(\psi-\xi)\|^2 :: annihilate $\xi$
+> \le e^2\quad\text{if }\|\psi-\xi\|\le e :: projection norm at most one
+For a small error $e$ with $e^2<1/2$, the readers must almost always agree on the target. There they are independent. Write $a_j,b_j$ for their respective probabilities. Choose $i$ maximizing $a_i$. Such a label exists even for a countable list, since only finitely many entries can equal or exceed any one fixed positive entry. Both probabilities at this index must be large.
+=phaseagreement 1-\delta=\sum_j a_j b_j :: product marginal and @phasematch
+> \le a_i\sum_j b_j=a_i :: largest first probability
+> 1-\delta\le a_i b_i+(1-a_i)(1-b_i) :: all other matching probabilities bounded by all other pairs
+> a_i b_i+(1-a_i)(1-b_i)=\tfrac12+2(a_i-\tfrac12)(b_i-\tfrac12) :: expand
+> b_i>1/2 :: left side exceeds $1/2$ and $a_i>1/2$
+> a_i b_i+(1-a_i)(1-b_i)\le b_i :: weighted mean of $b_i$ and $1-b_i$
+> a_i,b_i\ge1-\delta :: combine the bounds
+The total probability of all other matches is quadratic in the disagreement probability. When estimating the error of the selected term, the disagreement has already used part of the error allowance for the sum.
+=phasebudget \|(D_0-E_i)\psi\|^2=\sum_{j\ne i} a_jb_j :: orthogonal matches
+> \le(1-a_i)(1-b_i)\le\delta^2 :: @phaseagreement
+> \|(I-E_i)\psi\|^2\le\delta+\delta^2 :: add the orthogonal mismatch sector
+> \|E_i(\psi-\xi)\|^2\le e^2-\delta :: $E_i$ orthogonal to $I-D_0$ in @phasematch
+Keeping the subtracted mismatch probability avoids charging it twice. The selected term $E_i\xi$ includes its original amplitude in the sum.
+=phasereaders \|\psi-E_i\xi\|^2=\|(I-E_i)\psi\|^2+\|E_i(\psi-\xi)\|^2 :: orthogonal projections
+> \le\delta+\delta^2+e^2-\delta :: @phasebudget
+> \le e^2+e^4 :: @phasematch
+> =10^{-6}+10^{-12}\quad(e=10^{-3}) :: substitute
+The eighteen tests now have exact purification costs. To rule out an approximation with readable labels it remains to bound the distance to one unnormalized branch. We next look at the probabilities beyond the rank that a branch can carry.
+## 29.5 | A ring can miss probability even when every cut entropy agrees
+The readers in §29.4 reduced the approximation problem to a single branch, possibly unnormalized. To test that branch we need more than the mean of the log probabilities. A bond limits how many Schmidt terms can cross a cut. Here the terms beyond that limit carry enough probability to prevent the desired accuracy.
+Keep the phase state and dimensions of A2903. As a first comparison, take $N=1$ and measure the two sites 1 and 2 against sites 3 and 4. Let $F$ be the number of equally likely large terms on this cut, to be derived below. For the proposed competitor allow a hundred times the prescribed dimension on each bond.
+=phasecapacity29 d=16384,\quad q=32769,\quad M=536920065 :: @phaseexample with $N=1$
+> F=(16384\cdot32769)^2=288247968606191616 :: size of the first group
+> (100M)^2=2882831561996042250000 :: at most this many choices across two competitor bonds
+> (100M)^2/F\simeq10001.22 :: capacity in groups of size $F$
+> dF=4722654717643843436544 :: number of positive terms on the target cut
+The rank alone distinguishes the two vectors at zero error. At positive error the question is how much of the last group survives. Although the probability outside the first group is only a few parts per million, the square of the vector tolerance is just one part per million.
+### The four types of cuts
+Write $x=\log X$ and $m=\log M$ in this section. The ordering of these costs will also determine the whole-site cuts for a different preparation in §29.6.
+=phaseordering29 X/M=d^2N/(d+1)>1 :: @phaseexample with $N\ge1$
+> M^2/X=(1+1/d)^2q>1 :: cancel $N^2$ and one $q$
+> 0<m<x<2m :: take logarithms, using $M>1$
+To evaluate the target cut allow severing physical output legs at cost $x$ as well as internal bonds at cost $m$. The larger cap $100M$ is for competing rings only. Assign each of the four internal vertices to either side of the cut. A site whose vertex is on the other side costs $x$ on its outer leg. Each change of side around the cycle costs $m$. Every assignment using both sides has at least two changes, since after the first change the cycle must return to its starting side.
+=phasecuts29 C(\varnothing)=C(1234)=0 :: constant assignments incur no cost
+> C(1)=\min(x,2m)=x :: a constant assignment attains $x$, matching the single selected site costs $2m$
+> C(12)=\min(2x,2m)=2m :: either constant costs $2x$ and matching the adjacent pair crosses only two bonds
+> C(13)=2x :: a constant costs $2x$, with the mixed alternatives compared below
+> 4m>2x :: a mixed assignment matching the opposite pair changes at every edge
+> 2m+x>2x :: a mixed assignment with a mismatch crosses at least two bonds and one outer leg
+Rotations of all indices preserve the dimension on each site and each edge. They give all singleton, adjacent and opposite costs. Reversing both sides preserves every crossing, so a triple has the cost of its omitted site.
+### The Schmidt lists attain all the entropy predictions
+Write $u_h$ for the uniform list of length $h$. A Bell pair crossing the cut contributes $u_N$. One wholly on either side contributes just a single nonzero Schmidt probability one. The two phase layers and the modular layer are separate tensor factors in @phasefour, so their laws multiply by @eigprod.
+For one site each phase register is uniform as shown after @phaseblock. The modular register is uniform by tracing out one member of a pair in @phaseperfect. For opposite sites each phase layer has the uniform rank-$d^2$ law and all four Bell pairs cross. Use $\lambda_D$ for the occupied eigenvalues on $D$.
+=phaseuniform29 \lambda_1=u_d\otimes u_d\otimes u_N^{\otimes2}\otimes u_q :: the two incident edges cross
+> =u_{d^2N^2q}=u_X :: multiply lengths
+> \lambda_{13}=u_{d^2}^{\otimes2}\otimes u_N^{\otimes4}\otimes u_{q^2} :: opposite split in both phase layers
+> =u_{d^4N^4q^2}=u_{X^2} :: multiply lengths
+> S(1)=\log X,\qquad S(13)=2\log X :: entropy of a uniform list
+Across $12$ against $34$ the first phase layer gives the exceptional list $P$ of @phaseprob. The rotated layer is uniform on the pair. The two edges $23$ and $41$ cross the cut. Shifting the sites by one interchanges the roles of the phase layers and moves the crossing edges to $34$ and $12$. The modular layer has a uniform pair on both choices by @phaseperfect.
+=phaseadjlaw29 \lambda_{12}=\lambda_{23}=P\otimes u_{d^2}\otimes u_N^{\otimes2}\otimes u_{q^2} :: @phaseblock and the crossing counts
+> [DEFINED] F=(dNq)^2,\qquad \lambda_{12}=P\otimes u_F :: collect the uniform factors
+> S(12)=S(23)=H(P)+2\log(dNq) :: @add
+> =2\log(1+1/d)+2\log(dNq) :: @phaseexample and the root after @phaseends
+> =2\log[(d+1)Nq]=2\log M :: combine the logarithms
+Each of the four sites has the single-site calculation of @phaseuniform29, since it has two incident Bell links and the three uniform local registers. All remaining lists follow by complementing the cuts in @twoschmidttrace. The empty and full regions have entropy zero. This verifies exact agreement with @phasecuts29 for every whole-site observation, including all choices of the size parameter $N$.
+### The missed tail is independent of the size parameter
+Even if the competitor changes the cyclic order, the two cycles must have a common edge. Indeed each uses four of the six unordered pairs. At a common edge group its endpoints on one side and the two remaining sites on the other. This is an adjacent split of both cycles.
+=phasecommon29 \#\{\text{shared edges}\}\ge4+4-6=2 :: size of the union at most six
+> [DEFINED] k=(100M)^2,\qquad \operatorname{rank}_{\rm cut}\le k :: @treebound by opening the two severed bonds of the competitor
+> [DEFINED] R=k/F=10^4(1+1/d)^2 :: cancel $N^2q^2$ in @phaseadjlaw29
+> 1<R=167792640625/16777216<10002<d :: substitute $d$
+The tuple expansion of @treebound works on this cut because fixing both crossing indices leaves a separate contraction on each side. Local isometries send the Schmidt bases to orthonormal families and preserve the positive lists by @schmidt. In fixed common spaces rank at most $k$ persists in the limit. Every minor of size $k+1$ vanishes along the convergent sequence and is a polynomial in its entries, so it vanishes at the limit as well. If there are too few rows or columns the rank bound already holds. If the order varies, one of the finitely many orders occurs on an infinite subsequence converging to that limit. Its common edge suffices.
+By @phaseends the large entry of $P$ exceeds each small one. The largest $F$ target probabilities on the common cut have mass $1-p$. Each remaining probability is $p/[(d-1)F]$. With $h_k$ the retained mass of @treecap29 this gives
+=phasetail h_k=1-p+(k-F)\frac{p}{(d-1)F} :: @phaseadjlaw29 and $F<k<dF$
+> 1-h_k=p\left(1-\frac{R-1}{d-1}\right) :: substitute $k=RF$
+> \ge p(1-R/d) :: $(R-1)/(d-1)\le R/d$ since $R\le d$
+> >\frac{53}{10^7}\left(1-\frac{10002}{16384}\right) :: @phaseends and @phasecommon29
+> >1.94\cdot10^{-6} :: multiply by the positive denominator
+This missed mass bounds the squared distance to every vector of that rank, including a vector whose norm is the weight amplitude of a branch.
+=phaseerror29 \|\psi-y\|^2\ge1-h_k>1.94\cdot10^{-6} :: @treecap29 with $y$ the possibly unnormalized competitor
+> \|\psi-E_i\xi\|^2\le e^2+e^4 :: @phasereaders if an approximation $\xi$ has the two perfect label readings
+> \le10^{-6}+10^{-12}<1.94\cdot10^{-6} :: proposed $e\le10^{-3}$
+The selected vector $E_i\xi$ is just one branch with its original amplitude. Its cycle order may depend on $i$. Choosing a common edge for that particular branch makes the first and last lines incompatible.
+!LEDGER|R034|The phase state of A2903 matches every whole-site cut entropy exactly. All eighteen gaps are below $0.00025$ nats by @phasecosts. Even with bond dimensions up to $100M$, any cyclic order, local isometries and limits, the vector error exceeds $10^{-3}$.
+!LEDGER|R173|The inference from the exact entropies and those small gaps to an accurate ring fails at the retained probability in @phasetail. Readable sums with the two specified readers also fail by @phaseerror29. This concerns the stated positive tolerance and bond factor.
+An observer measuring only the cut entropies would miss this obstruction at every $N$. A measurement of the ordered spectrum on either adjacent split can detect the probability that an allowed bond cannot carry.
+## 29.6 | Resolving the sites into smaller registers
+The missed probability in §29.5 was invisible to the whole-site entropies. A detector might resolve each site into many registers and measure the entropy on every union of registers. We compare two preparations that still agree in their leading entropies on this larger set of tests. The accuracy of the readings and the time at which the detector basis is chosen will both matter.
+!INPUT|A2904|
+Use new dimensions $P,B$ and logarithms $p=\log P$, $b=\log B$, $m=\log M$, $x=\log X$. Call the four-tensor ring $R$. Call the state with one central tensor and four separate Bell links $I$. At each of its sites an independent Haar unitary mixes one leg of size $P$ and two ends of size $B$ before delivery to the detector. In both preparations the output dimension is $X$. For instance let $P=4$, $B=2$.
+=ringexample29 M=PB=8,\quad X=PB^2=16 :: A2904
+> e^{x}=16,\quad e^{2m}=64,\quad e^{2x}=256 :: one site, an adjacent pair and an opposite pair by @phasecuts29 with $m<x<2m$
+> PB^2=16,\quad P^2B^2=64,\quad P^2B^4=256 :: cut one or two central legs and all links leaving those sites
+These products count severed index values. They give upper bounds on Schmidt ranks. The first task is to explain why even a cut through just some of the four two-level registers per site gives equal minima in the two graphs.
+### Local assignments and the central leg
+Let $A$ be a union of the prescribed registers. At site $i$ the selected and unselected dimensions are $a_i=e^{s_i}$ and $c_i=X/a_i$. Mark the four local vertices on the selected side by a subset $T$ of the sites. Include the four mixing vertices in the graph of $I$. With indices cyclic, the exterior cost and the number of crossing edges are
+=ringassign29 [DEFINED] A(T)=\sum_{i\notin T}s_i+\sum_{i\in T}(x-s_i) :: cut the selected registers outside $T$, the others inside
+> [DEFINED] w(T)=\sum_{i=1}^4|\mathbf1_T(i)-\mathbf1_T(i+1)| :: changes of side on the cycle
+> [DEFINED] f_R(T)=m w(T) :: one ring bond per change
+> [DEFINED] f_I(T)=b w(T)+p\min(|T|,4-|T|) :: one Bell pair per change and the cheaper placement of the central vertex
+Empty and full assignments have both internal costs zero. An adjacent pair has both costs $2m$. For the other assignments compare the cost of moving vertices to the nearer constant assignment $T_0$, choosing either constant in a tie. One move increases the exterior cost by at most $x$, since both possible charges lie in $[0,x]$.
+=ringmove29 f_I(T)=2b+p=x<2m=f_R(T)\quad(|T|=1,3) :: two changes, $2m-x=p$
+> f_I(T)=4b+2p=2x<4m=f_R(T)\quad(T\text{ opposite}) :: four changes
+> A(T_0)\le A(T)+f_I(T) :: move one vertex in the first case and two in the second
+Taking the minimum with the smaller internal costs can only lower the prediction. But every exceptional assignment has just been matched by a constant one with no greater cost. Thus the prediction cannot decrease.
+=ringcuts [DEFINED] C(A)=\min_T[A(T)+f_R(T)]=\min_T[A(T)+f_I(T)] :: @ringmove29 and equality on the common assignments
+> C_T=C(\text{whole sites }T)=f_I(T) :: @phasecuts29 gives $0,x,2m,2x$ on constants, singletons or triples, adjacent pairs and opposite pairs
+> \operatorname{rank}\rho_A\le e^{C(A)} :: @treebound on all severed indices of a minimizing cut
+> S(A)\le C(A) :: @radiationrange24 on the occupied dimension
+The graph comparison allowed any real $s_i$ between zero and $x$. The rank and entropy statements use actual factors, so $a_i$ divides $X$. For both graphs fixing every severed index leaves two separate contractions as in @treebound. A severed physical index contributes its basis vector on the detector side.
+### Purities before normalizing a random ring
+For large $P,B$ the rank bound alone leaves open how evenly the state fills the available space. Start with $R$. Use independent circular complex Gaussian entries of variance one in the four local tensors $G_i$. Their directions are uniform by @spheredensity27 after scaling the real coordinates by $\sqrt2$. Rescaling a tensor cancels when the output is normalized. Write $h_i$ for an output index and $z_i$ for the bond from $i$ to $i+1$.
+=ringraw29 \widehat\psi(h_1,\ldots,h_4)=\frac1{X^2M^2}\sum_{z_1,\ldots,z_4}\prod_{i=1}^4G_i(h_i,z_{i-1},z_i) :: $z_0=z_4$
+> [DEFINED] \nu=\|\widehat\psi\|^2,\qquad\widehat\rho_A=\Tr_{A^c}\ket{\widehat\psi}\bra{\widehat\psi} :: raw norm squared and reduction
+> \mathbb E\nu=X^4M^4/(X^4M^4)=1 :: @tensorwick on one copy at each site forces the two paths to coincide
+> \rho_A=\widehat\rho_A/\nu\quad\text{almost surely} :: @polynomialzero28, one path remains if just the all-one index entry of each tensor equals one and the others vanish
+Take $j$ copies of the vector and $j$ conjugates. A permutation $g$ specifies that the selected index of copy $l$ meets the conjugate of copy $g(l)$. Traced indices meet their own conjugates. Following each cycle multiplies the reduced matrices along it and closes a trace. At vertex $i$ a pairing in @tensorwick identifies the Gaussian entries of copies $l$ and $\pi_i(l)$ on the two sides.
+=ringpaths29 [DEFINED] Z_g=\prod_{\gamma\text{ cycle of }g}\Tr\widehat\rho_A^{|\gamma|_{\rm size}} :: $|\gamma|_{\rm size}$ counts the entries of the cycle
+> d(u,v)=|u^{-1}v|=j-\#\operatorname{cycles}(u^{-1}v) :: transposition distance @tensorlength
+> D^{\#\operatorname{cycles}(u^{-1}v)}/D^j=D^{-d(u,v)} :: one free index of dimension $D$ per orbit of the two identifications
+> [DEFINED] F=\sum_i[s_i d(g,\pi_i)+(x-s_i)|\pi_i|]+m\sum_i d(\pi_i,\pi_{i+1}) :: pairings meet $g$ and $1$ outside, neighboring pairings meet on a bond
+> \mathbb E Z_g=\sum_{\pi_1,\ldots,\pi_4\in S_j} e^{-F} :: multiply the free counts, using $(X^4M^4)^j$ from @ringraw29
+For example a bond label at $l$ gives equal conjugate labels at $\pi_i(l)$ and $\pi_{i+1}(l)$. Returning through the first vertex equates the original labels at $l$ and $\pi_i^{-1}\pi_{i+1}(l)$. This accounts for the orbit count even when the two identifications agree on only some labels.
+On two copies the only choices are identity and swap. Denote the vertices choosing swap by $T$. With identity outside, one swapped vertex already costs $x$ in exterior indices. With swap on the selected registers, a vertex pays exactly the corresponding exterior term in @ringassign29.
+=ringsecond29 0\le\mathbb E(\nu-1)^2=\mathbb E\nu^2-1\le15e^{-x} :: @ringpaths29 with $g=1$, omit the all-identity term
+> \Pr(|\nu-1|>\epsilon)\le15e^{-x}/\epsilon^2 :: bound the event indicator by $(\nu-1)^2/\epsilon^2$
+> \mathbb E\Tr\widehat\rho_A^2=\sum_T e^{-A(T)-f_R(T)} :: @ringpaths29 with $g$ the swap
+Suppose there is one minimizing assignment, separated from all others by at least $\Delta$. To estimate the normalized purity, first subtract the smallest raw purity consistent with the rank. This makes the error nonnegative on every draw.
+=ringexcess29 \nu^2=(\Tr\widehat\rho_A)^2\le e^{C(A)}\Tr\widehat\rho_A^2 :: Cauchy–Schwarz on the occupied spectrum in @ringcuts
+> [DEFINED] Y=e^{C(A)}\Tr\widehat\rho_A^2-\nu^2\ge0 :: subtract the rank bound
+> \mathbb E Y\le1+15e^{-\Delta}-1 :: @ringsecond29 with $\mathbb E\nu^2\ge1$
+> \Pr(Y>t e^{-\Delta})\le15/t\quad(t>0) :: average $\mathbf1_{\{Y>te^{-\Delta}\}}\le Ye^\Delta/t$
+> e^{C(A)}\Tr\rho_A^2-1=Y/\nu^2=O_{\mathbb P}(e^{-\Delta}) :: $\nu\ge1/2$ except with probability at most $60e^{-x}$
+> 0\le C(A)-S(A)\le\log(1+Y/\nu^2)\le Y/\nu^2 :: @ringcuts, @collision27 and @logineq
+For one whole site the empty assignment costs $x$, the full one $3x$, and a nonconstant one at least $2m$. For two adjacent sites the matching assignment costs $2m$. A different nonconstant assignment also crosses at least two bonds and mismatches at least one whole site. The two constant assignments cost $2x$. The symbol $S_R$ from §28.1, where it measured the entropy of a doubled site, now denotes ordinary entropy on a region of the random ring.
+=ringunique29 \Delta_1\ge\min(2x,2m-x)=p :: subtract $x$ from the two competing bounds
+> \Delta_{12}\ge\min(x,2x-2m)=2b :: subtract $2m$ from $2m+x$ and $2x$
+> 0\le x-S_R(1)\le X\Tr\rho_{R,1}^2-1=O_{\mathbb P}(P^{-1}) :: @ringexcess29 on a singleton
+> 0\le 2m-S_R(12)\le M^2\Tr\rho_{R,12}^2-1=O_{\mathbb P}(B^{-2}) :: @ringexcess29 on an adjacent pair
+Here and below a subscript $R$ or $I$ identifies the preparation. Rotating indices preserves all dimensions and the joint input laws. A sum of the finitely many exceptional probabilities therefore gives these bounds simultaneously over all sites and adjacent pairs.
+### The tie on opposite sites
+On sites $1,3$ the two constant assignments tie. To find the entropy more accurately than the collision bound permits, we recover the moments in §29.2. In @ringpaths29 each site now has a single exterior permutation, $g$ on $1,3$ and identity on $2,4$. Orient each edge from the first set to the second. For its endpoints $u,v$ use the path from $g$ to identity through both pairings.
+=ringoppositepath29 |g|\le d(g,\pi_u)+d(\pi_u,\pi_v)+|\pi_v| :: triangle inequality for transposition distance
+> 2x|g|\le x\sum_{u=1,3}d(g,\pi_u)+x\sum_{v=2,4}|\pi_v|+\frac x2\sum_i d(\pi_i,\pi_{i+1}) :: multiply by $x/2$ and sum the four edges, each site occurs twice
+> F-2x|g|\ge\frac p2\sum_i d(\pi_i,\pi_{i+1}) :: @ringpaths29 with $m-x/2=p/2$
+> F-2x|g|=2x[d(g,\pi)+|\pi|-|g|]\ge0\quad(\pi_i=\pi\ \forall i) :: constant tuple in @ringpaths29, then triangle inequality
+Every nonconstant tuple loses a factor at least $e^{p/2}$ relative to an equality term. For a constant tuple the last bracket is an integer. It vanishes exactly on a shortest path from identity to $g$. Otherwise the excess is at least $2x$. As in @treeempirical let $D=X^2$, $A_j=D^{j-1}\Tr\widehat\rho_{13}^j$ and $C_j$ the Catalan number in @treecatalan. For the second moment use two disjoint cycles on $2j$ copies. The scale factors are $e^{2x|g|}$ in both sums since the two lengths are $j-1$ and $2j-2$.
+=ringmoments29 \mathbb E A_j=C_j+O_j(P^{-1/2}) :: @ringoppositepath29 and @treecountcycles for one cycle
+> \mathbb E A_j^2=C_j^2+O_j(P^{-1/2}) :: @treesplitcycle and @treecatalan, independent shortest choices within the two cycles
+> \mathbb E(A_j-C_j)^2=O_j(P^{-1/2}) :: expand, cancel constants
+> D^{j-1}\Tr\rho_{R,13}^j=\nu^{-j}A_j\longrightarrow C_j\text{ in probability} :: @ringsecond29 and @probability28 as in @treeempirical
+There are at most $((2j)!)^4$ terms for fixed $j$. These convergences give every fixed moment of the probability measure with weight $1/D$ at each eigenvalue of $D\rho_{R,13}$, including zeros. Thus @treetail and @treebalanced apply to $t\log t$ with value zero at zero. The second moment needs no approximation.
+=ringtied29 X^2\Tr\rho_{R,13}^2=2+o_{\mathbb P}(1) :: @ringmoments29 at $j=2$
+> S_R(13)=2x-\tfrac12+o_{\mathbb P}(1) :: @treelogmoment and @treecross29 on that empirical measure
+### The central tensor and its links
+In $I$ write $\sigma_T$ for the reduction of the central Haar vector on the legs indexed by $T$. Before mixing, the single-leg cut has dimensions $P$ and $P^3$. The two-copy identity @twocopies27 and its partial trace @typicalweight27 use only the uniform pure vector and these two dimensions through the exact mean. With dimensions $u,v$ the mean purity is $(u+v)/(uv+1)$, with no condition on their ratio. For two legs on each side the Haar vector is square with dimension $P^2$ per side.
+=ringcore29 0\le\mathbb E[P\Tr\sigma_1^2-1]=(P^2-1)/(P^4+1)\le P^{-2} :: substitute $u=P$, $v=P^3$
+> 0\le p-S(\sigma_1)\le P\Tr\sigma_1^2-1=O_{\mathbb P}(P^{-2}) :: rank and @collision27, Markov as in @ringexcess29
+> P^2\Tr\sigma_T^2=2+o_{\mathbb P}(1)\qquad(|T|=2) :: @treebalancedwick with $D=P^2$ and second moment @treemuint
+> S(\sigma_T)=2p-\tfrac12+o_{\mathbb P}(1)\qquad(|T|=2) :: @treebalanced and @treecross29
+Each broken Bell pair contributes the uniform list of length $B$ and each intact pair a single nonzero entry one. On whole sites a product of local unitaries preserves the spectrum because tracing out the complement cancels its unitary and leaves conjugation on the retained sites.
+=ringlinks29 S_I(T)=S(\sigma_T)+b w(T) :: @add for the tensor product before mixing
+> \Tr\rho_{I,T}^2=B^{-w(T)}\Tr\sigma_T^2 :: @eigprod and $B$ entries $1/B$
+> e^{C_T}\Tr\rho_{I,T}^2=P^{\min(|T|,4-|T|)}\Tr\sigma_T^2 :: cancel $B^{w(T)}$ in @ringcuts
+A singleton cuts two Bell links. The measured single-site entropies thus agree to vanishing error.
+=ringsingle29 S_R(1)=x+o_{\mathbb P}(1) :: @ringunique29 as $P\to\infty$
+> S_I(1)=p+2b+o_{\mathbb P}(1)=x+o_{\mathbb P}(1) :: @ringcore29 and @ringlinks29
+An adjacent pair also cuts just two links. Its two central legs now have the half-nat deficit, while the random ring has one minimizing assignment.
+=ringadjacent29 S_R(12)=2m+O_{\mathbb P}(B^{-2})=2m+o_{\mathbb P}(1) :: @ringunique29 as $B\to\infty$
+> S_I(12)=2p+2b-\tfrac12+o_{\mathbb P}(1)=2m-\tfrac12+o_{\mathbb P}(1) :: @ringcore29 and @ringlinks29
+On opposite sites the four broken links bring the central value up to the result of the tied calculation.
+=ringopposite29 S_R(13)=2x-\tfrac12+o_{\mathbb P}(1) :: @ringtied29
+> S_I(13)=2p+4b-\tfrac12+o_{\mathbb P}(1)=2x-\tfrac12+o_{\mathbb P}(1) :: @ringcore29 and @ringlinks29
+A single purity bound suffices in each preparation. Rotations and the union bound extend the pair calculations to all pairs. Complementary sites have equal positive lists by @twoschmidttrace and equal costs by @ringcuts. The empty and full sets contribute one to the scaled purity.
+=ringpurities29 [DEFINED] K=\max_T e^{C_T}\Tr\rho_T^2 :: take all sixteen whole-site choices
+> 1\le K_R\le2+o_{\mathbb P}(1) :: @ringunique29 and @ringtied29
+> 1\le K_I\le2+o_{\mathbb P}(1) :: @ringcore29 and @ringlinks29
+### Averaging the detector purity
+For either preparation, first fix the pure state before applying four independent Haar unitaries $U_i$ on the outputs. The extra unitaries do not change the law of $R$. Conditional on any values of the four unitaries they act on the output indices of four independent uniform tensors. These rotations preserve the individual uniform laws and the product law, and commute with normalization.
+To average a purity use @typicalweight27. At one site abbreviate $a=a_i$, $c=c_i$, $ac=X$. Write $F_a,F_c$ for the swaps of the selected and remaining factors, $F=F_a F_c$ for the full swap. Pull the detector swap back through the local unitary and average. Right invariance of the Haar law in @haarunitary28 implies that the average commutes with $V^{\otimes2}$ for every unitary $V$. Since $X\ge2$, @copyphases27 and the spanning argument after @copycontinue27 with two copies leave only the two permutation matrices.
+=ringtwirl29 Z=\mathbb E_U[(U^*)^{\otimes2} F_a U^{\otimes2}]=\alpha I+\beta F :: two-copy commutant
+> X^2\alpha+X\beta=\Tr Z=ac^2 :: swap fixes $a$ equal pairs, the remaining indices are free
+> X\alpha+X^2\beta=\Tr(FZ)=ca^2 :: $F$ commutes with $U^{\otimes2}$ and $FF_a=F_c$
+> (X^2-1)\alpha=ac^2-ca^2/X=a(c^2-1) :: subtract the second equation divided by $X$ from the first
+> (X^2-1)\beta=ca^2-ac^2/X=c(a^2-1) :: subtract the first divided by $X$ from the second
+> 0\le a\alpha=\frac{X^2-a^2}{X^2-1}\le1,\qquad 0\le c\beta=\frac{X^2-c^2}{X^2-1}\le1 :: $1\le a,c\le X$
+The four averages multiply by independence. In their expansion choose $F$ at the sites of $T$ and identity elsewhere. The expectation of that product of swaps in two copies of the unmixed state is its whole-site purity on $T$.
+=ringmean29 \mathbb E_U\Tr\rho_A^2=\sum_T\left(\prod_{i\notin T}\alpha_i\prod_{i\in T}\beta_i\right)\Tr\rho_T^2 :: @ringtwirl29 and @typicalweight27
+> \le\sum_T e^{-A(T)}\Tr\rho_T^2 :: coefficient bounds and @ringassign29
+> \le K\sum_T e^{-A(T)-C_T} :: @ringpurities29 on the fixed input
+> \le16K e^{-C(A)} :: $C_T=f_I(T)$ in @ringcuts, each exponent costs at least $C(A)$
+> \mathbb E_U S(A)\ge-\log\mathbb E_U\Tr\rho_A^2 :: @collision27 and @jensen24 on positive purity
+> \ge C(A)-\log(16K) :: decreasing negative logarithm
+In this calculation $C_T$ was the cost after minimizing the whole-site cut. Substituting $m w(T)$ would overestimate that cost on singletons and spoil the purity bound.
+### All the prescribed registers at once
+The conditional mean controls one detector choice. To control all choices with one draw of the four unitaries we bound the chance of a downward fluctuation in entropy. Write $\psi(U)$ for the unit output at $U=(U_1,\ldots,U_4)$. Replace the unitaries one at a time, with all other maps still unitary at each replacement.
+=ringmetric29 \|\psi(U)-\psi(V)\|\le\sum_i\|U_i-V_i\| :: triangle inequality and unit norm of the input
+> \le\sum_i\|U_i-V_i\|_2\le2\left(\sum_i\|U_i-V_i\|_2^2\right)^{1/2} :: operator norm bounded by Hilbert–Schmidt norm, then Cauchy–Schwarz
+> [DEFINED] d(U,V)=\left(\sum_i\|U_i-V_i\|_2^2\right)^{1/2} :: product metric
+> |S_A(U)-S_A(V)|\le40\log(X^4)\,d(U,V) :: @lipentropy27 on coefficient matrices, padding the observed side to $X^4\ge3$ with zero rows
+The padding keeps the nonzero singular values and the Hilbert–Schmidt distance unchanged. Thus negative entropy is a real $L=160x$ Lipschitz function. The four unitaries are independent and uniform, each of dimension $X$. The upper deviation inequality of Meckes and Meckes [^2] applied to this function now gives a lower deviation bound on entropy.
+=ringlower29 [CITED] \Pr_U(S(A)\le\mathbb E_U S(A)-t)\le\exp[-Xt^2/(12L^2)]\quad(t>0) :: product unitary concentration with minimum dimension $X$ [^2]
+> \Pr_U(C(A)-S(A)\ge\log(16K)+t)\le\exp[-Xt^2/(12L^2)] :: @ringmean29 puts this event inside the preceding one
+Dimension-one factors can be omitted since they change neither entropy nor cut cost. If there are $n$ remaining factors across the four sites then $2^n\le X^4$ by multiplying their dimensions. There are only $2^n$ choices of a union.
+=ringunion29 t=X^{-1/4},\qquad Xt^2=X^{1/2} :: vanishing tolerance
+> \Pr_U\!\left(\max_A[C(A)-S(A)]\ge\log(16K)+t\right)\le\exp\!\left(4x-\frac{e^{x/2}}{12(160x)^2}\right) :: sum @ringlower29 over the prescribed unions
+> \frac{e^{x/2}}{x^3}\ge\frac{x}{2^4\,4!}\longrightarrow\infty :: fourth term of the exponential series
+The exponent tends to minus infinity. The bound is uniform in the unmixed state, so averaging it over that state still gives a vanishing probability. Combining the two preparations costs at most the sum of their failure probabilities.
+=ringmix 0\le C(A)-S(A)\le\log(16K)+X^{-1/4} :: @ringcuts and @ringunion29 simultaneously with probability tending to one
+> \le\log32+o_{\mathbb P}(1) :: @ringpurities29 and @probability28 at the positive upper bound two
+More generally, choose in advance a finite family of $H\ge1$ tests, even with different fixed tensor decompositions. Each uses a specified output basis, so the proof of @ringmetric29 still applies after the corresponding fixed unitary change of coordinates. Left invariance of the local Haar draws preserves @ringmean29 for each choice.
+=ringfamily29 [DEFINED] u=(1+\log H)x^2/X,\quad t=u^{1/4}\to0 :: assume $\log H=o(X/(1+x)^2)$
+> \frac{Xt^2}{12(160x)^2}=\frac{1+\log H}{12\cdot160^2\sqrt u} :: substitute $t$ and $u$
+> \log H-\frac{Xt^2}{12(160x)^2}\longrightarrow-\infty :: $1+\log H\ge1$ and $1/\sqrt u\to\infty$
+Thus summing @ringlower29 over these tests instead of the unions gives the upper bound $\log32+o_{\mathbb P}(1)$ as well.
+### Which dimensions must grow?
+The half-nat formulas used joint growth of $P$ and $B$. If only $m\to\infty$, a bounded error in probability still follows. The rank bound and purity estimates must first be checked without any separation between assignments. For each whole-site cut $T$, write $u=P^{\min(|T|,4-|T|)}$ and $v=P^4/u$.
+=ringbounded29 e^{C_T}\mathbb E\Tr\widehat\rho_{R,T}^2\le16 :: @ringsecond29 with all costs at least $C_T$
+> \Pr(K_R>t)\le60e^{-x}+16\cdot64/t :: discard $\nu<1/2$, then apply Markov at $t/4$ on each of sixteen raw quantities
+> e^{C_T}\mathbb E\Tr\rho_{I,T}^2=u\frac{u+v}{uv+1}\le2 :: @ringlinks29 and exact mean in @typicalweight27 with $u\le v$
+> \Pr(K_I>t)\le16\cdot2/t :: Markov on the sixteen quantities
+> \max_A[C(A)-S(A)]=O_{\mathbb P}(1) :: first line of @ringmix, since $x\ge m\to\infty$ and $K=O_{\mathbb P}(1)$
+The first line of @ringmix used only $x\to\infty$ in @ringunion29. Hence this argument includes a sequence with either $P$ or $B$ fixed.
+### A detector adjusted to the preparation
+Return to joint growth. On the ring prescribe one size-$B$ register at each of sites 1 and 2. The empty assignment costs $2b$. Every nonconstant assignment costs at least $2m$ in bonds alone. Contrast that result with the two registers an observer can isolate in $I$ by undoing the mixing at the first two sites.
+=ringexposed29 A(1234)=4x-2b :: unselected size on the four sites
+> \Delta\ge\min(4x-4b,2m-2b)=2p :: subtract the empty cost, using $x-b=m$
+> S_R(A)=2b+O_{\mathbb P}(P^{-2}) :: @ringexcess29 with $s=(b,b,0,0)$
+> S_I(\text{two exposed ends})=0 :: the two ends of the link $12$ form an independent pure Bell pair
+!LEDGER|R176|For A2904 the two graphs have equal minimum cuts even on prescribed subregisters by @ringcuts. On every union simultaneously, each entropy lies within $\log32+o_{\mathbb P}(1)$ below its cut by @ringmix. This is an additive estimate. The adjacent whole-site readings differ by half a nat in the limit.
+!LEDGER|R175|Allowing a subdivision chosen after seeing the encoders fails at @ringexposed29. It can expose a pure Bell pair in the central model, whereas a fixed choice of the indicated dimensions on the random ring gives entropy growing as $2b$.
+A detector with sufficient absolute precision can distinguish the two random preparations already on an adjacent pair. Agreement at leading order leaves a separate physical issue. Even if the central state differs statistically from the random ring, there may be a specially chosen ring that approximates it. We next allow the competitor to depend on the entire state.
+## 29.7 | A uniform overlap bound for all rings with a bond cap
+Section 29.6 compared entropies. A laboratory trying to prepare the state needs to know how close the vectors themselves can be. Suppose the laboratory knows the target and can project onto it. The probability that a trial vector passes this test is the squared absolute overlap. We will bound this probability for every ring with a given bond cap, even if the laboratory chooses its tensors after seeing the target.
+!INPUT|A2905|
+Our target is preparation I of A2904. We allow even the site encoders of I to be chosen after the central vector $g$ is drawn. Here is the size of the estimate for a laboratory with twelve central qubits per site and a single Bell pair per edge. Write $K$ for the number of complex tensor entries needed by a ring on the central legs alone.
+=ringcapexample29 P=2^{12}=4096,\qquad B=2 :: dimensions of one central leg and one link end
+> M=PB=8192,\qquad X=PB^2=16384 :: bond cap and encoded site dimension
+> K=4PM^2=2^{2+12+26}=2^{40} :: four tables with two virtual indices each
+> 10\mathrm e K/P^4=10\mathrm e/2^8\simeq0.106183 :: squared overlap bound we will prove
+> \sqrt{10\mathrm e K/P^4}\simeq0.325857 :: corresponding amplitude bound
+Except on a set of central draws of probability at most $3\cdot2^{-K}$, even the best trial then passes with probability below eleven percent. This test assumes access to the target projection. We make no claim about the effort needed to implement it.
+### Cancellation can hide a direction
+Testing a fine grid of table entries poses a problem. Close tables can give very different unit directions. For this example take at least three physical levels per site and allow a bond cap of at least two. Use two virtual labels and let each table vanish unless its two virtual labels agree. Around a connected cycle this forces one common label. On the first label let every site emit $\ket0$. On the second let sites two through four emit $\ket0$ and let site one emit $-\ket0+\epsilon\ket j$, where $\epsilon>0$ and $j=1$ or $2$. Write $T_j$ for the list of four tables and $F(T_j)$ for its unnormalized contraction.
+=ringcancel29 F(T_j)=\ket{0000}-\ket{0000}+\epsilon\ket{j000} :: add the two allowed assignments
+> =\epsilon\ket{j000} :: cancel the first two contributions
+> \|T_1-T_2\|=\epsilon\|\ket1-\ket2\|=\sqrt2\,\epsilon :: only the first table changes
+> v_j=F(T_j)/\|F(T_j)\|=\ket{j000} :: divide by the remaining length
+> \|v_1-v_2\|=\sqrt2 :: orthogonal unit vectors
+As the table difference tends to zero the output distance stays fixed. We need a description of all possible directions that survives this cancellation. We will take many copies of each output. They occupy a small subspace of the space of all copies, and rescaling the output cannot move them out of it.
+### Counting the possible powers
+First keep just the four $P$-dimensional legs of $g$. Until the Bell pairs are restored, let $M$ be any positive integer. Fix a cyclic order and pad each shorter bond by zero entries at its two ends. Every term involving a new label then vanishes. Write $T^{(i)}$ for the table at position $i$ in this order and $a$ for a list of physical labels.
+=ringpolynomial29 [DEFINED] s=PM^2,\quad K=4s,\quad D=P^4 :: entries per table, entries in all tables and output dimension
+> F(T)_a=\sum_{j_1,\ldots,j_4=1}^M\prod_{i=1}^4 T^{(i)}_{a_i j_{i-1}j_i} :: contraction with $j_0=j_4$
+> (F(T)^{\otimes t})_{a^1,\ldots,a^t}=\prod_{\ell=1}^t F(T)_{a^\ell} :: $t$ is a positive integer
+Each term uses one entry of each table in each copy. For one table the multiplicities of its entries therefore form a list of nonnegative integers summing to $t$. Represent the list by $t$ marks and $s-1$ separators, with a run of marks for each entry. Empty runs allow multiplicity zero.
+=ringmonomials29 N_1=\binom{s+t-1}{t} :: choose the positions of the marks
+> N_4=N_1^4 :: choose a multiplicity list for each table
+> F(T)^{\otimes t}=\sum_{\nu=1}^{N_4} c_\nu m_\nu(T) :: collect the monomials $m_\nu$ with vector coefficients $c_\nu$, allowing zeros
+> [DEFINED] W_t=\operatorname{span}\{F(T)^{\otimes t}:T\text{ arbitrary}\} :: a fixed subspace for this order
+> \dim W_t\le N_4 :: all powers lie in the span of the coefficient vectors
+A symmetric tensor here means a vector unchanged by every permutation of the $t$ whole copies. Swapping copies in a repeated vector leaves the product in @ringpolynomial29 unchanged. Linear combinations retain that invariance, so every vector of $W_t$ is symmetric. Moreover $W_t$ contains the repeated unit directions and their limits.
+=ringclosure29 v^{\otimes t}=\|F(T)\|^{-t}F(T)^{\otimes t}\in W_t :: nonzero output and closure under scalar multiplication
+> (v_n^{\otimes t})_{a^1,\ldots,a^t}\to\prod_{\ell=1}^t v_{a^\ell} :: each of the finitely many factors converges when $v_n\to v$
+> v^{\otimes t}\in W_t :: finitely many coordinates and a closed finite-dimensional subspace
+To estimate the count use the term of degree $s$ in a binomial expansion. We will need a bound exponential in the number of table entries.
+=ringcount29 [DEFINED] u=s/(s+t) :: a positive number
+> \binom{s+t}{s}u^s\le(1+u)^{s+t} :: all terms are nonnegative
+> (1+u)^{s+t}\le e^{(s+t)u}=e^s :: @logineq at $1+u$
+> \binom{s+t-1}{t}\le\binom{s+t}{s} :: allow one more position and take complements
+> \binom{s+t}{s}\le[\mathrm e(1+t/s)]^s :: divide by $u^s$
+> \dim W_t\le[\mathrm e(1+t/s)]^K :: @ringmonomials29 and $K=4s$
+### The mean projection of a random power
+Choose a unit vector $h$ in $W_t$. For a standard circular Gaussian vector $Z$ in $D$ dimensions, expand the squared component along $h$ using lists $I,J$ of $t$ indices between one and $D$. The Gaussian pairing rule counts permutations even when an index is repeated.
+=ringmoment29 \langle h,Z^{\otimes t}\rangle=\sum_I\overline{h_I}\prod_{a=1}^t Z_{i_a} :: tensor product coordinates
+> \mathbb E|\langle h,Z^{\otimes t}\rangle|^2=\sum_{I,J}\overline{h_I}h_J\sum_{\pi\in S_t}\prod_{a=1}^t\mathbf1_{\{i_a=j_{\pi(a)}\}} :: @tensorwick
+> =\sum_{\pi\in S_t}\sum_I\overline{h_I}h_{I\circ\pi^{-1}} :: the indicators determine $J$
+> =\sum_{\pi\in S_t}\sum_I|h_I|^2 :: $h$ is symmetric
+> =t! :: unit norm for each permutation
+The direction of $Z$ has the law of $g$ and is independent of the squared radius $S$. To apply @spheredensity27, let $Y$ list the real and imaginary coordinates of $Z$. Each is an independent real normal of variance one half.
+=ringradial29 \sqrt2\,Y\sim N(0,I_{2D}) :: $2D$ real coordinates rescaled to unit variance
+> \frac{\sqrt2\,Y}{\|\sqrt2\,Y\|}=\frac Y{\|Y\|} :: the scale cancels in the direction
+> S=\|Z\|^2,\qquad g=Z/\sqrt S :: the origin has probability zero under a density
+> |\langle h,Z^{\otimes t}\rangle|^2=S^t|\langle h,g^{\otimes t}\rangle|^2 :: pull the radius out of all copies and square
+> t!=\mathbb E S^t\,\mathbb E|\langle h,g^{\otimes t}\rangle|^2 :: @ringmoment29 and independence
+> \mathbb E S^t=t!\binom{D+t-1}{t} :: @treeradial for $D$ complex coordinates
+> \mathbb E|\langle h,g^{\otimes t}\rangle|^2=\binom{D+t-1}{t}^{-1} :: divide by the positive moment
+One projection now controls every direction in the order under consideration. Write $\Pi_t$ for the orthogonal projector onto $W_t$ and choose an orthonormal basis $h_1,\ldots,h_L$ of that space.
+=ringprojection29 |\langle g,v\rangle|^{2t}=|\langle g^{\otimes t},v^{\otimes t}\rangle|^2 :: products of inner products
+> =|\langle\Pi_t g^{\otimes t},v^{\otimes t}\rangle|^2 :: @ringclosure29
+> \le\|\Pi_t g^{\otimes t}\|^2 :: Cauchy–Schwarz and $\|v^{\otimes t}\|=1$
+> \mathbb E\|\Pi_t g^{\otimes t}\|^2=\sum_{j=1}^L\mathbb E|\langle h_j,g^{\otimes t}\rangle|^2 :: orthogonal coordinates
+> =\dim W_t\big/\binom{D+t-1}{t} :: @ringradial29
+Take as many copies as there are table entries. At this choice the upper bound on the dimension of our subspace has a constant base, while the denominator can grow much faster.
+=ringpower29 \dim W_K\le(5\mathrm e)^K :: @ringcount29 with $K/s=4$
+> \binom{D+K-1}{K}=\prod_{j=1}^K\frac{D+j-1}{j} :: factorial formula
+> \ge(D/K)^K :: each numerator is at least $D$ and each denominator at most $K$
+> \mathbb E\|\Pi_K g^{\otimes K}\|^2\le(5\mathrm e K/D)^K :: @ringprojection29
+To bound the chance of an exceptional direction, set the threshold for squared overlap twice as high as the base in the last estimate. A violation by even one direction forces a large projection.
+=ringfailure29 [DEFINED] a=10\mathrm e K/D,\qquad Q=\|\Pi_K g^{\otimes K}\|^2 :: threshold and test quantity
+> \Pr(\sup_v|\langle g,v\rangle|^2>a)\le\Pr(Q>a^K) :: @ringprojection29 for every $v$ in this order
+> a^K\mathbf1_{\{Q>a^K\}}\le Q :: nonnegativity on the complement
+> \Pr(Q>a^K)\le (5\mathrm e K/D)^K/a^K :: average and use @ringpower29
+> =2^{-K} :: cancel the common factors
+Fix the first site. Reversing an order interchanges the two virtual indices of each table, which is allowed since the entries are arbitrary. Write $\mathcal R$ for all the resulting unit directions on the four central legs, including limits.
+=haarcap29 3!/2=3 :: permute the three remaining sites and pair each order with its distinct reversal
+> \Pr(\sup_{v\in\mathcal R}|\langle g,v\rangle|^2>a)\le 3\cdot2^{-K} :: union bound in @ringfailure29
+> a=10\mathrm e(4PM^2)/P^4=40\mathrm e M^2/P^3 :: @ringpolynomial29
+> \sup_{v\in\mathcal R}|\langle g,v\rangle|\le\min(1,\sqrt a) :: outside the exceptional set, also use unit norms
+This estimate holds for any prescribed positive integer cap. The supremum in the probability statement is measurable. Let $f$ denote the supremum of absolute overlaps over any fixed nonempty subset of the unit sphere.
+=ringmeasurable29 |\langle g,v\rangle|\le|\langle g',v\rangle|+\|g-g'\| :: triangle inequality and Cauchy–Schwarz
+> f(g)\le f(g')+\|g-g'\| :: take the supremum over $v$
+> |f(g)-f(g')|\le\|g-g'\| :: exchange the two arguments for the reverse bound
+Thus $f$ is continuous. This check also applies to the single order in @ringfailure29.
+### Restoring the four Bell pairs
+We must still allow the trial vector to have extra physical indices and to interfere across the different Bell labels. Work outside the exceptional set in @haarcap29 and put $d=\min(1,\sqrt a)$. Denote the unencoded target by $\psi$ and a normalized trial contraction by $v$. Let the product isometries $U$ and $V$ take them to the comparison spaces. Include every site encoder of I in $U$. Apply the adjoints on the trial side to compare in the original coordinates of $\psi$.
+=ringpull29 [DEFINED] y=U^*Vv=\bigotimes_{i=1}^4(U_i^*V_i)\,v :: local maps on the physical indices
+> \langle U\psi,Vv\rangle=\langle\psi,y\rangle :: adjoint identity
+> \|y\|^2=\langle Vv,UU^*Vv\rangle :: expand the norm
+> \le\|Vv\|^2=1 :: $UU^*$ is an orthogonal projection
+Each map acts on one table only. In the original coordinates two physical indices at each site are link labels. A string $z$ of four edge labels specifies a pair at each site in the order of the target. Let $L_z$ append those basis vectors to the four central legs. Distinct strings disagree at some edge end, so their ranges are orthogonal.
+=ringslices29 L_z\ket{a_1a_2a_3a_4}=\bigotimes_{i=1}^4\ket{a_i,z_{i-1},z_i} :: $z_i\in\{1,\ldots,B\}$ with $z_0=z_4$
+> \psi=B^{-2}\sum_z L_z g :: four normalized Bell amplitudes $B^{-1/2}$
+> [DEFINED] y_z=L_z^*y :: keep the specified physical entries at each site
+> \sum_z\|y_z\|^2=\langle y,(\sum_z L_zL_z^*)y\rangle :: adjoints
+> \le\|y\|^2\le1 :: the sum is an orthogonal projection and @ringpull29 applies
+Each slice still has the virtual order of the trial ring, even when this differs from the target order. For instance, if $A_i$ denotes the trial table and $c$ its old physical label, only the following substitution is needed.
+=ringtable29 A'_{i,a,j,k}=\sum_c(U_i^*V_i)_{(a,z_{i-1},z_i),c}\,A_{i,c,j,k} :: combine the pullback and the fixed slice
+> y_z/\|y_z\|\in\mathcal R\quad(y_z\ne0) :: the two bond labels $j,k$ are unchanged
+> |\langle g,y_z\rangle|\le d\|y_z\| :: @haarcap29 after rescaling, with both sides zero for a zero slice
+The sum over the Bell labels appears to cost a large factor. Cauchy–Schwarz uses the total squared length of the slices, leaving exactly the factor canceled by Bell normalization.
+=ringbell29 |\langle U\psi,Vv\rangle|=B^{-2}\left|\sum_z\langle g,y_z\rangle\right| :: @ringpull29 and @ringslices29
+> \le B^{-2}d\sum_z\|y_z\| :: triangle inequality and @ringtable29
+> \le B^{-2}d\sqrt{B^4}\left(\sum_z\|y_z\|^2\right)^{1/2} :: Cauchy–Schwarz over four labels
+> \le d :: @ringslices29
+This argument bounds every nonzero normalized contraction. For a limit $w$ of embedded trials $w_n$ in the comparison space we can take the limit of the overlap itself, without dividing by any slice length.
+=ringlimit29 |\langle U\psi,w\rangle|\le|\langle U\psi,w_n\rangle|+\|w-w_n\| :: triangle inequality and unit target
+> \le d+\|w-w_n\|\longrightarrow d :: @ringbell29 and norm convergence
+Now restore the prescribed cap of A2904 and express the estimate in log dimensions.
+=ringoverlap a=40\mathrm e (PB)^2/P^3 :: @haarcap29 with $M=PB$
+> =40\mathrm e B^2/P :: cancel $P^2$
+> \sqrt a=2\sqrt{10\mathrm e}\exp[-(p-2b)/2] :: $P=e^p$ and $B=e^b$
+> d=\min(1,2\sqrt{10\mathrm e}\exp[-(p-2b)/2]) :: cap the amplitude at one
+!LEDGER|R177|For each finite $P,B$ in A2904, except with probability at most $3\cdot2^{-4PM^2}$ over $g$, the absolute overlap of I with every trial in A2905 is at most $d$ in @ringoverlap. The bound holds for all unitary site encoders of I.
+A laboratory can choose the order, embeddings and tensors in response to the target. All these choices are covered by the one projection estimate for each of the three orders. We now have a direct test of the state to compare with the cut entropies.
+## 29.8 | Agreement on leading entropies allows vanishing overlap
+The overlap estimate of §29.7 tests the whole vector. It leaves open whether a laboratory that sees only the leading cut entropies can recognize such a poor approximation. We will compare both readings on a common set of preparations. Use the fixed registers and random encoders of A2904 to measure entropies. When estimating the best achievable overlap, give the laboratory all the freedom of A2905.
+Take four levels per link end and the sixth power of that number on each central leg. For neighboring sites, compare the predictions through constant order from §29.6 with the overlap bound from §29.7.
+=ringreadings29 B=4,\qquad P=4^6=4096 :: dimensions in the example
+> M=4^7=16384,\qquad X=4^8=65536 :: $M=PB$ and $X=PB^2$
+> 2m=14\log4\simeq19.408121 :: adjacent cut in @ringcuts
+> 2m-\tfrac12\simeq18.908121 :: subtract the central entropy deficit
+> d=\min(1,2\sqrt{10\mathrm e}\,4/\sqrt{4096}) :: @ringoverlap
+> =\sqrt{40\mathrm e/256}\simeq0.651714 :: evaluate below one
+The two entropy numbers omit the random errors in §29.6. The amplitude bound already applies at these finite sizes, with the exceptional probability given just after @ringoverlap. As we increase both dimensions along this sequence, the midpoint test below still distinguishes the two preparations if absolute estimation errors are bounded by a fixed number below one quarter nat. Dividing by the growing cut size will erase the difference.
+### The precision of the entropy comparison
+Let $A$ range over all unions of the prescribed registers. Use $S_{\rm R}$ and $S_{\rm I}$ for the two ordinary entropies. The same minimum cut $C$ applies to both by @ringcuts. Write $H$ for the largest of all their deficits.
+=ringdeficit29 [DEFINED] H=\max_{A,\,J\in\{\mathrm R,\mathrm I\}}\{C(A)-S_J(A)\} :: both preparations and every allowed union
+> C(A)-H\le S_J(A)\le C(A) :: definition and the cut upper bound in @ringmix
+> |S_{\rm R}(A)-S_{\rm I}(A)|\le H :: two points in an interval of length $H$
+> H\le\log32+o_{\mathbb P}(1)\quad(P,B\to\infty) :: simultaneous estimate @ringmix
+> H=O_{\mathbb P}(1)\quad(m\to\infty) :: the weaker growth case of @ringbounded29
+For a growing cut we can ask for the difference as a fraction of that cut. Fix any deterministic lower threshold $c_*>0$ tending to infinity. Take the maximum over an empty family to be zero.
+=ringrelative29 \max_{A:\,C(A)\ge c_*}\frac{|S_{\rm R}(A)-S_{\rm I}(A)|}{C(A)}\le H/c_* :: @ringdeficit29
+> H/c_*=o_{\mathbb P}(1)\quad(m\to\infty) :: @probability28, a bounded-in-probability factor times a vanishing number
+For a small fixed cut the absolute estimate still holds. It need not give a small relative error. For whole sites we can say more. Send both $P$ and $B$ to infinity. In the central vector $g$ alone, every split into two sites and two sites has equal dimensions $P^2$ on its two sides.
+=ringdistance S_{ij}(g)=2p-\tfrac12+o_{\mathbb P}(1) :: balanced split @ringcore29 for any two distinct sites
+> S_{\rm R}(1)=x+o_{\mathbb P}(1),\qquad S_{\rm I}(1)=x+o_{\mathbb P}(1) :: @ringsingle29
+> S_{\rm R}(12)=2m+O_{\mathbb P}(B^{-2}) :: @ringadjacent29
+> =2m+o_{\mathbb P}(1) :: $B^{-2}\to0$ and @probability28
+> S_{\rm I}(12)=2m-\tfrac12+o_{\mathbb P}(1) :: @ringadjacent29 with the central deficit
+> S_{\rm R}(13)=2x-\tfrac12+o_{\mathbb P}(1) :: @ringopposite29
+> S_{\rm I}(13)=2x-\tfrac12+o_{\mathbb P}(1) :: @ringopposite29
+The four rotations permute the independent site draws in R, and the central Haar legs, link ends and independent site encoders in I. They preserve each joint law. The sum of the failure probabilities for the finitely many rotated estimates tends to zero. The complementary entropies agree by purity and @equal. To distinguish the preparations with the adjacent measurement, place a threshold halfway between their predictions.
+=ringthreshold29 [DEFINED] t=2m-\tfrac14 :: midpoint
+> \Pr\{S_{\rm R}(12)\le t\}\le\Pr\{|S_{\rm R}(12)-2m|\ge\tfrac14\} :: any false rejection has this deviation
+> \longrightarrow0 :: @ringdistance, convergence in probability at fixed tolerance
+> \Pr\{S_{\rm I}(12)\ge t\}\le\Pr\{|S_{\rm I}(12)-(2m-\tfrac12)|\ge\tfrac14\} :: a false acceptance requires the opposite deviation
+> \longrightarrow0 :: @ringdistance for I
+A measurement gives an estimate $\widehat S$ of an entropy $S$. Suppose $|\widehat S-S|\le\eta$ for a fixed $\eta<1/4$ nat. Let $s$ stand for the corresponding prediction, either $2m$ or $2m-1/2$.
+=ringresolution29 |\widehat S-s|\le|\widehat S-S|+|S-s| :: triangle inequality
+> |\widehat S-s|\ge\tfrac14\ \Longrightarrow\ |S-s|\ge\tfrac14-\eta :: subtract the error allowance
+> \Pr\{|\widehat S-s|\ge\tfrac14\}\le\Pr\{|S-s|\ge\tfrac14-\eta\}\to0 :: @ringdistance at the smaller positive tolerance
+An experiment would need enough preparations to achieve this precision. For the test by projection, the issue is instead whether even a specially chosen ring can have appreciable overlap.
+### The distance to every permitted ring
+Keep $P,B\to\infty$ and additionally require $p-2b\to\infty$. The extra condition controls the overlap. For the half-nat entropy estimates we still require growth of both dimensions. A fixed $B=2$ and increasing $P$, for example, would send $p-2b$ to infinity while leaving $B^{-2}$ fixed.
+=ringvanish29 K=4P^3B^2\longrightarrow\infty :: $K=4PM^2$ and $M=PB$
+> 3\cdot2^{-K}\longrightarrow0 :: geometric decay
+> 0\le d\le2\sqrt{10\mathrm e}\exp[-(p-2b)/2]\longrightarrow0 :: @ringoverlap and the extra growth condition
+Let $u$ be the embedded target and $v$ an embedded trial. Both have norm one. A phase change can be absorbed into the first table. Minimize the Euclidean distance over the global phase and all the choices allowed in A2905. Denote this infimum by $L$.
+=ringphase29 \|u-e^{\mathrm i\phi}v\|^2=2-2\operatorname{Re}(e^{\mathrm i\phi}\langle u,v\rangle) :: @length27 on unit vectors
+> \min_\phi\|u-e^{\mathrm i\phi}v\|^2=2-2|\langle u,v\rangle| :: cancel the argument of a nonzero overlap, use any phase at zero
+> 2-2d\le L^2\le2 :: on the event after @ringoverlap all moduli are at most $d$, and a product trial exists
+> \sqrt{2-2d}\le L\le\sqrt2 :: take nonnegative square roots
+The lower endpoint tends to the upper one. We can quantify the gap directly and intersect with the entropy estimates. Let $E$ denote any of the simultaneous entropy events above at fixed positive tolerance, and $F$ the overlap event stated just after @ringoverlap.
+=ringjoint29 \sqrt2-\sqrt{2-2d}=\frac{2d}{\sqrt2+\sqrt{2-2d}} :: rationalize the difference
+> \le\sqrt2\,d\longrightarrow0 :: keep the first denominator term and apply @ringvanish29
+> \Pr((E\cap F)^c)\le\Pr(E^c)+3\cdot2^{-K} :: union bound and the estimate after @ringoverlap
+> \longrightarrow0 :: the entropy estimates and @ringvanish29
+No independence of the two readings is required. On this common event the errors for all cuts are bounded at once, and the distance estimate holds even for a trial fitted to the measured target.
+!LEDGER|R025|Under A2904 and A2905 with $P,B\to\infty$ and $p-2b\to\infty$, the two preparations agree at leading order on all growing prescribed cuts, while the best absolute overlap of I with a capped ring tends to zero and the infimum vector distance tends to $\sqrt2$ in probability. The whole-site estimates @ringdistance need only $P,B\to\infty$. Under $m\to\infty$ alone the uniform deficit remains bounded in probability.
+Thus a list of leading entropies can miss even a distance approaching the value for orthogonal vectors. The adjacent pair recovers information at constant order. This distinction motivates looking for a measurement on pairs whose difference is already visible at leading order.
+## exercises | Exercises
+### 1. A phase at the last site
+Give the second word of @treesame the extra factor $e^{\mathrm i\alpha}$. Find the probabilities of the two patterns in @treepatterns. At $\alpha=\pi/2$, compare them with a fair mixture. Find a measurement using a phase change at just one site that will distinguish the two preparations.
+### 2. Reading the hidden edge with bounded errors
+Suppose that each of the twelve doubleton against singleton gaps in A2902 is reported with an error of magnitude at most $\eta L$ for a fixed $0\le\eta<1/2$. No independence is assumed. Show that the reported gaps still identify the split with probability tending to one. Bound the error of the mean of the two largest readings as an estimate of $L$. Does that bound ensure vanishing relative error for $m$?
+### 3. A rank cap for a biased Schmidt list
+The target has Schmidt probabilities $1/2,1/4,1/8,1/8$ on a specified split. Find the smallest squared vector error of a rank-at-most-two competitor, both with and without requiring a unit vector. What changes if the two terminal spaces are embedded separately in larger local spaces?
+### 4. The role of an odd modulus
+In @phasefour replace $q$ by four, keeping the definition of the last layer $Q$. Which two coordinates now fail to determine the other two? Find the positive eigenvalues and entropy of that pair's reduced state. Compare with the prediction for two independent uniform labels.
+### 5. Two more bond allowances
+Keep A2903 and the vector tolerance $e=10^{-3}$. Replace the cap $100M$ on each competitor bond first by $110M$ and then by $120M$. For which allowance does the missed mass alone exclude a sum with the two readers? Explain the scope of a negative answer.
+### 6. Reading a single qubit
+Take $P=4$, $B=2$ in A2904. Suppose the whole first site has purity $Q$ just before independent local mixing. Find the conditional mean purity of one prescribed qubit of that site after mixing. Check the answer at both endpoints of the allowed interval for $Q$.
+### 7. The power required by a product trial
+Take $P=2,M=1$ on the four central legs. For $t=2$ find the exact dimension of $W_t$ and the expected squared projection in @ringprojection29. Does @haarcap29 already give a bound below one here?
+### 8. Distance along a power law
+Take $B$ through the integers at least two and $P=B^6$ in A2904. At what first value of $B$ is the upper bound on amplitude strictly below one? Evaluate the distance lower bound there. What difference would remain between the two adjacent entropies after dividing by the adjacent cut?
+## solutions | Worked solutions
+<details><summary>1. A phase at the last site</summary>
+The phase multiplies the second amplitude before the two contributions are added. Write $j$ for the number of minus signs in the chosen pattern.
+=extreephases \langle w|\psi_\alpha\rangle=\frac{1+(-1)^j e^{\mathrm i\alpha}}{4\sqrt2} :: @treepatterns with the new amplitude
+> P_w=\frac{2+2(-1)^j\cos\alpha}{32} :: square the modulus
+> P_{++++}=(1+\cos\alpha)/16 :: $j=0$
+> P_{+++-}=(1-\cos\alpha)/16 :: $j=1$
+> P_{++++}=P_{+++-}=1/16\quad(\alpha=\pi/2) :: cosine zero
+The mixture gives this pair of readings by @treevisibility. Before measuring, apply $\operatorname{diag}(1,-\mathrm i)$ at the last site.
+=extreerotate e^{\mathrm i\pi/2}(-\mathrm i)=1 :: new relative factor for the pure state
+> (P_{++++},P_{+++-})=(1/8,0) :: @treepatterns
+> (P_{++++}^{\rm mix},P_{+++-}^{\rm mix})=(1/16,1/16) :: the diagonal mixture commutes with the rotation
+The new setting separates the predicted frequencies over repeated preparations.
+</details>
+<details><summary>2. Reading the hidden edge with bounded errors</summary>
+Take events of probability tending to one on which all the vanishing errors in the middle group of Figure 29.1 are bounded by one deterministic $\epsilon_m\to0$, using @probability28. On these events let $g_-$ be the smaller reported value of the two growing tests and $g_+$ the largest of the other ten.
+=extreeerrors g_-\ge L-\epsilon_m-\eta L :: @treegaps with the worst negative error
+> g_+\le\log2+\epsilon_m+\eta L :: bounded competitors with the worst positive error
+> g_- -g_+\ge(1-2\eta)L-\log2-2\epsilon_m :: subtract
+> \longrightarrow+\infty :: $1-2\eta>0$ is fixed
+The selected pair therefore remains correct. Write $L'$ for its reported mean.
+=extreeprecision |L'-L|\le\epsilon_m+\eta L :: both selected readings have this bound
+> e^{-\epsilon_m-\eta L}\le e^{L'}/m\le e^{\epsilon_m+\eta L} :: exponentiate with $m=e^L$
+For positive $\eta$ this alone gives no vanishing relative error. Adding $\eta L$ to every entry would multiply the size estimate by $m^\eta$.
+</details>
+<details><summary>3. A rank cap for a biased Schmidt list</summary>
+The two largest probabilities already determine both optima.
+=extreecap h_2=1/2+1/4=3/4 :: retained probability in @treecap29
+> \min_{\operatorname{rank}w\le2}\|\psi-w\|^2=1-h_2=1/4 :: unnormalized truncation
+> \max_{\|w\|=1,\ \operatorname{rank}w\le2}|\langle\psi,w\rangle|=\sqrt{h_2}=\sqrt3/2 :: normalized truncation
+> \min_{\|w\|=1,\ \operatorname{rank}w\le2}\|\psi-w\|^2=2-\sqrt3 :: expand and align the phase
+Local isometries keep the Schmidt lists unchanged, and the embedded truncations attain both bounds.
+</details>
+<details><summary>4. The role of an odd modulus</summary>
+The determinant two at sites 1 and 4 in @phaseperfect is the only nonunit modulo four. The first coordinate gives $a$ and the fourth gives $a+2b$. The two possibilities $b$ and $b+2$ are indistinguishable there. The complementary sites 2 and 3 still give $b,a+b$, so tracing them removes every off-diagonal term.
+=exphaseeven \#\{(a,a+2b)\}=4\cdot2=8 :: two possible fourth coordinates at each $a$
+> p_i=2/16=1/8\quad(1\le i\le8) :: two words per output, each of weight $1/16$
+> S(14)=\log8 :: eight equal probabilities
+> S_{\rm independent}-S(14)=\log16-\log8=\log2 :: two independent uniform four-valued labels
+</details>
+<details><summary>5. Two more bond allowances</summary>
+Write $k_j=(jM)^2$ for the rank bound on a common edge split, with $F$ as in @phaseadjlaw29. Both bounds fall inside the group of equal small probabilities. We can therefore use the equality for the missed mass in @phasetail.
+=phaseallowance29 R_j=k_j/F=j^2(16385/16384)^2 :: @phasecommon29 with the new bond dimension
+> 12101<R_{110}<12102,\qquad 14401<R_{120}<14402 :: square the two rational numbers
+> 1-h_{k_j}=p(16384-R_j)/16383 :: $1<R_j<16384$ in both cases
+> 1-h_{k_{110}}>\frac{53}{10^7}\frac{4282}{16383}>1.38\cdot10^{-6} :: lower endpoint for $p$ in @phaseends
+> 1-h_{k_{120}}<\frac{6}{10^6}\frac{1983}{16383}<0.73\cdot10^{-6} :: upper endpoint and $R_{120}>14401$
+> 0.73\cdot10^{-6}<e^2+e^4<1.38\cdot10^{-6} :: substitute $e$
+At $110M$ the lower bound exceeds the allowance of @phasereaders. At $120M$ this comparison leaves the approximation problem open. A vector retaining the first $k_{120}$ terms on the chosen split need not be a ring of the required dimensions on the other splits.
+</details>
+<details><summary>6. Reading a single qubit</summary>
+The qubit selects $a=2$ of the $X=16$ dimensions in the sense of a tensor factor. Thus the other factor has dimension $c=8$. All three other sites are wholly traced and their unitaries cancel. In the first site the identity term gives the squared trace one and the full swap gives the whole-site purity.
+=ringqubit29 \alpha=\frac{2(8^2-1)}{16^2-1}=\frac{42}{85} :: @ringtwirl29
+> \beta=\frac{8(2^2-1)}{16^2-1}=\frac8{85} :: second coefficient
+> \mathbb E_U\Tr\rho_A^2=\frac{42+8Q}{85} :: @ringmean29 with just the first swap choice
+> 1/16\le Q\le1 :: Cauchy–Schwarz on sixteen probabilities and $p_i^2\le p_i$
+> (42+8/16)/85=1/2 :: a uniform site gives a uniform qubit
+> (42+8)/85=10/17=(2+8)/(16+1) :: agrees with the exact Haar mean in @typicalweight27 for a pure site
+The last check uses a pure local input as a test of the averaging formula. It does not require such a site to occur with positive probability in A2904.
+</details>
+<details><summary>7. The power required by a product trial</summary>
+There is one virtual label, so the output is a product of four vectors. Reorder the two copies to group each site with itself. On one site the symmetric subspace contains the two repeated basis vectors and a symmetric mixed term.
+=poweranswer29 (\ket0+\ket1)^{\otimes2}-\ket{00}-\ket{11}=\ket{01}+\ket{10} :: expand and subtract
+> \dim\operatorname{span}\{u^{\otimes2}:u\in\mathbb C^2\}=3 :: the three vectors have disjoint supports, and @ringmonomials29 gives the upper count for one table
+> \dim W_2=3^4=81 :: independent choices of the four local vectors span the product of the local spaces
+> \mathbb E\|\Pi_2g^{\otimes2}\|^2=81/\binom{17}{2}=81/136 :: @ringprojection29 at $D=2^4$
+> 40\mathrm e M^2/P^3=5\mathrm e>1 :: substitute $M=1$ into @haarcap29
+At these small dimensions the estimated amplitude is capped at one.
+</details>
+<details><summary>8. Distance along a power law</summary>
+Use the event of @ringoverlap. The expression inside the minimum decreases with $B$.
+=distanceanswer29 2\sqrt{10\mathrm e}\,B/\sqrt P=2\sqrt{10\mathrm e}/B^2 :: $P=B^6$
+> 2\sqrt{10\mathrm e}/B^2<1\ \Longleftrightarrow\ B^4>40\mathrm e :: square and multiply by $B^4$
+> 3^4=81<40\mathrm e<256=4^4 :: consecutive fourth powers
+> d(4)=\sqrt{40\mathrm e/256}\simeq0.651714 :: @ringreadings29
+> L\ge\sqrt{2-2d(4)}\simeq0.834609 :: @ringphase29 at the first such integer
+The scaling of the entropy test along this sequence is different.
+=normalizedanswer29 S_{\rm R}(12)-S_{\rm I}(12)=\tfrac12+o_{\mathbb P}(1) :: @ringdistance for the two adjacent measurements
+> 2m=2\log(B^7)=14\log B :: $M=PB$
+> \frac{S_{\rm R}(12)-S_{\rm I}(12)}{2m}=\frac{1/2+o_{\mathbb P}(1)}{14\log B}\xrightarrow{\mathbb P}0 :: the numerator remains bounded in probability as the denominator diverges
+</details>

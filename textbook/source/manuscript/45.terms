@@ -1,0 +1,10 @@
+45-height|larger height|t|45.1|The larger of the two reciprocal imaginary periods, in units of the real period. The full shifted partition function is the same at either height.||
+45-trace|unshifted trace|Z^{\rm un}|45.1|Thermal sum with the energy of the vacuum set to zero.||unshifted traces
+45-kappa|tie value|\kappa|45.1|Logarithm of the unshifted heat trace of one diagonal Ising copy at the square torus.||
+45-fixed|fixed cutoff||45.2|An upper bound on the energy or scaling dimension held constant while the number of sites grows.||
+45-edge|two-sheet edge|y_2|45.3|Positive log odds where the thermal excess per copy first vanishes, when the row rate is strictly between zero and the tie value.||two-sheet edges
+45-projection|local projection|P|45.4|Average of a list of labels over all conjugations in one laboratory.||local projections
+45-filter|filter|\ell_N|45.5|A proposed functional approximating the vacuum mean uniformly with a bound in the second norm of the averaged state.||filters
+45-carry|carry|e|45.6|An extra position shift in the new row caused by adding two residues whose sum reaches the divisor.||
+45-scale|fluctuation scale|\sqrt c|45.7|A candidate size for the ordinary correction, suggested by the variance of a sum of independent centered terms.||
+45-interior|interior spacing||45.8|A choice of log odds strictly between the negative and positive ordinary edges.||interior spacings

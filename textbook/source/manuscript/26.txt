@@ -1,0 +1,1015 @@
+# Heavy primary states on a circle
+Imagine a quantum field on a circular wire. One laboratory controls half the wire. On some runs we prepare a pure state with one current excitation traveling clockwise and one traveling counterclockwise. On the other runs the laboratory receives a segment of a very long wire in thermal equilibrium. We choose the temperature so that both preparations have the same mean energy density and the same mean energy current. Could the laboratory still tell which preparation it received?
+In the model of §26.6 the answer is yes. There is a yes-or-no measurement confined to the half circle whose long-run frequencies differ. The relative entropy $I$ measures how far the two local states are apart in information units. It vanishes exactly when every local measurement has the same probabilities in both preparations. Equal average stress tests only a few of those probabilities.
+We can prove that the local states differ by making a calculation that uses the entire circle. Give each arc its own thermal reference. In a finite experiment the two references would attach probabilities $p$ and $q$ to a pair of outcomes. The costs in nats for recording them would be $-\log p$ and $-\log q$. Their difference is positive when the first outcome is the more surprising one. The field observable playing the role of this difference is $D$.
+At equal lengths the mean difference $m$ is zero. The individual readings fluctuate. For the one-pair preparation their standard deviation $s$ is about $1.94$ nats. Section 26.6 applies the lower bound of §26.3 to show that a nonzero spread at zero mean already implies $I>0$. Estimating this bound directly from repeated measurements of $D$ would require access to both arcs. Once we know $I>0$, the definition of equality of states tells us that some measurement on the first arc alone distinguishes them.
+The calculation also applies to much higher energies. A primary is an energy eigenstate annihilated by every positive stress mode. We let the charge, which counts stress fluctuations, grow and choose the primary energy proportional to it. For a semicircle a lower estimate on $I$ is the width $s$ divided by $\sqrt{2\pi}$, less a bounded error in nats. This estimate grows as the square root of the charge. Independent copies of the current experiment can give information growing as fast as the charge itself. The same fluctuation calculation therefore has to serve very different information estimates.
+Section 26.1 finds the mean and relates it to the lengths of two paths outside a black hole. Section 26.2 finds the fluctuations the mean misses. Sections 26.3 and 26.4 convert these numbers to lower estimates with and without a real temperature. Section 26.5 explains why varying the two paths gives the same stress weights as the field calculation. Section 26.6 uses the current experiment to identify extra information needed for an upper estimate.
+## 26.1 | The two lifted lengths give the mean
+We first need to calibrate the zero of $D$. Its action on detectors determines how their observables move, but adding a constant to the generator leaves that motion unchanged. A wrong constant could turn a negative reading into a positive one even at equal lengths. Normalization of the two thermal reference states will fix it.
+### Which observables belong to each laboratory
+!INPUT|A2601|For the cylinder net of §10.1 on a separable Hilbert space, §10.5 gives the interval motion and single-interval duality from the net axioms. Here we specify directly the actions and commutants needed on the arcs, so the argument can also be used when these properties have been checked separately.
+Cut the spatial circle at $0$ and $L=\ell$, with $0<L<2\pi$. Let $A=(0,L)$ and $B=(L,2\pi)$ have lengths $L$ and $B_*=2\pi-L$. We use radians, radius one and wave speed one. A lifted arc is a chosen interval on the real line before identifying angles differing by $2\pi$. For $B$ we travel from $L$ to $2\pi$, even when the path back to zero would be shorter.
+The first laboratory can use every bounded observable of the field in the spacetime diamond based on $A$. Its two light coordinates range over the interval $A$ and its reflection. Write $N$ for the algebra they generate, including bounded limits in the weak operator topology. The other laboratory has the corresponding algebra for $B$. Assumption A2601 says this second algebra is precisely the commutant $N'$. Thus every bounded operator commuting with all first-laboratory measurements is already available in the second algebra. The assumption is stronger than locality alone.
+A yes-or-no measurement in the first laboratory is a projection $e\in N$. In the pure state $\psi$ its probability of yes is $\langle\psi,e\psi\rangle$. The thermal probability will be denoted by $P(e)$. The observable $D$ will use both $P$ and the reference $Q$ on $N'$. A matrix picture clarifies its sign. Take opposite reference lists $(1/4,3/4)$ and $(1/2,1/2)$ and suppose the first outcome in each list occurs.
+=heavysign d=(-\log p)-(-\log q) :: subtract the two information costs of Chapter 2
+> =\log(q/p) :: logarithm of a quotient
+> =\log[(1/2)/(1/4)] :: first outcome on each side
+> =\log2 :: divide
+The difference is about $0.693147$ nat in favor of the first cost. This is the sign convention for the negative spatial logarithm in @oppositetimes. At a sharp boundary the two field algebras need not have a pair of discrete probability lists, so we use the spatial logarithm itself.
+!INPUT|A2602|
+A scalar primary has equal eigenvalues $h=\bar h$ of the energy operators $L_0,\bar L_0$ and obeys $L_n\psi=\bar L_n\psi=0$ for every positive $n$. The zero modes here assign energy zero to the vacuum. In each direction the mean physical cylinder stress multiplied by $2\pi$ is the corresponding weight minus $c/24$, in the units of §26.5. In this convention the entire family of positive values of the mean cylinder stress can be written using one positive parameter $k$.
+=heavyweights [ASSUMED] h=\bar h=c(1+u)/24,\qquad u=k^2>0 :: A2602
+> h-c/24=c(1+u)/24-c/24 :: subtract the vacuum displacement
+> =cu/24 :: cancel the constant part
+> =ck^2/24 :: positive parameter
+> 1+k^2=24h/c :: divide the primary weight by $c/24$
+> k^2=24h/c-1 :: subtract one
+> =23\quad(c=h=1) :: current pair
+We call the general state heavy because each weight increases in proportion to $c$ at fixed $k$. The state is a vector in the original vacuum Hilbert space. We will evaluate a single spectral law in this vector, without counting other states at the same energy.
+### Preparing the two references
+!INPUT|A2603|
+Use centered coordinates $-l/2<x<l/2$ on one lift of length $l$. We change the coordinates of every local observable and evaluate the transformed observable in the vacuum. This produces a state because a change of coordinates preserves products, adjoints and the identity. We need one state on each laboratory separately. There is no requirement that the two changes of coordinates be restrictions of a common smooth map at the cuts.
+For $v=u$ the chart below is the exponential. The other values will connect our calculation to the ordinary circle vacuum, where we know the zero of the generator. The parameter $v$ ranges from $-1$ to $u$. The implementation $\mathcal U_v$ can depend on the arc even though its subscript records only the chart parameter.
+=heavycharts [DEFINED] g_v(x)=\begin{cases}e^{\sqrt v x}&v>0\\ x&v=0\\ \tan(\sqrt{-v}\,x/2)&v<0\end{cases} :: centered ray coordinate
+> [DEFINED] \bar g_v(x)=-g_v(-x) :: reflected ray
+> [DEFINED] R_{v,l}(b)=\langle\Omega,\mathcal U_v b\mathcal U_v^*\Omega\rangle :: implement the charts under A2601
+> [DEFINED] P=R_{u,L},\qquad Q=R_{u,B_*} :: A2603 with $u=k^2$
+> [DEFINED] D=-\log\partial(P\mid Q) :: spatial derivative on the two complementary factors
+The unitary in A2601 implements a smooth map of the whole circle. To use it in @heavycharts we must extend each local chart. The exponential and the identity are smooth with positive slope. The only possible poles come from the tangent. They stay outside the closed arc even when we reach the vacuum.
+=heavycharttest |\sqrt{-v}\,x/2|\le\sqrt{-v}\,l/4 :: $|x|\le l/2$ on the closed lift
+> \le l/4 :: $-1\le v<0$
+> <\pi/2 :: proper arc
+> g_v'(x)=\tfrac12\sqrt{-v}\sec^2(\sqrt{-v}\,x/2)>0 :: finite nonzero derivative
+> \bar g_v'(x)=g_v'(-x)>0 :: differentiate the reflection for each chart
+In angular coordinates the image lies inside a proper arc. Its angular length $d$ is strictly less than one turn. On the unused portion of the circle keep the prescribed angular derivative near both ends, and smoothly join it to a small positive constant between the two collars. This is possible with a smooth cutoff taking values from zero to one. By shortening the collars and reducing the constant we can give this positive function $b$ any sufficiently small total integral $B$. We only need $B<2\pi-d$. Let $\eta$ be a nonnegative smooth bump supported between the collars, of integral one there.
+=heavybump [DEFINED] b_*=b+(2\pi-d-B)\eta :: derivative on the unused arc
+> b_*\ge b>0 :: nonnegative coefficient and bump
+> \int b_*=B+(2\pi-d-B)\int\eta :: integrate over the unused arc
+> =2\pi-d :: normalization
+> d+\int b_*=2\pi :: exactly one turn
+Integrating gives a smooth extension in the chosen lift, with the same derivatives at the joins. Apply this construction separately on each ray. The adjoint action on the arc is independent of the extension by A2601. Any scalar phase of the implementer cancels in that action.
+The transported vector is cyclic and separating because the image is a proper arc and the vacuum has these properties there. The reference is therefore faithful and normal. At $v=-1$ the coordinate is the vacuum circle chart itself. At $v=u$ an origin change rescales the exponential and its reflection.
+=heavyorigin [DEFINED] \xi_v=\mathcal U_v^*\Omega :: vector in @heavycharts
+> g_u(x+b_0)=e^{k b_0}g_u(x) :: addition in the exponent
+> \bar g_u(x+b_0)=e^{-k b_0}\bar g_u(x) :: reflected argument
+Each multiplier is positive. These dilations are vacuum-preserving projective transformations, so the position of the origin has no effect on the reference.
+### The temperature on the line
+For the thermal interpretation take null coordinates $y_\pm=t\pm x$ on the line. Their images lie on opposite half-lines. Bounded regions exhaust the right wedge in the image because the exponentials cover the respective half-lines and A2601 gives inner continuity. The sign of the vacuum modular parameter in @tcboostsign determines the inverse temperature.
+=heavytemp y_+\mapsto y_++s_0,\qquad y_-\mapsto y_-+s_0 :: time translation by $s_0$
+> e^{k(y_++s_0)}=e^{ks_0}e^{ky_+} :: first ray of A2603
+> -e^{-k(y_-+s_0)}=e^{-ks_0}(-e^{-ky_-}) :: reflected ray
+> -2\pi t_{\rm mod}=ks_0 :: compare with @tcboostsign under A2601
+> t_{\rm mod}=-s_0/(2\pi/k) :: divide by the modular scale
+> \beta=2\pi/k :: equilibrium convention @tcequilibrium
+This proves the line equilibrium relation. It also ties the temperature to the excited state. Increasing $k$ raises the mean stress in @heavyweights and shortens the thermal time. Below we check that the stress produced by the chart agrees exactly with @heavyweights in cylinder units. Taking a Gibbs trace around the original circle would require a separate partition sum and a proof that its restrictions have the same modular motion.
+A heat measurement illustrates the normalization in the one-channel case. Restore Planck's constants $h_{\rm P}=2\pi\hbar$, the velocity $v_{\rm w}$ and $\beta=(k_{\rm B}T)^{-1}$. Each propagation direction carries half the energy in @sevenwaveenergy. With perfect transmission between reservoirs at $T_{\rm H}>T_{\rm C}$, take the difference of the two directional fluxes.
+=heavyheat j(T)=\frac{v_{\rm w}}2\frac{\pi k_{\rm B}^2T^2}{6\hbar v_{\rm w}} :: two directions in @sevenwaveenergy
+> =\frac{\pi k_{\rm B}^2 T^2}{12\hbar} :: cancel the velocity
+> =\frac{\pi^2 k_{\rm B}^2 T^2}{6h_{\rm P}} :: Planck units
+> j(T_{\rm H})-j(T_{\rm C})=\frac{\pi^2 k_{\rm B}^2}{6h_{\rm P}}(T_{\rm H}^2-T_{\rm C}^2) :: subtract the two fluxes
+> \frac{j(T_{\rm H})-j(T_{\rm C})}{T_{\rm H}^2-T_{\rm C}^2}=\frac{\pi^2 k_{\rm B}^2}{6h_{\rm P}} :: divide by the positive temperature difference in squares
+> [CITED] \frac{\text{measured coefficient}}{\pi^2 k_{\rm B}^2/(6h_{\rm P})}=1.06\pm0.07 :: Jezouin and collaborators [^1]
+> 1.06-1=0.06 :: fitted excess in theoretical units
+> 0.06/0.07=6/7 :: displacement in quoted errors
+> [1.06-0.07,1.06+0.07]=[0.99,1.13] :: one quoted error on either side
+The coefficient has units of watts per kelvin squared. The quoted error is the weighted standard error from six scaled slope estimates. It excludes systematic uncertainty.[^1] In the electronic channel experiment the fitted interval $[0.99,1.13]$ in these units includes one. The subtraction of a multichannel background matters for this comparison. A perfectly transmitting mode can give the same heat coefficient in different microscopic systems. This experiment tests the thermal normalization and gives no measurement of the primary's relative entropy.
+### From interval motion to a stress weight
+We know how the vacuum modular group moves a point of an interval. We need that motion in the original arc coordinate. In projective coordinates let $a_0<y<b_0$ and use the positive ratio of the distances to the two endpoints. The inverse vacuum motion increases its logarithm at speed $2\pi$ by A2601 and @geomod. A dot denotes differentiation in this flow time.
+=heavyvelocity [DEFINED] q(y)=\frac{y-a_0}{b_0-y} :: positive interval coordinate
+> \frac{d}{dy}\log q(y)=\frac1{y-a_0}+\frac1{b_0-y} :: differentiate the difference of logarithms
+> =\frac{b_0-a_0}{(y-a_0)(b_0-y)} :: common denominator
+> 2\pi=\dot y\frac{b_0-a_0}{(y-a_0)(b_0-y)} :: inverse vacuum clock, A2601
+> \frac{\dot y}{2\pi}=\frac{(y-a_0)(b_0-y)}{b_0-a_0} :: solve for the velocity
+> \frac{\dot x}{2\pi}=\frac{\dot y}{2\pi g'_v(x)} :: $y=g_v(x)$ and the chain rule
+Put $a_0=g_v(-l/2)$ and $b_0=g_v(l/2)$. From now on $t=x+l/2$ denotes distance from the initial endpoint. The two distances along the arc are $t$ and $l-t$. We express the speed in terms of a lifted length function $S_v$ which depends on only one distance at a time. Call the resulting speed divided by $2\pi$ the profile.
+=heavyprofile [DEFINED] S_v(t)=\begin{cases}2\sinh(\sqrt v\,t/2)/\sqrt v&v>0\\t&v=0\\2\sin(\sqrt{-v}\,t/2)/\sqrt{-v}&v<0\end{cases} :: length parameter
+> [DEFINED] F_{v,l}(t)=\frac{(g_v(x)-g_v(-l/2))(g_v(l/2)-g_v(x))}{g_v'(x)(g_v(l/2)-g_v(-l/2))} :: A2601, pull back the inverse flow
+> e^{kx}-e^{ky}=e^{k(x+y)/2}(e^{k(x-y)/2}-e^{-k(x-y)/2}) :: remove the midpoint exponential
+> =k e^{k(x+y)/2}S_u(x-y) :: positive branch in @heavyprofile
+> g_u'(x)=ke^{kx} :: A2603
+> (g_u(x)-a_0)(b_0-g_u(x))=k^2e^{kx}S_u(t)S_u(l-t) :: multiply the two differences at $v=u$
+> g'_u(x)(b_0-a_0)=k^2e^{kx} S_u(l) :: the full interval has midpoint zero
+> F_{u,l}(t)=\frac{S_u(t)S_u(l-t)}{S_u(l)} :: cancel the common factor
+The origin of the scalar shift will require integrating through $v=0$ down to $v=-1$. A direct check that the same profile works there avoids a coordinate singularity in the exponential parameter at zero. For $v<0$ write $a=\sqrt{-v}$ and $C(x)=\cos(ax/2)$.
+=heavytangent \tan b-\tan a_0=\frac{\sin b\cos a_0-\cos b\sin a_0}{\cos a_0\cos b} :: common denominator, arbitrary angles
+> =\frac{\sin(b-a_0)}{\cos a_0\cos b} :: sine subtraction
+> g_v(x)-g_v(y)=\frac{a S_v(x-y)}{2C(x)C(y)} :: substitute the two angles
+> g'_v(x)=a/(2C(x)^2) :: tangent derivative
+> [DEFINED] U=\frac{a^2}{4C(x)^2C(-l/2)C(l/2)} :: common positive multiplier
+> (g_v(x)-g_v(-l/2))(g_v(l/2)-g_v(x))=U S_v(t)S_v(l-t) :: multiply the differences
+> g'_v(x)[g_v(l/2)-g_v(-l/2)]=U S_v(l) :: use the full interval
+> F_{v,l}(t)=S_v(t)S_v(l-t)/S_v(l) :: divide
+> F_{0,l}(t)=t(l-t)/l :: the identity chart gives the same formula
+At an endpoint one of the two length factors vanishes. The derivative there determines whether the motion on the other side of the cut can be joined with matching first derivatives. Since $S_v(0)=0$ and $S'_v(0)=1$, the endpoint slopes do not depend on either the thermal parameter or the interval length.
+=heavyslopes F_{v,l}'(t)=\frac{S_v'(t)S_v(l-t)-S_v(t)S_v'(l-t)}{S_v(l)} :: product and chain rules
+> F_{v,l}'(0)=S_v(l)/S_v(l)=1 :: second term vanishes
+> F_{v,l}'(l)=-S_v(l)/S_v(l)=-1 :: first term vanishes
+The final slope on the first arc equals the initial slope of the negative profile on its complement. This sign is required by @oppositetimes, since the spatial unitary implements the inverse modular flow on the first arc and the forward flow on the other. In Figure 26.1 the two lobes meet without a corner. Their areas enter the mean with opposite signs.
+%heavyarcs
+### Why the motion leaves a constant
+We temporarily allow different parameters $v,w$ on the two arcs. This lets us change one reference while keeping the other fixed. The Fourier coefficients below use a positive exponential because the coefficient of index $n$ multiplies $L_{-n}$. Reflection of the profile in the second ray accounts for its direction of propagation.
+=heavygen [DEFINED] f(\theta)=\begin{cases}F_{v,L}(\theta)&0\le\theta\le L\\-F_{w,B_*}(\theta-L)&L<\theta<2\pi\end{cases} :: opposite clocks, A2601
+> [DEFINED] b_n=\frac1{2\pi}\int_0^{2\pi} f(\theta)e^{\mathrm i n\theta}\,d\theta :: Fourier convention
+> [DEFINED] T(f)=\sum_n b_n L_{-n} :: vacuum-zero modes A2602
+> [DEFINED] K(f)=2\pi[T(f)+\bar T(f(-\cdot))] :: add the reflected ray
+> [DEFINED] D_{v,w}=-\log\partial(R_{v,L}\mid R_{w,B_*}) :: @heavycharts with independent parameters
+The velocity has matching first derivatives at the cuts by @heavyslopes. The reflected velocity has the same regularity. We can therefore use the smoothing in @smooththird on both joins. Here there are two collars. The jump of the second derivative can be nonzero, so we need the weighted Fourier control of @altvariation and @weightflow even for the primary. Write $\delta$ for the collar width and $C,C'$ for bounds independent of that width at fixed parameters.
+=heavycollars \int |f_\delta'''|\le 2\pi C+2(2\delta)C'/\delta :: @altvariation with two joins and bounded analytic continuations
+> =2\pi C+4C' :: cancel collar width
+> |b_n(f_\delta)|\le(C+2C'/\pi)|n|^{-3}\quad(n\ne0) :: coefficient estimate in @altvariation
+> (1+|n|^{3/2})|b_n(f_\delta)|\le 2(C+2C'/\pi)|n|^{-3/2} :: $|n|\ge1$
+> \|f_\delta-f\|_{3/2}\longrightarrow0 :: @weightflow with this summable majorant and uniform profile convergence
+On each cyclic module the two rays commute under A2602. The proof at @wordfactor works with the primary as well as the vacuum. Each ray now returns its own highest weight when the zero mode reaches the primary. The integrated representations give the real-field closures and their convergence [^2]. Thus @weightedstress and @flowlimit apply on both cyclic modules.
+Outside these modules use the extension argument of @boundaryextend. We need to check its density and local agreement hypotheses here. Compact interior arcs generate by inner continuity and act on a cyclic vacuum under A2601. Under either time direction the motion of each compact subarc stays in the interior over a bounded time interval. The joined velocity has bounded first derivative by @heavyslopes, which suffices for the uniqueness estimate in @flowode. Each endpoint is fixed, so an interior trajectory cannot reach it. Compactness then gives positive clearance from the joins. For smaller collars the two motions agree on both ray supports by local covariance.
+=heavyextension V(t)b\Omega=\alpha_t(b)V(t)\Omega :: @boundaryextend for any compact interior observation $b$
+> V(t)=e^{\mathrm i tK(f)} :: name the generator of this strongly continuous extension
+The expression $\alpha_t$ denotes the required action on the local observables. The global action is fixed by inner continuity.
+The argument at @twelveratio and @flowconstant now applies. Both groups have the same action on $N$ and $N'$ by A2601 and the calculation of the velocity. Thus their quotient lies in the intersection of these two factors, which consists of scalars. A continuous scalar character has a real frequency $a(v,w)$.
+=heavyconstant e^{\mathrm i t D_{v,w}}=e^{\mathrm i t a(v,w)}e^{\mathrm i tK(f)} :: @twelvecharacter for the common action, A2601
+> D_{v,w}=K(f)+a(v,w)\mathbf1 :: uniqueness of the generator
+To see the ambiguity, adding a constant multiplies the unitary by a phase. Conjugation of any detector observable cancels the phase against its conjugate. A reading like @heavysign would still shift by that constant. We therefore need information from the normalized references themselves.
+### How normalization fixes the constant
+Keep $w$ fixed and vary $v$ to $v'$. Use $\delta$ now for the corresponding finite difference. Write $I_v(l)$ for the area under the profile on one arc, distinct from the relative entropy $I$. The difference $\delta f$ vanishes on the other arc, so its stress expectation in the reference vector $\xi_v$ depends on the first chart alone. This expectation will give us two bounds on the change of the unknown constant.
+For smooth changes of angle @transportmean expresses the vacuum-zero stress through the Schwarzian derivative of the coordinate. The formula only involves the first three ordinary derivatives, as in @schwarz. The chart may be changed by a projective transformation without changing the Schwarzian. We can therefore use the displayed local formulas directly.
+=heavyschwarz [DEFINED] p_g=g''/g',\qquad \mathfrak S g=p_g'-p_g^2/2 :: @schwarz
+> p_g=k\quad(g(x)=e^{kx}) :: differentiate twice and divide
+> \mathfrak S g=-k^2/2 :: derivative of a constant
+> p_g=a\tan(ax/2)\quad(g(x)=\tan(ax/2)) :: logarithmic derivative of $g'$ in @heavytangent
+> p_g'=(a^2/2)\sec^2(ax/2) :: tangent derivative
+> \mathfrak S g=(a^2/2)[\sec^2(ax/2)-\tan^2(ax/2)] :: subtract half the square
+> =a^2/2 :: trigonometric identity
+> \mathfrak S g_v=-v/2 :: positive and negative parameters, zero for the identity
+For an angular coordinate the vacuum Schwarzian is $1/2$ by @twelvecircleshift. We want to use @transportmean on a profile with two joins. First check the regularity of the vector in which we take the expectation. On one ray let $g$ denote the smooth circle extension and $g_*1$ the velocity obtained by changing coordinates in the constant rotation field. Write $\gamma_g$ for the finite scalar Schwarzian term. Both quantities are smooth or finite because the extension is smooth with strictly positive derivative on the circle.
+=heavydomain [CITED] \mathcal U_v L_0\mathcal U_v^*\Omega=(T(g_*1)+\gamma_g\mathbf1)\Omega :: smooth covariance on the finite-energy vacuum [^2], A2602
+> \|L_0\xi_v\|=\|(T(g_*1)+\gamma_g\mathbf1)\Omega\| :: unitarity and @heavyorigin
+> \le C\|g_*1\|_{3/2}+|\gamma_g| :: @weightedstress and zero vacuum energy
+> <\infty :: smooth Fourier decay
+> \|\bar L_0\xi_v\|<\infty :: reflected extension satisfies the same conditions
+> \|K(f)\xi_v\|\le C_f\|(\mathbf1+L_0+\bar L_0)\xi_v\|<\infty :: @weightedstress and @twelvetrunc on the cyclic vacuum module
+This holds for either of the joined profiles used in the difference. By @heavyconstant a scalar shift preserves the domain, so we may also use both spatial generators on $\xi_v$. Now @heavycollars permits the limit of smooth expectations. Only the first arc contributes, since we keep $w$ fixed.
+=heavytransport -\frac c{12}(\mathfrak S g_v-1/2)=-\frac c{12}(-v/2-1/2) :: @transportmean and @heavyschwarz
+> =\frac c{24}(1+v) :: factor the sign
+> [DEFINED] I_v(l)=\int_0^l F_{v,l}(t)\,dt :: profile area
+> \langle K(\delta f)\rangle_{\xi_v}=2\frac c{24}(1+v)\int_A\delta f :: both rays give the same value, A2602
+> =\frac c{12}(1+v)\delta I_v(L) :: only the first arc changes
+At $v=u$ the mean stress on each ray in the vacuum-zero convention is $h$. By @heavyweights the mean physical cylinder stress multiplied by $2\pi$ is then $h-c/24$ in both preparations. Thus the temperature is now fixed by a local measurement of the mean energy density.
+The sign of the change in the generator can be read from a comparison with the old reference. Write $\nu_v$ for the state of $\xi_v$ on the commutant. In matrices with a common right density the right imaginary powers in the quotient cancel, while the two left powers retain their order. The corresponding statement in standard form is the cocycle identity [^3]. It lets us replace the denominator by $\nu_v$. Use the standard form based on the cyclic separating vector $\xi_v$, so that this vector represents its state in the natural cone. This choice makes the old modular group fix $\xi_v$.
+=heavycocycle [DEFINED] Y=\partial(R_{v',L}\mid\nu_v),\qquad Y_0=\partial(R_{v,L}\mid\nu_v) :: new and old derivatives
+> [CITED] e^{-\mathrm i tD_{v',w}}e^{\mathrm i tD_{v,w}}=Y^{\mathrm i t}Y_0^{-\mathrm i t} :: common denominator [^3], A2601
+> Y_0^{-\mathrm i t}\xi_v=\xi_v :: vector modular operator [^3]
+> e^{-\mathrm i tD_{v',w}}e^{\mathrm i tD_{v,w}}\xi_v=Y^{\mathrm i t}\xi_v :: apply both sides
+To differentiate the product, put $U_t=e^{-\mathrm i tD_{v',w}}$ and $V_t=e^{\mathrm i tD_{v,w}}$. These letters are local to this calculation. Equation @heavydomain puts $\xi_v$ in both generator domains. The product is ordered. Replacing it by the exponential of the difference would require a separate argument.
+=heavyproductdiff \frac{U_t V_t-\mathbf1}{t}\xi_v=U_t\frac{V_t-\mathbf1}{t}\xi_v+\frac{U_t-\mathbf1}{t}\xi_v :: insert and subtract $U_t\xi_v$
+> U_t\frac{V_t-\mathbf1}{t}\xi_v\longrightarrow\mathrm i D_{v,w}\xi_v :: norm derivative of $V_t$, then strong continuity and unit norm of $U_t$
+> \frac{U_t-\mathbf1}{t}\xi_v\longrightarrow-\mathrm i D_{v',w}\xi_v :: generator domain for $U_t$
+> \frac{Y^{\mathrm i t}-\mathbf1}t\xi_v\longrightarrow-\mathrm i(D_{v',w}-D_{v,w})\xi_v :: @heavycocycle and the two limits
+> (\log Y)\xi_v=-(D_{v',w}-D_{v,w})\xi_v :: characterization of the generator by the norm derivative
+> \langle\log Y\rangle_{\xi_v}=-\langle D_{v',w}-D_{v,w}\rangle_{\xi_v} :: pair with the old vector
+The relative Tomita map of @relativezero sends the old vector to a unit vector for the new state. Consequently the mean of $Y$, interpreted as a quadratic form, equals one. A scalar probability law of mean one has a nonpositive mean logarithm.
+=heavyjensen \langle Y\rangle_{\xi_v}=\|Y^{1/2}\xi_v\|^2 :: spectral quadratic form
+> =1 :: @relmoment at the identity
+> \langle\log Y\rangle_{\xi_v}\le\log\langle Y\rangle_{\xi_v} :: @jensen24 in its spectral probability law
+> =0 :: logarithm of one
+> \langle D_{v',w}-D_{v,w}\rangle_{\xi_v}\ge0 :: reverse the sign in @heavyproductdiff
+> \langle D_{v',w}-D_{v,w}\rangle_{\xi_{v'}}\le0 :: exchange the old and new states
+The difference of the generators is the stress change plus $\delta a$. The first test vector bounds $\delta a$ from below, the second from above. The two answers differ only by the change of the stress multiplied by the change of the area. Dividing by the parameter increment makes that difference tend to zero.
+=heavysqueeze \delta a\ge-\frac c{12}(1+v)\delta I_v(L) :: @heavyjensen, @heavyconstant and @heavytransport
+> \delta a\le-\frac c{12}(1+v')\delta I_v(L) :: exchanged states
+> \left|\delta a+\frac c{12}(1+v)\delta I_v(L)\right|\le\frac c{12}|v'-v|\,|\delta I_v(L)| :: width of the interval
+Let $h_*=v'-v$ be nonzero. For any compact parameter range within $v\ge-1$ and fixed $0<l<2\pi$, the denominator $S_v(l)$ in the simplified profiles of @heavyprofile and @heavytangent is continuous and strictly positive. The power series below and its first parameter derivative converge uniformly there for $0\le t\le l$ by the factorial in the denominator. Thus the profile has a bounded continuous parameter derivative, and its area can be differentiated under the integral.
+=heavyareasmooth S_v(t)=\sum_{r=0}^{\infty}\frac{v^r t^{2r+1}}{2^{2r}(2r+1)!} :: sine and hyperbolic sine series in @heavyprofile
+> \left|\frac{\delta a}{h_*}+\frac c{12}(1+v)\frac{\delta I_v(L)}{h_*}\right|\le\frac c{12}|\delta I_v(L)| :: divide the width bound in @heavysqueeze by $|h_*|$
+> \partial_v a=-\frac c{12}(1+v)\partial_v I_v(L) :: continuity of area makes the right side tend to zero
+Varying the other reference requires applying the same calculation with the roles of the two algebras reversed. Both arc coordinates still start at their own left endpoints. The former negative piece is now the positive one. Use a prime on the symbols for this exchanged problem.
+=heavyinverse D'_{w,v}=-\log\partial(R_{w,B_*}\mid R_{v,L}) :: analog of @heavygen on the commutant
+> =-\log(\partial(R_{v,L}\mid R_{w,B_*})^{-1}) :: inversion in @reciprocate
+> =-D_{v,w} :: logarithm of a reciprocal
+> f'_{\rm exchanged}=-f :: both clock signs reverse in @heavygen
+> K(f'_{\rm exchanged})=-K(f) :: reverse the smooth flow before taking its limit
+> a'(w,v)=-a(v,w) :: subtract the two generators in @heavyconstant
+> \partial_w(-a)=-\frac c{12}(1+w)\partial_w I_w(B_*) :: first-arc formula of @heavyareasmooth for the exchanged problem
+> \partial_w a=+\frac c{12}(1+w)\partial_w I_w(B_*) :: reverse the sign
+The opposite signs will make the two areas enter as a difference. We next compute the area for one length $l$. For $u=k^2>0$ the two hyperbolic sines in the profile can be integrated by changing the origin to the midpoint.
+=heavyarea F_{u,l}(t)=\frac{2\sinh(kt/2)\sinh(k(l-t)/2)}{k\sinh(kl/2)} :: insert @heavyprofile
+> =\frac{\cosh(kl/2)-\cosh(k(t-l/2))}{k\sinh(kl/2)} :: product formula
+> \int_0^l\cosh(k(t-l/2))\,dt=\left[\sinh(k(t-l/2))/k\right]_0^l :: antiderivative
+> =2\sinh(kl/2)/k :: oddness
+> I_u(l)=\frac{l\cosh(kl/2)-2\sinh(kl/2)/k}{k\sinh(kl/2)} :: integrate the two numerator terms
+> =\frac l k\coth(kl/2)-\frac2{k^2} :: divide
+The terms on the last line diverge separately as $k$ approaches zero. The profile itself has no such singularity. We need a formula valid all the way back to the vacuum at $v=-1$. A logarithmic derivative of the chord gives exactly the area, up to a factor of four.
+=heavyarealog \log S_u(l)=\log2+\log\sinh(kl/2)-\log k :: @heavyprofile for positive $k$
+> \partial_k\log S_{k^2}(l)=\tfrac l2\coth(kl/2)-1/k :: logarithmic derivative
+> \partial_u\log S_u(l)=\frac1{2k}\left[\frac l2\coth(kl/2)-\frac1k\right] :: $dk/du=1/(2k)$
+> =I_u(l)/4 :: @heavyarea
+> I_0(l)=\frac1l\int_0^l t(l-t)\,dt :: @heavyprofile at zero
+> =\frac1l\left[lt^2/2-t^3/3\right]_0^l :: integrate
+> =l^2/6 :: endpoints
+For each real parameter on the path the same power series in @heavyareasmooth converges in a complex neighborhood. The denominator stays away from zero on a small disk about that parameter. Integration over the finite arc therefore preserves analyticity there. The identity theorem on overlapping disks extends the relation between the area and the logarithmic derivative back to $-1$.
+At $(-1,-1)$ both states are vacuum restrictions. Their modular group fixes the vacuum, while each stress mode has vacuum mean zero. This fixes the starting constant. We can now integrate from that point. Write $a_l(u)$ for the change from varying just the first reference on an arc of length $l$.
+=heavyshift a(-1,-1)=\langle D_{-1,-1}\rangle_\Omega-\langle K(f)\rangle_\Omega :: @heavyconstant at the vacuum pair
+> =0 :: both means vanish
+> a_l(u)=-\frac c{12}\int_{-1}^u(1+v)\partial_v I_v(l)\,dv :: first derivative in @heavyareasmooth
+> =-\frac c{12}[(1+v)I_v(l)]_{-1}^u+\frac c{12}\int_{-1}^u I_v(l)\,dv :: integration by parts
+> =-\frac c{12}(1+u)I_u(l)+\frac c{12}\int_{-1}^u I_v(l)\,dv :: zero lower endpoint factor
+> =-\frac c{12}(1+u)I_u(l)+\frac c3[\log S_v(l)]_{-1}^u :: @heavyarealog along the path
+> =-\frac c{12}(1+u)I_u(l)+\frac c3\log\frac{S_u(l)}{S_{-1}(l)} :: subtract endpoint values
+> a(u,u)=a_L(u)-a_{B_*}(u) :: vary the second reference next, opposite sign in @heavyinverse
+### The primary mean
+Consider a quarter of the circle at $k=1$. The first and second arcs have different reference costs even though the primary has constant energy density. We can predict the sign of their difference by comparing the following two lengths. Here and below the numbers refer to units of the circle radius.
+=heavyquarter S_1(\pi/2)=2\sinh(\pi/4)\simeq1.737342 :: @heavyprofile on the shorter arc
+> S_1(3\pi/2)=2\sinh(3\pi/4)\simeq10.455944 :: @heavyprofile on the longer arc
+> \frac13\log\frac{S_1(\pi/2)}{S_1(3\pi/2)}\simeq-0.598271 :: natural logarithm, nats per unit charge
+!LEDGER|R035|Under A2601–A2603 the mean spatial cost difference is @heavymean. In the common subtraction convention the two separate costs agree asymptotically with the assigned lifted exterior lengths in units of $c/6$.
+To compute that mean, recall that nonzero modes change the energy. They take the primary into orthogonal energy levels, so only the two zero modes have nonzero means. Each contributes its weight times the integral of the profile. Write $\Delta I=I_u(L)-I_u(B_*)$.
+=heavymeank \langle K(f)\rangle_\psi=2\pi h(b_0+b_0) :: @heavygen with $v=w=u$ and A2602
+> =2h\int_0^{2\pi}f(\theta)\,d\theta :: zero Fourier coefficient
+> =2h\Delta I :: integrate on the two arcs
+> =\frac c{12}(1+u)\Delta I :: primary relation in @heavyweights
+The corresponding area term in the shift has the opposite sign. To check the remaining chord terms remember that both arcs have the same endpoints in the vacuum.
+=heavychord S_{-1}(B_*)=2\sin((2\pi-L)/2) :: @heavyprofile
+> =2\sin(\pi-L/2) :: divide the angle
+> =2\sin(L/2) :: supplementary angles
+> =S_{-1}(L) :: @heavyprofile
+> a_L(u)-a_{B_*}(u)=-\frac c{12}(1+u)\Delta I+\frac c3\log\frac{S_u(L)}{S_u(B_*)} :: @heavyshift with equal denominators
+For the quarter circle the negative sign in @heavyquarter now has a direct interpretation as the sign of the spatial mean. Swapping the two laboratories reverses that sign, which gives an independent check on the normalization.
+=heavymean [DEFINED] m=\langle D_{u,u}\rangle_\psi :: mean reading
+> =\langle K(f)\rangle_\psi+a_L(u)-a_{B_*}(u) :: @heavyconstant and @heavyshift
+> =\frac c{12}(1+u)\Delta I-\frac c{12}(1+u)\Delta I+\frac c3\log\frac{S_u(L)}{S_u(B_*)} :: @heavymeank and @heavychord
+> =\frac c3\log\frac{S_u(L)}{S_u(B_*)} :: cancel the areas
+> m\big|_{L=\pi}=0 :: equal arguments
+The difference of costs does not say how much to assign to each arc. Choose a common small endpoint scale $\epsilon$ in radius units. Assign the vacuum cost for each arc first. Then add its stress contribution and its change of reference. Write $C_l$ for the resulting assignment.
+=heavyassign [DEFINED] C_l^{\rm vac}=\frac c3\log\frac{S_{-1}(l)}{\epsilon} :: common convention A2603
+> [DEFINED] C_l=C_l^{\rm vac}+\frac c{12}(1+u)I_u(l)+a_l(u) :: single arc terms in @heavymeank and @heavyshift
+> =C_l^{\rm vac}+\frac c3\log\frac{S_u(l)}{S_{-1}(l)} :: cancel area terms using @heavyshift
+> =\frac c3\log\frac{S_u(l)}{\epsilon} :: add logarithms
+> C_L-C_{B_*}=m :: common scale cancels by @heavymean
+### The distance for a prescribed lift
+The separate numbers have a geometric interpretation. On the constant-time exterior slice of the nonrotating black hole in three spacetime dimensions, define the comparison using the static metric with radius one. Keep the angular coordinate unwrapped. The distance to be compared with $C_l$ uses separation $l$ even when a different lift is shorter.
+=heavyexterior [DEFINED] ds^2=\frac{dr^2}{r^2-k^2}+r^2\,d\theta^2 :: static exterior comparison, no assumption of a bulk dual
+> [DEFINED] r=k\cosh\rho,\quad \rho>0 :: exterior of the horizon
+> dr=k\sinh\rho\,d\rho :: differentiate
+> r^2-k^2=k^2\sinh^2\rho :: hyperbolic identity
+> ds^2=d\rho^2+k^2\cosh^2\rho\,d\theta^2 :: substitute
+This metric can be realized on the unit hyperboloid in a space with inner product $X\cdot Y=-X_0Y_0+X_1Y_1+X_2Y_2$. Put $e=(\cosh k\theta,\sinh k\theta,0)$ and $b=(0,0,1)$. Then $e$ and its derivative are orthogonal to $b$. The following check identifies the distance scale.
+=heavyembed e\cdot e=-\cosh^2(k\theta)+\sinh^2(k\theta)=-1 :: hyperbolic identity
+> \partial_\theta e=k(\sinh k\theta,\cosh k\theta,0) :: differentiate
+> \partial_\theta e\cdot\partial_\theta e=k^2 :: same identity
+> e\cdot\partial_\theta e=0 :: constant squared length
+> [DEFINED] X=\cosh\rho\,e+\sinh\rho\,b :: hyperboloid coordinates
+> X\cdot X=-\cosh^2\rho+\sinh^2\rho=-1 :: orthogonal terms
+> \partial_\rho X=\sinh\rho\,e+\cosh\rho\,b :: radial derivative
+> \partial_\rho X\cdot\partial_\rho X=1 :: hyperbolic identity
+> \partial_\theta X=\cosh\rho\,\partial_\theta e :: angular derivative
+> \partial_\rho X\cdot\partial_\theta X=0 :: orthogonality
+> \partial_\theta X\cdot\partial_\theta X=k^2\cosh^2\rho :: squared angular speed, as in @heavyexterior
+Choose orthonormal axes for this inner product with the first endpoint as the future unit time axis. Its orthogonal plane is positive definite. Use polar angle $\alpha$ in that plane. The radial coordinate $z$ below is distance from the first endpoint because angular motion can only lengthen a path.
+=heavyhyper [DEFINED] Y=(\cosh z,\sinh z\cos\alpha,\sinh z\sin\alpha),\quad z\ge0 :: hyperboloid in the new axes
+> dY\cdot dY=-\sinh^2 z\,dz^2+\cosh^2z\,dz^2+\sinh^2z\,d\alpha^2 :: ordinary polar metric in the spatial plane
+> =dz^2+\sinh^2z\,d\alpha^2 :: combine
+> \int ds\ge\int |dz| :: nonnegative angular term
+> \ge z_{\rm end} :: total change from zero
+> \cosh d_l=-X_{\rm start}\cdot X_{\rm end} :: fixed angle attains equality, time component is the hyperbolic cosine
+For completeness the shortest path stays on the exterior side of the horizon. At a point with radial coordinate $z$ between the endpoints its original coordinates are positive combinations of those endpoints. This follows by solving for the spatial direction of the second point in the new axes.
+=heavysegment [DEFINED] E=(0,\cos\alpha,\sin\alpha) :: fixed angular direction
+> X_{\rm end}=\cosh d_l\,X_{\rm start}+\sinh d_l\,E :: @heavyhyper
+> Y(z)=\cosh z\,X_{\rm start}+\frac{\sinh z}{\sinh d_l}(X_{\rm end}-\cosh d_l\,X_{\rm start}) :: substitute the direction
+> =\frac{\sinh(d_l-z)}{\sinh d_l}X_{\rm start}+\frac{\sinh z}{\sinh d_l}X_{\rm end} :: subtraction identity
+> Y_2(z)>0\quad(0\le z\le d_l) :: both original third coordinates positive, coefficients nonnegative with at least one positive
+We can now use the endpoints at $r=1/\epsilon$ on the same lift. Their inner product gives an exact finite-radius answer before subtraction.
+=heavydistance \cosh d_l=\cosh^2\rho\cosh(kl)-\sinh^2\rho :: @heavyembed and @heavyhyper, angular difference $l$
+> =1+\cosh^2\rho[\cosh(kl)-1] :: hyperbolic identity
+> =1+2\cosh^2\rho\sinh^2(kl/2) :: half-angle formula
+> =1+2\sinh^2(kl/2)/(k\epsilon)^2 :: @heavyexterior at the cutoff
+> =1+S_u(l)^2/(2\epsilon^2) :: @heavyprofile
+> \sinh^2(d_l/2)=S_u(l)^2/(4\epsilon^2) :: half-angle formula again
+> d_l=2\operatorname{arsinh}(S_u(l)/(2\epsilon)) :: positive distance and chord
+To see what survives the subtraction, put $y=S_u(l)/(2\epsilon)>0$. The error in replacing the inverse hyperbolic sine by a logarithm has a definite sign. Bounding it avoids assuming that the cutoff is already zero.
+=heavyrem \operatorname{arsinh}y-\log(2y)=\log\frac{y+\sqrt{1+y^2}}{2y} :: positive root of the inverse formula
+> =\log\frac{1+\sqrt{1+y^{-2}}}{2} :: divide by $y$
+> 0\le\sqrt{1+y^{-2}}-1\le y^{-2}/2 :: concavity at one
+> 0\le\operatorname{arsinh}y-\log(2y)\le\log(1+y^{-2}/4) :: increasing logarithm
+> \le y^{-2}/4 :: $\log(1+x)\le x$
+> 0\le\frac c6d_l-C_l\le\frac{c\epsilon^2}{3S_u(l)^2} :: @heavydistance and @heavyassign
+> \frac c6d_l-C_l\longrightarrow0 :: fixed $c,k,l$ as $\epsilon\downarrow0$
+Thus each assigned cost agrees in the limit with its prescribed lifted length times $c/6$. Changing the common endpoint scale changes each cost and leaves the spatial mean unchanged. These two lengths determine the mean without selecting the shorter lift. They leave the spread of the readings undetermined.
+## 26.2 | The first harmonic contributes to the variance
+The mean vanishes for a semicircle. To tell whether the two costs can still differ in a single run we need the width of the distribution. In an energy eigenstate the harmonic with angular frequency one gives a useful first test. It would be invisible in the vacuum, whose first descendant is zero.
+For $k=1$ the first harmonic alone contributes about $1.585097$ square nats per unit charge at a semicircle. Adding the others gives about $1.736319$. We will bound the error of that sum, and check why a primary has the smallest variance among the permitted vectors with these energies.
+!LEDGER|R036|For the primary and references A2601–A2603 the variance of the spatial cost difference is the strictly positive series @heavyvariance. For a joint eigenvector at the same weights in the same stress representation and energy domains, @heavyshell gives the nonnegative excess variance.
+### The jumps at the cuts
+Use $v=w=u$ in @heavygen. The Fourier coefficients integrate over the entire circle. We can obtain all nonzero frequencies from two local quantities, the jumps in the second derivative of the velocity. To see why, compute the derivatives on one open piece first.
+=heavydiff F'_{u,l}(t)=-\sinh(k(t-l/2))/\sinh(kl/2) :: differentiate @heavyarea
+> F''_{u,l}(t)=-k\frac{\cosh(k(t-l/2))}{\sinh(kl/2)} :: differentiate the numerator
+> F'''_{u,l}(t)=-k^2\frac{\sinh(k(t-l/2))}{\sinh(kl/2)} :: chain rule
+> =uF'_{u,l}(t) :: $u=k^2$
+> F''_{u,l}(0)=F''_{u,l}(l)=-k\coth(kl/2) :: evenness of the hyperbolic cosine
+So the third derivative minus $u$ times the first vanishes on each open arc. At a cut we use the integration by parts rule of @altpiece. A jump contributes its right limit less its left limit times a point mass. There are no derivative masses since the value and first derivative match. The second piece of $f$ carries a minus sign.
+=heavyjump f''(L+)-f''(L-)=-F''_{u,B_*}(0)-F''_{u,L}(L) :: @heavygen across $L$
+> [DEFINED] J=k[\coth(kL/2)+\coth(kB_*/2)] :: insert @heavydiff for the upward jump
+> f''(0+)-f''(2\pi-)=-J :: the two endpoint values recur in reverse order
+> f'''-u f'=J(\delta_L-\delta_0) :: @altpiece and the open-arc equation
+> [(-\mathrm i n)^3+u\mathrm i n]2\pi b_n=J(e^{\mathrm i nL}-1) :: test on the exponential in @heavygen
+> 2\pi\mathrm i n(n^2+u)b_n=J(e^{\mathrm i nL}-1) :: collect the multiplier
+The zero mode remains free in this equation. By @heavygen, $2\pi b_0$ is the difference of the two areas computed in @heavyarea. For all other modes we want the squared modulus of the answer. At a semicircle only odd modes survive, which checks the relative sign of the jumps.
+=heavyharm [DEFINED] p_n=2\pi b_n :: absorb the flow normalization
+> e^{\mathrm i nL}-1=e^{\mathrm i nL/2}(e^{\mathrm i nL/2}-e^{-\mathrm i nL/2}) :: factor a phase
+> =2\mathrm i e^{\mathrm i nL/2}\sin(nL/2) :: sine identity
+> |e^{\mathrm i nL}-1|^2=4\sin^2(nL/2) :: phase has modulus one
+> |p_n|^2=\frac{4J^2\sin^2(nL/2)}{n^2(n^2+u)^2}\quad(n\ne0) :: divide the squared equation in @heavyjump
+### Orthogonality in energy
+Subtracting the expectation kills the scalar and the zero-mode action on the primary. Each remaining nonzero vector raises one ray by a positive integer. Vectors with different pairs of energies are orthogonal. Reflection conjugates the coefficients because the original profile is real. We need the length of just one raised vector at each level.
+=heavyraise \|L_{-n}\psi\|^2=\langle L_nL_{-n}\rangle_\psi\qquad(n>0) :: adjoint on descendants, A2602
+> =\langle[L_n,L_{-n}]\rangle_\psi :: $L_n\psi=0$
+> =2nh+c(n^3-n)/12 :: @vir
+> =cn(1+u)/12+c(n^3-n)/12 :: insert @heavyweights
+> =(c/12)n(n^2+u) :: cancel linear terms
+Thus both rays supply equal contributions to the squared length of the centered vector. Since the primary lies on a single energy level, @weightedstress and the convergence in @heavycollars put it in the domain of $K(f)$, which @heavyconstant identifies with the domain of $D$. We need only one application of the generator.
+=heavyvariance [DEFINED] s^2=\|(D-m)\psi\|^2 :: spectral variance
+> =2\sum_{n\ge1}|p_n|^2\|L_{-n}\psi\|^2 :: orthogonal levels on the two rays
+> =\frac c6\sum_{n\ge1}\frac{4J^2\sin^2(nL/2)}{n(n^2+u)} :: @heavyraise and @heavyharm
+> \ge\frac{2cJ^2\sin^2(L/2)}{3(1+u)}>0 :: keep the first term, A2601–A2603
+For a certified truncation use a factor that also works when $-1<u<0$. Let $s_N^2$ retain the first $N\ge1$ terms. Replacing every omitted squared sine by one costs little for a large cutoff.
+=heavytail [DEFINED] \gamma_N=\min(1,1+u/(N+1)^2) :: lower bound for $1+u/n^2$ above N
+> 0\le s^2-s_N^2\le\frac{2cJ^2}{3\gamma_N}\sum_{n>N}n^{-3} :: @heavyvariance
+> \le\frac{2cJ^2}{3\gamma_N}\int_N^\infty t^{-3}\,dt :: decreasing summand
+> =\frac{cJ^2}{3\gamma_N N^2} :: integrate
+Consider the promised semicircle check. The sum below is evaluated with the unrounded jump, and only odd harmonics enter. The bound controls the omitted terms separately from rounding of the displayed numbers.
+=heavytailnum J=2\coth(\pi/2)\simeq2.180663 :: @heavyjump with $k=1$ and $L=\pi$
+> s_1^2/c=J^2/3\simeq1.585097 :: @heavyvariance with $\sin(\pi/2)=1$
+> s_{10000}^2/c=\frac{2J^2}3\sum_{j=1}^{5000}\frac{1}{(2j-1)((2j-1)^2+1)} :: write each odd index as $2j-1$
+> \simeq1.736319 :: finite sum in square nats
+> (s^2-s_{10000}^2)/c\le J^2/(3\cdot10^8) :: @heavytail with $\gamma_N=1$
+> <1.59\times10^{-8} :: upper bound in square nats per unit charge
+Interchanging the laboratories reverses the sign of the mean. The equality of the widths can be checked directly. The two quarter-circle choices give the same width even though one has negative mean and the other positive.
+=heavyexchange \sin(nB_*/2)=\sin(n\pi-nL/2) :: complementary lengths
+> =(-1)^{n+1}\sin(nL/2) :: subtraction formula
+> s^2(B_*)=s^2(L) :: square and use @heavyvariance with the symmetric jump in @heavyjump
+> s(\pi/2)/\sqrt c=s(3\pi/2)/\sqrt c\simeq1.280264 :: positive root, $k=1$, same truncation with @heavytail
+An energy measurement alone leaves some freedom. Let $\chi$ be a unit joint eigenvector at the same weights in the same representation and energy domains. The raising and lowering vectors are again orthogonal, yet the latter can now be nonzero. In one ray the commutator gives a difference instead of the full raised norm.
+=heavyshell \|L_{-n}\chi\|^2-\|L_n\chi\|^2=(c/12)n(n^2+u) :: commutator in @heavyraise
+> \|L_{-n}\chi\|^2+\|L_n\chi\|^2=(c/12)n(n^2+u)+2\|L_n\chi\|^2 :: add the lowering term twice
+> \operatorname{Var}_\chi D-s^2=2\sum_{n>0}|p_n|^2(\|L_n\chi\|^2+\|\bar L_n\chi\|^2) :: include the second ray and subtract @heavyvariance
+A measurement on a semicircle misses even harmonics. If only even lowering modes are active, they leave this variance unchanged. We have a lower bound on the spread at fixed energy and the precise condition for attaining it.
+## 26.3 | Relative entropy and positive readings
+The variance detects fluctuations on the whole circle. It has yet to give us a statement about measurements confined to the first arc. We will use the positive readings of the cost difference to bound the local relative entropy from below. The sign matters because only the first arc is being tested.
+### A lower bound with no assumption on the tested support
+!Result|The exact lower estimate|Under A2601–A2603 the relative entropy $I=S_{\rm rel}(\psi\!\restriction_N\Vert P)$ is at least the mean of $\log(1+e^D)$ minus $\log 2$. This remains true when $I$ is infinite.
+Take a two-outcome experiment which always gives the first answer on each side. Use the reference lists from @heavysign. Only the first entry contributes to the true entropy comparison. The smooth function of the difference has its own baseline, visible even if we give both references probability one for the outcome.
+=heavyfixture I_{\rm test}=1\log(1/(1/4)) :: definite outcome against the first list
+> =\log4 :: simplify
+> \log(1+e^d)-\log2=\log(1+2)-\log2 :: @heavysign
+> =\log(3/2) :: nats, smaller than $\log4$
+> \log(1+e^0)-\log2=0 :: coincident definite references
+An absent second answer means that the tested preparation has less than full support. In Chapter 14 the corresponding restriction occurred for matrices. Here the tested field vector can have this property even though each reference state is faithful. We must check the powers on the actual supports before using the lower strip.
+In the standard representation of Chapter 11 write $M$ for $\psi$, $\rho=MM^*$ and $\nu=M^*M$ for its two densities. In the polar decomposition $M=e\nu^{1/2}=\rho^{1/2}e$ the partial isometry $e$ maps the support of $\nu$ onto that of $\rho$. Set $J_0Y=Y^*$, $X=-D$ and use powers of the following two operators on their supports, extended by zero. Both supports contain $M$.
+=heavyorbits [DEFINED] A_0=\Delta_{P,\nu},\qquad B_0=J_0\Delta_{Q,\rho}J_0 :: relative operators defined after @relclose in the left copy
+> e^{\mathrm i tX}Y=P^{\mathrm i t}YQ^{-\mathrm i t} :: @imagresult with the faithful references verified before @heavyorigin
+> A_0^{\mathrm i t}M=P^{\mathrm i t}M\nu^{-\mathrm i t} :: supported imaginary powers [^4]
+> B_0^{\mathrm i t}M=\rho^{-\mathrm i t}M Q^{\mathrm i t} :: conjugate by $J_0$, reversing i
+> e^{\mathrm i tX}B_0^{\mathrm i t}M=P^{\mathrm i t}\rho^{-\mathrm i t}M :: cancel powers on the right
+> =A_0^{\mathrm i t}M :: $\rho^{-\mathrm i t}M=M\nu^{-\mathrm i t}$ by polar decomposition
+Two half powers control the far boundary of a strip. On these specific inputs the supported power formula [^4] replaces the square root of the true density by the reference root and retains the partial isometry.
+=heavyhalf [CITED] A_0^{1/2}M=P^{1/2}e,\qquad B_0^{1/2}M=eQ^{1/2} :: supported powers [^4], A2601
+> \|A_0^{1/2}M\|_2^2=P(ee^*)\le1 :: project onto the first support
+> \|B_0^{1/2}M\|_2^2=Q(e^*e)\le1 :: project onto the second support
+> A_0^{\mathrm i t}M=(\Delta_{P,\rho}^{\mathrm i t}\rho^{1/2})e :: move the polar isometry using @heavyorbits
+> -\langle\log A_0\rangle_M=I :: equal spectral laws under the right isometry
+The operator inside parentheses in @heavyhalf acts on a vector whose right support lies under $ee^*$. Right multiplication by $e$ therefore preserves its inner products. In particular the two orbit expectations agree at every real time. The characteristic functions then identify the two spectral laws of the logarithms, including their tails. This verifies the entropy identity even if the information is infinite.
+If $I$ is infinite the lower bound is automatic. Otherwise we need two first absolute moments. The positive logarithm is bounded by its argument, and its negative part can be recovered from the signed mean. Write $\log^\pm x=\max(\pm\log x,0)$ for $x>0$.
+=heavymoments \langle\log^+ A_0\rangle_M\le\langle A_0\rangle_M\le1 :: scalar bound and @heavyhalf
+> \langle\log^- A_0\rangle_M=I+\langle\log^+ A_0\rangle_M :: signed mean in @heavyhalf
+> \le I+1<\infty :: finite case
+> \langle |D|\rangle_M\le\sqrt{\langle D^2\rangle_M} :: scalar Cauchy–Schwarz on the spectral law
+> =\sqrt{s^2+m^2}<\infty :: @heavymean and @heavyvariance
+> [DEFINED] w=(1+e^D)^{-1} :: @fourteenvars with $X=-D$
+> |\log w|\le\log2+|D| :: $1+e^d\le2e^{|d|}$ on every reading
+These are the two moment hypotheses of @fourteenlowinc, on $\log A_0$ and $\log w$. A logarithmic moment on the other arc is unnecessary. In @lowerstrip use the following substitutions on the supports containing $M$. The identity in @heavyorbits is precisely the near-edge cancellation of @lowernear. The half-power norms in @heavyhalf supply the bound for @lowerfar. They also supply the majorants for continuity and interior differentiation in @fourteenstriptest.
+=heavystrip U=A_0,\qquad V^{-1}=B_0,\qquad X=-D :: identification in @lowerstrip
+> |F_{\rm low}(1/2+\mathrm i t)|\le\sqrt{P(ee^*)+Q(e^*e)} :: @lowerfar on these supports
+> \le\sqrt2 :: @heavyhalf
+> |F_{\rm low}(\mathrm i t)|\le1 :: @lowernear with @heavyorbits
+The lower strip measures the difference of the two finite logarithmic means at its boundary. Chapter 14 transfers that slope from the boundary to the real radius. Its proof uses the stated orbit identities and moments alone. This allows either tested support to be proper.
+=heavylower \lim_{t\to0}\frac{F_{\rm low}(\mathrm i t)-1}{\mathrm i t}=\langle\log A_0\rangle_M-\langle\log w\rangle_M :: @lowerslope with @heavymoments
+> =-I+\langle\log(1+e^D)\rangle_M :: @heavyhalf and the weight
+> \le 2\log\sqrt2 :: @slopeedge with @heavystrip and width one half
+> =\log2 :: power rule
+> I\ge\langle\log(1+e^D)\rangle_M-\log2 :: move the terms
+> \ge\langle D_+\rangle_M-\log2 :: $1+e^d\ge\max(1,e^d)$
+The positive part $D_+=\max(D,0)$ retains the size of a positive reading and assigns zero to every other reading. Estimating its mean from the distribution of $D$ requires repeated preparations and access to both arcs. By @oppositetimes the group of $D$ acts on the second arc by the modular motion of $Q$. The chart in @heavycharts carries this action to the vacuum motion of the image arc. If that motion fixed every observable there, its unitaries would fix the dense vacuum orbit by A2601. Yet the velocity in @twelvefullprofile has a nonzero first harmonic. On $\psi$ it produces a nonzero raised vector by @heavyraise, orthogonal to the contributions of the zero modes and the other ray. If all the spectral projections of $D$ belonged to $N$, the group of $D$ would commute with every observable in $N^\prime$. An observer confined to the first arc can instead measure the local projection in §26.6. The lower estimate from the two-arc experiment subtracts $\log2$ even when one keeps only the positive part.
+### A normal variable with the same two moments
+!INPUT|A2604|
+!LEDGER|R037|Under A2601–A2604, uniformly over all proper arcs, $\langle D_+\rangle=H(m,s)+O_K(1)$ and $I\ge H(m,s)-C_K$. Here $H$ is the mean positive part of a normal variable with mean $m$ and width $s$, and $C_K$ is independent of the charge and arc.
+The question now concerns the size of the mean positive reading. Write $H(m,s)$ for that mean in a normal distribution with the same mean and standard deviation as the actual readings. At equal lengths the normal answer depends only on the width. A semicircle at $k=1$ gives a scale for the prediction.
+=heavygaussex H(0,s)=s/\sqrt{2\pi} :: @gausspositive at zero
+> H(0,s)/\sqrt c=\sqrt{(s^2/c)/(2\pi)} :: positive root
+> \simeq0.525684\ {\rm nat} :: @heavytailnum including the omitted variance
+The numerical value of this coefficient tells us nothing about the difference between the actual and the normal answers. For that we need a comparison valid for an unbounded function, since a rare but large positive reading can affect the mean.
+Split both charge and weight into identical pieces. The floor in the number of copies makes every auxiliary charge at least one. The auxiliary Hilbert spaces serve only to compute the spectral law.
+=heavycopies [DEFINED] n_c=\lfloor c\rfloor,\qquad d=c/n_c,\qquad a=h/n_c :: A2604
+> 1\le d<2 :: $n_c\le c<n_c+1\le2n_c$
+> a=d(1+u)/24 :: A2602
+> [\sum_jL_n^{(j)},\sum_iL_m^{(i)}]=\sum_j[L_n^{(j)},L_m^{(j)}] :: independent tensor factors
+> c_{\rm sum}=n_cd=c,\qquad h_{\rm sum}=n_ca=h :: add central terms and lowest energies
+For $d=1$ the current construction @improvedmodes takes real momentum $\sqrt{2a}$ and zero improvement. The adjoint and commutator in @fifteenpairedadjoint through @fifteencentral are polynomial identities in the improvement parameter. They extend to zero without division. For $d>1$ the positive form in @pairedgram and the positivity argument at @fifteencontinuity give the unitary highest-weight module at every positive $a$. Use one such module for each ray in each copy. Commuting lowering modes to the right shows that the inner products of all diagonal descendants depend only on the summed parameters. Thus the cyclic spaces agree after removing vectors of zero norm.
+Each copy can now be centered in its own highest vector. Call the resulting pair reading $Y_j$. For the generator identification use the resolvent argument of @fifteenrestriction as applied after @fifteendiaggraph. Its inputs are the identification of diagonal descendant inner products just made, convergence on those descendants by @weightedstress, and self-adjoint closure on the cyclic space by the real-field theorem [^2]. Subtracting the scalar mean preserves each of these domains. The argument identifies the vacuum or primary stress law without a tensor decomposition of the field theory.
+=heavylaw D-m\ \stackrel{\rm law}{=}\ \sum_{j=1}^{n_c}Y_j :: product vector gives independent centered readings
+> \mathbb E Y_1^2=s^2/n_c :: equal copy laws and @heavyvariance
+> \sum_j\mathbb E(Y_j/s)^2=1 :: unit variance for the normal comparison
+### The third absolute moment
+For $1\le L\le 2\pi-1$ the two arc lengths stay in a compact interval of positive lengths. We need bounds on the zero coefficient $p_0$ and the jump $J$ that hold for all these lengths at once. The series in @heavyareasmooth converges uniformly for $0\le t\le2\pi$ and $0\le v\le K^2$ by the factorial denominator. Its terms are nonnegative. The jump in @heavyjump has an apparent singularity at zero. For $l=L$ or $l=B_*$ put $z=kl/2$. We include $k=0$ only in the estimates. We use $C_K$ for finite bounds depending only on $K$, allowing them to change from line to line.
+=heavydecay 0\le S_v(t)\le S_{K^2}(2\pi) :: bound each term in @heavyareasmooth on the stated rectangle
+> S_v(l)\ge l\ge1 :: keep the first term for either arc length
+> 0\le F_{v,l}(t)\le S_{K^2}(2\pi)^2 :: bound both factors above and the denominator below in @heavyprofile for $0\le t\le l$
+> |p_0|=\left|\int_0^{2\pi} f(\theta)\,d\theta\right| :: @heavygen and @heavyharm with $v=w=k^2$
+> \le 2\pi S_{K^2}(2\pi)^2 :: integrate the bound on both signed pieces
+> k\coth(kl/2)=k\cosh z/\sinh z :: hyperbolic cotangent for $k>0$
+> =\frac2l\frac{\cosh z}{\sinh z/z} :: substitute $k=2z/l$
+> \lim_{z\to0}\frac{\sinh z}{z}=1 :: derivative of $\sinh z$ at zero
+> \lim_{k\downarrow0}k\coth(kl/2)=2/l :: $\cosh 0=1$ and the denominator tends to one
+> [DEFINED] J(0,L)=2/L+2/B_* :: extend both terms of @heavyjump
+> 0<J(k,L)\le C_K :: positive continuous extension on $[0,K]\times[1,2\pi-1]$
+> \frac{s^2}{c}\ge\frac{2J(k,L)^2\sin^2(L/2)}{3(1+k^2)} :: @heavyvariance for $k>0$
+> |p_n|=\frac{J|e^{\mathrm i nL}-1|}{|n|(n^2+u)}\quad(n\ne0) :: @heavyjump and @heavyharm
+> \le 2J/|n|^3 :: triangle inequality and positive $u$
+> \sum_{n\ne0}(1+|n|^{3/2})|p_n|\le 8J\sum_{n\ge1}n^{-3/2} :: include both signs
+> \le C_K :: integral test and bounded jump
+For one ray write $\zeta$ for the highest vector of weight $a$. The normal comparison @steinthree asks for the third absolute moment of the reading. A fourth moment would require applying the generator twice. Instead we will apply it once and measure just how much energy the resulting vector carries.
+=heavyenergy [DEFINED] H_0=1+L_0,\qquad Z=2\pi T(f)-p_0 a\mathbf1 :: center a single ray
+> \sqrt{2+d/12}\le2 :: auxiliary charge below two in @heavycopies
+> \|2\pi T(f)\eta\|\le2\sum_n(1+|n|^{3/2})|p_n|\,\|H_0\eta\| :: @twelvelevels and @weightedstress on this ray
+> \|Z\eta\|\le\|2\pi T(f)\eta\|+a|p_0|\,\|\eta\| :: triangle inequality
+> \le C_K\|H_0\eta\| :: @heavydecay, bounded $a,p_0$ and $H_0\ge1$
+The level argument of @raiselevel uses only nonnegative energy and the commutator on finite levels. Here those levels have energies $a+r$ with nonnegative integer $r$. Truncating as in @twelvetrunc extends the estimate to the domain of $H_0$. This inclusion of domains determines the direction of the next inequality.
+We seek a bound on the quadratic form of $|Z|$. Taking square roots in an operator inequality needs justification when its two sides need not commute. First invert after adding a positive shift $t$. In the supremum formula @relvar, the penalty for $Z$ is smaller on the domain of $H_0$, and the permitted trial set for $Z$ includes that whole domain.
+=heavyorder \|Z\eta\|^2\le C_K^2\|H_0\eta\|^2 :: square @heavyenergy
+> (Z^2+t)^{-1}\ge(C_K^2H_0^2+t)^{-1} :: compare the two suprema in @relvar on every test vector
+> -t(Z^2+t)^{-1}\le-t(C_K^2H_0^2+t)^{-1} :: multiply by a negative scalar
+> 1-t(Z^2+t)^{-1}\le1-t(C_K^2H_0^2+t)^{-1} :: add the identity
+The last expression on either side is a nonnegative spectral function. Its weighted integral gives the square root. At zero the integrand vanishes. For a positive reading $x$ put $t=xy^2$.
+=heavyroot \int_0^\infty\frac{x}{x+t}\frac{dt}{\pi\sqrt t}=\int_0^\infty\frac1{1+y^2}\frac{2xy\,dy}{\pi\sqrt x\,y} :: substitution
+> =\frac{2\sqrt x}{\pi}[\arctan y]_0^\infty :: integrate
+> =\sqrt x :: arctangent limits
+> (Z^2)^{1/2}\le(C_K^2H_0^2)^{1/2} :: integrate @heavyorder on each test vector, @monotone for positive truncated integrals
+> |Z|\le C_K H_0 :: positive roots
+The last inequality compares possibly infinite form expectations. On $Z\zeta$ the right side is finite because each raised level introduces only one further factor of its energy.
+=heavythird \|H_0^{1/2}Z\zeta\|^2=\frac d{12}\sum_{n\ge1}(1+a+n)|p_n|^2 n(n^2+u) :: @heavyraise on a copy
+> \le C_K\sum_{n\ge1}n\cdot n^{-6}\cdot n^3 :: @heavydecay, $1+a+n\le(2+a)n$, $n^2+u\le(1+K^2)n^2$
+> = C_K\sum_{n\ge1}n^{-2}<\infty :: combine powers and apply @sevenbasel
+> \langle|Z|^3\rangle_\zeta=\||Z|^{1/2}Z\zeta\|^2 :: spectral calculus, allowing infinity
+> \le C_K\|H_0^{1/2}Z\zeta\|^2 :: @heavyroot
+> \le C_K' :: finite energy form proved above
+Each copy contains two such readings. The reflected one obeys exactly the same bound. In their joint scalar law write $x,y$ for the two results. Cubing their sum can increase the required moment only by a fixed factor.
+=heavycube |x+y|^3\le(|x|+|y|)^3 :: triangle inequality
+> \le 8(|x|^3+|y|^3)/2 :: convexity of the cube on nonnegative inputs
+> \mathbb E|Y_1|^3\le8C_K' :: average and apply @heavythird twice
+For $0\le k\le K$ and $1\le L\le2\pi-1$ the angle $L/2$ lies strictly between zero and $\pi$. Thus the first harmonic contribution per unit charge in @heavydecay extends to a continuous, strictly positive function on this compact set. Its minimum is positive and depends only on $K$. For a standard normal $G$, the function $x\mapsto(m+sx)_+/s$ is 1-Lipschitz, meaning its change in magnitude never exceeds the change of argument.
+=heavycentral |\langle D_+\rangle-\mathbb E(m+sG)_+|\le 3s n_c\mathbb E|Y_1|^3/s^3 :: @centralerror using @steinthree on @heavylaw
+> \le C_K :: @heavycube and $n_c\le c$
+> [DEFINED] H(m,s)=s\phi(m/s)+m\Phi(m/s) :: normal density and cumulative distribution
+> \mathbb E(m+sG)_+=H(m,s) :: integrate from $-m/s$ by @gausspositive
+> H(0,s)=s/\sqrt{2\pi} :: density at zero
+### Short arcs
+When one arc is very short, the central comparison loses control of the jump. But now the mean is so far from zero that the positive part rarely needs the detailed shape of the distribution. Set $\delta=\min(L,B_*)<1$ and $l=2\pi-\delta$. The power series in @heavyareasmooth has nonnegative coefficients at positive $u$. After dividing the chord by its length we therefore have an increasing function of length.
+=heavyshort |m|=\frac c3\log\frac{S_u(l)}{S_u(\delta)} :: @heavymean, longer chord first
+> \ge\frac c3\log\frac{l}{\delta} :: $S_u(l)/l\ge S_u(\delta)/\delta$
+> =\frac c3(\log l+|\log\delta|) :: $\delta<1$
+> \ge\frac c3(1+|\log\delta|) :: $2\pi-1>e$
+The variance involves a large jump near the short arc. Its growth is offset by the small sine at low frequencies. To estimate the jump we use an elementary consequence of the tangent line bound on the exponential.
+=heavyshortjump \coth x=1+2/(e^{2x}-1) :: exponential definition for $x>0$
+> \le1+1/x :: $e^{2x}\ge1+2x$
+> J\le2k+2/L+2/B_* :: apply to both terms of @heavyjump
+> \le 2K+4/\delta :: each length is at least $\delta$
+> \le(2K+4)/\delta :: $\delta<1$
+Split the variance where the product of frequency and short length reaches one. Below that point use the linear bound on the sine. Above it use the tail integral from §26.2.
+=heavyshortvar [DEFINED] N=\lfloor1/\delta\rfloor :: largest frequency in the first sum
+> |\sin(nL/2)|=|\sin(n\delta/2)| :: @heavyexchange
+> \le n\delta/2 :: absolute slope at most one
+> \sum_{n\le N}\frac{\sin^2(nL/2)}{n(n^2+u)}\le\frac{\delta^2}4\sum_{n=1}^N\frac1n :: $n^2+u\ge n^2$
+> \le\frac{\delta^2}4(1+\log N) :: compare terms after the first with the integral of $1/x$
+> \le\frac{\delta^2}4(1+|\log\delta|) :: $N\le1/\delta$
+> 1/\delta<N+1\le 2N :: $N\ge1$
+> 1/(2N^2)\le2\delta^2 :: take reciprocal squares
+> s^2\le\frac{2cJ^2}3\left[\frac{\delta^2}4(1+|\log\delta|)+2\delta^2\right] :: @heavyvariance and @heavytail
+> \le C_K c(1+|\log\delta|) :: cancel squared length with @heavyshortjump
+For either the actual variable or its normal comparison, the positive-part mean lies just above $m_+$ when the variance is small compared with the magnitude of the mean. Both means lie in the same interval.
+=heavyhinge 0\le\mathbb E W_+-m_+\le s^2/(4|m|) :: @outsideerror and @fifteenrational for a variable of mean $m\ne0$ and variance $s^2$
+> s^2/(4|m|)\le\frac{C_K c(1+|\log\delta|)}{4(c/3)(1+|\log\delta|)} :: @heavyshortvar and @heavyshort for the short arc
+> =3C_K/4 :: cancel
+> |\langle D_+\rangle-H(m,s)|\le C_K :: both means lie in $[m_+,m_++3C_K/4]$ near the ends, and @heavycentral applies elsewhere
+> I\ge H(m,s)-C_K-\log2 :: @heavylower
+This error is in nats. A uniform normal approximation to all standardized readings on arbitrarily short arcs would be a stronger assertion. The estimate here concerns their positive part. It also leaves open how much larger the information can be than the lower estimate.
+## 26.4 | Fixed sine charts
+The preceding estimate used a real temperature and a hyperbolic sine. A primary can have energy below the threshold where that temperature exists. We now identify the part of the information bound that survives for those states.
+!INPUT|A2605|
+!LEDGER|R038|For A2601, the primary relation of A2602 with the fixed parameter A2605, and $c\ge1$, the mean, variance and lower estimate hold with the sine profile. The bounded error may depend on $u$.
+The example of 25 paired currents in A2605 has both weights equal to one. As a separate numerical check take $u=-1/4$ and a semicircle. The positive-temperature preparation by wedge dilation in @heavytemp is unavailable. The charts in @heavycharts remain valid. We can see the size of the change directly in their chord.
+=heavytrigtest u=24/25-1=-1/25 :: @heavyweights with the parameter replacement and single excited pair in A2605
+> S_{-1/4}(\pi)=4\sin(\pi/4) :: @heavyprofile for the separate test
+> =2\sqrt2 :: special angle
+> m=0 :: @heavymean at equal lengths, both sine chords the same
+Write $a=\sqrt{-u}$ in this section, so $0<a<1$. The area calculation @heavyarealog already included these values by continuation, which gives the same mean formula. In the variance calculation one cotangent can be negative. Its sum with the other cotangent has a definite sign.
+=heavysine S_u(t)=2\sin(at/2)/a :: @heavyprofile, A2605
+> F_{u,l}(t)=\frac{\cos(a(t-l/2))-\cos(al/2)}{a\sin(al/2)} :: product of two sines
+> F'_{u,l}(t)=-\sin(a(t-l/2))/\sin(al/2) :: differentiate
+> F''_{u,l}(t)=-a\cos(a(t-l/2))/\sin(al/2) :: chain rule
+> F''_{u,l}(0)=F''_{u,l}(l)=-a\cot(al/2) :: evenness
+> J=a[\cot(aL/2)+\cot(aB_*/2)] :: endpoint difference as in @heavyjump
+> =\frac{a\sin(\pi a)}{\sin(aL/2)\sin(aB_*/2)} :: sine addition with $L+B_*=2\pi$
+> J>0 :: all sine arguments lie strictly between zero and $\pi$
+We still need the differential equation on each open piece. We can then use @heavyjump provided we can divide by the Fourier multiplier. Its smallest positive frequency is the most sensitive to a negative value of $u$.
+=heavytrigvar F'''_{u,l}(t)=a^2\sin(a(t-l/2))/\sin(al/2) :: differentiate @heavysine
+> =uF'_{u,l}(t) :: $u=-a^2$
+> n^2+u-(1+u)n^2=(-u)(n^2-1) :: expand
+> n^2+u\ge(1+u)n^2>0\quad(n\ge1) :: $-1<u<0$
+> s^2=\frac{2cJ^2}3\sum_{n\ge1}\frac{\sin^2(nL/2)}{n(n^2+u)} :: @heavyvariance for this jump and primary
+> J\big|_{u=-1/4,L=\pi}=\cot(\pi/4)=1 :: @heavysine
+> s_1^2/c=\frac{2}{3(1-1/4)}=\frac89 :: first harmonic
+> (s^2-s_{10000}^2)/c\le\frac1{3\cdot10^8(1-1/(4\cdot10001^2))} :: @heavytail
+> <3.34\times10^{-9} :: bound in square nats
+> s^2/c\simeq0.924196 :: finite sum of odd harmonics with this tail bound
+> H(0,s)/\sqrt c\simeq0.383524\ {\rm nat} :: positive root in @heavygaussex
+The exact lower bound @heavylower only requires the faithful comparison states, supported orbit and finite variance already checked here. For the normal estimate, every compact range of proper arcs has bounded area and jump and a strictly positive minimum of the first harmonic contribution per unit charge. The proof from @heavydecay to @heavycentral goes through with the extra factor $1/(1+u)$ in the Fourier bound. A short arc needs more care because the ratio of the two sine chords need not dominate the ratio of their lengths.
+Put $b=2\sin(\pi a)/a$. This number is positive at fixed $a$. By continuity of the long chord and the limit of sine divided by its argument, choose $\delta$ small enough that the long chord is at least $b/2$ and the short one at least $\delta/2$. The upper bound on the short one follows from $\sin x\le x$.
+=heavytrigshort \delta/2\le S_u(\delta)\le\delta :: small positive $\delta$ as chosen
+> S_u(2\pi-\delta)/S_u(\delta)\ge b/(2\delta) :: divide the lower long bound by the upper short bound
+> \log\frac{S_u(2\pi-\delta)}{S_u(\delta)}\ge|\log\delta|+\log(b/2) :: $\delta<1$
+> \ge(1+|\log\delta|)/2 :: further require $|\log\delta|\ge1+2|\log(b/2)|$
+> |m|\ge(c/6)(1+|\log\delta|) :: @heavymean
+> J=\frac{4\sin(\pi a)}{a S_u(\delta)S_u(2\pi-\delta)} :: @heavysine
+> \le\frac{16\sin(\pi a)}{ab\delta} :: use the two lower chord bounds
+> =8/\delta :: definition of $b$
+Now @heavyshortvar applies with that jump bound and the additional denominator factor of @heavytrigvar. These bounds give the same cancellation of the short length that controlled the variance in the thermal example.
+=heavytrigbound s^2\le\frac{2c(8/\delta)^2}{3(1+u)}\left[\frac{\delta^2}4(1+|\log\delta|)+2\delta^2\right] :: @heavyshortvar, @heavytrigshort and @heavytrigvar
+> \le C_u c(1+|\log\delta|) :: cancel $\delta^2$ at fixed $u$
+> \frac{s^2}{4|m|}\le\frac{C_u c(1+|\log\delta|)}{4(c/6)(1+|\log\delta|)} :: lower bound in @heavytrigshort
+> =3C_u/2 :: cancel
+This is the bound required by @heavyhinge. The remaining lengths lie in a compact interval of proper lengths.
+At the endpoint $u=-1$ the first multiplier in @heavyjump vanishes. Dividing by it would discard an undetermined first harmonic. For the normalized vacuum the modular group fixes the state, so its width is zero. Continuing the weights below that endpoint is impossible.
+=heavytrigstop \|L_{-1}\psi\|^2=2h :: @heavyraise, central term zero
+> =c(1+u)/12 :: continuing the weight relation of A2602
+> <0\quad(u<-1) :: contradicts positivity for $c>0$
+The local sine charts therefore give the same form of information estimate for each fixed allowed negative parameter. Its constants need not stay bounded as the vacuum is approached.
+## 26.5 | First variation of the lifted lengths
+The length calculation in §26.1 gave the mean of the readings in a static geometry. It did not explain why a fluctuation of stress at a particular angle should enter the reading with the weight in @heavygen. We now vary the geometry locally and find the weight with which that same angle contributes to a change of length.
+!INPUT|A2606|
+!LEDGER|R039|For A2601–A2603 and the fixed branches of A2606, the length difference in units of $c/6$ has value $m$ at the background. Its first variation is @heavyvariation. Inserting the stress deviations gives $D-m\mathbf1$.
+A uniform change of the parameter $u$ supplies a calibration. In the static family @heavyassign gives the slope at fixed endpoint cutoff. The part involving the cutoff is constant as $u$ changes. For one semicircle this slope has a definite sign.
+=heavyuniform \partial_u C_\pi=\frac c3\partial_u\log S_u(\pi) :: @heavyassign with fixed $\epsilon$
+> =\frac c{12}I_u(\pi) :: @heavyarealog
+> \partial_u C_\pi\big|_{u=1}=\frac c{12}(\pi\coth(\pi/2)-2) :: @heavyarea at $k=1$
+> \simeq0.118781c\ {\rm nats} :: slope per unit $u$
+> \partial_u(C_\pi-C_\pi)=0 :: equal responses on the two lifts
+The two terms cancel even though each changes. A disturbance localized on just one arc can survive the subtraction.
+### The classical inputs
+Use $x=\theta+t$ and $y=\theta-t$. The second standard null coordinate is $-y$. Write $\tau_\pm$ for $2\pi$ times the expectation of the corresponding cylinder stress, including its vacuum shift. The following choices fix units and signs [^5].
+=heavymetric [ASSUMED] ds^2=\frac{dz^2}{z^2}+p\,dx^2+q\,dy^2+(z^{-2}+z^2pq)\,dx\,dy :: A2606 in the reflected coordinate
+> [ASSUMED] \tau_+(x)=cp(x)/6,\qquad \tau_-(-y)=cq(y)/6 :: stress convention A2606
+> [DEFINED] r=z^{-1}+uz/4,\qquad b=z^{-1}-uz/4 :: at $p=q=u/4$, $0<z<2/k$
+> r^2-b^2=(2/z)(uz/2) :: difference of squares
+> =u :: cancel
+> dr=(-z^{-2}+u/4)\,dz :: derivative
+> =-b\,dz/z :: insert $b$
+At the background the equal coefficients make the mixed time-angle term cancel. This is the point at which the sign of the reflected coordinate matters.
+=heavycoordinates dx^2+dy^2=2d\theta^2+2dt^2 :: add the two squares
+> dx\,dy=d\theta^2-dt^2 :: difference of squares
+> [DEFINED] B=z^{-2}+z^2u^2/16 :: cross coefficient in @heavymetric
+> ds^2=dz^2/z^2+(B+u/2)d\theta^2-(B-u/2)dt^2 :: group time and angle terms
+> =dr^2/b^2+r^2d\theta^2-b^2dt^2 :: squares of $r,b$ and radial derivative
+> =dr^2/(r^2-u)+r^2d\theta^2-(r^2-u)dt^2 :: eliminate $b^2$
+> \tau_\pm=cu/24 :: constant functions in @heavymetric
+> =h-c/24 :: @heavyweights
+At constant time this gives the slice of @heavyexterior, with precisely the primary cylinder stress. To vary the two stresses independently we need a length formula for nonconstant functions.
+### Transport along the two rays
+For one lift $[a,a+l]$ use two real two-by-two matrices $U(x),V(y)$ initialized at the identity at $a$. The product below identifies a neighborhood of the geodesic with part of the determinant-one quadric, the set of matrices of determinant one.
+=heavyquad [DEFINED] A(v)=\begin{pmatrix}0&v\\1&0\end{pmatrix},\qquad Z=\operatorname{diag}(z^{-1},z) :: scalar v and radius z
+> [DEFINED] U'=UA(p),\qquad V'=VA(q) :: initial values $U(a)=V(a)=\mathbf1$
+> (\det U)'=(\det U)\Tr A(p)=0 :: differentiate the determinant
+> \det U=\det V=1 :: initial values and the same trace for V
+> [DEFINED] X=UZV^T :: determinant-one matrix, local notation
+> U^{-1}dX\,V^{-T}=A(p)Z\,dx+dZ+ZA(q)^T\,dy :: product rule
+> =\begin{pmatrix}-dz/z^2&pz\,dx+dy/z\\dx/z+qz\,dy&dz\end{pmatrix} :: multiply
+> -\det(dX)=dz^2/z^2+(pz\,dx+dy/z)(dx/z+qz\,dy) :: outer factors have determinant one
+> =dz^2/z^2+p\,dx^2+q\,dy^2+(z^{-2}+z^2pq)\,dx\,dy :: expand, recovering @heavymetric
+The quadratic form $-\det$ has a bilinear form obtained by polarization. We need the inner product of two endpoint matrices. For determinant-one matrices $X_1,X_2$ the cross coefficient in a two-by-two determinant is a trace.
+=heavypolar \det(X_1+tX_2)=\det(\mathbf1+tX_1^{-1}X_2) :: factor out $X_1$
+> =1+t\Tr(X_1^{-1}X_2)+t^2 :: two diagonal products, $\det(X_1^{-1}X_2)=1$
+> 2\langle X_1,X_2\rangle=-\Tr(X_1^{-1}X_2) :: coefficient of $t$ in the negative determinant
+> [DEFINED] 2\cosh d=\Tr(X_1^{-1}X_2),\qquad d>0 :: branch with trace greater than two
+At small cutoff we will verify this last inequality. In the two-plane spanned by the matrices we now have the same hyperbola as in @heavyhyper. Unlike the Riemannian comparison, this one has to supply a stationary spacelike path. No minimization among all spacetime paths enters.
+=heavygeodesic \langle X_1,X_2\rangle=-\cosh d :: @heavypolar
+> [DEFINED] E=(X_2-\cosh d\,X_1)/\sinh d :: remove the component along $X_1$
+> \langle X_1,E\rangle=(-\cosh d+\cosh d)/\sinh d=0 :: unit negative square of $X_1$
+> \langle E,E\rangle=(-1+2\cosh^2d-\cosh^2d)/\sinh^2d :: expand the square
+> =1 :: hyperbolic identity
+> [DEFINED] X(s)=X_1\cosh s+E\sinh s :: endpoints $s=0,d$
+> \langle X(s),X(s)\rangle=-\cosh^2s+\sinh^2s=-1 :: orthogonality
+> \langle X'(s),X'(s)\rangle=-\sinh^2s+\cosh^2s=1 :: differentiate the two coefficients
+> X''(s)=X(s) :: second derivatives restore the coefficients
+This is a unit-speed geodesic of length $d$. To check stationarity take a variation with fixed endpoints through paths on the quadric, and call its first displacement $V$. The change of length at unit speed agrees with the change of half the integrated squared speed by @eightvarlength with $B=+1$.
+=heavystation 2\langle X,V\rangle=0 :: vary the constant squared norm
+> \delta d=\int_0^d\langle X',V'\rangle\,ds :: @eightvarlength with unit speed in @heavygeodesic
+> =-\int_0^d\langle X'',V\rangle\,ds :: @curvevar with zero endpoint displacement and the constant ambient bilinear form
+> =-\int_0^d\langle X,V\rangle\,ds :: @heavygeodesic
+> =0 :: displacement tangent to the quadric
+As in @heavysegment, the coefficients of the two endpoints in the interior are positive. After identifying positive multiples of a matrix, the path follows the straight segment between the endpoint rays.
+We need this segment in the chosen lift. At the constant background the rows of the matrix $H$ below are left eigenvectors of $A(u/4)$ of eigenvalues $\pm k/2$. Thus the two row solutions are exponentials.
+=heavybranch [DEFINED] H=\begin{pmatrix}1&k/2\\1&-k/2\end{pmatrix} :: $k>0$ under A2603
+> HA(u/4)=\operatorname{diag}(k/2,-k/2)H :: multiply the two rows, $u=k^2$
+> HU=\operatorname{diag}(e^{k(x-a)/2},e^{-k(x-a)/2})H :: solve the row equations with initial matrix $H$
+> HZH^T=\begin{pmatrix}r&b\\b&r\end{pmatrix} :: @heavymetric
+> HXH^T=\begin{pmatrix}re^{k(\theta-a)}&be^{kt}\\be^{-kt}&re^{-k(\theta-a)}\end{pmatrix} :: apply the row solutions to $U,V$, with $x=\theta+t$ and $y=\theta-t$
+For a ray of matrices the overall positive scale is immaterial. Write $W=HXH^T$. The two diagonal entries determine the angle on the lift, and the other two determine the time. The remaining ratio must determine a point outside the horizon.
+=heavyrecover W_{11}/W_{22}=e^{2k(\theta-a)} :: cancel the radius
+> W_{12}/W_{21}=e^{2kt} :: cancel the radial function $b$
+> [DEFINED] \eta=\sqrt{W_{12}W_{21}/(W_{11}W_{22})} :: positive root on the exterior
+> \eta=b/r :: cancel the opposite exponents
+> =\frac{1-uz^2/4}{1+uz^2/4} :: multiply both parts by $z$
+> uz^2(1+\eta)/4=1-\eta :: cross multiply
+> z^2=\frac{4(1-\eta)}{u(1+\eta)} :: positive when $0<\eta<1$
+Check this range directly on the limiting segment as the two radial cutoffs vanish. Scale each matrix by $z$ first. Then $zr$ and $zb$ tend to one by @heavymetric. Write $w$ for the fraction of the way from the first endpoint ray to the second in these scaled coordinates.
+=heavysegmenttest W(w)=\begin{pmatrix}1-w+w e^{kl}&1\\1&1-w+w e^{-kl}\end{pmatrix} :: limiting matrices in @heavybranch, time zero
+> \det W(w)=(1-w+w e^{kl})(1-w+w e^{-kl})-1 :: determinant
+> =w(1-w)(e^{kl}+e^{-kl}-2) :: expand
+> =4w(1-w)\sinh^2(kl/2) :: half-angle identity
+> >0\quad(0<w<1) :: $k,l>0$
+> 0<\eta^2<1 :: positive entries, diagonal product exceeds off-diagonal product
+Thus every interior point of the limiting segment has a smooth inverse. At an endpoint, using $z$ as a coordinate would discard information because $z^2$ changes only to second order. Use $\sigma=z^2$ itself and permit either sign locally. To check invertibility it suffices to show that the position and the three derivative vectors are independent in the four-dimensional matrix space. Passing to rays removes exactly the direction of the position vector.
+=heavyendframe [DEFINED] R=U\operatorname{diag}(1,\sigma)V^T :: scaled matrix $zX$ for positive $\sigma$
+> U^{-1}RV^{-T}=E_{11}\quad(\sigma=0) :: matrix unit at the endpoint
+> U^{-1}\partial_x R\,V^{-T}=A(p)E_{11}=E_{21} :: first transport equation
+> U^{-1}\partial_y R\,V^{-T}=E_{11}A(q)^T=E_{12} :: second transport equation
+> U^{-1}\partial_\sigma R\,V^{-T}=E_{22} :: derivative of the radial matrix
+> \det R=\sigma :: determinants of $U,V$ are one
+The four matrix units are independent and the outer matrices invertible. The inverse function theorem with parameters now gives local inverses through both endpoints as well. To continue the path, partition the compact parameter interval into finitely many closed pieces, each strictly inside an inverse neighborhood. Take neighboring pieces to overlap near their common end. On each overlap the two inverse images stay close to the same background point and hence agree by local uniqueness. We can shrink the allowed variation and cutoff to meet these finitely many conditions at once.
+The local inverses could in principle give negative $\sigma$. To check its sign let $R_1,R_2$ be the two scaled endpoint matrices. The coefficient $B$ of $w(1-w)$ in the determinant of their linear interpolation is continuous in the endpoints. At zero cutoff both endpoint determinants vanish. The determinant we calculated in @heavysegmenttest was in a different basis. We must undo the change of basis before reading off $B$.
+=heavybasis [DEFINED] R(w)=(1-w)R_1+wR_2 :: scaled segment
+> \det R(w)=w(1-w)B\quad(\epsilon=0) :: quadratic expansion with zero endpoint determinants
+> \det H=-k/2-k/2=-k :: @heavybranch
+> W(w)=H R(w)H^T :: @heavysegmenttest in the unperturbed zero-cutoff limit
+> \det W(w)=(\det H)^2\det R(w) :: determinant of a product
+> =k^2w(1-w)B :: substitute both determinants
+> B=4\sinh^2(kl/2)/k^2 :: compare with @heavysegmenttest at any interior $w$
+> >0 :: $k,l>0$
+By continuity this coefficient stays positive for small perturbations and small cutoffs. With a positive cutoff the two pure square terms must also be retained.
+=heavyradial \det((1-w)R_1+wR_2)=(1-w)^2\det R_1+w^2\det R_2+w(1-w)B :: quadratic expansion
+> =[(1-w)^2+w^2]\epsilon^2+w(1-w)B :: common positive cutoff in @heavyendframe
+> >0\quad(0\le w\le1) :: both endpoint determinants positive
+> \sigma>0 :: scaling a matrix by a positive number preserves determinant sign
+We have followed the original lifted branch to nearby metrics. Nothing in this argument selects a minimum among distinct lifts.
+### Removing the cutoff before varying
+At both endpoints take $z=\epsilon$ and $t=0$. Write $U,V$ now for the final matrices. Only one product contributes at order $\epsilon^{-2}$ to the trace. Its positivity follows from the background solution and persists for small variations.
+=heavyren 2\cosh d=\Tr(Z^{-1}UZV^T) :: first endpoint matrices are identities
+> =\epsilon^{-2}U_{21}V_{21}+U_{11}V_{11}+U_{22}V_{22}+\epsilon^2 U_{12}V_{12} :: multiply at the common cutoff
+> U_{21}=V_{21}=S_u(l)\quad\text{at the background} :: @heavybranch or solve the second row
+Define $P_*=U_{21}V_{21}$ and $R_*=U_{11}V_{11}+U_{22}V_{22}+\epsilon^2 U_{12}V_{12}$ just for the trace calculation below. For small perturbations $P_*$ stays bounded below by a positive number. The trace therefore exceeds two at small cutoff, as required in @heavypolar. We can take the limit directly in the exact inverse formula.
+=heavyremove [DEFINED] T_\epsilon=2\cosh d=P_*/\epsilon^2+R_* :: @heavyren
+> e^d=(T_\epsilon+\sqrt{T_\epsilon^2-4})/2 :: larger root since $d>0$
+> \epsilon^2e^d=\frac{P_*+\epsilon^2R_*+\sqrt{(P_*+\epsilon^2R_*)^2-4\epsilon^4}}{2} :: bring the positive scale inside the radical
+> \longrightarrow P_* :: bounded $R_*$ and positive $P_*$
+> [DEFINED] d_{\rm ren}=\lim_{\epsilon\downarrow0}(d+2\log\epsilon) :: common subtraction A2606
+> =\log(U_{21}V_{21}) :: continuity of the logarithm
+The expression inside the last logarithm is already free of the cutoff. We will vary that expression. For the static comparison a cutoff in $r$ gives the same result. The difference in the two subtractions tends to zero.
+=heavycutcompare r\epsilon=1+u\epsilon^2/4 :: @heavymetric at $z=\epsilon$
+> 2\log\epsilon-2\log(1/r)=2\log(1+u\epsilon^2/4) :: quotient of scales
+> \longrightarrow0 :: fixed $u$
+### Varying one ray
+Perturb $p=u/4+\lambda P_1$ and $q=u/4+\lambda Q_1$ and use a dot for the derivative at zero. We need the derivative of an entry of $U$. For justification, iterate the integral equation of @heavyquad. Let $A_s=A(p(a+s))$. On a small closed parameter interval choose $C>0$ bounding the matrix norms of both $A_s$ and its derivative, uniformly on the finite arc.
+=heavyiterate U(a+t)=\mathbf1+\int_0^t U(a+s)A_s\,ds :: integrate the first-order system
+> [DEFINED] U_j(t)=\int_{0<s_1<\cdots<s_j<t}A_{s_1}\cdots A_{s_j}\,d^js :: term with $j$ insertions
+> \|U_j(t)\|\le C^j t^j/j! :: $j!$ orderings of the cube of side $t$ have equal volume
+> \|\partial_\lambda U_j(t)\|\le j(Ct)^j/j! :: product rule on $j$ slots, bounded integrand on a finite region
+> \sum_{j\ge1}j(Cl)^j/j!=Cl\,e^{Cl} :: exponential series
+The two series converge uniformly by these bounds. Substitution under the integral shows that the sum with identity term solves the equation. Uniqueness of the linear initial value problem identifies the sum with $U$. Uniform convergence of the derivative series permits termwise differentiation.
+The first entry of the second row is the one we need. Write $Y(s)=U_{21}(a+s)$. It solves a second-order equation whose initial values have no variation.
+=heavyhill Y'=U_{22}(a+s) :: first column of @heavyquad
+> Y''=p(a+s)Y :: second column
+> Y(0)=0,\quad Y'(0)=1 :: initial identity matrix
+> Y(s)|_{\lambda=0}=S_u(s) :: constant coefficient equation and @heavyprofile
+> \dot Y''-(u/4)\dot Y=P_1(a+s)S_u(s) :: product rule
+> \dot Y(0)=\dot Y'(0)=0 :: fixed initial values
+A disturbance at $s$ can reach the final point only through propagation over the remaining length. Let $R(s)=P_1(a+s)S_u(s)$. The following candidate integrates the responses over all source points. Differentiation under the integral is valid by continuity of the integrand and its first two derivatives on the compact triangle.
+=heavyresponse [DEFINED] B(t)=\int_0^t S_u(t-s)R(s)\,ds :: response with zero initial value
+> B'(t)=\int_0^t S'_u(t-s)R(s)\,ds :: endpoint term zero by $S_u(0)=0$
+> B''(t)=R(t)+\int_0^t S''_u(t-s)R(s)\,ds :: $S'_u(0)=1$
+> =R(t)+(u/4)B(t) :: equation for $S_u$
+> \dot Y(l)=B(l) :: @heavyhill and uniqueness, both initial values zero
+> \partial_\lambda\log U_{21}|_0=B(l)/S_u(l) :: logarithmic derivative
+> =\int_0^l F_{u,l}(s)P_1(a+s)\,ds :: insert $R$ and use @heavyprofile
+The same equation for $V$ inserts $Q_1$ at the same distance from the initial endpoint. A logarithm converts the product of the two entries in @heavyremove into the sum of these two responses. The stress convention of @heavymetric then supplies the physical units.
+=heavyvariation \partial_\lambda\log V_{21}|_0=\int_0^l F_{u,l}(s)Q_1(a+s)\,ds :: @heavyresponse for the second ray
+> d_{\rm ren}=\log U_{21}+\log V_{21} :: @heavyremove, each entry positive near the background
+> \dot d_{\rm ren}=\int_0^l F_{u,l}(s)[P_1(a+s)+Q_1(a+s)]\,ds :: add the two variations
+> \dot\tau_+=cP_1/6,\qquad\dot\tau_-(-y)=cQ_1(y)/6 :: differentiate @heavymetric
+> \frac c6\dot d_{\rm ren}=\int_0^l F_{u,l}(s)[\dot\tau_+(a+s)+\dot\tau_-(-a-s)]\,ds :: substitute both stress changes
+> [DEFINED] \mathcal G=\frac c6[d_{\rm ren}(A)-d_{\rm ren}(B)] :: fixed lifts A2606
+> \mathcal G(0)=m :: @heavyremove and @heavymean
+> \dot{\mathcal G}=\int_0^{2\pi}f(\theta)[\dot\tau_+(\theta)+\dot\tau_-(-\theta)]\,d\theta :: subtract the two integrals
+A check on the normalization comes from varying both constant coefficients together. This perturbation changes $u$ at unit rate. We can compare the response of a single lift directly with @heavyuniform.
+=heavyvarcheck \dot\tau_+=\dot\tau_-=c/24 :: @heavymetric with $P_1=Q_1=1/4$
+> \frac c6\dot d_{\rm ren}=\int_0^l F_{u,l}(s)\frac c{12}\,ds :: @heavyvariation with equal inputs
+> =\frac c{12}I_u(l) :: @heavytransport, agreeing with the static derivative
+The operator comparison holds the references fixed. In each ray subtract the background from the cylinder stress, then apply precisely this linear functional. Smear the two joined pieces together, since each separate piece would have a slope discontinuity.
+=heavycenter [DEFINED] \widehat\tau_+(x)=\sum_n L_ne^{-\mathrm i nx}-c/24 :: cylinder convention, A2602
+> \widehat\tau_+(x)-cu/24=\sum_n L_ne^{-\mathrm i nx}-h :: substitute the primary weight
+> \dot{\mathcal G}[\widehat\tau-cu/24]=K(f)-2h\int_0^{2\pi}f :: include the barred ray in @heavyvariation
+> =D-m\mathbf1 :: @heavyconstant and @heavymean on finite descendants in each cyclic module
+On each of the two cyclic modules take the self-adjoint closure from the finite descendants. On the full space use the same limiting smooth unitaries as in @heavyextension to define the smeared generator. We have identified the first response with the centered cost. The mean $m$ restores the absolute setting. All variations here held the references fixed. The field lower bound uses no metric assumption.
+## 26.6 | Two projected contractions
+A linear response identifies the spread of the cost difference. An upper bound on the local information would require control of every measurement in the first laboratory. The current excitation of our opening example shows what one can miss by using just the stress response.
+### Independent copies of a current
+!LEDGER|R041|The unconditional upper estimate $I\le H(m,s)+O(\log(2+c))$ fails under A2601–A2604. The first unsupported inference is that the stress law of $D$ controls the growth of the two weighted fourth moments needed for the upper estimate.
+Take a vacuum chiral current net and an independent reflected copy. The first excited current vector is $J_{-1}\Omega$. Here $J_n$ denotes a current mode, independent of the scalar jump $J$ in @heavyjump. The oscillator and stress representation is the one in Chapter 6 [^6]. In particular every nonnegative current mode kills the vacuum. On the descendants the current commutator with stress has already been evaluated at @chsixstringact. Its index shift gives the primary conditions.
+=heavycurrent \|J_{-1}\Omega\|^2=\langle[J_1,J_{-1}]\rangle_\Omega :: adjointness and zero lowering action
+> =1 :: current bracket @chsixstringmode
+> [L_n,J_{-1}]=J_{n-1} :: @chsixstringact with current index minus one
+> L_0J_{-1}\Omega=J_{-1}\Omega :: zero vacuum energy
+> L_nJ_{-1}\Omega=0\quad(n>0) :: $J_{n-1}$ and $L_n$ both kill the vacuum
+> c=1,\qquad h=\bar h=1 :: charge of the current stress [^6] and one excitation on each ray
+> u=23 :: @heavyweights
+For clarity, the model supplies the structural inputs as well. The current local algebras are generated by exponentials of currents tested with functions compactly supported in the open interval [^6]. This gives inner continuity. The integrated stress acts by smooth changes of variable, with the local action determined on these test functions. The vacuum is unique and the Fock grading is integral and nonnegative. The chiral vacuum interval algebras are factors [^6] with cyclic separating vacuum, geometric modular action and interval duality [^7].
+On double cones take spatial tensor products for the two null intervals. Commutation, cyclicity and covariance pass to these products on simple tensors. The commutant is the product of the two commutants, giving the complementary arc and separation. Use @splitreverse and @splitgraph on these cyclic separating vacuum vectors for the modular action. The tensor factors are the two rays here. Integer grading makes a full spatial turn trivial. Thus the product and all finite powers have A2601. The integrated modes give A2602, and the separate maps in A2603 factor on the copies.
+For a semicircle the first harmonic alone is enough to force a detectable difference. The numerical estimates below give its share and the size of the normal prediction for a single pair of excitations.
+=heavyspin J=2\sqrt{23}\coth(\pi\sqrt{23}/2)\simeq9.591669 :: @heavyjump at $L=\pi$
+> s_{\rm first}^2=\frac{2J^2}{3(1+23)}\simeq2.555558 :: first term in @heavyvariance
+> s^2-s_{10000}^2\le J^2/(3\cdot10^8)<3.07\times10^{-7} :: @heavytail with $c=1$
+> s^2\simeq3.774160\ {\rm nats}^2 :: odd modes as in @heavytailnum, plus the tail interval
+> s\simeq1.94\ {\rm nats} :: positive square root
+> H(0,s)\simeq0.775033\ {\rm nat} :: @heavygaussex with the unrounded sum
+Using only the less precise positive-part lower bound could give a negative answer after subtraction. We want a strictly positive lower bound, however small. Return to the smooth logarithm, whose curvature has the same sign everywhere.
+=heavycurve [DEFINED] g(x)=\log(1+e^x) :: @heavylower
+> g'(x)=e^x/(1+e^x) :: logarithmic derivative
+> g''(x)=\frac{e^x(1+e^x)-e^{2x}}{(1+e^x)^2} :: quotient rule
+> =e^x/(1+e^x)^2>0 :: cancel
+> g(0)=\log2 :: evaluate
+The positive variance in @heavyspin excludes a constant reading. The mean of $g$ exists by @heavymoments using just the variance bound on $D$. Strict convexity therefore makes the average exceed the value at the mean.
+=heavystrict I_1\ge\langle g(D)\rangle-\log2 :: @heavylower on one copy
+> >g(\langle D\rangle)-\log2 :: strict convexity and @heavyvariance
+> =0 :: equal arc lengths
+The restricted primary and reference are different. Otherwise their relative entropy would vanish. Some projection has different probabilities $p,q$ under the two states, since spectral step functions approximate any bounded self-adjoint observable in norm. Faithfulness of the reference implies $0<q<1$. Measure that projection independently on each of $n$ copies. Restriction to the resulting finite commuting algebra gives a lower bound even for infinite relative entropy.
+=heavyproduct [DEFINED] b=p\log(p/q)+(1-p)\log[(1-p)/(1-q)] :: binary information with zero terms omitted
+> b>0 :: strict convexity of $x\log x$ for unequal laws
+For instance, on a list of outcomes write $r=(p,1-p)$ and $v=(q,1-q)$. Use the positive entries of $r$ in the sum, including the case of one certain answer. The measurement produces a product of the actual laws and a product of the reference laws. Its relative entropy grows linearly with the number of laboratories.
+=heavybinary I_n\ge D_{\rm rel}(r^{\otimes n}\Vert v^{\otimes n}) :: @restrictrel for the commuting projection measurements
+> =\sum_{\mathbf j}\left(\prod_i r_{j_i}\right)\log\frac{\prod_i r_{j_i}}{\prod_i v_{j_i}} :: finite classical law
+> =\sum_{i=1}^n\sum_{\mathbf j}\left(\prod_a r_{j_a}\right)\log\frac{r_{j_i}}{v_{j_i}} :: logarithm of a product
+> =\sum_{i=1}^n\sum_j r_j\log\frac{r_j}{v_j} :: sum out the other normalized factors
+> =nb :: @heavyproduct
+The exact size of $b$ depends on which local projection we use. No value is needed to compare orders of growth. In the next calculation $s_1$ denotes the full width of a single copy.
+=heavypower c=n,\qquad h=\bar h=n :: add the commuting current stress representations
+> u=24n/n-1=23 :: @heavyweights, same temperature
+> s_n^2=n s_1^2 :: @heavyvariance at fixed $u$
+> H(0,s_n)=\sqrt n\,s_1/\sqrt{2\pi} :: @heavygaussex
+> H(0,s_{100})\simeq7.75033\ {\rm nats} :: ten times the unrounded prediction in @heavyspin
+Suppose the proposed upper bound held with a constant $C$ independent of $n$. Combining it with the measured lower bound gives a contradiction.
+=heavydisprove nb\le\sqrt n\,s_1/\sqrt{2\pi}+C\log(2+n) :: @heavybinary and the proposed estimate
+> b\le s_1/\sqrt{2\pi n}+C\log(2+n)/n :: divide by $n$
+> b\le0 :: both terms tend to zero, contrary to @heavyproduct
+The example proves that some local projection distinguishes the preparations. It does not identify the projection or predict at which number of copies the linear lower bound will overtake a proposed estimate.
+### The additional data
+!INPUT|A2607|
+!LEDGER|R040|Assume A2601–A2604, or the fixed sine hypotheses of §26.4. Finite contractions in A2607 imply @heavyupper. Polynomial control of both gives $I=H(m,s)+O(\log(2+c))$ wherever that control is uniform.
+The input concerns the whole vector on each side of zero, with the scalar in @heavyconstant retained. Set $X=-D$ as in @heavyorbits. The adjoint turns the second algebra into a left action. A projected contraction is the squared second norm of the density after removing the reference quarter powers on both sides.
+=heavysplit [DEFINED] Y_A=\mathbf1_{[0,\infty)}(X)M,\quad Y_B=\mathbf1_{(-\infty,0)}(X)M :: assign zero to A
+> [DEFINED] Z_A=Y_A,\quad Z_B=Y_B^*,\quad R_A=P,\quad R_B=Q :: opposite identification
+> [ASSUMED] R_i^{1/4} C_i R_i^{1/4}=Z_iZ_i^*,\qquad C_i\ge0 :: A2607 in the second-norm space
+> [DEFINED] T_i=\|C_i\|_2^2 :: retain the original amplitudes
+In finite matrices the equation for $C_i$ is a linear solve. In the field we assume the displayed factorization itself because inverse reference powers may be unbounded. A solution is unique. By @quartersupport and the argument after @fourorbit, a faithful root on the left has zero kernel. Taking adjoints gives the same cancellation on the right. Applying these cancellations successively to the difference of two solutions gives uniqueness.
+=heavysolve C_i=R_i^{-1/4}Z_i Z_i^* R_i^{-1/4} :: solve @heavysplit in finite matrices
+> T_i=\Tr(C_i^2) :: positive solution
+> =\Tr(R_i^{-1/4}Z_iZ_i^*R_i^{-1/2}Z_iZ_i^*R_i^{-1/4}) :: insert twice
+> =\Tr(R_i^{-1/2}Z_iZ_i^*R_i^{-1/2}Z_iZ_i^*) :: cycle the trace
+Here is an example of the effect of keeping the original amplitudes. Put probabilities $(1/2,1/2)$ on matched outcomes with reference lists $(3/4,1/4)$ and $(1/4,3/4)$. Each half of the split keeps one outcome.
+=heavyprojecttest X_1=\log[(3/4)/(1/4)]=\log3 :: first occupied cell, $X=-D$
+> X_2=\log[(1/4)/(3/4)]=-\log3 :: second cell
+> \|Y_A\|_2^2=\|Y_B\|_2^2=1/2 :: one matched cell each
+> T_A=T_B=(1/2)^2/(3/4) :: @heavysolve on these cells
+> =1/3 :: simplify
+> T_i^{\rm normalized}=T_i/(\sqrt{1/2})^4 :: four amplitude factors
+> =4T_i :: square twice
+This factor of four would enter the logarithm in the bound. It is unrelated to the actual relative entropy. The following two readings illustrate how much the information and the mean positive part can differ even when the reference products are known.
+=heavyprojectmean \langle D_+\rangle=\tfrac12\max(-\log3,0)+\tfrac12\max(\log3,0) :: @heavyprojecttest
+> =\tfrac12\log3\simeq0.549306\ {\rm nat} :: positive reading only
+> I=\tfrac12\log\frac{1/2}{3/4}+\tfrac12\log\frac{1/2}{1/4} :: compare the row probabilities
+> =\tfrac12\log(4/3)\simeq0.143841\ {\rm nat} :: logarithm of a product
+For a prescription in terms of real times use $M_t=e^{\mathrm i tX}M$. Four independent slots in the matrix trace use $M_{t_1},M_{t_2}^*,M_{t_3},M_{t_4}^*$ in order on side $A$, and their respective adjoints on $B$. The sharp projections can be obtained by smoothing intervals and then taking a norm limit. For $r>1$ take the two intervals below, writing $l_i,h_i$ for the endpoints.
+=heavywindows [DEFINED] [l_A,h_A]=[-r^{-1/2},r],\qquad [l_B,h_B]=[-r,-r^{-1/2}] :: asymmetric placement of zero
+> [DEFINED] g_{i,r}(t)=\frac{e^{-t^2/(2r^2)}}{2\pi}\int_{l_i}^{h_i}e^{-\mathrm i tx}\,dx :: Gaussian damping
+> =e^{-t^2/(2r^2)}\frac{e^{-\mathrm i tl_i}-e^{-\mathrm i th_i}}{2\pi\mathrm i t} :: integrate, take continuous value at zero
+The Gaussian makes the double integral absolutely convergent for fixed $r$. We can integrate first in time. Let $G$ be a standard normal variable with density $\phi$.
+=heavywindowtransform [DEFINED] k_r(v)=\frac1{2\pi}\int_{\mathbb R}e^{-t^2/(2r^2)}e^{\mathrm i tv}\,dt :: time integral at $v=x-y$
+> =\frac r{\sqrt{2\pi}}\int_{\mathbb R}\phi(u)e^{\mathrm i ruv}\,du :: $t=ru$
+> =\frac r{\sqrt{2\pi}}\mathbb E e^{\mathrm i rvG} :: normal density
+> =\frac r{\sqrt{2\pi}}e^{-r^2v^2/2} :: @boundarynormalchar with width one and frequency $rv$
+> =r\phi(rv) :: normal density at the rescaled separation
+> \int_{\mathbb R}g_{i,r}(t)e^{\mathrm i t x}\,dt=\int_{l_i}^{h_i}k_r(x-y)\,dy :: Fubini in @heavywindows
+> =\int_{l_i}^{h_i}r\phi(r(x-y))\,dy :: insert the time integral
+> Y_i=\lim_{r\to\infty}\int_{\mathbb R}g_{i,r}(t)M_t\,dt :: bounded convergence in the spectral law
+The multiplier is the probability that a normal variable of mean $x$ and width $1/r$ lies in the indicated interval. Hence it lies between zero and one. Every fixed positive or negative $x$ eventually lies many widths from all interval boundaries. At zero the moving endpoint determines which term carries any atom.
+=heavyatom \int_{l_A}^{h_A}r\phi(-ry)\,dy=\Pr\{-\sqrt r\le G\le r^2\} :: $x=0$ in @heavywindowtransform, substitute $ry$
+> \longrightarrow1 :: expanding intervals exhaust the line
+> \int_{l_B}^{h_B}r\phi(-ry)\,dy=\Pr\{-r^2\le G\le-\sqrt r\} :: lower interval
+> \le\Pr\{G\le-\sqrt r\}\longrightarrow0 :: shrinking tail
+For the adjoint slots conjugate the weights. In the field first take the vector limits, then form the densities, and finally solve @heavysplit. The density limit follows by inserting one mixed product. Write $Z_r$ for a smoothed vector tending to $Z$ in the second norm.
+=heavydensity Z_rZ_r^*-ZZ^*=(Z_r-Z)Z_r^*+Z(Z_r^*-Z^*) :: add and subtract $ZZ_r^*$
+> \|Z_rZ_r^*-ZZ^*\|_1\le\|Z_r-Z\|_2\|Z_r\|_2+\|Z\|_2\|Z_r-Z\|_2 :: triangle and product inequalities
+> \longrightarrow0 :: a norm convergent sequence is bounded
+Exchanging a singular inverse with this limit would require a separate estimate.
+### The upper strip
+Let $\alpha=1/4$. In one equation of @heavysplit the factors $Z_i$ and $R_i^\alpha C_i^{1/2}$ have identical left squares. Write their left polar decompositions as $D_i v$ and $D_i u$, with $D_i=(Z_iZ_i^*)^{1/2}$. Both final projections are the support of $D_i$. The initial projection $u^*u$ is the support of $C_i$ since $R_i$ is faithful.
+=heavyfactors R_i^\alpha C_i^{1/2}u^*v=D_i uu^*v :: polar decomposition
+> =Z_i :: $uu^*v=v$
+> (C_i^{1/2}u^*v)(C_i^{1/2}u^*v)^*=C_i^{1/2}u^*vv^*uC_i^{1/2} :: multiply factors
+> =C_i :: $vv^*=uu^*$ and initial support
+> [DEFINED] H_A=C_A^{1/2}u_A^*v_A :: use the polar factors on the first side
+> [DEFINED] H_B=(C_B^{1/2}u_B^*v_B)^* :: undo the adjoint in the second identification
+> Y_A=P^\alpha H_A,\qquad Y_B=H_BQ^\alpha :: first two lines for the respective arcs
+> \|H_i\|_4^4=\|C_i\|_2^2 :: equal fourth norms under adjoint, preceding square identities
+> =T_i :: @heavysplit
+> \|H_i\|_4=T_i^{1/4} :: nonnegative fourth root
+The right support of $Y_A$ can differ from that of $M$. Write $s(\nu)$ for the right support of $M$. The supported quarter-power formula @quarterproject supplies a projection in the output. We can invert the power only within that support. We take the inverse to vanish off it.
+=heavyprojected A_0^\alpha(H_A\nu^\alpha)=P^\alpha H_A s(\nu) :: @quarterproject, $\alpha=1/4$ and $H_A$ in the fourth-norm space
+> =Y_A s(\nu) :: @heavyfactors
+> (H_A\nu^\alpha)s(\nu)=H_A\nu^\alpha :: right support of the power
+> A_0^{-\alpha}(Y_A s(\nu))=H_A\nu^\alpha :: invert on the support [^4]
+Thus the apparent inverse of a possibly singular power acts on a vector for which we have a preimage. For the other arc use $Y_B^*$ as the left vector with reference $Q$, then take adjoints. Both supported inverses are now controlled by the corresponding contractions.
+=heavyedge A_0^{-\alpha}Y_A=H_A\nu^\alpha :: @heavyprojected, zero extension
+> B_0^{-\alpha}Y_B=\rho^\alpha H_B :: opposite formula with the adjoint, @heavyorbits
+> \|H_A\nu^\alpha\|_2\le T_A^{1/4} :: @holderfour and unit mass
+> \|\rho^\alpha H_B\|_2\le T_B^{1/4} :: @holderfour on the other side
+> [DEFINED] K_0=T_A^{1/4}+T_B^{1/4} :: positive since $Y_A+Y_B=M$
+Apply @fourteenstriptest to the positive inverses of $A_0$ and $B_0$ on their supports. Project $Y_A$ and $Y_B$ onto these respective supports, giving $Y_A s(\nu)$ and $s(\rho)Y_B$ by @heavyprojected and its counterpart on the other arc. Equation @heavyedge controls the inverse quarter powers on these vectors. This gives boundedness and continuity on the closed strip and holomorphy inside, as in the proof following @fourteenstriptest. At zero the support projections can be moved onto $M$, where both act as the identity. The near edge is a pairing of two unit vectors.
+=heavyupperstrip [DEFINED] F(z)=\langle M,A_0^{-z}Y_A+B_0^{-z}Y_B\rangle :: $0\le\operatorname{Re}z\le\alpha$
+> |F(\alpha+\mathrm i t)|\le K_0 :: @heavyedge and triangle inequality
+> F(\mathrm i t)=\langle A_0^{\mathrm i t}M,Y_A+e^{\mathrm i tX}Y_B\rangle :: @heavyorbits
+> =\langle A_0^{\mathrm i t}M,e^{-\mathrm i tD_+}M\rangle :: @heavysplit
+> |F(\mathrm i t)|\le1 :: Cauchy–Schwarz
+> F(0)=1 :: unit vector
+### Finiteness before differentiation
+At the origin the slope should compare the relative entropy with the mean positive reading. But a slope calculation that assumes a finite first moment would say nothing about an infinite entropy. We first use the two edges of the strip to rule that out.
+Let $W$ be the reading of $-\log A_0$ in $M$ on its support. Denote its characteristic function by $\varphi$. Only one tail needs work. The first inequality of @heavymoments uses no finiteness assumption on $I$.
+=heavyoneend [DEFINED] W_-=\max(-W,0),\qquad W_+=\max(W,0) :: two nonnegative tails
+> \mathbb E W_-=\langle\log^+ A_0\rangle_M\le1 :: @heavymoments
+> [DEFINED] \varphi(t)=\mathbb E e^{\mathrm i tW} :: real time
+> =\langle A_0^{\mathrm i t}M,M\rangle :: the first slot conjugates the phase
+> [DEFINED] V_t=(e^{-\mathrm i tD_+}-1)M :: displacement in the other slot
+> F(\mathrm i t)-\varphi(t)=\langle A_0^{\mathrm i t}M,V_t\rangle :: @heavyupperstrip
+The group in this last pairing has unit norm on $M$. For small times the finite width of the stress reading controls the other vector. For large times we need only a constant.
+=heavynearbound [DEFINED] L_+=\|D_+ M\| :: finite by @heavymoments on D
+> \|V_t\|^2=\langle |e^{-\mathrm i tD_+}-1|^2\rangle_M :: spectral theorem
+> \le t^2 L_+^2 :: chord length at most arc length
+> |F(\mathrm i t)-\varphi(t)|\le |t|L_+ :: @heavyoneend and Cauchy–Schwarz
+> |F(\mathrm i t)-\varphi(t)|\le2 :: triangle inequality for two numbers in the unit disk
+We will let a positive damping parameter $b$ decrease to zero. With damping, the test of the positive tail has a simple Fourier transform. Use the convention @linefour in cycles per unit length, with $t$ the corresponding angular frequency.
+=heavytransform [DEFINED] h_b(x)=x_+ e^{-b x_+},\qquad 0<b<1/2 :: continuous at zero
+> [DEFINED] t=2\pi\xi,\qquad w=b+\mathrm i t :: positive real part
+> (\mathscr F h_b)(\xi)=\int_0^\infty xe^{-wx}\,dx :: @linefour, zero on the negative half-line
+> =[-xe^{-wx}/w]_0^\infty+w^{-1}\int_0^\infty e^{-wx}\,dx :: integrate by parts
+> =w^{-1}[-e^{-wx}/w]_0^\infty :: the boundary term vanishes by exponential decay
+> =w^{-2} :: evaluate at zero
+The test is integrable by the same computation at frequency zero. Its transform is also integrable. This lets us invert at every reading, even at an atom of the distribution.
+=heavykernel \int_{\mathbb R}\frac{dt}{r^2+t^2}=\left[\frac1r\arctan(t/r)\right]_{-\infty}^{\infty} :: $r>0$, elementary primitive
+> =\pi/r :: the limiting angles differ by $\pi$
+> \int_{\mathbb R}|(\mathscr F h_b)(\xi)|\,d\xi=\frac1{2\pi}\int_{\mathbb R}\frac{dt}{b^2+t^2} :: @heavytransform and $dt=2\pi\,d\xi$
+> =1/(2b) :: take $r=b$
+Here the positive moment is still damped. The point of writing it as an integral is that the strip function can replace the characteristic function apart from the error in @heavynearbound.
+=heavytest h_b(W)=\int_{\mathbb R}e^{2\pi\mathrm i W\xi}(\mathscr F h_b)(\xi)\,d\xi :: @lineinverse with @heavykernel and continuity
+> =\frac1{2\pi}\int_{\mathbb R}\frac{e^{\mathrm i tW}}{(b+\mathrm i t)^2}\,dt :: @heavytransform, angular frequency
+> \mathbb E[W_+e^{-bW_+}]=\frac1{2\pi}\int_{\mathbb R}\frac{\varphi(t)}{(b+\mathrm i t)^2}\,dt :: Fubini with @heavykernel
+The absolute integral in @heavykernel grows without bound as the damping disappears. For the part containing $F$ we can move the vertical line a fixed distance into the strip. This moves us away from the pole at $-b$. We leave the error on the original line.
+Write $d=\alpha/2$ and choose $0<\epsilon<d$. Let $C_F$ bound $|F|$ on the closed strip as justified before @heavyupperstrip. Integrate around the rectangle with vertical sides at $\epsilon,d$ and heights $\pm R$. The horizontal sides give no contribution in the limit.
+=heavyrectangle [DEFINED] J_b(z)=F(z)/(b+z)^2 :: holomorphic in the open strip
+> |J_b(x\pm\mathrm i R)|\le C_F/[(b+x)^2+R^2] :: absolute value of the squared denominator
+> \le C_F/R^2 :: $R>0$
+> \left|\int_{-R}^R[J_b(\epsilon+\mathrm i t)-J_b(d+\mathrm i t)]\,dt\right|\le2(d-\epsilon)C_F/R^2 :: Cauchy's theorem and two horizontal lengths
+> \int_{\mathbb R}J_b(\epsilon+\mathrm i t)\,dt=\int_{\mathbb R}J_b(d+\mathrm i t)\,dt :: let $R$ increase, absolute convergence by @heavykernel
+At fixed $b$ the left line may now approach the edge. Only after this limit do we estimate the right line independently of $b$.
+=heavyinside |J_b(\epsilon+\mathrm i t)|\le C_F/(b^2+t^2) :: $b+\epsilon\ge b$
+> \int_{\mathbb R}J_b(\mathrm i t)\,dt=\int_{\mathbb R}J_b(d+\mathrm i t)\,dt :: @heavyrectangle, continuity and dominated convergence
+> \left|\int_{\mathbb R}J_b(\mathrm i t)\,dt\right|\le C_F\pi/(b+d) :: @heavykernel on the right line
+> \le C_F\pi/d :: fixed interior distance
+### A first estimate gives a fractional moment
+Far from the origin the error in the replacement is integrable even without damping. Near zero the linear estimate costs a logarithm. In the next two estimates $C$ can change from line to line. It can depend on the preparation but is independent of $b$.
+=heavyfirstpass \int_{|t|>1}\frac{|\varphi(t)-F(\mathrm i t)|}{b^2+t^2}\,dt\le4\int_1^\infty t^{-2}\,dt :: @heavynearbound on both tails
+> =4 :: integrate
+> \int_{-1}^1\frac{|\varphi(t)-F(\mathrm i t)|}{b^2+t^2}\,dt\le2L_+\int_0^1\frac{t\,dt}{b^2+t^2} :: small-time estimate of @heavynearbound
+> =L_+\log[(1+b^2)/b^2] :: substitute $b^2+t^2$
+> 2\pi\mathbb E[W_+e^{-b W_+}]\le C_F\pi/d+4+L_+\log[(1+b^2)/b^2] :: @heavytest and @heavyinside
+> \mathbb E[W_+e^{-b W_+}]\le C(1+|\log b|) :: $1+b^2<2$
+At a cutoff $R$ choose damping weak enough to keep at least a fixed fraction of every reading up to $R$. On successive intervals with endpoints powers of two, passing to the square root then supplies a geometric gain.
+=heavyfraction e^{-W_+/R}\ge e^{-1}\quad(W_+\le R) :: monotonicity
+> \mathbb E[W_+\mathbf1_{W_+\le R}]\le e C(1+\log R) :: @heavyfirstpass with $b=1/R$, $R>2$
+> \sqrt{W_+}\le 2^{-j/2} W_+\quad(W_+>2^j) :: divide by the lower bound on the square root
+> \mathbb E[\sqrt{W_+}\mathbf1_{2^j<W_+\le2^{j+1}}]\le 2^{-j/2}e C[1+(j+1)\log2] :: take $R=2^{j+1}$ for $j\ge1$
+> \mathbb E\sqrt{W_+}<\infty :: summable geometric tail and bounded readings below two
+> \mathbb E\sqrt{W_-}\le\sqrt{\mathbb E W_-}\le1 :: Cauchy–Schwarz and @heavyoneend
+> \mathbb E\sqrt{|W|}<\infty :: add the disjoint parts
+### Recovering the whole moment
+The logarithm in @heavyfirstpass came from estimating the modulus before adding the terms at opposite times. We will add their linear terms first. The fractional moment controls the change of the first vector when the second vector is already an increment.
+=heavysecondpass |e^{\mathrm i x}-1|^2\le\min(x^2,4) :: arc length and diameter
+> \le4|x|^{1/2} :: use $x^2$ through absolute value one and four above
+> \|(A_0^{\mathrm i t}-1)M\|^2\le4|t|^{1/2}\mathbb E\sqrt{|W|} :: spectral law in @heavyoneend
+> |\langle(A_0^{\mathrm i t}-1)M,V_t\rangle|\le2|t|^{1/4}(\mathbb E\sqrt{|W|})^{1/2}\|V_t\| :: Cauchy–Schwarz
+> \le C|t|^{5/4} :: @heavyfraction and @heavynearbound
+The scalar term left over has two derivatives in expectation because the stress reading has a finite second moment. No second moment of $W$ is needed.
+=heavylinear |e^{-\mathrm i x}-1+\mathrm i x|\le x^2/2 :: Taylor's integral remainder, second derivative of modulus one
+> |\langle M,V_t\rangle+\mathrm i t\langle D_+\rangle|\le t^2 L_+^2/2 :: integrate with $x=tD_+$
+> F(\mathrm i t)-\varphi(t)=\langle M,V_t\rangle+\langle(A_0^{\mathrm i t}-1)M,V_t\rangle :: split the first slot of @heavyoneend
+> =-\mathrm i t\langle D_+\rangle+O(|t|^{5/4}) :: @heavysecondpass and $|t|\le1$
+Pair the two signed linear terms over the positive half of the small interval. After we put them over a common denominator, the two squared terms in the numerator have the same real part. Subtraction leaves only the mixed term.
+=heavypaired \frac{-\mathrm i t}{(b+\mathrm i t)^2}+\frac{\mathrm i t}{(b-\mathrm i t)^2}=\frac{\mathrm i t[(b+\mathrm i t)^2-(b-\mathrm i t)^2]}{(b^2+t^2)^2} :: common denominator
+> =\frac{\mathrm i t(4\mathrm i bt)}{(b^2+t^2)^2} :: difference of squares
+> =\frac{-4bt^2}{(b^2+t^2)^2} :: square the imaginary unit
+> \int_0^1\frac{bt^2}{(b^2+t^2)^2}\,dt=\int_0^{1/b}\frac{x^2}{(1+x^2)^2}\,dx :: $t=bx$
+> \le\int_0^\infty\frac{dx}{1+x^2} :: $x^2\le1+x^2$
+> =\pi/2 :: half of @heavykernel at unit scale
+The error after the linear term can be integrated in absolute value. Its extra quarter power is enough to remove the logarithm. We can finally let the damping disappear.
+=heavyfinite \frac{|t|^{5/4}}{b^2+t^2}\le |t|^{-3/4}\quad(t\ne0) :: discard the positive square
+> \int_{-1}^1|t|^{-3/4}\,dt=2[4t^{1/4}]_0^1 :: even integrand and power rule
+> =8 :: evaluate the endpoints
+> \left|\int_{-1}^1\frac{F(\mathrm i t)-\varphi(t)}{(b+\mathrm i t)^2}\,dt\right|\le 2\pi\langle D_+\rangle+8C :: @heavylinear and @heavypaired
+> 2\pi\mathbb E[W_+e^{-bW_+}]\le C_F\pi/d+4+2\pi\langle D_+\rangle+8C :: @heavytest, @heavyinside and the far tails of @heavyfirstpass
+> \mathbb E W_+<\infty :: monotone convergence as $b$ decreases to zero
+> I=\mathbb E W_+-\mathbb E W_-<\infty :: @heavyhalf and @heavyoneend
+### The upper estimate
+The intermediate constants proved finiteness for a single preparation. They need not be small. The strip slope now gives a bound in which none of them occurs.
+=heavyderivative \lim_{t\to0}\frac{\varphi(t)-1}{\mathrm i t}=\mathbb E W :: @smallinc with absolute integrability by @heavyfinite
+> =I :: @heavyfinite
+> \lim_{t\to0}\frac{F(\mathrm i t)-\varphi(t)}{\mathrm i t}=-\langle D_+\rangle :: @heavylinear, since the remaining quarter power tends to zero
+The sum is real. The near bound is one, the far bound is $K_0$ and the value at zero is one by @heavyupperstrip. Thus the boundary derivative meets the hypotheses of the slope estimate of Chapter 14.
+=heavyupper \lim_{t\to0}\frac{F(\mathrm i t)-1}{\mathrm i t}=I-\langle D_+\rangle :: add the two limits in @heavyderivative
+> I-\langle D_+\rangle\le4\log K_0 :: @slopeedge, width one quarter
+> I\le\langle D_+\rangle+4\log(T_A^{1/4}+T_B^{1/4}) :: @heavyedge
+> \le\langle D_+\rangle+4\log[2\max(T_A,T_B)^{1/4}] :: each term is at most the larger root
+> =\langle D_+\rangle+\log\max(T_A,T_B)+4\log2 :: logarithm of a product
+The upper estimate retains the sizes of both projected contractions. A common polynomial bound now converts it into a uniform approximation. Write $C,d$ for the constants of A2607 and $C_1$ for the error bound in the normal estimate at the allowed parameters.
+=heavypolynomial \log\max(T_A,T_B)\le\log C+d\log(2+c) :: A2607, at least one contraction positive
+> I-H(m,s)\le C_1+\log C+d\log(2+c)+4\log2 :: @heavyupper with @heavyhinge or §26.4
+> I-H(m,s)\ge-C_1-\log2 :: @heavylower and the opposite side of the same approximation
+> I=H(m,s)+O(\log(2+c)) :: combine both bounds
+The logarithmic estimate is uniform only over ranges with a common polynomial bound in A2607. Return to the current copies at a semicircle. We have no proof here of finite contractions for each such preparation. If both are finite, their growth can be bounded from below without approximating the stress law by a normal variable.
+=heavypositive \langle D_+\rangle\le\tfrac12\sqrt{0^2+s_n^2} :: first bound of @outsideerror at zero mean, before division by the mean
+> =s_n/2 :: nonnegative width
+> =\sqrt n\,s_1/2 :: @heavypower
+The local measurement gives a linear lower bound for the information. The mean positive reading grows at most as the square root of the number of copies. This forces a lower bound on the larger contraction.
+=heavyrequired nb\le I_n :: local measurement @heavybinary
+> \le\langle D_+\rangle+\log\max(T_A,T_B)+4\log2 :: @heavyupper, both contractions finite
+> \le\sqrt n\,s_1/2+\log\max(T_A,T_B)+4\log2 :: @heavypositive
+> \log\max(T_A,T_B)\ge nb-\sqrt n\,s_1/2-4\log2 :: isolate the logarithm
+The first laboratory can therefore distinguish preparations that give the same mean stress. The two-arc fluctuations give a lower estimate on its information. Turning that estimate into an approximation requires control of the projected densities beyond the stress law.
+## exercises | Exercises
+### 1. A sine comparison off the semicircle
+At $u=-1/4$ and $L=\pi/2$, calculate the mean per charge. Compare the result after interchanging the arcs.
+### 2. The first Fourier peak
+For the semicircle at $k=1$ express the fraction of the variance in the first peak in terms of $J$ and $s^2/c$. Give a numerical estimate from the printed data.
+### 3. Equal reference probabilities
+Use one certain matched outcome and both reference probabilities one. Compute the projected contractions and compare the exact upper and lower estimates.
+### 4. A perturbation on one ray
+At $p=q=1/4$ vary only $p$ by a constant $1/4$ per unit parameter. Calculate the one-arc slope at $l=\pi$ and the difference of slopes on two semicircles.
+## solutions | Worked solutions
+<details><summary>1. A sine comparison off the semicircle</summary>
+First fix both lifts, since the chord of the longer lift enters the denominator.
+=heavyexsin a=\sqrt{1/4}=1/2 :: positive parameter of @heavysine
+> B_*=2\pi-\pi/2=3\pi/2 :: complementary lift
+> aL/2=\pi/8 :: first argument
+> aB_*/2=3\pi/8 :: second argument
+> m/c=\frac13\log\frac{\sin(\pi/8)}{\sin(3\pi/8)} :: @heavymean and @heavysine
+> =\frac13\log\tan(\pi/8) :: complementary angles
+> \tan(\pi/8)=\sin(\pi/4)/[1+\cos(\pi/4)] :: half-angle formula
+> =1/(1+\sqrt2) :: divide by the common sine and cosine value
+> m/c=-\frac13\log(1+\sqrt2) :: logarithm of a reciprocal
+> \simeq-0.293791\ \text{nat} :: natural logarithm
+> m_{\rm exchanged}/c=\tfrac13\log(1+\sqrt2) :: invert the chord ratio
+The sign reverses when the laboratories exchange arcs.
+</details>
+<details><summary>2. The first Fourier peak</summary>
+The first term of the series uses the full jump, with the same prefactor as later modes.
+=heavyexpeak \sin^2(L/2)=\sin^2(\pi/2)=1 :: semicircle
+> n(n^2+u)=1(1+1)=2 :: first mode with $u=k^2=1$
+> s_1^2/c=2J^2/(3\cdot2) :: first term of @heavyvariance
+> =J^2/3 :: cancel two
+> s_1^2/s^2=(J^2/3)/(s^2/c) :: divide both variances by the same charge
+> \simeq1.585097/1.736319 :: @heavytailnum with its remainder bound
+> \simeq0.913 :: three decimals
+Here the subscript denotes a Fourier cutoff. About 91 percent of the variance resides at this frequency.
+</details>
+<details><summary>3. Equal reference probabilities</summary>
+The reading $D$ is zero, so @heavysplit assigns all the amplitude to $A$. Each root of the reference is one.
+=heavyexzero C_A=1,\qquad C_B=0 :: solve the two scalar equations
+> T_A=1,\qquad T_B=0 :: squared norms
+> 4\log(T_A^{1/4}+T_B^{1/4})=0 :: logarithm of one
+> \log(1+e^0)-\log2=0 :: @heavylower
+Both estimates give exactly zero nats, the relative entropy of identical states.
+</details>
+<details><summary>4. A perturbation on one ray</summary>
+Only the first ray varies. The perturbation is constant along either lift.
+=heavyexray u=4p=1 :: background at $p=q=1/4$
+> \dot\tau_++\dot\tau_-=c(1/4+0)/6 :: @heavyvariation for $P_1=1/4,Q_1=0$
+> =c/24 :: half the value in @heavyvarcheck
+> \frac c6\dot d_{\rm ren}=\frac c{24} I_1(\pi) :: integrate the profile in @heavyvariation
+> =\frac c{24}[\pi\coth(\pi/2)-2] :: @heavyarea
+> \simeq0.05939c\ \text{nat} :: per unit perturbation
+> \dot{\mathcal G}=\frac c{24}[I_1(\pi)-I_1(\pi)] :: both lifts have length $\pi$
+> =0 :: equal responses
+The individual responses are nonzero even though their difference vanishes.
+</details>

@@ -1,0 +1,697 @@
+# Algebras and states
+A detector covers ten sites of a chain of spin one-half particles. Its neighbor covers the rest. In Chapter 1 the first experimenter could dispense with the neighbor’s record by tracing over those other spins. Suppose the length covered by the detector stays fixed while the lattice spacing is halved repeatedly. Each halving doubles the number of spins under the detector, so after $k$ halvings the matrix left by the trace has $2^{10\cdot 2^k}$ rows. Two halvings already give forty spins and $2^{40}=1\,099\,511\,627\,776$ rows. The probability of a specified event might have a limit even when the matrices used to compute it act on different spaces.
+A projection has mean equal to the probability of the event it represents by @mean. An experimenter given the means of all bounded observables in the region therefore has all these probabilities. The difficulty is specifying the operations in the region without assuming in advance that the whole system splits into two sets of spins. On the chain the operations available to the first detector can be identified by testing which operators commute with everything available to its neighbor. In a field theory the geometry tells us which operations have to commute. It takes a separate hypothesis to infer from commutation alone that an operation is available in a particular region.
+Even with the operations specified, a limiting preparation must assign consistent means when the experimenter approximates an observable on more and more inputs. Small errors on a fixed list of states do not bound what an operator does to other states. In §10.1 we first obtain approximations with a common bound on the response to every unit input. We then construct the space of vectors from the means themselves and determine how normal preparations, defined below by their behavior under increasing limits, respond to bounded approximations.
+## 10.1 | From observables to a net
+### What the neighbor can measure
+A spin measurement in one fixed basis only tests the populations of the two levels. A measurement in a rotated basis can also test the coherence between them, as in @coherententry. The question of which operators commute with all the neighbor’s measurements therefore requires specifying the full set of measurements. Use the tensor product of A01, with a basis in each part as in Chapter 1.
+!INPUT|A1001|
+Let $\mathcal B(\mathcal H)$ denote all bounded linear operators on the Hilbert space $\mathcal H$. The bound means that the ratio of output length to input length has a finite upper bound on nonzero inputs. In finite dimension every matrix satisfies it. A matrix need not itself be Hermitian to be determined by measurements. Write $\mathrm i$ for the imaginary unit and $a^*$ for the adjoint of $a$. The sum and difference of $a$ and $a^*$ separate the two observables needed to recover $a$.
+=taobservables [DEFINED] X=(a+a^*)/2 :: Hermitian part
+> X^*=(a^*+a)/2 :: take the adjoint
+> =X :: commute addition
+> [DEFINED] Y=(a-a^*)/(2\mathrm i) :: second part
+> Y^*=(a^*-a)/(-2\mathrm i) :: conjugate the scalar
+> =Y :: cancel both minus signs
+> X+\mathrm iY=(a+a^*)/2+(a-a^*)/2 :: insert both parts
+> =a :: cancel the adjoints
+Thus even commutation with a non-Hermitian matrix can be tested by requiring commutation with both of its Hermitian parts. If $a$ acts only on the first part of a chain and $b$ only on the second, the two orders of action on a product input give
+=tadirect (a\otimes\mathbf1)(\mathbf1\otimes b)(u\otimes v)=(a\otimes\mathbf1)(u\otimes bv) :: right action, A01
+> =au\otimes bv :: left action
+> (\mathbf1\otimes b)(a\otimes\mathbf1)(u\otimes v)=(\mathbf1\otimes b)(au\otimes v) :: left action first
+> =au\otimes bv :: right action
+Product vectors span the finite chain space, so the order makes no difference on any input. Conversely, a candidate operation on the entire chain can be tested against the whole second matrix algebra. For a collection $\mathcal S$ of operators its commutant $\mathcal S'$ is the set of bounded operators commuting with every member.
+!Result|Commutant of a full matrix algebra|Under A1001 on $\mathcal H_1\otimes\mathcal H_2$, the commutant of $\mathbf1\otimes\mathcal B(\mathcal H_2)$ is $\mathcal B(\mathcal H_1)\otimes\mathbf1$. This identifies operations on the first detector from the monitor on the second.
+Take two spins, one per detector. Label the second spin by $1,2$ and order the four joint basis vectors by the second label first. Each candidate $T$ is a two by two array of blocks of size two. Testing whether the second spin has label one uses a diagonal projection $P$ on that label, while switching label two into label one uses the matrix $E$ with a single identity block. In this paragraph $I$ is the two by two identity.
+=tatwoblocks [DEFINED] T=\begin{pmatrix}A&B\\C&D\end{pmatrix} :: neighbor labels index the blocks
+> [DEFINED] P=\begin{pmatrix}I&0\\0&0\end{pmatrix} :: projection on neighbor label one
+> TP=\begin{pmatrix}A&0\\C&0\end{pmatrix} :: select the first column
+> PT=\begin{pmatrix}A&B\\0&0\end{pmatrix} :: select the first row
+> B=0 :: compare upper right for commutation
+> C=0 :: compare lower left
+> [DEFINED] E=\begin{pmatrix}0&I\\0&0\end{pmatrix} :: switch the neighbor label
+> TE=\begin{pmatrix}0&A\\0&0\end{pmatrix} :: transfer the first column
+> ET=\begin{pmatrix}0&D\\0&0\end{pmatrix} :: transfer the second row
+> A=D :: compare upper right
+The diagonal test removes the off-diagonal blocks and the second test forces the remaining blocks to agree. Exercise 1 shows what survives if the neighbor lacks that second test. For a probability check let the input be $\psi=(\sqrt3\ket{0,1}+\ket{1,2})/2$, where $0,1$ now label the first spin. Its squared norm is $3/4+1/4=1$. Test whether the first spin has label zero. Acting directly gives one probability, and ignoring the second record by a partial trace gives a separate calculation of that probability.
+=tamarginal [DEFINED] p=\ket0\bra0 :: first-spin projection
+> (p\otimes I)\psi=\sqrt3\ket{0,1}/2 :: remove the component with first label one
+> \Pr(0)=3/4 :: squared length by A02
+> \varrho_1=\tfrac34\ket0\bra0+\tfrac14\ket1\bra1 :: @partial, distinct second labels remove cross terms
+> \varrho_1p=\tfrac34\ket0\bra0 :: orthogonality
+> \Tr(\varrho_1p)=3/4 :: @outer
+The first detector reports zero with probability three quarters in both calculations. The partial trace uses the specified tensor product. The argument by commutation instead uses access to all the matrices on the neighboring factor.
+In arbitrary finite dimensions the matrix units $e_{jk}=\ket j\bra k$ on the second factor carry its $k$th basis vector to its $j$th and annihilate all the others. Write $\delta_{kl}$ for one if the indices agree and zero otherwise. Multiplication of two units leaves just one test for a matching middle label.
+=taunit e_{jk}e_{lm}=\ket j\bra k\ket l\bra m :: definitions
+> =\langle k|l\rangle\ket j\bra m :: evaluate the middle pair
+> =\delta_{kl}e_{jm} :: orthonormal basis
+Choose the block $T_{jk}$ by inserting the second input $\ket k$ and selecting the second output $\ket j$. These blocks determine the whole matrix since their actions on the first input give every coefficient of the output in the second basis. Multiplication by a matrix unit on either side then selects one column or one row.
+=localblocks T=\sum_{j,k}T_{jk}\otimes e_{jk} :: expand in the neighbor basis
+> T(\mathbf1\otimes e_{lm})=\sum_{j,k}T_{jk}\otimes(e_{jk}e_{lm}) :: multiply on the right
+> =\sum_{j,k}\delta_{kl}T_{jk}\otimes e_{jm} :: @taunit
+> =\sum_j T_{jl}\otimes e_{jm} :: sum over k
+> (\mathbf1\otimes e_{lm})T=\sum_{j,k}T_{jk}\otimes(e_{lm}e_{jk}) :: multiply on the left
+> =\sum_{j,k}\delta_{mj}T_{jk}\otimes e_{lk} :: @taunit
+> =\sum_k T_{mk}\otimes e_{lk} :: sum over j
+For $j\ne l$ the coefficient of $e_{jm}$ in the column is $T_{jl}$ but the row has no such term. Commutation thus eliminates every off-diagonal block. At $e_{lm}$ equality gives $T_{ll}=T_{mm}$ for every pair of labels. The common block acting on the first factor and the identity on the second give precisely $T$. For a neighbor with only one basis state this places no restriction on the sole block.
+### Strong and weak limits
+A detector may do nothing, apply operations successively, or combine their results linearly. Taking adjoints supplies the two Hermitian parts in @taobservables and gives a positive test $a^*a$, whose mean on a unit vector $u$ is $\langle au,au\rangle$. We now allow the Hilbert space of A907–A908 to have infinite dimension.
+!INPUT|A1002|
+!Definition|Commutation|The bicommutant is $\mathcal S''=(\mathcal S')'$. It comprises the bounded operators commuting with everything in the commutant. For a star algebra the commutant is itself a unital star algebra.
+The identity commutes with every operator. Commutation passes through linear combinations by distribution, and through products because either factor can be moved past the tested operator in turn. For an adjoint the tested operator must itself be available with its adjoint. If $T\in\mathcal B'$ and $a\in\mathcal B$, then
+=taadjcomm Ta^*=a^*T :: A1002 and commutation
+> (Ta^*)^*=(a^*T)^* :: take adjoints
+> aT^*=T^*a :: reverse products
+The adjoint therefore belongs to the commutant. The rule that allows one to pass from commutation tests to approximations depends on which errors are small. The operator norm bounds errors uniformly over all unit inputs. The strong operator topology instead asks for small errors in the lengths of the output differences on any given finite list of inputs. The weak operator topology asks for small errors on any given finite list of matrix elements $\langle u,Tv\rangle$.
+On the counter of A901 let $P_N$ retain only the first $N$ coordinates and let $S_n$ shift every basis vector $e_k$ to $e_{k+n}$. Each truncation discards some unit vector entirely, but a fixed preparation has little squared length left in its distant tail. For the shift the output retains its whole length but can escape any fixed test vector. The truncation calculation recalls @nbcut and the paragraph before @nbcuttail.
+=tacounter \|(\mathbf1-P_N)x\|^2=\sum_{k>N}|x_k|^2 :: omitted coordinates
+> \longrightarrow0 :: tail of a convergent series
+> \|(\mathbf1-P_N)e_{N+1}\|=1 :: first omitted unit vector
+> \|\mathbf1-P_N\|=1 :: the omitted sum never exceeds the full sum
+> \|S_n x\|^2=\sum_{k\ge1}|x_k|^2 :: relocated coordinates
+> =\|x\|^2 :: counter norm
+> \langle y,S_n x\rangle=\langle(\mathbf1-P_n)y,S_n x\rangle :: first n output entries vanish
+> |\langle y,S_n x\rangle|\le\|(\mathbf1-P_n)y\|\,\|S_nx\| :: @hilbertcs
+> =\|(\mathbf1-P_n)y\|\,\|x\| :: shift preserves length
+> \longrightarrow0 :: fixed y has vanishing tail
+The truncations approach the identity strongly with operator norm error one, and the shifts approach zero weakly while retaining the full norm on any nonzero input. For instance after a shift by two, a counter in $e_1$ gives zero against $e_1$ but one against $e_3$.
+The closure of a set for either the strong or the weak operator topology consists of the operators approximable to any positive tolerance on each specified finite list. No countable list of inputs has been assumed dense. Instead use a directed set of requirements, meaning a nonempty set with a reflexive transitive order in which any two requirements have a common upper bound. Order the requirements by inclusion of the test lists and decreasing tolerance. The union of the lists with the smaller tolerance gives a common upper bound. A family indexed by a directed set is called a net. It converges when each required accuracy holds at and beyond some index. Choosing one approximant for each requirement gives such a net converging to the operator under test. A net of local algebras later in the chapter has a different index, the spacetime region.
+### Closure under measurements
+If $T_i$ in the commutant of a set converges weakly to $T$, then for every member $a$ of the set the products on either side of $a$ can be tested by changing a fixed vector. No product of two independently varying limits is required.
+=tacommclosed \langle u,Tav\rangle=\lim_i\langle u,T_iav\rangle :: weak test on av
+> =\lim_i\langle u,aT_iv\rangle :: commutation
+> =\lim_i\langle a^*u,T_iv\rangle :: move the fixed operator
+> =\langle a^*u,Tv\rangle :: weak test against the fixed adjoint image
+> =\langle u,aTv\rangle :: adjoint identity
+Equality against every $u$ gives $Tav=aTv$ for each $v$, since we can take $u$ equal to the difference. Every commutant is thus weakly closed. Strong convergence implies weak convergence by $|\langle u,(T_i-T)v\rangle|\le\|u\|\|(T_i-T)v\|$ from @hilbertcs. It follows that every weakly closed set is strongly closed too. A weakly closed unital star algebra is called a von Neumann algebra. [^1]
+!Result|Bicommutant theorem|For a unital star algebra $\mathcal B$ of bounded operators under A1002 the weak and strong operator closures both equal $\mathcal B''$. Thus the von Neumann algebra generated by a collection of observables and their adjoints is the bicommutant of their unital star algebra. Write $\mathcal M\vee\mathcal N$ for the von Neumann algebra generated by two algebras.
+For example, the diagonal matrices of a single spin contain the first coordinate projection. Commuting with that projection forces both off-diagonal entries to vanish by @tatwoblocks with scalar blocks. All diagonal matrices commute with one another, so taking the commutant once or twice returns the diagonal matrices. On a spin the weak tests on the four matrix entries already exclude an off-diagonal matrix from their closure.
+Every member of $\mathcal B$ commutes with every member of $\mathcal B'$. Since the bicommutant is weakly closed, it contains both closures. The missing inclusion asks for one operator from $\mathcal B$ that approximates a given $T\in\mathcal B''$ on all of $v_1,\ldots,v_m$ at once. Give the space of $m$ copies of $\mathcal H$ the sum of their inner products. It is complete since each coordinate of a Cauchy list is Cauchy, and convergence of finitely many coordinates gives convergence of the sum of squared errors. Write $v=(v_1,\ldots,v_m)$ and let $b^{(m)}$ act by $b$ on each coordinate. The vectors reachable by this diagonal action form a linear space because $\mathcal B$ is linear. The bar below means norm closure.
+=orbitspace [DEFINED] \mathcal K=\overline{\{b^{(m)}v:b\in\mathcal B\}} :: simultaneous outputs on the list
+> a^{(m)}b^{(m)}v=(ab)^{(m)}v :: multiply coordinate by coordinate
+> \in\mathcal K :: A1002 for a and b in the algebra
+> (a^{(m)})^*b^{(m)}v=(a^*b)^{(m)}v :: adjoint on each copy
+> \in\mathcal K :: A1002
+Boundedness extends these two invariances to the closure. For $z$ perpendicular to $\mathcal K$ and $y\in\mathcal K$, the equality $\langle y,a^{(m)}z\rangle=\langle(a^{(m)})^*y,z\rangle$ places $a^{(m)}z$ in the perpendicular space as well, since the vector in the first slot lies in $\mathcal K$. The orthogonal projection $P$ onto $\mathcal K$ from @nineprojection applies because the closure is a closed linear subspace as in A909. This projection therefore selects the same part before or after applying the operator. In block form the diagonal action has just one nonzero candidate in each row and column.
+=taorbitblocks Pa^{(m)}=a^{(m)}P :: both subspaces are invariant
+> (Pa^{(m)})_{jk}=P_{jk}a :: only column k contributes
+> (a^{(m)}P)_{jk}=aP_{jk} :: only row j contributes
+> P_{jk}a=aP_{jk} :: compare the two entries
+> P_{jk}\in\mathcal B' :: a is arbitrary
+> TP_{jk}=P_{jk}T :: T belongs to the bicommutant
+> T^{(m)}P=PT^{(m)} :: assemble all entries
+Thus $T$ applied to every input at once also commutes with this projection on tuples. The tuple of inputs itself belongs to the range because doing nothing is available. Applying the commutation relation to it tests whether the target tuple can be reached to arbitrary accuracy.
+=taorbittarget Pv=v :: identity in A1002
+> PT^{(m)}v=T^{(m)}Pv :: @taorbitblocks
+> =T^{(m)}v :: preceding projection identity
+> T^{(m)}v\in\mathcal K :: fixed by the projection
+> \|(b^{(m)}-T^{(m)})v\|<\epsilon :: choose b by @orbitspace for any positive tolerance
+> \sum_{j=1}^m\|(b-T)v_j\|^2<\epsilon^2 :: square the tuple norm
+The total squared error can be made smaller than the squared tolerance, so each error lies below the tolerance. This puts the entire bicommutant in the strong closure and proves equality with both closures. In particular the bicommutant is the smallest von Neumann algebra containing $\mathcal B$, since every such algebra contains its weak closure.
+### Changing the scale of a measurement
+A detector may announce only whether a response exceeds a threshold. If the original observable belongs to a von Neumann algebra, its threshold projections must belong there for this announcement to count as an operation of that algebra. For a Hermitian matrix with two distinct readings, an affine function can be chosen to take value zero at one reading and one at the other. A continuous range of readings requires an approximation to a step. We first establish which continuous functions are available even before weak closure.
+Take a bounded self-adjoint $b\in\mathcal B$ and write $\mathcal C$ for the operator norm closure of $\mathcal B$. It is still a unital star algebra because sums and adjoints are continuous in norm, and for products the estimate at @nbproduct holds uniformly on unit vectors when the factors converge in norm. Write $K=\|b\|$ and use $\mathbf1$ whenever a scalar is added to an operator. The circle approximation of Chapter 9B uses the resolvent at an imaginary shift. A sum of powers in the original algebra gives that resolvent in the norm closure.
+=taseries [DEFINED] D=\mathbf1-\frac{\mathbf1+b^2}{1+K^2} :: scale the positive denominator
+> D=\frac{K^2\mathbf1-b^2}{1+K^2} :: subtract
+> \|D\|\le\frac{K^2}{1+K^2} :: @funcdom, the spectrum lies between minus K and K
+> <1 :: denominator exceeds numerator
+> (\mathbf1-D)\sum_{j=0}^n D^j=\mathbf1-D^{n+1} :: cancel the common powers
+> \|D^{n+1}\|\le\|D\|^{n+1} :: bound each factor
+> \longrightarrow0 :: geometric decay
+The finite sums converge in norm because the norm of a tail is bounded by the tail of the scalar geometric series. More explicitly, the sums applied to each vector converge by A908, the limit is linear by passage to the limit, and the uniform tail bound on unit vectors gives convergence in operator norm. Their limit is a two-sided inverse of $\mathbf1-D$ since all these powers commute with $D$. Undoing the scaling recovers the inverse needed to form the shifted resolvent.
+=taresolvent (\mathbf1+b^2)^{-1}=\frac1{1+K^2}\sum_{j=0}^\infty D^j :: @taseries
+> (b+\mathrm i)(b-\mathrm i)=\mathbf1+b^2 :: cancel mixed terms
+> (b+\mathrm i)^{-1}=(b-\mathrm i)(\mathbf1+b^2)^{-1} :: multiply by the inverse
+> \in\mathcal C :: norm closure and products
+The opposite shift also belongs to $\mathcal C$ by taking the adjoint. Thus both the circle transform and its inverse in @nbadjcay belong to $\mathcal C$. A continuous function on $[-K,K]$ can be extended to vanish outside $[-K-1,K+1]$ by joining each end value linearly to zero. On the circle the extension is continuous at the missing point because it is zero nearby, as after @nbcontcircle. The trigonometric polynomials of @nbuniform approximate it uniformly. Each polynomial in the transform and its inverse belongs to $\mathcal C$. By @funcdom the uniform scalar error bounds the operator norm error, so the continuous function of $b$ belongs to $\mathcal C$.
+For a von Neumann algebra $\mathcal M$ this gives every continuous function of each bounded self-adjoint member inside $\mathcal M$, since norm convergence implies strong convergence. For example, taking a nonnegative square root on the nonnegative spectrum of a positive operator gives its positive square root in the algebra. For an open set of readings $E$ with nonempty complement take $d(t,E^c)$ to be the infimum of distances from $t$ to points of that complement. The distance changes by at most the change of $t$ by the triangle inequality, and it is positive precisely inside the open set. The functions below give continuous versions of the desired yes or no test. Use A904 for the measure, A905 for integrands and A924 for the spectral functions. Write $\mu_x$ for the spectral measure of $b$ in $x$ and $P_E$ for the spectral projection of $E$.
+=tathreshold [DEFINED] h_n(t)=\min(1,n d(t,E^c)) :: response bounded by one
+> h_n(t)\longrightarrow\mathbf1_E(t) :: eventually one inside and always zero outside
+> \|(h_n(b)-P_E)x\|^2=\int|h_n-\mathbf1_E|^2\,d\mu_x :: @funcdom
+> \longrightarrow0 :: @ninedom, integrand bounded by one on a finite measure
+The projections of open sets thus belong to $\mathcal M$ by strong closure, with the whole line represented by the identity. Complementing a set subtracts its projection from the identity. For a countable disjoint union the finite sums of projections converge strongly to its projection by the same integral bound applied to the increasing union of the first finitely many sets. The sets giving projections in $\mathcal M$ therefore form a Dynkin system containing the open sets, which are closed under finite intersections. The argument at @ninedynkin includes every Borel set. Rounding the two components of a bounded complex Borel function on finer square grids approximates it uniformly by finite sums of coefficients times indicators. The corresponding operator norm limits belong to $\mathcal M$ as well.
+### A uniform bound during the approximation
+For a detector whose gain is at most one, an approximation giving a large response on untested unit inputs need not be physically available. An operator of norm at most one is called a contraction. A finished approximation may also be used in the opposite slot of a pairing, requiring control of the adjoint. Strong convergence of both the operators and their adjoints is called strong star convergence. For self-adjoint operators $X,Y$ the order $X\le Y$ means $Y-X$ is positive, so every vector $u$ gives $\langle u,(Y-X)u\rangle\ge0$. Kaplansky encountered the density question while studying rings of operators and published the result separately in 1951 because of its possible independent use.
+!INPUT|A1003|[^2]
+!Result|Kaplansky density|For A1002–A1003 each contraction $T$ in $\mathcal B''$ can be approximated in the strong star topology by contractions in $\mathcal B$. For a self-adjoint or positive contraction the approximating contractions can have that same property. This gives the common bound on inputs outside a finite test list needed when passing to preparations.
+In the counter space take the algebra of matrices supported on a finite initial square, together with scalar multiples of the identity. The finite block size can vary from matrix to matrix. Two members can be treated on the larger of their two squares, so sums, products and adjoints stay in the algebra. For $S_1$ of @tacounter the truncation $S_1P_N$ is a contraction supported on the first $N+1$ coordinates. Its error on $x$ has length $\|(\mathbf1-P_N)x\|$, and its adjoint error on $x$ has length $\|(\mathbf1-P_N)S_1^*x\|$. Both vanish for fixed $x$. At $N=2$ the forward error still has length one on $e_3$ and the adjoint error has length one on $e_4$. This example uses truncations chosen for the shift. The general proof starts without a common cutoff.
+Suppose first that $T=T^*$. By the bicommutant theorem there is a net $b_i$ in $\mathcal B$ converging weakly to $T$. Exchanging the two test vectors and conjugating tests the adjoint as well. Thus we can impose Hermiticity without leaving the weak closure.
+=taweakherm \langle u,b_i^*v\rangle=\overline{\langle v,b_i u\rangle} :: adjoint and conjugate symmetry
+> \longrightarrow\overline{\langle v,Tu\rangle} :: weak convergence
+> =\langle u,Tv\rangle :: self-adjoint target
+> [DEFINED] c_i=(b_i+b_i^*)/2 :: Hermitian member of the algebra
+> \langle u,c_i v\rangle\longrightarrow\langle u,Tv\rangle :: average the two weak limits
+The Hermitian parts form a real linear space, since multiplication by the imaginary unit usually destroys self-adjointness. In the tuple space of @orbitspace take the real inner product $\operatorname{Re}\langle\,\cdot\,,\,\cdot\,\rangle$, which gives the same norm and completeness. Let $\mathcal K_{\rm r}$ be the norm closure of the tuples $c^{(m)}v$ for self-adjoint $c\in\mathcal B$. Put $w=T^{(m)}v$ and let $z$ be the residual from projecting $w$ onto $\mathcal K_{\rm r}$. The midpoint argument at @nearest uses real combinations, and varying along real lines in @ninevary gives exactly the real perpendicularity required here. Write $P_{\rm r}$ for this projection.
+=tarealprojection \operatorname{Re}\langle z,w\rangle=\lim_i\operatorname{Re}\langle z,c_i^{(m)}v\rangle :: @taweakherm summed over the finite tuple
+> =0 :: z perpendicular to the real subspace
+> \|z\|^2=\operatorname{Re}\langle z,w-P_{\rm r}w\rangle :: residual
+> =\operatorname{Re}\langle z,w\rangle :: projected part is perpendicular
+> =0 :: weak limit just computed
+The target tuple belongs to the norm closure of the Hermitian outputs. Choosing approximants on arbitrary finite lists therefore gives a strongly convergent net of self-adjoint $c_i$ with limit $T$. Here the index has been chosen anew for strong tests. The norms of these approximants have yet to be controlled.
+The clipping function $h(t)=\max(-1,\min(t,1))$ sends every reading outside the allowed range to the nearer endpoint. For instance a diagonal matrix with readings $-3,1/2$ becomes a contraction with readings $-1,1/2$. On a target already having norm at most one, clipping makes no change. The step requiring justification is that clipping commutes with this strong limit even without a bound on the unclipped norms.
+The Hermitian approximants and target satisfy A920 and A922 on the whole Hilbert space. This is a common core as required by A925, so @reslimit applies on every input to the two imaginary shifts. The proof there works for a directed family. For either sign it uses the following estimate with $x=(T\pm\mathrm i)^{-1}y$ fixed before choosing the approximant.
+=taclipres \|((c_i\pm\mathrm i)^{-1}-(T\pm\mathrm i)^{-1})y\|\le\|(T-c_i)x\| :: @reslimit with unit imaginary shift
+> \longrightarrow0 :: strong convergence on x
+Consequently the two circle transforms converge strongly, including their adjoints by @nbadjcay. Each has norm at most one. The proof at @nbproduct gives strong convergence of every fixed product by induction. A fixed trigonometric polynomial requires only finitely many such limits, so a common later index suffices. For each continuous function with compact support the uniform approximation at @nbcontcircle chooses the polynomial before taking these limits. This proves the same strong convergence for that function.
+For the bounded continuous function $h$ without compact support use $h_R$ from @nbtailbound, equal to one on $[-R,R]$, linear to zero on the next unit of either tail, and zero beyond. Given a fixed input $y$ and tolerance $\eta>0$, choose $R$ so that $\|(\mathbf1-h_R(T))y\|<\eta$ by @nbtailend. The functions $h_R$ and $hh_R$ have compact support. At this fixed $R$ choose an index beyond which their errors on $y$ are both below $\eta$.
+=taclipbound \|(\mathbf1-h_R(c_i))y\|\le\|(\mathbf1-h_R(T))y\|+\|(h_R(T)-h_R(c_i))y\| :: triangle inequality
+> <2\eta :: choices
+> \|(h(c_i)-h(T))y\|\le\|(\mathbf1-h_R(c_i))y\|+\|((hh_R)(c_i)-(hh_R)(T))y\|+\|(\mathbf1-h_R(T))y\| :: @nbtailend with bound one
+> <2\eta+\eta+\eta :: three bounds
+> =4\eta :: add
+Since this tolerance is arbitrary, clipping gives strong convergence to the target. Each clipped operator belongs to the norm closure $\mathcal C$ by the continuous calculus after @taresolvent. It may lie outside $\mathcal B$. For an error allowance $\epsilon>0$ choose $b\in\mathcal B$ with $\|b-h(c_i)\|<\epsilon$ and take $a=(b+b^*)/2$. Both $b$ and $b^*$ have the same norm distance from the self-adjoint clipped operator, so averaging keeps this distance below $\epsilon$. Dividing by the resulting upper bound on the norm restores a contraction inside the original algebra.
+=taclipscale \|a\|\le\|a-h(c_i)\|+\|h(c_i)\| :: triangle inequality
+> <\epsilon+1 :: approximation and clipping
+> [DEFINED] d=a/(1+\epsilon) :: Hermitian contraction in the algebra
+> \|d-a\|=\frac{\epsilon}{1+\epsilon}\|a\| :: scalar factor
+> \le\epsilon :: norm bound
+> \|d-h(c_i)\|\le\|d-a\|+\|a-h(c_i)\| :: triangle inequality
+> <2\epsilon :: combine
+The extra operator error is less than twice the allowance. On a finite list of unit inputs choose the allowance smaller than a quarter of the desired accuracy and the clipped errors smaller than half that accuracy. Their sum meets every test. Nonzero inputs can first be normalized and the tolerances scaled by their lengths. The approximants and target are Hermitian, so this proves the adjoint tests too.
+For an arbitrary contraction $T$ the forward and adjoint tests can be placed in two different copies of the Hilbert space. For example, a matrix carrying only the second coordinate to the first has an adjoint carrying only the first to the second. Combining it above the diagonal with its adjoint below produces a Hermitian operation on the two copies. The two output lengths add in quadrature. In general $\|T^*\|=\|T\|$ because taking the supremum of $|\langle u,Tv\rangle|$ over $u,v$ in the closed unit ball gives $\|T\|$ by @hilbertcs and the choice of a unit $u$ parallel to $Tv$ when it is nonzero. Exchanging the vectors gives the same supremum for $T^*$.
+=blockclip [DEFINED] \widehat T=\begin{pmatrix}0&T\\T^*&0\end{pmatrix} :: two copies
+> \widehat T^*=\widehat T :: transpose blocks and take adjoints
+> \widehat T^2=\begin{pmatrix}TT^*&0\\0&T^*T\end{pmatrix} :: block multiplication
+> \langle x,TT^*x\rangle=\|T^*x\|^2 :: adjoint identity
+> \le\|x\|^2 :: A1003 for the adjoint
+> \langle y,T^*Ty\rangle=\|Ty\|^2 :: adjoint identity
+> \le\|y\|^2 :: A1003
+> \widehat T^2\le\mathbf1 :: add the two quadratic forms
+The block operation is a Hermitian contraction. It lies in the weak closure of the two by two matrices over $\mathcal B$, since the two nonzero entries belong to $\mathcal B''$ and each tuple pairing is a finite sum of entry tests. This matrix algebra satisfies A1002, so the Hermitian case gives Hermitian contractions $H_i$ over $\mathcal B$ converging strongly to $\widehat T$. Write $b_i$ for the upper right entry, $J_j$ for inclusion into copy $j$ and $Q_j$ for extraction of that coordinate. Inclusions preserve lengths and extractions can only decrease them.
+=taoffdiag b_i=Q_1 H_i J_2 :: upper right entry
+> \|b_i\|\le\|H_i\| :: inclusion and extraction
+> \le1 :: block contraction
+> b_i^*=Q_2 H_i J_1 :: lower left by Hermiticity
+> \|(b_i-T)y\|\le\|(H_i-\widehat T)J_2 y\| :: extract the first output
+> \longrightarrow0 :: strong convergence
+> \|(b_i^*-T^*)x\|\le\|(H_i-\widehat T)J_1 x\| :: extract the second output
+> \longrightarrow0 :: strong convergence
+One choice of contractions now approximates both the target and its adjoint. If $T$ is positive, its square root belongs to the bicommutant by the continuous calculus and has norm at most one. Approximate that root by the preceding procedure. The products $b_i^*b_i$ are positive contractions in the algebra and converge strongly to $T$ by @nbproduct because both factors have the common bound one. The products are their own adjoints, completing the positive case.
+### A region in spacetime
+Consider a detector covering an open interval of one meter on a ring four meters around. A signal travels two meters per second. After a tenth of a second a signal from either endpoint has reached a fifth of a meter into the interval. Only the middle six tenths of a meter are still out of reach of both endpoints. A measurement there can be described using the original interval. The same construction going backward in time identifies the points whose signals at time zero are confined to the interval.
+Let $r$ measure distance along the ring on a real line covering it, let $t$ denote elapsed time and let $v>0$ be the signal speed. Fix a lift $J=(a,b)$ of a proper open arc shorter than the circumference. Work on this one copy of the arc, without identifying separate turns in the following inequalities. The two light rays through the event meet the initial slice at positions $r-vt$ and $r+vt$. Requiring both positions inside the arc cuts out a diamond called the double cone based on $J$.
+=doublecone a<r-vt<b,\quad a<r+vt<b :: both light rays meet the open arc
+> \Longleftrightarrow\quad a+vt<r<b+vt,\quad a-vt<r<b-vt :: shift each interval to test the same coordinate
+> \Longleftrightarrow\quad \max(a+vt,a-vt)<r<\min(b+vt,b-vt) :: intersect
+> \Longleftrightarrow\quad a+v|t|<r<b-v|t| :: for nonnegative time take the first lower and second upper bound, reversing choices for negative time
+> [DEFINED] u=vt+r,\qquad w=vt-r :: orient both ray coordinates toward increasing time
+> a<u<b,\quad -b<w<-a :: reflect the second interval
+At fixed time the first coordinate increases with position while the second decreases. In particular the order $4,1,2,3$ of four spatial marks becomes $3,2,1,4$ when read along the reflected second ray starting at the other end. Chapter 11 uses that reversal. The two ray intervals make a rectangle in these coordinates. The point where the bounds coincide is excluded, since a signal on the boundary would already reach an endpoint.
+The spacelike opposite diamond is based on the open complementary arc. On our four-meter ring lift that arc to $(1,4)$ and the original arc to $(0,1)$. Light travels the same distance in the two directions. Each end of either interval therefore moves inward by the same amount.
+=taconetable [DEFINED] d=v|t| :: distance in meters
+> [DEFINED] W=\max(0,1-2d) :: width in meters left after both ends recede
+> d(0.1)=2(0.1) :: speed and positive time
+> =0.2 :: multiply
+> W(0.1)=1-2(0.2) :: positive remaining width
+> =0.6 :: evaluate in meters
+> \begin{array}{c|c|c|c}|t|\ (\mathrm s)&d\ (\mathrm m)&J\text{ diamond }(\mathrm m)&\text{opposite }(\mathrm m)\\\hline0&0&(0,1)&(1,4)\\0.1&0.2&(0.2,0.8)&(1.2,3.8)\\0.25&0.5&\varnothing&(1.5,3.5)\end{array} :: @doublecone for the two lifts
+A path on the circle joining the two events must cross one of the common endpoints in space. The distance from each event to that crossing is greater than the distance light can travel between the event and time zero. Even their sum of travel allowances is at least the allowance for the difference in their times, by the triangle inequality. Thus no signal can connect those two events. This check includes the path through the point represented by both zero and four.
+### Which measurements belong to the diamond
+For spins we specified the available matrices by the sites on which they act. In a field the corresponding information is the assignment of an algebra to each region, called a net. We use the following assumptions on the cylinder. Kawahigashi and Longo formulate the region assignment and local transformations in §2 of their paper. Their local formulation by itself does not give every assumption on the lifted motions below.
+!INPUT|A1004|[^3]
+Write $\mathcal A(O)$ for the algebra of a diamond $O$ and $\mathcal A(J)$ when its base is the arc $J$. Isotony compares regions one inside the other. The timing argument in @taconetable concerns regions outside one another's reach. A different rule describes the relation between operations there.
+!INPUT|A1005|
+If a test in one laboratory commutes with all tests in the opposite laboratory, locality allows it to belong to the first laboratory but does not require that it do so. Even within one laboratory an operation might commute with every available test. Such operations form the center $\mathcal M\cap\mathcal M'$ of its algebra $\mathcal M$.
+!INPUT|A1006|
+This assumption excludes a nontrivial classical label in the center of a single diamond. The example of two separated laboratories in Chapter 10B will require a separate argument about the center of their joint algebra.
+A motion of a region must also have a meaning for its operations. Use the two orientations in @doublecone and lift the Möbius transformations of Chapter 5 by keeping track of the turns along a continuous path from the identity. With this choice the time coordinate on the cylinder need not be reduced after a full turn of one ray.
+!INPUT|A1007|
+The rotations obey the group and continuity requirements of A927. For the rotations let $L_0$ and $\bar L_0$ be the respective self-adjoint generators of Chapter 6 in the phase convention A926 of @clocklaw. The sign and the lower bounds on the spectra determine which complex times damp the high levels.
+!INPUT|A1008|
+The final input about the vacuum concerns the entire cylinder. A vector is cyclic for an algebra if acting on it with the algebra gives a dense set of vectors. A vector is separating if the only operation in the algebra that kills it is zero.
+!INPUT|A1009|
+The vacuum and energy assumptions of A603 use the same sign. Denote the vacuum by $\Omega$. When a unitary implementing a motion is given up to phase and preserves the vacuum ray, choose the phase fixing the vacuum itself. Composing two such choices still fixes the vacuum. Hence the scalar relating that product to the choice for the composite motion is one. Smooth changes of coordinate and the stress assumptions used later in Chapter 12 require additional inputs beyond these Möbius motions.
+An operation localized in an open diamond may approach its edge. In each light coordinate put the corresponding interval in a finite line chart, with midpoint $m$ and half-length $h>0$. The affine Möbius motion $s\mapsto m+(1-\epsilon)(s-m)$ for $0<\epsilon<1$ sends the closed interval into the open one, since its new half-length is strictly less than $h$. Use both contractions together on $O$ to obtain a smaller diamond $O_\epsilon$ and write $U_\epsilon$ for the implementing unitary. For $a\in\mathcal A(O)$ test the moved operation on a fixed vector $y$. The output difference includes a change of the input vector as well as a change of the final output.
+=tadensecones [DEFINED] a_\epsilon=U_\epsilon aU_\epsilon^* :: move the operation
+> a_\epsilon\in\mathcal A(O_\epsilon) :: covariance A1007
+> (a_\epsilon-a)y=U_\epsilon a(U_\epsilon^*y-y)+(U_\epsilon-\mathbf1)ay :: insert and subtract the output on the original input
+> \|(a_\epsilon-a)y\|\le\|U_\epsilon a(U_\epsilon^*y-y)\|+\|(U_\epsilon-\mathbf1)ay\| :: triangle inequality
+> =\|a(U_\epsilon^*y-y)\|+\|(U_\epsilon-\mathbf1)ay\| :: unitarity
+> \le\|a\|\|U_\epsilon^*y-y\|+\|(U_\epsilon-\mathbf1)ay\| :: boundedness
+> \longrightarrow0 :: strong continuity for the motions and their inverses as the contractions approach the identity
+Every operation in the diamond is therefore a strong limit of operations in strictly interior diamonds. Conversely all the interior algebras are contained in the original one by A1004, and the original algebra is strongly closed. This generation from the interior is called inner continuity. We have not assumed generation by an arbitrary cover.
+For a single arc, equality of the commutant with the algebra of the opposite arc is called single-interval duality. For a pair of arcs the question concerns a larger collection of possible tests. Name four successive open arcs $A,B,C,D_{\rm arc}$ using four distinct endpoints. Write $\mathcal A(AC)=\mathcal A(A)\vee\mathcal A(C)$ and $\mathcal A(BD)=\mathcal A(B)\vee\mathcal A(D_{\rm arc})$. Each generator on one side commutes with each on the other by A1005. The commutants are weakly closed by @tacommclosed, so $\mathcal A(BD)\subseteq\mathcal A(AC)'$. The reverse inclusion is an extra hypothesis in the conditional result of Chapter 21.
+!INPUT|A1010|
+In @localblocks all matrices on the neighboring spin were available. A geometrically specified field algebra need not exhaust the possible commuting tests by that argument. Scope note 1 records the limits of the conditional result, including the absence of a known unbounded family satisfying the stated uniform light-state bound.
+### Building the space from expectation values
+A detector may be supplied with the mean of every operation and no preferred choice of state vector. Even if the operations are already matrices, their space need not contain a vector giving all the supplied means. For a spin consider an equal mixture of up and down. The expectation of any matrix $b$ is half its trace. A unit vector $y$ proposed to realize this rule can itself be used to choose a measurement.
+=tamixed [DEFINED] P_y=\ket y\bra y :: projection onto the proposed vector
+> \langle y,P_y y\rangle=\langle y,y\rangle^2 :: rank one action
+> =1 :: unit length
+> \tfrac12\operatorname{Tr}P_y=\tfrac12\langle y,y\rangle :: trace of a rank one matrix
+> =\tfrac12 :: unit length
+The proposed vector gives certainty for a test that the mixture passes only half the time. The mixture still preserves limits of bounded increasing positive tests, the property called normality below. Indeed the probabilities in each of the two fixed spin vectors converge to those of the limiting test by the strong convergence proved in the next subsection. Their mean has the same property.
+Contrast a spin prepared up. Let $e_1,e_2$ be the up and down basis and $\omega(b)=\langle e_1,b e_1\rangle$. For two matrices $b,c$, the product test with the adjoint of the first identifies precisely which parts of them this preparation sees.
+=taspinpair \omega(b^*c)=\langle e_1,b^*c e_1\rangle :: spin up preparation
+> =\langle b e_1,c e_1\rangle :: adjoint
+> =\overline{b_{11}}c_{11}+\overline{b_{21}}c_{21} :: first columns
+> \omega(b^*b)=|b_{11}|^2+|b_{21}|^2 :: take equal inputs
+Matrices with zero first column have zero squared length. They form a left ideal, a linear subspace preserved by multiplication on the left by any matrix, since the first column of $ab$ is $a$ applied to the first column of $b$. Identify matrices whose difference is in this ideal. Each resulting class is a single column, and every column occurs. The down projection, with second diagonal entry one and all other entries zero, represents the zero vector in this quotient. As a left multiplier it still fixes the column $e_2$. We must distinguish a vector represented by a matrix from the operation of multiplying by that matrix.
+The construction using a quotient by a left ideal occurs in §3 of Gelfand and Neumark, who there take a maximal left ideal. For the following construction from a positive functional see Jones, section 6.2. [^4]
+!INPUT|A1011|
+A representation is a complex linear assignment of bounded operators preserving the identity, products and adjoints. Faithfulness of a representation means that only zero acts by the zero operator. Faithfulness of a state means that only zero has zero squared length under its product test.
+!Result|Gelfand–Naimark–Segal construction|Let $\omega$ be a state on a von Neumann algebra $\mathcal M$ as in A1011. After identifying differences of zero squared length, complete the classes with inner product $\langle[a],[b]\rangle=\omega(a^*b)$. Left multiplication $\pi_\omega(a)[b]=[ab]$ gives a representation with cyclic unit vector $[\mathbf1]$ realizing $\omega$. Any two such cyclic realizations are related by a unitary carrying one distinguished vector to the other and intertwining the actions. A faithful state gives a faithful representation. This construction, abbreviated GNS, allows a new space for a given set of probabilities.
+The mixed test has to behave like an inner product even before we decide which vectors to identify. Every positive operator $p$ has a positive square root in $\mathcal M$ by functional calculus, so $\omega(p)=\omega((\sqrt p)^*\sqrt p)$ is real and nonnegative. For a Hermitian operator the positive and negative parts belong to the algebra by the same calculus. Their difference has real expectation. Thus for an arbitrary operation we can compute the effect of taking the adjoint by using its two Hermitian parts in @taobservables.
+=taconj [DEFINED] b=X+\mathrm iY,\quad X=X^*,\quad Y=Y^* :: Hermitian decomposition
+> b^*=X-\mathrm iY :: adjoint
+> \omega(b^*)=\omega(X)-\mathrm i\omega(Y) :: linearity
+> =\overline{\omega(X)+\mathrm i\omega(Y)} :: both means are real
+> =\overline{\omega(b)} :: decomposition
+> \omega(b^*a)=\overline{\omega(a^*b)} :: apply the identity to the mixed test
+The two mixed terms in a squared difference are therefore conjugates. Vary a complex coefficient $z$ to see how large the mixed reading can be before that square would acquire a negative mean.
+=gnsnorm 0\le\omega((b-za)^*(b-za)) :: positivity
+> =\omega((b^*-\bar z a^*)(b-za)) :: adjoint
+> =\omega(b^*b-z b^*a-\bar z a^*b+|z|^2a^*a) :: multiply
+> =\omega(b^*b)-z\omega(b^*a)-\bar z\omega(a^*b)+|z|^2\omega(a^*a) :: linearity
+> =\omega(b^*b)-2\operatorname{Re}\!\left(\bar z\omega(a^*b)\right)+|z|^2\omega(a^*a) :: @taconj
+> [DEFINED] p=\omega(a^*a),\quad q=\omega(b^*b),\quad h=\omega(a^*b) :: abbreviate the three readings
+> 0\le q-2\operatorname{Re}(\bar z h)+|z|^2p :: substitute
+> 0\le q-2|h|^2/p+|h|^2p/p^2 :: choose z equal to h divided by p when p is positive
+> =q-|h|^2/p :: combine
+> |h|^2/p\le q :: add the subtracted term
+> |h|^2\le pq :: multiply by positive p
+For zero first squared length we cannot divide. Choose $z=th$ with $t>0$ real. The same square gives $0\le q-2t|h|^2$. If the mixed reading were nonzero, taking $t>q/(2|h|^2)$ would violate this inequality. Hence the mixed reading vanishes, and the Cauchy–Schwarz bound of @gnsnorm holds in this case too. No normalization entered the bound, so it applies to every positive functional.
+A null operation now pairs to zero against every operation. Conversely an operation perpendicular to every one pairs to zero with itself. Being perpendicular to everything is preserved under linear combinations. Thus the null operations form a subspace. If $n,m$ are null, the product test on representatives is unchanged.
+=taquotient \omega((a+n)^*(b+m))=\omega(a^*b)+\omega(a^*m)+\omega(n^*b)+\omega(n^*m) :: expand by linearity
+> =\omega(a^*b) :: all pairings with a null operation vanish
+> [DEFINED] \langle[a],[b]\rangle=\omega(a^*b) :: independent of representatives
+On the quotient this pairing is positive definite, conjugate linear in its first argument and linear in its second. Complete it as in Chapter 9A. An operation on the quotient has to send equal representatives to equal outputs and be bounded there if it is to extend continuously to every vector of the completion. The operator norm on the original space provides both checks.
+=tacongruence \langle y,a^*ay\rangle=\|ay\|^2 :: adjoint
+> \le\|a\|^2\|y\|^2 :: operator norm
+> a^*a\le\|a\|^2\mathbf1 :: holds for all inputs
+> b^*a^*ab\le\|a\|^2b^*b :: apply the preceding bound to $by$ for every $y$
+> \omega(b^*a^*ab)\le\|a\|^2\omega(b^*b) :: positivity on the difference
+This estimate says that acting on any class can increase its length by at most the operator norm. In particular, a null difference stays null after multiplication on the left. We can now let a matrix or field operation act on the new space.
+=gnsrep [DEFINED] \pi_\omega(a)[b]=[ab] :: left multiplication on classes
+> \|\pi_\omega(a)[b]\|^2=\omega((ab)^*ab) :: @taquotient
+> =\omega(b^*a^*ab) :: product adjoint
+> \le\|a\|^2\omega(b^*b) :: @tacongruence
+> =\|a\|^2\|[b]\|^2 :: @taquotient
+The linear action therefore extends uniquely to the completion by taking limits of classes. On the dense classes it sends the identity to the identity and is linear in the acting operation by distributivity. The order of products is fixed by the side on which we multiply.
+=tagnsstar \pi_\omega(a)\pi_\omega(b)[c]=[a(bc)] :: @gnsrep twice
+> =[(ab)c] :: associativity
+> =\pi_\omega(ab)[c] :: @gnsrep
+> \langle\pi_\omega(a)[b],[c]\rangle=\omega((ab)^*c) :: class pairing
+> =\omega(b^*a^*c) :: product adjoint
+> =\langle[b],\pi_\omega(a^*)[c]\rangle :: class pairing
+Boundedness extends the product and adjoint identities to all vectors. The class of the identity has squared length one by normalization. Acting on it gives every class, so this vector is cyclic. Its expectation of the represented operation is $\langle[\mathbf1],[a]\rangle=\omega(a)$. If the representation kills $a$, it kills its action on the identity class, making $[a]$ null. Faithfulness of the state then forces $a=0$. The spin preparation in @taspinpair shows why the converse fails. Every nonzero matrix sends at least one basis vector to a nonzero output, although the down projection has zero squared length in the preparation.
+Consider a second representation $\rho$ with cyclic unit vector $\xi$ giving the same expectations. The images of the cyclic vector supply a candidate correspondence. Before extending it we have to check that the proposed images identify precisely the same null differences.
+=tagnsunitary \langle\rho(a)\xi,\rho(b)\xi\rangle=\langle\xi,\rho(a)^*\rho(b)\xi\rangle :: adjoint
+> =\langle\xi,\rho(a^*b)\xi\rangle :: representation laws
+> =\omega(a^*b) :: same cyclic expectations
+> =\langle[a],[b]\rangle :: @taquotient
+> [DEFINED] V[b]=\rho(b)\xi :: equal classes have equal outputs by the norm identity
+> V\pi_\omega(a)[b]=\rho(ab)\xi :: @gnsrep
+> =\rho(a)\rho(b)\xi :: representation law
+> =\rho(a)V[b] :: definition of V
+This isometry extends to the completion. Its range is closed because the preimages of a convergent sequence of outputs are Cauchy, and it contains a dense set by cyclicity of the second realization. It is therefore unitary. It sends the identity class to the second cyclic vector, and the intertwining identity holds on every vector. Indeed, approximate the vector by classes in @tagnsunitary. Both products of operators are bounded by @gnsrep, the isometry and boundedness of the second representation, so their values on the classes converge to their values on the vector. In particular a choice of realization does not change the results of the specified tests.
+### Normal preparations
+Consider a counter whose accepted outcomes grow as more levels are included. Its projection increases at every step, and the mean in a fixed vector cannot exceed the squared length of the vector. On a general detector, several settings may be combined into a finer one without either setting preceding the other. The same question arises for increasing positive readings with a common upper bound. Does the operation that includes all the readings belong to the original algebra?
+!INPUT|A1012|
+!Result|Suprema of increasing families|Under A1012 the increasing directed family of positive operators $a_i$ in the von Neumann algebra $\mathcal M$, bounded above by $C\mathbf1$, converges strongly to its least upper bound in $\mathcal M$. This supplies the operation on which a preparation must give a limiting mean.
+For a two-state detector let $P$ select the second outcome and take $a_n=(1-2^{-n})P$ for positive integers $n$. A preparation assigning the second outcome probability one half gives a mean of seven sixteenths at the third step. The means approach one half as the operations approach $P$. The same conclusion about the existence of an operation requires more than convergence of the scalar readings on separate vectors.
+For any vector $x$, the real numbers $q_i=\langle x,a_i x\rangle$ increase to their supremum $q$, since they are bounded by $C\|x\|^2$. The case $C=0$ has only zero operators. For $C>0$ and $i\le j$ put $b=a_j-a_i$. The spectrum of this difference lies in $[0,C]$. On that interval the square of a number is at most the number times the common bound. Functional calculus converts this into a bound on the length of the difference of two outputs.
+=tavincnorm b^2\le Cb :: spectral inequality under A1012
+> \|(a_j-a_i)x\|^2=\langle x,b^2 x\rangle :: b self-adjoint
+> \le C\langle x,bx\rangle :: preceding bound
+> =C(q_j-q_i) :: subtract the readings
+> \le C(q-q_i) :: scalar supremum
+The estimate is useful even for incomparable indices. Given $\epsilon>0$, choose $i_0$ with $q-q_{i_0}<\epsilon^2/(4C)$. If $i,j$ both follow $i_0$, compare each of their outputs with that of one common later index $k$ supplied by A1012.
+=tavcommon \|a_jx-a_ix\|\le\|a_kx-a_jx\|+\|a_kx-a_ix\| :: triangle inequality
+> \le\sqrt{C(q-q_j)}+\sqrt{C(q-q_i)} :: @tavincnorm for the two comparable pairs
+> \le 2\sqrt{C(q-q_{i_0})} :: monotone readings
+> <\epsilon :: choice of threshold
+The outputs form a Cauchy family. For each positive integer $n$ choose an index beyond the threshold for error $1/n$ and beyond the previously chosen index. The resulting sequence has a limit by Hilbert space completeness. Every sufficiently late output is within $1/n$ of each sequence term from the nth onward and hence within $1/n$ of that limit. Denote the limit of the full family by $ax$.
+=tavincop a(\lambda x+y)=\lim_i a_i(\lambda x+y) :: output limit
+> =\lim_i(\lambda a_i x+a_i y) :: linearity at each index
+> =\lambda ax+ay :: continuity of vector addition and scaling
+> \|ax\|=\lim_i\|a_i x\| :: continuity of the norm
+> \le C\|x\| :: A1012 and the spectral bound
+Thus the outputs define a bounded linear operator. Strong closure puts it in $\mathcal M$. Its quadratic form is real and nonnegative, so it is positive. If $b_0$ is any self-adjoint upper bound, the same scalar limit places $a$ between every member of the family and $b_0$.
+=tasupremum \langle x,ax\rangle=\lim_j\langle x,a_jx\rangle :: strong convergence
+> =q :: scalar limit
+> q_i\le\langle x,ax\rangle\le\langle x,b_0 x\rangle :: supremum and upper bound
+> a_i\le a\le b_0 :: test every x
+> a=\sup_i a_i :: least upper bound
+A counter with infinitely many outcomes thus has a well-defined increasing limit in the algebra. A preparation should assign to this limit the supremum of the means if it is to count all outcomes by successively including more of them.
+!INPUT|A1015|[^5]
+### Cyclic and separating vectors
+A positive functional is faithful when every positive input of zero mean is itself zero. The vector produced by a preparation need not respond to every nonzero projection. The part of the Hilbert space on which the preparation is supported can be detected by looking at operations commuting with the detector.
+!INPUT|A1013|
+!Result|Cyclicity and separation|For a vector $\xi$ as in A1013 in the Hilbert space of a von Neumann algebra $\mathcal M$, the support $e(\xi)$ of $\omega_\xi$ is the projection onto $\overline{\mathcal M'\xi}$. Separation for $\mathcal M$, cyclicity for $\mathcal M'$ and faithfulness of $\omega_\xi$ on $\mathcal M$ are equivalent. This tests whether a preparation detects every nonzero positive operation.
+Here support means the smallest projection in the algebra fixing the vector. A separating vector satisfies $a\xi=0$ only for $a=0$ in that algebra. For instance take diagonal matrices on two components and a vector $(1,1)/\sqrt2$. A diagonal matrix killing it has both entries zero. The commutant is diagonal too, since commutation with either coordinate projection removes both off-diagonal entries. Applying the two projections produces multiples of both basis vectors. With $(1,0)$ instead the second projection kills the vector, and the opposite orbit spans only the first component.
+The vector functional is positive because its reading on $a^*a$ is a squared length. Strong convergence in @tasupremum gives convergence of the output on this particular vector.
+=tavvector \omega_\xi(\sup_i a_i)=\langle\xi,(\sup_i a_i)\xi\rangle :: A1013
+> =\lim_i\langle\xi,a_i\xi\rangle :: @tasupremum
+> =\sup_i\omega_\xi(a_i) :: monotone scalar readings
+Thus vector functionals are normal. Let $e$ project onto the closed span of $b\xi$ for $b\in\mathcal M'$. This orbit is already a linear space before closure. Multiplication in the commutant makes the closed space invariant under every $b$ and $b^*$. Moving the adjoint across the inner product gives invariance of the perpendicular space as at @orbitspace. Hence $e$ commutes with the commutant, and the bicommutant theorem puts $e$ in $\mathcal M$.
+Since the identity belongs to the commutant, $e$ fixes $\xi$. Any other projection $p\in\mathcal M$ fixing $\xi$ must fix the full opposite orbit, which forces its range to contain that of $e$.
+=tasupport pb\xi=bp\xi :: commutation for $b\in\mathcal M'$
+> =b\xi :: p fixes the preparation
+> pe=e :: extend to the closed range by continuity
+> e\le p :: inclusion of projection ranges
+> e(\xi)=e :: minimality
+In particular, if $\xi$ separates $\mathcal M$, the operator $\mathbf1-e(\xi)$ annihilates it and must vanish. The commutant orbit is then dense, which means $\xi$ is cyclic for $\mathcal M'$. Conversely, if the opposite orbit is dense, any operator annihilating the preparation also annihilates a dense subspace.
+=tavseparate ab\xi=ba\xi :: $a\in\mathcal M$, $b\in\mathcal M'$
+> =0 :: assume $a\xi=0$
+> a=0 :: bounded operator vanishing on a dense orbit
+> \omega_\xi(a^*a)=\|a\xi\|^2 :: A1013 for arbitrary a
+> \omega_\xi(a^*a)=0\quad\Longleftrightarrow\quad a\xi=0 :: definiteness of the norm
+Consequently separation is equivalent to faithfulness. Testing squares covers every positive operator because its positive square root belongs to the algebra. A single vector can thus test all positive readings if its orbit under the commuting operations is dense.
+### A single comparison state
+The closure of the available operations may contain weak limits of products on two regions. Passing from measured means on approximants to the mean on their limit calls for continuity in the relevant topology. In A1015 the operations are ordered, while a weak approximation can approach a target from many directions. The connection between these two kinds of limits starts with a countable set of test vectors.
+!INPUT|A1014|
+For the thermal setting, A602 and A702 give finite-dimensional bounded-energy subspaces. Taking integer cutoffs exhausts a countable basis and gives the separability just required.
+!Result|Weak continuity on bounded sets|Under A1014 and A1015 every normal functional on $\mathcal M$ preserves limits of weakly convergent nets of operators with a common norm bound. In particular its readings on bounded approximants determine its reading on their limit.
+For example, take the forward shifts on the counter levels. Each shifted basis vector still has length one. On the first two basis vectors take the unit vector $v=(e_1+e_2)/\sqrt2$ and write $S e_j=e_{j+1}$. The first shift leaves one entry in common, while all further shifts take both entries outside the first two levels.
+=tavshift S v=(e_2+e_3)/\sqrt2 :: shift both labels
+> \langle v,Sv\rangle=1/2 :: overlap on the second level
+> \langle v,S^n v\rangle=0\quad(n\ge2) :: disjoint supports
+For this normal state the shifted readings thus tend to zero with the weak operator limit, although the outputs on the chosen vector stay at unit distance from zero. The proof for all normal functionals proceeds first for a positive $\phi$ and then by linearity. The obstacle is that its values need not be given to us as matrix elements.
+Take a dense sequence of unit vectors $v_j$ on the unit sphere by normalizing the nonzero vectors of a countable dense set. A weighted average of their readings allows one small positive number to control all the first few tests. Give the jth vector weight $2^{-j}$, so the sum of the weights is one and the omitted weight after $m$ tests is $2^{-m}$.
+=tavfaithful [DEFINED] \tau(a)=\sum_{j=1}^\infty2^{-j}\langle v_j,av_j\rangle :: A1013 and A1014
+> |\langle v_j,av_j\rangle|\le\|av_j\| :: @hilbertcs on unit vectors
+> \le\|a\| :: operator norm
+> \sum_{j>m}2^{-j}|\langle v_j,av_j\rangle|\le\|a\|\sum_{j>m}2^{-j} :: bound each reading
+> =2^{-m}\|a\| :: geometric tail
+The series defines a positive linear functional with value one on the identity. For an increasing family as in A1012 each finite sum passes to its limit by @tavvector, while the tails at every index and at the limit are bounded by $C2^{-m}$. Taking $m$ arbitrarily large proves normality. If a positive $a$ has zero mean in this state then every summand vanishes.
+=tavfaithroot \|a^{1/2}v_j\|^2=\langle v_j,av_j\rangle :: positive square root by @taresolvent and the continuous calculus
+> =0 :: each weight is strictly positive
+> a^{1/2}v_j=0 :: squared norm zero
+> a^{1/2}=0 :: continuity on the dense unit tests and scaling
+> a=0 :: square
+This comparison state is faithful. The next step strengthens a zero test to a smallness test on positive contractions. Given any $\delta>0$, sufficiently small $\tau(b)$ should force $\phi(b)<\delta$ uniformly over $0\le b\le\mathbf1$. If this fails, choose a fixed $\delta>0$ and such $b_j$ with $\tau(b_j)\le2^{-j}$ but $\phi(b_j)\ge\delta$. Their tail sums have small mean in the comparison state. Their operator norms may grow, so the sums must be bounded before applying normality.
+### An order-preserving cutoff
+The scalar function $h(s)=1-(1+s)^{-1}$ rises from zero toward one for $s\ge0$. Its usefulness here depends on preserving order even on operators that do not commute. For strictly positive bounded $A\le B$ with bounded inverses, first conjugate the inequality by $A^{-1/2}$. Such congruences preserve order because their quadratic forms test the original inequalities on the transformed input.
+=tavinverse [DEFINED] D=A^{-1/2}BA^{-1/2} :: positive comparison
+> D\ge A^{-1/2}AA^{-1/2} :: congruence
+> =\mathbf1 :: inverse square root
+> D^{-1}\le\mathbf1 :: reciprocal on the spectrum in $[1,\infty)$
+> D^{-1}=A^{1/2}B^{-1}A^{1/2} :: inverse product in reverse order
+> A^{-1/2}D^{-1}A^{-1/2}\le A^{-1} :: congruence of the inverse bound
+> B^{-1}\le A^{-1} :: cancel adjacent inverse factors
+Inversion reverses order. Subtracting the inverse from the identity reverses it again, so applying $h$ preserves the order of positive inputs after the shift by one in its denominator. A scalar comparison gives useful bounds on each individual operator by continuous calculus.
+=tavcut h(s)=s/(1+s) :: subtract fractions
+> 0\le h(s)\le1\quad(s\ge0) :: numerator lies between zero and denominator
+> h(s)\le s\quad(s\ge0) :: denominator at least one
+> h(s)\ge s/2\quad(0\le s\le1) :: denominator at most two
+The upper bounds keep the transformed sums bounded and preserve their small comparison means. The last inequality retains at least half the first summand when that summand is tested alone. For each fixed positive integer $n$ increase the upper endpoint $m$ of the sum.
+=normaltail [DEFINED] B_{nm}=\sum_{j=n}^m b_j\qquad(m\ge n) :: partial tail
+> 0\le h(B_{nm})\le h(B_{n,m+1}) :: add a positive term and use @tavinverse
+> h(B_{n,m+1})\le\mathbf1 :: @tavcut
+> [DEFINED] d_n=\lim_{m\to\infty}h(B_{nm}) :: strong limit by @tasupremum
+> d_n\ge h(b_n) :: first term of the increasing family
+> \ge b_n/2 :: @tavcut for a positive contraction
+> \phi(d_n)\ge\phi(b_n)/2 :: positivity
+> \ge\delta/2 :: chosen lower bound
+The original functional still sees at least half the fixed discrepancy in every limiting tail. In the comparison state the upper bound by the untransformed sum gives a different estimate.
+=tavcutmean \tau(d_n)=\lim_{m\to\infty}\tau(h(B_{nm})) :: normality proved after @tavfaithful
+> \le\lim_{m\to\infty}\tau(B_{nm}) :: @tavcut
+> =\sum_{j=n}^\infty\tau(b_j) :: linearity and the series limit
+> \le\sum_{j=n}^\infty2^{-j} :: chosen comparison means
+> =2^{1-n} :: geometric series
+Discarding the first summand decreases each partial tail, so it decreases the cutoff by @tavinverse. Passing to the limit on each vector gives $d_{n+1}\le d_n$. Applying @tasupremum to $\mathbf1-d_n$ supplies the decreasing limit $d$ of $d_n$, and normality on that same increasing family gives continuity from above.
+=tavdecreasing [DEFINED] d=\mathbf1-\sup_n(\mathbf1-d_n) :: positive decreasing limit
+> \psi(d)=\psi(\mathbf1)-\psi(\sup_n(\mathbf1-d_n)) :: linearity for $\psi=\tau$ or $\phi$
+> =\psi(\mathbf1)-\lim_n\psi(\mathbf1-d_n) :: A1015
+> =\lim_n\psi(d_n) :: cancel the constant
+> \tau(d)=0 :: @tavcutmean and positivity
+> d=0 :: @tavfaithroot
+> \lim_n\phi(d_n)=0 :: same limit identity with $\psi=\phi$
+This contradicts the fixed positive lower bound in @normaltail. Therefore small comparison means on positive contractions do force small means for $\phi$.
+### From strong to weak limits
+For contractions $a_i$ tending strongly to zero, the positive contractions $a_i^*a_i$ have readings $\|a_i v_j\|^2$ tending to zero for each fixed test vector. The uniform tail bound in @tavfaithful permits the same limit in their weighted sum. Cauchy–Schwarz for the positive functional then brings the conclusion back to the original operations. The proof in @gnsnorm uses positivity alone and includes the case of a zero diagonal reading.
+=tanormalstrong \tau(a_i^*a_i)=\sum_j2^{-j}\|a_i v_j\|^2 :: @tavfaithful
+> \longrightarrow0 :: finite initial sum followed by an arbitrarily small uniform tail
+> \phi(a_i^*a_i)\longrightarrow0 :: positive contraction estimate after @tavdecreasing
+> |\phi(a_i)|^2\le\phi(\mathbf1)\phi(a_i^*a_i) :: @gnsnorm on the identity and the input
+> \longrightarrow0 :: fixed finite first factor
+Strong convergence of contractions now implies convergence of these readings. Suppose instead that the contractions converge only weakly to zero and the readings fail to tend to zero. Along arbitrarily late indices their moduli exceed some $\eta>0$. At least one of the real part, its negative, the imaginary part or its negative exceeds $\eta/2$ arbitrarily late. Otherwise a common threshold for these four tests would force the modulus below $\eta$. Denote that signed real component of the functional by $l$. Keep the indices with $l(a_i)>\eta/2$.
+Fix finitely many inputs $x_1,\ldots,x_m$. The corresponding output tuples $z_i=(a_i x_1,\ldots,a_i x_m)$ still have zero in their weak closure. Indeed a test against a tuple is a finite sum of matrix elements, and each weak neighborhood contains every sufficiently late tuple. A convex combination is a finite weighted average with nonnegative weights totaling one. Such averages of the retained operators are contractions and retain the strict lower bound on $l$.
+If the closed convex hull of their tuples in norm excluded zero, it would have a nearest point $w$ of positive length. The midpoint proof in @nearest applies because the midpoints stay in the hull and its norm closure is complete. For every tuple $z$ in the hull the line segment from $w$ to $z$ stays there. Minimality gives the following test for $0<t\le1$.
+=tavplane 0\le\|w+t(z-w)\|^2-\|w\|^2 :: nearest point
+> =2t\operatorname{Re}\langle w,z-w\rangle+t^2\|z-w\|^2 :: expand the squared norm
+> 0\le 2\operatorname{Re}\langle w,z-w\rangle+t\|z-w\|^2 :: divide by t
+> 0\le2\operatorname{Re}\langle w,z-w\rangle :: let t decrease to zero
+> \operatorname{Re}\langle w,z\rangle\ge\|w\|^2 :: isolate the pairing
+> \|w\|^2>0 :: zero excluded
+This single weak test separates every retained tuple from zero, contradicting weak closure. Consequently convex averages make the tuple arbitrarily small in norm. Choosing an average for each finite input list and tolerance gives a net tending strongly to zero, ordered by enlarging the list and decreasing the tolerance. Its signed readings remain above the fixed threshold, contradicting @tanormalstrong.
+Finally, if a net converges weakly to $a$ and its norms are at most $C>0$, the same bound holds for $a$ by taking limits of matrix elements on unit vectors. Subtract $a$ and divide by $2C$ to obtain contractions tending weakly to zero. Undoing the rescaling and taking finite linear combinations proves the stated continuity. A zero bound allows only the zero operator. In particular, two normal preparations agreeing on the bounded approximants supplied by Kaplansky density agree also on their limits.
+### Extending a bounded reading
+A normal functional changes little on the unit ball when a finite list of matrix elements changes sufficiently little. The list has a common kernel, consisting of the operations on which every one of those matrix elements vanishes. On this subspace the functional is small in norm. If its small restriction extends to the whole algebra with the same bound, subtracting that extension will leave a functional determined by just the list. The issue is how to respect the bound on all directions at once.
+A finite-dimensional extension takes one new direction at a time. In an arbitrary normed space this process may need more directions than any sequence can supply. Order extensions by inclusion of their domains with agreement on the smaller one. A chain is a collection in which any two members are comparable in this order.
+!INPUT|A1017|
+!Result|Hahn–Banach extension|Let $W$ be a subspace of a real or complex normed space and let $l$ be linear over the same scalars with $|l(w)|\le C\|w\|$ for $w\in W$, $C\ge0$. Under A1017 there is a linear extension to the full space with this bound. It will separate an operation from a closed subspace in the trace pairing.
+For example let the real plane have its Euclidean norm and prescribe $l(s,0)=s$ on the horizontal axis with $C=1$. The value zero on $(0,1)$ works, since the resulting horizontal reading is at most the length in absolute value. A value one there would give a reading two on $(1,1)$ whose length is only the square root of two. Hence testing a new direction alone would miss a violation of the bound.
+In the real case let $p(x)=C\|x\|$ and take $y$ outside $W$. If $t$ is the proposed value on $y$, testing $v-y$ and $w+y$ gives a lower and upper bound on $t$ respectively. The two old vectors $v,w$ vary independently. Their sum lies in $W$, where the old bound is already known.
+=tavcross l(v)+l(w)=l(v+w) :: linearity
+> \le p(v+w) :: prescribed bound
+> =p((v-y)+(w+y)) :: insert opposite shifts
+> \le p(v-y)+p(w+y) :: triangle inequality
+> l(v)-p(v-y)\le p(w+y)-l(w) :: move terms
+Every lower bound is thus at most every upper bound. Taking $v=0$ or $w=0$ supplies a finite candidate on each side. The supremum on the left and the infimum on the right are finite and leave a nonempty interval of allowed readings.
+=hbinterval \sup_{v\in W}\{l(v)-p(v-y)\}\le t\le\inf_{w\in W}\{p(w+y)-l(w)\} :: choose t by @tavcross
+> [DEFINED] L(w+sy)=l(w)+st :: unique decomposition for real s
+> L(w+y)\le p(w+y) :: upper endpoint condition
+> L(w-y)\le p(w-y) :: lower endpoint condition
+This prescription is linear since both coordinates add and scale separately. If $s\ne0$, let $\sigma=s/|s|$ be its sign. Dividing the vector by the size of its new coordinate reduces the bound to one of the two just checked.
+=tavscaling L(w+sy)=|s|L(w/|s|+\sigma y) :: linearity
+> \le |s|p(w/|s|+\sigma y) :: @hbinterval for either sign
+> =p(w+sy) :: homogeneity
+> -L(w+sy)\le p(w+sy) :: same upper estimate on the negative vector
+> |L(w+sy)|\le p(w+sy) :: both sides
+At zero coefficient the original estimate applies. Thus every proper extension domain can be enlarged by another direction. All bounded extensions with this bound form a nonempty ordered set since the original functional is one. The original functional is an upper bound for the empty chain. On a nonempty chain the union of the extensions defines a linear functional, because any two inputs occur together in a common member and the values agree on overlaps. This union satisfies the bound on each input and is an upper bound for the chain. By A1017 a maximal extension exists. Its domain is the whole space by the one-direction argument.
+For a complex functional $l$ the real part is real linear on the same space viewed over the reals. Extend the real part with the same bound to a real functional $r$ by the preceding proof. The imaginary part of a complex-linear functional is determined by its real part on the vector multiplied by the imaginary unit. This suggests the extension
+=tavcomplex [DEFINED] L(x)=r(x)-\mathrm i r(\mathrm i x) :: recover both components
+> L(w)=\operatorname{Re}l(w)-\mathrm i\operatorname{Re}l(\mathrm i w) :: original subspace
+> =\operatorname{Re}l(w)-\mathrm i\operatorname{Re}(\mathrm i l(w)) :: complex linearity of l
+> =l(w) :: real and imaginary components
+> L(\mathrm i x)=r(\mathrm i x)-\mathrm i r(-x) :: square the imaginary unit
+> =r(\mathrm i x)+\mathrm i r(x) :: real linearity
+> =\mathrm i L(x) :: factor
+Real linearity together with the last identity gives complex linearity. Bounding the two components separately could increase the bound. Instead choose a scalar $\alpha$ of modulus one turning $L(x)$ into its nonnegative magnitude, taking $\alpha=1$ if the value vanishes.
+=tavrotate |L(x)|=\operatorname{Re}(\alpha L(x)) :: choice of phase
+> =\operatorname{Re}L(\alpha x) :: complex linearity
+> =r(\alpha x) :: @tavcomplex
+> \le C\|\alpha x\| :: real extension bound
+> =C\|x\| :: unit phase
+The extension preserves the bound over both scalar fields. In particular, any bounded reading on a subspace has an extension of equal norm by choosing its norm for $C$, since restriction cannot increase the norm.
+### The dual of the trace class
+For a trace class operator $T$ the pairing $\Tr(Ta)$ is a bounded linear reading of $T$ whenever $a$ is a bounded operator, by @tracepair. The converse identifies what can be measured by a functional on the trace class. This will be needed when using the extension argument on that space.
+!Result|Trace-class duality|Every continuous linear functional $F$ on the trace class on a complex Hilbert space with trace norm is $F(T)=\Tr(Ta)$ for a bounded operator $a$ of norm $\|F\|$. This identifies the full continuous dual before restricting the available operations.
+For example the first diagonal entry of a two-by-two matrix is its trace against the first coordinate projection. The functional has norm at most one by @tracepair. The projection itself has trace norm one and gives a reading of one, attaining this bound.
+In any dimension the rank-one operator $\ket u\bra v$ has trace norm equal to the product of the two lengths. At fixed $u$, the reading depends conjugate linearly on $v$, so conjugating the reading gives a linear functional. The following norm bound verifies A910 so that @ninerep supplies a representing vector.
+=tavtesting |F(\ket u\bra v)|\le\|F\|\|\ket u\bra v\|_1 :: functional norm
+> =\|F\|\|u\|\|v\| :: @ndrankone
+> \overline{F(\ket u\bra v)}=\langle au,v\rangle :: @ninerep defines au
+> F(\ket u\bra v)=\langle v,au\rangle :: conjugate symmetry
+> \|au\|\le\|F\|\|u\| :: take the supremum over v in the closed unit ball
+The representing vector is unique. Its pairing with each $v$ is linear in $u$ by the last identity for $F$, so the map $u\mapsto au$ is linear and bounded. A trace on a rank-one operator recovers just this pairing.
+=tavranktrace \Tr(\ket u\bra v\,a)=\Tr(a\ket u\bra v) :: @tracepair
+> =\Tr(\ket{au}\bra v) :: apply a
+> =\langle v,au\rangle :: rank-one trace by @diagtrace
+> =F(\ket u\bra v) :: @tavtesting
+By addition the two readings agree on every finite rank operator. For any trace class $T$ let $T_n$ retain the first $n$ terms of its singular expansion in @compactsvd. Both readings pass to the trace norm limit.
+=tavduality F(T)=\lim_n F(T_n) :: continuity and @pnorms
+> =\lim_n\Tr(T_n a) :: finite rank identity
+> =\Tr(Ta) :: @tracepair on the tail
+> |F(T)|\le\|T\|_1\|a\| :: @tracepair
+> \|F\|\le\|a\| :: supremum over the unit ball
+> \|F\|=\|a\| :: other inequality from @tavtesting
+The norm agrees because rank-one tests already detect the full operator norm. The same tests determine every matrix element, so no second operator can give this functional on the full trace class.
+### Trace readings on a smaller algebra
+If only the operators of $\mathcal M$ are available, two trace class operators may agree on every test. Write $\mathcal S_1$ for the trace class with the trace norm and $r(T)$ for the restriction of the trace pairing to the algebra. The annihilator $\mathcal Z$ is the space invisible to these tests.
+=tavann [DEFINED] r(T)(a)=\Tr(Ta)\qquad(a\in\mathcal M) :: restrict the pairing
+> [DEFINED] \mathcal Z=\{T\in\mathcal S_1:r(T)=0\} :: kernel of restriction
+> \|r(T)\|\le\|T\|_1 :: @tracepair on contractions in the algebra
+The bound makes $\mathcal Z$ closed. The quotient $\mathcal S_1/\mathcal Z$ groups together all representatives $T+Z$ for $Z\in\mathcal Z$. Its norm is the distance from $T$ to $\mathcal Z$. This is positive for a nonzero class by closedness. Adding representatives and using the triangle inequality before taking infima gives the triangle inequality on classes, and scaling gives absolute homogeneity.
+!Result|Normal functionals as traces|On a von Neumann algebra acting in the separable space of A1014, with A1015 and the extension principle A1017, normal functionals are exactly the restrictions $r(T)$ for trace class $T$. The functional norm is the quotient distance in @predual. The quotient is complete and its continuous dual is $\mathcal M$. Thus the preparation can be studied by trace tests without a unique representing matrix.
+For the diagonal two-by-two algebra, off-diagonal entries disappear from the trace against every test. The diagonal matrix with entries three and minus one gives the functional $3a_{11}-a_{22}$, of norm at most four on the unit ball. The diagonal contraction with entries one and minus one gives four, the full trace norm of the representative. The question in general is whether a representative can come arbitrarily close to the functional norm.
+Subtracting any invisible operator leaves the reading unchanged. Write $d$ for the infimum of the trace norms after this subtraction.
+=tavquotupper |\Tr(Ta)|=|\Tr((T-Z)a)| :: $Z\in\mathcal Z$
+> \le\|T-Z\|_1\|a\| :: @tracepair
+> \|r(T)\|\le\|T-Z\|_1 :: supremum on the unit ball in the algebra
+> \|r(T)\|\le d :: infimum over Z
+This settles equality when $d=0$. Otherwise $T$ lies outside $\mathcal Z$, so every expression $Z+\lambda T$ with $Z\in\mathcal Z$ has unique coordinates. A functional that vanishes on $\mathcal Z$ and takes value $d$ on $T$ would establish the reverse inequality if represented by a contraction in $\mathcal M$.
+=tavquotextend [DEFINED] F(Z+\lambda T)=\lambda d :: linear in the coordinates
+> \|Z+\lambda T\|_1=|\lambda|\|T+Z/\lambda\|_1 :: $\lambda\ne0$
+> \ge|\lambda|d :: $-Z/\lambda$ is invisible
+> |F(Z+\lambda T)|\le\|Z+\lambda T\|_1 :: definition, also valid for zero coefficient
+Extend $F$ to the trace class with the same bound by @hbinterval and @tavrotate. By @tavduality a bounded $a$ of norm at most one gives $F(T')=\Tr(T'a)$ for every $T'$. It remains to show $a\in\mathcal M$. This step uses precisely the weak closure of the available tests.
+Suppose that $a$ is outside $\mathcal M$. Then a finite list of matrix elements separates it from the algebra in the sense that some weak neighborhood specified by this list misses $\mathcal M$. Let $J(b)$ be the tuple with entries $\langle v_j,b u_j\rangle$ from this list. The tuple $J(a)$ cannot belong to the linear image $J(\mathcal M)$. In that finite-dimensional coordinate space choose a linear functional vanishing on $J(\mathcal M)$ with value one on $J(a)$ by extending a basis of the image first by $J(a)$ and then to a full basis. Its coordinate coefficients $c_j$ give a finite rank operator.
+=tavseparator [DEFINED] Z_0=\sum_j c_j\ket{u_j}\bra{v_j} :: matrix element tests
+> \Tr(Z_0 b)=\sum_j c_j\Tr(\ket{u_j}\bra{v_j}b) :: trace linearity
+> =\sum_j c_j\langle v_j,b u_j\rangle :: @tavranktrace
+> \Tr(Z_0 b)=0\quad(b\in\mathcal M) :: functional vanishes on the image
+> \Tr(Z_0 a)=1 :: value on the excluded tuple
+The first conclusion puts $Z_0$ in $\mathcal Z$, while the last gives $F(Z_0)=1$. This is impossible because $F$ was zero there. Thus a bounded operator annihilating $\mathcal Z$ belongs to $\mathcal M$, in particular the contraction representing our extension.
+=predual d=F(T) :: @tavquotextend
+> =\Tr(Ta) :: @tavduality
+> d\le\|r(T)\| :: a contraction in the algebra and d positive
+> \inf_{Z\in\mathcal Z}\|T-Z\|_1=\sup_{\substack{b\in\mathcal M\\\|b\|\le1}}|\Tr(Tb)| :: @tavquotupper and the zero case
+The size of a reading on the algebra is exactly the smallest possible norm in the sense of this infimum. The proof also identifies the dual of the quotient. A bounded linear functional on classes gives one on trace class operators by sending each operator to its class first. The class norm is at most the original norm, so the composite is bounded. It vanishes on $\mathcal Z$, hence its representing operator belongs to $\mathcal M$ by @tavseparator. Conversely any $a\in\mathcal M$ pairs consistently with classes, with bound $\|a\|$ by @predual. The rank-one tests of @tavtesting still give the reverse norm inequality since passing to a class cannot increase their norm.
+### Distinguishing two preparations
+Suppose a source chooses between two preparations $\phi_1,\phi_2$ of A1011 with equal probabilities. The detector may use any test $E$ in $\mathcal M$ with $0\le E\le\mathbf1$. In preparation $i$ the probability of a yes answer is $\phi_i(E)$. The other answer has probability $\phi_i(\mathbf1-E)$. Guess the first preparation on yes and the second on no. The advantage over guessing at random is half the difference between the two yes probabilities, first minus second.
+=tavguess [DEFINED] \delta=\phi_1-\phi_2 :: difference of the two linear functionals
+> \delta(\mathbf1)=1-1 :: normalization in A1011
+> =0 :: subtract
+> P(E)=\tfrac12\phi_1(E)+\tfrac12\phi_2(\mathbf1-E) :: two disjoint ways to guess correctly
+> =\tfrac12\phi_1(E)+\tfrac12(1-\phi_2(E)) :: linearity and normalization
+> =\tfrac12+\tfrac12\delta(E) :: collect the difference
+The functional norm tests all contractions, whereas the detector chooses a positive contraction. First recenter the test. Its spectral readings between zero and one become readings between minus one and one, precisely the allowed range for a Hermitian contraction. Conversely, adding the identity and dividing by two takes every Hermitian contraction back to a test.
+=tavrecenter [DEFINED] b=2E-\mathbf1 :: recenter the two outcomes
+> \delta(b)=2\delta(E)-\delta(\mathbf1) :: linearity
+> =2\delta(E) :: @tavguess
+> P(E)=\tfrac12+\tfrac14\delta(b) :: substitute into @tavguess
+A complex reading cannot improve this advantage. Given any contraction $a$ in the algebra, choose a scalar $z$ of modulus one making $z\delta(a)$ real and nonnegative, as in @tavrotate. Choose one for a zero reading. Taking the Hermitian part of the rotated operation preserves this value.
+=tavrealtest [DEFINED] b_a=(za+(za)^*)/2 :: @taobservables
+> \|b_a\|\le(\|za\|+\|(za)^*\|)/2 :: triangle inequality
+> =\|za\| :: adjoint preserves norm
+> =\|a\| :: unit modulus
+> \le1 :: contraction
+> \delta(b_a)=(\delta(za)+\delta((za)^*))/2 :: linearity
+> =(\delta(za)+\overline{\delta(za)})/2 :: @taconj for both states
+> =\operatorname{Re}\delta(za) :: real part
+> =|\delta(a)| :: chosen phase
+Every magnitude in the norm test is therefore a signed reading on a Hermitian contraction, and no such reading can exceed the norm. Write $P_{\rm best}$ for the supremum of the success probabilities.
+=tavbest P_{\rm best}=\sup_{0\le E\le\mathbf1}P(E) :: available tests in the algebra
+> =\tfrac12+\tfrac14\sup_{b=b^*,\,\|b\|\le1}\delta(b) :: @tavrecenter and its inverse
+> =\tfrac12+\tfrac14\sup_{\|a\|\le1}|\delta(a)| :: @tavrealtest
+> =\tfrac12+\tfrac14\|\phi_1-\phi_2\| :: functional norm
+The norm gives four times the advantage over a random guess. For one spin take both densities diagonal in the up and down basis, with up probabilities three quarters and one half. Each diagonal entry of a Hermitian contraction lies between minus one and one because it is a reading on a unit vector.
+=tavspinchoice \delta(b)=(3/4-1/2)b_{11}+(1/4-1/2)b_{22} :: subtract the two diagonal means
+> =(b_{11}-b_{22})/4 :: subtract the weights
+> \le(1-(-1))/4 :: upper bound on the first entry and lower bound on the second
+> =1/2 :: divide
+> \|\delta\|=1/2 :: the diagonal contraction with entries one and minus one attains the bound
+> P_{\rm best}=1/2+(1/4)(1/2) :: @tavbest
+> =5/8 :: add
+The optimal rule guesses the first preparation on up and the second on down, succeeding in five eighths of the trials. For density matrices on the whole ring, @predual measures the difference only on the regional algebra. If two matrices agree on that algebra, their difference belongs to $\mathcal Z$. They represent one preparation for this detector, whose best success probability is then one half.
+### Approximating a normal functional
+The norm identity compares representatives whenever a trace description already exists. For an arbitrary normal $\phi$, bounded weak continuity after @tanormalstrong first gives approximation by finitely many readings. Given $\epsilon>0$, some finite list of matrix elements has the following property on the unit ball. If they vanish on $a$, then $|\phi(a)|\le\epsilon$. Otherwise choose a violating contraction for each finite list, ordered by inclusion. Every fixed matrix element eventually vanishes, contradicting that continuity.
+Again denote the matrix element list by $J$. Scaling gives a bound $\epsilon$ for the norm of $\phi$ restricted to $\ker J$. The extension argument @hbinterval and @tavrotate gives a functional $g$ on $\mathcal M$ of norm at most $\epsilon$ agreeing with $\phi$ on this kernel. Let $l=\phi-g$. If $J(a)=J(b)$, the difference $a-b$ lies in the kernel, so $l(a)=l(b)$. Thus $l$ is a linear reading of the finite tuple alone. Extend that reading from the image to the full finite coordinate space by extending a basis. As in @tavseparator its coefficients give a finite rank $T_\epsilon$.
+=tavapprox l(a)=\Tr(T_\epsilon a) :: @tavranktrace on the finite list
+> \phi-r(T_\epsilon)=g :: definition of l
+> \|\phi-r(T_\epsilon)\|\le\epsilon :: extension bound
+The readings approximate $\phi$ in norm, but the representing operators may differ greatly by invisible terms. Take approximating functionals $\phi_n$ with errors at most $2^{-n}$ for $n\ge1$. Their successive differences are trace readings. By @predual each nonzero difference has a representative $D_n$ of trace norm less than twice its functional norm. For a zero difference choose the zero representative.
+=tavsum [DEFINED] r(D_n)=\phi_{n+1}-\phi_n :: choose representatives as above
+> \|D_n\|_1\le2\|\phi_{n+1}-\phi_n\| :: choice using @predual
+> \le2(\|\phi_{n+1}-\phi\|+\|\phi-\phi_n\|) :: triangle inequality
+> \le2(2^{-n-1}+2^{-n}) :: approximation errors
+> =3\cdot2^{-n} :: collect
+The norms are summable, so the differences can be added in the complete trace class by @ndcomplete. Choose $T_1$ representing $\phi_1$. The sum gives exactly the intended reading because consecutive differences cancel on restriction.
+=tavrepresent [DEFINED] T=T_1+\sum_{n\ge1}D_n :: trace norm convergence
+> r(T)=\phi_1+\lim_{m\to\infty}\sum_{n=1}^m r(D_n) :: continuity by @tavann
+> =\phi_1+\lim_{m\to\infty}(\phi_{m+1}-\phi_1) :: telescoping
+> =\phi :: norm approximation
+The same argument proves completeness of the quotient. Given a Cauchy sequence of classes, choose a subsequence whose consecutive distances are at most $2^{-n}$. Lift each difference to an operator of norm at most twice this bound, with zero for a zero difference. Adding the lifts to any representative of the first term gives a trace norm limit. Taking classes gives a limit for the subsequence. The triangle inequality and the Cauchy property then give convergence of the full sequence.
+### Normality of trace readings
+It remains to check normality of every trace reading. For a trace class $T$, its singular expansion has nonnegative summable coefficients $s_j$ and unit vectors $u_j,v_j$ for nonzero terms. Since $r$ is bounded, @compactsvd and @pnorms express the reading as the sum of $s_j\langle v_j,a u_j\rangle$ over these terms. Individual matrix elements can be complex even on a positive input. Four vector readings recover each such matrix element by polarization.
+Let $\alpha$ run over $1,\mathrm i,-1,-\mathrm i$ and use arbitrary $u,v$. The sum of these phases vanishes, as does the sum of their squares. Weighting the reading on $v+\alpha u$ by the conjugate phase selects the term containing $\alpha$.
+=tavpolar \omega_{v+\alpha u}(a)=\langle v,a(v+\alpha u)\rangle+\bar\alpha\langle u,a(v+\alpha u)\rangle :: conjugate linearity
+> =\langle v,av\rangle+\alpha\langle v,au\rangle+\bar\alpha\langle u,av\rangle+\langle u,au\rangle :: expand using unit modulus
+> \sum_\alpha\bar\alpha\omega_{v+\alpha u}(a)=4\langle v,au\rangle :: phase sums
+> \langle v,au\rangle=\tfrac14\sum_\alpha\bar\alpha\omega_{v+\alpha u}(a) :: divide by four
+Returning to the unit singular vectors, each sum $v_j+\alpha u_j$ has length at most two, so the sum of weighted vector functionals converges uniformly on every bounded ball. Write $\psi_\alpha$ for this sum at fixed phase.
+=tavpositive [DEFINED] \psi_\alpha(a)=\sum_j s_j\omega_{v_j+\alpha u_j}(a) :: nonnegative combination on positive inputs
+> |\omega_{v_j+\alpha u_j}(a)|\le\|v_j+\alpha u_j\|^2\|a\| :: @hilbertcs
+> \le4\|a\| :: triangle inequality for unit vectors
+> \left|\sum_{j>m}s_j\omega_{v_j+\alpha u_j}(a)\right|\le4\|a\|\sum_{j>m}s_j :: triangle inequality on the tail
+> r(T)(a)=\tfrac14\sum_\alpha\bar\alpha\psi_\alpha(a) :: @tavpolar in the absolutely convergent series
+On the order interval in A1012 the last tail bound tends to zero uniformly since $\|a\|\le C$. Each finite sum preserves the increasing limit by @tavvector. Consequently each $\psi_\alpha$ is normal and positive, and the last formula makes $r(T)$ normal by A1015. The space of normal functionals with this norm is called the predual $\mathcal M_*$. Its description as a complete quotient with dual $\mathcal M$ explains the name. Convergence against all its functionals is called ultraweak convergence. On a bounded ball the preceding continuity theorem and polarization show that it agrees with weak operator convergence.
+### The algebra in a cyclic representation
+The GNS construction turns expectation values into an action on a new Hilbert space. A local detector may now be represented by different matrices. An operation could disappear in this change, and whether one does depends on the center of the algebra. Weak limits in the new space could also add operations, and excluding that takes bounded approximations in both spaces.
+!INPUT|A1016|
+!Result|A normal representation of a factor is faithful, isometric and closed|Under A1014–A1016 the unital GNS representation of a normal state on a factor preserves bounded weak operator limits, is faithful and isometric, and has weakly closed image. For a general von Neumann algebra the faithful restriction is to the complementary central summand of the kernel. This permits taking operator closures in the cyclic representation.
+For example on the two diagonal entries $(s,t)$ take the state reading the first. The squared length of the corresponding GNS vector is $|s|^2$, so the second entry disappears on passage to the quotient. The central projection $(0,1)$ is lost, while $(1,0)$ acts as the identity. In the full two-by-two matrix algebra a projection onto the second component can still have zero probability in the first basis state. Yet applying the matrix that moves the first component to the second makes this projection observable in the cyclic representation. The difference is that it no longer commutes with every operation.
+Write $\pi=\pi_\omega$ and $\Omega_\omega=[\mathbf1]$ for the representation and its cyclic vector. For each $b\in\mathcal M$ the functional $\psi_b(a)=\omega(b^*ab)$ is positive, because inserting a positive $a$ gives a nonnegative operator inside the reading. For an increasing family with supremum $a$ the same insertion preserves order and gives a uniform bound $\|b\|^2\|a\|$. Its strong limit can be tested at $bx$.
+=tavinsert \|(b^*a_i b-b^*ab)x\|=\|b^*(a_i-a)bx\| :: factor
+> \le\|b\|\|(a_i-a)bx\| :: adjoint norm
+> \longrightarrow0 :: @tasupremum
+> \sup_i b^*a_i b=b^*ab :: same strong limit by @tasupremum
+> \psi_b(a)=\sup_i\psi_b(a_i) :: A1015 applied to the inserted family
+Normality has thus transferred to each diagonal reading. For different vectors the same polarization used in @tavpolar separates a mixed reading into four diagonal ones. Hence a uniformly bounded net $a_i$ tending weakly to $a$ gives convergence on all pairs of the original classes.
+=tapairlimit \langle[b],\pi(a_i)[c]\rangle=\langle[b],[a_i c]\rangle :: @gnsrep
+> =\omega(b^*a_i c) :: GNS pairing
+> =\tfrac14\sum_\alpha\bar\alpha\psi_{b+\alpha c}(a_i) :: @tavpolar with the four phases
+> \longrightarrow\tfrac14\sum_\alpha\bar\alpha\psi_{b+\alpha c}(a) :: bounded weak continuity after @tanormalstrong
+> =\langle[b],\pi(a)[c]\rangle :: same identity at the limit
+These classes are dense. If the original norm bound is $C$, the limit satisfies it as well and $D_i=\pi(a_i)-\pi(a)$ has norm at most $2C$ by @gnsrep. Compare arbitrary vectors $u,v$ with $p=[b],q=[c]$ chosen close to them.
+=tavdensepair \langle u,D_i v\rangle-\langle p,D_i q\rangle=\langle u-p,D_i v\rangle+\langle p,D_i(v-q)\rangle :: insert the mixed term
+> |\langle u,D_i v\rangle-\langle p,D_i q\rangle|\le|\langle u-p,D_i v\rangle|+|\langle p,D_i(v-q)\rangle| :: triangle inequality
+> \le\|u-p\|\|D_i v\|+\|p\|\|D_i(v-q)\| :: @hilbertcs
+> \le\|D_i\|(\|u-p\|\|v\|+\|p\|\|v-q\|) :: operator norm
+> \le2C(\|u-p\|\|v\|+\|p\|\|v-q\|) :: uniform bound
+The error is arbitrarily small independently of the index. After choosing the approximants use @tapairlimit on them. The representation therefore preserves bounded weak limits on the entire new Hilbert space.
+### The part of the algebra that disappears
+Let $I$ consist of all $a$ with $\pi(a)=0$. It is a two-sided ideal, meaning a linear subspace closed under multiplication on either side by arbitrary elements of $\mathcal M$. Indeed $\pi(bac)=\pi(b)\pi(a)\pi(c)$ vanishes for $a\in I$, and preservation of adjoints puts $a^*$ in $I$ as well. The bounded weak continuity just proved will allow us to collect all the ranges of these invisible operators in a single projection.
+For a nonempty finite subset $F$ of $I$ put $B_F=\sum_{a\in F}aa^*$. This positive operator belongs to $I$. Its kernel identifies the directions perpendicular to every one of the selected ranges.
+=tavjoint \langle x,B_F x\rangle=\sum_{a\in F}\langle x,aa^*x\rangle :: linearity
+> =\sum_{a\in F}\|a^*x\|^2 :: adjoints
+> B_Fx=0\quad\Longleftrightarrow\quad a^*x=0\quad(a\in F) :: a vanishing sum of squares and the defining sum for the converse
+> \ker B_F=(\operatorname{span}\{ay:a\in F,\ y\in\mathcal H\})^\perp :: test against every y
+The complement of the kernel therefore has as its projection the spectral projection for strictly positive values. Using $h(s)=s/(1+s)$ from @tavcut, the multipliers $h(ns)$ increase to one at each positive $s$ and stay zero at zero. These approximations stay in the ideal since multiplication by the inverse in the algebra preserves it.
+=tavrange h(nB_F)=nB_F(\mathbf1+nB_F)^{-1} :: continuous calculus after @taresolvent
+> \pi(h(nB_F))=0 :: ideal property
+> [DEFINED] p_F=\mathbf1_{(0,\infty)}(B_F) :: spectral projection by @tathreshold
+> h(nB_F)\longrightarrow p_F\quad\text{strongly} :: bounded spectral convergence on each vector
+> \pi(p_F)=0 :: bounded weak continuity after @tapairlimit
+Increasing the finite subset increases the closed span of the ranges. By @tasupremum the projections converge strongly to a limit $p$ in the algebra. It fixes each of those ranges and vanishes on their common orthogonal complement, so it projects onto the closed span of all the ranges. Bounded weak continuity gives $\pi(p)=0$.
+For any $b$ in the algebra the image of $ay$ under $b$ is $(ba)y$, still in that span by the ideal property. The same holds for $b^*$, so $p$ commutes with the algebra. It is therefore a central projection. Every element in the kernel has range fixed by $p$, and conversely multiplication by $p$ gives only kernel elements.
+=tafaithrep a=pa\quad(a\in I) :: range of a lies in the range of p
+> I\subseteq p\mathcal M :: first inclusion
+> p\mathcal M\subseteq I :: p belongs to the ideal
+> I=p\mathcal M :: both inclusions
+> p\ne\mathbf1 :: the representation is unital and its cyclic vector is a unit vector
+> p=0\quad\text{for a factor} :: the only scalar projections are zero and one
+A factor thus loses no operation. In the general case $q=\mathbf1-p$ is the complementary central projection. The part $q\mathcal M$ acts on $q\mathcal H$ with identity $q$. It has the same represented image as the full algebra since $\pi(pa)=0$. It has zero intersection with $I$ because $pq=0$, so its representation is faithful. We may take the original algebra for a factor and this restricted algebra otherwise.
+### Recovering the original norm
+The GNS estimate @gnsrep rules out an increase of norm. A strict decrease would erase the part of $a^*a$ above the smaller squared norm. Put $s=\|\pi(a)\|^2$ and suppose $\|a\|^2>s$. There is a unit vector $x$ with output length greater than $\sqrt s$. The positive part $h_s(t)=\max(t-s,0)$ dominates $t-s$.
+=tavabove \langle x,h_s(a^*a)x\rangle\ge\langle x,(a^*a-s\mathbf1)x\rangle :: continuous functional calculus
+> =\|ax\|^2-s :: adjoint and unit input
+> >0 :: choice of x
+Thus the positive part is nonzero. Continuous functions on the bounded spectral interval pass through $\pi$ by the approximation after @taresolvent. Indeed a unital representation preserves inverses by multiplying the two inverse identities, preserves adjoints and finite products, and preserves norm limits by @gnsrep. On a restricted summand the identity in these formulas is $q$.
+=taviso \pi(h_s(a^*a))=h_s(\pi(a^*a)) :: continuous calculus
+> =h_s(\pi(a)^*\pi(a)) :: representation laws
+> =0 :: the spectrum lies in $[0,s]$
+> h_s(a^*a)=0 :: faithfulness
+This contradicts the positive reading in @tavabove. Equality of norms therefore holds, and a contraction in the image can be lifted to a contraction in the faithful summand.
+### Passing to a closed image
+The original space has a countable dense set by A1014, and so does the restricted space by applying $q$ to that set. The analogous assertion about the cyclic space still requires proof. First consider the original unit ball of operators in the faithful summand. List every pair of vectors from a countable dense set of vectors. The estimate @tavdensepair applies to differences of contractions on this space with $C=1$, so convergence of the countably many matrix elements suffices for all weak tests on the ball.
+Each of the listed readings of a sequence of contractions lies in a bounded disk. Choose a subsequence on which the first reading converges, then a further subsequence on which the second converges, continuing down the list. Taking the nth term of the nth subsequence gives convergence on all the listed pairs. The uniform estimate extends the Cauchy property to every pair. For that diagonal subsequence $a_j$ write the limiting pairing as $B(x,y)$.
+=tavball [DEFINED] B(x,y)=\lim_j\langle x,a_jy\rangle :: Cauchy limits
+> |B(x,y)|\le\|x\|\|y\| :: unit ball and @hilbertcs
+> B(x,y)=\langle x,ay\rangle :: @ninerep on the conjugated reading at fixed y
+> \|ay\|\le\|y\| :: supremum on unit x
+The pairing is conjugate linear in the first slot and linear in the second by taking limits, so uniqueness of the representing vector gives linearity of $a$. The limiting contraction belongs to the original algebra by weak closure. In the restricted case extend the operators by zero on the discarded space. Their matrix elements then use the projected inputs, and $qa=a$ persists under weak convergence. Thus every such sequence has a subsequence converging weakly in the faithful ball.
+The same countable tests provide a countable dense subset of this ball in the weak operator topology. For each positive integer $n$, divide the real and imaginary parts of the first $n$ readings into intervals of length $1/n$ with endpoints at integer multiples of $1/n$. Use half-open intervals to assign boundary points. Choose one contraction from every occupied box. For each $n$ only finitely many boxes occur because each reading is bounded. For any contraction the sequence of chosen representatives sharing its boxes converges on each listed pair and hence weakly.
+Apply the represented countable set to $\Omega_\omega$. A vector perpendicular to the resulting list is perpendicular to $\pi(a)\Omega_\omega$ for every contraction $a$ by @tapairlimit and its extension to all pairs. Scaling covers the algebra, so cyclicity forces this vector to vanish. The list has dense linear span by orthogonal projection, and finite combinations with rational real and imaginary coefficients give a countable dense set in the cyclic space.
+Now let $T$ be a contraction in the bicommutant of the represented algebra. Kaplansky density supplies represented contractions approximating $T$ on any finite list. Choose them successively within $1/n$ on the first $n$ inputs of the new dense list. The uniform bound extends convergence to all inputs. Lift each of these represented contractions to a contraction $a_n$ in the faithful summand by @taviso and extract a subsequence converging weakly there to $a$ by @tavball.
+=taimageclosed \langle u,Tv\rangle=\lim_j\langle u,\pi(a_{n_j})v\rangle :: strong approximation on the cyclic space
+> =\langle u,\pi(a)v\rangle :: bounded weak continuity after @tapairlimit
+> T=\pi(a) :: equality on all pairs
+> \pi(\mathcal M)''\subseteq\pi(\mathcal M) :: scale any nonzero operator to a contraction
+> \pi(\mathcal M)''=\pi(\mathcal M) :: reverse inclusion by commutation
+The bicommutant theorem now gives weak closure of the image. The detector in this cyclic representation acquires no extra operations by taking weak limits, and for a factor the passage to the new space has also retained every original operation with its norm.
+## exercises | Exercises
+### 1. An insensitive neighbor
+Repeat @localblocks for a two-state neighbor who can measure only diagonal matrices. Determine the commutant and exhibit a unitary in it that cannot be written $a\otimes\mathbf1$.
+## solutions | Worked solutions
+<details><summary>1. An insensitive neighbor</summary>
+Every diagonal test is a linear combination of the first label projection and the identity, since the second label projection is their difference. Commuting with the identity imposes no condition. Put both labels equal to one in the row and column tests of @localblocks.
+=taexblock T(\mathbf1\otimes e_{11})=\sum_{j=1}^2T_{j1}\otimes e_{j1} :: the column test
+> =T_{11}\otimes e_{11}+T_{21}\otimes e_{21} :: expand
+> (\mathbf1\otimes e_{11})T=\sum_{k=1}^2T_{1k}\otimes e_{1k} :: the row test
+> =T_{11}\otimes e_{11}+T_{12}\otimes e_{12} :: expand
+> T_{21}=0 :: match coefficients of the lower left unit
+> T_{12}=0 :: match coefficients of the upper right unit
+> T=T_{11}\otimes e_{11}+T_{22}\otimes e_{22} :: substitute in @localblocks
+The two surviving blocks are arbitrary. The row and column formulas agree for any such pair, so we have the whole commutant. Choosing opposite signs on the two labels tests whether every element could still act on the first detector alone.
+=taexunit [DEFINED] U=\mathbf1\otimes(e_{11}-e_{22}) :: choose opposite identity blocks
+> U^*=U :: diagonal real entries
+> U^*U=\mathbf1\otimes(e_{11}-e_{22})^2 :: multiplication of tensor factors
+> =\mathbf1\otimes(e_{11}+e_{22}) :: @taunit
+> =\mathbf1\otimes\mathbf1 :: complete pair of labels
+> UU^*=U^*U :: self-adjointness
+Both products give the identity. Since an operation on the first detector alone would have equal blocks, this unitary supplies the requested counterexample.
+</details>

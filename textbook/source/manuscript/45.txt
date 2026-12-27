@@ -1,0 +1,482 @@
+# The two-sheet trace and unresolved rates
+A detector that counts particles after two samples interfere can measure a purity. Such a measurement probes a different part of the spectrum from the ordinary information of Chapter 44. For the same array of rows, the logarithm of the two-sheet measurement has an extensive term determined by the geometry. There can be an additional extensive term, and its coefficient can be calculated.
+Take an array with $m$ entries in each row and about $\exp(0.30m)$ rows. At equal spacing the additional signal approaches $0.07811$ nat per copy. With about $\exp(0.40m)$ rows it vanishes per copy at every fixed spacing. Both measurements use all the allowed states. We will see how deleting twisted states can change even the answer with zero additional signal.
+## 45.1 | The two-sheet trace has a rate threshold
+### A calibration with cold atoms
+Consider the two-atom calibration in @thirteenparity. A balanced beam splitter mixes the copies, with one atom entering from each side. A split gives an odd count at either output. Bunching gives even counts. The question here is how much uncertainty the observed contrast gives in a logarithm.
+=parity45 \langle\Pi\rangle=1-2P(1,1) :: mean count parity from the split probability in @thirteenparity
+> [CITED] \langle\Pi\rangle=0.90\pm0.04 :: single-site interference of Islam and collaborators [^1]
+> p_-=0.90-0.04=0.86 :: lower end of the reported one-standard-deviation range
+> p_+=0.90+0.04=0.94 :: upper end
+For independent identical preparations with fixed particle number and ideal interference, the mean parity measures the expectation of swapping the two copies [^1]. Write $\rho$ for the density on the measured site. Use the second Rényi entropy of @purity36.
+=swap45 \langle\Pi\rangle=\langle{\rm Swap}\rangle=\operatorname{Tr}\rho^2 :: two-cycle trace in §27.3 and ideal calibration [^1]
+> S_2=-\log(0.90)\simeq0.10536\ {\rm nat} :: central value from @parity45 in @purity36
+> -\log p_+\simeq0.06188 :: lower entropy endpoint since the negative logarithm decreases
+> -\log p_-\simeq0.15082 :: upper entropy endpoint
+> S_2-(-\log p_+)=\log(0.94/0.90)\simeq0.04349 :: downward change in nats
+> -\log p_- - S_2=\log(0.90/0.86)\simeq0.04546 :: upward change in nats
+These two changes describe the transformation of the reported endpoints. Imperfect interference can lower the contrast even for a pure preparation. The calibration concerns a single site. A two-interval ratio in a finite system uses three purities by @purity36.
+### The two periods
+In a continuum theory we use the normalized vacuum partition ratio on two sheets. Joining the sheets along two intervals gives the torus of §36.7 [^2]. We take the logarithm of this ratio as the observable $I_2$. Its finite-system counterpart is the sum of the two marginal entropies of order two minus the joint entropy of that order. This convention specifies the geometric factor without assuming convergence of a particular density-matrix cutoff.
+!INPUT|A4501|
+Use $y$ for the log odds of the cross-ratio $x$, as in Chapter 44. We write $r$ for the height of the torus, called $y$ in @cover36. The complete elliptic integral below uses its parameter as the argument. Thus the elliptic modulus in a table using the modulus convention would be $\sqrt x$ [^3].
+=period45 [DEFINED] y=\log[x/(1-x)],\quad 0<x<1 :: position of the endpoints
+> x=e^y/(1+e^y) :: solve for the cross-ratio
+> [DEFINED] K(x)=\int_0^{\pi/2}\frac{du}{\sqrt{1-x\sin^2u}} :: complete elliptic integral of the first kind
+> [CITED] r=\frac{K(1-x)}{K(x)},\qquad \tau=\mathrm i r :: period in the convention of @divisor36 [^2][^3]
+> [DEFINED] t=\max(r,1/r) :: height after possible inversion
+The normalization can be checked at equal spacing and one unit to its right. In the second case inversion moves a short imaginary period to a long one.
+=sample45 x(0)=1/2,\qquad r(0)=t(0)=1 :: equal arguments of $K$
+> x(1)=e/(1+e)\simeq0.73106 :: log odds one
+> r(1)=K(1/(1+e))/K(e/(1+e))\simeq0.79861 :: numerical integration of @period45
+> t(1)=1/r(1)\simeq1.25217 :: larger height
+Let $W=C_m\wr S_b$ denote the row group. Write $Z_W$ for its full shifted trace and $Z_W^{\rm un}$ for the trace with the vacuum energy set to zero. The argument of a shifted trace is the complex period. An unshifted heat trace will take the inverse temperature, which includes a factor of $2\pi$.
+=shift45 [DEFINED] N=bm,\qquad c=N/2,\qquad k=\pi/12 :: copies, charge per ray and vacuum coefficient
+> [DEFINED] Z_W^{\rm un}(\beta)=\operatorname{Tr}e^{-\beta(L_0+\bar L_0)} :: sum over all levels of A4501
+> Z_W(\mathrm i r)=Z_W(\mathrm i t) :: modular inversion for the full spectrum of §40.3
+> =e^{2\pi t c/12}Z_W^{\rm un}(2\pi t) :: restore the shift in @thermal36
+> =e^{Nkt}Z_W^{\rm un}(2\pi t) :: charge per copy one half
+The divisor in @cover36 depends on the original cross-ratio even when the thermal sum is evaluated at the larger height. The following separation leaves only an unshifted count to be estimated.
+=geometry45 I_2(y)=\log Z_W(\mathrm i r)-\frac{c}{12}\log\frac{256(1-x)}{x^2} :: @cover36 for the full diagonal model
+> [DEFINED] U(y)=kt-\frac1{24}\log\frac{256(1-x)}{x^2} :: geometric contribution per copy
+> I_2(y)=NU(y)+\log Z_W^{\rm un}(2\pi t) :: @shift45 with $c=N/2$
+> U(0)=\pi/12-\tfrac38\log2\simeq0.00186920 :: @cover36 at the square
+> U(1)\simeq0.12538 :: unrounded inputs of @sample45
+Interchanging the observed intervals with their gaps interchanges the two elliptic integrals. This fixes the part of the answer odd in $y$ even for a finite array.
+=cross45 x(-y)=1/(1+e^y)=1-x(y) :: @period45
+> r(-y)=1/r(y),\quad t(-y)=t(y) :: swap numerator and denominator
+> U(y)-U(-y)=\tfrac1{24}\log\frac{x/(1-x)^2}{(1-x)/x^2} :: the height term cancels
+> =\tfrac1{24}\log\frac{x^3}{(1-x)^3} :: divide the fractions
+> =y/8 :: definition of $y$
+> I_2(y)-I_2(-y)=Ny/8 :: equal unshifted traces in @geometry45
+The coefficient of the ordinary information difference was $N/6$ in Chapter 44. The distinct slopes give a direct reason to separate the two experiments.
+### The one-copy signal
+Write $f$ for the shifted one-copy Ising trace of @thermal36. Define $s_2(y)$ to be the logarithm of its unshifted heat trace at the larger height. We can evaluate this from the cross-ratio and the two periods. Write $\theta_j,\eta$ for the theta and eta constants at $\mathrm i r$. They are positive there [^3]. All fractional powers in this calculation are positive real powers.
+=constants45 [CITED] \theta_2/\theta_3=x^{1/4},\qquad \theta_4/\theta_3=(1-x)^{1/4} :: @divisor36 and the complementary modulus [^3]
+> [CITED] 2\eta^3=\theta_2\theta_3\theta_4 :: theta product [^3]
+> 2(\eta/\theta_3)^3=(\theta_2/\theta_3)(\theta_4/\theta_3) :: divide the product formula by $\theta_3^3$
+> =x^{1/4}(1-x)^{1/4} :: insert the two ratios
+> =[x(1-x)]^{1/4} :: positive roots multiply
+> \eta/\theta_3=2^{-1/3}[x(1-x)]^{1/12} :: positive cube root
+> f(\mathrm i r)=\frac{1+\theta_2/\theta_3+\theta_4/\theta_3}{2\eta/\theta_3} :: @thermal36 divided by $\theta_3$
+> =\frac{1+x^{1/4}+(1-x)^{1/4}}{2^{2/3}[x(1-x)]^{1/12}} :: combine the three ratios
+The seed itself is modular invariant. We may therefore evaluate its shifted trace using the original period, then remove the vacuum shift at the larger height.
+=seed45 [DEFINED] s_2(y)=\log Z_1^{\rm un}(2\pi t) :: one full diagonal Ising copy
+> =\log f(\mathrm i t)-kt :: one-copy version of @shift45
+> =\log f(\mathrm i r)-kt :: inversion
+> s_2(-y)=s_2(y) :: the unshifted trace depends only on $t$
+> s_2(1)\simeq0.31823 :: @constants45 and @sample45
+The tie value controls the largest rate for which an extensive excess is possible. Both fourth roots in the numerator are equal there.
+=kappa45 f(\mathrm i)=\frac{1+2\cdot2^{-1/4}}{2^{2/3}2^{-1/6}} :: @constants45 at $x=1/2$
+> =2^{-1/2}+2^{1/4} :: divide by $2^{1/2}$
+> [DEFINED] \kappa=s_2(0)=\log(2^{1/4}+2^{-1/2})-\pi/12 :: @seed45
+> \simeq0.378112559392 :: natural logarithm
+> (\kappa-0.30)_+\simeq0.07811,\qquad(\kappa-0.40)_+=0 :: excesses proposed at the start of the chapter
+A nonzero eigenvalue of the unshifted energy gives a strictly decreasing contribution as $t$ increases. All the other contributions are nonincreasing. For $t\ge1$ the trace at one dominates the sum, so the sum is continuous and tends to its unique vacuum term at infinite height.
+On the positive side $x$ increases from one half to one. At every interior integration angle the integrand of $K$ increases with its argument. On compact subintervals below one the integrand is bounded, giving continuity. The numerator of $r$ therefore decreases and its denominator increases. At the endpoint monotone convergence gives
+=end45 K(1-x)\longrightarrow \pi/2\quad(x\uparrow1) :: dominated convergence to the constant one
+> K(x)\longrightarrow\int_0^{\pi/2}\frac{du}{\cos u} :: nonnegative increasing integrands
+> \int_0^{\pi/2}\frac{du}{\cos u}\ge\int_0^{\pi/2}\frac{du}{\pi/2-u} :: $\cos u=\sin(\pi/2-u)\le\pi/2-u$
+> =\infty :: logarithmic divergence
+> r\to0,\qquad t\to\infty :: @period45
+> s_2(y)\longrightarrow\log1=0 :: trace limit above
+Thus the curve in Figure 45.1 decreases strictly on the right. The area shading is drawn between the curve and the horizontal rate. Its height at a point will give the extra contribution at that spacing.
+%threshold45
+### What is counted in one row
+For two sites in one row there are four choices of spatial and temporal permutations. The identity pair leaves two independent copies. The other three choices give the remaining terms of @twoising36 because $C_2=S_2$. The distinction between shifts matters even on this small row. Write $f_m$ for the shifted trace on a cyclic row and $D_m(r)$ for its unshifted trace restricted to untwisted invariant states.
+=onerow45 f_2(\mathrm i)e^{-2k}\simeq2.834668 :: full two-site count of @twoising36
+> D_2(1)=\tfrac12 e^{-2k}[f(\mathrm i)^2+f(2\mathrm i)] :: the two terms with identity spatial action in §40.3 [^4]
+> =\tfrac12[e^{2\kappa}+Z_1^{\rm un}(4\pi)] :: @kappa45 and removal of the shift
+> \simeq1.669052 :: use the seed trace of @thermal36 at height two
+The second term is an exchange in time. Removing the spatial twists leaves that exchange in place. More generally a rotation by $a$ steps has $\gcd(a,m)$ cycles of the same length. Indeed the first return to a site takes the smallest positive number of steps for which the total displacement is divisible by $m$.
+=cycles45 [DEFINED] h_a=\gcd(a,m),\quad a=h_a a',\quad m=h_a m' :: remove the common divisor
+> m\mid la\quad\Longleftrightarrow\quad m'\mid l :: $a',m'$ are relatively prime
+> l_{\min}=m/h_a :: smallest positive multiple of $m'$
+> m/l_{\min}=h_a :: number of cycles
+In the trace with that rotation inserted, every site of a cycle must have the same energy label. Thus a label of energy $E$ is weighted by $\exp(-2\pi r l_{\min} E)$. For the identity spatial action the temporal average gives precisely
+=cyclicinv45 D_m(r)=\frac1m\sum_{a=0}^{m-1}\left[Z_1^{\rm un}(2\pi r m/h_a)\right]^{h_a} :: average over rotations acting on the tensor basis
+> [DEFINED] w(r)=\log Z_1^{\rm un}(2\pi r) :: log weight at the original height
+> D_m(r)\ge e^{mw(r)}/m :: keep the identity with $h_0=m$
+> D_m(r)\le e^{mw(r)} :: each heat trace is at most $e^{w(r)}$, with $h_a\le m$ and $w(r)\ge0$
+The full cyclic trace also retains the twisted spatial sectors. They contribute nonnegative traces after the projection in each sector. In particular the untwisted answer at the larger height is a lower bound there. For an upper bound one has to allow periods with a real part.
+### Controlling all the periods by one cold trace
+We first need a monotonicity property of a shifted trace $F(\mathrm i z)$. Each term is an exponential of a linear function of the positive height $z$. Some terms grow because the vacuum shift makes their energies negative. Positivity allows us to sum the convexity inequality term by term. Inversion gives equal endpoint values at $h$ and $1/h$. For example, between heights one half and two, the entire sum is bounded by its value at two.
+=cold45 [DEFINED] z=(1-\lambda)/h+\lambda h,\qquad 0\le\lambda\le1,\quad h\ge1 :: interval from $1/h$ to $h$
+> F(\mathrm i z)\le(1-\lambda)F(\mathrm i/h)+\lambda F(\mathrm i h) :: convexity of each exponential and convergence
+> =F(\mathrm i h) :: modular inversion
+> |F(X+\mathrm i z)|\le F(\mathrm i z) :: drop unit spin phases as in @phase35
+Both $f$ and $f_m$ satisfy these hypotheses by A4501 and the modular calculation of §40.3. We can take the absolute value before changing the height. This avoids having to reduce each complex period separately.
+Consider the cyclic trace at height $jt$ for a positive integer $j$. In a common orbit of two commuting permutations, let $d$ be the spatial cycle length and $a$ the number of spatial cycles. The factor for this orbit has imaginary part $ajt/d$ by §40.3. Its real part records the rotation on returning to the first cycle [^4].
+=orbit45 [DEFINED] z=ajt/d,\qquad h=adjt :: actual height and comparison height
+> h/z=d^2\ge1 :: $d$ is a positive integer
+> hz=(ajt)^2\ge1 :: $a,j\ge1$ and $t\ge1$
+> 1/h\le z\le h :: both comparisons
+> |f(X+\mathrm i z)|\le f(\mathrm i adjt) :: @cold45
+> =e^{kadjt} Z_1^{\rm un}(2\pi adjt) :: restore the shift
+> \le\exp(kadjt+s_2(y)) :: $adjt\ge t$ and the unshifted heat sum decreases
+Keeping the final comparison at $t$ is essential. Replacing it by the trace at one would give the same upper bound at all separations after removing the shift.
+Write $a_\nu d_\nu$ for the orbit sizes of a pair of rotations and $l$ for their number. In a cyclic group every pair commutes. The trace is an average over temporal rotations and a sum over spatial ones.
+=cyclic45 \sum_{\nu=1}^l a_\nu d_\nu=m,\qquad l\le m :: partition the row into nonempty orbits
+> \prod_{\nu=1}^l |f(\tau_\nu)|\le\exp(kmjt+l s_2(y)) :: multiply @orbit45 over the orbit periods $\tau_\nu$
+> \le\exp[m(kjt+s_2(y))] :: $s_2(y)\ge0$
+> f_m(\mathrm i jt)\le m\exp[m(kjt+s_2(y))] :: $m^2$ pairs with the divisor $m$ of §40.3
+> e^{-kmt}f_m(\mathrm i t)\ge D_m(t)\ge e^{ms_2(y)}/m :: keep the untwisted invariant subspace and use @cyclicinv45
+### Why the number of rows enters through a logarithm
+The outer action permutes whole cyclic rows. Its full trace uses the symmetric-product formula @project36 with seed $f_m$ [^4][^5]. In its generating function let $p$ count rows, with constant term one for the empty array. Use $n$ as the running number of rows and put $Z_n^{\rm row}=Z_{C_m\wr S_n}^{\rm un}(2\pi t)$. In the shifted formula each row brings a factor $\exp(kmt)$. We can remove it in the counting variable.
+=outer45 [DEFINED] H_{m,j}=\sum_{ud=j}\sum_{v=0}^{d-1} f_m((v+\mathrm i ut)/d) :: @series35 with positive divisors $u,d$
+> \log\sum_{n\ge0}p^n Z_n^{\rm row}=\sum_{j\ge1}(p e^{-kmt})^j H_{m,j}/j :: substitute $p e^{-kmt}$ in @project36
+> [DEFINED] B_{m,j}=e^{-kmjt} H_{m,j} :: unshifted coefficients before division by $j$
+> B_{m,1}=e^{-kmt}f_m(\mathrm i t) :: only $u=d=1$, $v=0$
+The spin projection in @cycle36 makes each sum over $v$ nonnegative. Specifically the sum of phases is $d$ for spins divisible by $d$ and zero otherwise. This is a statement about the whole rotation sum. Bounding absolute values also gives an upper estimate, now by applying @cold45 to the row theory.
+=outerbound45 [DEFINED] z=ut/d,\qquad h=jt=udt :: outer period and comparison height
+> h/z=d^2,\qquad hz=(ut)^2 :: use $ud=j$
+> |f_m((v+\mathrm i ut)/d)|\le f_m(\mathrm i jt) :: @cold45 because the ratio and the product are at least one
+> 0\le B_{m,j}\le j^2 e^{-kmjt} f_m(\mathrm i jt) :: spin projection and at most $j^2$ images as in @logbound35
+> \le j^2 m e^{m s_2(y)} :: @cyclic45
+For comparison, remove the spatial twists at both stages. Projection onto the invariants of the row rotations gives a tensor power of the invariant row space. Projecting this tensor power onto the invariants of the row permutations gives its symmetric power. If the unshifted energies on that row space are $E_l$, counted with multiplicity, each energy label may be occupied any number of times. Write $Z_n^{\rm keep}$ for this unshifted projected trace at the original height $r$.
+=keep45 \sum_{n\ge0}p^n Z_n^{\rm keep}=\prod_l(1-p e^{-2\pi r E_l})^{-1} :: @occupy35 with no twisted cycles
+> \log\sum_{n\ge0}p^n Z_n^{\rm keep}=\sum_{j\ge1}\frac{p^j}{j}\sum_l e^{-2\pi jr E_l} :: expand each negative logarithm by @occupy35 with $w=p e^{-2\pi r E_l}$
+> =\sum_{j\ge1}\frac{p^j}{j}D_m(jr) :: row heat trace
+> D_m(jr)\le D_m(r)\le e^{mw(r)} :: nonnegative energies and @cyclicinv45
+These expansions can first be read coefficient by coefficient. At each fixed degree all sums of weights converge by the heat trace assumption. We will evaluate them only where the logarithmic series converges absolutely.
+### One coefficient estimate for both counts
+Write $Z_n$ for either family of unshifted traces. In the full case take $s=s_2(y)$ and $B_j=B_{m,j}$. In the restricted case take $s=w(r)$ and $B_j=D_m(jr)$. Both have the vacuum and both obey the following bounds.
+=conditions45 \sum_{n\ge0}p^n Z_n=\exp\left(\sum_{j\ge1}p^j B_j/j\right) :: @outer45 or @keep45
+> Z_n\ge1,\qquad B_1\ge e^{ms}/m :: vacuum and the two identity terms in @cyclicinv45 and @cyclic45
+> 0\le B_j\le j^2 m e^{ms} :: @outerbound45 and @keep45
+For the coefficient of $p^b$, taking only the linear term in the exponent means selecting $b$ separate rows. The factorial divides out their ordering.
+=lower45 Z_b\ge B_1^b/b! :: all other contributions are nonnegative
+> \log Z_b\ge b(ms-\log m)-\log(b!) :: @conditions45
+> \ge b(ms-\log b)-b\log m :: each factor in $b!$ is at most $b$
+> \log Z_b\ge b(ms-\log b)_+-b\log m :: use $Z_b\ge1$ if $ms\le\log b$
+For the upper bound choose $p$ so that the first logarithmic coefficient remains small even when the row weight exceeds the number of rows. Take $m\ge2$.
+=select45 [DEFINED] p=m^{-2}\min(1,b e^{-ms}) :: positive and at most $1/4$
+> p m e^{ms}=m^{-1}\min(e^{ms},b) :: distribute the exponential
+> \le b/m :: use the second entry
+> -\log p=2\log m+(ms-\log b)_+ :: logarithm of the smaller factor
+The factor $m^{-2}$ leaves a summable majorant after the remaining powers of $p$ are included. Denote the logarithmic series by $L(p)$.
+=majorant45 L(p)\le m e^{ms}\sum_{j\ge1}j p^j :: @conditions45
+> =p m e^{ms}/(1-p)^2 :: differentiate the geometric series inside its radius
+> \le\frac{b/m}{(1-m^{-2})^2} :: @select45
+> \le16b/(9m) :: $m\ge2$
+> p^b Z_b\le e^{L(p)} :: select one nonnegative term as in @linear35
+> b\log p+\log Z_b\le L(p) :: take logarithms of positive quantities
+> \log Z_b\le L(p)-b\log p :: subtract the first term
+> \le16b/(9m)-b\log p :: use the bound just obtained on $L(p)$
+> \le16b/(9m)+b[2\log m+(ms-\log b)_+] :: substitute @select45
+The loss from the first projection and the error in the upper bound are both at most of order $b\log m$. This is small compared with $bm$ even though $b$ grows exponentially in $m$.
+=wreathtrace [DEFINED] R_m=(\log b)/m :: actual rate
+> b(ms-\log b)_+=bm(s-R_m)_+ :: factor the positive row length out of the positive part
+> \log Z_b=N(s-R_m)_++O(b\log m) :: @lower45 and @majorant45 with $N=bm$
+> I_2(y)=NU(y)+N(s_2(y)-R_m)_++O(b\log m) :: full case and @geometry45
+> \left|(s_2-R_m)_+-(s_2-R)_+\right|\le|R_m-R| :: the positive part has slopes zero and one
+> I_2(y)/N\longrightarrow U(y)+(s_2(y)-R)_+ :: $R_m\to R$ and $(\log m)/m\to0$
+!LEDGER|R131|For A4501 the finite-rate estimate is @wreathtrace. The exact crossing difference is @cross45.
+The limiting rate can converge slowly. For example choose $R=0.30$ at the tie and round the following number of rows up to the next integer. Eventually both positive parts are strictly positive by @kappa45.
+=slow45 [DEFINED] B=\exp(mR+\sqrt m),\qquad b=\lceil B\rceil :: sample sequence
+> 0\le\log b-\log B\le\log(1+1/B)\le1/B :: rounding and @logineq
+> R_m-R=m^{-1/2}+O(1/(mB)) :: divide by $m$
+> \frac{N[(\kappa-R)_+-(\kappa-R_m)_+]}{b\log m}=\frac{m(R_m-R)}{\log m} :: cancel $\kappa$ and use $N=bm$
+> =\frac{\sqrt m+O(1/B)}{\log m}\longrightarrow\infty :: a positive power dominates a logarithm
+Thus replacing the finite rate by its limit can incur an error larger than the bound in @wreathtrace.
+### The two edges and the cost of deleting sectors
+The additional signal per copy is positive just where $s_2(y)>R$. For $R\ge\kappa$ that set is empty, including at equality. For $0<R<\kappa$, continuity and strict decrease in @end45 give a unique positive root $y_2$ of $s_2(y_2)=R$. Evenness gives the interval $-y_2<y<y_2$. Numerically one can halve a bracket until the two endpoints give the same rounded value.
+=roots45 y_2(0.30)\simeq1.3105965573 :: solve @seed45 on $[0,3]$
+> y_2(0.34)\simeq0.6349490873 :: raise the horizontal line
+> y_2(0.37)\simeq0.1354358682 :: move it close to @kappa45
+The sector question uses the original height. Let $Z_{\rm inv}(\mathrm i r)$ be the shifted trace with only the invariant untwisted states. Its vacuum shift still uses $r$. The one-copy unshifted trace at $r$ differs from the one at $t$ by exactly the shift difference because the full one-copy theory is modular invariant.
+=original45 [DEFINED] v=k(t-r)\ge0 :: difference of the shifts per copy
+> w(r)=\log f(\mathrm i r)-kr :: @cyclicinv45 expressed with the shifted seed
+> =s_2(y)+v :: @seed45
+> N^{-1}\log Z_{\rm inv}(\mathrm i r)=kr+N^{-1}\log Z_b^{\rm keep} :: restore the original shift
+> =kr+(s_2(y)+v-R)_++o(1) :: restricted case of @wreathtrace
+> N^{-1}\log Z_W(\mathrm i r)=kt+(s_2(y)-R)_++o(1) :: full case and @shift45
+What is lost by removing the spatial twists? Put $a=R-s_2(y)$. The two positive parts change at different rates, one at $a=0$ and the other at $a=v$.
+=deletion45 \frac1N\log\frac{Z_W(\mathrm i r)}{Z_{\rm inv}(\mathrm i r)}=v+(-a)_+-(v-a)_++o(1) :: subtract @original45
+> v+(-a)_+-(v-a)_+=\begin{cases}v-a-(v-a)&a\le0\\v-(v-a)&0<a<v\\v&a>0,\ a\ge v\end{cases} :: remove the positive parts on their respective supports
+> =\min\{v,a_+\} :: the three values are zero, $a$ and $v$
+For $y\le0$ the heights agree and this loss per copy tends to zero. For every fixed $y>0$ and $R>\kappa$ both entries of the minimum are positive. In the opening example with the larger rate take $y=1$.
+=deleteexample45 (s_2(1)-0.40)_+=0 :: @sample45 and @seed45
+> v=k[t(1)-r(1)]\simeq0.11874 :: unrounded periods in @sample45
+> 0.40-s_2(1)\simeq0.08177 :: unrounded @seed45
+> \lim_{N\to\infty}N^{-1}\log[Z_W(\mathrm i r)/Z_{\rm inv}(\mathrm i r)]\simeq0.08177 :: smaller entry of @deletion45
+The extra term in the two-sheet information vanishes per copy, yet the discarded states affect the leading coefficient. The logarithm of this trace ratio tests deletion. It assigns no separate entropy to the discarded sectors. It also gives no formula for the ordinary information of the additive pair.
+!LEDGER|R132|The inference from zero extensive excess to removable twisted sectors fails by @deleteexample45.
+## 45.2 | Which limits have been compared?
+Before using the threshold to formulate a new problem, we should check which parts of it have already been obtained in other limits. The order of the permutation actions matters even if the array is square. Consider three rows of three. Write $G$ for the group used here and $G'$ for a group which permutes freely within each row but only rotates whole rows.
+=actions45 |G|=3^3\cdot3!=162 :: three internal rotations per row, then all row permutations
+> |G'|=(3!)^3\cdot3=648 :: six internal permutations per row, then one common rotation
+The two sector sums already have different divisors at nine sites. The discrepancy in group orders alone says nothing about which trace is greater. To use a result for these sums we have to identify the action as well as the spectrum.
+### Fixed seed and growing seed
+The normalized torus formula and the extensive term for a fixed seed in the symmetric product are due to Headrick [^2]. At the tie we can keep the subleading term using @tietrace36. Write $I_{2,S_N}$ for that answer. The positive constant from the two coincident poles in Chapter 36 is denoted by $C$. For the Ising seed their common exponential coefficient is $k$.
+=symmetric45 Z_N(1)e^{-kN}=N(C+o(1)),\qquad C>0 :: @tietrace36 for the fixed Ising seed
+> \log Z_N(1)=kN+\log N+\log C+o(1) :: take logarithms at a positive limit
+> I_{2,S_N}(0)=NU(0)+\log N+O(1) :: @cover36 and @geometry45
+In the outer application of the symmetric formula in §45.1, every change of $m$ changes the seed. For example, its charge is $m/2$ and the unshifted trace of the seed at the square grows exponentially.
+=growing45 e^{m\kappa}/m\le e^{-km}f_m(\mathrm i)\le m e^{m\kappa} :: @cyclic45 with $j=t=1$
+> m\kappa-\log m\le\log[e^{-km}f_m(\mathrm i)]\le m\kappa+\log m :: take logarithms of the positive bounds
+> \kappa-\frac{\log m}{m}\le m^{-1}\log[e^{-km}f_m(\mathrm i)]\le\kappa+\frac{\log m}{m} :: divide by the positive row length
+> -\frac{\log m}{m}\le m^{-1}\log[e^{-km}f_m(\mathrm i)]-\kappa\le\frac{\log m}{m} :: subtract the rate
+> \left|m^{-1}\log[e^{-km}f_m(\mathrm i)]-\kappa\right|\le(\log m)/m :: combine the two bounds on the difference
+The fixed-seed result allows constants depending on this trace. It would take a bound on that dependence to substitute a new seed at each rank. The proof in §45.1 uses a bound at every outer degree.
+### Fixed energy and an entire heat trace
+The iterated construction is in Haehl and Rangamani [^4]. Their Theorem 6 uses the symmetric group first. The discussion after their Eq. (6.8) treats the order used here at a fixed cutoff in conformal dimension. Belin, Keller and Maloney give the orbit formula and analyze large-rank spectra [^6]. Their square array example has two symmetric actions. Hartman, Keller and Stoica give conditions on the light spectrum for a universal leading thermal answer [^7].
+Here is the difficulty in using fixed-cutoff data. As a numerical illustration of the weights take a list with a vacuum and $2^m$ extra entries of energy $m$. At inverse temperature $\log 2$ these entries matter for all $m$. A counter that ignores levels above energy ten will eventually see only the vacuum.
+=cutlist45 Z_m(\log2)=1+2^m e^{-m\log2}=2 :: count the complete list
+> Z_{m,\le10}(\log2)=1\qquad(m>10) :: the entire second level is missing
+> \log Z_m-\log Z_{m,\le10}=\log2 :: same inverse temperature
+This list illustrates the order of the limits. It has no assumed conformal or modular properties. In the physical problem the needed estimate must control the growing range of energies admitted by a thermal sum. A criterion in terms of the weight of light states also requires an estimate of that weight for the chosen action.
+=tracepriority [DEFINED] A_{b,m}(y)=I_2(y)-NU(y)-N(s_2(y)-R_m)_+ :: quantity whose size distinguishes the estimates
+> |A_{b,m}(y)|\le 2b\log m+16b/(9m) :: @lower45 and @majorant45 for $m\ge2$
+The question of priority concerns this simultaneous limit, including the bound at the actual rate. The comparisons above do not decide who first obtained such an estimate. The derivation in §45.1 is independent of the answer.
+!LEDGER|R137|Priority for @tracepriority in the simultaneous limit remains open.
+## 45.3 | Which edge occurs first?
+The rate $0.30$ gives a positive two-sheet edge near $1.31$. For the ordinary measurement one first needs to know whether the chosen rate exceeds the information of a single copy at the tie. In particular, the numerical roots in @roots45 give no ordinary edge by themselves.
+!INPUT|A4502|
+Write $i(y)$ for the one-copy ordinary vacuum information and $I_0=i(0)$. For $R>I_0$ the positive ordinary edge $d$ obeys @edge44. To see what the ordering would require, consider a detector at $y=1$ and suppose the rate has been chosen to put the ordinary edge just there.
+=compareone45 R=i(1)\ge I_0+1/12 :: @edge44
+> s_2(1)\simeq0.31823 :: @seed45
+> (s_2(1)-R)_+>0\quad\Longleftrightarrow\quad i(1)<s_2(1) :: put $R=i(1)$
+The first line supplies only a lower bound on the number to be compared with the second. The need for the actual ordinary information persists at other spacings.
+### Comparing the two functions
+Assume for the moment $I_0<R<\kappa$. We can read the order by substituting one edge into the other function. At positive log odds the ordinary seed curve increases strictly while the thermal curve decreases strictly.
+=thresholdorder s_2(d)-R=s_2(d)-s_2(y_2) :: defining equation for the two-sheet edge
+> \operatorname{sgn}(s_2(d)-R)=\operatorname{sgn}(y_2-d) :: strict decrease in §45.1
+> s_2(d)-R=s_2(d)-i(d) :: ordinary edge
+To decide how often the order can change, set $H(y)=i(y)-s_2(y)$ on the nonnegative axis. It is continuous by §44.2 and @end45. Take $u>v\ge0$.
+=comparecurves45 H(u)-H(v)=i(u)-i(v)+s_2(v)-s_2(u) :: subtract the definitions
+> >(u-v)/12 :: @edge44 and strict decrease of $s_2$
+> H(0)=I_0-\kappa :: tie values
+> H(u)\ge I_0+u/12-\kappa :: @edge44 and maximal value of $s_2$
+> H(u)\longrightarrow+\infty :: let $u$ increase
+If $I_0\ge\kappa$ there is no common positive point. Every ordinary rate above $I_0$ has zero extensive two-sheet excess. If $I_0<\kappa$, the intermediate value theorem and strict increase give exactly one positive zero $u_*$. Write $R_*$ for the common value there.
+=exchange45 I_0<i(u_*)=R_*=s_2(u_*)<\kappa :: positive coordinate on both curves
+> R<R_*\quad\Longleftrightarrow\quad d<u_* :: $R=i(d)$ and strict increase
+> d<u_*\quad\Longleftrightarrow\quad H(d)<0 :: unique zero
+> H(d)<0\quad\Longleftrightarrow\quad y_2>d :: @thresholdorder
+Here $R$ stays inside $(I_0,\kappa)$. Equality puts the edges together at $u_*$. For the remaining rates in that interval the ordinary edge is farther from zero. The comparison leaves the sign of $I_0-\kappa$ undetermined. A rigorous upper or lower bound on the same seed's ordinary information that excludes $\kappa$ would decide it. The thermal trace alone gives only the second number.
+!LEDGER|R142|The relative order of $I_0$ and $\kappa$ is open. The ordering implications in @thresholdorder and @exchange45 are conditional.
+## 45.4 | Which twists can the two laboratories measure?
+The two-sheet calculation sums over whole spatial sectors. An ordinary experiment on separated regions has another requirement. A proposed test must be available to the two laboratories. An operation in a single larger diamond containing both laboratories can use observations in the intervening gap.
+At the tie take three rows and label an exchange by the two row numbers. Suppose Alice uses $(12)$ and Claire uses its inverse, again $(12)$. Relabel rows two and three in Alice's laboratory only. Permutations act from right to left.
+=relabel45 [DEFINED] h=(12),\quad u=(23) :: proposed twist and local relabeling
+> uhu^{-1}=(13) :: transport the moved pair by $u$
+> (uhu^{-1})h^{-1}=(13)(12)=(123) :: follow each of the three rows
+> \ne 1 :: the new labels fail the matching test
+The effect survives averaging over which pair was exchanged. To see why, keep the labels until after applying the two local projections.
+### Two independent invariant projections
+We test a proposal with distinguishable group labels. In one laboratory let $e_h$ denote the coordinate for inserting a permutation $h$. In the other let $e_k$ play the same role. A relabeling by $u$ before and after the operation replaces $h$ by $uhu^{-1}$. First take scalar coefficients in this basis. The local test requires invariance in each laboratory. For a sum of products of independently invariant local operations this follows by applying each projection to the corresponding factor. It persists under limits of the coefficients, since there are finitely many labels at fixed rank.
+=local45 [DEFINED] L_u e_h=e_{uhu^{-1}},\qquad P=|G|^{-1}\sum_{u\in G}L_u :: conjugation and averaging on one list of labels
+> L_w P=P :: multiplication by $w$ permutes the summands
+> P e_h=e_h\quad(h\text{ central}) :: all conjugates agree
+> (P\otimes P)(a\otimes c)=a\otimes c\quad(Pa=a,\ Pc=c) :: independent readouts
+> (L_u\otimes L_w)(P\otimes P)=P\otimes P :: invariance under separate relabelings
+For example, an auxiliary space with a basis indexed by the elements of $G$ distinguishes left multiplication by each of them. Applying a linear combination of the corresponding permutation matrices to the vector labeled by the identity returns the list of coefficients. In the local projection test these are separate coordinates. The calculation tests this label prescription without assuming that every invariant coefficient list is physically realizable.
+Take a conjugacy class $\mathcal C$ of size $K$ and try to match the inverse on the second leg. For an outer exchange of three unrotated rows in the permutation subgroup, the three choices give a list of length three. With rotations included the conjugacy class can be larger. It still contains the two distinct labels in @relabel45.
+=matched45 [DEFINED] X=\frac1K\sum_{h\in\mathcal C} e_h\otimes e_{h^{-1}} :: matched proposal
+> (L_u\otimes L_u)X=\frac1K\sum_{h\in\mathcal C}e_{uhu^{-1}}\otimes e_{(uhu^{-1})^{-1}} :: conjugation respects inverse
+> =X :: simultaneous relabeling permutes the class
+Suppose $K>1$. Choose $h$ in the class and $u$ which moves it. Invariance under this one relabeling already fails.
+=inversepair X_{uhu^{-1},h^{-1}}=0 :: the only first label paired with $h^{-1}$ is $h$
+> [(L_u\otimes1)X]_{uhu^{-1},h^{-1}}=1/K :: the pair $(h,h^{-1})$ moved to this coordinate
+> (L_u\otimes1)X\ne X :: compare the two entries
+> (P\otimes P)X\ne X :: every list fixed by the projection obeys @local45
+!LEDGER|R133|The inverse-pair prescription for noncentral class labels fails the separate local projection test in @inversepair.
+For a uniform relabeling all conjugates have the same probability. Indeed if $v$ carries one possible conjugate to another, multiplying any relabeling on the left by $v$ carries one set of choices bijectively to the other. This also works on the inverse class.
+=projectpair45 P e_h=K^{-1}\sum_{a\in\mathcal C}e_a :: uniform class for $h\in\mathcal C$
+> P e_{h^{-1}}=K^{-1}\sum_{c\in\mathcal C^{-1}}e_c :: inversion pairs the two classes bijectively
+> (P\otimes P)X=K^{-2}\sum_{a\in\mathcal C,\ c\in\mathcal C^{-1}}e_a\otimes e_c :: all $K$ input terms have the same image
+> \sum_{a\in\mathcal C}[(P\otimes P)X]_{a,a^{-1}}=1/K :: $K$ matched entries among $K^2$
+For the three exchanges in the permutation subgroup this gives nine entries, of which three still match. The factor one third counts matched weight in the label list. A physical signal would require evaluating the operators attached to the labels.
+### Why larger cycles remain a question
+A bound obtained by counting surviving terms depends on how many terms can occur. An empty sum is zero. For $L\ge1$ let $q_1,\ldots,q_L$ be scalar amplitudes of total squared size at most $e^{-v}$. For a sum in which their phases can agree the elementary bound is
+=support45 \left|\sum_{l=1}^L q_l\right|\le\sqrt L\left(\sum_l|q_l|^2\right)^{1/2} :: Cauchy–Schwarz
+> \le\exp[(\log L-v)/2] :: insert the squared size
+The bound vanishes when $v$ is a positive fraction of $N$ and $\log L=o(N)$. Consider the number of possible outer cycles of length $l$, requiring zero total rotation modulo $m$ around the cycle. With $l$ distinct rows choose their order up to cyclic shift. All but the last of the $l$ rotations are free.
+=cyclelist45 [DEFINED] K_l=\frac{b(b-1)\cdots(b-l+1)}{l}\,m^{l-1}\qquad(2\le l\le b) :: the last rotation cancels the sum of the rest modulo $m$
+> K_2=b(b-1)m/2 :: one free shift for an exchange
+> K_b=(b-1)!\,m^{b-1} :: every row moves
+> K_2\le b(b-1)m :: omit the divisor two
+> \le b^2m :: bound the second factor by $b$
+> \log K_2\le\log(b^2m) :: logarithm increases on the positive axis
+> =2\log b+\log m :: logarithm of a product
+> (\log K_2)/N\longrightarrow0 :: $N=bm$ and $R_m\to R$
+For a cycle through every row, compare the count directly with the order of the row group. A cycle through all $b$ rows accounts for a fraction $1/b$ of the permutations. The rotation constraint leaves a fraction $1/m$ of the possible shifts.
+=extensive45 K_b/|G|=\frac{(b-1)!m^{b-1}}{b!m^b}=\frac1{bm} :: compare @cyclelist45 with the group order
+> N^{-1}\log K_b=N^{-1}\log|G|-(\log N)/N :: logarithm of the ratio
+> \longrightarrow R :: @factorial40 with $\#K_0=m$ and $(\log b)/m\to R$
+At $v=RN/2$, for example, using $L=K_b$ in @support45 gives a growing upper estimate. Also, operators can transform along with the labels. Replacing them by scalar coefficients could discard their correlations with the permutations. A bound for a fixed number of products of local operators would need to control the number as it increases. The least number of such products in a finite sum is its tensor rank. The question is whether extensive cycles with operator coefficients and growing tensor rank can sustain a nonvanishing signal in the ordinary experiment.
+!LEDGER|R134|The separate projection, scalar count and bounded-rank considerations leave the extensive operator-coefficient problem open.
+## 45.5 | How small a reference probability forces a small signal?
+A signal bound can give useful information even without a classification of twist operators. We want a single estimate that applies to every test, including whichever test turns out to work best. For scale, suppose the threshold of the estimate is $v_0=100$. A reference second moment bounded by $e^{-120}$ would put the signal twenty units beyond this threshold. A second moment of $e^{-80}$ would be equally far on the other side. The two bounds have quite different uses.
+### What a filter would have to do
+Use the full pair at the tie with $R>I_0$. Write $\rho$ for its vacuum state and $\eta=\rho E_AE_C$ for the state obtained by taking the two conditional expectations as in §44.5. For each $v\ge0$ permit every self-adjoint $X$ in the pair with norm at most two and with $\eta(X^2)\le e^{-v}$. In particular we allow tests whose two conditional means are nonzero. The index bound already supplies one threshold.
+=index45 |\rho(X)|^2\le\rho(X^2) :: Cauchy–Schwarz in the unit vacuum vector
+> \rho(X^2)\le g\eta(X^2) :: §44.5 on the positive square with $g=|G|$
+> |\rho(X)|^2\le g\eta(X^2) :: combine the preceding inequalities
+> \le g e^{-v} :: reference constraint
+> |\rho(X)|\le\sqrt{g e^{-v}} :: take the nonnegative square root
+> =\exp[(\log g-v)/2] :: write the root as an exponential
+> (\log g)/N\to R :: §44.1
+The threshold here is linear in $N$. To understand the effect of a smaller threshold, consider a filter chosen before the test. By a filter here we mean a construction of a functional $\ell_N$ which approximates the vacuum mean uniformly and is bounded in the second norm of the reference state. For example, if a vector $a_N$ represents the functional against the vector of $X$ in the reference representation with unit state vector $\xi_\eta$, the needed norm estimate has the following form.
+=filter45 [ASSUMED] \ell_N(X)=\langle a_N,X\xi_\eta\rangle,\qquad\|a_N\|\le 2e^{v_0/2} :: a possible representation of the bound
+> |\ell_N(X)|\le 2e^{v_0/2}\|X\xi_\eta\| :: Cauchy–Schwarz
+> \|X\xi_\eta\|^2=\eta(X^2)\le e^{-v} :: self-adjoint test
+> |\ell_N(X)|\le 2\exp[(v_0-v)/2] :: take square roots
+Here $v_0$ can depend on the array. Suppose that this final estimate holds, with or without such a vector representation. Write $\epsilon_N$ for a common error valid on the entire self-adjoint ball of radius two.
+=cutoffquestion [ASSUMED] \sup_{X=X^*,\,\|X\|\le2}|\rho(X)-\ell_N(X)|\le\epsilon_N,\qquad\epsilon_N\to0 :: uniform approximation
+> |\rho(X)|\le|\ell_N(X)|+\epsilon_N :: triangle inequality
+> \le2\exp[(v_0-v)/2]+\epsilon_N :: @filter45 for an admissible test
+> 2\exp[(100-120)/2]\simeq0.00009080 :: exponential term above the threshold
+> 2\exp[(100-80)/2]\simeq44052.93 :: exponential term below the threshold
+The last number gives less information than the norm bound two. To make the estimate useful at every $v=\delta N$ for fixed $\delta>0$, it would suffice to get $v_0=o(N)$ with a common vanishing error.
+### The size of the threshold matters
+Two scales worth testing are the complementary label allowance and a square calculation using the balanced strip and stress inputs of §§36.1, 36.3 and 39.4. The latter involves the square coefficient $a_c$ per unit charge in §39.4. Converting charge to copies divides this coefficient by two. At the tie the thermal contribution in @wreathtrace supplies a possible additional term. Take the smaller of the two as the proposed threshold per copy. We will test what it would imply if a filter reached that threshold.
+=scales45 [DEFINED] a_c=\pi/6-4G_{\rm Cat}/(3\pi)\simeq0.134851 :: Catalan constant as in §39.4
+> [DEFINED] \lambda_1=R-I_0,\qquad\lambda_2=a_c/2+(\kappa-R)_+ :: scales per copy
+> \lambda_1>0,\qquad\lambda_2\ge a_c/2>0 :: supercritical ordinary rate and nonnegative positive part
+> \lambda=\min(\lambda_1,\lambda_2)>0 :: both scales are strictly positive
+> [ASSUMED] v_0/N\longrightarrow\lambda :: test even the smaller of these linear scales
+> (v_0-\delta N)/N\longrightarrow\lambda-\delta :: fix the tested slope first
+Thus even this choice makes the exponential decay only for slopes above $\lambda$, with the case of equality depending on the subleading error. Slopes below $\lambda$ require another argument. The upper estimate diverges there while the signal remains bounded.
+A sublinear threshold would have a concrete consequence for the ordinary information. Use the smaller class of doubly centered tests defining $W(v)$ in §44.5. Each lies in our larger class since its spectrum is contained in $[-2,1]$.
+=sublinear45 [ASSUMED] v_0=o(N) :: proposed improvement in @cutoffquestion
+> v_0\le\delta N/2 :: eventually at each fixed $\delta>0$
+> 0\le W(\delta N)\le2e^{-\delta N/4}+\epsilon_N :: common bound for the supremum
+> W(\delta N)\longrightarrow0 :: squeeze
+> 0\le\limsup T(0)/N\le\delta\qquad(0<\delta<R) :: the rectangle estimates of §44.5
+> T(0)/N\longrightarrow0 :: let $\delta$ decrease to zero
+Here $T=I_M-I_O$ is the difference of full and additive information. By §44.2 the additive information per copy already tends to zero at the tie.
+### Keeping the vacuum
+Why does keeping the lowest physical energies fail to supply the missing comparison? Let $P_E$ be the spectral projection of the physical Hamiltonian onto energies from zero to $E$. It retains the vacuum $\Omega$ even for $E=0$.
+=keepvac45 P_E\Omega=\Omega :: vacuum energy zero
+> \rho(P_E X P_E)=\langle P_E\Omega,X P_E\Omega\rangle :: projection is self-adjoint
+> =\rho(X) :: both outer vectors are unchanged
+In this display the vacuum functional is evaluated as a vector state on the whole Hilbert space. The compressed operator may lie outside the algebra of the pair. Its vacuum mean contains exactly the unknown quantity. For the bound in @filter45 we would still need a comparison with the second norm in the averaged state. The heat representation of §41.3 concerns a map between two regions with modular weights on its two sides. Cutting off the singular values of that map is a different operation. Whether a uniform estimate with sublinear threshold can be achieved is open.
+!LEDGER|R135|The sublinear threshold in @sublinear45 is a hypothesis. Projection in physical energy as in @keepvac45 leaves the needed bound on the functional unresolved.
+## 45.6 | Cutting each row into shorter rows
+Suppose we keep all the sites and change only which permutations are allowed. In a row of six sites take the even sites as one new row and the odd sites as another. Number the sites starting at zero. A shift by one takes the even row to the odd row without changing the position inside it. It takes the odd row to the even row with an extra shift of one.
+=six45 (0,2,4)\longmapsto(1,3,5) :: shift each entry by one
+> (1,3,5)\longmapsto(2,4,0) :: last entry wraps modulo six
+> (0,2,4)\longmapsto(2,4,0) :: two successive shifts on the first row
+This organization preserves the original rotations, but also allows rotations of the even sites alone. Such a rotation fixes every odd site and moves some even sites, which a rotation of the entire row cannot do.
+### The inclusion and the new rate
+Fix an integer $q>1$ dividing $m$ and put $l=m/q$. In each old row write a position as $j=qk+a$ with $0\le a<q$ and $0\le k<l$. The new row is specified by the old row and the residue $a$. Write a rotation as $qh+c$ with $0\le c<q$. The quotient of $a+c$ by $q$ gives the carry.
+=carry45 [DEFINED] a'=(a+c)\bmod q,\qquad e=\lfloor(a+c)/q\rfloor :: remainder and carry
+> j+qh+c=q(k+h+e)+a' :: insert $a+c=qe+a'$
+> k'=(k+h+e)\bmod l :: reduction of the old position modulo $ql$
+> (a,k)\longmapsto(a',k') :: permute the residues and rotate each new row
+Permuting entire old rows also permutes the new ones. Both kinds of generators therefore act in the finer group. With $W(b,m)=C_m\wr S_b$ this gives
+=rowcut W(b,m)\subset W(bq,m/q) :: realize the old permutations on the same labeled sites by @carry45
+> (bq)(m/q)=N :: the number of sites is unchanged
+> \frac{\log(bq)}{m/q}=q R_m+q\frac{\log q}{m} :: expand the logarithm
+> \longrightarrow qR :: fixed $q$ and $m\to\infty$
+Since $R>I_0$, both arrays are in the ordinary regime of §44.2. The two-sheet comparison for the same arrays is immediate at every fixed geometry.
+=cuttrace45 \lim\frac{I_{2,\rm fine}(y)-I_{2,\rm old}(y)}N=(s_2(y)-qR)_+-(s_2(y)-R)_+ :: @wreathtrace with the same $U$
+> \le0 :: $qR>R$
+At the tie, for example, the rate $0.30$ becomes $0.60$ for $q=2$. The excess falls from about $0.07811$ to zero per copy. This example uses only the positive-rate condition of the trace calculation.
+### What can be ordered for ordinary information
+In the tensor theory the fixed operators for the larger group form a smaller algebra. They are automatically fixed by every old permutation. The vacuum and its product reference on the smaller pair are restrictions of the corresponding states on the larger pair, using the tensor realization of §40.1.
+=fixedcut45 F(J)^{W(bq,m/q)}\subset F(J)^{W(b,m)} :: apply @rowcut on each interval $J$
+> I_{O,\rm fine}(0)\le I_{O,\rm old}(0) :: restrict both states to the two smaller local algebras by @restrictrel
+For full measurements the spatial twists change too. The projections in §45.4 test particular label choices. They give no map from one full pair to the other preserving the two required states. Define the change in full information by
+=finequestion45 [DEFINED] D_N=\frac{I_{M,\rm fine}(0)-I_{M,\rm old}(0)}N :: change per site
+Does the upper limit of this difference stay at or below zero for every fixed subdivision?
+Even a positive answer would compare only these linked sequences. If one had a nonincreasing bound of the right kind for every real rate, one could say more. Suppose the upper limiting ordinary tie value per copy were a function $e(R)$ of the rate alone, nonincreasing on $(I_0,\infty)$. Then for $I_0<R'<R$,
+=monotone45 [ASSUMED] 0\le e(R)\le e(R') :: proposed ordering for all rates
+> e(R')\le d(R')/12 :: tie chord of §44.4
+> d(R')/12\longrightarrow0\quad(R'\downarrow I_0) :: same section after taking the array limit
+> e(R)=0 :: squeeze
+The factors $q$ available in @rowcut do not approach one from above. They cannot implement the passage through all the intermediate rates in @monotone45.
+!LEDGER|R136|The full comparison @finequestion45 is open. The stronger monotonicity used in @monotone45 is also unproved.
+## 45.7 | The ordinary tie for a fixed symmetric seed
+For the full symmetric action $S_N$, take the diagonal Ising theory at $x=1/2$. Here there is one fixed seed and the number of copies grows. Before drawing a conclusion from the two-sheet measurement, compare its known correction at a million copies with the square root of the charge.
+=million45 \log(10^6)=6\log10\simeq13.82 :: size of the logarithmic term in @symmetric45
+> \sqrt c=\sqrt{10^6/2}\simeq707.11 :: charge per ray
+> \frac{\log N}{\sqrt{N/2}}\longrightarrow0 :: powers dominate logarithms
+These are two distinguishable scales. The first comes from counting allocations to the two poles. The second is the fluctuation scale of a sum of centered independent contributions. Under the stress hypotheses of §34.4 the ordinary information at the tie already grows at least as fast as a positive constant times the square root of the charge, by §38.4. The logarithmic correction in the two-sheet result would be too small. Does the ordinary information stay on the fluctuation scale or grow faster?
+For example, take the testing probability $b_\phi(l)$ of §39.4. It is the vacuum probability of the positive support of the difference between the vacuum functional and $e^l$ times the twirled one. Keep the symmetric hypotheses of Chapter 39. The additive part is bounded, so §39.5 and §39.6 give
+=symmetrictie I_M(0)=o(c)\quad\Longleftrightarrow\quad T(0)=o(c) :: bounded difference in §39.6
+> \Longleftrightarrow\quad b_\phi(\epsilon c)\to0\ \text{for every fixed }\epsilon>0 :: threshold criterion of §39.5
+> c=N/2 :: specialize to the Ising family
+The criterion asks for every positive slope, including those below the large-slope estimates of §39.4. Chapter 39 also shows how two abstract laws can satisfy the available moment constraints while differing on the question of linear growth. To use the row comparison of §45.6 instead one might try to split every row down to single sites.
+=singles45 q=m\quad\Longrightarrow\quad W(bq,m/q)=C_1\wr S_N=S_N :: the inner action becomes trivial
+> m/q=1 :: no growth of the new row length
+> \log(bq)/(m/q)=\log N\longrightarrow\infty :: outside the finite-rate hypothesis
+Thus this choice violates both the fixed subdivision in @rowcut and the growing-row limit. The rate of ordinary information at the symmetric tie remains unknown. Even a proof of sublinear growth would still leave the scale and its coefficient to determine.
+!LEDGER|R138|The ordinary full symmetric tie rate is open. Neither @symmetric45 nor the proposed wreath comparison supplies it.
+## 45.8 | The signal left inside the ordinary window
+We finish with the growing rows and $R>I_0$. At the tie the extra contribution to the two-sheet result is now known for every such rate. What experiment would settle the corresponding question about ordinary information?
+First distinguish what is already fixed. Use $y$ in the open interval $(-d,d)$ of §44.2. On the positive side the ordinary seed information increases strictly up to $i(d)=R$. The nonpositive side has information at most $I_0$ by monotonicity. Both $i(y)$ and $i(-y)$ are therefore below $R$. Set $F_N(y)=6I_M(y)/N$ and use $T(y)=I_M(y)-I_O(y)$ as before.
+=windowquestion I_O(y)/N\to0 :: the positive part in §44.2 vanishes
+> T(y)/N=F_N(y)/6+o(1) :: subtract the additive fraction
+> 0\le\limsup I_M(0)/N\le d/12 :: tie bound of §44.4
+> \limsup T(0)/N=\limsup I_M(0)/N :: first two lines at zero
+The exterior values alone cannot select a height at the tie. The two trial threshold laws in §44.3 put all the mass at the center or divide it equally between the two edges. The distinction can be seen away from the center too. At $y=-d/2$ their normalized readings are
+=inside45 F_{\rm center}(-d/2)=0 :: the argument is negative
+> F_{\rm ends}(-d/2)=\tfrac12(-d/2+d)=d/4 :: only the left hinge contributes
+> (F_{\rm ends}(-d/2)-F_{\rm center}(-d/2))/6=d/24 :: difference per copy in units of information
+These laws check the resolving power of the bounds. Neither has been identified with the vacuum. Full measurements could distinguish them by the mixed increment of §44.3 starting at $-2d$ with both steps equal to $d$. Alternatively one can look for a single family of tests. Suppose for some fixed $0<\delta<R$ and $a>0$ that along an infinite subsequence there is a doubly centered self-adjoint test as in §44.5 with mean at least $a$ and reference second moment at most $e^{-\delta N}$. Include the bounds $-2\le X\le1$ of that section.
+=detect45 [ASSUMED] \rho(X)\ge a,\qquad\eta(X^2)\le e^{-\delta N} :: proposed test on the subsequence
+> \limsup W(\delta N)\ge a :: supremum includes these tests
+> \limsup T(0)/N\ge\delta a :: lower rectangle of §44.5
+> \delta a\le d/12 :: @windowquestion
+A test meeting these conditions would rule out vanishing per copy at the tie. A uniform sublinear threshold in §45.5 would force vanishing there. Which behavior occurs inside the window is open. A two-sheet measurement can check the thermal prediction with great precision and still leave this question unanswered. The ordinary experiment requires the likelihood of an outcome in both preparations, the full vacuum and the state with its two legs averaged separately.
+!LEDGER|R139|At each fixed interior spacing the full twist rate remains unresolved under A4502. At the tie neither saturation of the chord nor a zero rate has been proved.
+## exercises | Exercises
+### 1. The wrong height
+A student removes the vacuum shift at $r$ after evaluating the modular invariant trace at $t$. By how much does this change the inferred one-copy log heat trace at $y=1$? Which threshold would the student predict there at rate $0.40$?
+### 2. Two different routes through the threshold
+At the tie choose $b$ by rounding $\exp(m\kappa+\sqrt m)$ or $\exp(m\kappa-\sqrt m)$ up to the next integer. What can be said about the excess over $NU(0)$ divided by $b\sqrt m$ in each case?
+### 3. Independent relabeling
+Take the full permutation group on four rows, with no internal rotations. Use the class of transpositions. Compute the squared Euclidean distance between the normalized matched list of @matched45 and its independent projection. Which proposed test passes the local projection condition, the matched list or the projected one?
+### 4. A finite signal bound
+Let $v_0=18$ and $\epsilon_N=0.01$ in @cutoffquestion. At what value of $v$ does the exponential term become equal to the common error? If a detector has mean $0.10$ and second moment at most $e^{-v}$ there, can it obey the proposed uniform estimate?
+### 5. Subdividing twice
+Take $m$ divisible by six and first split each row into two subrows, then each new row into three. Check that the new subrows have the same sets of sites as a direct split into six. Find the limiting rate. Does a pair of such comparisons order the full tie values at rates $R$ and $3R/2$?
+## solutions | Worked solutions
+<details><summary>1. The wrong height</summary>
+The one-copy error is the shift difference in @original45. Put $s=s_2(1)$.
+=wrong45 w(r)-s=k(t-r)\simeq0.11874 :: @deleteexample45
+> w(r)\simeq0.31823+0.11874\simeq0.43697 :: add the shift
+> (w(r)-0.40)_+\simeq0.03697 :: positive side of the proposed threshold
+> (s-0.40)_+=0 :: @deleteexample45
+The incorrect prescription predicts an extensive excess. It combines the original unshifted weight with the geometry computed at the larger height. Those choices count the shift difference twice.
+</details>
+<details><summary>2. Two different routes through the threshold</summary>
+Use a sign $a=1$ or $a=-1$. The rounding argument in @slow45 still works since $\kappa>0$ makes the exponential grow for either sign. Write $B=\exp(m\kappa+a\sqrt m)$.
+=round45 \log b=m\kappa+a\sqrt m+O(1/B) :: @slow45
+> \frac{N(\kappa-R_m)_+}{b\sqrt m}=\frac{(m\kappa-\log b)_+}{\sqrt m} :: use $N=bm$
+> =\left(-a+O\left(\frac1{B\sqrt m}\right)\right)_+ :: insert the rounded logarithm
+> \frac{I_2(0)-NU(0)}{b\sqrt m}=(-a)_++o(1) :: @wreathtrace and $(\log m)/\sqrt m\to0$
+The upper sequence has limit zero and the lower one has limit one. Their extensive coefficients agree.
+</details>
+<details><summary>3. Independent relabeling</summary>
+Each transposition is its own inverse. For four labels the independent list occupies a square with six rows and six columns. Six entries were already occupied in the matched list.
+=distance45 K=\binom42=6 :: choose the two moved labels
+> X_{hh}=1/6,\qquad [(P\otimes P)X]_{hk}=1/36 :: @matched45 and @projectpair45 for any two transpositions
+> \|X-(P\otimes P)X\|_2^2=6(1/6-1/36)^2+30(1/36)^2 :: diagonal and off-diagonal coordinates
+> =(150+30)/1296=5/36 :: combine numerators and reduce
+Only the projected list is fixed under the two independent relabelings. Passing this test would still leave the construction and evaluation of a physical observable.
+</details>
+<details><summary>4. A finite signal bound</summary>
+Solve for the exponent before comparing the observed mean.
+=signal45 2\exp[(18-v)/2]=0.01 :: set the exponential contribution equal to the error
+> \exp[(18-v)/2]=1/200 :: divide both sides by two
+> (18-v)/2=\log(1/200) :: take logarithms
+> =-\log200 :: logarithm of the reciprocal
+> 18-v=-2\log200 :: multiply by two
+> 18=v-2\log200 :: add $v$
+> v=18+2\log200 :: add twice the logarithm
+> \simeq28.60 :: evaluate
+> |\rho(X)|\le0.01+0.01=0.02 :: @cutoffquestion at this value
+This bound fails for a reading of $0.10$ if the observable is self-adjoint with norm at most two and meets the stated second-moment constraint.
+</details>
+<details><summary>5. Subdividing twice</summary>
+The first residue $a$ has two choices. Use $k$ for the position in its subrow. The second residue $c$ has three choices.
+=twocuts45 j=2k+a,\quad k=3u+c :: apply the division rule of @carry45 twice
+> j=6u+2c+a :: substitute
+> \{2c+a:0\le c<3,\ 0\le a<2\}=\{0,1,2,3,4,5\} :: consecutive pairs of residues
+> \frac{\log(6b)}{m/6}\longrightarrow6R :: @rowcut with $q=6$
+The intermediate rate is $2R$. Two proposed inequalities in the direction of refinement would compare $R$ to $2R$ and $2R$ to $6R$. Even if the rates $R$ and $3R/2$ both led to a common finer rate, upper comparisons on that finer value would give no ordering of the two original values.
+</details>

@@ -1,0 +1,7 @@
+36-square|balanced square|F_0|36.1|The fourth power of the fourth norm of the leg at real tilt one eighth, before any averaging over modular time.||
+36-sum|Hecke sum|H_j|36.1|Sum of seed traces over the sublattices of index j in the torus lattice. The factor one over j is applied in the logarithm of the generating function.||
+36-numerator|thermal numerator|R|36.1|The analytic function left after removing the two geometric poles from the grand partition function.||
+36-charge|energy per unit charge|v|36.1|The shifted energy multiplied by minus two pi and divided by the charge on one ray.||
+36-constant|Catalan's constant|G_{\rm Cat}|36.1|Alternating sum of reciprocal squares of the odd positive integers.||
+36-moon|moonshine character|J|36.5|The chiral vacuum character j minus 744. Its constant coefficient vanishes.||
+36-ratio|two-sheet ratio|e^{I_N^{(2)}}|36.7|The normalized double-cover observable. For finite matrices the corresponding ratio is the joint purity divided by the two marginal purities.||

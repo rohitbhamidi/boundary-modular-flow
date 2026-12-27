@@ -1,0 +1,954 @@
+# A fixed error and two random tensors
+Suppose a source claims to send independent entangled pairs to three laboratories. Alice, Bob and Claire can compare the entropy measured across each cut with the prediction from the entropy formula, the smaller cost of cutting the connections to a region. They can also reconstruct each pair of laboratories and do the stronger purification test of Chapter 27. For a pure three-site input even one exact zero identifies three independent links by @originaltriangle27. In an experiment a small positive result leaves a different problem. How close must the actual state be to a collection of independent links?
+A source with just one random tensor can reproduce the smaller log dimension on every cut, with errors tending to zero, while missing one pair test by more than 256 nats. At a finite size in §28.5 the probability of that discrepancy exceeds $0.943$. For the reconstruction test, the source uses two random tensors joined by a single bond. Even when the source passes all three pair tests within one nat, the tests can leave a fixed error in reconstructing the state.
+Section 28.1 uses a weak interaction to find an error floor for any fixed positive tolerance in the tests. Sections 28.2–28.4 measure the obstruction in two random tensors, allowing the observer to choose a basis after seeing the state. Sections 28.5 and 28.6 use the single tensor to separate the cut prediction from the purification cost.
+## 28.1 | A positive gap allowance limits accuracy
+The exact argument in Chapter 27 used equality of entropies to identify perfectly independent systems. Changing the amplitudes of two Bell pairs lets us test the effect of a small error. A small change in all three test results will coexist with a correlation that a local detector can certify.
+### Random local measurements estimate a purity
+Brydges and collaborators prepared ten trapped ions with alternating spins and evolved them for times from zero to five milliseconds without added disorder.[^1] At each time they chose random measurement bases independently on the sites. Repeated shots in one setting provided pairs of strings. For each pair give an agreeing bit weight two and a differing bit weight minus one. Multiply the weights.
+=filterdetector [CITED] N_U=500,\qquad N_M=150 :: settings and shots per setting in Fig. 2 of [^1]
+> N_UN_M=75000 :: shots at one time
+> N_M(N_M-1)/2=150\cdot149/2=11175 :: unordered pairs of distinct shots in one setting
+> 2^7(-1)^3=-128 :: score of two strings differing at three of the ten sites
+> [CITED] \Tr\rho^2\simeq0.74\pm0.07 :: reported full system purity in [^1] throughout the evolution
+> 500\cdot11175=5587500 :: pair scores in the average over settings at each time
+> 0.74-0.07=0.67,\qquad 0.74+0.07=0.81 :: endpoints of the quoted purity range
+The figure reports standard errors of the mean estimator. The pairs in a setting can share a shot, so treating all the pairs as independent trials would give the wrong error calculation.
+A Haar unitary is a random change of orthonormal basis whose distribution is invariant under fixed changes of coordinates. To check the convention, orthonormalize all columns of a square matrix of independent standard circular Gaussians from @exp24. Even at the last column the earlier span is proper, so the independence argument preceding @haarembed27 applies. Denote the resulting unitary by $U$, take an independent copy $V$, and write $D$ for any fixed unitary.
+=haarunitary28 DU\ \overset{\rm law}=U :: @haarembed27 with as many columns as rows
+> V^*D=(D^*V)^*\ \overset{\rm law}=V^* :: apply left invariance to $V$
+> V^*U\ \overset{\rm law}=U :: condition on $V$ and use the first line
+> V^*U\ \overset{\rm law}=V^* :: condition on $U$ and use the second line
+> U\ \overset{\rm law}=V^* :: compare the last two laws
+Thus the distribution is also right invariant. For any other left invariant draw independent of $V$, replacing $U$ in the two conditional calculations identifies its law with that of $V^*$, proving uniqueness. A Haar unit vector has the uniform sphere law of @spheredensity27. The image of any fixed unit vector under $U$ has this law by @haarlimit27.
+Take a qubit basis drawn this way, with outcome projectors $P_0,P_1$. Each is a uniform rank-one projector in dimension two. The two-copy calculation @twocopies27 uses only unitary invariance, rank one and total dimension at least two, by @copyphases27 and @copycontinue27. Let $S$ exchange the qubits in the two copies.
+=score28 [DEFINED] J=P_0\otimes P_0+P_1\otimes P_1 :: effect for agreeing outcomes
+> 2J-(I-J)=3J-I :: operator for the score of one bit
+> \mathbb E(P_j\otimes P_j)=(I+S)/(2\cdot3) :: @twocopies27 for either $j$
+> \mathbb E(3J-I)=3\cdot2(I+S)/6-I :: add the expectations
+> =S :: cancel the identity
+> \mathbb E\prod_i(3J_i-I)=\prod_i S_i :: independent choices of bases on different ions
+> \Tr[(\rho\otimes\rho)\prod_i S_i]=\Tr\rho^2 :: full exchange on two independent copies as in @typicalweight27
+Thus single-copy measurements on repeated preparations can estimate purity. For a pair of laboratories the purity needed below belongs to a different system. It is the purity of one side of a particular purification. Inferring it from the measured full-system purity alone would skip the preparation and the choice of side.
+!INPUT|A2801|
+!INPUT|A2802|
+Each raw test uses the original pair state, before any label is read. Write $S_R$ for ordinary entropy in that purification and $R_2$ for the quantity called $R$ in Chapter 27. Use $H,H_2$ for ordinary and collision entropy of a list of probabilities. Let $\mathcal R$ denote realignment as in @realign27 and let $s_i$ be the singular values of $\mathcal R(\sqrt\rho)$. The matrix norms with subscripts $2$ and $F$ both mean the Frobenius norm. A subscript $\infty$ denotes operator norm.
+=filtertests [DEFINED] S_R=H((s_i^2)_i),\qquad R_2=H_2((s_i^2)_i) :: squared Schmidt amplitudes of @canon27
+> e^{-R_2}=\|\mathcal R(\sqrt\rho)\|_4^4 :: @realign27
+> [DEFINED] G=2E_P-R_2\ge0 :: minimum attained just after @purifierlimit27 and the bound @nonnegative27
+> [DEFINED] \Delta_0=2\min(S(B_0),S(C_0))-R_2(B_0{:}C_0) :: the only test on the residual pure state in A2802
+The gap budget $k$ bounds all three raw results. A pure link can have arbitrary Schmidt probabilities. The residual state, called the core, can contain correlations between all three sites. The comparison allows each laboratory to mix all its registers by a local isometry. A sum of branches is allowed if a single local measurement in each laboratory identifies the branch perfectly.
+Take one rank-$d$ Bell pair from A to B and another from A to C. The AB marginal consists of a pure link and a local spectator on A. Exchanging Bob and Claire just exchanges the two links. The BC marginal is a product. All three gaps vanish by @purelink27, with the product corresponding to link rank one. The perturbation below changes all three pair densities.
+!INPUT|A2803|
+=fixedbudget [DEFINED] t=\min(k,1)/16,\qquad e_*=t/16384 :: interaction strength and proposed vector error
+> t=1/16\quad(k=1) :: one nat allowed on each pair
+> e_*=\frac1{16\cdot16384}=2^{-18}\simeq0.000003815 :: vector tolerance in this example
+> 4\log(1+4t)=4\log(5/4)\simeq0.892574 :: upper bound in nats to be proved below at $k=1$
+### Choosing the eight matrices
+A statement about large random matrices requires a convention for the errors. We write $X_m=o_{\mathbb P}(a_m)$ for a positive scale $a_m$ if $\|X_m\|/a_m$ tends to zero in probability. For $O_{\mathbb P}(a_m)$ the ratio need only stay bounded in probability. For every $\varepsilon>0$ some fixed finite bound must have probability of exceedance at most $\varepsilon$ for all sufficiently large $m$.
+For example, bounds for two quantities can be combined even when they come from the same draw. Let $A,B$ be the events that the two bounds hold. Use a norm satisfying the triangle and product inequalities.
+=probability28 \Pr((A\cap B)^c)\le\Pr(A^c)+\Pr(B^c) :: union bound
+> \|X+Y\|\le u+v,\qquad\|XY\|\le uv :: on $A\cap B$ for bounds $u,v$ on the two norms
+> |(1+x)^{-1}-1|=\frac{|x|}{|1+x|}\le2|x| :: scalar $|x|\le1/2$
+> |\log(1+x)|\le2|x| :: derivative on the real interval $[-1/2,1/2]$
+For a ratio tending to zero in probability choose increasing integers $m_j$ so that above $m_j$ the chance of exceeding $1/j$ is below $1/j$. Between consecutive thresholds use tolerance $1/j$. This gives a deterministic vanishing error on events of probability tending to one. We often use $o(1)$ in that sense on the stated events. For a uniform estimate the same event and tolerance must work for every test indicated.
+Let $\tau_d(T)=\Tr(T)/d$ and $\|T\|_{2,\tau}^2=\tau_d(T^*T)$. Pair every unitary with its adjoint as in A2803. In this matrix Hilbert space the adjoint of conjugation by $U$ is conjugation by $U^*$ by cyclicity. Their average is self-adjoint and preserves the traceless subspace.
+=filterexpander [DEFINED] \mathcal E(T)=\tfrac18\sum_{i=1}^8 U_i^*TU_i :: the conjugation average
+> [CITED] \|\mathcal E|_{\rm traceless}\|_{2,\tau\to2,\tau}\ \xrightarrow{\mathbb P}\ 2\sqrt7/8 :: paired Hermitian ensemble of [^2], degree eight
+> (2\sqrt7/8)^2=7/16<9/16 :: square of the limiting norm
+> \Pr(\|\mathcal E|_{\rm traceless}\|_{2,\tau\to2,\tau}>3/4)\longrightarrow0 :: fixed positive margin
+The cited result uses independent Haar draws for half the list and the adjoints for the rest. The identity is a fixed unit vector, so the largest absolute eigenvalue left after removing this one direction gives the norm used here. Normalizing the trace rescales all lengths equally.
+The second requirement concerns how far the eight matrices are from linear dependence after centering. For a single Haar unitary $U$, independent changes of row phases leave the law unchanged. A term in a mean must vanish if such a phase change multiplies it by a scalar different from one. In the square of the second trace below, only two ordered pairs can have the same multiset of row indices.
+=filtertraces \mathbb E|\Tr U|^2=\sum_j\mathbb E|U_{jj}|^2 :: distinct diagonal indices have different row phases
+> =\sum_j1/d=1 :: permutations of columns preserve each row law and its squared norm is one
+> \mathbb E|\Tr U^2|^2=\sum_{i,j,k,l}\mathbb E[U_{ij}U_{ji}\overline{U_{kl}U_{lk}}] :: expand both traces
+> \le2\sum_{i,j}\mathbb E|U_{ij}U_{ji}|^2 :: only $(k,l)=(i,j),(j,i)$ survive
+> \le2\sum_{i,j}\mathbb E|U_{ij}|^2=2d :: each entry has modulus at most one
+> \Pr(|\tau_d(U)|>\eta)\le1/(d^2\eta^2) :: Markov for the first square, $\eta>0$
+> \Pr(|\tau_d(U^2)|>\eta)\le2/(d\eta^2) :: Markov for the second square
+For distinct draws the product of one chosen orientation of each is Haar by conditioning on the first. For the two orientations of one draw, the cross term uses the square of that draw or its adjoint. The bounds therefore cover all off-diagonal entries. For $M_i=U_i-\tau_d(U_i)I$ set $D_{ij}=\tau_d(M_i^*M_j)$.
+=filtergram D_{ij}=\tau_d(U_i^*U_j)-\overline{\tau_d(U_i)}\tau_d(U_j) :: expand and use $\tau_d(I)=1$
+> D_{ij}=\delta_{ij}+o_{\mathbb P}(1) :: @filtertraces and $\tau_d(U_i^*U_i)=1$
+> \|D-I\|_\infty\le\|D-I\|_F\le8\max_{ij}|D_{ij}-\delta_{ij}| :: sum the 64 squared entries
+> D\ge I/2 :: all entry errors at most $1/16$ with probability tending to one
+By @probability28 both requirements of A2803 hold together with probability tending to one. Choose such a realization for each sufficiently large $d$. The rest of this section is deterministic.
+### The interaction detects local changes
+On BC use the centered matrices on both sites. A scalar part of a detector commutes with everything. Write $T_0=T-\tau_d(T)I$ for what remains.
+=filterinteraction [DEFINED] H=\tfrac18\sum_i M_i\otimes M_i :: interaction on BC
+> H^*=H :: the list contains both orientations
+> \Tr_B H=\Tr_C H=0 :: the centered matrices are traceless
+> \|M_i\|_\infty\le1+|\tau_d(U_i)|\le2 :: unitarity
+> \|H\|_\infty\le\tfrac18\sum_i\|M_i\|_\infty^2\le4 :: product singular values by @eigprod on the two positive squares
+For a detector $T$ on B put $C_i=[T,U_i]$. Its commutator with $M_i$ is the same. The eight changes will be added as matrices. First compute the sum of their squared lengths.
+=filterchanges C_i=T_0 U_i-U_iT_0 :: scalar part commutes
+> \|C_i\|_{2,\tau}^2=\|T_0 U_i\|_{2,\tau}^2+\|U_iT_0\|_{2,\tau}^2-2\operatorname{Re}\tau_d(T_0^*U_i^*T_0U_i) :: expand the squared difference
+> =2\|T_0\|_{2,\tau}^2-2\operatorname{Re}\tau_d(T_0^*U_i^*T_0U_i) :: unitary invariance of the norm
+> \tfrac18\sum_i\|C_i\|_{2,\tau}^2=2\|T_0\|_{2,\tau}^2-2\operatorname{Re}\tau_d(T_0^*\mathcal E(T_0)) :: @filterexpander
+> \ge2(1-3/4)\|T_0\|_{2,\tau}^2 :: Cauchy–Schwarz on the traceless subspace
+For each entry $(j,l)$ write $c_{jl}$ for the column of eight numbers $(C_i)_{jl}$. In that entry of the first site the matrix on the second site is a linear combination of the $M_i$. Its squared norm involves their Gram matrix.
+=filtervariance [T\otimes I,H]=\tfrac18\sum_i C_i\otimes M_i :: expand the commutator
+> \|[T\otimes I,H]\|_{2,\tau}^2=\tfrac1{64d}\sum_{jl}c_{jl}^*D c_{jl} :: normalized trace on both sites
+> \ge\tfrac1{128d}\sum_{jl}\|c_{jl}\|^2 :: @filtergram
+> =\tfrac1{128}\sum_i\|C_i\|_{2,\tau}^2 :: sum the entries of each matrix
+> \ge\tfrac1{32}\|T_0\|_{2,\tau}^2 :: @filterchanges
+> =\tfrac1{32}[\tau_d(T^*T)-|\tau_d(T)|^2] :: orthogonal projection off the identity
+Conjugation by the exchange of B and C fixes each $M_i\otimes M_i$ and takes $T\otimes I$ to $I\otimes T$. Thus this lower bound holds for a detector on either site.
+### The perturbed pairs pass the tests
+Use the two link bases on A to identify its basis labels with those of BC. Transpose in these bases is denoted by $\mathrm T$. Let $F$ be the positive square root below. It exists since every eigenvalue of $tH$ lies between $-4t$ and $4t$, with $4t\le1/4$.
+=filtervector [DEFINED] \Omega=d^{-1}\sum_{j,k}\ket{jk}_A\ket{jk}_{BC},\quad F=\sqrt{I+tH} :: two Bell pairs and the filter
+> [DEFINED] \psi_d=(F^{\rm T}\otimes I)\Omega :: apply it at Alice
+> =d^{-1}\sum_{u,v} F_{uv}\ket v_A\ket u_{BC} :: each label is an ordered pair
+> =(I\otimes F)\Omega :: read the coefficients at BC
+> \rho_{BC}=FF^*/d^2=(I+tH)/d^2 :: @sides
+> \rho_B=\rho_C=I/d :: both partial traces of $H$ vanish by @filterinteraction
+> \|\psi_d\|^2=\Tr\rho_B=1 :: full trace
+> \rho_{BC}\ge(1-4t)I/d^2 :: spectral bound
+For any two nonzero effects $E,J$ on the two laboratories, their joint probability is positive. In particular, two different occupied labels cannot be read with perfect agreement. The filter also places the state quite near the original two links.
+=filterdistance \Tr[\rho_{BC}(E\otimes J)]\ge(1-4t)\Tr E\Tr J/d^2>0 :: test the last bound of @filtervector on the positive product
+> \|\psi_d-\Omega\|\le\|F-I\|_\infty :: apply the difference to a unit vector
+> =\max_{h\in\operatorname{spec}H}\frac{|th|}{1+\sqrt{1+th}} :: rationalize each root
+> \le4t :: @filterinteraction
+For AB the complement C stays uniform. Thus all positive eigenvalues of the AB density are $1/d$ by @twoschmidttrace. Write $\rho^0$ for the density before filtering. The same spectral fact applies to it. We can therefore move the filter through the square root by first replacing the root by a scalar multiple of the density.
+=filterab \sqrt{\rho_{AB}}=\sqrt d\,\rho_{AB},\qquad\sqrt{\rho^0_{AB}}=\sqrt d\,\rho^0_{AB} :: equality on each eigenspace including the kernel
+> \sqrt{\rho_{AB}}=(F^{\rm T}\otimes I_B)\sqrt{\rho^0_{AB}}(\overline F\otimes I_B) :: trace C in @filtervector
+> \mathcal R(\sqrt{\rho_{AB}})=(F^{\rm T}\otimes\overline{F^{\rm T}})\mathcal R(\sqrt{\rho^0_{AB}}) :: collect the two A indices in the row by @realign27
+> e^{-R_2(A{:}B)}\le\|F\|_\infty^8 e^{-R_2^0(A{:}B)} :: @ndideal with $p=4$ and product singular values
+> \le(1+4t)^4d^{-2} :: @filterinteraction and @purelink27 for the original link
+> R_2(A{:}B)\ge2\log d-4\log(1+4t) :: negative logarithm reverses order
+> E_P(A{:}B)\le S(B)=\log d :: trial with C given to A
+> G(A{:}B)\le4\log(1+4t) :: subtract the lower bound from twice the upper bound
+Exchanging Alice’s two registers together with B and C preserves $\Omega$. The exchange on BC preserves $H$ and hence its positive shifted root. This carries the AB estimate, including its trial purification, to AC.
+For BC we need a purification with low entropy. Use the canonical vector of $F/d$. The sum of its Schmidt amplitudes is a trace norm after realignment. To bound that sum, keep an explicit expansion into products. For a list representing $Y=\sum_j A_j\otimes B_j$, let its weight be $C=\sum_j\|A_j\|_\infty\|B_j\|_\infty$.
+=filterlist \|Y\|_\infty\le C :: product norm and triangle inequality
+> \mathcal R(A_j\otimes B_j)=\mathrm{vec}(A_j)\,\mathrm{vec}(B_j)^{\rm T} :: group the two indices of each site
+> \|\mathcal R(A_j\otimes B_j)\|_1=\|A_j\|_F\|B_j\|_F :: single singular value by @ndrankone
+> \le d\|A_j\|_\infty\|B_j\|_\infty :: at most $d$ singular values in each original matrix
+> \|\mathcal R(Y)\|_1/d\le C :: @ndtriangle
+> Y^2=\sum_{j,l}A_jA_l\otimes B_jB_l :: multiply the lists
+> \sum_{j,l}\|A_jA_l\|_\infty\|B_jB_l\|_\infty\le C^2 :: bound each product by the product of norms
+To construct the root with a bounded list weight, solve for the correction to the identity. Start with $Y_0=0$ and its empty list. The list for $H$ in @filterinteraction has weight at most four. Each new matrix is Hermitian since its two summands are Hermitian.
+=filteriterate [DEFINED] Y_{j+1}=(tH-Y_j^2)/2 :: iteration for $2Y+Y^2=tH$
+> C_{j+1}\le(4t+C_j^2)/2 :: concatenate the scaled lists of @filterlist
+> \le(4t+16t^2)/2\le4t :: if $C_j\le4t$, since $4t<1$
+> \|Y_j\|_\infty\le4t :: induction from zero and @filterlist
+> Y_j^2-Y_{j-1}^2=Y_j(Y_j-Y_{j-1})+(Y_j-Y_{j-1})Y_{j-1} :: insert the ordered mixed product
+> \|Y_{j+1}-Y_j\|_\infty\le4t\|Y_j-Y_{j-1}\|_\infty :: bound both products and divide by two
+> \|Y_l-Y_j\|_\infty\le\frac{(4t)^j}{1-4t}\|Y_1\|_\infty\quad(l>j) :: sum the geometric tail
+At fixed dimension these matrices converge to a Hermitian $Y$. Products converge in operator norm by the difference estimate above. The limit therefore solves the equation used to choose the iteration.
+=filterroot (I+Y)^2=I+2Y+Y^2=I+tH :: limiting equation
+> I+Y\ge(1-4t)I>0 :: limit of the norm bound
+> F=I+Y :: uniqueness of the positive root
+> \|\mathcal R(Y-Y_j)\|_1\le d\|Y-Y_j\|_F :: Cauchy–Schwarz on $d^2$ singular values and entry rearrangement
+> \le d^2\|Y-Y_j\|_\infty\longrightarrow0 :: $d$ fixed
+> \|\mathcal R(F)\|_1/d\le1+4t :: limit of @filterlist on the identity product and the correction
+Use the positive Schmidt amplitudes $s_i$ from @filtertests for BC. The corresponding weights sum to one. This converts the trace norm bound into an entropy estimate.
+=filtergap S_R=2\sum_{s_i>0}s_i^2\log(1/s_i) :: entropy of the squared amplitudes
+> \le2\log\sum_i s_i :: @jensen24 with values $1/s_i$
+> \le2\log(1+4t) :: @filterroot and $\sqrt{\rho_{BC}}=F/d$
+> G(B{:}C)\le2S_R :: canonical trial and $R_2\ge0$
+> \le4\log(1+4t)\le16t :: @logineq
+> \le k :: @fixedbudget
+This proves all three upper bounds. The extraction test calls for an error bound in the opposite direction, valid for every proposed choice of coordinates.
+### A close product would preserve a variable local sign
+First take a single product of links and a core as in A2802. Embed the two vectors in common spaces. Write $V=V_B\otimes V_C$ for the input isometry on BC. Put $\rho=V\rho_{BC}V^*$, $\pi=VV^*/d^2$ and let $\sigma$ be the model density on the common BC space. Suppose their distance $\delta=\|\rho-\sigma\|_1/2$ is less than $t/2048$. This assumption would produce a unitary sign in one laboratory that preserves the model and violates @filtervariance for the input.
+The reference $\pi$ is a product state. Its canonical vector is a product on the doubled laboratories, giving a particular test of the largest Schmidt amplitude of the model.
+=filteroverlap \|\rho-\pi\|_1/2=t\|H\|_1/(2d^2) :: @filtervector and isometry
+> \le2t :: at most $d^2$ singular values bounded by four
+> \Tr\sqrt\pi\sqrt\sigma\ge1-\tfrac12\|\pi-\sigma\|_1 :: @test27 on unit masses
+> \ge1-2t-\delta\ge3/4 :: triangle inequality and $t\le1/16$
+> \|\mathcal R(\sqrt\sigma)\|_\infty\ge3/4 :: product entry in the two unit directions of $\sqrt\pi$
+> e^{-R_2(\sigma)}\ge(3/4)^4 :: keep the largest fourth power
+> R_2(\sigma)\le L_0=4\log(4/3) :: negative logarithm
+Let $w$ be the Schmidt probabilities of the BC link and $z$ those of the canonical core vector on the doubled B and C registers. The positive root of a tensor product is the tensor product of the positive roots. The two other links leave only local densities after tracing A. Their canonical vectors each have a single Schmidt probability one. Local isometries add zeros by @isometries27.
+=filterlink p=w\otimes w\otimes z :: canonical model law by @purecopy27 for the link and @eigprod
+> R_2(\sigma)=2H_2(w)+R_2(B_0{:}C_0) :: multiply the sums of squared probabilities
+> \sum_i w_i^2\ge e^{-L_0/2}=9/16 :: @filteroverlap and nonnegative collision entropy on the core
+> \max_i w_i\ge\sum_i w_i^2 :: average under $w$
+> \min(S(B_0),S(C_0))\le b_0=(K+L_0)/2 :: A2802 since the core collision entropy is at most $L_0$
+Name the side with smaller core entropy B. If it is C, exchange B and C and both link ends at A as after @filterab. Denote the B marginal of the AB link by $\beta$ and the decreasing core B probabilities by $\kappa_i$. Let $m_0=\lceil e^{2b_0}\rceil$. Keep the first $m_0$ core vectors, or all if fewer exist.
+=filterprefix i\kappa_i\le1 :: the first $i$ probabilities are each at least $\kappa_i$
+> -\log\kappa_i\ge\log m_0\ge2b_0\quad(i>m_0,\ \kappa_i>0) :: take negative logs
+> 2b_0\sum_{i>m_0}\kappa_i\le H(\kappa)\le b_0 :: retain only the omitted cost
+> \sum_{i\le m_0}\kappa_i\ge1/2 :: $b_0>0$
+In the model B space project onto the leading eigenvector of $\beta$, the leading vector of the BC law and the retained core subspace. Transport this product projection to the common space by the model isometry. Denote it by $P$. The model weights multiply. The input gives at most $1/d$ to any one direction.
+=filterrank \Tr P\sigma_B\ge\|\beta\|_\infty(9/16)(1/2) :: @filterlink and @filterprefix
+> \Tr P\rho_B\le m_0/d :: rank at most $m_0$ and $\rho_B=V_BV_B^*/d$
+> \Tr P\sigma_B\le m_0/d+\delta :: test $P\otimes I$ by @tracedistance27
+> \|\beta\|_\infty\le(32/9)(m_0/d+\delta) :: combine
+> \le(32/9)(1/16+1/32)=1/3 :: $d\ge16m_0$, $\delta<1/32$
+Assign signs to the eigenvectors of $\beta$ one at a time. Give the next weight the sign opposite the partial sum, choosing either sign at zero. Call the signed sum after $j$ steps $s_j$, initially zero.
+=filtersign |s_{j+1}|=\big||s_j|-\beta_{j+1}\big| :: next eigenvalue $\beta_{j+1}$
+> \le\max(|s_j|,\beta_{j+1}) :: both nonnegative inside the difference
+> \le1/3 :: induction using @filterrank
+Extend this sign by the identity on the other B registers and by the identity outside the embedded model space. Call the resulting self-adjoint unitary $W_B$ and put $W=W_B\otimes I$. The sign acts on an independent factor of $\sigma$ and commutes with its density $\beta$. Thus $W\sigma W^*=\sigma$ and the model mean has magnitude at most $1/3$.
+Compress to $T=V_B^*W_BV_B$, a contraction. Compression may decrease the square of the sign. The probability of staying in the input space bounds that loss.
+=filtercompress |\tau_d(T)|=|\Tr W\rho|\le1/3+2\delta :: @filtervector and @tracepair against $\rho-\sigma$
+> \tfrac12\|W\rho W^*-\rho\|_1\le2\delta :: pass through the invariant $\sigma$ and use unitary invariance
+> \tau_d(T^*T)=\Tr[V_BV_B^*W_B\rho_B W_B^*] :: substitute the uniform input on its range and cycle
+> \ge1-2\delta :: original support probability one and @tracedistance27
+> \tau_d(T^*T)-|\tau_d(T)|^2\ge1-2\delta-(1/3+2\delta)^2 :: subtract
+> >1/2 :: $\delta<1/32$
+The model commutes with the sign. The input should then have a small commutator in trace norm. The operator norm bound converts that into a statement about the squared length in @filtervariance.
+=filtercommute \|[W,\rho]\|_1=\|[W,\rho-\sigma]\|_1\le4\delta :: two terms of norm $2\delta$
+> V^*[W,\rho]V=[T\otimes I,\rho_{BC}] :: $\rho=V\rho_{BC}V^*$ and $V^*V=I$
+> =tJ/d^2,\qquad J=[T\otimes I,H] :: @filtervector
+> \tau_{d^2}(|J|)\le4\delta/t :: compression by @ndideal
+> \|J\|_\infty\le8 :: $T$ a contraction and @filterinteraction
+> 1/64<\|J\|_{2,\tau}^2 :: @filtervariance and @filtercompress
+> \le\|J\|_\infty\tau_{d^2}(|J|) :: bound one factor of every squared singular value
+> \le32\delta/t<1/64 :: assumed $\delta<t/2048$
+This contradiction applies once $d\ge16m_0$ and the two requirements of A2803 hold. In particular the required dimension can depend on the fixed core allowance $K$.
+### A readable sum has one dominant branch
+For multiple branches use the local readout projections of @measurement27 and @branchproject27. The measurement that reads all the labels gives orthogonal supports for different labels on that site. Assign any unused subspace to an occupied outcome. The disagreement projection on B and C kills the model vector, including its coherent phases. Denote the two embedded unit vectors by $\psi,\Psi$ for input and model, with phases aligned so that $\|\psi-\Psi\|=e\le e_*$.
+The marginal reader laws $p,q$ on the input are also their laws under $\pi$ because the one-site marginals are uniform on the input ranges. Under $\pi$ the two readings are independent. Use $D$ here for the disagreement projection.
+=filterlabel \Tr D\rho=\|D\psi\|^2\le e^2 :: $D\Psi=0$, with the identity on A implicit
+> \Tr D\rho\ge(1-4t)\Tr D\pi :: embedded @filtervector
+> \Tr D\pi=1-\sum_i p_iq_i :: independence
+> 1-\max_i p_i\le e^2/(1-4t) :: the mean of $p_i$ under $q$ is at most its maximum
+> v=\|(I-P_j)\Psi\|\le e+e/\sqrt{1-4t} :: triangle inequality for a maximizing B projector $P_j$
+> v<1 :: $e\le t/16384$ and $t\le1/16$
+The retained vector, normalized, is exactly a model branch up to phase. Its overlap with the model is the original retained norm.
+=filterbranch [DEFINED] \Psi_j=P_j\Psi/\|P_j\Psi\| :: project at one reader
+> \|\Psi-\Psi_j\|^2=2-2\sqrt{1-v^2} :: orthogonal discarded component
+> \le2v^2 :: $\sqrt{1-v^2}\ge1-v^2$
+> \|\psi-\Psi_j\|\le[1+\sqrt2(1+1/\sqrt{1-4t})]e :: triangle inequality and @filterlabel
+> \le5e\le5t/16384<t/2048 :: $4t\le1/4$ and $t>0$
+By @puredistance27 and @tracedistance27 the marginal distance on BC cannot exceed this vector error. The branch would contradict @filtercommute.
+!LEDGER|R169|For every $k>0$ and each fixed finite $K\ge0$, sufficiently large dimensions in A2801–A2803 admit inputs passing all three raw tests on one branch with zero label entropy and zero input error. Every comparison in A2802 requires error greater than $t/16384$, even with arbitrary readable labels.
+A local sign thus detects a correlation that independent links to Alice would have left invariant. The original two Bell pairs are still within $4t$ by @filterdistance. This example leaves open a coarser error bound tending to zero with $k$.
+## 28.2 | A large part of B retains information about the rest
+The filtered links gave an error floor that shrank with the interaction. Two random tensors allow a larger error at a fixed tolerance. If Bob can isolate his end of an independent link to Alice, that register must have zero mutual information with his remaining equipment and Claire's whole laboratory together. The test below allows Bob to choose any register in the specified size range.
+!INPUT|A2804|
+=splitexample28 [DEFINED] m=4,\quad a=4^2=16,\quad b=4^{5/2}=32 :: a small square bond size
+> N=abm=16\cdot32\cdot4=2048 :: complex coordinates of either tensor
+> d_1=4,\quad d_2=8,\quad d_1d_2=32=b :: one division of Bob's space
+> \log4+\log(8\cdot32)-2\log16=\log4 :: mutual information if all three entropies reach their smaller log dimensions
+The calculation predicts about 1.39 nats. The scale will follow as the bond grows, without assuming accuracy at four. Call the two size-$a$ legs $u,v$ and group them as $A=uv$.
+%twotensors
+An observer can choose a basis after seeing both tensors. The observer can also select a measurement outcome. Write $T$ for the corresponding linear map, $d_i$ for the size of the output register $B_i$, and $\psi$ for the input unit vector.
+=splitrange [DEFINED] T:B\to B_1B_2,\qquad T^*T\le I :: the positive effect $I-T^*T$ completes the measurement
+> [DEFINED] b\le d_1d_2\le b m^{1/4},\qquad d_1\ge m :: allowed output dimensions
+> [DEFINED] \lambda=\Tr(T^*T)/b :: success probability on the uniform state
+> [DEFINED] \|(T\otimes I)\psi\|\ge0.8 :: required success norm on the actual input
+We normalize after success. Without the size restriction one could put all of B into the second register and prepare a fixed vector in the first, however large the first might be.
+### An estimate for a rectangular matrix
+A convenient way to sample the tensors is to normalize a vector of independent standard circular Gaussians as in @exp24. Its real coordinates have the common variance one half. Multiplying them all by $\sqrt2$ leaves the direction unchanged. Thus @spheredensity27 gives a uniform direction independent of the radius.
+We record how to exclude singular samples in such calculations. Let $P$ be a nonzero real polynomial of independent real coordinates having densities. In one coordinate its finite set of roots has probability zero. For the induction step write $z$ for the last coordinate and $y$ for all earlier ones.
+=polynomialzero28 P(y,z)=\sum_{j=0}^h P_j(y)z^j,\qquad P_h\not\equiv0 :: take the largest occurring power
+> \Pr(P_h(y)=0)=0 :: induction on the number of coordinates
+> \Pr(P(y,z)=0\mid y)=0\quad(P_h(y)\ne0) :: finitely many roots and the unchanged density of $z$
+> \Pr(P=0)=0 :: integrate over $y$ and discard the exceptional set
+A single input with nonzero value suffices. For complex values use a real or imaginary part nonzero there. One can test a minor before dividing the coordinates by a common nonzero radius.
+Let $G$ be an $s$ by $r$ matrix of independent standard circular Gaussians. For a fixed unit vector $w$, complete $w$ to a unitary basis. Multiplying each row by that unitary preserves its radial density and leaves different rows independent. Thus $\|Gw\|^2$ is a sum of $s$ independent unit exponentials by @exp24. Write $X$ for one of them and take $0<z<1$.
+=splittilt \mathbb E e^{tX}=\int_0^\infty e^{-(1-t)x}\,dx=1/(1-t) :: integrate for $t<1$
+> \mathbb E e^{t\|Gw\|^2}=(1-t)^{-s} :: multiply the expectations
+> \Pr(\|Gw\|^2\ge s(1+z))\le e^{-ts(1+z)}(1-t)^{-s}\quad(0<t<1) :: bound the indicator by the exponential divided by its threshold
+> \Pr(\|Gw\|^2\le s(1-z))\le e^{-ts(1-z)}(1-t)^{-s}\quad(t<0) :: now the exponential decreases
+Each tail admits its own choice of the exponential parameter. Both exponents then have a quadratic bound in $z$.
+=splitgauss \Pr(\|Gw\|^2\ge s(1+z))\le e^{-s[z-\log(1+z)]} :: $t=z/(1+z)$ in @splittilt
+> \Pr(\|Gw\|^2\le s(1-z))\le e^{-s[-z-\log(1-z)]} :: $t=-z/(1-z)$ in the decreasing bound
+> \pm z-\log(1\pm z)=\int_0^z\frac{x}{1\pm x}\,dx :: both derivatives and the common zero value
+> \ge\int_0^z x/2\,dx=z^2/4 :: both denominators are positive and at most two
+> \Pr(|\|Gw\|^2/s-1|\ge z)\le2e^{-sz^2/4} :: add the tails
+To control all directions, take points on the unit sphere within distance $1/4$ of every direction. We call this a mesh. Here and below $\|\cdot\|$ for a matrix without a subscript means operator norm.
+=splitquadratic [DEFINED] D=G^*G/s-I,\qquad |\mathcal N|\le(1+2/(1/4))^{2r}=9^{2r} :: @netvolume27 in real dimension $2r$
+> |\langle w,Dw\rangle-\langle y,Dy\rangle|\le|\langle w-y,Dw\rangle|+|\langle y,D(w-y)\rangle| :: insert a mixed term with nearest mesh point $y$
+> \le\|D\|/2 :: both vectors are unit and $\|w-y\|\le1/4$
+> \|D\|\le2\max_{y\in\mathcal N}|\langle y,Dy\rangle| :: take a unit eigenvector at largest absolute eigenvalue
+Apply the mesh estimate to $D=G^*G/s-I$. A large operator error requires a large scalar error at some mesh point.
+=splitmesh \Pr(\|G^*G/s-I\|>2z)\le 2\cdot9^{2r}e^{-sz^2/4} :: @splitquadratic and @splitgauss on the mesh
+> sz^2/r=\sqrt{s/r}\to\infty\quad\text{for }z=(r/s)^{1/4} :: when $r/s\to0$
+> \Pr(\|G^*G/s-I\|>2(r/s)^{1/4})\to0 :: the negative exponent dominates $2r\log9$
+> \Pr(\|G\|>2\sqrt s)\le2\cdot9^{2r}e^{-s/16} :: this event gives $\|D\|>1$, so take $z=1/2$
+For a wide matrix apply the tall estimate to its adjoint. Conjugation preserves the entry law and transposition only reorders independent entries. A useful stronger choice for the bond follows from its exact size.
+=splitbond s=ab=m^{9/2},\quad r=m,\quad z=6\sqrt{m/(ab)}=6m^{-7/4} :: eventually below one
+> 2\cdot9^{2m}e^{-abz^2/4}=2e^{-(9-2\log9)m}\to0 :: $2\log9<9$
+> \|G^*G/(ab)-I\|\le12m^{-7/4} :: outside this exceptional event
+### Conditioning on the second tensor
+Write $T_1$ for the first uniform vector of complex dimension $N=abm$. View the second unit tensor times $\sqrt m$ as a map $V$ from the bond to $vC$. The Bell bra contracts equal indices without conjugating either tensor. Our choice of scale multiplies that contraction by $m$, which cancels in the final normalization.
+=splitraw [DEFINED] F_T=I_u\otimes T\otimes V,\qquad x_T=F_T T_1,\qquad g_T=\|x_T\|^2 :: before normalization
+> [DEFINED] \sigma=VV^*/m,\qquad \tau=TT^*/b :: traces one and $\lambda$
+> [DEFINED] \Omega=F_T F_T^*/N=(I_u/a)\otimes\tau\otimes\sigma :: distribute the three dimension factors
+The three spectra of interest belong to the bond and the two outside legs of the second tensor. For a Gram matrix $J=G^*G/s$ on the smaller leg let $\delta=\|J-I\|<1$.
+=splitnormalize 1-\delta\le\Tr J/r\le1+\delta :: average the eigenvalue bounds
+> \|rJ/\Tr J-I\|\le\frac{\|J-I\|+|1-\Tr J/r|}{\Tr J/r} :: subtract a scalar identity in the numerator
+> \le2\delta/(1-\delta) :: first line
+> \frac m{ab}=m^{-7/2},\qquad\frac a{bm}=m^{-3/2},\qquad\frac b{am}=m^{-1/2} :: smaller side divided by larger for bond, $v$ and C
+All three ratios vanish. Each reduction is the Gram matrix divided by its trace, up to transpose depending on the chosen side, by @sides. Transpose preserves eigenvalues. Here and below we suppress identity factors in operators on individual registers.
+=splitdata V^*V=I+o(1),\quad a\sigma_v=I+o(1),\quad b\sigma_C=I+o(1) :: @splitmesh and @splitnormalize on three reshapes, add failure probabilities
+> \|V\|\le2 :: eventually on this event
+> |g_I-1|=|\langle T_1,(V^*V-I)T_1\rangle|\le\|V^*V-I\| :: unit first tensor
+> \|x_I\|=1+o(1),\qquad \psi=x_I/\|x_I\| :: uniformly in the first tensor
+Fix a second tensor within these deterministic bounds. The first tensor remains uniform by independence. Write $\mathbb E_1,\Pr_1$ for averages and probabilities with this conditioning. Let $Z_D$ be the reduction of $|x_T\rangle\langle x_T|$ to a cut $D$ and $S_D^{\rm ex}$ the exchange on those registers of two copies.
+=splitone [DEFINED] \Pi=|T_1\rangle\langle T_1|,\qquad \mathbb E_1\Pi^{\otimes2}=(I+S^{\rm ex})/[N(N+1)] :: @twocopies27 in total dimension $N$ with full exchange
+> \mathbb E_1\Pi=I/N :: trace out one copy, giving $NI+I$ in the numerator
+> \mathbb E_1|x_T\rangle\langle x_T|=\Omega :: apply $F_T$ on the left and $F_T^*$ on the right
+> \mathbb E_1 g_T=\lambda :: trace @splitraw
+The mean weight controls success. The entropy bound also needs a second moment on each cut. Exchanging just the selected registers measures that moment.
+=splitmoment \Tr Z_D^2=\Tr[(|x_T\rangle\langle x_T|)^{\otimes2}S_D^{\rm ex}] :: @typicalweight27, valid also without normalization
+> F_T^{\otimes2} S^{\rm ex}=(S_D^{\rm ex}S_{D^c}^{\rm ex}) F_T^{\otimes2} :: exchange before or after the identical maps
+> \mathbb E_1\Tr Z_D^2=\tfrac N{N+1}\Tr[\Omega^{\otimes2}(S_D^{\rm ex}+S_{D^c}^{\rm ex})] :: insert @splitone and cancel the two exchanges on $D$
+> =\tfrac N{N+1}(\Tr\Omega_D^2+\Tr\Omega_{D^c}^2) :: apply the partial exchange identity to each term
+Each purity on the right factors over the three parts of @splitraw. Write $P(X)=\Tr X^2$ and use subscripts 1 and 2 for the reductions of $\tau$.
+=splitfactors 0\le\tau\le I/b,\qquad 0\le\tau_i\le d_{3-i}I/b :: contraction and positive partial trace
+> P(\tau)\le1/b,\qquad P(\tau_i)\le d_{3-i}/b :: bound each eigenvalue once and use trace $\lambda\le1$
+> P(\sigma)=m^{-2}\Tr(V^*V)^2=(1+o(1))/m :: cycle the trace and apply @splitdata
+> P(\sigma_v)=(1+o(1))/a,\qquad P(\sigma_C)=(1+o(1))/b :: sum squared eigenvalues from @splitdata
+> P(I_u/a)=1/a :: $a$ equal entries
+For each cut take the marginal of each of the three factors in @splitraw. A factor traced out entirely still contributes its trace as a scalar.
+=splittable \begin{array}{c|cc}D&P(\Omega_D)&P(\Omega_{D^c})\\\hline B_1&P(\tau_1)&P(\tau_2)P(\sigma)/a\\ B_2C&P(\tau_2)P(\sigma_C)&P(\tau_1)P(\sigma_v)/a\\ B_1B_2C&P(\tau)P(\sigma_C)&\lambda^2 P(\sigma_v)/a\end{array} :: multiply purities, tracing out both B registers contributes $\lambda^2$
+> \begin{array}{c|cc}D&\text{first bound}&\text{second bound}\\\hline B_1&d_2/b&d_1/(bam)\\ B_2C&d_1/b^2&d_2/(ba^2)\\ B_1B_2C&1/b^2&1/a^2\end{array} :: upper bounds up to factors $1+o(1)$ by @splitfactors
+> \frac{d_1}{d_2am}\le\frac{bm^{1/4}}{am}=m^{-1/4} :: second over first in row one, using $d_2\ge1$
+> \frac{bd_2}{a^2d_1}\le\frac{b^2m^{1/4}}{a^2m^2}=m^{-3/4} :: second over first in row two by @splitrange
+> a^2/b^2=1/m :: first over second in row three
+The first bound sets the scale in the first two rows. In the last row it is the complement that sets the scale. We still have an average before normalization and for just one choice of map.
+### From one map to every allowed split
+For $h=\dim D$, let $S_D(y)$ be the entropy on $D$ of a unit vector $y$. Close to a failed outcome the direction of $x_T$ can change rapidly. The radial construction of Chapter 27 lets us decrease the test there without affecting successful outcomes.
+=splitradial [DEFINED] K_h=20\log\max(3,h),\quad |S_D(y)-S_D(y')|\le K_h\|y-y'\| :: @lipentropy27 after padding to dimension three if $h<3$
+> 0\le S_D(y)\le\log h\le2K_h :: @radiationrange24
+> [DEFINED] f_D(x)=\min(1,2\|x\|)S_D(x/\|x\|),\quad f_D(0)=0 :: @sphereextend27 at radius $1/2$
+> |f_D(x)-f_D(x')|\le8K_h\|x-x'\| :: @spherelip27 uses just the direction bound and the absolute bound, so no centering here
+> f_D(x_T)=S_D(x_T/\sqrt{g_T})\quad(g_T\ge1/4) :: the radial factor reaches one
+Apply these estimates on the first sphere, of real ambient dimension $2N$. For two possible unit inputs $w,w'$ abbreviate the corresponding outputs by $x,x'$.
+=splitlipschitz \|x-x'\|\le2\|w-w'\|,\quad \|x\|,\|x'\|\le2 :: $\|T\|\le1$ and @splitdata
+> |\|x\|^2-\|x'\|^2|\le4\|x-x'\|\le8\|w-w'\| :: factor the difference
+> |f_D(x)-f_D(x')|\le16K_h\|w-w'\| :: @splitradial
+> h\le d_1d_2 b\le b^2 m^{1/4}=m^{21/4} :: all three cuts in @splittable
+> 16K_h\le16\cdot20(21/4)L=1680 L :: eventually
+These bounds on the slopes permit a single tolerance for the weight and the entropies at any fixed admissible map.
+=splitconcentration [DEFINED] z=m^{-1/16},\qquad c_0=1/(32\pi^2) :: choose a shrinking tolerance for @sphere27
+> \Pr_1(|g_T-\lambda|>z)\le4\exp[-2c_0Nz^2/64] :: @splitone and @splitlipschitz in @sphere27
+> \Pr_1(|f_D(x_T)-\mathbb E_1 f_D(x_T)|>z)\le4\exp[-2c_0Nz^2/(1680L)^2] :: entropy bound on the whole sphere
+We estimate the mean of the second test for $\lambda\ge1/2$. Call the event $|g_T-\lambda|\le z$ good and let $p$ be its conditional probability. Eventually $z<1/4$, so the good event lies in the region of agreement in @splitradial.
+=splitmean [DEFINED] H=\mathbb E_1\Tr Z_D^2,\quad f_D(x_T)\ge-\log\Tr Z_D^2+2\log g_T :: on the good event apply @collision27 to $Z_D/g_T$
+> \mathbb E_1 f_D(x_T)\ge p[-\log\mathbb E_1(\Tr Z_D^2\mid\text{good})+2\log(\lambda-z)] :: @jensen24 and nonnegativity elsewhere
+> \ge p[-\log H+\log p+2\log(\lambda-z)] :: the conditional moment is at most $H/p$
+The conditioning error must be small even when the cut dimension grows.
+=splitmeanerror \lambda^2/h\le\mathbb E_1 g_T^2/h\le H\le\mathbb E_1 g_T^2\le16 :: nonnegative variance, Cauchy–Schwarz on eigenvalues, positivity and $g_T\le4$
+> |\log H|\le\max(\log(4h),\log16)=O(L) :: $\lambda\ge1/2$ and @splitlipschitz
+> p\log p\ge p-1 :: @logineq at $1/p$
+> \log(1-z/\lambda)=-\int_0^{z/\lambda}(1-w)^{-1}\,dw\ge-2z/\lambda :: upper endpoint at most one half
+> \mathbb E_1 f_D(x_T)+\log H-2\log\lambda\ge-(1-p)(|\log H|+2\log2+1)-8z :: expand @splitmean using the last two inequalities
+> \mathbb E_1 f_D(x_T)\ge-\log H+2\log\lambda-o(1) :: @splitconcentration makes $(1-p)L$ vanish uniformly
+For each allowed shape make one mesh of all contractions, and a second mesh inside the subset with $\lambda\ge1/2$. The first controls success, the second controls entropy. Use Frobenius distance $1/m$ within each class. An empty subset needs no points.
+=splitnet \|T\|_2^2=\Tr(T^*T)\le b :: every singular value is at most one
+> \log|\mathcal N|\le2bd_1d_2\log(1+2m\sqrt b) :: @netvolume27 in the ball of radius $\sqrt b$ for either nonempty mesh
+> =O(m^{21/4}L) :: @splitrange
+> Nz^2/L^2=m^{43/8}/L^2 :: $N=m^{11/2}$ and $z^2=m^{-1/8}$
+> m^{21/4}L/(Nz^2/L^2)=m^{-1/8}L^3\to0 :: a power dominates a fixed power of the logarithm
+> \#\{(d_1,d_2)\}\le(bm^{1/4})^2 :: bound each dimension separately
+> \Pr_1(\text{any failure on the meshes})\le\exp[O(m^{21/4}L)-2c_0Nz^2/(1680L)^2]\to0 :: add @splitconcentration for success and the three entropies over both meshes and all shapes
+For a neighboring map $T'$ of the chosen mesh, put $\lambda'=\Tr(T'^*T')/b$.
+=splitnear \|x_T-x_{T'}\|\le2\|T-T'\|\le2/m :: @splitraw and operator norm below Frobenius norm
+> |g_T-g_{T'}|\le8/m :: factor the difference of squares and use norms at most two
+> |\lambda-\lambda'|\le b^{-1}(\|T\|_2+\|T'\|_2)\|T-T'\|_2\le2/m :: factor the squared Frobenius norms
+> |g_T-\lambda|\le z+10/m :: use the first mesh for every contraction
+> \lambda\ge0.8^2g_I-z-10/m\ge0.6 :: @splitrange gives $g_T\ge0.8^2g_I$ on success and @splitdata gives $g_I\to1$
+> |f_D(x_T)-f_D(x_{T'})|\le16K_h/m :: @splitradial on the second mesh
+> |\log\lambda-\log\lambda'|\le2|\lambda-\lambda'| :: derivative on $[1/2,1]$
+Thus every successful map is covered by the second mesh. On that mesh @splitmeanerror uses the bounds in @splittable, independent of the point within the shape. The entropy losses $z$ and $16K_h/m$ vanish, and $g_T$ exceeds one quarter throughout the successful class. With $S$ now taken on the normalized successful output, we obtain
+=splitlower S(B_1)\ge\log(b/d_2)+2\log\lambda-o(1) :: first row of @splittable in @splitmoment and @splitmeanerror, then @splitnear
+> S(B_2C)\ge\log(b^2/d_1)+2\log\lambda-o(1) :: second row with the identical conditioning and errors
+> S(B_1B_2C)\le2\log a :: complementary dimension $a^2$ by @equal and @radiationrange24
+> I(B_1:B_2C)\ge\log(b^3/(a^2d_1d_2))+4\log\lambda-o(1) :: add the first two bounds and subtract the third
+> =L-\log(d_1d_2/b)+4\log\lambda-o(1) :: $b^2/a^2=m$
+In an ordinary factorization $T$ is a unitary identification, so $\lambda=1$ and $d_1d_2=b$.
+=splitordinary S(B_1)\le\log d_1=\log(b/d_2) :: dimension bound
+> S(B_2C)\le\log(d_2b)=\log(b^2/d_1) :: dimension bound
+> S(B_1B_2C)\ge2\log a-o(1) :: third row of @splittable in @splitmeanerror and @splitnear
+> I(B_1:B_2C)=L+o(1) :: combine this upper estimate on the mutual information with @splitlower
+The conditional failure estimate is uniform for the second tensors in @splitdata. Adding their exceptional probability gives a vanishing unconditional failure probability. Permuting the independent tensors exchanges $u,v$ and B,C and leaves the Bell bra unchanged. Now condition on the original first tensor and test contractions on C. The three ratios in @splitnormalize and all output dimensions are unchanged. Adding these two unconditional failure probabilities gives both conclusions at once.
+!LEDGER|R049|In A2804 every ordinary factorization with $d_1\ge m$ has $I(B_1:B_2C)=L+o(1)$. Every successful contraction in @splitrange satisfies @splitlower, including the exchanged test on C, simultaneously with probability tending to one.
+Even if Bob adds a constant factor of extra space and selects an outcome with high success probability, a register this large retains order $\log m$ nats of information. The usefulness of this obstruction depends on how well the source passes the original tests.
+## 28.3 | All three gaps can stay below one nat
+The split test detects a correlation but gives no bound on the three gaps. The route to the purity in the canonical purification starts with the fourth power of the realigned pair density itself. Two contributions survive at leading order. Taking the logarithm converts that factor to $\log2$ in entropy.
+For a concrete scale let $W$ be the sum of fourth powers of the singular values before taking the square root, with a random normalization of mean trace one specified below. The finite count in @tensorleading will place $m^{10}\mathbb E W$ in the following interval.
+=tensorexample [DEFINED] C(m)=2+4/\sqrt m+6/m+4/m^{3/2} :: contribution of sixteen terms
+> C(256)=2+4/16+6/256+4/4096=2329/1024 :: smaller example
+> C(256)+560/256^3=2384931/1048576<2.27445 :: upper endpoint, both endpoints round to $2.2744$
+> C(65536)=2+4/256+6/65536+4/256^3=8454529/4194304 :: larger example
+> C(65536)+560/65536^3=35460864802851/17592186044416<2.01572 :: both endpoints round to $2.0157$
+The interval estimates concern a mean. A matching lower bound for every realization will let us infer what one observer usually sees.
+### Pairing Gaussian entries
+Take independent lists $L_i,R_i$, $1\le i\le m$, of $b$ by $a$ matrices with independent centered circular Gaussian entries of variance $1/b$. The index $i$ runs along the bond. The two radial scalars cancel when the output is normalized, by the sampling rule before @polynomialzero28. Write a hat on a reduction of the unnormalized vector.
+=tensorstate [DEFINED] U=m^{-1/2}\sum_i L_i\otimes R_i :: contract against the Bell bra
+> [DEFINED] x=\operatorname{vec}(U)/a,\quad \nu=\|x\|^2 :: column indices $u,v$, row indices B,C
+> \mathbb E|U_{\mu j}|^2=m^{-1}\cdot m b^{-2}=b^{-2} :: $m$ independent centered products
+> \mathbb E\nu=a^{-2}b^2a^2 b^{-2}=1 :: sum over the row and column pairs
+> \widehat\rho_{BC}=UU^*/a^2,\qquad\widehat\rho_A=(U^*U)^{\rm T}/a^2 :: @sides
+> \psi=x/\sqrt\nu,\qquad \rho_D=\widehat\rho_D/\nu :: normalize the vector and each cut
+The first entry of $U$ is nonzero if the two first slices have just their top left entry one and all other entries and slices vanish. Thus @polynomialzero28 gives $\nu>0$ almost surely.
+For a finite family of independent circular Gaussian entries $Z_i$ of variances $v_i>0$, consider a product of entries and conjugates. Each entry can be rotated by a separate phase without changing the law. With $r_i,s_i$ its two multiplicities, we have
+=tensorphase \mathbb E[Z_i^{r_i}\bar Z_i^{s_i}]=e^{\mathrm i(r_i-s_i)\theta}\mathbb E[Z_i^{r_i}\bar Z_i^{s_i}] :: rotate by any angle $\theta$
+> =0\quad(r_i\ne s_i) :: choose a phase factor different from one
+> \mathbb E|Z_i|^{2r_i}=v_i^{r_i}r_i! :: scale @expmoments24 by $\sqrt{v_i}$
+> \mathbb E\prod_i|Z_i|^{2r_i}=\prod_i v_i^{r_i}r_i! :: independence
+A bijection from the unconjugated positions to the conjugated positions must preserve the entry index. When the counts agree there are $r_i!$ choices for each index, including repetitions. Writing $S_q$ for all permutations of $q$ positions gives the complex Gaussian pairing rule, also called Wick's rule.
+=tensorwick \mathbb E\prod_{j=1}^q Z_{i_j}\bar Z_{k_j}=\sum_{\pi\in S_q}\prod_{j=1}^q v_{i_j}\mathbf1_{\{i_j=k_{\pi(j)}\}} :: count the bijections in @tensorphase
+> [DEFINED] |\pi|=q-c(\pi),\qquad d(\pi,\sigma)=|\pi^{-1}\sigma| :: $c$ counts cycles including singletons
+> \#\{\text{assignments of a size-}h\text{ index with }y_{\pi(j)}=y_{\sigma(j)}\}=h^{c(\pi^{-1}\sigma)} :: there is a free choice on each orbit of $\sigma\pi^{-1}$, conjugate to $\pi^{-1}\sigma$
+Unequal total counts give zero by @tensorphase. The rule is exact at each finite order. To see why $d$ is a distance, a transposition joins two cycles or breaks one into two, according to whether its positions were in distinct cycles or one cycle. The outgoing paths are interchanged at those positions. Thus the count changes by exactly one.
+=tensorlength (i_1\,i_2\cdots i_j)=(i_1\,i_j)\cdots(i_1\,i_3)(i_1\,i_2) :: follow each image from right to left
+> \sum_{\text{cycles }C}(|C|-1)=q-c(\pi) :: count the transpositions in this construction
+> d(\pi,\sigma)=\min\{\text{number of transpositions from }\pi\text{ to }\sigma\} :: the cycle change gives the matching lower bound from identity to $\pi^{-1}\sigma$
+> d(\pi,\sigma)\le d(\pi,\eta)+d(\eta,\sigma) :: concatenate two paths
+### Relative accuracy on the three single sites
+For B put the left slices side by side in $X$. Collect the right slices as columns in $Y$. Use $\delta_m=m^{-1/8}$. A bound $O(\delta_m)$ on a matrix denotes an operator norm bound with probability tending to one.
+=tensorb [DEFINED] X=[L_1\ \cdots\ L_m],\quad Y=[\operatorname{vec} R_1\ \cdots\ \operatorname{vec} R_m],\quad G_R=Y^*Y :: concatenate and form the Gram matrix
+> (b/(ma))XX^*=I+O(\delta_m) :: @splitmesh on $\sqrt b X^*$ at $(b/(ma))^{1/4}=m^{-1/8}$
+> G_R/a=I+O(m^{-7/4}) :: @splitbond on $\sqrt b Y$
+> \widehat\rho_B=(ma^2)^{-1}\sum_{ij}L_iL_j^*\Tr(R_j^*R_i) :: trace C in @tensorstate
+> =X(G_R^{\rm T}\otimes I_a)X^*/(ma^2) :: the coefficient in block $ij$ is $(G_R)_{ji}$
+> \|b\widehat\rho_B-bXX^*/(ma)\|\le\|bXX^*/(ma)\|\,\|G_R^{\rm T}/a-I\| :: bound both outer factors
+> b\widehat\rho_B=I+O(\delta_m) :: first two estimates, since transpose preserves the spectrum
+Exchanging $L$ with $R$ exchanges $u,v$ and B,C in @tensorstate. Applying the two estimates to the concatenated right list and the vectorized left list and adding the failure probabilities gives the C bound too.
+For $A=uv$ we have to control $U^*U$. Its entries use both lists, so $U$ itself is outside the independent-entry hypothesis of @splitmesh. A high even moment centered at the identity controls its spectrum. The centering cancels every pairing in which both lists match one position to itself.
+Take $\gamma=(1\,2\,\ldots\,q)$, and write $y_j$ for a pair of row indices and $h_j$ for a pair of column indices. Set $J=U^*U$.
+=tensorloops \Tr J^q=\sum_{y,h}\prod_{j=1}^q\overline{U_{y_j h_j}}U_{y_j h_{\gamma(j)}} :: expand the cyclic matrix product
+> [DEFINED] \pi,\sigma\in S_q :: match the unconjugated position $j$ to $\pi(j)$ on the left and $\sigma(j)$ on the right
+> \#\{\text{row choices}\}=b^{c(\pi)+c(\sigma)} :: rows of the two colors agree along their own matching cycles
+> \#\{\text{column choices}\}=a^{c(\gamma^{-1}\pi)+c(\gamma^{-1}\sigma)} :: each column at $\gamma(j)$ must equal its matched column
+> \#\{\text{bond choices}\}=m^{c(\pi^{-1}\sigma)} :: the two matches must agree on the conjugated bond index by @tensorwick
+Each position contributes $b^{-2}$ from its two Gaussian pairs and $m^{-1}$ from its two Bell factors.
+=tensorweight [DEFINED] w_q(\pi,\sigma)=a^{2q-2-|\gamma^{-1}\pi|-|\gamma^{-1}\sigma|}b^{-|\pi|-|\sigma|}m^{-|\pi^{-1}\sigma|} :: multiply @tensorloops by $b^{-2q}m^{-q}/a^2$
+> a^{-2}\mathbb E\Tr J^q=\sum_{\pi,\sigma}w_q(\pi,\sigma) :: @tensorwick independently on both lists
+> q-1=|\gamma|\le|\gamma^{-1}\pi|+|\pi|,\quad q-1\le|\gamma^{-1}\sigma|+|\sigma| :: @tensorlength through the two matchings
+> w_q(\pi,\sigma)\le(a/b)^{|\pi|+|\sigma|}m^{-|\pi^{-1}\sigma|} :: use both triangles for the exponent of $a$
+> =m^{-(|\pi|+|\sigma|)/2-|\pi^{-1}\sigma|} :: A2804
+In the centered expansion choose a set $S$ of positions for the factor $-I$. At a common fixed point $j$ of the two matchings the matched row indices and the bond index are unconstrained by the other positions. Their numerical values may coincide with those of other slots. The columns on the two sides have to agree.
+=tensorcancel b^2m\cdot b^{-2}m^{-1}\mathbf1_{\{h_{\gamma(j)}=h_j\}}=I_{h_j h_{\gamma(j)}} :: sum the local row and bond indices at a common fixed point
+> a^{-2}\Tr I=1 :: if every position is deleted this is the remaining cyclic product
+Thus a pairing on the retained positions extends uniquely by fixing all positions of $S$. Its weight before signs equals the full weight of that extension, including when no positions remain. Conversely a full pairing permits exactly the deletions among its common fixed points $F$.
+=tensorcenter \sum_{S\subseteq F}(-1)^{|S|}=(1-1)^{|F|}=\mathbf1_{\{F=\varnothing\}} :: sum the signed choices, with empty product one
+> a^{-2}\mathbb E\Tr(J-I)^q=\sum_{F=\varnothing}w_q(\pi,\sigma) :: @tensorcancel in the expansion over subsets
+At a position outside $F$ either both permutations move it, or exactly one moves it and $\pi^{-1}\sigma$ moves it as well. For a permutation $\eta$, write $n(\eta)$ for the number of positions it moves.
+=tensorsupport n(\eta)=\sum_{C:\,|C|\ge2}|C|\le2\sum_C(|C|-1)=2|\eta| :: each nonsingleton cycle of $\eta$ has length at most twice its transposition count
+> 2q\le n(\pi)+n(\sigma)+n(\pi^{-1}\sigma) :: count movements at every position when $F$ is empty
+> (|\pi|+|\sigma|)/2+|\pi^{-1}\sigma|\ge q/2 :: combine and discard half of the last length from the required lower bound
+> \mathbb E\Tr(J-I)^q\le a^2(q!)^2m^{-q/2} :: @tensorcenter and @tensorweight with at most $(q!)^2$ pairs
+An even trace power controls the largest absolute eigenvalue without cancellation. The sixteenth power leaves enough decay to absorb the dimension factor.
+=tensorhigh \|J-I\|^{16}\le\Tr(J-I)^{16} :: largest absolute eigenvalue and an even power
+> \Pr(\|J-I\|>\delta_m)\le\delta_m^{-16}a^2(16!)^2m^{-8} :: Markov and @tensorsupport
+> =(16!)^2/m^2\longrightarrow0 :: $\delta_m^{-16}=m^2$ and $a^2=m^4$
+The large constant makes this an asymptotic bound. To put all three estimates into one statement use $h_A=a^2$ and $h_B=h_C=b$.
+=tensorflat \|h_D\widehat\rho_D-I\|=O(m^{-1/8})\qquad(D=A,B,C) :: @tensorhigh with @tensorstate and both uses of @tensorb
+> |\nu-1|=|a^{-2}\Tr(J-I)|\le\|J-I\|=O(m^{-1/8}) :: average the eigenvalue deviations
+> \|h_D\rho_D-I\|\le(\|h_D\widehat\rho_D-I\|+|\nu-1|)/\nu=O(m^{-1/8}) :: eventually $\nu\ge1/2$ on this event
+> (1-O(\delta_m))I\le a\rho_u,\ a\rho_v\le(1+O(\delta_m))I :: take positive partial traces of both order bounds on $uv$ and divide by $a$
+Each of the three single sites therefore has a nearly uniform spectrum in relative error. This alone gives no such estimate on a crossed pair of legs such as $uC$.
+### A fourth power common to the three pairs
+For any Hermitian matrix $M$ on $D,E$, use $\mathcal W(M)=\|\mathcal R(M)\|_4^4$. The entry multiplications in @copyentry27 and the first three lines of @swap27 use only Hermiticity. Thus @copyfour27 holds with $M$ in place of the canonical root, including unnormalized matrices. Let $M$ be the reduction of any vector $x$ on $D,E,F$, and write $P_\pi$ for the unitary permuting copies.
+=tensorindex [DEFINED] \alpha=(14)(23),\quad \beta=(12)(34),\quad W_{DE}=\mathcal W(M) :: order the four copies as in @copyfour27
+> W_{DE}=\Tr[M^{\otimes4}(P_\alpha^D\otimes P_\beta^E)] :: the two different pairings of rows and columns
+> =\langle x^{\otimes4},(P_\alpha^D\otimes P_\beta^E\otimes I_F)x^{\otimes4}\rangle :: each omitted index is traced within its own copy
+> [DEFINED] \zeta=\alpha\beta=\beta\alpha=(13)(24) :: multiply the two permutations
+> (\alpha,\beta,I)(\alpha,\alpha,\alpha)=(I,\zeta,\alpha) :: a common permutation fixes $x^{\otimes4}$
+> (\alpha,\beta,I)(\beta,\beta,\beta)=(\zeta,I,\beta) :: move the identity to the second site
+Conjugating all three permutations by a common relabeling leaves the expectation unchanged. Conjugation by $(12)$ interchanges $\alpha,\zeta$ while fixing $\beta$. Conjugation by $(14)$ interchanges $\beta,\zeta$ while fixing $\alpha$. These swaps permit every ordering of the three double transpositions. Thus every ordered pair of distinct ones can be relabeled to $(\alpha,\beta)$.
+=tensorcommon W_{DE}=W_{EF}=W_{DF} :: use the two shifted triples of @tensorindex and relabel
+> [DEFINED] W=W_{BC}=W_{AB}=W_{AC} :: take $x$ of @tensorstate on $A=uv$, B and C
+Now pair the four left entries with their conjugates using $p$, and the right entries using $q$. The outside permutations on $u,v$ are identities. On B,C they are $\alpha,\beta$. Each index is constant around cycles of its relative permutation in @tensorwick.
+=tensorloss [DEFINED] j=|p|+|q|,\quad k=|\alpha^{-1}p|+|\beta^{-1}q|,\quad l=|p^{-1}q| :: losses of free indices on $uv$, BC and the bond
+> \mathbb E W=a^{-8}b^{-8}m^{-4}\sum_{p,q\in S_4}a^{8-j}b^{8-k}m^{4-l} :: eight vector factors, eight Gaussian pairs, and the three cycle counts
+> =\sum_{p,q\in S_4}m^{-[2(j+k)+k/2+l]} :: substitute $a=m^2$, $b=m^{5/2}$
+> j+k\ge|\alpha|+|\beta|=4 :: @tensorlength through $p$ and $q$
+> k+l\ge|\alpha^{-1}\beta|=2 :: path from $\alpha$ through $p,q$ to $\beta$
+The signs of the transpositions show that a path has the parity of its shortest length. Thus $j+k$ is even. At equality in the first triangle each matching follows a shortest path to its own double transposition. The first swap must separate one of the two cycles of that target when going backward. Consequently each matching is the product of a subset of its target's two disjoint swaps.
+=tensorshort \begin{array}{c|ccccc}j&0&1&2&3&4\\\hline \#(p,q)&1&4&6&4&1\\ l&0&1&2&3&2\end{array} :: choose $j$ of the four swaps, with the distances explained below
+> 2(j+k)+k/2+l=10-j/2+l :: $j+k=4$
+> (10,\ 10.5,\ 11,\ 11.5,\ 10) :: insert the five columns
+With zero or one swap the distance is the number chosen. With two, either one matching is a double transposition or two distinct swaps differ by a product of length two. With three, the single swap joins the two cycles of the opposite double transposition to give one four-cycle. With four, the product is $\zeta$.
+=tensorleading 2(j+k)+k/2+l\ge12+(k+l)/2\ge13\quad(j+k>4) :: parity and @tensorloss
+> 24^2-16=560 :: pairs outside @tensorshort
+> C(m)\le m^{10}\mathbb E W\le C(m)+560m^{-3} :: sum the sixteen positive contributions and bound the others
+> m^{10}\mathbb E W=2+O(m^{-1/2}) :: @tensorexample, with leading pairs $(I,I)$ and $(\alpha,\beta)$
+### A lower bound for every draw
+Two constraints keep a typical reading from falling far below this mean. One singular value is large and the remaining weight cannot spread over too many others. To see the first constraint use the normalized identities of @identitytest27 on both sides. For any Hermitian matrix $M$ on spaces of sizes $d,D$, denote the two unit identity vectors by $f_d,f_D$.
+=identitycontact28 \langle f_d,\mathcal R(M)f_D\rangle=(dD)^{-1/2}\sum_{i,j}M_{ij,ij} :: both normalized identities select equal indices
+> =\Tr M/\sqrt{dD} :: sum the diagonal
+> \|\mathcal R(M)\|^2\ge|\Tr M|^2/(dD) :: test the operator norm with these unit vectors
+> \mathcal W(M)\ge|\Tr M|^4/(dD)^2 :: retain the fourth power of the largest singular value
+> e^{-R_2}\ge(\Tr\sqrt\rho)^4/(dD)^2 :: @filtertests with $M=\sqrt\rho$ for any unit-trace state
+For the second constraint expand the BC reduction in products.
+=tensorrank \widehat\rho_{BC}=(ma^2)^{-1}\sum_{i,j} L_i L_j^*\otimes R_i R_j^* :: multiply out @tensorstate
+> \operatorname{rank}\mathcal R(\widehat\rho_{BC})\le m^2 :: @realign27 maps each product to an outer product
+> \operatorname{rank}\widehat\rho_{BC}\le a^2 :: $U$ has $a^2$ columns
+Write $y$ for the largest squared singular value after realignment and $S$ for the sum of all the squares. Set $c=\nu^2/a^2$.
+=tensorminimum y\ge\nu^2/b^2 :: @identitycontact28
+> S=\Tr\widehat\rho_{BC}^2\ge c :: realignment reorders entries and Cauchy–Schwarz uses the second rank bound
+> W\ge y^2+(S-y)^2/(m^2-1) :: Cauchy–Schwarz on the remaining squared singular values using the first rank bound
+> \ge y^2+(c-y)_+^2/(m^2-1) :: $S\ge\max(c,y)$
+> \frac{d}{dy}\left[y^2+(c-y)^2/(m^2-1)\right]=2(m^2y-c)/(m^2-1) :: for $y\le c$
+> m^2 y\ge m^2\nu^2/b^2=mc\ge c :: $b^2=ma^2$
+Above $c$ the lower bound is the increasing function $y^2$. The two formulas agree at $c$, so the minimum occurs at the lower endpoint.
+=tensorlower W\ge\nu^4\left[b^{-4}+\frac{(a^{-2}-b^{-2})^2}{m^2-1}\right] :: substitute $\nu^2/b^2$ in @tensorminimum
+> =\nu^4m^{-10}\left[1+\frac{(m-1)^2}{m^2-1}\right] :: $a^{-2}-b^{-2}=(m-1)/b^2$
+> [DEFINED] c_m=1+(m-1)/(m+1),\qquad Y=m^{10}W-c_m\nu^4\ge0 :: cancel $m-1$
+> \mathbb E\nu^4\ge(\mathbb E\nu)^4=1 :: convexity and @tensorstate
+> 0\le\mathbb E Y\le m^{10}\mathbb E W-c_m\to0 :: @tensorleading and $c_m\to2$
+> \Pr(Y>z)\le\mathbb E Y/z\to0\quad(z>0) :: Markov
+> m^{10}W/\nu^4=c_m+Y/\nu^4=2+o_{\mathbb P}(1) :: @tensorflat and @probability28
+### From the raw density to its square root
+The two-copy exchange in @swap27 gives a useful order property. Let $P$ exchange the two copies of the first site and let $0\le M\le N$. Write $M_2=M\otimes M$, with $N_2$ defined using $N$.
+=tensormonotone \mathcal W(M)=\Tr M_2 P M_2 P^* :: first three lines of @swap27 for Hermitian entries
+> N_2-M_2=(N-M)\otimes N+M\otimes(N-M)\ge0 :: tensor products of positive matrices are positive
+> \mathcal W(N)-\mathcal W(M)=\Tr[(N_2-M_2)P N_2P^*]+\Tr[M_2P(N_2-M_2)P^*] :: change one copy pair at a time
+> \ge0 :: for $X,Y\ge0$, $\Tr XY=\Tr\sqrt X Y\sqrt X\ge0$
+Suppose the nonzero eigenvalues of a unit-trace state $\rho$ on any pair obey $|h\lambda-1|\le\delta<1$ at occupied rank $h$. The next comparison takes place on the support. Both sides vanish on the kernel.
+=tensororder \sqrt\lambda/(\sqrt h\,\lambda)=(h\lambda)^{-1/2}\quad(\lambda>0) :: scalar ratio
+> \frac{\sqrt h\,\rho}{\sqrt{1+\delta}}\le\sqrt\rho\le\frac{\sqrt h\,\rho}{\sqrt{1-\delta}} :: use the common eigenbasis
+> \frac{h^2\mathcal W(\rho)}{(1+\delta)^2}\le e^{-R_2}\le\frac{h^2\mathcal W(\rho)}{(1-\delta)^2} :: @tensormonotone, fourth-power scaling and @filtertests
+> e^{-R_2}=(1+o(1))h^2 W/\nu^4 :: $\delta\to0$ and $W=\mathcal W(\nu\rho)$
+The complementary spectra agree on their nonzero lists by @twoschmidttrace. The three complements have full rank on the event of @tensorflat, since every relative error there eventually falls below one. Thus AB and AC use $h=b$, while BC uses $h=a^2$.
+=tensorread e^{-R_2(A{:}B)},\ e^{-R_2(A{:}C)}=(2+o(1))m^{-5} :: $b^2=m^5$ in @tensororder and @tensorlower
+> e^{-R_2(B{:}C)}=(2+o(1))m^{-2} :: $a^4=m^8$ on BC
+> E_P(A{:}B),\ E_P(A{:}C)\le\log b :: assign the whole purifier to A as in @supporttrial27
+> x=(a\sqrt m)^{-1}\sum_i\operatorname{vec}(L_i)_{uB}\otimes\operatorname{vec}(R_i)_{vC} :: @tensorstate with reordered sites
+> E_P(B{:}C)\le\log m :: use this purification after normalization, of Schmidt rank at most $m$ by the displayed sum
+The leading powers in the fourth moments now give the logarithmic terms that cancel twice the trial costs on the three pairs.
+=tensorgaps R_2(A{:}B)=5L-\log2+o(1),\quad R_2(A{:}C)=5L-\log2+o(1) :: negative logs in @tensorread using @probability28
+> R_2(B{:}C)=2L-\log2+o(1) :: negative log on BC
+> 0\le G(X{:}Y)\le\log2+o(1) :: @nonnegative27 and the trial costs in @tensorread on each pair
+> \log b-o(1)\le S(B),S(C)\le\log b :: each eigenvalue at most $(1+O(\delta_m))/b$ by @tensorflat, then @radiationrange24
+> 2\min(S(B),S(C))-R_2(B{:}C)=3L+\log2+o(1) :: subtract using $2\log b=5L$
+### Excluding an exact shared label
+A nonconstant label perfectly readable at all three sites gives a nontrivial projection on the original B space commuting with $\rho_{BC}$. Indeed each reading effect is one on the corresponding reduced support and zero on the other supports, as follows by taking norms with the square roots of the effect and its complement. These supports are orthogonal before any measurement enlargement. Pulling an output effect back along a local isometry preserves its probabilities. Thus we can take the original support projections, assigning unused directions arbitrarily. Tracing out A removes cross terms since the A supports are orthogonal, and the B projection then selects one whole block as in @branchproject27.
+=tensorcommute [DEFINED] \mathcal L(T)=[T\otimes I,UU^*]\quad(\Tr T=0) :: linear map from traceless B matrices
+> \mathcal L(P-\Tr(P)I/b)=0 :: a commuting projection $P$ as above
+> P-\Tr(P)I/b\ne0 :: a projection with both outcomes occupied cannot be scalar
+We show that this map has trivial kernel almost surely. Its entries in fixed bases are polynomials in the real Gaussian coordinates. It suffices by @polynomialzero28 to find one choice with independent columns, since some maximal minor is then a nonzero polynomial.
+Partition the $b$ rows into $m$ equal blocks of size $b/m=m^{3/2}\le a$. Choose $L_i=R_i$ supported on block $i$. Within that block use row numbers $0\le n<b/m$ and columns $0\le h<a$. Take distinct shifts $\theta_i\in(0,1)$ and positive lengths $c_{in}$ distinct within each block.
+=tensorrows (L_i)_{(i,n),h}=c_{in}a^{-1/2}\exp[2\pi\mathrm i(n+\theta_i)h/a] :: test input
+> [DEFINED] z=\exp[2\pi\mathrm i(n-n'+\theta_i-\theta_j)/a] :: ratio in a row inner product
+> \sum_{h=0}^{a-1}z^h=\begin{cases}a&z=1\\ (1-z^a)/(1-z)&z\ne1\end{cases} :: geometric sum
+> L_iL_i^*=\operatorname{diag}(c_{in}^2)\ \text{on block }i :: distinct rows there have $z\ne1$ and $z^a=1$
+> (L_iL_j^*)_{(i,n),(j,n')}\ne0\quad(i\ne j) :: a nonintegral shift difference gives $z^a\ne1$
+The right products $R_iR_j^*$ therefore occupy disjoint nonempty block positions. They are linearly independent.
+=tensorkernel 0=m\mathcal L(T)=\sum_{ij}[T,L_iL_j^*]\otimes R_iR_j^* :: expand $UU^*$ at a kernel vector
+> [T,L_iL_j^*]=0\quad\text{for every }i,j :: independence in the second factor
+> T_{rs}=0\quad(r\ne s) :: the diagonal product of the block containing $r$ separates $r$ and $s$
+> T_{rr}=T_{ss}\quad(r,s\text{ in distinct blocks}) :: take the $rs$ entry of the cross commutator and use @tensorrows
+All diagonal entries within a block agree by comparison with any row in another block. Tracelessness then forces $T=0$. This supplies the required minor for every square $m\ge4$.
+!LEDGER|R048|In A2804 all three gaps lie in $[0,\log2+o(1)]$ with probability tending to one. Each preassigned $k>\log2$ passes on one branch with zero input error and label entropy. Almost surely there is no nonconstant perfectly shared three-reader label.
+The same source can therefore pass a one-nat budget and have the large unsplit deficit in @tensorgaps. A comparison state might still hide that deficit in a link, a larger space or a label. We next let the observer try all three.
+## 28.4 | Projecting the comparison state exposes a fixed error
+The large deficit on BC says nothing yet about the core after a change of registers. This section asks whether removing independent links can bring that core within a fixed budget. The dimensions of the added registers can be arbitrarily large. Retaining high probability parts of two registers makes it possible to test independence within the bounded dimensions allowed in @splitrange.
+### Most probability fits into a small rectangle
+Here is a small illustration of the projection. Imagine two independent model registers with decreasing probability lists $\beta,\omega$. For each list retain the shortest initial segment, called a prefix, with mass at least $0.99$.
+=splitprefix [DEFINED] \beta=(.5,.3,.18,.015,.00499,.00001) :: first register
+> [DEFINED] \omega=(.57,.4,.02,.006,.00399,.00001) :: second register
+> .5+.3+.18=.98,\quad .98+.015=.995 :: first prefix ends at $r_1=4$
+> .57+.4=.97,\quad .97+.02=.99 :: second prefix ends at $r_2=3$
+> .995\cdot.99=.98505 :: probability in the retained rectangle
+> (1-.98)(1-.97)=.0006 :: probability at $i\ge4,j\ge3$, including both boundary indices
+> .015\cdot.02=.0003 :: cell $(4,3)$ belongs to both sets
+For $m=4$ the original B dimension is 32. There are 36 products, but the smallest four have very little weight.
+=splitlight 10^{-5}(10^{-5}+.00399+.00499+.006)=1.499\cdot10^{-7} :: cells $(6,6),(6,5),(5,6),(6,4)$
+> .00499\cdot.00399>10^{-5}\cdot.006 :: even the smallest cell outside the last row and column is larger
+> 1.499\cdot10^{-7}<(.001)^2 :: a rank-32 projection can pass this mass test
+> d_1=4,\qquad d_2=\max(3,\lceil32/4\rceil)=8 :: pad only the retained second register
+This tests the rank calculation alone. The argument below forces a proposed approximation to supply such a rectangle, with the first register large enough for §28.2.
+### Continuity at fixed dimensions leaves padding uncontrolled
+Both reflected entropies are continuous at fixed dimensions. Let the pair densities be $\rho,\sigma$ with trace distance $t$ and let $n$ be the dimension of the first doubled site. Their canonical vectors have norm one.
+=splitcontinuous \|\sqrt\rho-\sqrt\sigma\|_2\le\sqrt{2t} :: @test27
+> |S_R(\rho)-S_R(\sigma)|\le F_n(\sqrt{2t}) :: @puredistance27, @tracedistance27 and @matrixcontinuity27
+> |e^{-R_2(\rho)/4}-e^{-R_2(\sigma)/4}|\le\sqrt{2t} :: first four lines of @puritylip27 and the root estimate
+> e^{-R_2/4}\ge n^{-1/4} :: Cauchy–Schwarz on a unit mass list of length at most $n$
+> |R_2(\rho)-R_2(\sigma)|\le4 n^{1/4}\sqrt{2t} :: derivative of $-4\log x$ on this interval
+Here $F_n$ is the entropy bound of @continuity27. For fixed $n$ it vanishes at zero, since $t\log t\to0$. The following examples show why the dependence on $n$ enters.
+Start with product padding on BC and change it to a pure link whose first term has the original product direction. Use $0<u<1$ and any integer $r\ge1$.
+=paddedtail [DEFINED] w=(1-u,u/r,\ldots,u/r) :: $r$ equal small probabilities
+> \|\ket{\text{link}}-\ket{00}\|^2=2-2\sqrt{1-u} :: phase aligned on the first term
+> =2u/(1+\sqrt{1-u})\le2u :: rationalize
+> H(w)=-(1-u)\log(1-u)-u\log(u/r) :: add the $r$ tail terms
+> =h_2(u)+u\log r :: binary entropy $h_2$
+> S_R(\text{enlarged pair})-S_R(\text{original pair})=2H(w) :: @purecopy27 gives the product list $w\otimes w$, then @add
+The increase has no bound at fixed $u$ as $r$ grows, even with the core unchanged. Bob can instead append this pure state locally between extra $B_1$ and $B_2$ registers by an isometry. The added vector is independent of all prior systems.
+=splitlocal \Delta S(B_1)=H(w),\qquad \Delta S(B_2C)=H(w) :: @add on each side
+> \Delta S(B_1B_2C)=0 :: the appended state is pure
+> \Delta I(B_1{:}B_2C)=2H(w) :: subtract the joint change
+For the collision test compare a uniform rank-$d$ pure link with a link having one new probability $u=d^{-1/4}$ and probability $(1-u)/d$ on each old term.
+=splitcollision R_2(\text{old})=2\log d :: @purecopy27
+> R_2(\text{new})=-2\log[u^2+(1-u)^2/d] :: square and sum the probabilities
+> \le -2\log u^2=\log d :: drop the old terms
+> \|\ket{\text{new}}-\ket{\text{old}}\|\log d\le\sqrt2\,d^{-1/8}\log d\to0 :: overlap $\sqrt{1-u}$ as in @paddedtail
+!LEDGER|R153|The denial of fixed-dimensional continuity fails already at @splitcontinuous. A dimension-independent bound is the problem. Even the ordinary reflected entropy on an unrestricted enlarged space can grow without bound at arbitrarily small positive vector error.
+### Measuring entropy on the original space
+Take the event where @tensorflat and @splitlower hold on both sides. We first estimate $S_R(B{:}C)$ on the original space. The collision value in @tensorgaps is a lower bound on this entropy, while the argument below requires an upper bound. Write $\rho$ for the input BC density. Its positive eigenvalues satisfy $a^2\lambda=1+O(\delta_m)$ by @twoschmidttrace and @tensorflat.
+=splitroot |1-a\sqrt\lambda|=\frac{|1-a^2\lambda|}{1+a\sqrt\lambda}=O(\delta_m) :: on the support
+> \|\sqrt\rho-a\rho\|_2^2=\sum_{\lambda>0}\lambda(1-a\sqrt\lambda)^2=O(\delta_m^2) :: unit trace
+> |1-\|a\rho\|_2|\le\|\sqrt\rho-a\rho\|_2 :: reverse triangle inequality
+> \|\sqrt\rho-\rho/\|\rho\|_2\|_2\le2\|\sqrt\rho-a\rho\|_2 :: insert $a\rho$
+> S_R(B{:}C)\le\log(m^2)+O(\delta_m\log b^2) :: @tensorrank for the normalized density vector and @lipentropy27 on dimension $b^2$
+> =2L+o(1) :: $m^{-1/8}L\to0$
+Every isometry of one laboratory preserves the canonical Schmidt list apart from zeros by @isometries27. Thus the bound just obtained travels with the input.
+For the moment compare to one model branch. Write $\sigma$ for its BC density in the common spaces and use $\rho$ also for the embedded input. Let the phase-aligned vector error be at most $\varepsilon\le.005$. The wider interval than the final target will be used for labels. Suppose $\Delta_0\le K$ with $K$ fixed, or even $K=L/2$.
+### Transferring only the common mass
+Write $p,q$ for the decreasing squared canonical Schmidt amplitudes of the model and input, respectively. Append zeros to equal length. View the two embedded pure preparations as matrices $Y,X$ with rows BC and columns A. Their Frobenius distance is at most $\varepsilon$.
+=splitlists \|\sqrt\rho-\sqrt\sigma\|_2\le\sqrt2\|X-Y\|_2\le\sqrt2\varepsilon :: @absolutematrix27 for $XX^*,YY^*$
+> \sum_i(\sqrt{p_i}-\sqrt{q_i})^2=2-2\sum_i\sqrt{p_iq_i} :: each list has mass one
+> \le2-2\operatorname{Re}\Tr\sqrt\rho\sqrt\sigma :: @sorted27 on the two canonical vectors, with trivial extra factor
+> =\|\sqrt\rho-\sqrt\sigma\|_2^2 :: expand
+> \tfrac12\sum_i|p_i-q_i|\le\tfrac12\|\sqrt p-\sqrt q\|_2\|\sqrt p+\sqrt q\|_2 :: factor each difference and use Cauchy–Schwarz
+> \le\sqrt2\varepsilon\le2\varepsilon :: triangle inequality on two unit vectors
+Let $w$ now be the BC pure link law and $z$ the canonical core law across the two doubled sites. The AB and AC links contribute local states whose canonical vectors have just one Schmidt term across BC. Match the two sorted lists first, then reorder both by the product coordinates of $p$. Extra zeros of $p$ have no mass in the following expectations.
+=commonlaw p=w\otimes w\otimes z :: @filterlink for any independent links and core
+> [DEFINED] s=\sum_i\min(p_i,q_i)\ge1-2\varepsilon :: @coupling27 and @splitlists
+> [DEFINED] l_i=\min(p_i,q_i)/s,\qquad sl\le p,\ q :: normalize the common mass $s$
+> H(q)\ge sH(l) :: @concavity27 on $sl$ and the remainder, omitting the remainder if $s=1$
+> \mathbb E_l[-\log p]\le H(l)-\log s :: $p_i\ge s l_i$ on the common support
+> \le H(q)/s-\log s :: divide the entropy bound by $s$
+For the third coordinate of $l$ write $l_z$ for its marginal. We can subtract a definite contribution to this expectation even if tails have changed the ordinary entropy of $z$ greatly.
+=splitcore l_z\le z/s :: sum $sl\le p$ over the first two indices
+> \mathbb E_l z=\sum_i(l_z)_i z_i\le\sum_i z_i^2/s :: average the value of the third probability
+> \mathbb E_l[-\log z]\ge-\log\mathbb E_l z :: @jensen24, with zero probabilities absent
+> \ge R_2(B_0{:}C_0)+\log s :: @filtertests for the core
+The two remaining terms of $-\log p$ use the two $w$ coordinates. Choose the marginal $w'$ of $l$ with the smaller expectation of $-\log w$.
+=splitmarginal sw'\le w :: sum $sl\le p$ over the other indices
+> H(w')\le\mathbb E_{w'}[-\log w] :: @positive, since $w'$ is supported on $w$
+> \le\tfrac12(\mathbb E_l[-\log p]-\mathbb E_l[-\log z]) :: the smaller of two numbers is at most their average
+> \le H(q)/(2s)-R_2(B_0{:}C_0)/2-\log s :: @commonlaw and @splitcore
+Choose B to have the smaller core entropy. If C has the smaller value, exchange B and C and the two links to A. This interchanges the two available split estimates from §28.2 and leaves the canonical probabilities unchanged. Let $\kappa$ be the core B eigenvalue list.
+=splitremainder R_2(B_0{:}C_0)\ge2H(\kappa)-K :: the proposed core test
+> H(w')+H(\kappa)\le L/s+K/2-\log s+o(1) :: @splitmarginal and @splitroot, with $s\ge.99$
+### Forcing a large first register
+In the model call Bob's AB end $B_1$. The BC end and his core form $B_2$. Let $\beta$ be the decreasing AB law and $\omega$ the decreasing rearrangement of $w\otimes\kappa$. Retain the shortest prefix of $\beta$ of mass $r\ge.99$ and normalize it as $\beta'$. It suffices to force large entropy in this prefix alone.
+Write $\gamma$ for the state with list $\beta'\otimes w'\otimes\kappa$ in the eigenbasis on the model B registers, carried into the common space by the model isometry. Use $0\le\xi=o(1)$ so that the embedded input obeys $\rho_B\le(1+\xi)I/b$ by @tensorflat.
+=splitclip r\beta'\le\beta,\qquad sw'\le w :: prefix and @splitmarginal
+> rs\gamma\le\sigma_B :: multiply the three nonnegative lists and conjugate by the model isometry
+> [DEFINED] c=(1+\xi)/(rsb),\qquad P=\mathbf1_{\{\gamma>cI\}} :: projection onto eigenvalues strictly above $c$
+> rs\Tr(\gamma-cI)_+=\Tr P(rs\gamma-(1+\xi)I/b) :: sum the positive eigenvalue excesses
+> \le\Tr P(\sigma_B-\rho_B)\le\varepsilon :: upper and lower operator comparisons, then @puredistance27 and @tracedistance27
+Clip every eigenvalue at $c$ and let $v$ be the surviving mass. On normalizing, no probability exceeds $c/v$.
+=splitclipentropy v=1-\Tr(\gamma-cI)_+\ge1-\varepsilon/(rs)\ge1-2\varepsilon :: $r,s\ge.99$
+> S(\gamma)\ge v\log(v/c) :: @concavity27, omitting the discarded part at $v=1$, and each retained surprisal at least $\log(v/c)$
+> =v\log b+v\log[vrs/(1+\xi)] :: substitute $c$
+> \ge(1-2\varepsilon)\log b-1 :: eventually $\xi\le.1$ and $.99^3/1.1>e^{-1}$
+Comparing the three contributions gives
+=splitlarge H(\beta')=S(\gamma)-H(w')-H(\kappa) :: @add before the isometry
+> \ge(1-2\varepsilon)(5L/2)-1-L/s-K/2+\log s-o(1) :: @splitclipentropy and @splitremainder
+> 1/s\le1+2\varepsilon/(1-2\varepsilon)\le1+3\varepsilon :: @commonlaw and $\varepsilon\le.005$
+> H(\beta')\ge(1.5-8\varepsilon)L-K/2-2 :: use $\log s\ge\log(.99)$ and absorb the vanishing error
+> \log r_1\ge H(\beta')\ge1.21 L-2 :: prefix length $r_1$ by @radiationrange24, eventually $K\le L/2$
+> r_1\ge m :: eventually $.21L\ge2$
+This is a necessary condition on a link that was assumed independent from the start. It does not construct one from the entropy surplus.
+!LEDGER|R051|The inference from a surplus of entropy to an extractable independent link fails. The surplus is present in @tensorgaps. We next rule out even an approximate product with a bounded core deficit.
+### A rectangle small enough for the simultaneous test
+Let $r_2$ be the shortest prefix length reaching mass $.99$ in $\omega$. Recall that the embedded input on B fits in a space of dimension $b$. Denote its range projection by $P_{\rm in}$, extended to rank $b$ if needed. Write $\Psi,\Phi$ for the embedded input and model vectors.
+=splitrank \Tr[(I-P_{\rm in})\sigma_B]=\|(I-P_{\rm in})(\Phi-\Psi)\|^2\le\varepsilon^2 :: the complement kills the input
+> \Tr P_{\rm in}\sigma_B=\sum_i a_i\lambda_i,\quad 0\le a_i\le1,\quad\sum_i a_i=b :: diagonal of the projection in a decreasing eigenbasis of $\sigma_B$
+> \sum_i a_i\lambda_i\le\sum_{i\le b}a_i\lambda_i+\lambda_b\sum_{i>b}a_i :: bound the later eigenvalues
+> =\sum_{i\le b}[a_i\lambda_i+(1-a_i)\lambda_b]\le\sum_{i\le b}\lambda_i :: use the sum of the diagonal
+> \sum_{i>b}\lambda_i\le\varepsilon^2 :: subtract from one
+The occupied eigenvalues are products of entries of $\beta,\omega$. As in @splitprefix include the boundary index of each retained prefix in the corresponding tail.
+=splitrectangle \sum_{i\ge r_1}\beta_i>.01,\qquad \sum_{j\ge r_2}\omega_j>.01 :: each shorter prefix misses the target
+> \beta_i\omega_j\le1/(r_1r_2)\quad(i\ge r_1,j\ge r_2) :: at least $r_1$ and $r_2$ entries respectively are as large
+> 10^{-4}<\sum_{i\ge r_1,j\ge r_2}\beta_i\omega_j\le\varepsilon^2+b/(r_1r_2) :: @splitrank outside the top $b$ and the individual bound inside
+> r_1r_2<b/(10^{-4}-.005^2)<20000 b :: solve for the area
+> [DEFINED] d_1=r_1,\qquad d_2=\max(r_2,\lceil b/r_1\rceil) :: add unused directions only to the second register
+> r_1\lceil b/r_1\rceil<b+r_1\le2b\quad(r_1\le b) :: rounding at most one step
+> r_1\lceil b/r_1\rceil=r_1\le r_1r_2\quad(r_1>b) :: round up to one
+> b\le d_1d_2\le20000b\le bm^{1/4} :: the last comparison holds eventually
+Use $V_B,V_C$ for the input isometries, $J_B,J_C$ for the model isometries. Let $P_i$ retain the prefix on $B_i$ and identify it with the coordinates just chosen, padded by zeros if needed. Apply $D_B=(P_1\otimes P_2)J_B^*$ and $D_C=V_C^*$ to the common spaces. Both are contractions.
+=splitproject \|D_B\Phi\|^2\ge.99^2 :: each prefix passes with probability at least $.99$ and the model B law factors
+> \|D_BD_C\Psi\|=\|D_B\Psi\|\ge.99-\varepsilon :: $D_CV_C=I$ and @detectordistance27 for $D_B^*D_B$
+> \|D_BD_C\Phi\|\ge.99-2\varepsilon :: @detectordistance27 for the joint test
+> [DEFINED] x=D_BD_C\Psi,\quad y=D_BD_C\Phi,\quad \|x-y\|\le\varepsilon :: contract the vector difference
+> \left\|x/\|x\|-y/\|y\|\right\|\le(\|x-y\|+|\|x\|-\|y\||)/\|x\| :: insert $y/\|x\|$
+> \le 2\varepsilon/(.99-2\varepsilon)\le3\varepsilon :: reverse triangle inequality
+The A isometry can mix all its registers. It nevertheless disappears when A is traced out since its adjoint times itself is the identity. Before the model isometries let $\beta_{\rm op}$ be the first register's density and $\chi$ the joint state on $B_2$ and C. The independent AB link makes their joint density a product.
+=splitmodel [DEFINED] H=P_2\otimes(D_CJ_C) :: operations on the second register and the model C space
+> \Tr_A |y\rangle\langle y|=(P_1\beta_{\rm op}P_1^*)\otimes(H\chi H^*) :: $J_B^*J_B=I$ and the A trace just described
+> \|y\|^2=\Tr(P_1\beta_{\rm op}P_1^*)\Tr(H\chi H^*) :: tensor trace
+> I(B_1{:}B_2C)_{y/\|y\|}=0 :: normalization divides by the two traces, then @add
+On the input the operation is precisely $T=D_BV_B$ on B, with C restored to its size $b$. The unused A isometry affects none of the three entropies. By @splitproject and @splitlarge the map has success norm above $.8$ and $d_1\ge m$. Thus @splitnear gives $\lambda\ge.6$.
+The three entropy comparisons now take place on dimensions $d_1,d_2b,d_1d_2b$. The trace distances are at most $3\varepsilon$ by @puredistance27 and @tracedistance27. For every dimension $n\ge2$ this lies below $1-1/n$. In dimension one the entropy change is zero.
+=splitconflict I(B_1{:}B_2C)_{x/\|x\|}\le\sum_{n\in(d_1,d_2 b,d_1d_2 b)}[3\varepsilon\log n+h_2(3\varepsilon)] :: count all three terms with multiplicity by @matrixcontinuity27 and @splitmodel
+> =6\varepsilon\log(d_1d_2 b)+3h_2(3\varepsilon) :: combine the logarithms
+> \le30\varepsilon L+6\varepsilon\log(20000)+3h_2(3\varepsilon) :: @splitrectangle and $b^2=m^5$
+> I(B_1{:}B_2C)_{x/\|x\|}\ge L-\log(20000)+4\log(.6)-o(1) :: @splitlower for the compressed input
+> 1\le30\varepsilon+o(1)\le.15+o(1) :: divide the two bounds by $L$, using $h_2\le\log2$
+This is impossible for large $m$. For a single branch set $\varepsilon$ equal to the actual error, including zero. The contradiction also rules out error up to $.005$ with budget $L/2$. This stronger conclusion allows us to handle labels.
+### Two local readers cannot create many likely branches
+A perfect label on the comparison vector may give imperfect agreement on the input. This takes us outside the exact commutator test of §28.3. A bound on the covariance of every pair of binary local tests controls this error. Grouping a large alphabet into two sets will keep the bound independent of the number of labels.
+Fix the second tensor as in @splitdata and draw the first uniformly. For effects $0\le E,F\le I$ on B and C let $Q$ be their joint, unnormalized probability.
+=splitcovariance [DEFINED] Q(E,F)=\langle x_I,(E\otimes F)x_I\rangle :: identities on $u,v$ suppressed
+> [DEFINED] \mu(E,F)=\mathbb E_1 Q(E,F)=\Tr(E)\Tr(\sigma_C F)/b :: @splitone with the second tensor density $\sigma$ of @splitraw
+> \mu(E,F)=\mu(E,I)\mu(I,F),\qquad\mu(I,I)=1 :: the conditional mean factors
+> |Q_x(E,F)-Q_y(E,F)|\le(\|x\|+\|y\|)\|x-y\| :: insert the mixed form between two outputs
+> \le8\|w-w'\| :: @splitlipschitz for their first tensors
+> \Pr_1(|Q-\mu|>z)\le4e^{-2c_0Nz^2/64} :: @sphere27 at $z=m^{-1/16}$
+Take Frobenius meshes inside each effect set, of radius $1/m$ and containing the identity. Write $E',F'$ for neighboring effects. Each effect has Frobenius norm at most $\sqrt b$.
+=splitcovmesh \log|\mathcal N_B\times\mathcal N_C|\le4b^2\log(1+2m\sqrt b)=O(m^5L) :: @netvolume27, begin the separated sets with identity
+> m^5L/(Nz^2)=m^{-3/8}L\to0 :: @splitnet
+> \Pr_1(\text{any mesh failure})\le4\exp[O(m^5L)-2c_0Nz^2/64]\to0 :: add @splitcovariance over the mesh
+> \|E\otimes F-E'\otimes F'\|\le\|E-E'\|+\|F-F'\|\le2/m :: insert $E'\otimes F$
+> |Q(E,F)-Q(E',F')|\le8/m :: $\|x_I\|^2\le4$
+> |\mu(E,F)-\mu(E',F')|\le2/m :: the mean density has trace one
+> [DEFINED] d=z+10/m,\qquad |Q(E,F)-\mu(E,F)|\le d :: all effects on the successful event
+Add the failure probability of @splitdata to remove the conditioning. Let $P(E,F)$ be the actual joint probability on the normalized input.
+=splitcovbound |P(E,F)-\mu(E,F)|=\frac{|Q(E,F)-Q(I,I)\mu(E,F)|}{Q(I,I)} :: normalize by the full mass
+> \le2d/(1-d) :: @splitcovmesh on the pair and the identity pair, since $0\le\mu\le1$
+> |P(E,I)P(I,F)-\mu(E,I)\mu(I,F)|\le4d/(1-d) :: change one factor at a time, all factors at most one
+> [DEFINED] \eta=6d/(1-d),\qquad |P(E,F)-P(E,I)P(I,F)|\le\eta\to0 :: @splitcovariance factors the mean
+Effects in enlarged spaces pull back to effects by conjugation with the local isometries. The bound therefore holds for all output tests even if the observer chooses the isometries from the draw.
+### One likely label suffices
+Take a coherent model with positive branch weights and perfect local readouts. Arrange for orthogonal label projections by @measurement27 and @branchproject27, assigning any unused subspace to an occupied label. The resulting common isometries preserve the input error $e\le.001$. Use $p_j,q_j$ now for the input readout laws on B and C. Group any subset of labels as yes, the rest as no. Let $p,q$ be the two yes probabilities and $E,F$ the corresponding projections.
+=splitgroup [DEFINED] M=E\otimes(I-F)+(I-E)\otimes F :: projection onto disagreement
+> \langle M\rangle_{\rm input}\le e^2 :: $M$ kills every model branch, so project the vector difference
+> p+q-2P(E,F)\le e^2 :: expand $M$
+> p(1-q)+(1-p)q\le e^2+2\eta :: @splitcovbound
+The last left side is the mismatch probability for independent draws from the two input marginals. Independently give each label a fair yes or no assignment. Two equal labels always get the same answer, while two different labels disagree half the time.
+=splitaverage \tfrac12(1-\sum_j p_jq_j)\le e^2+2\eta :: average @splitgroup over the assignments
+> \max_j p_j\ge\sum_jp_jq_j\ge1-2(e^2+2\eta) :: $q_j$ are probability weights
+> \|(I-P_j^B)\Psi\|\le\sqrt{2(e^2+2\eta)} :: take a maximizing label $j$ on the input
+> [DEFINED] v=\|(I-P_j^B)\Phi\|\le e+\sqrt{2(e^2+2\eta)} :: @detectordistance27 for the full model $\Phi$
+Eventually $e\le.001$ and $\eta\le2\cdot10^{-7}$ give $v<1$ in @splitaverage. Thus $P_j^B\Phi$ is nonzero and contains just one occupied branch. Choose its phase by normalizing that projection to $\Phi_j$.
+=splitbranch \|\Phi-\Phi_j\|^2=2-2\sqrt{1-v^2}\le2v^2 :: @filterbranch for the normalized projection
+> \|\Psi-\Phi_j\|\le e+\sqrt2[e+\sqrt{2(e^2+2\eta)}] :: triangle inequality and @splitaverage
+> \le .001+\sqrt2[.001+\sqrt{2(10^{-6}+4\cdot10^{-7})}]<.005 :: eventually $\eta\le2\cdot10^{-7}$, independently of $e$
+If every occupied branch had deficit at most $L/2$, this branch would contradict @splitconflict. No count or entropy of labels entered the bound.
+!LEDGER|R050|With probability tending to one in A2804, no single branch satisfying the BC test of A2802 at fixed $K$ attains vector error $0\le e\le10^{-3}$. Even with perfectly readable labels, every approximation at this accuracy has an occupied branch with $\Delta_0>L/2$.
+The split detector thus distinguishes these random inputs from independent links with a bounded residual deficit, even though the three original gaps can all be smaller than one nat.
+## 28.5 | A single random tensor can have a large gap
+The two-tensor example tested whether small gaps suffice to recognize independent links. A different issue is whether small gaps are necessary for reproducing the smaller log dimension accurately on every cut. One random tensor already separates these properties. The central difficulty is bounding the cost of every purification when the support is very large.
+!INPUT|A2805|
+Start with $\alpha=1$. The two small legs will be called A and B here. The first example keeps the third leg only a logarithmic factor below the size of the full pair.
+=haarexample D=16,\quad n=256,\quad \ell=\log16\simeq2.773 :: a small sample size
+> 92<256/\log16<93,\quad r=92 :: take the integer part
+> \log(n/r)=\log(256/92)\simeq1.0234 :: mutual information predicted from the three cuts
+> \frac{n/\ell}{n^{1-\delta}}=\frac{n^\delta}{\log D}\to\infty\qquad(\delta>0) :: compare the growing rank scale with a fixed power saving
+The estimate @allsupport27 used just such a power saving in @net27. Here we need a different estimate, valid even for this large support. At $D=2^{512}$ it will give a gap exceeding 256 nats with probability above $.943$. The choice of size allows a rigorous bound with elementary estimates.
+### One direction bounds the reflected test
+Let $\rho$ be the AB density and $\Pi=\Tr\rho^2$ its purity. The identity product from §28.3 tests one direction of the canonical vector. If the pair is close to uniform on a large support, this one direction already supplies substantial fourth power.
+=haaridentity e^{-R_2(A{:}B)}\ge(\Tr\sqrt\rho)^4/n^2 :: @identitycontact28 at $d=D$
+> R_2(A{:}B)\le2[\log n-2\log\Tr\sqrt\rho] :: take negative logarithms
+> \le2[\log n-S(\rho)] :: @rootweight27 on the occupied list
+> \le2\log(n\Pi) :: @collision27
+For a uniform pure vector on dimensions $n,r$ the two-copy expectation in @typicalweight27 uses only invariance at total dimension $nr\ge2$ before its limit. The pair density has rank at most $r$.
+=haarpurity r\Pi\ge1 :: Cauchy–Schwarz on the eigenvalues
+> \mathbb E(r\Pi-1)=\frac{r^2-1}{nr+1}\le r/n :: @typicalweight27
+> \Pr(r\Pi-1>z)\le r/(nz)\quad(z>0) :: Markov on the nonnegative excess
+> r\Pi=1+o_{\mathbb P}(1)\quad(r/n\to0) :: each fixed positive threshold has vanishing failure probability
+For the logarithmic rank at $\alpha=1$ put $R=n/\ell$. Eventually $r\ge1$.
+=haarfloor 1\le R/r<1+1/r :: $r=\lfloor R\rfloor$
+> 0\le\log(R/r)<1/r :: @logineq
+> \log(n/r)=\log\ell+\log(R/r)=\log\ell+o(1) :: $r\to\infty$
+> R_2(A{:}B)\le2\log(n/r)+2\log(r\Pi)=2\log\ell+o(1)\ \text{as an upper bound} :: @haaridentity, @haarpurity and @probability28
+The other half of the gap is a minimum. A single trial direction that worked for the upper bound cannot guarantee a lower bound on that minimum.
+### Looking for vectors of small Schmidt rank
+For the next argument allow any $D\ge2$ and $1\le r\le n=D^2$. Reshape a standard complex Gaussian tensor as an $n$ by $r$ matrix. The pair support is its column space by @haarspace27. Even at $r=n$ the preceding columns span a proper space before adding the last one. Thus @haarembed27 gives an isometry $V$ onto this support and @haarlimit27 makes $Vh$ uniform for each fixed unit $h$. A direction chosen after viewing the support requires a simultaneous bound.
+For a uniform unit vector $g$ in complex dimension $n\ge2$ and a fixed unit vector $w$, rotate $w$ to the first coordinate. Normalize independent Gaussians as before @polynomialzero28. Let $X$ be the first intensity and $Y$ the sum of the other $n-1$ intensities. These are independent, positive almost surely, and the individual intensities have the exponential law of @exp24.
+=haaroverlap28 |\langle g,w\rangle|^2\ \overset{\rm law}=X/(X+Y) :: normalize by the squared length
+> \Pr(X/(X+Y)\ge u\mid Y)=\Pr(X\ge qY\mid Y),\quad q=u/(1-u) :: $0\le u<1$
+> =\int_{qY}^\infty e^{-x}\,dx=e^{-qY} :: integrate the first intensity
+> \mathbb E e^{-qY}=(1+q)^{-(n-1)} :: @splittilt on the remaining independent coordinates
+> \Pr(|\langle g,w\rangle|^2\ge u)=(1-u)^{n-1}\quad(0\le u\le1) :: substitute $q$, with zero probability at one since $Y>0$
+This holds conditionally for a direction independent of the draw. Now identify the AB vectors with $D$ by $D$ matrices of amplitudes. Their vector norm is Frobenius norm and their Schmidt rank is matrix rank by @schmidt. Use the following maximum to test every rank $1\le k\le D$.
+=haarlow [DEFINED] F_k=\sup_{\|h\|=1,\ \|w\|_2=1,\ \operatorname{rank}w\le k}|\langle Vh,w\rangle| :: $h$ in $\mathbb C^r$ and Frobenius pairing on AB
+> w=UT,\qquad U^*U=I_k,\qquad T=U^*w :: choose $k$ orthonormal columns spanning a space containing the range of $w$
+> \|T\|_2=\|w\|_2=1 :: $U$ is an isometry
+> \|UT-U'T'\|_2\le\|(U-U')T\|_2+\|U'(T-T')\|_2 :: insert $U'T$
+> \le\|U-U'\|+\|T-T'\|_2 :: operator norm control on each column
+Choose meshes centered in these three sets before making the random draw. Take radius $1/8$ for $h$ in vector norm and radius $1/16$ each for $U$ in operator norm and $T$ in Frobenius norm. The packing argument @netvolume27 works in operator norm too. The ambient operator ball contains the unit Frobenius ball and lies inside its $\sqrt k$ multiple by @svd. Hence it has finite positive volume, scaling with radius to the real ambient dimension.
+=haarnets |\mathcal N_h|\le(1+16)^{2r}=17^{2r} :: pack the unit sphere in complex dimension $r$
+> |\mathcal N_U|,\ |\mathcal N_T|\le(1+32)^{2Dk}=33^{2Dk} :: pack the two matrix sets in their ambient balls
+> e^3>\sum_{j=0}^5 3^j/j!=92/5>17 :: positive exponential series
+> e^{7/2}>\sum_{j=0}^9 (7/2)^j/j!=175207859/5308416>33 :: retain ten terms
+> \log|\mathcal N_h\times\mathcal N_U\times\mathcal N_T|\le6r+14Dk :: add the three logarithms
+The mesh error must shrink with $F_k$ itself. For nearest points $h',U',T'$ put $w'=U'T'$ and $E=w-w'$. Its column range lies in the sum of two spaces of dimension $k$. Split its singular expansion after $k$ terms.
+=haarerror E=E_1+E_2,\qquad\operatorname{rank}E_i\le k :: at most $2k$ nonzero singular values
+> \|E_1\|_2+\|E_2\|_2\le\sqrt{2(\|E_1\|_2^2+\|E_2\|_2^2)} :: Cauchy–Schwarz
+> =\sqrt2\|E\|_2\le\sqrt2/8 :: disjoint singular terms and @haarlow
+> |\langle V(h-h'),w\rangle|\le F_k/8 :: normalize the direction difference if nonzero
+> |\langle Vh',E\rangle|\le F_k(\|E_1\|_2+\|E_2\|_2) :: normalize each nonzero piece separately
+> F_k\le\max_{\rm mesh}|\langle Vh',w'\rangle|+(1+\sqrt2)F_k/8 :: add the errors and take the supremum
+> F_k\le2\max_{\rm mesh}|\langle Vh',w'\rangle| :: move the last term to the left
+For a finite example of the endpoint, $D=21,k=r=1$ puts the following threshold exactly at one. We avoid taking a logarithm there.
+=haarprob [DEFINED] u=20(r+Dk)/(n-1),\qquad 20(1+21)/(21^2-1)=1 :: threshold and endpoint example
+> F_k^2\le1\le4u\quad(u\ge1) :: Cauchy–Schwarz for unit vectors
+> \Pr(F_k^2>4u)\le\exp(6r+14Dk)(1-u)^{n-1}\quad(u<1) :: @haarerror, @haarnets and @haaroverlap28 on fixed mesh pairs
+> \le\exp[6r+14Dk-(n-1)u]=\exp[-14r-6Dk] :: @logineq at $1-u$
+> \Pr(\text{any failure})\le D e^{-6D} :: sum over $1\le k\le D$
+> 4u=80\frac n{n-1}\left(\frac r n+\frac kD\right)\le110\left(\frac r n+\frac kD\right) :: $n\ge4$ gives $80n/(n-1)\le320/3$
+### From a rank bound to a bound on all entropies
+Fix any unit vector in the support on this successful event. Let its decreasing Schmidt probabilities be $\lambda_1,\ldots,\lambda_D$, including zeros. Write $A_k$ for the sum of the first $k$.
+=haartruncate [DEFINED] w_k=A_k^{-1/2}\sum_{i\le k}\sqrt{\lambda_i}\ket{u_i}\ket{v_i} :: normalized truncation of @schmidt, since $A_k\ge\lambda_1>0$
+> |\langle Vh,w_k\rangle|^2=A_k :: the corresponding vector $Vh$ has these Schmidt bases, so the unnormalized overlap is $A_k$
+> A_k\le F_k^2\le110(r/n+k/D) :: rank at most $k$ and @haarprob
+> i\lambda_i\le A_i\le1 :: decreasing probabilities of total mass one
+The truncation bounds all the initial sums. Integrating them with the logarithmic weight counts the entropy deficit.
+=haarsupport \ell-H(\lambda)=\sum_{i:\lambda_i>0}\lambda_i\log(D\lambda_i) :: unit mass
+> \le\sum_i\lambda_i\log(D/i) :: @haartruncate
+> =\sum_i\lambda_i\int_i^D dt/t :: integrate the reciprocal
+> =\int_1^D A_{\lfloor t\rfloor}\,dt/t :: interchange a finite sum and the integral
+> \le110\int_1^D(r/n+t/D)\,dt/t :: @haartruncate and $\lfloor t\rfloor\le t$
+> =110[r\ell/n+(D-1)/D]\le110(1+r\ell/n) :: integrate the two terms
+Define the entanglement of formation $E_F$ as the infimum of the average A entropy over finite decompositions into pure states. Every positive-weight component belongs to the support by the kernel test in @supporttrial27. Measuring both purifiers in local bases gives such a decomposition, and its mean cost is at most the entropy of that purification by @localread27.
+=haarformation \ell-110(1+r\ell/n)\le E_F :: @haarsupport on every component of every trial
+> E_F\le E_P :: take the infimum over purifications in the measurement bound
+> E_P\le\ell :: give the whole reference to B by @supporttrial27
+The support argument permitted every rank. At full rank the support includes product vectors and the lower bound is negative. At the logarithmic rank its loss is bounded.
+=haargap r\ell/n\le1\quad(\alpha=1) :: integer part in A2805
+> E_P\ge\ell-220 :: @haarformation
+> G\ge2\ell-2\log\ell-440-o(1) :: subtract @haarfloor from twice the cost
+### A finite probability guarantee
+To check the opening claim without applying a limit at a particular dimension, take $D=2^{512}$ and $\alpha=1$. Bound $\log2$ by the odd logarithm series of @twelvetieslope with series argument $1/3$.
+=haarfinite [DEFINED] z=1/3,\qquad a=2(z+z^3/3+z^5/5) :: first three terms of $\log((1+z)/(1-z))$
+> 0<\log2-a\le2z^7/[7(1-z^2)] :: bound all remaining denominators below by seven
+> 354<431104/1215<\ell<3018368/8505<355 :: multiply the two rational bounds by 512
+> r>n/355-1>n/356 :: $n>355\cdot356$ and the integer part loses less than one
+> E_P\ge\ell-220>134 :: on the event in @haarprob
+The lower bound on the preparation cost holds on the support event. The remaining estimate limits the reflected reading through the purity.
+=haarfiniteprob \Pr(r\Pi>21/20)\le20r/n<20/354 :: @haarpurity with $z=1/20$
+> R_2(A{:}B)\le2\log(356\cdot21/20) :: @haaridentity and @haarfinite outside this failure
+> e^6>\sum_{j=0}^{10}6^j/j!=67591/175>356\cdot21/20 :: positive series
+> G>2\cdot134-12=256 :: $R_2<12$ on the joint event
+> D e^{-6D}<1/(18D) :: retain the quadratic term in the exponential
+> \Pr(G>256)>1-20/354-1/(18D)>.943 :: add the two failure probabilities, using $D>1000$
+!LEDGER|R033|In A2805 at $\alpha=1$, $R_2\le2\log\ell+o(1)$ and $E_P\ge\ell-O(1)$ with probability tending to one. Their gap satisfies @haargap.
+This large gap comes from a support whose every vector is expensive to prepare, while a single product direction in the canonical purification keeps the reflected test small. To establish the failure of the proposed necessity test we still have to compare all ordinary entropies with the cuts.
+!LEDGER|R052|The inference from matching all log dimension cuts to a small gap fails on this one-tensor family. The cut errors tend to zero by @haarcut, while @haargap grows without bound.
+## 28.6 | Every cut can be accurate while a gap grows
+The last section bounded one reflected entropy from above. To compare that reading with mutual information we still need all the ordinary entropies and a matching bound in the other direction. The calculation allows every fixed exponent $\alpha>0$ in A2805.
+At exponent one the cut prediction grows slowly even when $D$ grows by large factors. The entries below use the integer dimension on the third leg.
+=haarvalues \begin{array}{c|ccc} D&16&256&4096\\\hline D^2/\log D&92.332\ldots&11818.557\ldots&2017033.860\ldots\\ r&92&11818&2017033\end{array} :: divide and take integer parts
+> \log(16^2/92)\simeq1.0234 :: first two log dimensions minus the third
+> \log(256^2/11818)\simeq1.7130 :: intermediate size
+> \log(4096^2/2017033)\simeq2.1184 :: largest size
+The table gives predictions from dimensions. We establish their asymptotic accuracy by controlling the relative error of every eigenvalue on the smaller side.
+### Three rectangular reshapes suffice
+The formula for $r$ is meant for large $D$. At $D=2,\alpha=1$ its integer part is five, exceeding $n=4$. At $D=4,\alpha=10$ it is zero and gives no state at all. We take $D$ large enough that $1\le r\le n$.
+=haarregime [DEFINED] R=n/\ell^\alpha,\qquad R-1<r\le R :: integer part
+> r/n\le\ell^{-\alpha}\to0 :: fixed positive power
+> r/D>D/\ell^\alpha-1/D\to\infty :: a power of $D$ dominates every fixed power of $\log D$
+> 0\le\log(R/r)<1/r\to0 :: first two steps of @haarfloor for this $R$
+> \log(n/r)=\alpha\log\ell+o(1) :: factor $n/r=(n/R)(R/r)$
+Use an $n$ by $r$ matrix $Z$ with independent circular Gaussian entries of variance $1/(nr)$. Then $Z$ divided by its Frobenius norm gives the three-leg state by @spheredensity27. For each single leg write $k$ for its dimension and $s$ for the complementary dimension. Its amplitudes have an $s$ by $k$ reshape, which becomes standard Gaussian under multiplication by $\sqrt{nr}$.
+=haaraspect \frac{k}{s}=\frac D{Dr}=\frac1r\to0 :: for A and for B by @haarregime
+> \frac{k}{s}=\frac r n\to0 :: for the reference
+> \|\widetilde Z^*\widetilde Z/s-I_k\|\le2(k/s)^{1/4} :: @splitmesh for each standard reshape $\widetilde Z$ with probability tending to one
+> [DEFINED] \widehat\rho=ZZ^*,\quad \nu=\Tr\widehat\rho,\quad \rho=\widehat\rho/\nu :: the raw AB reduction and its normalization
+> \nu=\Tr(r Z^*Z)/r=1+o(1) :: take the mean eigenvalue for the reference reshape
+> \mathbb E\nu=nr/(nr)=1 :: sum the entry variances
+Add the three exceptional probabilities. On the common event divide each Gram by its trace using @splitnormalize. Write $\xi=o(1)$ for the largest relative error among all three normalized spectra.
+=haarcut (1-\xi)/k\le\lambda_i\le(1+\xi)/k :: all single-leg eigenvalues, including the reference
+> S\ge\sum_i\lambda_i\log[k/(1+\xi)]=\log k-\log(1+\xi) :: lower bound on each surprisal
+> S\le\log k :: @radiationrange24
+> S=\log k+o(1) :: $0\le\log(1+\xi)\le\xi$ by @logineq
+> S(AB)=\log r+o(1),\quad S(AC)=S(BC)+o(1)=\log D+o(1) :: @equal with C the reference
+> I(A{:}B)=2\log D-\log r+o(1)=\alpha\log\ell+o(1) :: subtract the joint entropy and use @haarregime
+There are only the three single legs, their complements and the trivial cuts. The latter have zero entropy and cut value zero. This completes the ordinary cut comparison.
+### The identity term fixes the reflected reading
+For the lower bound on $R_2$ we need an upper bound on the fourth power. A near-uniform reference spectrum lets us use @tensororder on the rank-$r$ support, but the raw fourth power has changed. Put $W=\mathcal W(\widehat\rho)$. Denote the two permutations of @tensorindex by $a=(14)(23)$ and $b=(12)(34)$ here, reserving $\alpha$ for the logarithmic exponent.
+=haarwick W=\Tr[\widehat\rho^{\otimes4}(P_a^A\otimes P_b^B)] :: @tensorindex before normalization
+> [DEFINED] j(\pi)=|\pi^{-1}a|+|\pi^{-1}b|,\qquad l(\pi)=|\pi| :: losses of free indices on AB and C
+> \mathbb E W=(nr)^{-4}\sum_{\pi\in S_4}D^{8-j(\pi)}r^{4-l(\pi)} :: one matching of four $Z$ entries to their conjugates by @tensorwick
+> D^4\mathbb E W=\sum_{\pi\in S_4}D^{4-j(\pi)}r^{-l(\pi)} :: $n=D^2$
+There is just one matching because there is just one tensor. The four A indices and four B indices follow their own relative cycles, and the reference is traced inside each copy. For identity the term is one. A single swap has distance one to a double transposition only if it is one of its two factors, by the shortest path argument of @tensorshort. The two doubles have no shared swap, so at least one distance is at least three by parity. Every other nonidentity has length at least two.
+=haarcount j(I)=4,\quad l(I)=0 :: two double transpositions
+> j(\pi)\ge4\quad(l(\pi)=1) :: distances at least one and three in some order
+> j(\pi)\ge|a^{-1}b|=2 :: @tensorlength for all $\pi$
+> 0\le D^4\mathbb E W-1\le6/r+17D^2/r^2 :: six swaps and $24-1-6$ remaining nonidentity terms
+> D^4\mathbb E W=1+o(1) :: $r/D\to\infty$ by @haarregime
+To pass from the mean to one draw, the identity alone now gives a sharp lower estimate. In @tensorlower the rank bound added a second term. No such bound on a product expansion is needed here.
+=haarexcess [DEFINED] Y=D^4W-\nu^4\ge0 :: @identitycontact28 on the raw density
+> \mathbb E\nu^4\ge(\mathbb E\nu)^4=1 :: convexity and @haaraspect
+> \Pr(Y>z)\le(D^4\mathbb E W-1)/z\to0\quad(z>0) :: Markov and @haarcount
+> D^4W/\nu^4=1+o(1) :: divide by $\nu^4=1+o(1)$ using @probability28
+> e^{-R_2(A{:}B)}=(1+o(1))r^2 W/\nu^4 :: @tensororder on the $r$ occupied values in @haarcut by @twoschmidttrace
+> =(1+o(1))(r/n)^2 :: substitute the normalized fourth power
+### The size of the gap
+Intersect the event above with the simultaneous support estimate of §28.5. Its stated failure probability tends to zero at all the ranks in @haarregime.
+=haarlog R_2(A{:}B)=2\log(n/r)+o(1)=2I(A{:}B)+o(1) :: negative logarithm in @haarexcess and @haarcut
+> r\ell/n\le\ell^{1-\alpha} :: integer part in @haarregime
+> \ell-110(1+\ell^{1-\alpha})\le E_F\le E_P\le\ell :: @haarformation
+> G=2\ell-2\alpha\log\ell+O(1+\ell^{1-\alpha}) :: subtract the reflected entropy from twice the purification cost
+> G/\ell\to2 :: $\log\ell/\ell$ and $\ell^{-\alpha}$ both tend to zero
+At powers below one the additive uncertainty in this gap estimate can grow. At one or above it is bounded. Ordinary cut entropies in all these cases have vanishing additive error.
+!LEDGER|R161|A2805 gives every ordinary cut entropy up to $o(1)$ with probability tending to one. On the first two legs $I=\alpha\log\ell+o(1)$, $R_2=2I+o(1)$ and the gap obeys @haarlog. At exponent one this gives $2\ell-2\log\ell+O(1)$.
+An observer can therefore verify the smaller log dimension on every cut of a single random tensor and still see a nearly maximal gap. Small gaps are unnecessary for that agreement. The two-tensor detector in §28.4 also showed why passing three scalar tests cannot by itself certify the independent links and core.
+## exercises | Exercises
+### 1. Eight gates in dimension three
+Work modulo three. Set $\omega=\exp(2\pi\mathrm i/3)$, $X\ket j=\ket{j+1}$ and $Z\ket j=\omega^j\ket j$. Take $U_{pq}=\omega^{2pq}X^pZ^q$ for the eight nonzero pairs $(p,q)$. Verify adjoint pairing and both matrix estimates of §28.1 directly. Find the eigenvalues of the interaction $H$. At $t=1/16$ find the upper bound on the BC gap obtained by using the canonical vector as a trial. Explain which conclusion about large dimension remains beyond this example.
+### 2. A finite split
+Use the dimensions of @splitexample28. Assume the second tensor is exactly uniform on each of its three single legs and the split of B is unitary. Find the conditional expected unnormalized purities on all three cuts in @splittable. Does the scale prediction $\log4$ assert an exact mutual information for this finite draw?
+### 3. A centered moment with two slots
+Use @tensorcenter at $q=2$. List all the surviving matchings and compute the expected trace divided by $a^2$. Explain why using only this moment in the operator norm test of @tensorhigh gives no useful estimate at the threshold $m^{-1/8}$.
+### 4. Entangled extra registers
+For $r=2^{1000}$ and $u=10^{-4}$ compute the vector error and the increase of ordinary reflected entropy in @paddedtail. Now take $u=1/j^2$ and $r=2^{j^3}$ with integer $j\ge2$. Determine whether an error tending to zero prevents an arbitrarily large entropy increase.
+### 5. When does the identity term dominate?
+In @haarwick take $r=D$ in place of the prescribed logarithmic dimension. Compute the contributions of $I,a,b$ to $D^4\mathbb E W$. Bound all remaining contributions and find the limiting mean. Is this mean enough by itself to identify the result of a typical experiment?
+## solutions | Worked solutions
+<details><summary>1. Eight gates in dimension three</summary>
+Temporarily include the identity pair $(0,0)$. Use the action on a basis to keep track of the phases.
+=weylphase28 U_{pq}\ket j=\omega^{2pq+qj}\ket{j+p} :: apply $Z^q$ first
+> U_{-p,-q}U_{pq}\ket j=\omega^{2pq+qj+2pq-q(j+p)}\ket j :: undo the shift
+> =\omega^{3pq}\ket j=\ket j :: $\omega^3=1$
+> U_{pq}^*=U_{-p,-q} :: each gate is unitary, and no nonzero pair is its own negative
+> \sum_{j=0}^2\omega^{hj}=3\mathbf1_{\{h=0\bmod3\}} :: geometric sum
+> \Tr U_{pq}=0\quad((p,q)\ne(0,0)) :: a nonzero shift has zero diagonal, and at shift zero the phase sum vanishes
+> \tau_3(U_{pq}^*U_{uv})=\delta_{pu}\delta_{qv} :: different shifts have orthogonal images of every basis vector, then use the phase sum for $v-q$
+Thus centering does nothing on the eight gates and their normalized Gram is the identity. For matrix units $E_{jk}$ conjugate in the reverse orientation to @filterexpander. This permutes the gates by their adjoint partners and leaves the sum unchanged.
+=weylaverage28 U_{pq}E_{jk}U_{pq}^*=\omega^{q(j-k)}E_{j+p,k+p} :: use @weylphase28 on both sides
+> \sum_{p,q}U_{pq}E_{jk}U_{pq}^*=3\delta_{jk}\sum_p E_{j+p,j+p}=3\delta_{jk}I :: sum phases and shifts
+> \mathcal E(T)=[3\Tr(T)I-T]/8 :: extend linearly and remove the identity gate
+> \|\mathcal E|_{\rm traceless}\|_{2,\tau\to2,\tau}=1/8<3/4 :: action there is multiplication by $-1/8$
+For the interaction the phases on the two copies are equal.
+=weylswap28 \sum_{p,q}(U_{pq}\otimes U_{pq})\ket{j,k}=\sum_{p,q}\omega^{q(4p+j+k)}\ket{j+p,k+p} :: apply both copies
+> =3\ket{-k,-j} :: sum over $q$, leaving $p=-j-k$ modulo three
+> [DEFINED] P\ket{j,k}=\ket{-k,-j},\qquad H=(3P-I)/8 :: remove the identity gate
+> P^2=I,\qquad\Tr P=3 :: the permutation fixes exactly the three pairs with $j+k=0$
+> n_+=(9+3)/2=6,\qquad n_-=(9-3)/2=3 :: dimension and trace determine the two multiplicities
+> \operatorname{spec}H=\{1/4,-1/2\} :: $(3-1)/8$ and $(-3-1)/8$
+Take the positive root of $I+tH$ on these two eigenspaces. The projection onto either one is $(I\pm P)/2$.
+=weylroot28 [DEFINED] x=\sqrt{1+1/64},\qquad y=\sqrt{1-1/32} :: put $t=1/16$ in the two eigenvalues of $I+tH$
+> F=x(I+P)/2+y(I-P)/2 :: positive spectral root
+> [DEFINED] f=(x+y)/2,\qquad g=(x-y)/2,\qquad F=fI+gP :: collect coefficients
+> \mathcal R(I)=\operatorname{vec}(I_3)\operatorname{vec}(I_3)^* :: realign the identity product
+> \mathcal R(P)_{ii',jj'}=\delta_{i,-j'}\delta_{i',-j} :: row and column indices of the permutation
+This last matrix is itself a permutation and fixes the identity vector. On its orthogonal complement only the second term of the root acts, as a scalar times an isometry.
+=weyltrial28 s_0=f+g/3\simeq.99993847,\qquad s_1=g/3\simeq.00392187 :: amplitudes of $F/3$, with multiplicities one and eight
+> S_R=-s_0^2\log s_0^2-8s_1^2\log s_1^2\simeq.00148671 :: @filtertests with the unrounded roots
+> R_2=-\log(s_0^4+8s_1^4)\simeq.00024611 :: collision test
+> G\le2S_R-R_2\simeq.00272731 :: canonical purification trial
+The gates check the deterministic interaction estimates. Dimension three does not meet the large dimension requirement used to force the sign variance in @filterrank.
+</details>
+<details><summary>2. A finite split</summary>
+For a unitary identification $\tau=I/b$ and both marginals are exactly uniform. Under the stated second tensor assumption @splittable thus gives exact values. The nonzero spectrum of $\sigma$ is the bond spectrum by @twoschmidttrace.
+=splitanswer28 P(\tau_1)=1/4,\quad P(\tau_2)=1/8,\quad P(\tau)=1/32 :: uniform laws
+> P(\sigma)=1/4,\quad P(\sigma_C)=1/32,\quad P(\sigma_v)=1/16 :: uniform second tensor cuts
+> \mathbb E_1\Tr Z_{B_1}^2=\frac{2048}{2049}\left(\frac14+\frac1{8\cdot4\cdot16}\right)=\frac{516}{2049} :: @splitmoment on row one
+> \mathbb E_1\Tr Z_{B_2C}^2=\frac{2048}{2049}\left(\frac1{8\cdot32}+\frac1{4\cdot16^2}\right)=\frac{10}{2049} :: row two
+> \mathbb E_1\Tr Z_{B_1B_2C}^2=\frac{2048}{2049}\left(\frac1{32^2}+\frac1{16^2}\right)=\frac{10}{2049} :: row three
+These are averages of purities. The finite individual entropies need not reach their log dimensions. For instance the first mean exceeds $1/4$, even though the assumed uniform bond makes $V$ an isometry and $g_I=1$.
+</details>
+<details><summary>3. A centered moment with two slots</summary>
+Write $s=(12)$. Only $(I,I)$ has a common fixed point. The cycle $\gamma$ in @tensorweight is $s$.
+=centeranswer28 w_2(s,I)=a^{2-0-1}b^{-1}m^{-1}=a/(bm) :: only one matching moves the slots
+> w_2(I,s)=a^{2-1-0}b^{-1}m^{-1}=a/(bm) :: exchange the two lists
+> w_2(s,s)=a^{2-0-0}b^{-2}=a^2/b^2 :: the two bond matchings agree
+> a^{-2}\mathbb E\Tr(J-I)^2=2m^{-3/2}+m^{-1} :: @tensorcenter and $a/b=m^{-1/2}$
+> \Pr(\|J-I\|>m^{-1/8})\le m^{1/4}m^4(2m^{-3/2}+m^{-1}) :: Markov on the trace of the square
+> =2m^{11/4}+m^{13/4} :: collect powers
+The upper bound exceeds one because taking the full trace costs the dimension $a^2$. The sixteenth moment offsets that cost.
+</details>
+<details><summary>4. Entangled extra registers</summary>
+The vector error depends only on the lost probability. The entropy also counts the places where this probability can go.
+=paddinganswer28 \sqrt{2-2\sqrt{1-10^{-4}}}\simeq.01000013 :: @paddedtail
+> \Delta S_R=2[h_2(10^{-4})+10^{-4}\cdot1000\log2]\simeq.14067149 :: substitute $r=2^{1000}$
+> \|\ket{\text{link}}-\ket{00}\|\le\sqrt2/j\to0 :: $u=1/j^2$ in the squared distance bound
+> \Delta S_R\ge2j^{-2}j^3\log2=2j\log2\to\infty :: drop the nonnegative binary entropy
+Thus even errors tending to zero can accompany unbounded increases when the extra registers grow.
+</details>
+<details><summary>5. When does the identity term dominate?</summary>
+At $r=D$ the exponent in the scaled sum is $4-j(\pi)-l(\pi)$. The two doubles have length two and are distance two apart.
+=identityanswer28 D^{4-j(I)-l(I)}=D^{4-4-0}=1 :: identity term
+> D^{4-j(a)-l(a)}=D^{4-2-2}=1 :: $d(a,a)=0$ and $d(a,b)=2$
+> D^{4-j(b)-l(b)}=D^{4-2-2}=1 :: $d(b,a)=2$ and $d(b,b)=0$
+> j(\pi)+l(\pi)\ge4+1=5\quad(l(\pi)=1) :: @haarcount for the six swaps
+> j(\pi)+l(\pi)\ge2+2+2=6\quad(l(\pi)=2,\ \pi\ne a,b) :: each distance to a double is positive and even by parity
+> j(\pi)+l(\pi)\ge2+3=5\quad(l(\pi)=3) :: @haarcount for a four-cycle
+> 3\le D^4\mathbb E W\le3+21/D\to3 :: bound each of the other 21 terms
+The identity lower bound alone now leaves a mean excess of order one. It cannot justify the passage to a typical draw made in @haarexcess. A separate estimate of fluctuations or a sharper lower bound would be needed.
+</details>

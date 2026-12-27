@@ -1,0 +1,34 @@
+A202
+A906
+A907
+A908
+A924
+A926
+A941
+A1004
+A1005
+A1007
+A1008
+A1009
+A1010
+A1012
+A1013
+A1014
+A1015
+A1022
+A1040
+A1041
+A1042
+A1044
+A1045
+A1060|Hypothesis|Positive commutant tests|For the cyclic separating vector $\Omega$ require $\langle b'\Omega,\eta\rangle$ to be real and nonnegative for every positive $b'\in\mathcal M'$. This tests a proposed response using operations on the opposite side.|Multiplying the two spin components of $\Omega$ by four and one with a positive diagonal operation on the left.|A response $-\Omega$ gives a negative test at the identity, excluding a positive extension.
+A1061|Hypothesis|Two faithful preparations|Take two faithful normal states $\phi,\psi$ on the same algebra in the separable standard form above. Each assigns positive probability to every nonzero projection.|Spin probabilities four fifths and one fifth compared with their interchange.|An absent input column can map to a nonzero output under the proposed reversal.
+A1062|Hypothesis|Opposite reference states|Use faithful normal states $P$ on $\mathcal M$ and $Q$ on its commutant in the same separable standard form. These give reference probabilities to opposite detectors.|Two invertible density matrices on the row and column copies of the spin table.|A missing column prevents inversion of its reference weight on the whole space.
+A1063|Hypothesis|An actual preparation with support|Use normal states $\psi$ and $\phi$ on the same algebra in a separable standard form, allowing zero probabilities. Keep the support of the actual preparation $\psi$ in the reversal.|An up spin and a fair spin as comparison.|Ignoring support can give different reversed outputs for a single orbit vector.
+A1064|Parameter restriction|Positive resolvent shift|For the inverse reading use a real shift $t>0$ added to the nonnegative relative operator. This keeps every inverse reading bounded by $1/t$.|The spin comparison at unit shift.|At zero shift a forbidden comparison outcome can give a zero denominator.
+A1065|Hypothesis|Restriction of the detector set|Retain a unital von Neumann subalgebra $\mathcal N\subseteq\mathcal M$, using the same identity and the same two preparations restricted to it.|Only the diagonal operations on a spin, or only scalar operations.|A smaller unit can change normalization, so keeping the same probabilities is no longer automatic.
+A1066|Hypothesis|Invariance of the retained operations|The modular group of the original cyclic separating vector carries the smaller algebra onto itself at every real time. This ensures that evolution does not remove a retained test from the available set.|The diagonal spin algebra for a faithful diagonal source.|Without invariance the smaller cyclic space need not reduce the modular group. The compression proof then has no identification of its commutant.
+A1067|Hypothesis|Finite comparisons|Assume the cyclic separating vacuum has finite relative entropy against the corresponding faithful reference on each side. This keeps the difference of the two readings meaningful.|Two fair references and the actual spin weights four fifths and one fifth in the pure matrix model.|Two infinite readings cannot be subtracted, and the proof needs absolute first moments of the two mixed logarithms.
+A1068|Additional hypothesis|Joint products on separated arcs|When the two pairs of arcs are identified with the algebra and its entire commutant, use faithful normal references on the physical pair algebras that realize the products of the respective vacuum marginals. Keep both relative entropies finite.|Four spins in two independent Bell pairs, each pair crossing the two sides.|Without a normal product realization the reference comparison used to define this mutual information may be unavailable on the given algebra.
+A942
+A1049

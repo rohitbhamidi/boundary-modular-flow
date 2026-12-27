@@ -1,0 +1,375 @@
+# Fourier transformation
+## 9.3 | Fourier transformation
+A gate that opens for one second produces a signal, a reading as a function of time, which is one while the gate is open and zero at all other times. When we pass this pulse through a filter that keeps only a limited range of frequencies, the abrupt changes at the two ends of the pulse are particularly hard to reproduce. For the finite expansion in @finfour the squared length retained is the sum of the squared moduli of the retained coefficients, since the modes are orthonormal. The pulse calls for a corresponding rule on the whole time axis. Since the frequencies now vary continuously, the amount that we attribute to any one range of frequencies will depend on the measure used in place of that sum.
+### The width of a pulse
+!INPUT|A940|
+Taking time $t$ in seconds and placing the origin at the center of the pulse, we can describe the entire reading by $p=\mathbf1_{[-1/2,1/2]}$, where $\mathbf1_D$ denotes the indicator of a set $D$. On each axis we use the Borel length measure constructed from @ninecover with the conventions A904–A906, and an integral with no range specified runs over the whole real line.
+There are two reasons to integrate a signal. We want to compare the reading with a wave by adding up signed or complex contributions, and we want to add up the squared magnitudes of the readings to measure what we keep. The first calculation is justified whenever the magnitude is integrable, while the second needs only its square to be integrable. For $1\le r<\infty$ the space of integrable powers $L^r(\mathbb R)$ consists of measurable functions with $\int|f(t)|^r\,dt<\infty$, identifying functions that agree almost everywhere. The nonnegative $r$th root of this integral is denoted by $\|f\|_r$. We shall need absolute integrability at $r=1$ and square integrability at $r=2$, where the inner product is $\langle f,b\rangle=\int\overline{f(t)}b(t)\,dt$ by A907 and the space is complete by @nineall. The distinction might seem unnecessary for the gate itself, since its only possible readings are zero and one.
+=ninecpulse \|p\|_1=\int_{-1/2}^{1/2}1\,dt :: the magnitude is one on the gate alone
+> =1 :: length in seconds
+> \|p\|_2^2=\int_{-1/2}^{1/2}1^2\,dt :: squared magnitude
+> =1 :: the squared signal in seconds
+Although these two integrals agree for our pulse, there is no reason for them to agree once we express the pulse in terms of waves. We label a wave by a frequency $\xi$, which measures cycles per second, or hertz, with the sign distinguishing the two directions in which a complex phase can rotate. A full turn changes the phase angle by $2\pi$ radians.
+!INPUT|A941|[^1]
+A component rotating with a chosen wave acquires a constant phase when multiplied by the conjugate phase of the wave. The Fourier transformation makes that multiplication before integrating the reading. We denote this operation on $f$ in $L^1$ by $\mathscr F$. Reconstruction from an absolutely integrable frequency function $b$ suggests restoring each wave's phase and integrating over frequency. The resulting integral $\mathscr G$ has the opposite sign in the exponential, but we have yet to show that the two operations undo one another.
+=linefour [DEFINED] (\mathscr F f)(\xi)=\int e^{-2\pi\mathrm i t\xi}f(t)\,dt :: A941
+> [DEFINED] (\mathscr G b)(t)=\int e^{2\pi\mathrm i t\xi}b(\xi)\,d\xi :: return convention A941
+> |(\mathscr Ff)(\xi)|\le\int |e^{-2\pi\mathrm i t\xi}f(t)|\,dt :: triangle inequality for the integral
+> =\int |f(t)|\,dt :: phase has magnitude one
+> =\|f\|_1 :: definition
+The same estimate with time and frequency exchanged establishes absolute convergence for the return integral on its stated domain. It also accounts for continuity, since whenever $\xi_n\to\xi$ the exponential converges pointwise in time and the product with the signal has the common integrable bound $|f|$. Thus @ninedom gives continuity of $\mathscr F f$ by dominated convergence, and replacing $-\mathrm i$ by $\mathrm i$ leaves both the bound and phase continuity intact for $\mathscr G b$. With dimensionless input the transform carries units of seconds, which disappear on integrating over frequencies measured in inverse seconds.
+We can see which frequencies survive a gate of finite duration by integrating the rotating phase between the two edges. Since the antiderivative used at nonzero frequency involves division by $\xi$, the value at zero must be computed from the original integral.
+=ninecsine (\mathscr F p)(\xi)=\int_{-1/2}^{1/2} e^{-2\pi\mathrm i t\xi}\,dt :: insert the gate in @linefour
+> =\left[\frac{e^{-2\pi\mathrm i t\xi}}{-2\pi\mathrm i\xi}\right]_{-1/2}^{1/2} :: integrate the exponential
+> =\frac{e^{-\pi\mathrm i\xi}-e^{\pi\mathrm i\xi}}{-2\pi\mathrm i\xi} :: subtract endpoint values
+> =\frac{e^{\pi\mathrm i\xi}-e^{-\pi\mathrm i\xi}}{2\pi\mathrm i\xi} :: reverse both signs
+> =\frac{\sin(\pi\xi)}{\pi\xi} :: exponential formula for sine
+> (\mathscr F p)(0)=\int_{-1/2}^{1/2}1\,dt :: put zero into @linefour before dividing
+> =1 :: gate width
+> \lim_{\xi\to0}(\mathscr F p)(\xi)=1 :: continuity just proved
+At half a hertz the sine is one and the quotient is $2/\pi\simeq0.636620$ seconds, whereas at one hertz the wave completes a full turn and the contributions cancel. These cancellations at individual frequencies leave open how much lies beyond any fixed cutoff. For $|\xi|\le1$ the square of the magnitude is at most one by @linefour, so only the large frequencies could make the integrated square diverge. There we gain a power of $\xi$ in the denominator for each factor of the amplitude.
+=ninecsquare |(\mathscr Fp)(\xi)|^2\le\frac{1}{\pi^2\xi^2} :: sine has magnitude at most one
+> \int_{|\xi|>K}|(\mathscr Fp)(\xi)|^2d\xi\le\int_{|\xi|>K}\frac{d\xi}{\pi^2\xi^2} :: integrate for $K\ge1$
+> =\frac{2}{\pi^2}\int_K^\infty \xi^{-2}\,d\xi :: evenness
+> =\frac{2}{\pi^2}[-1/\xi]_K^\infty :: power rule
+> =\frac{2}{\pi^2K} :: evaluate
+This bound makes the transform square integrable, but dropping one factor of the amplitude would leave only an inverse first power. The zeros of the sine offer little help on the middle half $J_n=[n+1/4,n+3/4]$ of each unit interval beginning at a positive integer $n$. On this set the absolute sine equals the positive sine on $[1/4,3/4]$ after translation, so its minimum is $1/\sqrt2$ however large $n$ becomes.
+=ninecharmonic \int_{J_n}|(\mathscr Fp)(\xi)|\,d\xi\ge\int_{J_n}\frac{d\xi}{\sqrt2\,\pi\xi} :: @ninecsine with this minimum
+> \ge\int_{J_n}\frac{d\xi}{\sqrt2\,\pi(n+1)} :: upper bound on the denominator
+> =\frac1{2\sqrt2\,\pi(n+1)} :: length of the middle half
+> \int|(\mathscr Fp)(\xi)|\,d\xi\ge\sum_{n=1}^N\frac1{2\sqrt2\,\pi(n+1)} :: disjoint intervals
+> \longrightarrow\infty :: harmonic divergence in @pseries and @nineintegral
+Each of these middle halves therefore contributes enough to make the absolute integral diverge. The first invalid step in direct recovery of the pulse would be to apply @linefour as an absolutely convergent return integral to $\mathscr Fp$. A way around the difficulty is to reduce the weight of the higher frequencies before trying to return to the time axis, keeping track of what that operation does to the original reading.
+### Recovery at a continuity point
+Even if this reduction makes the integral finite, the original transform cannot distinguish two signals differing only at one time, because a single time has zero measure. A representative chooses actual values of a function, including on null sets. Inversion at a point therefore requires a reason why the surrounding values determine the chosen value there.
+!INPUT|A942|
+!Result|Fourier inversion|Under A940–A942, an absolutely integrable signal $f$ with absolutely integrable transform satisfies $(\mathscr G\mathscr F f)(t)=f(t)$ at each continuity point of its chosen representative. This gives a pointwise check on the return convention.
+The damping would be of little help if it changed even a nearly constant reading by an appreciable amount. We therefore choose a weight for which the effect in time can be calculated exactly. Gaussian regularization multiplies a transform by the smooth factor $m_\epsilon$ below, where $\epsilon>0$ is a time in seconds, so frequencies well above $1/\epsilon$ receive small weight. The opposite-sign integral of this factor is called the Gaussian kernel $g_\epsilon$. The same calculation will test recovery at the center of the Gaussian signal $f(s)=e^{-\pi s^2}$ whose value there is $f(0)=1$. [^1]
+=smoothfour [DEFINED] m_\epsilon(\xi)=e^{-\pi\epsilon^2\xi^2} :: damping in the convention A941
+> [DEFINED] g_\epsilon(t)=(\mathscr G m_\epsilon)(t) :: finite Gaussian integral by @gaussian
+> =\int e^{2\pi\mathrm i t\xi}e^{-\pi\epsilon^2\xi^2}\,d\xi :: @linefour
+> =\sqrt{\frac{\pi}{\pi\epsilon^2}}\exp\left(-\frac{(2\pi t)^2}{4\pi\epsilon^2}\right) :: @heatfree with $A=\pi\epsilon^2$ and $k=2\pi t$
+> =\epsilon^{-1}\exp\left(-\frac{(2\pi t)^2}{4\pi\epsilon^2}\right) :: positive square root
+> =\epsilon^{-1}\exp\left(-\frac{4\pi^2 t^2}{4\pi\epsilon^2}\right) :: expand the square
+> =\epsilon^{-1}e^{-\pi t^2/\epsilon^2} :: cancel
+Narrowing the kernel in time raises its height by the reciprocal factor. A change of time unit tests whether the area under it stays equal to one, as an average of nearby readings requires.
+=ninecmass \int m_\epsilon(\xi)\,d\xi=g_\epsilon(0) :: phase one at zero
+> =1/\epsilon :: @smoothfour
+> \int g_\epsilon(t)\,dt=\int\epsilon^{-1}e^{-\pi t^2/\epsilon^2}\,dt :: @smoothfour
+> =\int e^{-\pi u^2}\,du :: set $u=t/\epsilon$
+> =1 :: first identity with $\epsilon=1$
+> (\mathscr Fm_1)(\xi)=g_1(-\xi) :: change the sign in @linefour
+> =e^{-\pi\xi^2} :: @smoothfour
+> (\mathscr G\mathscr Fm_1)(0)=\int e^{-\pi\xi^2}\,d\xi :: return at zero
+> =1 :: unit Gaussian mass
+The last two equalities give the expected reading at zero, with $m_1$ now denoting the same numerical Gaussian on the time axis. For general $f$ in $L^1$ we want to integrate over frequency first, since this will leave the known kernel multiplying the original signal. Changing the order requires an absolute integral bound at fixed $t$, so neither phase can help us by cancellation.
+=ninecabs \iint |e^{2\pi\mathrm i t\xi}m_\epsilon(\xi)e^{-2\pi\mathrm i s\xi} f(s)|\,ds\,d\xi=\iint m_\epsilon(\xi)|f(s)|\,ds\,d\xi :: discard phases
+> =\int m_\epsilon(\xi)\|f\|_1\,d\xi :: integrate over time
+> =\|f\|_1/\epsilon :: @ninecmass
+For every positive $\epsilon$ this bound is finite. If $\|f\|_1>0$ it grows without limit as we remove the damping. We therefore change the order while the damping is still present.
+=ninecconv \mathscr G(m_\epsilon\mathscr F f)(t)=\int e^{2\pi\mathrm i t\xi}m_\epsilon(\xi)(\mathscr Ff)(\xi)\,d\xi :: @linefour
+> =\int e^{2\pi\mathrm i t\xi}m_\epsilon(\xi)\int e^{-2\pi\mathrm i s\xi}f(s)\,ds\,d\xi :: expand the transform
+> =\iint e^{2\pi\mathrm i(t-s)\xi}m_\epsilon(\xi)f(s)\,ds\,d\xi :: multiply the phases
+> =\iint e^{2\pi\mathrm i(t-s)\xi}m_\epsilon(\xi)f(s)\,d\xi\,ds :: complex extension after @fubini by @ninecabs and A906
+> =\int g_\epsilon(t-s)f(s)\,ds :: @smoothfour
+> [DEFINED] =(g_\epsilon*f)(t) :: convolution, an average using the translated kernel
+The convolution on the last line expresses the damped return as an average in which readings taken close to $t$ receive more weight than readings taken far away. At the right edge of the pulse the kernel is centered exactly where the signal changes, so shrinking the width need not recover the value we assigned there.
+=ninecedge (g_\epsilon*p)(1/2)=\int_{-1/2}^{1/2}g_\epsilon(1/2-s)\,ds :: gate
+> =\int_{1/\epsilon}^0 e^{-\pi u^2}(-du) :: set $u=(1/2-s)/\epsilon$ in @smoothfour
+> =\int_0^{1/\epsilon} e^{-\pi u^2}\,du :: reverse limits
+> \longrightarrow\int_0^\infty e^{-\pi u^2}\,du :: @monotone as $\epsilon$ decreases to zero
+> =1/2 :: evenness in @ninecmass
+At $\epsilon=1$ second this average is about $0.49391$, and reducing the width to half a second gives about $0.50000$. The limit lies halfway between the two adjacent readings although the endpoint itself was assigned one. Changing that assignment to zero would leave the integral unchanged.
+At a continuity point $t$ the nearby readings can all be made close to $f(t)$, but integrability alone gives no such bound far from $t$. For a tolerance $\eta>0$ choose $\delta>0$ so that $|f(s)-f(t)|<\eta$ whenever $|t-s|<\delta$. Calling this neighborhood $D$ and its complement $D^c$, we can use continuity on $D$ and leave the kernel to control the contribution of $D^c$. In the bounds below $g$ stands for $g_\epsilon(t-s)$.
+=ninecnear (g_\epsilon*f)(t)-f(t)=\int g f(s)\,ds-\int g f(t)\,ds :: translated mass one by @ninecmass
+> =\int g[f(s)-f(t)]\,ds :: linearity
+> |(g_\epsilon*f)(t)-f(t)|\le\int g|f(s)-f(t)|\,ds :: triangle inequality
+> =\int_D g|f(s)-f(t)|\,ds+\int_{D^c} g|f(s)-f(t)|\,ds :: split the integral
+> \le\eta\int_D g\,ds+\int_{D^c}g|f(s)-f(t)|\,ds :: local variation
+> \le\eta+\int_{D^c}g|f(s)-f(t)|\,ds :: mass bound
+> \le\eta+\int_{D^c}g|f(s)|\,ds+|f(t)|\int_{D^c}g\,ds :: triangle inequality
+The two remaining terms involve different information. We know the integral of $|f|$, so a uniform bound on the kernel outside $D$ will control the first term. For the constant $|f(t)|$ the same argument would involve the infinite length of $D^c$, so in this term we must integrate the kernel itself.
+=ninecfar \int_{D^c}g|f(s)|\,ds\le\epsilon^{-1}e^{-\pi\delta^2/\epsilon^2}\int_{D^c}|f(s)|\,ds :: kernel decreases with distance
+> \le\epsilon^{-1}e^{-\pi\delta^2/\epsilon^2}\|f\|_1 :: enlarge the set
+> \le\frac{\epsilon}{\pi\delta^2}\|f\|_1 :: $e^a\ge a$ for $a>0$
+> \longrightarrow0 :: fixed positive $\delta$
+> \int_{D^c}g\,ds=\int_{|u|\ge\delta/\epsilon} e^{-\pi u^2}\,du :: set $u=(s-t)/\epsilon$
+> \longrightarrow0 :: tails of the integrable Gaussian in @ninecmass
+With $\delta$ fixed both contributions vanish, leaving the upper limit of the absolute error at most every positive $\eta$ and hence zero. On the frequency side $m_\epsilon$ tends to one at each frequency, and because $0<m_\epsilon\le1$, A942 supplies the integrable bound $|\mathscr Ff|$ needed to pass this limit through the integral.
+=lineinverse f(t)=\lim_{\epsilon\downarrow0}(g_\epsilon*f)(t) :: @ninecnear and @ninecfar
+> =\lim_{\epsilon\downarrow0}\mathscr G(m_\epsilon\mathscr Ff)(t) :: @ninecconv
+> =\int e^{2\pi\mathrm i t\xi}(\mathscr Ff)(\xi)\,d\xi :: @ninedom and A942
+> =(\mathscr G\mathscr Ff)(t) :: @linefour
+For the gate the missing absolute integrability prevents precisely this last passage to the limit, even at times well inside the pulse. Yet if the aim is to determine the fraction of the squared signal retained by a filter, it would suffice to make the integrated squared error small without prescribing either endpoint value.
+### Counting the squared signal
+The loss in time and the loss in frequency will agree if the transform preserves the norm. A linear map with this property is called an isometry. We also want to transform back after altering selected frequency amplitudes, which requires that every such output have a preimage. A unitary map here is a surjective linear map preserving inner products. Its adjoint acts on the first argument of an inner product with the same effect as applying the original map to the second.
+!Result|Plancherel’s theorem|Under A940–A941 and A907–A908 the transform @linefour on $L^1\cap L^2$ extends by square-norm limits to a unitary map on $L^2(\mathbb R)$. Its inverse and adjoint are the extension of $\mathscr G$. The Plancherel identity equates the integrated squared magnitude of a signal to that of its transform. It gives the calibration for the filter. [^2]
+For the pulse the predicted value of $\int|(\mathscr Fp)(\xi)|^2d\xi$ is one second by @ninecpulse, of which about $0.90282$ second lies between minus one and one hertz. Identifying the rest with the loss outside the band requires comparing the original signal with an average of nearby readings as in @ninecconv, even where the signal has jumps.
+### Approximating a translated signal
+A Gaussian average mixes copies of the signal shifted by different times, so the relevant question about a jump is how much the whole signal changes in square norm when it moves a short distance. A translation by real $h$ replaces $f(t)$ by $f(t-h)$, giving the function $\tau_h f$. Before comparing the two readings, we check that shifting a signal leaves its own norm unchanged.
+=ninecshift \|\tau_h f\|_2^2=\int |f(t-h)|^2\,dt :: definition
+> =\int |f(u)|^2\,du :: substitute $u=t-h$ using translation invariance of length
+> =\|f\|_2^2 :: definition
+The change of variable is allowed because translating every interval in a cover preserves the sum of its lengths and translating back gives the reverse inequality for the infimum in @ninecover. Since translated intervals generate the same Borel sets and preservation of outer measure also preserves null sets, the integral formula holds first for indicators, then for simple functions and by @monotone for the nonnegative square.
+Two functions may have equal norms even when their difference is large. For an interval indicator, however, the difference vanishes wherever the old and new gates overlap. If $J$ is a bounded interval of length $d$, its overlap with $J+h$ has length $\max(d-|h|,0)$, since the shift removes $|h|$ from the left for a positive shift or from the right for a negative shift until the overlap vanishes. Write $\mu$ for length and $D\triangle E$ for the symmetric difference, the set of points in exactly one of two sets.
+=ninecinterval \|\tau_h\mathbf1_J-\mathbf1_J\|_2^2=\mu((J+h)\triangle J) :: squared difference is the indicator of the changed part
+> =2d-2\mu((J+h)\cap J) :: subtract the common part from each
+> =2d-2\max(d-|h|,0) :: overlap
+> =2\min(|h|,d) :: separate the two ranges of the shift
+> \le2|h| :: remove the minimum
+For $h=1/8$ second the unit gate has squared change $1/4$ second, so the norm change is $1/2$ in square-root seconds. When several intervals contribute to a finite step function $b=\sum_{j=1}^m a_j\mathbf1_{J_j}$, the changed parts can overlap. We can avoid counting their intersections by estimating each term in norm before adding the bounds.
+=ninecstep \|\tau_h b-b\|_2=\left\|\sum_j a_j(\tau_h\mathbf1_{J_j}-\mathbf1_{J_j})\right\|_2 :: linearity
+> \le\sum_j|a_j|\|\tau_h\mathbf1_{J_j}-\mathbf1_{J_j}\|_2 :: triangle inequality
+> \le\sqrt{2|h|}\sum_j|a_j| :: @ninecinterval
+> \longrightarrow0 :: finite coefficient sum as $h\to0$
+For arbitrary square-integrable $f$ we cannot assume that there are only finitely many jumps, or even that the reading is bounded. If the interval steps are dense in square norm, however, a single approximation will serve for every shift because @ninecshift preserves its error. Limiting both the time of observation and the size of the reading gives a bounded function on a bounded interval as a first approximation. For a positive integer $n$ put $D_n=\{t:|t|\le n,\ |f(t)|\le n\}$ and $f_n=\mathbf1_{D_n}f$, so $f_n$ is bounded and has bounded support. Since $f$ is finite almost everywhere by square integrability, the discarded part eventually vanishes at almost every time.
+=ninecdense \|f-f_n\|_2^2=\int\mathbf1_{D_n^c}|f|^2 :: omitted part
+> \longrightarrow0 :: @ninedom with majorant $|f|^2$ and indicators tending to zero almost everywhere
+This reduction allows us to round the real and imaginary parts of $f_n$ down to multiples of $1/m$ separately. Since $n$ is fixed, the resulting $b_m$ takes only finitely many values, and the small errors in each reading accumulate only over the finite interval $[-n,n]$ outside which it vanishes.
+=ninecround |f_n-b_m|^2\le m^{-2}+m^{-2} :: each coordinate changes by at most $1/m$
+> =2m^{-2} :: add the two equal bounds
+> \|f_n-b_m\|_2^2\le\int_{-n}^n 2m^{-2}\,dt :: integrate the bound on the support
+> =4n/m^2 :: interval length
+> \longrightarrow0 :: fixed n as $m\to\infty$
+The sets on which these rounded readings occur need not be intervals. For each nonzero value of $b_m$ let $E$ be the set where it occurs, which has finite measure because we have limited the observation time. By @ninecover, for $\eta>0$ we can cover $E$ by countably many bounded intervals of total length below $\mu(E)+\eta$. Write $U$ for their union and $V$ for the union of enough initial intervals that the remaining lengths sum to less than $\eta$. A finite list may now miss some of $E$ as well as include too much, and we need both errors.
+=nineccover \mu(V\setminus E)\le\mu(U\setminus E) :: inclusion
+> =\mu(U)-\mu(E) :: finite additivity since $E\subset U$
+> <\eta :: union bounded by total length
+> \mu(E\setminus V)<\eta :: covered by the remaining intervals
+> \|\mathbf1_E-\mathbf1_V\|_2^2=\mu(E\setminus V)+\mu(V\setminus E) :: disjoint changed regions
+> <2\eta :: add the bounds
+Splitting $V$ at its finitely many endpoints gives an interval step function up to a null set. For $b_m=\sum_j c_j\mathbf1_{E_j}$ summed over its nonzero values, choose $b=\sum_j c_j\mathbf1_{V_j}$ with the corresponding finite unions. The triangle inequality and @nineccover give $\|b_m-b\|_2\le\sqrt{2\eta}\sum_j|c_j|$. Since the number of terms may depend on the rounding, choose $n$ first, then $m$, then $\eta$, making each of the three errors less than a third of the target. The triangle inequality gives the claimed density, and the approximating steps also belong to $L^1$.
+Inserting a step approximation and its translate between the original signal and its translate separates the effect of moving the steps from that of approximating the signal. The two errors of approximation then have equal norms whatever the shift.
+=nineccontinuity \tau_h f-f=\tau_h(f-b)+(\tau_h b-b)+(b-f) :: insert the step approximation
+> \|\tau_h f-f\|_2\le\|\tau_h(f-b)\|_2+\|\tau_h b-b\|_2+\|b-f\|_2 :: triangle inequality
+> =2\|f-b\|_2+\|\tau_h b-b\|_2 :: @ninecshift
+> \limsup_{h\to0}\|\tau_h f-f\|_2\le2\|f-b\|_2 :: @ninecstep at fixed b
+Taking the limit in $h$ at fixed $b$ removes the term that depends on the number and sizes of the jumps in $b$. Since we can make the remaining bound arbitrarily small by improving the approximation, the nonnegative translation error tends to zero.
+### Gaussian averaging in square norm
+The shifts in the Gaussian average range over the entire line, however small its width, so continuity under a single small shift does not yet bound the error of the average. For $f$ in $L^2$ alone even the existence of the convolution in @ninecconv calls for justification. Since $d\nu_\epsilon(h)=g_\epsilon(h)\,dh$ is a probability measure by @ninecmass, a finite mean square in $h$ will also give a finite mean magnitude. Integration in time first takes advantage of translation invariance of the norm and lets us test whether the mean square is finite at almost every time. The integrand is measurable in the pair because $(t,h)\mapsto t-h$ is continuous and $f$ is Borel measurable.
+=ninecaverage \int\!\int |f(t-h)|^2\,d\nu_\epsilon(h)\,dt=\int\!\int|f(t-h)|^2\,dt\,d\nu_\epsilon(h) :: nonnegative order exchange by @fubini
+> =\int\|f\|_2^2\,d\nu_\epsilon(h) :: @ninecshift
+> =\|f\|_2^2 :: mass one
+The inner square integral on the left must therefore be finite for almost every $t$, since otherwise the integral of this nonnegative function would be infinite. Pairing the magnitude with the unit function of $h$ by Cauchy–Schwarz gives absolute integrability at such times. The substitution $h=t-s$ now gives $(g_\epsilon*f)(t)=\int f(t-h)\,d\nu_\epsilon(h)$. Applying the same inequality to the difference of the readings will bound the square of their mean difference by the mean of its square.
+=ninecprob |(g_\epsilon*f)(t)-f(t)|^2=\left|\int [f(t-h)-f(t)]\,d\nu_\epsilon(h)\right|^2 :: mass one
+> \le\int1^2\,d\nu_\epsilon\int|f(t-h)-f(t)|^2\,d\nu_\epsilon(h) :: Cauchy–Schwarz @hilbertcs
+> =\int|f(t-h)-f(t)|^2\,d\nu_\epsilon(h) :: first integral equals one
+The squared error inside the last integral is the one we already know how to estimate after integrating in time. Dominated convergence requires a fixed measure as the width decreases. Measuring shifts in units of $\epsilon$ removes the width from the averaging measure.
+=smoothnorm \|g_\epsilon*f-f\|_2^2\le\iint|f(t-h)-f(t)|^2\,d\nu_\epsilon(h)\,dt :: integrate @ninecprob
+> =\iint|f(t-h)-f(t)|^2\,dt\,d\nu_\epsilon(h) :: @fubini for nonnegative functions
+> =\int\|\tau_h f-f\|_2^2\,d\nu_\epsilon(h) :: inner norm
+> =\int\|\tau_h f-f\|_2^2g_\epsilon(h)\,dh :: density of the averaging measure
+> =\int e^{-\pi u^2}\|\tau_{\epsilon u} f-f\|_2^2\,du :: $h=\epsilon u$ in @smoothfour
+At each fixed $u$ the shift $\epsilon u$ tends to zero, so @nineccontinuity controls the translated difference. The large values of $u$ need a bound independent of $\epsilon$, and for these it is enough that both the original and the translated signals have the same norm.
+=ninecsmoothbound \|\tau_{\epsilon u} f-f\|_2\le\|\tau_{\epsilon u}f\|_2+\|f\|_2 :: triangle inequality
+> =2\|f\|_2 :: @ninecshift
+> \|\tau_{\epsilon u} f-f\|_2^2\le4\|f\|_2^2 :: square
+> e^{-\pi u^2}\|\tau_{\epsilon u} f-f\|_2^2\le4e^{-\pi u^2}\|f\|_2^2 :: multiply by the positive weight
+> \int e^{-\pi u^2}\|\tau_{\epsilon u} f-f\|_2^2du\longrightarrow0 :: @ninedom using @ninecmass
+> \|g_\epsilon*f-f\|_2^2\longrightarrow0 :: squeeze in @smoothnorm
+We can therefore recover the signal in square norm as we remove the Gaussian damping, even if a reading at a jump bears no relation to the limit of the averages there. This permits us to use the averaged signal in an inner product with the original one.
+### Equating the two integrals
+The squared magnitude contains one factor of the transform and one of its conjugate. The damped return already contains the first, and integrating against the conjugate of the original signal supplies the second if the order of integration can be changed. We begin with $f\in L^1\cap L^2$ so that the two time integrals from @linefour both have finite absolute integrals while the damping controls the remaining frequency integral. We distinguish the time $s$ inside the transform from the time $t$ in the outer pairing because it is the latter integral that produces the conjugate factor.
+=ninectriple \iiint |f(t)|m_\epsilon(\xi)|f(s)|\,ds\,d\xi\,dt=\iint |f(t)|m_\epsilon(\xi)\|f\|_1\,d\xi\,dt :: integrate in s
+> =\int |f(t)|\|f\|_1/\epsilon\,dt :: @ninecmass
+> =\|f\|_1^2/\epsilon :: integrate in t
+This finite bound licenses the order change by A906. In particular $|\mathscr Ff|\le\|f\|_1$ by @linefour, so we can insert the damped return from @ninecconv and integrate against the original signal first.
+=ninecpair \langle f,g_\epsilon*f\rangle=\int\overline{f(t)}\mathscr G(m_\epsilon\mathscr F f)(t)\,dt :: @ninecconv
+> =\iint\overline{f(t)}e^{2\pi\mathrm i t\xi}m_\epsilon(\xi)(\mathscr F f)(\xi)\,d\xi\,dt :: @linefour
+> =\iint\overline{f(t)}e^{2\pi\mathrm i t\xi}m_\epsilon(\xi)(\mathscr F f)(\xi)\,dt\,d\xi :: complex extension after @fubini by @ninectriple
+> =\int\overline{(\mathscr F f)(\xi)}m_\epsilon(\xi)(\mathscr F f)(\xi)\,d\xi :: conjugate the inner transform
+> =\int m_\epsilon(\xi)|(\mathscr F f)(\xi)|^2\,d\xi :: squared modulus
+Each positive damping width now gives an identity between a time integral and a frequency integral. On the time side we know how to estimate the norm of the difference between the two signals. Cauchy–Schwarz converts this to the error in replacing one factor in the inner product by the other.
+=ninecpairerror |\langle f,g_\epsilon*f\rangle-\|f\|_2^2|=|\langle f,g_\epsilon*f-f\rangle| :: linearity in the second argument
+> \le\|f\|_2\|g_\epsilon*f-f\|_2 :: @hilbertcs
+> \longrightarrow0 :: @ninecsmoothbound
+On the frequency side we cannot yet assume that the undamped square is integrable, since that is part of what we are trying to prove. Choosing $\epsilon=1/n$ makes the weight $m_{1/n}$ increase to one at every fixed frequency, so monotone convergence allows us to identify the frequency integral even before we know it is finite.
+=normfour \int|(\mathscr F f)(\xi)|^2d\xi=\lim_{n\to\infty}\int m_{1/n}(\xi)|(\mathscr F f)(\xi)|^2d\xi :: @monotone for nonnegative integrands
+> =\lim_{n\to\infty}\langle f,g_{1/n}*f\rangle :: @ninecpair
+> =\|f\|_2^2 :: @ninecpairerror
+The time integral thus determines both the finiteness and the value of the unweighted frequency integral. The opposite sign costs no additional estimate, since $(\mathscr G b)(t)=(\mathscr F b)(-t)$ in our chosen units and reflection preserves length. Hence $\|\mathscr G b\|_2=\|b\|_2$ on the same dense class.
+### Removing the absolute integrability condition
+A square-integrable signal need not have the absolute integral we used to justify the two changes of order. The interval steps $b_n$ constructed in the paragraph after @nineccover nevertheless approximate it in square norm. Their transforms will define a limit if they approach one another in that norm. The estimate for their differences comes from applying @normfour to differences of the steps.
+=ninecapprox \|\mathscr F b_n-\mathscr F b_m\|_2=\|\mathscr F(b_n-b_m)\|_2 :: integral linearity
+> =\|b_n-b_m\|_2 :: positive square roots in @normfour
+> \le\|b_n-f\|_2+\|f-b_m\|_2 :: triangle inequality
+> \longrightarrow0 :: both indices tend to infinity
+Completeness by A908 and @nineall gives a limit, which we take as the definition of $\mathscr F f$ on $L^2$. It cannot depend on the approximating steps, since replacing $b_m$ in the bound by any other approximation $d_m$ makes the last term $\|f-d_m\|_2$, which also tends to zero. When $f$ itself belongs to $L^1$, taking $f$ in place of $b_m$ shows agreement with the integral transform. Since limits commute with linear combinations, the extended transform is linear, and continuity of the norm carries the identity for steps to every signal.
+=ninecextend \|\mathscr F f\|_2=\lim_n\|\mathscr F b_n\|_2 :: continuity of the norm
+> =\lim_n\|b_n\|_2 :: @normfour
+> =\|f\|_2 :: convergence in square norm
+Reflection is linear and preserves the norm, so reflecting the output of $\mathscr F$ gives the extension of $\mathscr G$ with the same agreement wherever the opposite-sign integral exists. The remaining issue is that preserving the norm does not by itself tell us whether every proposed frequency signal can be obtained as a transform.
+The composition of the two maps is accessible through an inner product because a transform on one argument can be moved to the other. For $f,b\in L^1\cap L^2$ this is just a change in the order of integration, since the absolute integral is $\int |b(\xi)|\int|f(t)|\,dt\,d\xi=\|b\|_1\|f\|_1$.
+=ninecadjoint \langle b,\mathscr Ff\rangle=\iint\overline{b(\xi)} e^{-2\pi\mathrm i t\xi}f(t)\,dt\,d\xi :: @linefour and A907
+> =\iint\overline{b(\xi)} e^{-2\pi\mathrm i t\xi}f(t)\,d\xi\,dt :: complex extension after @fubini by the absolute bound
+> =\int\overline{(\mathscr G b)(t)}f(t)\,dt :: conjugate the opposite-sign integral
+> =\langle\mathscr G b,f\rangle :: A907
+Approximating both arguments by steps preserves control of the errors on either side because both maps preserve norms of differences by @ninecextend. In @nineinnerlimit use the two limits as the comparison vectors. The norm bound there makes both pairing errors tend to zero, giving $\mathscr G=\mathscr F^*$ on all of $L^2$. Conjugating @ninecadjoint and applying A907 also gives $\mathscr F=\mathscr G^*$.
+Since the two transforms are adjoints, applying one to each argument of an inner product brings their composition into the calculation. The remaining question is whether a single map $U$, standing for either transform, preserves the inner product of two different signals. In A907 the squared norm of their sum contains the real part of the desired quantity.
+=ninecreal \|u+v\|_2^2=\|u\|_2^2+2\operatorname{Re}\langle u,v\rangle+\|v\|_2^2 :: @nineparallelogram
+> 2\operatorname{Re}\langle u,v\rangle=\|u+v\|_2^2-\|u\|_2^2-\|v\|_2^2 :: isolate the mixed term
+> =\|U(u+v)\|_2^2-\|Uu\|_2^2-\|Uv\|_2^2 :: @ninecextend
+> =\|Uu+Uv\|_2^2-\|Uu\|_2^2-\|Uv\|_2^2 :: linearity
+> =2\operatorname{Re}\langle Uu,Uv\rangle :: same expansion
+> \operatorname{Re}\langle u,v\rangle=\operatorname{Re}\langle Uu,Uv\rangle :: divide by two
+The imaginary part is missing because the two mixed terms are conjugates. Turning the second signal through a quarter of a cycle makes its former imaginary contribution appear in the real part with a minus sign.
+=ninecimag \operatorname{Re}\langle u,\mathrm i v\rangle=\operatorname{Re}\langle Uu,U(\mathrm i v)\rangle :: @ninecreal
+> \operatorname{Re}(\mathrm i\langle u,v\rangle)=\operatorname{Re}(\mathrm i\langle Uu,Uv\rangle) :: complex linearity
+> -\operatorname{Im}\langle u,v\rangle=-\operatorname{Im}\langle Uu,Uv\rangle :: multiply complex numbers by the imaginary unit
+> \operatorname{Im}\langle u,v\rangle=\operatorname{Im}\langle Uu,Uv\rangle :: reverse signs
+> \langle u,v\rangle=\langle Uu,Uv\rangle :: combine real and imaginary parts
+With both parts accounted for, moving the transform across the inner product leaves the original reading against every test vector. Any error in recovering the original vector would itself be an admissible test vector.
+=ninecunitary \langle u,U^*Uv\rangle=\langle Uu,Uv\rangle :: adjoint
+> =\langle u,v\rangle :: @ninecimag
+> \langle u,U^*Uv-v\rangle=0 :: subtract
+> \|U^*Uv-v\|_2^2=0 :: take u equal to the difference
+> U^*Uv=v :: zero norm in A907
+> \mathscr G\mathscr F v=v :: take $U=\mathscr F$
+> \mathscr F\mathscr G v=v :: take $U=\mathscr G$
+These equalities hold between square-integrable functions up to null sets. In particular the last one gives an input $\mathscr G v$ for every desired output $v$, proving surjectivity even for the signals we obtain by removing whole ranges of frequencies.
+### Keeping a finite band
+!INPUT|A944|
+A frequency filter with retained set $E$ keeps the amplitudes on that set and discards those on its complement $E^c$. A frequency band is a range of frequencies, and for the symmetric band $[-K,K]$ its frequency cutoff $K$ is the largest magnitude retained. Since multiplication by an indicator cannot increase the integrated square, $b=\mathscr G(\mathbf1_E\mathscr Ff)$ gives a reconstructed scalar signal for every $f\in L^2$. The time dependence of the error is hard to recognize in this expression, whereas in frequency each component of the original reading was either kept or discarded.
+=ninecband \mathscr F b=\mathbf1_E\mathscr F f :: @ninecunitary
+> \mathscr F(f-b)=(1-\mathbf1_E)\mathscr F f :: linearity
+> =\mathbf1_{E^c}\mathscr F f :: complementary event
+> \|f-b\|_2^2=\|\mathbf1_{E^c}\mathscr F f\|_2^2 :: @ninecextend
+> =\int_{E^c}|(\mathscr F f)(\xi)|^2\,d\xi :: restrict to discarded frequencies
+The missing square integral tends to zero as $E=[-K,K]$ increases to the line, by @ninedom with majorant $|\mathscr F f|^2$. For the gate, @ninecsquare bounds the squared error by $2/(\pi^2K)$ seconds when $K\ge1$, so at four hertz the norm error is at most $\sqrt{2/(4\pi^2)}\simeq0.22508$ square-root seconds.
+This bound allowed the absolute sine to be one at every omitted frequency. A numerical integration of $W(\xi)=|P(\xi)|^2$ over the retained band gives a more precise estimate of the loss, where $P=\mathscr Fp$. The accuracy of the midpoint value on each short interval depends on how much $W$ changes within that interval. Such a bound follows from $|e^{\mathrm i a}-e^{\mathrm i b}|\le |a-b|$ for real $a,b$, since the derivative $\mathrm i e^{\mathrm i u}$ has magnitude one everywhere on the interval of integration from $b$ to $a$.
+=ninecvariation P(\xi)-P(\eta)=\int_{-1/2}^{1/2}(e^{-2\pi\mathrm i t\xi}-e^{-2\pi\mathrm i t\eta})\,dt :: subtract pulse integrals from @linefour
+> |P(\xi)-P(\eta)|\le\int_{-1/2}^{1/2}|e^{-2\pi\mathrm i t\xi}-e^{-2\pi\mathrm i t\eta}|\,dt :: integral triangle inequality
+> \le2\pi|\xi-\eta|\int_{-1/2}^{1/2}|t|\,dt :: phase difference bound
+> =\tfrac\pi2|\xi-\eta| :: triangle area one quarter
+> |W(\xi)-W(\eta)|=\big||P(\xi)|-|P(\eta)|\big|(|P(\xi)|+|P(\eta)|) :: difference of squares
+> \le 2\big||P(\xi)|-|P(\eta)|\big| :: @linefour bounds each magnitude by one
+> \le2|P(\xi)-P(\eta)| :: reverse triangle inequality
+> \le\pi|\xi-\eta| :: insert the amplitude bound
+The change in $W$ is therefore bounded by $\pi$ times the distance from the center of each cell. For $N$ equal cells of width $d=2K/N$, the $j$th cell $J_j$ has center $z_j=-K+(j-1/2)d$ for $1\le j\le N$. Since endpoints have measure zero, we can add the errors on these cells by integrating the distance to the corresponding center on each one.
+=ninecestimate [DEFINED] Q_N=d\sum_{j=1}^N W(z_j) :: midpoint sum in seconds
+> \left|\int_{-K}^K W(\xi)\,d\xi-Q_N\right|=\left|\sum_j\int_{J_j}[W(\xi)-W(z_j)]\,d\xi\right| :: piecewise constant approximation
+> \le\sum_j\int_{J_j}|W(\xi)-W(z_j)|\,d\xi :: triangle inequality
+> \le\pi\sum_j\int_{J_j}|\xi-z_j|\,d\xi :: @ninecvariation
+> =\pi N d^2/4 :: each cell gives two triangles of base and height $d/2$
+> =\pi N(2K/N)^2/4 :: width
+> =\pi K^2/N :: cancel
+The bound falls in inverse proportion to the number of cells at fixed bandwidth, but quadrupling the cutoff increases it by a factor of sixteen at fixed resolution in the number of cells. The Appendix to Chapter 9C uses $N=1\,048\,576$ for both bands, so we can compare the size of this integration error with the much larger loss from discarding frequencies. The first row of each table gives the quantities and their units.
+=ninecpulsetable \begin{array}{c|rrrr}\xi\ (\mathrm{Hz})&0&1/2&1&3/2\\\hline P(\xi)\ (\mathrm s)&1&0.636620&0&-0.212207\end{array} :: @ninecsine
+> \begin{array}{c|ccc}K\ (\mathrm{Hz})&Q_N\ (\mathrm s)&1-Q_N\ (\mathrm s)&\pi K^2/N\ (\mathrm s)\\\hline 1&0.90282333&0.09717667&0.00000300\\4&0.97474845&0.02525155&0.00004794\end{array} :: @ninecestimate rounded to eight decimal places
+Since the total is one second by @normfour, the numerical values in the retained column also give the fractions retained. Raising the cutoff from one to four hertz cuts the omitted fraction from about $9.72$ percent to about $2.53$ percent. The two entries in the last column bound integration error before rounding the displayed sums and exclude machine roundoff. Although the loss is consistent with a jump at the pulse edges, the finite band test alone cannot establish that the reading has a jump.
+### Several channels
+If a detector records several readings at once, we may be free to recombine its outputs before applying the filter. The total loss should then be expressible without selecting one set of coordinate axes in preference to another. An infinite list of outputs calls for a way of approximating vector readings by finite data. A simple vector function takes finitely many vector values on measurable sets, and both the sets and the values may change from one approximation to the next.
+!INPUT|A943|
+!Result|The vector transform|Under A940–A941 and A943, transform each coordinate of a square-integrable Hilbert-space signal that is an almost-everywhere norm limit of simple vector functions. This preserves integrated squared length, is independent of basis and has the coordinate inverse. For signals with integrable length the same transform is given by the vector integral in @linefour. The filter A944 is an orthogonal projection. Its squared error is the integral of the transformed squared length outside the chosen set.
+For example, suppose two channels with different gains record the unit gate as $f(t)=(3p(t),4p(t))$. Since multiplying by a constant commutes with integration, their frequency readings are $(3P(\xi),4P(\xi))$. The squared length at half a hertz should therefore agree with the one obtained in axes chosen so the entire signal lies along one of them.
+=ninecdual (\mathscr Ff)(1/2)=(6/\pi,8/\pi) :: @ninecsine with the two gains
+> \|(\mathscr Ff)(1/2)\|^2=36/\pi^2+64/\pi^2 :: coordinate lengths
+> =100/\pi^2 :: add
+> \|f(t)\|^2=9p(t)^2+16p(t)^2 :: squared channel readings
+> =25p(t)^2 :: add the gains in square
+> \int\|f(t)\|^2\,dt=25 :: @ninecpulse
+The unit vector $(3/5,4/5)$ points along the gains of the two channels and $(-4/5,3/5)$ is perpendicular to it, so they give just such a pair of axes. Their dot products with $(3,4)$ are $(9+16)/5=5$ and $(-12+12)/5=0$, so a single channel of gain five gives exactly the squared length found by adding the contributions of the two channels.
+### Building the vector integral
+We do not know that the Hilbert space $\mathcal H$ of A943 has a countable basis. Fortunately the countably many simple approximations use only countably many vectors altogether, and their closed linear span $\mathcal K$ contains almost every $f(t)$ because it contains the approximations and is closed under taking limits. Set the signal and all its simple approximations to zero on one measurable null set containing the exceptions. The approximations then converge everywhere. Applying @ninegram to those vectors gives a finite or countable orthonormal basis $(e_j)$ of $\mathcal K$. For a finite basis each sum stops at the last vector, and an empty list gives the zero space. In order to see how much an initial list of coordinates can miss, we distinguish the vector norm $\|\cdot\|$ at a fixed time from the integrated square $\|f\|_2^2=\int\|f(t)\|^2dt$.
+=ninecproject [DEFINED] f_j(t)=\langle e_j,f(t)\rangle :: coordinate in A907
+> [DEFINED] P_n f(t)=\sum_{j\le n} e_j f_j(t) :: orthogonal projection onto the first n directions
+> \|P_nf(t)\|^2=\sum_{j\le n}|f_j(t)|^2 :: orthonormality
+> \|f(t)-P_nf(t)\|^2=\|f(t)\|^2-\|P_nf(t)\|^2 :: perpendicular remainder
+> =\|f(t)\|^2-\sum_{j\le n}|f_j(t)|^2 :: insert the finite sum
+For any fixed $t$ finite combinations of the basis vectors approximate $f(t)$ arbitrarily well. For each $n$ the remainder in @ninecproject is perpendicular to the first $n$ directions. By @nineparallelogram, replacing the projection by any vector $w$ in their span adds exactly $\|P_nf(t)-w\|^2$ to the squared error. Thus once the first $n$ directions include every basis vector used in a given finite approximation, the projection does at least as well for that and every larger $n$. The remainder tends to zero. Every coordinate $f_j$ is measurable as a limit of measurable scalar coordinates of simple functions, with $|f_j(t)|\le\|f(t)\|$ by @hilbertcs.
+When $\int\|f(t)\|dt<\infty$, this bound permits us to integrate any finite list of coordinates to obtain a vector $v_n$. Testing the resulting vectors against a fixed $y\in\mathcal H$ turns the comparison between successive approximations into one involving only ordinary scalar integrals.
+=ninecfinite [DEFINED] v_n=\sum_{j\le n} e_j\int f_j(t)\,dt :: each coordinate is absolutely integrable
+> \langle y,v_n\rangle=\sum_{j\le n}\langle y,e_j\rangle\int f_j(t)\,dt :: A907
+> =\int\sum_{j\le n}\langle y,e_j\rangle f_j(t)\,dt :: finite linearity
+> =\int\langle y,P_nf(t)\rangle\,dt :: @ninecproject
+Convergence of each individual reading would leave open whether the vector integrals converge in norm, just as the coordinate example in @nineweakexample shows. For $m\ge n$ we therefore seek a bound on the difference that is valid for every unit vector $y$ and tends to zero independently of that choice.
+=ninecintegral |\langle y,v_m-v_n\rangle|=\left|\int\langle y,(P_m-P_n)f(t)\rangle\,dt\right| :: subtract @ninecfinite
+> \le\int|\langle y,(P_m-P_n)f(t)\rangle|\,dt :: triangle inequality
+> \le\int\|(P_m-P_n)f(t)\|\,dt :: @hilbertcs
+> \le\int\|f(t)-P_nf(t)\|\,dt :: the selected coordinates lie in the tail
+> \longrightarrow0 :: @ninedom with majorant $\|f(t)\|$ by @ninecproject
+When $v_m-v_n$ is nonzero we may now choose $y=(v_m-v_n)/\|v_m-v_n\|$, so the left side is the norm of the difference. The same norm bound holds at zero, and since the bound is independent of $m$ the vectors are Cauchy. Their limit $v$ given by A908 is called the vector integral. Independence of the basis follows by taking the limit in @ninecfinite using @ninedom with bound $\|y\|\|f(t)\|$. This gives $\langle y,v\rangle=\int\langle y,f(t)\rangle\,dt$ for every $y$, which determines $v$ uniquely since two possible limits could be tested against their difference.
+For a fixed frequency $\xi$ the same construction works for $e^{-2\pi\mathrm i t\xi}f(t)$, since the phase is measurable and leaves the integrable norm bound unchanged. Each scalar coordinate is now the integrand in @linefour, so pairing the vector integral with $e_j$ gives $(\mathscr Ff_j)(\xi)$.
+### The square-norm limit
+If only the square of the length is integrable, we can still transform every coordinate by the scalar theorem. What requires proof is that the transformed coordinates taken together describe a vector at almost every frequency. For each $j$ choose a measurable representative $b_j$ of $\mathscr F f_j$. Since there are only countably many $j$, the exceptional sets of frequencies from these choices form a countable union of null sets. The squared coordinate sum in @ninecproject increases to $\|f(t)\|^2$, which allows us to compare the total integrated square before and after transformation.
+=vectorfour \int\|f(t)\|^2dt=\int\sum_j|f_j(t)|^2dt :: @ninecproject in the limit
+> =\sum_j\int|f_j(t)|^2dt :: @monotone on the increasing partial sums
+> =\sum_j\int|b_j(\xi)|^2d\xi :: @ninecextend in each coordinate
+> =\int\sum_j|b_j(\xi)|^2d\xi :: @monotone in frequency
+The last integral is finite, so at almost every frequency the squared coordinates are summable. At those frequencies the partial sums $B_n(\xi)=\sum_{j\le n}e_j b_j(\xi)$ have tails whose lengths can be estimated by orthogonality. Set all coordinates to zero on the remaining null set so that we can make this comparison at each frequency and for any $m>n$.
+=ninecseries \|B_m-B_n\|^2=\left\|\sum_{j=n+1}^m e_j b_j\right\|^2 :: cancel the common coordinates
+> =\sum_{j=n+1}^m|b_j|^2 :: orthonormality
+> \longrightarrow0 :: tails of a convergent series
+> [DEFINED] (\mathscr F f)(\xi)=\lim_n B_n(\xi) :: A908
+This constructs a vector at each frequency. Whether the result is a signal in the sense of A943 depends also on the existence of simple approximations. At stage $n$ round the first $n$ coordinates on the square $[-n,n]^2$ to mesh $1/n$ in real and imaginary parts, setting coordinates outside the square to zero. At a fixed frequency all coordinate magnitudes are bounded by the square root of their summed squares, so eventually none of the first $n$ is discarded. Since the summed squared rounding error is at most $n(2/n^2)=2/n$, these measurable functions with finitely many values converge to the required vector.
+Pointwise convergence alone would still allow a substantial integrated error. In this case the same squared sum that gave the pointwise limit controls the integral of every tail.
+=ninecseriesnorm \|(\mathscr Ff)(\xi)\|^2=\sum_j|b_j(\xi)|^2 :: take the norm limit of the finite orthogonal sums
+> \|\mathscr Ff\|_2^2=\|f\|_2^2 :: integrate with @vectorfour
+> \|\mathscr Ff-B_n\|_2^2=\int\sum_{j>n}|b_j(\xi)|^2d\xi :: apply the squared norm identity to the tail
+> \longrightarrow0 :: @ninedom with integrable full sum
+When the length of the signal is integrable, its vector integral against the phase has the coordinates just found, so the two constructions agree almost everywhere. If only the integrated square is finite, the joint closed span of the two countable sets of basis vectors gives a common space for comparing the two constructions. Each basis can be enlarged there by using @ninegram on the remainders perpendicular to its original span. The added coordinates vanish on the original signal and hence contribute zero to its transform.
+In this common span the two transforms $U,V$ are linear by coordinate linearity and passage to limits. They must agree on $a_n=\mathbf1_{[-n,n]}f$, since cutting off the observation time makes the length integrable by Cauchy–Schwarz on a finite interval. We can therefore bound their disagreement on $f$ by estimating only the part of the signal lost outside that interval.
+=ninecbasis \|f-a_n\|_2^2=\int_{|t|>n}\|f(t)\|^2dt :: removed times
+> \longrightarrow0 :: integrable tail
+> Ua_n=Va_n :: both agree with the vector integral
+> \|Uf-Vf\|_2=\|U(f-a_n)+V(a_n-f)\|_2 :: insert the equal transforms
+> \le\|U(f-a_n)\|_2+\|V(a_n-f)\|_2 :: triangle inequality
+> =2\|f-a_n\|_2 :: @ninecseriesnorm
+> \longrightarrow0 :: time tail
+The left side is independent of $n$, so it must vanish. Here the triangle inequality follows from the pointwise vector inequality $\|u(t)+v(t)\|\le\|u(t)\|+\|v(t)\|$ followed by @ninetriangle on the two scalar lengths. For the opposite-sign map reflection gives the same norm limit as in the scalar case. Since @ninecunitary gives $\mathscr G\mathscr F f_j=f_j$ for each coordinate and also gives the identity in the opposite order, the possible exceptions for all coordinates together form only a countable union of null sets. This proves inversion in integrated square norm.
+### A frequency filter
+Passing a reading through the same ideal filter twice should leave it unchanged on the second pass. We can check this before returning to the time axis, since for the measurable set in A944 the multiplication operator $M_E b=\mathbf1_E b$ preserves all coordinates on $E$ and sets them to zero outside $E$. Thus $M_E^2=M_E$ by the two possible values of the indicator. For $b=\mathscr Ff$ the time operation $R=\mathscr G M_E\mathscr F$ has a particularly simple expression when we transform both the retained signal and the remainder.
+=ninecfilter \mathscr F R f=M_E b :: vector inversion
+> \mathscr F R^2 f=M_E^2 b :: apply the filter again
+> =M_E b :: indicator squared
+> R^2 f=Rf :: apply the inverse to the equal transforms
+> \mathscr F(f-Rf)=b-M_E b :: linearity
+> =\mathbf1_{E^c}b :: complement
+For any second vector signal $u$, the transforms of $Ru$ and $f-Rf$ have disjoint supports up to null sets in the sense that their pointwise inner product vanishes. Their integrated inner product is therefore zero, and the time inner product has the same value by @ninecreal and @ninecimag applied to the vector isometry. This makes $R$ an orthogonal projection, since the remainder is perpendicular to the entire range. The error in the time signal can now be read off directly from the omitted frequencies.
+=ninecerror \|f-Rf\|_2^2=\|\mathscr F(f-Rf)\|_2^2 :: @ninecseriesnorm
+> =\int\|\mathbf1_{E^c}(\xi)b(\xi)\|^2d\xi :: @ninecfilter
+> =\int_{E^c}\|b(\xi)\|^2d\xi :: indicator
+For the two gains of @ninecdual with cutoff one hertz, the factor of $25$ in the squared length multiplies both the omitted column in @ninecpulsetable and its numerical integration error. The squared loss is about $2.42942$ seconds, with midpoint integration error bounded by $25\pi/1\,048\,576<0.000075$ second before rounding. Although any finite or countable array satisfying A943 admits this calculation, interpreting the result for an actual detector requires checking its frequency response against A944.
+## exercises | Exercises
+### 3. A translated signal
+Consider $(U(s)f)(t)=f(t+s)$ in $L^2$ on the line. Find the multiplier of the generator of @clocklaw in frequency space. Determine whether the one-second pulse of @ninecpulse has a norm derivative under these shifts.
+## solutions | Worked solutions
+<details><summary>3. A translated signal</summary>
+The shift has the opposite sign from $\tau_h$ in @ninecshift, so keeping track of which time argument is shifted will be important for the generator. The inverse is $U(-s)$, and the shift preserves norm by @ninecshift and is linear. Applying @ninecreal and @ninecimag to this linear isometry shows that it preserves the inner product. Translating twice adds the two shifts inside the argument, with $U(0)$ the identity. Since continuity at zero follows from @nineccontinuity, the group law and norm preservation give continuity at any other $s$ by $\|U(s+h)f-U(s)f\|_2=\|U(h)f-f\|_2$. This verifies A927.
+To find the sign in frequency space, use a signal $f\in L^1\cap L^2$ so that the shifted time can be used as a new integration variable.
+=shiftfreq \mathscr F(U(s)f)(\xi)=\int e^{-2\pi\mathrm i t\xi}f(t+s)\,dt :: @linefour
+> =\int e^{-2\pi\mathrm i (u-s)\xi}f(u)\,du :: $u=t+s$
+> =e^{2\pi\mathrm i s\xi}\int e^{-2\pi\mathrm i u\xi}f(u)\,du :: separate the constant phase
+> =e^{2\pi\mathrm i s\xi}(\mathscr Ff)(\xi) :: @linefour
+The shift therefore changes only the phase of each frequency amplitude. The formula extends to every $f\in L^2$ by approximating $f$ by steps, since the shift and transform on the left preserve the norm of the error, as does multiplication by the phase on the right. Taking limits gives @shiftfreq in square norm.
+A frequency multiplier is a function acting on each frequency amplitude by multiplication. We can read off the multiplier of the generator by differentiating the phase at a fixed frequency, provided that the resulting derivative also holds in square norm. For $b=\mathscr Ff$ and $s\ne0$ the factor $-\mathrm i$ in front of the difference quotient is fixed by A926 and @clocklaw.
+=ninecgenerator \mathscr F\left(-\mathrm i\frac{U(s)f-f}{s}\right)=-\mathrm i\frac{\mathscr F(U(s)f)-b}{s} :: linearity
+> =-\mathrm i\frac{e^{2\pi\mathrm i s\xi}-1}{s}b(\xi) :: @shiftfreq
+> [DEFINED] q_s(\xi)=-\mathrm i\frac{e^{2\pi\mathrm i s\xi}-1}{s} :: multiplier of the quotient
+> \lim_{s\to0}q_s(\xi)=-\mathrm i(2\pi\mathrm i\xi) :: derivative of the exponential at zero
+> =2\pi\xi :: imaginary unit squared
+> |q_s(\xi)|\le 2\pi|\xi| :: phase inequality before @ninecvariation
+The candidate multiplier grows with frequency. Thus even when $b$ has finite integrated square, the derivative may fail to have it. The domain consists precisely of signals for which $2\pi\xi b(\xi)$ belongs to $L^2$. To prove sufficiency, the bound on the quotient gives an integrable majorant for the squared error under just this condition.
+=ninecgendomain |q_s-2\pi\xi|\le |q_s|+2\pi|\xi| :: triangle inequality
+> \le4\pi|\xi| :: @ninecgenerator
+> |q_s-2\pi\xi|^2\le16\pi^2\xi^2 :: square
+> |(q_s-2\pi\xi)b|^2\le16\pi^2\xi^2|b|^2 :: multiply by the squared magnitude
+> \|(q_s-2\pi\xi)b\|_2^2\longrightarrow0 :: @ninedom by the assumed finite integral
+Conversely, if the norm limit exists, the norms along $s=1/n$ must stay bounded. Since we already know the pointwise limit, Fatou’s lemma tests the necessity of the condition without assuming a majorant in advance.
+=ninecgenneed \int|2\pi\xi b(\xi)|^2d\xi=\int\liminf_n|q_{1/n}(\xi)b(\xi)|^2d\xi :: @ninecgenerator
+> \le\liminf_n\|q_{1/n}b\|_2^2 :: @fatou
+> <\infty :: bounded sequence
+The generator thus multiplies by $2\pi\xi$ in radians per second on that domain. For the gate this growing multiplier cancels the very denominator that made the square integrable in @ninecsquare.
+=ninecgate |2\pi\xi P(\xi)|^2=\left|2\pi\xi\frac{\sin(\pi\xi)}{\pi\xi}\right|^2 :: @ninecsine away from zero
+> =|2\sin(\pi\xi)|^2 :: cancel
+> =4\sin^2(\pi\xi) :: square
+> =2-2\cos(2\pi\xi) :: double angle identity
+> \int_n^{n+1}|2\pi\xi P(\xi)|^2\,d\xi=\left[2\xi-\frac{\sin(2\pi\xi)}{\pi}\right]_n^{n+1} :: integrate
+> =2 :: sines vanish at integer endpoints
+Each successive unit interval adds two to the integral, so summing over positive integers diverges. On the time axis the same difficulty comes from the two short intervals where the gate has changed, since their total length is proportional to $|s|$ while the squared quotient divides by $s^2$. For $0<|s|<1$ the exact lengths give
+=ninecgatecheck \left\|\frac{U(s)p-p}{s}\right\|_2^2=\frac{\|\tau_{-s}p-p\|_2^2}{s^2} :: homogeneity
+> =\frac{2|s|}{s^2} :: @ninecinterval
+> =2/|s| :: cancel
+> \longrightarrow\infty :: $s\to0$
+Shifts of one eighth and one sixteenth of a second give $16$ and $32$ respectively in inverse seconds. The translated pulse is continuous as a vector in square norm, although it has no norm derivative.
+</details>

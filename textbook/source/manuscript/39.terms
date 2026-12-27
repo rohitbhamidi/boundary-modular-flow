@@ -1,0 +1,8 @@
+39-pinch|pinching||39.1|Measurement by mutually orthogonal projections with the outcome forgotten. The density retains the diagonal blocks of the measurement.||
+39-petz|Petz divergence|D_\alpha^{\rm Petz}|39.1|The logarithm of the Petz moment divided by the increment of order above one. For matrices the moment traces the product of two powers.||
+39-sand|sandwiched divergence|\widetilde D_\alpha|39.1|A quantum Rényi divergence formed by placing equal powers of the reference on the two sides of the density before taking the power of order alpha.||
+39-twirl|twirled vacuum|\phi|39.1|The state obtained by applying the conditional expectation onto the pair of fixed points before taking a vacuum average.||
+39-likelihood|modular likelihood|L|39.2|The spectral value of the negative logarithm of the relative modular operator of the twirl against the vacuum in the vacuum vector.||
+39-test|testing law|\nu|39.4|Classical law whose upper log likelihood tail equals the vacuum acceptance of the positive support at each penalty.||
+39-affinity|Petz affinity|A|39.7|The inner product of the cone representatives of two states.||
+39-root|root fidelity|F_{\rm r}|39.7|In matrices the trace norm of the product of the two positive density square roots.||

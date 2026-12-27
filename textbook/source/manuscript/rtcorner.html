@@ -1,0 +1,21 @@
+<figure id="rtcorner">
+  <figcaption><b>Figure 15.3 &nbsp; Rounding at equal intervals</b>
+   The dashed RT curve uses @rtsharp. The solid curve uses @gausspositive with @calibrated and @variance. Divide both by the central charge. Each step to the right doubles the charge. Set the cross ratio to ½ and increase the charge by two steps. Compare the solid height per unit of central charge at 64 and 256. The dashed height stays zero.</figcaption>
+  <div class="rc-setting">
+    <label for="fg-x">Cross ratio <output for="fg-x" id="fg-xout">0.500</output></label>
+    <input id="fg-x" type="range" min="0.04" max="0.96" step="0.001" value="0.5">
+    <button id="fg-mid" type="button">Set to ½</button>
+    <label for="fg-c">Central charge <output for="fg-c" id="fg-cout">64</output></label>
+    <input id="fg-c" type="range" min="4" max="16" step="1" value="6">
+    <button id="fg-zoom" type="button" aria-pressed="false">Zoom at ½</button>
+  </div>
+  <div class="rc-legend"><span>Sharp RT corner</span><span>Normal prediction</span></div>
+  <svg id="fg-graph" role="img" aria-label="The normal prediction rounds the sharp RT corner as shown by the readouts below."></svg>
+  <div class="rc-values" aria-live="polite" aria-atomic="true">
+    <div>RT at <span id="fg-here">0.500</span><output id="fg-sharp" for="fg-x fg-c">0.00000</output></div>
+    <div>Normal here<output id="fg-smooth" for="fg-x fg-c">0.06780</output></div>
+    <div>Normal at ½<output id="fg-half" for="fg-c">0.06780</output></div>
+  </div>
+  <noscript><p>At one half the solid curve gives 0.067798 nats per unit of central charge at 64 and 0.033899 at 256. The dashed curve gives zero at both settings.</p></noscript>
+  <p>Tap the plot or move the cross ratio to compare the curves away from the midpoint. The graph compares the geometric value and a normal prediction for the positive part. It omits the entropy residual. The central charges illustrate the formulas. Existence of a theory at each setting is not assumed.</p>
+</figure>

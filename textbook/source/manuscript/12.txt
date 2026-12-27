@@ -1,0 +1,1058 @@
+# Calibrating the modular generator
+Mark four equally spaced points on a ring. One laboratory monitors the first and third arcs, another the intervening arcs. The vacuum stays unchanged when a quarter turn exchanges the laboratories, so the mutual information between the two detectors of one laboratory equals that between the two detectors of the other. Sliding a single mark destroys this symmetry. We want the difference of the two mutual informations at the new positions.
+Chapter 10D expresses the difference as a vacuum average of the generator of a motion of the observables. Knowing that motion alone leaves the average undetermined. Multiplying every implementing unitary by a scalar phase leaves conjugation of each observable unchanged. A phase advancing at a constant rate adds that rate to the generator and therefore changes its vacuum average.
+Section 12.1 constructs the alternating motion on the four arcs and identifies its generator up to this constant. Section 12.2 bounds the relative entropy produced when the endpoints move a little. That bound is of second order in the displacement, so in §12.3 a first derivative of the mean can be found without computing the relative entropy of the displaced state exactly. The quarter turn supplies the initial value. A calculation on a finite ring of fermions checks the resulting difference by using the occupied waves alone.
+## 12.1 | Alternating flows
+A mark just inside the right end of the first arc moves toward that end as its logit in @logit increases. A mark just across the endpoint in the second arc approaches it as its logit decreases. Both speeds vanish at the common endpoint. Their rates of approach determine how smoothly the two velocity profiles join, and hence how fast the coefficients of the high stress modes decrease. [^1]
+### Four stopped motions
+Choose lifted angles $\theta_1<\theta_2<\theta_3<\theta_4<\theta_5=\theta_1+2\pi$. These are coordinates on the line, with angles differing by $2\pi$ representing the same point of the ring. The four cyclic arcs $I_i=(\theta_i,\theta_{i+1})$ in order are $A,B,C,D_{\rm arc}$. Use cyclic indices, shifting the representative by $2\pi$ when necessary. The alternating signs $\epsilon_i$ select which logit increases. Let $F_{I_i}$ be the positive logit velocity of @intervalvel extended by its trigonometric formula to the whole circle.
+=altvelocity [DEFINED] h_i=(\theta_{i+1}-\theta_i)/2 :: arc half-length
+> [DEFINED] p_i=\theta_i+h_i :: arc midpoint
+> [DEFINED] \epsilon_i=(-1)^{i-1} :: choose plus on A and C
+> F_{I_i}(\theta)=\frac{\cos(\theta-p_i)-\cos h_i}{\sin h_i} :: @intervalvel
+> [DEFINED] f(\theta)=\epsilon_i F_{I_i}(\theta)\quad(\theta\in I_i) :: alternating velocity
+> [DEFINED] f(\theta_i)=0 :: stop at each endpoint
+!Result|Slopes and jumps|At any four ordered distinct marks the alternating velocity has a continuous first derivative. The second derivative jumps by $-\epsilon_i(\cot h_i+\cot h_{i-1})$ at the ith mark. These four numbers determine the first variation of the mean in §12.3.
+At equal spacing $h_i=\pi/4$ and $\cot h_i=1$, so the four jumps from the first mark are $-2,2,-2,2$. Reflection sends the second ray coordinate to minus the first, so the reflected profile keeps the same signs on the corresponding arcs but exchanges the two one-sided limits. Reading right minus left therefore reverses each jump.
+%arcstops
+At the left endpoint of $I_i$ the cosine is $\cos(-h_i)=\cos h_i$. At its right endpoint it is $\cos h_i$ again. Both one-sided limits at a mark are zero. A plus or minus after the argument below denotes the right or left limit.
+=altends f'(\theta)=-\epsilon_i\frac{\sin(\theta-p_i)}{\sin h_i} :: differentiate inside the arc
+> f'(\theta_i+)=\epsilon_i :: sine is odd
+> f'(\theta_i-)=-\epsilon_{i-1} :: right end of the preceding arc
+> =\epsilon_i :: alternating signs
+The matching slopes give a continuous first derivative. Differentiate the smooth formulas separately once more.
+=altjumps f''(\theta)=-\epsilon_i\frac{\cos(\theta-p_i)}{\sin h_i} :: derivative on the open arc
+> f''(\theta_i+)=-\epsilon_i\cot h_i :: left endpoint of this arc
+> f''(\theta_i-)=-\epsilon_{i-1}\cot h_{i-1} :: right endpoint of the previous arc
+> [DEFINED] J_i=f''(\theta_i+)-f''(\theta_i-) :: jump data
+> =-\epsilon_i\cot h_i+\epsilon_{i-1}\cot h_{i-1} :: substitute limits
+> =-\epsilon_i(\cot h_i+\cot h_{i-1}) :: alternate
+Each jump is the sum of the two neighboring cotangents times the negative of the new sign. A long arc can have a negative cotangent of its half-length, so the sign of the sum requires a check. The two remaining arcs have positive lengths, keeping the sum of these two half-lengths strictly below pi.
+=altcot \cot h_i+\cot h_{i-1}=\frac{\cos h_i\sin h_{i-1}+\sin h_i\cos h_{i-1}}{\sin h_i\sin h_{i-1}} :: common denominator
+> =\frac{\sin(h_i+h_{i-1})}{\sin h_i\sin h_{i-1}} :: sine addition
+> >0 :: each angle and their sum lie in $(0,\pi)$
+Thus the jumps alternate in sign even if one half-length exceeds $\pi/2$. At $\alpha=\pi/6$ in @symarcs the adjacent half-lengths are $\pi/6$ and $\pi/3$. The cotangents sum to $\sqrt3+1/\sqrt3=4/\sqrt3$. The first two jumps are $-4/\sqrt3$ and $4/\sqrt3$.
+### Recording the jumps with a test
+An integrable function $u$ defines a linear functional on smooth periodic test functions by pairing it with $\varphi$ through $\int_0^{2\pi}u\varphi\,d\theta$. We use no complex conjugate in this pairing. The point mass $\delta_a$ sends $\varphi$ to $\varphi(a)$. A distributional derivative moves the derivative onto the test with a minus sign.
+=alttest [DEFINED] (\partial U)(\varphi)=-U(\varphi') :: derivative of a functional U
+> [DEFINED] u=\mathbf1_{(0,\pi)} :: step on a period
+> (\partial u)(\varphi)=-\int_0^\pi\varphi'(\theta)\,d\theta :: restrict to the step
+> =\varphi(0)-\varphi(\pi) :: fundamental theorem
+> (\partial u)(\cos)=1-(-1) :: cosine test
+> =2 :: one positive and one negative jump
+The derivative has a unit point mass at the rise and its negative at the fall, giving two on the cosine test. For each piece extending smoothly to its endpoints, integration by parts separates the ordinary derivative inside the arc from its two endpoint contributions.
+=altpiece -\int_a^b u\varphi'=-[u\varphi]_a^b+\int_a^b u'\varphi :: product derivative
+> =u(a+)\varphi(a)-u(b-)\varphi(b)+\int_a^b u'\varphi :: one-sided values
+Terms meeting at a common endpoint combine to give its jump times the test there. For $f$ and $f'$ the terms vanish. For $f''$ they give @altjumps.
+!Result|Fourier coefficients from four jumps|For @altvelocity and integer $n$ outside $0,\pm1$, divide the sum of $J_i e^{\mathrm i n\theta_i}$ by $2\pi\mathrm i(n^3-n)$ to obtain the nth coefficient in @smearstress. At the three exceptional modes the sum vanishes. The Fourier decay of order $|n|^{-3}$ controls the stress series.
+Take equal arcs starting at zero and $n=2$. The four phase factors are $1,-1,1,-1$. Each product with its jump is $-2$, and the sum is $-8$. Division by $12\pi\mathrm i$ gives $2\mathrm i/(3\pi)$. At $n=0$ the sum is $-2+2-2+2=0$. Thus the four weighted jumps sum to minus eight for the second harmonic and to zero for the constant test. For arbitrary arc lengths, adding the first and third derivatives removes the smooth part of the velocity on each arc.
+=altmodes f'''(\theta)=\epsilon_i\frac{\sin(\theta-p_i)}{\sin h_i} :: differentiate inside each arc
+> =-f'(\theta) :: @altends
+> \partial^3 f=-f'+\sum_i J_i\delta_{\theta_i} :: @altpiece on the second derivative
+> (\partial^3+\partial)f=\sum_i J_i\delta_{\theta_i} :: no jump of f
+Only four point masses remain, one per mark, weighted by the corresponding jumps of the second derivative. For $e_n(\theta)=e^{\mathrm i n\theta}$ the nth Fourier coefficient is $b_n(f)=(2\pi)^{-1}\int f e_n$. Integrals over a whole period below have limits $0,2\pi$.
+=altmodeaction \sum_i J_i e_n(\theta_i)=((\partial^3+\partial)f)(e_n) :: test @altmodes
+> =-\int f(e_n'''+e_n') :: move derivatives by @alttest
+> =-[(\mathrm i n)^3+\mathrm i n]\int f e_n :: derivatives of exponential
+> =2\pi\mathrm i(n^3-n)b_n(f) :: @smearstress
+The sum of the phase-weighted jumps is proportional to the Fourier coefficient with multiplier two pi times the imaginary unit times the difference between the cubed index and the index itself. At zero and at both unit indices the sum must vanish, so this relation does not determine those coefficients. All other coefficients can be bounded by dividing the total jump magnitude $J_*=\sum_i|J_i|$ by the magnitude of this multiplier.
+=altdecay |n^3-n|=|n|^3(1-n^{-2}) :: factor
+> \ge\tfrac34|n|^3 :: $n^{-2}\le1/4$
+> |b_n(f)|\le\frac{J_*}{2\pi|n^3-n|} :: @altmodeaction and triangle inequality
+> \le\frac{2J_*}{3\pi|n|^3} :: insert denominator bound
+The coefficients decrease at least as fast as the inverse cube of the magnitude of the index. This summable bound gives absolute and uniform convergence of the Fourier series. The averages in @threeaverages have the same limit as the partial sums. By @altends the joins have matching slopes, so $f$ has a bounded continuous derivative on the circle. With period $2\pi$, @threeconv and @threeuniform give uniform convergence of those averages to $f$. Thus the series represents $f$.
+### Smoothing only near the stops
+A collar of radius $r$ is the interval $|s|<r$ about a mark, with $s=\theta-\theta_i$. Take $0<r<1$ small enough that the collars are disjoint. We want a smooth approximation that leaves every fixed interior measurement unchanged for sufficiently small $r$.
+!Result|Smoothing near the stops|The profile @altvelocity admits smooth periodic approximations $f_r$ agreeing with it outside the collars. Their values, first derivatives and weighted Fourier coefficients converge in the norms below. This permits passing from smooth motions to the motion of the four arcs.
+For four equal arcs and $r=1/10$, the four collars occupy $8/10$ radian altogether. The center of each arc is $\pi/4$ from the nearest mark and is unchanged. At the first mark take the separate continuations from the left and right. The difference of their second derivatives there is $-2$. Replacing this join without controlling the derivative of the transition could leave large high-frequency coefficients.
+Continue both trigonometric formulas through the mark as $g_-,g_+$ and write $d=g_+-g_-$. Their values and slopes agree at zero. Bound $|d''|+|d'''|$ by a common constant $C$ on all the collars using the fixed smooth pieces.
+=joinbounds d'(s)=\int_0^s d''(u)\,du :: $d'(0)=0$
+> |d'(s)|\le C|s| :: length times maximum
+> d(s)=\int_0^s d'(u)\,du :: $d(0)=0$
+> |d(s)|\le C\int_0^{|s|}u\,du :: previous bound, either orientation
+> =Cs^2/2 :: integrate
+The difference in slopes is thus at most linear in the distance from the join, and the value difference is at most quadratic. This smallness compensates for the rapid change of an interpolating function. Choose a smooth function $\chi$ rising from zero at $-1$ to one at $1$ and constant outside. For example integrate $\exp[-1/(1-u^2)]$ on $|u|<1$, extended by zero elsewhere, from $-\infty$ to the argument and divide by the total integral. All derivatives at the ends vanish for the integrand since the exponential dominates each inverse power. Write $\chi,\chi',\chi'',\chi'''$ below for values at $s/r$, with derivatives taken in the argument of $\chi$.
+=smooththird [DEFINED] f_r=g_-+\chi d :: inside the collar, keep f elsewhere
+> f_r'=g_-'+\chi d'+r^{-1}\chi'd :: product and chain rules
+> f_r''=g_-''+\chi d''+2r^{-1}\chi'd'+r^{-2}\chi''d :: differentiate
+> f_r'''=g_-'''+\chi d'''+3r^{-1}\chi'd''+3r^{-2}\chi''d'+r^{-3}\chi'''d :: differentiate
+Each derivative of the transition introduces another inverse power of the collar radius. The term with three such factors still contains the full difference of the two continuations. On the left subtract $g_-$ and on the right subtract $g_-+d$. The multipliers of $d$ and $d'$ after subtraction are $\chi$ or $\chi-1$, of absolute value at most one. Put $M_j=\sup|\chi^{(j)}|$. With @joinbounds,
+=altcollar |f_r-f|\le Cr^2/2 :: value difference
+> |f_r'-f'|\le Cr+r^{-1}M_1 Cr^2/2 :: slope difference
+> =Cr(1+M_1/2) :: collect
+> |f_r'''|\le |g_-'''|+C+3M_1 C/r+3M_2Cr/r^2+M_3 Cr^2/(2r^3) :: @smooththird
+> \le C'/r :: fixed pieces, $r<1$, constant independent of r
+The error in value is at most quadratic in the radius and that in slope at most linear. The third derivative can grow as the inverse radius, so its integral over a collar of length twice the radius stays bounded. The total variation of a function is the supremum over partitions of the sum of absolute increments around the circle. The fundamental theorem bounds it for a smooth function by the integral of the absolute derivative. Let $B$ bound the absolute third derivative on each original piece.
+=altvariation \int |f_r'''|\le2\pi B+4(2r)C'/r :: outside and four collars
+> =2\pi B+8C' :: cancel r
+> (2\pi)b_n(f_r)=\frac{-1}{\mathrm i n}\int f_r'e_n :: periodic integration by parts for $n\ne0$
+> =\frac{1}{(\mathrm i n)^2}\int f_r''e_n :: repeat
+> =\frac{-1}{(\mathrm i n)^3}\int f_r'''e_n :: repeat
+> |b_n(f_r)|\le\frac{2\pi B+8C'}{2\pi|n|^3} :: integral bound
+Three integrations by parts leave an inverse cube estimate uniform in the radius. The zero coefficient and every fixed coefficient converge since $|b_n(f_r-f)|\le\sup|f_r-f|$. The weight in the next norm matches the growth of the stress modes.
+=weightflow [DEFINED] \|g\|_{3/2}=\sum_{n\in\mathbb Z}(1+|n|^{3/2})|b_n(g)| :: weighted Fourier norm
+> |b_n(f_r-f)|\le C''|n|^{-3}\quad(|n|\ge2) :: @altdecay and @altvariation
+> (1+|n|^{3/2})|b_n(f_r-f)|\le2C''|n|^{-3/2} :: enlarge the weight
+> \lim_{r\downarrow0}\|f_r-f\|_{3/2}=0 :: dominated convergence on the integers
+Smoothing therefore gives convergence even after weighting the coefficients by the growth allowed for the stress modes. The two tails have finite sums by comparison with $\int_1^\infty x^{-3/2}\,dx=2$. Exercise 2 gives a finite cutoff bound. The proof applies to a continuously differentiable profile with finitely many smooth pieces extending through the endpoints. In @altmodes the ordinary third derivative on the pieces then remains as an integrable term in addition to the jumps. Its Fourier integral is bounded by the integral of its absolute value, preserving the decay after division by $|n|^3$.
+### A common domain for the generators
+For a constant profile the generator on one ray is the rotation energy $L_0$ in the convention of A609. Restricting it to finite sums of energy eigenvectors still determines that self-adjoint operator because truncating the energy list approximates the input and its energy image together. For the alternating profile, arbitrarily high modes can occur even on a single energy eigenvector. The series estimate in Chapter 6 gives an output on finite sums but leaves open whether more than one self-adjoint operator can have these same outputs. Distinct extensions could prescribe different unitary motions.
+Use A601–A605 and write $L=L_0+\bar L_0$ for the total rotation energy. Use the inner product of A907 and take the dense domain $\mathcal D$ of A602 as the initial operator domain in A920. It consists of finite sums of vectors of definite total energy. For a real profile $g$ with finite weighted norm @weightflow, use $\mathsf T(g)=\sum_n b_n(g)L_{-n}$ on $\mathcal D$ as in @chsixsmear, initially taking symmetric partial sums.
+!Result|One self-adjoint generator on the finite-energy space|Under A601–A605 each stress just defined is essentially self-adjoint on $\mathcal D$, as is a real linear combination of the two chiral stresses there with possibly different real profiles of finite norm @weightflow. On one ray @weightedstress bounds the response by the product of the weighted profile norm, the length after applying $\mathbf1+L$, and $\sqrt{2+c/12}$. The common core allows comparison of smooth and nonsmooth motions. [^2]
+For integer $n>0$ put $C_n=c(n^3-n)/12$ and $K=\sqrt{2+c/12}$. At charge twelve, for example, the third mode on a unit vacuum vector has squared length $C_3=27-3=24$ on raising by @vacmode. The level estimate below gives the larger bound $K^2\cdot3\cdot3^2=81$. Its advantage is the dependence on energy when the input moves up the spectrum.
+On a vector $u_d$ of total energy $d$ the first energy is at most $d$ by A603. Resolve $u_d$ into simultaneous eigenvectors, grouping equal pairs of energies. Each raising mode shifts the first energy by the same amount and leaves the second unchanged. Different pairs therefore remain orthogonal. The first bound in @raiselevel follows by summing their squared bounds in @levelext with the first energy increased to $d$. In that bound a factor of $d+n$ will later cancel against a denominator from the resolvent.
+=twelvecentral 2nd+C_n=2nd+c(n^3-n)/12 :: central coefficient
+> \le 2nd+cn^3/12 :: drop the nonpositive term
+> \le 2n^2 d+cn^3/12 :: $n\ge1$
+> \le(2+c/12)n^2(d+n) :: add the nonnegative cross terms
+> =K^2n^2(d+n) :: definition of K
+This separates the central coefficient and the part linear in the input energy into a common upper bound. The remaining factor in the raising estimate contains just one more power of the output energy.
+=raiselevel \|L_{-n}u_d\|^2\le(1+d/n)(2nd+C_n)\|u_d\|^2 :: @levelext on the joint components
+> \le(1+d/n)K^2n^2(d+n)\|u_d\|^2 :: @twelvecentral
+> =K^2 n(d+n)^2\|u_d\|^2 :: collect
+> \|L_{-n}u_d\|\le K\sqrt n(d+n)\|u_d\| :: positive square roots
+> \le K n^{3/2}(1+d)\|u_d\| :: $d+n\le n(1+d)$
+The first length bound is linear in the output energy. The last one separates the mode index from the input energy. For lowering, @levelext has $d/n$ in place of $1+d/n$, so this last bound holds for either sign. Distinct total energies give distinct output energies for any fixed mode on the nonzero outputs. Thus for a finite sum $u=\sum_d u_d$ the squares add before the sum over modes.
+=twelvelevels \|L_{\pm n}u\|^2=\sum_d\|L_{\pm n}u_d\|^2 :: orthogonality at fixed mode
+> \le K^2 n^3\sum_d(1+d)^2\|u_d\|^2 :: @raiselevel and the lowering estimate
+> =K^2 n^3\|(\mathbf1+L)u\|^2 :: spectral expansion
+> \|L_{\pm n}u\|\le K n^{3/2}\|(\mathbf1+L)u\| :: square root
+The zero mode has length at most $\|(\mathbf1+L)u\|$, since on each joint eigenvector its eigenvalue is between zero and the total energy. Contributions from different modes acting on different input levels may reach the same level. The triangle inequality, which makes no assumption of orthogonality, is needed at this stage.
+=weightedstress \sum_n\|b_n(g)L_{-n}u\|\le K\sum_n|b_n(g)|(1+|n|^{3/2})\|(\mathbf1+L)u\| :: @twelvelevels and $K\ge1$
+> =K\|g\|_{3/2}\|(\mathbf1+L)u\| :: @weightflow
+> \|\mathsf T(g)u\|\le K\|g\|_{3/2}\|(\mathbf1+L)u\| :: triangle inequality for the absolutely convergent sum
+Absolute summability of the lengths gives convergence in Hilbert space by completeness A908. For a single ray the estimate also holds with $L_0$ in place of $L$. Indeed, fix the second energy first. At each first energy the joint block lies in a single finite-dimensional total-energy level by A602. The recurrence of @chsixrecur never changes the second energy by A604 and decreases the first by $n$ at every lowering step. It terminates by positivity of the first energy in A603, so the two bounds of @levelext hold with the first energy in place of the total. Summing the squares over joint pairs now gives the claimed estimate without any finite multiplicity assumption for $L_0$ alone. Applying the same argument with the two energies exchanged bounds the barred modes by $\bar L_0$ or by $L$. The constants agree by A605.
+Write $T$ for a stress on one ray or a real linear combination of the two. For real profiles the conjugate coefficients with opposite indices pair the adjoint modes of A604. Each symmetric partial sum therefore has the symmetry of A921 by @chsixsmear, and convergence on each of two test vectors gives symmetry on $\mathcal D$. Thus $T$ has a graph closure $\overline T\subseteq T^*$ by Chapter 9B. The domain of this closure contains the domain of $L$. Indeed for an input $u$ in that domain let $u^{(N)}$ keep the total energies at most $N$, a finite list by A602. Write $C$ for the sum of the constants in @weightedstress times the absolute values of the respective scalar coefficients.
+=twelvetrunc \|(\mathbf1+L)(u-u^{(N)})\|^2=\sum_{d>N}(1+d)^2\|u_d\|^2 :: omitted levels
+> \longrightarrow0 :: summability by the domain of L and $(1+d)^2\le2(1+d^2)$
+> \|Tu^{(N)}-Tu^{(M)}\|\le C\|(\mathbf1+L)(u^{(N)}-u^{(M)})\| :: @weightedstress on finite differences
+> \longrightarrow0 :: both truncated weighted vectors converge
+The truncated inputs and their images converge, giving the desired pair in the graph closure. For a single ray the same total-energy truncations discard a tail of the summable squared components weighted by one plus that ray’s energy squared on its own energy domain. The one-ray estimate thus gives the corresponding inclusion for that domain too.
+The remaining question is whether every vector in the domain of the adjoint also lies in the closure domain. For $a>0$ the bounded operator $R_a=(\mathbf1+aL)^{-1}$ preserves $\mathcal D$ and takes every vector into the domain of $L$, since its energy multiplier $d/(1+ad)$ after applying $L$ is at most $1/a$. As $a$ decreases to zero, $R_a$ tends strongly to the identity by @ninedom applied to the squared multiplier differences, bounded by one. Applying the stress after this regularization requires controlling the difference between the two orders.
+Take the commutator $[X,Y]=XY-YX$. On a raising block from $d$ to $d+n$ one order uses the initial energy in the denominator and the other uses the final energy. For example at $d=0$, $n=3$, $a=1$, the two multipliers are one and one quarter. The difference of three quarters multiplies the raised vector.
+=cutcomm [L_{-n},R_a]u_d=\left(\frac1{1+ad}-\frac1{1+a(d+n)}\right)L_{-n}u_d :: A602 and the energy shift
+> =\frac{an}{(1+ad)(1+a(d+n))}L_{-n}u_d :: common denominator
+> \|[L_{-n},R_a]u_d\|\le\frac{anK\sqrt n(d+n)}{(1+ad)(1+a(d+n))}\|u_d\| :: @raiselevel
+> \le\frac{K n^{3/2}}{1+ad}\|u_d\| :: $a(d+n)\le1+a(d+n)$
+> \le K n^{3/2}\|u_d\| :: $ad\ge0$
+The output energy cancels, leaving a bound independent of both the input energy and the regularization. Lowering from $d+n$ to $d$ reverses the order of the two multipliers. Inputs with no allowed lower level give zero. The bound for this reversed block follows by moving the raising block to the other slot. For $x$ at energy $d$ and $y$ at energy $d+n$,
+=twelvelower [L_n,R_a]y=\left(\frac1{1+a(d+n)}-\frac1{1+ad}\right)L_n y :: lowering shift
+> =-\frac{an}{(1+ad)(1+a(d+n))}L_n y :: subtract
+> \langle x,[L_n,R_a]y\rangle=-\frac{an}{(1+ad)(1+a(d+n))}\langle L_{-n}x,y\rangle :: A604
+> =-\langle [L_{-n},R_a]x,y\rangle :: @cutcomm, real multiplier
+> |\langle x,[L_n,R_a]y\rangle|\le K n^{3/2}\|x\|\|y\| :: @hilbertcs and @cutcomm
+> \|[L_n,R_a]y\|\le K n^{3/2}\|y\| :: take a unit x along any nonzero output. Zero output satisfies the bound directly
+Thus the same estimate holds in both directions. For each mode add squares over input energies as in @twelvelevels. This gives a bound on the dense domain independent of $a$ and hence a bounded extension to the whole Hilbert space. On a finite sum the scalar differences tend to zero for a fixed mode, so the extension tends strongly to zero. In detail, replace any vector by a finite sum within distance $\eta$. The change of the commutator output is at most $K n^{3/2}\eta$ for all $a$, and after taking the limit superior $\eta$ may be arbitrarily small.
+The zero modes commute with $R_a$. For the remaining modes the operator norm of the commutator tail on one ray beyond $|n|=N$ is at most $K\sum_{|n|>N}|n|^{3/2}|b_n(g)|$, tending to zero uniformly in $a$ by @weightflow. The barred modes have the same bound for their own profile because they shift the second energy by the same signed amount. First choose the tails and then pass to the limit in the finite sums. Consequently $C_a=[T,R_a]$ on $\mathcal D$ extends to a bounded operator tending strongly to zero. These sums do give that commutator since $R_a$ preserves $\mathcal D$ and is bounded on every output. For $u,w\in\mathcal D$, both orders can be transferred across the pairing.
+=twelveadjcomm \langle C_a u,w\rangle=\langle TR_a u,w\rangle-\langle R_a Tu,w\rangle :: definition
+> =\langle R_a u,Tw\rangle-\langle Tu,R_a w\rangle :: symmetry of T and self-adjointness of the resolvent
+> =\langle u,R_a Tw\rangle-\langle u,TR_a w\rangle :: transfer the other factors
+> =-\langle u,C_a w\rangle :: commutator sign
+By density and boundedness the adjoint of $C_a$ is its negative. Now take $v$ in the domain of $T^*$. The regularized vector $R_a v$ belongs to the domain of $\overline T$, and for each $u\in\mathcal D$ the vector $R_a u$ belongs to $\mathcal D$. These are the two domain conditions needed to move the stress across the pairing in opposite directions.
+=corepass \langle u,\overline T R_a v\rangle=\langle Tu,R_a v\rangle :: symmetry of the closure
+> =\langle R_a Tu,v\rangle :: self-adjointness of the resolvent
+> =\langle TR_a u-C_a u,v\rangle :: commutator definition
+> =\langle TR_a u,v\rangle-\langle C_a u,v\rangle :: distribute
+> =\langle R_a u,T^*v\rangle-\langle C_a u,v\rangle :: adjoint domain of v
+> =\langle u,R_a T^*v\rangle-\langle u,C_a^*v\rangle :: transfer bounded operators
+> =\langle u,R_a T^*v+C_a v\rangle :: negative adjoint
+The second entries agree because the first entry ranges over a dense set. The input $R_a v$ tends to $v$ and its image under $\overline T$ tends to $T^*v$, since $R_a$ tends strongly to the identity and $C_a$ to zero. Closedness puts this limiting pair in the graph of $\overline T$. Thus $T^*\subseteq\overline T$, and symmetry gave the other inclusion. The closure is consequently self-adjoint as in A922. This is essential self-adjointness of the original operator. Every self-adjoint extension must contain the closure and lie in the adjoint, so there is only one. The finite-energy domain is a core for each such closure by its construction.
+### The two light rays
+Multiplying the generator by two pi uses the modular time units of @intervalmotion10d. To compare the two clocks below we shall remove the average frequency of each in the vacuum. Write $\langle H\rangle=\langle\Omega,H\Omega\rangle$ and use the same stress symbols for the closed operators.
+!Result|Convergence of the flows|Under A601–A605 with the real alternating profile @altvelocity and approximations @weightflow, the centered sum @tworaygen has zero vacuum mean. At each nonreal spectral parameter its resolvents for the approximating profiles converge strongly to those for the limiting profile. At each real time the unitary motions converge strongly, including adjoints. This passes the action on local observables from smooth to joined motions.
+For a constant profile the first clock has generator $2\pi L_0$ and has mean zero by A603. Adding an arbitrary real multiple of the identity would change its mean by just that multiple. For any real profile here, a positive mode kills the vacuum by the energy lower bound and a negative mode takes it to a strictly higher energy orthogonal to the vacuum. The zero mode annihilates it by A603. On one ray these facts give
+=oneraygen [DEFINED] \mathsf G_f=2\pi\mathsf T(f) :: modular units
+> \langle\mathsf G_f\rangle=2\pi\sum_n b_n(f)\langle L_{-n}\rangle :: @weightedstress, absolute convergence
+> =0 :: every mode has zero vacuum mean
+> [DEFINED] \mathcal K_f=\mathsf G_f-\langle\mathsf G_f\rangle\mathbf1 :: subtract the vacuum mean
+> =\mathsf G_f :: chosen normalization
+Centering therefore makes no change in this convention and would remove a scalar phase shift in any other lift. On the second ray the reflected interval $I_{i,\rm ref}=(-\theta_{i+1},-\theta_i)$ has midpoint $-p_i$ and half-length $h_i$. The logit velocity contains $\cos(\theta+p_i)=\cos(-\theta-p_i)$. It has the same sign $\epsilon_i$ in the reflected angular coordinate. Thus reflection acts on the argument of the profile without negating its value. For instance the second coefficient of the equal-arc example changes from positive to negative imaginary because reflection interchanges the two opposite coefficients.
+=tworaygen [DEFINED] f_{\rm ref}(\theta)=f(-\theta) :: reflection in the second coordinate
+> b_n(f_{\rm ref})=\frac1{2\pi}\int_0^{2\pi}f(-\theta)e^{\mathrm i n\theta}\,d\theta :: @smearstress
+> =\frac1{2\pi}\int_{-2\pi}^0 f(u)e^{-\mathrm i n u}\,du :: substitute $u=-\theta$
+> =b_{-n}(f) :: periodicity
+> [DEFINED] G_f=\operatorname{cl}\left((\mathcal K_f+\overline{\mathcal K}_{f_{\rm ref}})|_{\mathcal D}\right) :: bar for second ray and cl for graph closure
+> \langle G_f\rangle=\langle\mathcal K_f\rangle+\langle\overline{\mathcal K}_{f_{\rm ref}}\rangle :: vacuum in the common core
+> =0 :: both summands centered
+The joint generator is self-adjoint by the argument following @corepass and has zero mean in the vacuum. Reflection preserves the weighted norm since its weight is unchanged by reversing the mode index. Thus the errors on the two rays have the same bound on each fixed $u\in\mathcal D$.
+=twelvecorelimit \|(G_{f_r}-G_f)u\|\le 2\pi K(\|f_r-f\|_{3/2}+\|(f_r-f)_{\rm ref}\|_{3/2})\|(\mathbf1+L)u\| :: @weightedstress on both rays
+> =4\pi K\|f_r-f\|_{3/2}\|(\mathbf1+L)u\| :: reflection
+> \longrightarrow0 :: @weightflow
+Convergence on the shared core gives A925 for every sequence of positive radii tending to zero. By @reslimit and @nbextendinput the resolvents then converge on every input and by @nbtailend so do the exponentials at fixed real time, since the exponential of the imaginary unit times the real frequency and real time has modulus one. The spectral functions here follow A924, with positive phase sign A926. These statements for every such sequence imply the limit as the radius tends to zero. Otherwise a sequence with errors bounded below on one vector would contradict the sequential result.
+=flowlimit (G_{f_r}-z)^{-1}u\longrightarrow(G_f-z)^{-1}u :: @nbextendinput for nonreal z, arbitrary input u
+> e^{\mathrm i tG_{f_r}}u\longrightarrow e^{\mathrm i tG_f}u :: bounded continuous response for real t
+> (e^{\mathrm i tG_{f_r}})^*u\longrightarrow(e^{\mathrm i tG_f})^*u :: replace t by its negative
+The unitaries and their adjoints thus converge strongly at each fixed time, and conjugating a fixed bounded operation gives strong convergence by @nbproduct because all these unitaries have norm one.
+### Observations inside a moving diamond
+Consider a change of one ray coordinate inside the open arc $(-1,1)$ in radians. Take $b(x)=\exp[-1/(1-4x^2)]$ on $|x|<1/2$, zero elsewhere on the period, and extend periodically. As for the integrand used just before @smooththird, all derivatives vanish at the joins. Write $M=\sup|b'|$ and move a point by $\delta b(x)$, with $|\delta|<1/(1+M)$. This gives an actual smooth motion supported strictly inside the arc.
+=twelvelocal [DEFINED] g(x)=x+\delta b(x) :: lift on the line
+> g(x+2\pi)=g(x)+2\pi :: periodic displacement
+> g'(x)=1+\delta b'(x) :: differentiate
+> \ge1-|\delta|M :: derivative bound
+> >0 :: choice of displacement
+The map has a smooth inverse because it is strictly increasing with nonvanishing derivative and its translation by one period covers another period. On an exterior diamond it fixes every point. Agreement of the geometric positions alone has no consequence for observables until the representation of motions is specified. We use the local identity requirement of Kawahigashi and Longo in the line chart and state the full lifted assumption separately. [^3]
+!INPUT|A1201|
+The action is projective. This means that when two implementing unitaries are multiplied the representative of the composite can differ by a scalar of modulus one. Such a scalar disappears under conjugation. Denote conjugation by $\operatorname{Ad}V(a)=VaV^*$. If two lifted motions $g,h$ agree on a diamond $O$, their relative motion $h^{-1}g$ fixes it point by point. For $a\in\mathcal A(O)$ the comparison takes place before either laboratory is moved.
+=twelvelocalagree V(h)^*V(g)aV(g)^*V(h)=a :: A1201 on the relative motion
+> V(g)aV(g)^*V(h)=V(h)a :: multiply on the left by the second implementer
+> V(g)aV(g)^*=V(h)aV(h)^* :: multiply on the right by its adjoint
+Thus the actions on each individual operation agree. For @twelvelocal with the other ray unchanged, take the comparison motion to be the identity on the opposite diamond. The implementer commutes with every operation there. The complementary algebra in A1105 is the full commutant by @intervalmotion10d. This puts the implementer in the algebra of the original diamond. This is local implementation. In contrast, a unitary preserving an algebra under conjugation can permute the tests within it.
+### Fixing the phase along a flow
+Let a two-dimensional clock have generator $\operatorname{diag}(0,1)$ and take its first vector as the reference. Multiplying its unitary at dimensionless time $t$ by $e^{2\mathrm i t}$ changes the generator to $\operatorname{diag}(2,3)$. Write $e_{12}$ for the matrix unit sending the second vector to the first. Its change is particularly sensitive to a difference of frequencies.
+=twelvephaseexample [DEFINED] V_d(t)=\operatorname{diag}(e^{\mathrm i dt},e^{\mathrm i(d+1)t}) :: offset d
+> V_d(t)e_{12}V_d(t)^*=e^{\mathrm i dt}e^{-\mathrm i(d+1)t}e_{12} :: multiply row and column
+> =e^{-\mathrm i t}e_{12} :: combine exponents
+> V_d(\pi/2)e_{12}V_d(\pi/2)^*=-\mathrm i e_{12} :: quarter period
+> \langle e_1,V_d(t)e_1\rangle=e^{\mathrm i dt} :: first entry
+Whether the offset is zero or two, the quarter-period reading has coefficient minus the imaginary unit. The reference amplitude at this same time is one or minus one, respectively. An experiment on the conjugated observable cannot distinguish the two generator means. For a field the derivative of the vacuum amplitude at zero will determine the correct choice of phase for comparison with the centered stress.
+!INPUT|A1202|
+!Result|The stress generates the motion, with its phase|Under A601–A605, A609 and A1201–A1202 use smooth real periodic velocities on the two rays. Let $T$ be their combined stress on $\mathcal D$, with any speed factors included in the velocities. Then the unitary $e^{\mathrm i t\overline T}$ implements this motion up to phase. For trigonometric polynomial velocities the representative with positive vacuum entry near zero is related to this unitary by @phaseflow. The statement identifies the conjugated tests even when the vacuum phase at a later time is unknown.
+Start with the polynomial case. By A1202 choose representatives $U(t)$ through the identity differentiable at zero on $\mathcal D$. Write $w_0(t)=\langle\Omega,U(t)\Omega\rangle$. Differentiability makes it continuous at zero, with value one there. It therefore stays nonzero near zero. A scalar making the vacuum entry positive also cancels the unknown scalar in the derivative. Here $\alpha$ is real and $u\in\mathcal D$.
+=twelvevacphase U'(0)u=\mathrm i Tu+\mathrm i\alpha u :: A1202
+> w_0'(0)=\mathrm i\langle\Omega,T\Omega\rangle+\mathrm i\alpha :: vacuum test
+> =\mathrm i\alpha :: @oneraygen on both rays
+> (|w_0|^2)'(0)=2\operatorname{Re}w_0'(0) :: product with conjugate at value one
+> =0 :: purely imaginary derivative
+> |w_0|'(0)=0 :: positive square root at one
+> [DEFINED] V(t)=\frac{|w_0(t)|}{w_0(t)}U(t) :: choose positive vacuum entry
+> V'(0)u=-\mathrm i\alpha u+U'(0)u :: quotient and product rules at value one
+> =\mathrm i Tu :: cancel the scalar
+Although only a derivative at zero has been assumed, the motion law transports it to other nearby times. At fixed $t$ write $w(t,h)=\langle\Omega,V(t)V(h)\Omega\rangle$. At $h=0$ write $a(t)$ for its positive real value and $z(t)$ for its derivative with respect to $h$. For sufficiently small $h$ the composite has the same positive vacuum convention after multiplication by the following phase.
+=twelvephasefactor z(t)=\mathrm i\langle\Omega,V(t)T\Omega\rangle :: @twelvevacphase
+> [DEFINED] q(t,h)=|w(t,h)|/w(t,h) :: make the product entry positive
+> q(t,0)=1 :: positive entry
+> \partial_h |w|(t,0)=\operatorname{Re}z(t) :: differentiate the modulus at a positive real point
+> \partial_h q(t,0)=(\operatorname{Re}z(t)-z(t))/a(t) :: quotient rule
+> =-\mathrm i\operatorname{Im}z(t)/a(t) :: separate real and imaginary parts
+> [DEFINED] \beta(t)=-\operatorname{Im}z(t)/a(t) :: real scalar rate
+Multiplying a representative by a phase changes its vacuum entry by the same phase. The positive vacuum convention cancels that change, so applying it to the locally continuous representatives in A1201 gives continuous $V(t)$ where the vacuum entry stays nonzero. Thus both numerator and denominator in the scalar rate are continuous. Since the denominator stays positive locally, the scalar rate is continuous. Uniqueness of that convention identifies the derivative of the composite with the derivative at the displaced time.
+=phaseflow V(t+h)u=q(t,h)V(t)V(h)u :: same ray action with positive vacuum entry
+> V'(t)u=\mathrm i\beta(t)V(t)u+V(t)V'(0)u :: differentiate in h at zero
+> =\mathrm i\beta(t)V(t)u+\mathrm iV(t)Tu :: @twelvevacphase
+> [DEFINED] p(t)=e^{-\mathrm i\int_0^t\beta(s)\,ds} :: compensate the accumulated scalar
+> p'(t)=-\mathrm i\beta(t)p(t) :: fundamental theorem of calculus and exponential derivative
+> [DEFINED] W(t)=p(t)V(t) :: adjusted representative
+> W'(t)u=p'(t)V(t)u+p(t)V'(t)u :: product rule
+> =\mathrm i W(t)Tu :: cancel opposite scalar rates
+The adjusted representative now has the desired derivative on the common core. Comparing it with the exponential requires differentiating on vectors moved by that exponential, which may leave the core. Write $u_j\in\mathcal D$ for a sequence converging to $u\in\operatorname{Dom}\overline T$ with $Tu_j\to\overline T u$. For the continuous vector integral, formed by norm limits of Riemann sums, the triangle inequality bounds its norm by the integral of the norms.
+=twelvephaseintegral W(t)u_j-u_j=\mathrm i\int_0^tW(s)Tu_j\,ds :: integrate @phaseflow
+> \left\|\int_0^t W(s)(Tu_j-\overline T u)\,ds\right\|\le |t|\,\|Tu_j-\overline T u\| :: unitarity on the interval between zero and t
+> \longrightarrow0 :: graph approximation
+> W(t)u-u=\mathrm i\int_0^tW(s)\overline T u\,ds :: take the norm limit
+> W'(t)u=\mathrm i W(t)\overline T u :: continuous integrand
+The derivative formula now holds on the whole domain of the closed stress. The exponential at negative time preserves this enlarged domain because it multiplies the spectral representation by a function of modulus one. It also commutes there with the closed stress. In differentiating their product, take the difference of the two outputs by changing first the input and then the acting unitary. The uniformly bounded unitaries send a converging difference quotient to its correctly transformed limit by strong continuity.
+=twelvephasesolve [DEFINED] y(t)=e^{-\mathrm i t\overline T}u :: input in the generator domain
+> y'(t)=-\mathrm i\overline T y(t) :: @clocklaw
+> \frac d{dt}(W(t)y(t))=W'(t)y(t)+W(t)y'(t) :: product rule on the domain
+> =\mathrm iW(t)\overline T y(t)-\mathrm iW(t)\overline T y(t) :: @twelvephaseintegral and input derivative
+> =0 :: cancellation
+> W(t)e^{-\mathrm i t\overline T}u=u :: constant with value at zero
+The equality on a dense domain extends to all vectors by boundedness, hence $W(t)=e^{\mathrm i t\overline T}$. This proof used the positive vacuum entry only near zero. Divide any given time into a positive integer number of equal steps short enough to lie in that interval. The product of the short exponentials equals the full exponential by spectral calculus. The product of the corresponding motions represents the full motion up to a scalar by A1201, finishing the polynomial case.
+### Smooth velocities and their trajectories
+For a general smooth velocity, @flowlimit controls operators but does not specify the limiting positions of individual marks. We also have to control how a small interval around a mark changes size. A constant angular velocity of two radians per time unit gives a displacement of half a radian in a quarter unit, preserving the length of every interval. A variable velocity changes the local scale at a rate given by its spatial derivative.
+!Result|Smooth velocities have smooth flows|Let $g$ be a smooth real periodic velocity of period $2\pi$. Its lifted motion $F(t,x)$ starting at $x$ exists uniquely, is smooth, and has inverse motion at negative time. Its spatial derivative is the positive quantity in @flowder. For velocities converging with all derivatives uniformly on a period, including the Fourier partial sums of $g$, the motions at fixed time converge with all spatial derivatives. This gives the convergence required by A1201.
+On the line the position changes at the speed at its current location. Set $L_g=\sup|g'|$ and take $\tau>0$ with $\tau L_g<1/2$. On the interval $|t|\le\tau$ write $\|Y\|_\infty$ for the maximum absolute value of a continuous trial path and $\mathcal P_x$ for the operation integrating the velocity on it. A true path must be unchanged by this operation.
+=flowode [DEFINED] (\mathcal P_xY)(t)=x+\int_0^t g(Y(s))\,ds :: position predicted by the trial path
+> F(t,x)=x+\int_0^t g(F(s,x))\,ds :: required fixed point
+> |(\mathcal P_xY)(t)-(\mathcal P_xZ)(t)|\le |t|\sup_s|g(Y(s))-g(Z(s))| :: subtract the integral equations
+> \le \tau L_g\|Y-Z\|_\infty :: mean value theorem
+The operation reduces each uniform difference by a factor less than a half. Start with the constant path $x$ and iterate. The first change has norm at most $\tau\sup|g|$. Each later change is bounded by this number times a successive power of one half. The geometric tail tends to zero, so the iterates are uniformly Cauchy. Their uniform limit is continuous and satisfies the equation by the displayed estimate. For two fixed points the same estimate bounds their distance by less than half itself unless it vanishes. This proves uniqueness.
+A change of velocity affects the integral both directly and through the paths. Let $\widetilde F$ start at $y$ with another smooth velocity $\tilde g$ and let $\eta=\sup|g-\tilde g|$. On a common short interval denote the maximum distance between the paths by $D_*$. The original velocity controls the part of the error due to the differing paths.
+=twelvepathdiff D_*\le |x-y|+\tau\sup_s|g(F(s,x))-\tilde g(\widetilde F(s,y))| :: @flowode
+> \le |x-y|+\tau L_g D_*+\tau\eta :: insert the original velocity at the second position
+> (1-\tau L_g)D_*\le |x-y|+\tau\eta :: collect
+> D_*\le2(|x-y|+\tau\eta) :: reciprocal is below two
+Starting at the same point gives convergence under changes of velocity. Keeping the velocity fixed bounds the change in the path by twice the initial separation. This second estimate controls a difference quotient without yet assuming differentiability in the initial position.
+=twelvequotient [DEFINED] F_h(s)=F(s,x+h),\qquad F_0(s)=F(s,x) :: fix nonzero h
+> [DEFINED] Q_h(s)=(F_h(s)-F_0(s))/h :: change per starting displacement
+> [DEFINED] a_h(s)=\int_0^1g'(F_0(s)+r(F_h(s)-F_0(s)))\,dr :: mean slope
+> g(F_h(s))-g(F_0(s))=a_h(s)(F_h(s)-F_0(s)) :: fundamental theorem on the segment
+> F_h(t)-F_0(t)=h+\int_0^t(g(F_h(s))-g(F_0(s)))\,ds :: subtract @flowode at the two starting positions
+> =h+\int_0^t a_h(s)(F_h(s)-F_0(s))\,ds :: use the mean slope
+> Q_h(t)=1+\int_0^t a_h(s)Q_h(s)\,ds :: divide by h
+The mean slopes tend uniformly to $a(s)=g'(F_0(s))$, since $g'$ is uniformly continuous by periodicity and the positions approach one another uniformly. The limiting equation has a direct solution $Y(t)=\exp(\int_0^t a(s)\,ds)$. Since its derivative is $a(t)Y(t)$ and its initial value is one, integration gives $Y(t)=1+\int_0^t a(s)Y(s)\,ds$. Subtract this equation from the last line of @twelvequotient.
+=flowder \|Q_h-Y\|_\infty\le\tau\|a_h Q_h-aY\|_\infty :: integral bound
+> \le\tau L_g\|Q_h-Y\|_\infty+\tau\|a_h-a\|_\infty\|Y\|_\infty :: insert the product of the mean slope and Y
+> \|Q_h-Y\|_\infty\le2\tau\|a_h-a\|_\infty\|Y\|_\infty :: absorb the first term as in @twelvepathdiff
+> \longrightarrow0 :: convergence of the mean slopes
+> F_x(t,x)=\exp\left(\int_0^t g'(F(s,x))\,ds\right) :: derivative given by Y
+> >0 :: real exponential
+The positive derivative preserves the order of marks. Periodicity of the velocity makes the path starting one period farther along the line equal to the original path plus one period by uniqueness. Following a path for one time and then another gives the same path as following it for the sum of the times, since the second path has the required initial value. Negative time thus gives the inverse. Repeating short intervals gives the flow at every finite time. The derivatives of successive maps multiply and their exponents add, extending @flowder to the whole interval.
+For velocities converging in every derivative a single upper bound on the first derivatives permits the same short time step. The paths converge uniformly by @twelvepathdiff. Their first derivatives then converge by @flowder, since the integrands converge uniformly. Inductively, if the paths are smooth through order $k$ in the initial position and the derivatives through that order converge, each derivative of the integrand through order $k$ is a finite sum of products of converging derivatives of the velocity and path by the chain rule. The terms are bounded on a period and a bounded time interval, so we may differentiate under the integral. The exponential in @flowder then supplies the next derivative and its convergence. The velocity equation itself supplies the time derivatives. A finite composition of these short flows preserves the convergence by the chain rule.
+### Passing from polynomial to smooth motions
+For smooth $g$, integrating a nonzero Fourier coefficient by parts $m$ times bounds its magnitude by $\sup|g^{(m)}|/|n|^m$, since all boundary values match. After $k$ derivatives a Fourier term gains at most a factor $|n|^k$. Choosing $m>k+1$ leaves a summable series. The undifferentiated series represents $g$ by Fourier uniqueness, and the converging derivative series give convergence of the partial sums in every derivative. Taking $m=4$ also gives convergence in the weighted norm of @weightflow.
+On each ray the corresponding polynomial motions therefore converge smoothly, while their stress exponentials and adjoints converge strongly by the common-core estimate at @flowlimit. Choose representatives for the limiting smooth motion and its approximations as in A1201. For each bounded operator the approximating conjugations are equal, since a scalar phase cancels. The two limits of these conjugations agree by strong convergence of the unitaries and adjoints. In particular the ratio of the two limiting unitaries commutes with every rank-one operator. If $R$ denotes that ratio and $e$ is a fixed unit vector, the operator taking $e$ to $y$ and killing its perpendicular space gives
+=twelvephaselimit Ry=R(\ket y\bra e)e :: unit length
+> =(\ket y\bra e)Re :: commutation
+> =\langle e,Re\rangle y :: rank-one action
+The coefficient is the same on all inputs and has modulus one by unitarity. This proves the implementation statement for smooth velocities, including the smoothed alternating velocity and its reflected partner. Only their action on observables is independent of that last phase.
+### Comparing two clocks on opposite sides
+A shift of logit by $\log 2$ doubles the positive coordinate $Y_J$ in @logit. Reversing the same motion halves it. A mark at the midpoint starts at coordinate one, so the direction of this change can distinguish the two clocks even though their additive generator constants are inaccessible.
+Let $\mathcal M=\mathcal A(AC)$ on the vacuum Hilbert space. By A1107 the algebra $\mathcal A(BD)$ is precisely its commutant. We will use this equality also at new positions of the four marks. A smooth change of the spatial angle can carry any four ordered marks to any other four with the same cyclic order. To construct it let $\ell_i^*>0$ be the target arc lengths with sum $2\pi$. Choose $q>0$ so small that $2q h_i<\ell_i^*$ for all four arcs. Let $b_i$ be a nonnegative smooth bump of integral one supported strictly inside $I_i$, obtained by rescaling and normalizing the bump defined just before @twelvelocal. Extend periodically and choose the first target lift $\theta_1^*$.
+=twelvemarkmap [DEFINED] p(\theta)=q+\sum_{i=1}^4(\ell_i^*-2qh_i)b_i(\theta) :: positive smooth speed
+> \int_{I_i}p=2qh_i+(\ell_i^*-2qh_i) :: only the ith bump contributes
+> =\ell_i^* :: cancellation
+> [DEFINED] g(\theta)=\theta_1^*+\int_{\theta_1}^\theta p(u)\,du :: fix the first mark
+> g(\theta_{i+1})-g(\theta_i)=\ell_i^* :: integral over the ith arc
+> g(\theta+2\pi)-g(\theta)=\sum_i\ell_i^* :: periodic speed
+> =2\pi :: target circumference
+The derivative is bounded below by the chosen positive constant, so the inverse is smooth. By @doublecone the two ray maps of the spatial change are $g(\theta)$ and $-g(-\theta)$. Under unitary conjugation the two generated algebras go to the algebras at the new positions by A1201. An operator commutes with every member of one algebra exactly when its conjugate commutes with every conjugated member. Thus the equality of the opposite algebra with the commutant is transported along with the marks.
+Write $P$ for the product of the vacuum marginals on $A,C$ and $Q$ for the corresponding product on $B,D_{\rm arc}$. A product here assigns to two operations on distinct arcs the product of their separate vacuum means. In §11.2, A702 gives the finite trace at @nestednorm for each strictly positive separation. The split identification in §11.3 with A1106 carries the product from separate copies onto the actual pair algebra. Both states are therefore available in the standard realization of A1101. In the following calculation the opposite side is all of the commutant by A1107.
+!Result|The two clocks run in opposite senses|Assume A1101–A1107, with the split identifications and faithful normal vacuum products on the two pairs as in §11.3. With $D=-\log\partial(P\mid Q)$ of @spatialvars, conjugation by $e^{\mathrm i tD}$ acts by modular time $-t$ for $P$ and $t$ for $Q$. On the two oriented rays of the ith diamond the logit changes by $2\pi\epsilon_i t$. This determines which side of a common endpoint a moving test approaches.
+First consider a single matrix coefficient in the two by two array in @tdarray with the entry reversals of @tdentry and @reltomita. Use diagonal states $P,\widetilde Q$, where $\widetilde Q$ is the state on the left represented by the cone vector of the right state $Q$ by @tdtransfer. The matrix with $a\in\mathcal M$ at entry $(1,1)$ and zeros elsewhere acts by left multiplication by $a$ on both entries of the first row. The array modular operator acts separately on entries. On the first and second entries of this row it is respectively the ordinary modular operator $\nabla_P$ and the relative operator $\Delta_{P,\widetilde Q}$. Conjugation by its imaginary power leaves the row projection fixed, since each entry evolves in its own space. By @modrules the conjugated matrix still acts by a single operator on both entries of that row.
+=twelvefirstclock [DEFINED] H=\partial(P\mid Q) :: spatial derivative
+> H=\Delta_{P,\widetilde Q} :: spatial derivative definition in standard form after @tdtransfer
+> H^{\mathrm i s}aH^{-\mathrm i s}=\nabla_P^{\mathrm i s}a\nabla_P^{-\mathrm i s} :: compare the two columns
+> =\sigma^P_s(a) :: definition of modular time for the state P
+> e^{\mathrm i tD}=H^{-\mathrm i t} :: negative logarithm in @spatialvars
+The negative exponent fixes the first clock. Interchanging the pair of algebras also interchanges the two references. The spatial derivative in that direction is the inverse. This second change of sign restores positive time.
+=oppositetimes \operatorname{Ad} e^{\mathrm i tD}(a)=\sigma^P_{-t}(a) :: @twelvefirstclock for a in the left algebra
+> \partial_{\mathcal M'}(Q\mid P)=H^{-1} :: @reciprocate
+> \partial_{\mathcal M'}(Q\mid P)^{\mathrm i t}=H^{-\mathrm i t} :: spectral calculus on positive readings
+> =e^{\mathrm i tD} :: @twelvefirstclock
+> \operatorname{Ad}e^{\mathrm i tD}(b)=\sigma_t^Q(b) :: apply the column comparison to b in the commutant
+On the product space the modular operator computed before @productembed is $\nabla_A\otimes\nabla_C$. On positive spectral values $\lambda,\mu$ its imaginary power multiplies by $\exp(\mathrm i s(\log\lambda+\log\mu))$, the product of the individual multipliers. The two individual operators have no zero eigenspace. The split map intertwines the product actions because it takes the product state to the given state on the physical algebra and hence intertwines the cyclic reversal as explained after @samej. For $Q$ the factors are the operators on $B,D_{\rm arc}$. On each factor use the logit decrease A1104 from @intervalmotion10d, with $g_J(\lambda)$ denoting translation by $\lambda$ in the logit of $J$.
+=arctimes s_i=-\epsilon_i t :: @oppositetimes on the ith factor
+> -2\pi s_i=2\pi\epsilon_i t :: multiply by the geometric conversion factor
+> \big(g_{I_i}(2\pi\epsilon_i t),g_{I_{i,\rm ref}}(2\pi\epsilon_i t)\big) :: pair of oriented ray motions by @intervalmotion10d
+> Y_{I_i}(t)=e^{2\pi\epsilon_i t}Y_{I_i}(0) :: @logit along the first ray
+The test points near the join between $A$ and $B$ therefore both approach that endpoint along the first ray for positive time. For four equal arcs choose a midpoint on each first ray, so its initial sine ratio is one. Take dimensionless modular time $t=\log 2/(2\pi)$. A reversed sign would exchange the increasing and decreasing coordinates. Omitting the conversion factor would change the magnitudes as well.
+=twelveclocktest Y_{I_i}(t)=\exp(\epsilon_i\log2) :: @arctimes at the chosen time
+> =2^{\epsilon_i} :: exponential of a logarithm
+> [DEFINED] Y_i^{\rm reversed}=2^{-\epsilon_i} :: reverse the direction
+> [DEFINED] Y_i^{\rm omitted}=\exp(\epsilon_i t) :: omit the factor $2\pi$
+> Y_i^{\rm omitted}=2^{\epsilon_i/(2\pi)} :: insert t
+The predicted coordinates in arc order are $2,1/2,2,1/2$. Reversing the sign gives $1/2,2,1/2,2$, whereas omitting the factor gives about $1.117,0.896,1.117,0.896$. The Appendix to Chapter 12 integrates the angular velocities and converts the final angles to sine ratios. This calculation distinguishes the three motions but leaves the scalar ambiguity of @twelvephaseexample intact.
+### The undetermined additive constant
+!Result|The generator is known up to a constant|Assume A601–A605, A609, A1101–A1107, A1201–A1202, the split product states of §11.3 and diamond inner continuity of @tadensecones. Then $D$ and $G_f$ have the same domain and $D=G_f+m\mathbf1$, with $m=\langle\Omega,D\Omega\rangle$. Their conjugations of local tests determine no value for that constant. This reduces calibration to finding the vacuum mean.
+The stress motion was obtained as a limit of smooth motions. It can be compared exactly with @arctimes away from the endpoints. Fix a diamond strictly interior to the ith diamond, with its closure still inside, and fix a finite modular time $t$. On either ray the initial logit lies in some compact interval $[a,b]$. At all intermediate times it is in $[a-2\pi|t|,b+2\pi|t|]$. The inverse logit maps this compact interval continuously into the open arc. The distance of these positions from the endpoints has a positive minimum. Take the smoothing radius below both such minima. Along each entire trajectory the smoothed velocity is then exactly the velocity of @arctimes.
+By uniqueness in @flowode the smooth lifted motion agrees with the geometric one there. The stress exponential implements the smooth motion by @phaseflow and @twelvephaselimit. Agreement on the smaller diamond implies agreement of the two conjugations by @twelvelocalagree. For a bounded operation $a$ there write $U_r=e^{\mathrm i tG_{f_r}}$, $U=e^{\mathrm i tG_f}$ and $V=e^{\mathrm i tD}$. The strong limit on an arbitrary vector $y$ involves the adjoint as well as the forward motion.
+=twelveadjlimit (U_raU_r^*-UaU^*)y=U_ra(U_r^*-U^*)y+(U_r-U)aU^*y :: insert the mixed product
+> \|(U_raU_r^*-UaU^*)y\|\le\|a\|\|(U_r^*-U^*)y\|+\|(U_r-U)aU^*y\| :: triangle inequality and unitary norm
+> \longrightarrow0 :: both limits in @flowlimit
+> UaU^*=VaV^* :: approximating conjugations agree for all sufficiently small radii
+Every operation in the full diamond is a strong limit of operations from smaller diamonds by @tadensecones. For fixed unitaries conjugation preserves that limit because one tests the original convergence on the fixed vector obtained by applying the adjoint. Thus the conjugations agree on each full diamond, and hence on the two generated algebras by weak continuity of conjugation. An operation commuting with both algebras then lies in the center of either.
+=twelveratio [DEFINED] Z(t)=U^*V :: compare at the same time
+> Z(t)a=aZ(t) :: multiply the conjugation equality on the left by the first adjoint and on the right by the second unitary
+> Z(t)\in\mathcal M' :: commutation with the first pair
+> Z(t)\in(\mathcal M')' :: commutation with the other pair using A1107
+> (\mathcal M')'=\mathcal M :: bicommutant theorem
+> Z(t)\in\mathcal M'\cap\mathcal M :: combine
+The first pair is isomorphic to a spatial product of factors by A1106 and the split identification. The product is a factor by Chapter 10B, so the ratio is scalar. Write $Z(t)=\lambda(t)\mathbf1$. Unitarity gives modulus one and strong continuity gives continuity of the scalar by testing on the vacuum. Restoring the time arguments shows why the scalar advances at a constant rate even though two unrelated unitary groups need not have a quotient group.
+=twelvecharacter V(t+s)=V(t)V(s) :: group property of the relative clock
+> =U(t)\lambda(t)U(s)\lambda(s) :: @twelveratio
+> =U(t)U(s)\lambda(t)\lambda(s) :: move the scalar
+> =U(t+s)\lambda(t)\lambda(s) :: group property of the stress clock
+> \lambda(t+s)=\lambda(t)\lambda(s) :: cancel the common unitary
+> \lambda(t)=e^{\mathrm i tm} :: @clocklaw in one dimension for real m
+For a fixed input $u$ the difference quotient of the relative clock differs from that of the stress clock by a term with a norm limit on every input. Existence of either derivative therefore implies existence of the other.
+=flowconstant \frac{V(t)u-u}{t}=\frac{U(t)u-u}{t}+\frac{\lambda(t)-1}{t}U(t)u :: @twelvecharacter
+> \frac{\lambda(t)-1}{t}U(t)u\longrightarrow\mathrm i m u :: scalar derivative and strong continuity
+> \operatorname{Dom}D=\operatorname{Dom}G_f :: derivative criterion of @clocklaw
+> \mathrm i Du=\mathrm i G_fu+\mathrm i m u :: take the derivative on the common domain
+> D=G_f+m\mathbf1 :: divide by the imaginary unit
+> \langle\Omega,D\Omega\rangle=\langle\Omega,G_f\Omega\rangle+m :: unit vacuum in the common core
+> =m :: @tworaygen
+In particular the vacuum belongs to the generator domain and its mean exists. Neither the domain nor the action on observables can distinguish two different scalar offsets. Equal arcs supply a symmetry test that does determine the offset.
+### A quarter turn
+!Result|The quarter turn|Under the hypotheses of @flowconstant take four equal arcs and let the spatial quarter turn preserve the vacuum and exchange the two product preparations. Then $D_0=G_{f_0}$ and the vacuum mean of $D_0$ is zero. This fixes the initial value for changing the lengths.
+Use a subscript zero for these equal arcs and let $R$ implement the rotation through $\pi/2$. It acts by turns of opposite sign on the two rays by @doublecone and fixes the vacuum by A1103. It takes $A,C$ to $B,D_{\rm arc}$ and takes the latter pair back to the first in reverse order. The vacuum marginals follow their intervals, so the product states are exchanged. To see how the comparison transforms, apply $R$ to the defining vacuum reversal pairs $(a\Omega,a^*\Omega)$. They become the pairs for the rotated algebra because $R$ fixes the vacuum. A unitary preserves graph limits. The rotation therefore transports the reversal, its polar factors and the cone generated in @conegenerate. The unique cone vectors for the references rotate with the states. Applying the same graph argument to @reltomita transports their relative operator.
+=twelvequarterd R\partial_{\mathcal M}(P_0\mid Q_0)R^*=\partial_{\mathcal M'}(Q_0\mid P_0) :: rotated relative reversal and its modulus
+> =\partial_{\mathcal M}(P_0\mid Q_0)^{-1} :: @reciprocate
+> RD_0R^*=-\log(\partial_{\mathcal M}(P_0\mid Q_0)^{-1}) :: functional calculus
+> =-D_0 :: logarithm of a reciprocal
+The quarter turn has thus reversed the relative generator. The stress calculation has to account for the opposite turn on the reflected ray. Write $R_\varphi$ for a general spatial rotation. On a joint energy vector $u$ of levels $d,\bar d$ its phase is $e^{\mathrm i\varphi(d-\bar d)}$. On the first ray $L_{-n}$ raises the first level by $n$, while on the second $\bar L_{-n}$ raises the second by $n$. A vanishing output satisfies the same phase identities.
+=twelverotatemodes R_\varphi L_{-n}R_\varphi^*u=e^{-\mathrm i\varphi(d-\bar d)}R_\varphi L_{-n}u :: input phase
+> =e^{-\mathrm i\varphi(d-\bar d)}e^{\mathrm i\varphi(d+n-\bar d)}L_{-n}u :: first energy shift
+> =e^{\mathrm i n\varphi}L_{-n}u :: combine exponents
+> R_\varphi\bar L_{-n}R_\varphi^*u=e^{-\mathrm i\varphi(d-\bar d)}R_\varphi\bar L_{-n}u :: input phase
+> =e^{-\mathrm i\varphi(d-\bar d)}e^{\mathrm i\varphi(d-\bar d-n)}\bar L_{-n}u :: second energy shift
+> =e^{-\mathrm i n\varphi}\bar L_{-n}u :: combine exponents
+With the positive sign in the integral defining $b_n$, replacing the argument by the angle minus $\varphi$ multiplies the coefficient by $e^{\mathrm i n\varphi}$ after shifting the integration variable. Replacing the argument by the angle plus $\varphi$ gives the inverse multiplier. The mode sums converge on the common core by @weightedstress, so the first profile becomes $f_0(\theta-\varphi)$ and the second becomes $(f_0)_{\rm ref}(\theta+\varphi)$. A shift by one arc preserves the shape and reverses the alternating sign. This includes the endpoints, where the profile is zero.
+=quarterturn R G_{f_0}R^*=-G_{f_0} :: both profiles reverse, and rotation preserves the core before closure
+> R D_0 R^*=-G_{f_0}+m_0\mathbf1 :: conjugate @flowconstant
+> -D_0=-G_{f_0}+m_0\mathbf1 :: @twelvequarterd
+> -G_{f_0}-m_0\mathbf1=-G_{f_0}+m_0\mathbf1 :: substitute @flowconstant
+> -m_0=m_0 :: cancel on a unit vector of the common domain
+> m_0=0 :: opposite equal real numbers
+> D_0=G_{f_0} :: @flowconstant
+> \langle\Omega,D_0\Omega\rangle=0 :: @tworaygen
+For equal arcs the two independently obtained clock signs set the mean to zero. For unequal arcs the quarter turn no longer exchanges the same two preparations. The next calculation compares nearby positions of the marks to find the change in that mean.
+## 12.2 | Moving the vacuum
+When the detectors move, we can calibrate them using the vacuum at the new positions or carry their old probability rules along with them. The difference between the two procedures is present even with ordinary counters. Consider two fair counters recording equal bits. The two joint readings $00,11$ each have probability one half. A calibration by independent fair bits assigns one quarter to each, so the relative entropy uses a ratio of two at either occupied outcome. Changing the first calibration to $(3/4,1/4)$ makes the two ratios different. Separating each change of marginal probability before summing isolates the cost due to correlations.
+Use the probability and natural logarithm conventions A04–A05 and the support convention A202. Write $p_{ij}$ for the joint weights and $p_i,p'_j$ for their row and column sums. Take strictly positive comparison weights $q_i,q'_j$ on the two counters. On every occupied cell both marginal weights are positive.
+=chainfinite \frac{p_{ij}}{q_i q'_j}=\frac{p_{ij}}{p_i p'_j}\frac{p_i p'_j}{q_i q'_j} :: insert the marginal product
+> =\frac{p_{ij}}{p_i p'_j}\frac{p_i}{q_i}\frac{p'_j}{q'_j} :: separate the two changes
+> \log\frac{p_{ij}}{q_i q'_j}=\log\frac{p_{ij}}{p_i p'_j}+\log\frac{p_i}{q_i}+\log\frac{p'_j}{q'_j} :: logarithm of a positive product
+The first term has average equal to the mutual information by definition. The second is constant across each row. The third is constant down each column. Zero cells contribute nothing, so all sums can be taken over positive weights only.
+=twelvemarginal \sum_{ij}p_{ij}\log\frac{p_i}{q_i}=\sum_i\left(\sum_jp_{ij}\right)\log\frac{p_i}{q_i} :: collect by row
+> =\sum_i p_i\log\frac{p_i}{q_i} :: row sum
+> \sum_{ij}p_{ij}\log\frac{p'_j}{q'_j}=\sum_j\left(\sum_ip_{ij}\right)\log\frac{p'_j}{q'_j} :: collect by column
+> =\sum_jp'_j\log\frac{p'_j}{q'_j} :: column sum
+Thus the excess over the mutual information is the sum of the two separate relative entropies. For the equal-bit example only the first changes, as worked out in Exercise 4. If instead the counters are independent and fair and both comparison weights are $(3/4,1/4)$, the mutual information vanishes. The whole cost now comes from the calibration.
+=twelvefair d=\tfrac12\log\frac{1/2}{3/4}+\tfrac12\log\frac{1/2}{1/4} :: cost on one fair counter
+> =\tfrac12\log(2/3)+\tfrac12\log 2 :: divide fractions
+> =\tfrac12\log(4/3) :: combine
+> 2d=\log(4/3) :: two counters
+> \simeq0.288\ \mathrm{nat} :: Appendix to Chapter 12
+Calibrating both counters with their actual marginals would give zero for this example. In a field we have no single list of joint probabilities that would let us divide likelihoods cell by cell. A product of unitaries replaces the product in @chainfinite. Its derivative in expectation will replace the logarithm.
+### The product chain rule
+!Result|Product chain rule|Let $\rho$ be a faithful normal state on a spatial product with marginals $\rho_i$ and product of marginals $P=\rho_1\otimes\rho_2$. Let $P_*=\eta_1\otimes\eta_2$ for faithful normal $\eta_i$ on the two factors. If the three relative entropies on the right of @chainproduct are finite, the relative entropy on the left is finite and equals their sum. This separates the mutual information from the costs of changing the two calibrations. [^4]
+Write $\xi_\rho$ for the cone vector of $\rho$. Unless otherwise stated each algebra below is taken in its standard form. The identity we shall prove, also given in Theorem 2.1(5) of Xu, is
+=chainproduct D_{\rm rel}(\rho\Vert P_*)=D_{\rm rel}(\rho\Vert P)+D_{\rm rel}(\rho_1\Vert\eta_1)+D_{\rm rel}(\rho_2\Vert\eta_2) :: product chain rule, proved below
+The two changes on the right refer to different algebras. For two faithful normal states $\alpha,\beta$ on the same algebra choose a third faithful normal state $\gamma$ there to serve as a common denominator. Its vector is used as the input of both relative reversals in @reltomita. The product of the two imaginary powers with opposite exponents is called a relative modular cocycle.
+=chainunit [DEFINED] u_{\alpha,\beta}(t)=\Delta_{\alpha,\gamma}^{\mathrm i t}\Delta_{\beta,\gamma}^{-\mathrm i t} :: common denominator
+> u_{\alpha,\beta}(t)\in\mathcal M :: row operation in @tdcolumn and the membership conclusion immediately after it
+> u_{\alpha,\beta}(t)\Delta_{\beta,\gamma}^{\mathrm i t}=\Delta_{\alpha,\gamma}^{\mathrm i t} :: cancel the two powers of the same operator
+The column comparison in @spatialcancel also shows that the product is independent of the common denominator. We can thus choose it to suit each calculation. With both references products take the denominator to be $P$. On the product space the cone vectors representing the product states are the products of their separate cone vectors. Indeed each factor vector can be approximated by the cone generators in @conegenerate. Their products are cone generators in the product space because the modular conjugation there is the product conjugation used before @productembed. Taking norm limits puts the product vector in the cone, and its expectations on elementary products give the required state.
+The relative reversal of the product takes an elementary class to the product of the two reversed classes. The graph argument before @productembed works here with the input tested on the denominator vector and the adjoint on the numerator vector. Bounded strong star approximation from Chapter 10A gives convergence on both vectors, so finite sums of products form a core. On the two separate relative operators the product spectral calculus can first be restricted to bounded spectral intervals away from zero. There the graph norm of the square root is bounded by a multiple of the original norm. Elementary tensors from the two spectral subspaces are dense there. Approximating each tensor factor in the individual graph norm by its reversal core approximates both the tensor and its image. Increasing these spectral intervals exhausts the product graph by convergence of its squared norm integrals. Thus the closure has the product modulus, and taking imaginary powers separates the two changes.
+=twelveproductunit \Delta_{P_*,P}^{\mathrm i t}=\Delta_{\eta_1,\rho_1}^{\mathrm i t}\otimes\Delta_{\eta_2,\rho_2}^{\mathrm i t} :: product spectral powers
+> \Delta_{P,P}^{-\mathrm i t}=\Delta_{\rho_1,\rho_1}^{-\mathrm i t}\otimes\Delta_{\rho_2,\rho_2}^{-\mathrm i t} :: both references equal
+> u_{P_*,P}(t)=u_{\eta_1,\rho_1}(t)\otimes u_{\eta_2,\rho_2}(t) :: multiply on each factor as in @chainunit
+> [DEFINED] u_1=u_{\eta_1,\rho_1}(t)\otimes\mathbf1,\quad u_2=\mathbf1\otimes u_{\eta_2,\rho_2}(t) :: act on the full space
+> u_{P_*,P}(t)=u_1u_2 :: tensor product rule
+The unitary identification after @samej allows this calculation in the same standard realization as $\rho$. Change the common denominator to $\rho$ and write $\xi=\xi_\rho$, $W=\Delta_{P,\rho}^{\mathrm i t}$. The two individual changes now act on the vector evolved by the joint reference.
+=chainincrement \Delta_{P_*,\rho}^{\mathrm i t}\xi=u_{P_*,P}(t)\Delta_{P,\rho}^{\mathrm i t}\xi :: @chainunit
+> =u_1u_2W\xi :: @twelveproductunit
+> \|(u_i-\mathbf1)\xi\|^2=2-2\operatorname{Re}\langle\xi,u_i\xi\rangle :: unit vector and unitarity
+> =2-2\operatorname{Re}\rho_i(u_{\eta_i,\rho_i}(t)) :: definition of marginal
+> u_{\eta_i,\rho_i}(t)\xi_{\rho_i}=\Delta_{\eta_i,\rho_i}^{\mathrm i t}\Delta_{\rho_i,\rho_i}^{-\mathrm i t}\xi_{\rho_i} :: choose the denominator on the ith algebra
+> =\Delta_{\eta_i,\rho_i}^{\mathrm i t}\xi_{\rho_i} :: the modular group fixes its own state vector
+> \|(u_i-\mathbf1)\xi\|^2=\|(\Delta_{\eta_i,\rho_i}^{\mathrm i t}-\mathbf1)\xi_{\rho_i}\|^2 :: expand the marginal squared length
+This equality permits estimates in the marginal vectors even though the joint state may be correlated. Let $r_i$ be the length of the ith increment on $\xi$ and $r_W$ the length of $(W-\mathbf1)\xi$. Unitarity keeps later multipliers from enlarging those lengths.
+=twelvethreeinc (u_1u_2W-\mathbf1)\xi=u_1u_2(W-\mathbf1)\xi+(u_1u_2-\mathbf1)\xi :: subtract the last factor first
+> =u_1u_2(W-\mathbf1)\xi+u_1(u_2-\mathbf1)\xi+(u_1-\mathbf1)\xi :: subtract the second factor
+> \|(u_1u_2W-\mathbf1)\xi\|\le r_W+r_2+r_1 :: triangle inequality and unitarity
+> \|(u_1u_2W-\mathbf1)\xi\|^2\le 3(r_W^2+r_2^2+r_1^2) :: Cauchy–Schwarz with three unit coefficients
+Use the spectral measure on positive readings with the integration conventions of A904 and A905. For a positive spectral reading $\lambda$, the positive part of $\log\lambda$ is at most $\lambda$. Its integral is bounded by @relmoment. Finiteness of each of the three given entropies in @araki therefore implies finiteness of the corresponding absolute logarithmic moment. By @tdphaseaverage each squared increment on the right integrates against $dt/t^2$ to two pi times that finite moment. Integrating the inequality proves the same finiteness on the left. In particular the left side of @chainproduct is a finite entropy before we try to differentiate it.
+Products of increments cause a further difficulty. A first absolute moment need not give a norm derivative of the vector. The bound in @tdincrements shows instead that each of the three lengths divided by $\sqrt{|t|}$ tends to zero. In the scalar expectation a product of two increments can be made small on this scale by moving the first one to the bra. Here are all the products that remain after subtracting the three single increments.
+=chainerror [DEFINED] R=u_1u_2W-\mathbf1-(W-\mathbf1)-(u_1-\mathbf1)-(u_2-\mathbf1) :: remainder
+> =(u_1u_2-\mathbf1)(W-\mathbf1)+u_1u_2-\mathbf1-(u_1-\mathbf1)-(u_2-\mathbf1) :: collect W terms
+> =(u_1u_2-\mathbf1)(W-\mathbf1)+(u_1-\mathbf1)(u_2-\mathbf1) :: factor the last terms
+The adjoint of a unitary increment has the same length on the chosen vector as the increment itself. In particular we can bound the bra in the first term by the two marginal lengths even though the product runs in the reverse order after taking adjoints.
+=twelvechainbound \|(u^*-\mathbf1)\xi\|=\|u^*(\mathbf1-u)\xi\| :: unitarity
+> =\|(\mathbf1-u)\xi\| :: remove the unitary
+> \|((u_1u_2)^*-\mathbf1)\xi\|=\|(u_1u_2-\mathbf1)\xi\| :: apply the identity to the product
+> \le r_2+r_1 :: last two increments in @twelvethreeinc
+> |\langle\xi,(u_1u_2-\mathbf1)(W-\mathbf1)\xi\rangle|\le(r_2+r_1)r_W :: Cauchy–Schwarz after moving the first factor
+> |\langle\xi,(u_1-\mathbf1)(u_2-\mathbf1)\xi\rangle|\le r_1r_2 :: same adjoint identity for the first change
+> |\langle\xi,R\xi\rangle|/|t|\le(r_2+r_1)r_W/|t|+r_1r_2/|t| :: triangle inequality and division
+> \longrightarrow0 :: each length is little o of the square root of absolute time
+Only the three single increments contribute to the derivative of the scalar expectation. For an individual logarithmic reading $a$ the difference quotient $(e^{\mathrm i ta}-1)/(\mathrm i t)$ tends to $a$ and has modulus bounded by $|a|$. This majorant is integrable by the preceding moment argument, so dominated convergence applies to each term. Define $L(U)=\lim_{t\to0}\langle\xi,(U(t)-\mathbf1)\xi\rangle/(\mathrm i t)$ for the indicated unitary paths.
+=twelvechainfinish L(u_1u_2W)=L(W)+L(u_1)+L(u_2) :: @chainerror with vanishing scalar remainder
+> L(W)=-D_{\rm rel}(\rho\Vert P) :: @araki
+> L(u_i)=-D_{\rm rel}(\rho_i\Vert\eta_i) :: marginal expectation in @chainincrement
+> L(u_1u_2W)=-D_{\rm rel}(\rho\Vert P_*) :: first line of @chainincrement
+The three negative signs on the right and the negative sign on the left cancel, proving @chainproduct. A displaced product calibration therefore adds two separate costs even for a correlated field state. The next step estimates each of them on a single arc.
+### A cost measured in a larger interval
+For a smooth spatial motion $g$ let $\mathcal U(g)$ implement its two ray maps $g(\theta)$ and $-g(-\theta)$. Denote the vacuum state by $\omega$ and its restriction to an arc $J$ by $\omega_J$. Measuring a test in the transported vector $\mathcal U(g)\Omega$ gives the same mean as pulling the test back to the old position and measuring it in the vacuum.
+=arccost [DEFINED] \omega_{g,J}(a)=\langle\mathcal U(g)\Omega,a\mathcal U(g)\Omega\rangle :: operation a in the new arc algebra
+> =\omega(\mathcal U(g)^*a\mathcal U(g)) :: transfer the first unitary
+> [DEFINED] d_J(g)=D_{\rm rel}(\omega_J\Vert\omega_{g,J}) :: actual vacuum first
+In the order of @arccost the inverse motion enters the modular expectation. We can justify its use directly when the implementing unitary belongs to an observable algebra. A motion extending outside that region need not have an implementer there. The remedy will be to test on a slightly larger arc and to construct a replacement unitary there that gives the same transported state on the original arc.
+!Result|A larger interval bounds the cost|Assume the vacuum net A1102 and A1103 with nonnegative rotation energies as in A603, and smooth local covariance A1201. Let a proper arc $K$ contain the closure of $J$. For a smooth spatial motion $g$ with implementer $u$ in $\mathcal A(K)$, @largercost bounds the single-arc cost by a vacuum modular expectation on $K$. For arbitrary smooth $g$ use the localized replacement below, which agrees on the transported state of $J$. This bound does not assert that the replacement gives the same state on $K$. [^5]
+First suppose $u$ implements $g$ and belongs to the larger algebra. Its action takes the vacuum to a cyclic separating vector for that algebra. In fact the sets of products $au$ and $u^*a$ for $a\in\mathcal A(K)$ each run through all of $\mathcal A(K)$. The relative reversal with numerator vector $u\Omega$ sends $a\Omega$ to $a^*u\Omega$. Compare this with ordinary vacuum reversal $\mathsf S_K$.
+=twelvereverse \mathsf S_K(u^*a\Omega)=(u^*a)^*\Omega :: vacuum reversal on its core
+> =a^*u\Omega :: product adjoint
+> \|a^*u\Omega\|^2=\langle u\Omega,aa^*u\Omega\rangle :: adjoint
+> =\omega_{g,K}(aa^*) :: transported state
+The squared lengths are exactly those of the relative reversal made with the cone representative in @spatialform. The orbit of the vacuum is a core for $\mathsf S_K u^*$ because multiplication by $u^*$ maps the orbit onto itself and is unitary. Thus its closed squared form determines the same relative operator. The two orderings of the unitary in the following calculation come from the adjoint of the product and the outer expectation.
+=largercost \Delta_{\omega_{g,K},\omega_K}=(\mathsf S_Ku^*)^*(\mathsf S_Ku^*) :: equal closed forms by @twelvereverse
+> =u\mathsf S_K^*\mathsf S_Ku^* :: adjoint with a unitary input change
+> =u\nabla_Ku^* :: vacuum modular operator
+> 0\le d_J(g) :: nonnegativity of @araki
+> d_J(g)\le D_{\rm rel}(\omega_K\Vert\omega_{g,K}) :: restriction @restrictrel
+> =\langle\Omega,(-\log(u\nabla_Ku^*))\Omega\rangle :: @araki
+> =\langle u^*\Omega,(-\log\nabla_K)u^*\Omega\rangle :: spectral calculus under conjugation
+Here the expectation denotes the spectral integral. It may initially be infinite. The smooth stress formula below will control it. In particular it is the vacuum acted on by the adjoint, as in Hollands, Eqs. (3.22)–(3.23).
+### Localizing the transported preparation
+A rotation is the simplest example of a motion extending beyond any proper interval. Composing with the inverse rotation restores the original points and changes no transported vacuum probabilities, because rotations preserve the vacuum. For a general lift choose an orientation preserving Möbius motion $k$ carrying the interval $J$ to $g^{-1}J$. The endpoint construction at @tbendpoints in Chapter 10B does this on the line by taking the required full turn. The motion $h=g\circ k$ fixes both lifted endpoints of $J$. The product of the implementing unitaries gives the implementer of $h$ up to phase. The second unitary fixes the vacuum by A1103, so the transported states of $g$ and $h$ agree everywhere.
+A direct cutoff of the displacement can ruin monotonicity in the transition region. Instead interpolate between the two maps, compute a velocity on the image and then cut off that velocity. The parameter $s$ now ranges from zero to one.
+=twelveinterpolate [DEFINED] h_s(\theta)=(1-s)\theta+s h(\theta) :: interpolate lifts
+> h_s'(\theta)=1-s+s h'(\theta) :: spatial derivative
+> >0 :: convex combination of positive slopes
+> \partial_s h_s(\theta)=h(\theta)-\theta :: time derivative
+> [DEFINED] v_s=(h-\operatorname{id})\circ h_s^{-1} :: evaluate at the input producing the current position
+> v_s(h_s(\theta))=h(\theta)-\theta :: inverse identity
+Both endpoints stay fixed throughout the interpolation. Every trajectory starting in the closed interval stays there. Take a smooth function equal to one on a neighborhood of the closed interval and zero outside a slightly larger interval strictly inside $K$. The transition on a unit interval is $b(r)/(b(r)+b(1-r))$ with $b(r)=e^{-1/r}$ for positive $r$ and zero otherwise. Every derivative from the right at zero vanishes because a polynomial in $1/r$ times the exponential tends to zero. Rescale that transition up at the left edge and down at the right. Multiply the velocity in @twelveinterpolate by this cutoff to give $\widetilde v_s$.
+The resulting time-dependent equation has the same short-interval existence proof as @flowode. On the compact time interval take $C=\sup_{s,x}|\partial_x\widetilde v_s(x)|$ and a step length $\delta$ with $C\delta<1/2$. Integrating the velocity on two trial paths bounds the change by $C\delta$ times their maximum distance. The geometric series proof gives a unique solution on each step. Denote the resulting path by $r_s(x)$ for initial position $x$.
+=twelvetimepath r_s(x)=x+\int_0^s\widetilde v_t(r_t(x))\,dt :: concatenate the short steps
+> \partial_xr_s(x)=\exp\!\left(\int_0^s(\partial_x\widetilde v_t)(r_t(x))\,dt\right) :: mean slopes at fixed t in @twelvequotient and @flowder
+> 0<\partial_xr_s(x)\le e^{Cs} :: uniform derivative bound
+The mean slopes converge uniformly because the spatial derivative is continuous on a compact period times the time interval. The induction following @flowder applies with the integration variable held fixed in spatial differentiation. It gives every higher derivative. Running the velocity backward with the opposite sign gives the smooth inverse.
+All trajectories starting outside the support of the cutoff stay fixed. Near the closed arc $J$, uniform continuity of the unmodified interpolation for the whole time interval keeps the original trajectories in the region where the cutoff is one. Uniqueness gives agreement with the unmodified motion on that neighborhood. Since both final maps preserve $J$, their inverses agree on $J$ too. By @twelvelocalagree the inverse actions on the tests in $J$ agree. The modified motion has its unitary in $\mathcal A(K)$ by local implementation. We may therefore use @largercost with this replacement, while keeping the original state comparison on $J$.
+### Transporting a velocity
+A rigid rotation of a detector moves its center without changing the angular size of any small feature. A nonuniform motion also stretches the features of its velocity profile. For example let $g(\theta)=\theta+\epsilon\sin(2\theta)$, where $|2\epsilon|<1$. Its derivative is $1+2\epsilon\cos(2\theta)$, positive everywhere. At zero, a particle initially traveling at one radian per time unit travels at $1+2\epsilon$ in the new coordinate. At $\pi/2$ its new speed is $1-2\epsilon$. Both points themselves are fixed by $g$.
+For a general smooth increasing lift $g$ with smooth inverse denote its derivative by $G$. Follow a trajectory $x(t)$ of a smooth real periodic velocity $f$. The velocity of its image, called the pushforward $g_*f$, is obtained by differentiating its new position in time.
+=twelvepush [DEFINED] y(t)=g(x(t)) :: new position
+> y'(t)=G(x(t))x'(t) :: chain rule
+> =G(x(t))f(x(t)) :: trajectory equation
+> [DEFINED] (g_*f)(g(\theta))=G(\theta)f(\theta) :: express the new velocity at the image point
+For a uniform rotation the derivative is one and only the argument changes. For the nonuniform example the varying speed also affects a measured vacuum mean. We will first derive the geometrical quantity that occurs in that mean. Write $\operatorname{av}$ for the integral over a period divided by $2\pi$. Let $p$ denote the derivative of $\log G$ with respect to angle.
+=circlescalar p=g''/g' :: logarithmic derivative
+> p'=g'''/g'-(g''/g')^2 :: quotient rule
+> \mathfrak Sg=p'-\tfrac12 p^2 :: Schwarzian derivative of @schwarz
+> [DEFINED] S_{\rm circ}(g)=\mathfrak Sg+\tfrac12(G^2-1) :: circle Schwarzian
+> =p'-\tfrac12 p^2+\tfrac12(G^2-1) :: substitute
+The last term accounts for the change from a line coordinate to a circle, as in the cylinder shift @cylstress. For $E(\theta)=e^{\mathrm i\theta}$ the logarithmic derivative of its derivative is $\mathrm i$. Its derivative in turn is zero. Chapter 6 considers holomorphic coordinates. Its calculation from @schwarz to @schwarzchain uses only the chain, product and quotient rules and nonvanishing first derivatives. These operations apply along the real angle for a smooth increasing lift and the composition $E\circ g$. In particular the same calculation gives the correction explicitly.
+=twelvecircleshift \mathfrak S E=0-\tfrac12\mathrm i^2 :: @schwarz
+> =1/2 :: square the imaginary unit
+> \mathfrak S(E\circ g)=((\mathfrak S E)\circ g)G^2+\mathfrak Sg :: @schwarzchain
+> =G^2/2+\mathfrak Sg :: substitute
+> \mathfrak S(E\circ g)-\mathfrak S E=S_{\rm circ}(g) :: @circlescalar
+If the motion is Möbius on the circle, then $E\circ g$ is a fractional linear function of $E$. The Schwarzian of that fractional linear map is zero, so the difference vanishes. For two successive motions, the first contributes its own circle Schwarzian at the starting point. Evaluate the second correction at the image of that point under the first motion and multiply by the square of the first motion’s slope before adding.
+=twelvecirclechain S_{\rm circ}(g\circ h)=\mathfrak S(g\circ h)+\tfrac12((g'\circ h)^2(h')^2-1) :: derivative of the composite
+> =(\mathfrak Sg\circ h)(h')^2+\mathfrak Sh+\tfrac12((g'\circ h)^2(h')^2-1) :: @schwarzchain
+> =(\mathfrak Sg\circ h)(h')^2+\mathfrak Sh+\tfrac12((g'\circ h)^2-1)(h')^2+\tfrac12((h')^2-1) :: insert and remove the intermediate squared derivative
+> =(S_{\rm circ}(g)\circ h)(h')^2+S_{\rm circ}(h) :: collect
+We have used these derivative identities only on the real circle. We next find the stress law there without requiring a holomorphic continuation of the motion.
+### The scalar acquired under transport
+!Result|Transport law of the stress on the circle|Assume A601–A605, A609 and A1201–A1202 with the real smooth lifted motion $g$ and the one-ray stress normalized by @chsixsmear. For each smooth real periodic $f$, conjugation by the ray implementer $U(g)$ gives the stress of $g_*f$ minus $(c/12)\operatorname{av}(S_{\rm circ}(g)f)\mathbf1$. For the reflected second ray of the same charge the combined vacuum mean is @transportmean, also for the joined profile @altvelocity. This computes the change of the generator mean under a spatial motion. [^6]
+Conjugate the one-parameter motion of $f$ by $g$. Its trajectories have velocity $g_*f$ by @twelvepush. By the smooth implementation result at @twelvephaselimit the conjugated exponential and the exponential of the pushed stress represent the same motion. Their ratio is a scalar phase because the representation is projective. The two group laws give a scalar character by @twelvecharacter. Denote its real frequency by $b_g(f)$. As in @flowconstant, equality of the one-parameter groups up to this character gives equality of the generator domains.
+=pushstress U(g)e^{\mathrm i t\mathsf T(f)}U(g)^*=e^{\mathrm i tb_g(f)}e^{\mathrm i t\mathsf T(g_*f)} :: scalar character
+> U(g)\mathsf T(f)U(g)^*=\mathsf T(g_*f)+b_g(f)\mathbf1 :: compare derivatives at zero
+For using two such equations in a commutator we need a common domain invariant under the implementing unitary. The bound for one ray after @weightedstress puts $\operatorname{Dom}L_0$ inside the domain of every smooth real stress on that ray. The reason is that finite joint energy cutoffs approach each vector of this domain in its first-energy graph norm, so the stresses on the cutoffs have converging images. Closedness gives the assertion. Write $\mathcal E=\operatorname{Dom}L_0$. A test whose pushforward is constant one compares the rotation domains before and after the motion.
+=twelveenergytransfer g_*(1/G)=1 :: @twelvepush
+> U(g)\mathsf T(1/G)U(g)^*=L_0+b_g(1/G)\mathbf1 :: @pushstress and constant profile
+> U(g)\operatorname{Dom}\mathsf T(1/G)=\mathcal E :: domains of the two sides
+> U(g)\mathcal E\subseteq\mathcal E :: one-ray bound
+> U(g)^*\mathcal E\subseteq\mathcal E :: apply the inclusion to the inverse motion, up to phase
+> U(g)\mathcal E=\mathcal E :: the inverse inclusion
+On this domain the stress action is linear in real tests by its absolutely convergent mode sum and graph approximation. The additive scalar in @pushstress is therefore real linear in $f$ as well. The same domain reasoning on the second ray uses $\bar L_0$. No finite multiplicity of an energy of just one ray has been used.
+### The commutator tested on vectors
+Let $v,f$ be real smooth periodic velocities and define their bracket by $[v,f]_* = v'f-v f'$. The sign is fixed by the order of conjugation in @pushstress. For individual Fourier modes write $w_n(\theta)=e^{-\mathrm i n\theta}$ for the complex conjugate of the test $e_n$ in @altmodeaction. Use the complex linear extension on the finite-energy space, where $\mathsf T(w_n)=L_{-n}$ by @chsixsmear. The two derivative orders in the scalar term can be checked on this basis.
+=twelvevirsingle [w_n,w_m]_*=-\mathrm i n w_nw_m+\mathrm i m w_nw_m :: differentiate each mode
+> =\mathrm i(m-n)w_{n+m} :: combine
+> w_n''' +w_n'=\big((-\mathrm i n)^3-\mathrm i n\big)w_n :: differentiate
+> =\mathrm i(n^3-n)w_n :: simplify powers
+> \operatorname{av}((w_n'''+w_n')w_m)=\mathrm i(n^3-n)\delta_{n+m,0} :: period average
+The noncentral term of the mode commutator must reproduce the bracket, while the central term is the negative multiple of that last average. Write the identity first on the common finite-energy space of A602.
+=weakvir \mathrm i[L_{-n},L_{-m}]=\mathrm i(m-n)L_{-n-m}+\tfrac{\mathrm ic}{12}((-n)^3+n)\delta_{-n-m,0}\mathbf1 :: @vir
+> =\mathrm i(m-n)L_{-n-m}-\tfrac{\mathrm i c}{12}(n^3-n)\delta_{n+m,0}\mathbf1 :: remove minus signs from mode labels
+> =\mathsf T([w_n,w_m]_*)-\tfrac c{12}\operatorname{av}((w_n'''+w_n')w_m)\mathbf1 :: @twelvevirsingle
+> \mathrm i[\mathsf T(v),\mathsf T(f)]=\mathsf T([v,f]_*)-\tfrac c{12}\operatorname{av}((v'''+v')f)\mathbf1 :: sum for trigonometric polynomials
+For general smooth tests the left side is used in matrix elements on $\mathcal E$. For $u,w\in\mathcal E$ the commutator without its prefactor means $\langle\mathsf T(v)u,\mathsf T(f)w\rangle-\langle\mathsf T(f)u,\mathsf T(v)w\rangle$. This interpretation only applies one stress to each vector. For a real trigonometric polynomial the coefficients at opposite frequencies are conjugates. By A604 the opposite modes are adjoints in pairings on the invariant space A602. Moving the outer stress of each product to the first slot there gives exactly these two terms. The polynomial partial sums and all derivatives converge by the Fourier bounds before @twelvephaselimit. The brackets therefore converge through four derivatives, enough for weighted Fourier convergence by the same bound with four integrations by parts. The scalar integrands converge uniformly through the derivatives displayed. Applying @weightedstress then passes the formula to smooth tests on finite-energy vectors. Finally use joint cutoffs converging in the first-energy graph norm for both inputs. Each of the four stress images converges in norm, giving the weak identity on $\mathcal E$.
+### Changing the variable in the central term
+Apply @weakvir to the inputs transformed by $U(g)^*$. This is allowed by @twelveenergytransfer. The two scalar additions in the transformed commutator cancel, since a real multiple of the identity has the same matrix element on either side of a symmetric operator. The remaining commutator is the one for the pushed velocities $V=g_*v$ and $F=g_*f$. Comparing its central term with the original one requires three derivatives in the new coordinate. Differentiation of a function evaluated at $g(\theta)$ introduces a factor $G=g'$, with $G'=pG$.
+=pushthird V(g)=Gv :: @twelvepush
+> GV'(g)=G'v+Gv' :: differentiate
+> V'(g)=pv+v' :: divide by G
+> GV''(g)=p'v+pv'+v'' :: differentiate
+> G'V''(g)+G^2V'''(g)=p''v+p'v'+p'v'+pv''+v''' :: product rule
+> G^2V'''(g)=p''v+2p'v'+pv''+v'''-G'V''(g) :: isolate the third derivative
+> =p''v+2p'v'+pv''+v'''-p(p'v+pv'+v'') :: use the second derivative and the logarithmic derivative
+> =v'''+(2p'-p^2)v'+(p''-pp')v :: collect by derivative
+The second derivative of the original velocity cancels out. The third derivative remains, along with corrections involving only the velocity and its first derivative. The central term still requires the first derivative of the pushed velocity. Adding it shifts the coefficient of the derivative of the velocity by the squared slope of the motion. Put $S=S_{\rm circ}(g)$ in this calculation.
+=twelvepushsum G^2(V'''+V')(g)=v'''+(2p'-p^2+G^2)v'+(p''-pp'+G^2p)v :: add the first derivative from @pushthird
+> 2S=2p'-p^2+G^2-1 :: @circlescalar
+> S'=p''-pp'+GG' :: differentiate
+> =p''-pp'+G^2p :: logarithmic derivative
+> G^2(V'''+V')(g)=v'''+v'+2Sv'+S'v :: substitute both coefficients
+The bracket itself also changes under the motion. The terms from stretching each of its two arguments cancel with each other.
+=twelvebracket [V,F]_*(g)=(v'+pv)Gf-Gv(f'+pf) :: @pushthird for each velocity
+> =G(v'f-vf') :: cancel the two terms with p
+> =(g_*[v,f]_* )(g) :: @twelvepush
+In the new central integral one factor of the derivative comes from the velocity $F$ and the other from changing the integration variable. The average is taken over one period, so changing the start of the period contributes no endpoint term.
+=twelvecentralchange \operatorname{av}((V'''+V')F)=\operatorname{av}((V'''+V')(g)F(g)G) :: change variable
+> =\operatorname{av}(G^2(V'''+V')(g)f) :: substitute F
+> =\operatorname{av}((v'''+v')f)+\operatorname{av}((2Sv'+S'v)f) :: @twelvepushsum
+The derivative of the circle Schwarzian can be moved to the two test functions. Their product with the Schwarzian is periodic, so it has the same value at the two ends.
+=pushbracket \operatorname{av}((2Sv'+S'v)f)=\operatorname{av}(2Sv'f)-\operatorname{av}(S(vf)') :: integration by parts
+> =\operatorname{av}(2Sv'f-Sv'f-Svf') :: product rule
+> =\operatorname{av}(S[v,f]_*) :: definition of the bracket
+Let $A$ and $A_*$ denote the old and new central averages from @twelvecentralchange. The commutator after transport can either be calculated in the old variables and then conjugated, or calculated directly on the new tests. Their noncentral parts agree by @twelvebracket. Comparing their scalar parts gives the missing sign.
+=twelvescalar b_g([v,f]_*)-\tfrac c{12}A=-\tfrac c{12}A_* :: @pushstress and @weakvir
+> b_g([v,f]_*)=-\tfrac c{12}(A_*-A) :: move the old average
+> =-\tfrac c{12}\operatorname{av}(S[v,f]_*) :: @twelvecentralchange and @pushbracket
+Every smooth real test of mean zero has a periodic primitive $v$. The bracket $[v,1]_*$ is its derivative. To include the missing constant test use $[\sin\theta,\cos\theta]_*= \cos^2\theta+\sin^2\theta=1$. Decomposing an arbitrary test into its mean and its mean-zero part and using real linearity gives $b_g(f)=-(c/12)\operatorname{av}(Sf)$ for all the tests claimed. This completes the one-ray transport law.
+### Combining the two orientations
+Apply the preceding argument to the combined implementer $\mathcal U(g)$ on each ray separately. This use of @pushstress only requires that conjugation send the specified ray motion to its pushed motion up to phase. On the first ray conjugating the pair consisting of the flow and the identity gives the pushed first flow paired with the identity, by the representation law in A1201. Thus @twelveenergytransfer applies to the combined implementer on the first-energy domain and @twelvescalar fixes its scalar there. On the second ray the same steps apply with the identity in the first slot and the reflected lift in the second. This treats the phases before adding the two expectations.
+For the joined profile use the approximants of @weightflow. Since $\mathcal U(g)^*\Omega$ belongs to both energy domains by the previous paragraph, the bound after @weightedstress gives convergence of the stress images there. Uniform convergence suffices for the scalar integral. The second map is $g_{\rm ref}(\theta)=-g(-\theta)$ and the reflected velocity is $f_{\rm ref}(\theta)=f(-\theta)$. Differentiating the map once and three times preserves the corresponding reflected derivatives. Differentiating twice reverses the sign.
+=twelvereflect g_{\rm ref}'(\theta)=g'(-\theta) :: chain rule
+> g_{\rm ref}''(\theta)=-g''(-\theta) :: differentiate
+> g_{\rm ref}'''(\theta)=g'''(-\theta) :: differentiate
+> p_{\rm ref}(\theta)=-p(-\theta) :: ratio
+> p_{\rm ref}'(\theta)=p'(-\theta) :: chain rule
+> S_{\rm circ}(g_{\rm ref})(\theta)=S_{\rm circ}(g)(-\theta) :: @circlescalar
+The reflected integral now has both factors evaluated at the negative angle. Substitution reverses the integration limits and the differential together, and periodicity gives the original integral. The stress at the pushed velocity has zero vacuum expectation on each ray by @oneraygen. For the generator in modular units the factor of two pi cancels the denominator in the angular average.
+=transportmean \langle\Omega,\mathcal U(g)G_f\mathcal U(g)^*\Omega\rangle=2\pi\left(-\tfrac c{12}\operatorname{av}(fS)-\tfrac c{12}\operatorname{av}(fS)\right) :: @tworaygen and equal charges A605
+> =-\frac c6\int_0^{2\pi}f(\theta)S_{\rm circ}(g)(\theta)\,d\theta :: combine rays and expand average
+For rotations the scalar vanishes. Return to the lift $g(\theta)=\theta+\epsilon\sin(2\theta)$ with $f=1$. The derivative term $p'$ integrates to zero by periodicity. The remaining terms can be evaluated to second order in the size of the displacement.
+=twelvesine G=1+2\epsilon\cos(2\theta) :: differentiate
+> G^2-1=4\epsilon\cos(2\theta)+4\epsilon^2\cos^2(2\theta) :: square
+> p=-4\epsilon\sin(2\theta)/G :: logarithmic derivative
+> p^2=16\epsilon^2\sin^2(2\theta)+O(\epsilon^3) :: inverse squared slope is one plus a uniform first-order error
+> \int_0^{2\pi}S\,d\theta=-8\pi\epsilon^2+2\pi\epsilon^2+O(\epsilon^3) :: @circlescalar, each squared oscillation integrates to pi
+> =-6\pi\epsilon^2+O(\epsilon^3) :: combine
+At $c=1$ and displacement amplitude $0.01$ radian, the leading term in @transportmean is $\pi\,10^{-4}$ in dimensionless modular units, approximately $0.0003141593$. Integrating the full circle Schwarzian in the Appendix to Chapter 12 gives $0.0003142850$ for the mean. The full value exceeds the leading term by about $1.26\times10^{-7}$. This compares a quadratic prediction with the smooth transport formula, without testing the existence of an underlying field theory.
+### A small change of position
+The bound for a larger arc in @largercost involves its full vacuum modular generator. We can now evaluate that generator by using the velocity for a single interval, extended across its complement. Let $J=(a,b)$ have midpoint $p$ and half-width $h$. The complementary interval $J'=(b,a+2\pi)$ has midpoint $p+\pi$ and half-width $\pi-h$. In this paragraph $F_J$ denotes the extension by the same cosine formula on the entire circle.
+=twelvefullprofile F_J(\theta)=\frac{\cos(\theta-p)-\cos h}{\sin h} :: @intervalvel
+> F_J'(\theta)=-\frac{\sin(\theta-p)}{\sin h} :: differentiate
+> F_J''(\theta)=-\frac{\cos(\theta-p)}{\sin h} :: differentiate
+> F_J'''(\theta)=\frac{\sin(\theta-p)}{\sin h} :: differentiate
+> F_J'''+F_J'=0 :: add
+> F_{J'}(\theta)=\frac{\cos(\theta-p-\pi)-\cos(\pi-h)}{\sin(\pi-h)} :: complementary midpoint and half-width
+> =-F_J(\theta) :: shift identities
+The flow of the full profile is Möbius on both oriented rays. Its generator in modular units agrees with $-\log\nabla_J$ by @intervalmotion10d. Indeed the unitaries implement the same motion and their scalar phases agree because both fix the vacuum. The stress fixes the vacuum at generator level since it contains only the three global modes. Each of these kills the vacuum by Chapter 6. Thus @transportmean with $F_K$ evaluates the expectation in @largercost for a motion localized inside $K$. Smoothness makes the integral finite. The localized replacement gives finiteness for arbitrary smooth transport on the smaller arc as well.
+### Inverse temperature along a chain of ions
+On the interior of $J$ the stress enters the generator of modular motion with weight $2\pi F_J$. In the thermal interpretation of Chapter 10C the coefficient of the local energy is proportional to the inverse temperature. Its shape can be compared without choosing an energy unit by dividing by the central coefficient. On the opposite arc the sign of the generator reverses. Only the positive profile inside $J$ enters this comparison.
+For an interval short compared with the circumference, hold the fractional position $u=(\theta-p)/h$ fixed as the angular half-length $h$ decreases. The center corresponds to zero and the endpoints to minus one and one. The common sine denominator drops out of the normalized profile. Taylor's formula for cosine has remainder bounded by the fourth power of the argument divided by 24 after the degree-three polynomial, since the fourth derivative has magnitude at most one.
+=twelveioncurve \frac{F_J(p+hu)}{F_J(p)}=\frac{\cos(hu)-\cos h}{1-\cos h} :: divide using @twelvefullprofile
+> =1-\frac{1-\cos(hu)}{1-\cos h} :: separate the center value
+> =1-\frac{h^2u^2/2+O(h^4)}{h^2/2+O(h^4)} :: Taylor formula for fixed u
+> =1-\frac{u^2+O(h^2)}{1+O(h^2)} :: divide by $h^2/2$
+> \longrightarrow1-u^2 :: denominator tends to one
+The inverse temperature vanishes at the two ends in this continuum profile. Halfway from the center to either end its ratio to the central value is $1-(1/2)^2=3/4$. This concerns the coefficients in the logarithm of a reduced state, not the temperature of the apparatus.
+Joshi and collaborators studied 51 trapped calcium ions. Long-range interactions in the preparation circuit produced a variational approximation to the ground state of an open spin chain with nearest-neighbor exchange. At the critical anisotropy $\Delta=1$ they fitted local coefficients $\beta_j$ in a model of the negative logarithm of the reduced density matrix, using spin measurements in 243 bases. The index $j$ locates a bond. Figure 2(b) gives separate fit parameters through twelve sites. For longer blocks they imposed a quadratic dependence on position, so the shape of those curves cannot provide an independent test of the parabola. [^8]
+For the twelve-site block in the interior of the chain, use the middle bond $j=20$ and place the two cuts six spacings away. The blue square centers at bonds 17, 20 and 23 in the lower left plot give approximately $12.4,19.9,15.7$ in the authors' coefficient units. The two outer bonds here are equally far from the center.
+=twelveionread [DEFINED] u_j=(j-20)/6 :: position in units of the half-length
+> u_{17}=-1/2,\quad u_{23}=1/2 :: insert bond positions
+> \beta_{17}/\beta_{20}\simeq12.4/19.9 :: read the left bond relative to the center
+> \simeq0.62 :: divide
+> \beta_{23}/\beta_{20}\simeq15.7/19.9 :: read the right bond relative to the center
+> \simeq0.79 :: divide
+The two ratios lie about $0.13$ below and $0.04$ above the continuum value. A half-height of a plotted square spans about one coefficient unit. The caption mentions jackknife error bars after discussing the separate fidelity test in panel (c). Neither the text nor the plot supplies individual numerical uncertainties for the three coefficients used here. The plot therefore supports a comparison of the rise toward the center, without a statistical test of the two discrepancies. The finite spacing, open ends and approximate preparation also distinguish this chain from a vacuum interval on a circle.
+### The cost of a small displacement
+!Result|A small displacement costs second order|Under A601–A605, A609, A1102–A1103 and A1201–A1202 let $g_t$ be a smooth path of spatial lifts starting at the identity. Suppose $J$ and all its small images have closures in a fixed proper arc $K$, with a common positive distance from the ends of $K$. Then $0\le d_{g_t J}(g_t)\le C_Jt^2$ for sufficiently small absolute time. This removes the individual calibration costs from a first derivative of the mutual information difference.
+Start with a path supported inside $K$. Write $v(\theta)=\partial_tg_t(\theta)|_{t=0}$. Smoothness on a compact range of times and angles bounds the second time derivatives of the lift and of its first three spatial derivatives. Taylor's remainder is therefore bounded by a constant times $t^2$ uniformly for these four quantities. In particular the slope stays bounded away from zero.
+=firstschwarz g_t(\theta)=\theta+t v(\theta)+O(t^2) :: uniform Taylor formula through three spatial derivatives
+> g_t'=1+t v'+O(t^2) :: first spatial derivative
+> (g_t')^{-1}=1-t v'+O(t^2) :: reciprocal near one
+> g_t'''/g_t'=t v'''+O(t^2) :: multiply the third derivative by the reciprocal
+> (g_t''/g_t')^2=O(t^2) :: second derivative is of first order in time
+> ((g_t')^2-1)/2=t v'+O(t^2) :: expand the square
+> S_{\rm circ}(g_t)=t(v'''+v')+O(t^2) :: @circlescalar
+The linear coefficient is generally nonzero at individual points. It is the integral against the full interval velocity that cancels. Every boundary term below vanishes because both factors and all derivatives match after a full period.
+=twelvefirstcancel \int F_K(v'''+v')=\int F_Kv'''+\int F_Kv' :: separate the full-period integrals
+> =-\int F_K'v''+\int F_Kv' :: integrate the third derivative once
+> =\int F_K''v'+\int F_Kv' :: integrate twice
+> =-\int F_K'''v+\int F_Kv' :: integrate three times
+> =-\int(F_K'''+F_K')v :: integrate the last term
+> =0 :: @twelvefullprofile
+Since $F_K$ is bounded, integrating the uniform remainder in @firstschwarz still gives a quadratic bound in time. For a general path pick a fixed smooth cutoff $\chi$ supported in $K$ and equal to one on a neighborhood of all the old and new arcs. The uniform margin permits this choice. Unlike a large displacement, a sufficiently small one allows direct cutoff of the difference from the identity.
+=twelvecutpath [DEFINED] h_t(\theta)=\theta+\chi(\theta)(g_t(\theta)-\theta) :: localized displacement
+> h_t'=1+\chi'(g_t-\operatorname{id})+\chi(g_t'-1) :: product rule
+> =1+O(t) :: fixed cutoff and uniform expansion
+> h_t'>0 :: sufficiently small absolute time
+The inverse maps agree on the new arc because the two increasing maps agree on the old one. Thus @twelvelocalagree gives the same transported state on the tested arc. Only the localized lift enters the larger-arc expectation.
+=quadraticcost 0\le d_{g_tJ}(g_t) :: relative entropy
+> d_{g_tJ}(g_t)=d_{g_tJ}(h_t) :: inverse actions agree on the new arc
+> \le d_K(h_t) :: restriction
+> =-\frac c6\int F_K S_{\rm circ}(h_t) :: @largercost and @transportmean for the localized lift
+> \le C_Jt^2 :: @firstschwarz and @twelvefirstcancel for the localized path
+Each single detector may use its own larger interval. These larger intervals can overlap. Figure 12.2 shows the nested arrangement for one of them and the still smaller test used later to approach an endpoint.
+%localwindows
+### Measuring the stress alone
+An observer with only stress measurements has access to fewer operations. We can still ask for the same single-arc comparison because both preparations arise from the vacuum and changes of position. On one oriented ray take the von Neumann algebra generated by the implementers of smooth motions supported strictly inside the interval. On the diamond use the algebra generated by both ray collections. These families of smaller algebras form the stress subnet. Its vacuum space is the closed span of all products of such operations, allowing all proper intervals, applied to $\Omega$.
+!Result|Single-arc cost on the stress subnet|Assume A601–A605, A609, A1102–A1103, A1201–A1202 and a one-dimensional joint zero-energy space spanned by the vacuum as in A702. Use the stress subnet just specified and a smooth spatial transport of the vacuum. Restricting the two states to the stress subnet leaves their single-arc relative entropy unchanged. The two ray actions are a tensor product on its vacuum space, and the single-arc cost is the sum of the two finite ray costs. This identifies what an observer restricted to stress can detect.
+The local implementation argument after @twelvelocalagree puts the smaller algebras inside the original ones. In particular a motion supported on one ray inside a proper interval belongs to the diamond algebra for that interval paired with any proper interval in the other coordinate. Local motions on different rays commute as operators. To see the separation in the cylinder lifts, take respective supports inside $(a,b)$ on the first ray and $(d,e)$ on the second. Choose the unused first interval of the second diamond strictly inside $(b,a+2\pi)$ and the unused second interval of the first diamond strictly inside $(e,d+2\pi)$. The differences of the ray coordinates, second diamond minus first diamond, then lie respectively in $(0,2\pi)$ and $(-2\pi,0)$. Adding any integer multiple of a turn to the first difference and subtracting it from the second still leaves opposite signs. By @doublecone the two diamonds are spacelike separated on the cylinder. Locality then gives commutation of the operators themselves. This last step rules out any ambiguity of a scalar in exchanging their order.
+The modular motion of a diamond in @intervalmotion10d sends each smaller supporting interval to another interval in the same ray arc. Scalar phases do not affect the generated algebra. Applying the inverse modular motion gives the reverse inclusion, so that the subnet algebra is preserved by the modular group. The conditional expectation of @compress is therefore available. Its use requires the transported vector to belong to the closure of the local subnet orbit.
+### Decomposing a smooth motion into local ones
+We first show that a smooth implementer preserves the global subnet vacuum space. Cover the circle by finitely many open intervals with closures inside proper arcs. Choose smooth nonnegative cutoffs supported inside those arcs and positive on the smaller intervals, as after @twelveinterpolate. Their sum is positive by the covering property. Divide each by that sum to obtain functions $\chi_i$ adding to one. For a lift $g$ close to the identity in both value and first derivative, let $g_0$ be the identity and introduce the cutoffs one at a time.
+=twelvefragment [DEFINED] s_j=\sum_{i=1}^j\chi_i :: partial cutoff
+> [DEFINED] g_j=\operatorname{id}+s_j(g-\operatorname{id}) :: partial motion
+> g_j'=1+s_j'(g-\operatorname{id})+s_j(g'-1) :: product rule
+> |g_j'-1|\le\|s_j'\|_\infty\|g-\operatorname{id}\|_\infty+\|g'-1\|_\infty :: each partial cutoff lies between zero and one
+> g_j'>0 :: use one sufficiently small neighborhood for the finite list
+> g_j-g_{j-1}=\chi_j(g-\operatorname{id}) :: successive cutoffs
+Each motion $g_j\circ g_{j-1}^{-1}$ differs from the identity only on the image of the support of the new cutoff under the preceding partial motion. This compact set fits in a proper interval. Composing these increments in order cancels intermediate inverses. The last cutoff sum is one, so their product gives $g$. For a large lift use the interpolation of @twelveinterpolate and take small relative steps between successive maps. The slope of the interpolation has a uniform positive lower bound. The relative step has displacement bounded by the parameter step times $\|g-\operatorname{id}\|_\infty$ and derivative error bounded by the step times $\|g'-1\|_\infty$ divided by that lower bound, by the inverse derivative formula. Finitely many equal steps suffice. Scalar factors in the implementing product belong to the algebra. Therefore every such implementer preserves the closed span of the global orbit.
+On this space the subnet is Möbius covariant by transport of the supports. The two rotation energies remain nonnegative on the invariant space and the vacuum is globally cyclic there by construction. The local cyclicity argument from @vacword through @tbseparate applies on this space. The closed orbit under a single local stress algebra thus already contains the transported vector as well as the vacuum.
+=twelvesubnet [DEFINED] p=\text{projection onto the local stress orbit closure} :: the whole subnet vacuum space
+> p\Omega=\Omega :: identity in the local algebra
+> p\mathcal U(g)\Omega=\mathcal U(g)\Omega :: global preservation and local cyclicity
+> \langle y,\mathcal E(a)y\rangle=\langle y,papy\rangle :: @compress for either vector y
+> =\langle y,ay\rangle :: both vectors fixed by p
+The conditional expectation $\mathcal E$ preserves both states. The equality criterion after @schwarzexpect now gives equality of the relative entropies before and after restriction.
+### The two ray contributions
+Write $P_1,P_2$ for the zero-energy projections of the two rotations. An operation $a$ generated on the first ray commutes with the second rotation because the latter is a product of localized second-ray motions up to phase, by @twelvefragment. Thus $a^*\Omega$ has zero second energy. For a second-ray operation $b$, the vector $b\Omega$ has zero first energy. Their overlap only sees the intersection of these two zero-energy spaces.
+=twelvesubproduct \omega(ab)=\langle a^*\Omega,b\Omega\rangle :: adjoint
+> =\langle P_2 a^*\Omega,P_1b\Omega\rangle :: opposite energies zero
+> =\langle a^*\Omega,P_2P_1b\Omega\rangle :: self-adjoint projection
+> P_2P_1=\ket\Omega\bra\Omega :: commuting projections and unique joint vacuum
+> \omega(ab)=\langle a^*\Omega,\Omega\rangle\langle\Omega,b\Omega\rangle :: insert the vacuum projection
+> =\omega(a)\omega(b) :: adjoint
+Testing this identity on products within each ray gives the full inner products, which are needed to identify the spaces themselves.
+=twelvesubspace \langle a_1b_1\Omega,a_2b_2\Omega\rangle=\omega(b_1^*a_1^*a_2b_2) :: adjoint of a product
+> =\omega(a_1^*a_2b_1^*b_2) :: commute the different ray actions
+> =\omega(a_1^*a_2)\omega(b_1^*b_2) :: @twelvesubproduct
+> =\langle a_1\Omega,a_2\Omega\rangle\langle b_1\Omega,b_2\Omega\rangle :: adjoints
+Thus sending $a\Omega\otimes b\Omega$ to $ab\Omega$ preserves inner products and extends linearly to an isometry on the completed tensor product of the two ray vacuum spaces. The commuting actions allow every finite word to be grouped by ray. Its image is therefore dense in the subnet vacuum space and closed by completeness. Under this unitary identification the vacuum and its transported vector are both products. In the product spectral representation before @twelveproductunit the negative logarithm of a product of positive readings is the sum of the two negative logarithms. Each negative part of the latter functions is integrable by @relmoment. We may integrate those parts first and then add the nonnegative integrals. The total is the finite cost bounded by @largercost. Hence neither ray cost can be infinite, and their sum is the observed single-arc cost.
+### A finite displacement of one arc
+Even when both endpoints of an arc stay fixed, the slopes at the ends can change. The cost of this motion can be found by replacing it with motions localized inside the arc. A direct replacement over a short interval may produce a large second derivative. The weight of the second derivative near each end determines how slowly the replacement must occur.
+Take $J=(a,b)$ and a smooth spatial lift $h$ fixing both $a,b$. Write $l=\log h'$, which is smooth and periodic since the derivative is positive and periodic. Derivatives in this calculation are with respect to angle. The candidate cost for both rays has two contributions. The first weights the logarithm of the slope by minus the second derivative of the interval velocity. The second weights the square of the angular derivative of that logarithm, plus one minus the squared slope, by half the interval velocity. The integral of their sum carries a factor of one sixth of the charge.
+=arcfunctional [DEFINED] C_J(h)=\frac c6\int_a^b\left[-F_J''l+\frac{F_J}2\left((l')^2+1-(h')^2\right)\right]d\theta :: full interval velocity of @twelvefullprofile
+!Result|The exact cost of one arc|Under A601–A605, A609, A1102–A1103 and A1201–A1202, use single-interval duality from @intervalmotion10d. For a smooth increasing lift $h$ with smooth inverse fixing both endpoints of $J$, the actual single-arc cost $d_J(h)$ in @arccost equals $C_J(h)$ in @arcfunctional. For a change on just the first ray the prefactor is $c/12$. This will give a finite-displacement check of the calibration of the four arcs.
+The circle Schwarzian in @circlescalar contains $l''$. Transferring its two derivatives to the interval velocity leaves an endpoint term at each end. We keep these terms even though the velocity itself vanishes there.
+=arcboundary -\int_a^b F_J l''=-[F_J l']_a^b+\int_a^b F_J'l' :: integrate once
+> =\int_a^bF_J'l' :: endpoint values of @intervalends
+> =[F_J'l]_a^b-\int_a^b F_J''l :: integrate a second time
+> =-l(b)-l(a)-\int_a^b F_J''l :: slopes minus one at b and plus one at a
+> -\tfrac c6\int_a^bF_JS_{\rm circ}(h)=C_J(h)-\tfrac c6(l(b)+l(a)) :: @circlescalar and @arcfunctional
+> =C_J(h)-\tfrac c6\log(h'(a)h'(b)) :: add logarithms
+If the motion is the identity near the complement, both slopes equal one and the boundary term vanishes. The circle Schwarzian is zero outside the arc as well. Its implementing unitary belongs to $\mathcal A(J)$ by local implementation. Applying the equality for the local unitary in @largercost directly on $J$ gives $d_J(h)=C_J(h)$ in this case. We first recover an upper bound by such localized operations for any endpoint-fixing motion.
+### A cutoff in logarithmic distance
+Let $r$ be the distance from the nearer endpoint, measured inside the arc. At the left end $r=\theta-a$ and at the right end $r=b-\theta$. Since $h$ fixes both ends, the mean value theorem gives $|h(\theta)-\theta|\le M r$ there, with $M=\sup|h'-1|$. An ordinary cutoff on an interval of width $\delta$ can have first derivative of size $1/\delta$ and second derivative of size $1/\delta^2$. The second derivative of the modified motion can then be of size $1/\delta$. Even weighted by the velocity, which vanishes linearly at the end, the corresponding estimate for its square contains $\int_0^\delta r/\delta^2\,dr=1/2$. This bound does not tend to zero.
+Use a smooth cutoff $\eta$ increasing from zero to one on $[0,1]$, constant beyond the endpoints, as constructed after @twelveinterpolate. For sufficiently small $0<\delta<1$ take disjoint collars of width $\delta$ and set $N=|\log\delta|>1$. The transition occurs over an interval of length $N$ in the logarithm of distance.
+=logcollar [DEFINED] z=\log(r/\delta^2)/N :: rescaled logarithmic distance
+> z(\delta^2)=0 :: logarithm of one
+> z(\delta)=1 :: negative logarithm of delta equals N
+> [DEFINED] \chi_\delta(r)=\eta(z) :: transition from zero to one
+> [DEFINED] h_\delta(\theta)=\theta+\chi_\delta(r)(h(\theta)-\theta) :: replace the displacement in either collar
+For $\delta=0.1$ radian the motion is the identity up to a distance of $0.01$ radian and agrees with the old one at a distance of $0.1$ radian. Figure 12.3 enlarges the left transition. Keep $h$ on the middle portion of $J$ and the identity outside $J$. The cutoff is constant on the outer sides of both joins, so these extensions are smooth.
+%logwindows
+On the transition write $s=1$ at the left end and $s=-1$ at the right. Then $r'=s$. A prime on the cutoff below means the angular derivative of the composite. The first derivative picks up the orientation, while the second contains its square.
+=twelvecollarder z'=s/(rN) :: logarithm and constant orientation
+> z''=-s^2/(r^2N) :: derivative of the reciprocal
+> =-1/(r^2N) :: either end
+> \chi_\delta'=s\eta'(z)/(rN) :: chain rule
+> \chi_\delta''=\eta''(z)(z')^2+\eta'(z)z'' :: product rule
+> =\frac{\eta''(z)}{r^2N^2}-\frac{\eta'(z)}{r^2N} :: substitute both derivatives
+Let $K_1=\sup|\eta'|$ and $K_2=\sup|\eta''|$. The absolute derivatives are bounded respectively by $K_1/(rN)$ and $(K_1+K_2)/(r^2N)$ since $N>1$. Differentiate the modified lift while retaining the factor that vanishes where the two maps agree at the endpoint.
+=collarcontrol h_\delta'=1+\chi_\delta(h'-1)+\chi_\delta'(h-\operatorname{id}) :: product rule
+> =1-\chi_\delta+\chi_\delta h'+\chi_\delta'(h-\operatorname{id}) :: isolate the convex average
+> |\chi_\delta'(h-\operatorname{id})|\le K_1 M/N :: cancel r against the displacement bound
+> h_\delta''=\chi_\delta h''+\chi_\delta'(h'-1)+\chi_\delta'(h'-1)+\chi_\delta''(h-\operatorname{id}) :: differentiate the first line
+> =\chi_\delta h''+2\chi_\delta'(h'-1)+\chi_\delta''(h-\operatorname{id}) :: combine
+> |h_\delta''|\le\sup|h''|+\frac{2K_1M}{rN}+\frac{(K_1+K_2)M}{rN} :: derivative and displacement bounds
+The convex average in the first derivative lies between $\min(1,\inf h')>0$ and $\max(1,\sup h')$. Taking $N$ large makes its error smaller than half that positive lower bound. Thus the localized lifts are diffeomorphisms with first derivatives bounded above and away from zero uniformly in the cutoff. Their logarithms are uniformly bounded. In @arcfunctional only the derivative of that logarithm can be large. Its square is bounded by a constant times $1+1/(r^2N^2)$ by the second derivative estimate, the lower slope bound and $(x+y)^2\le2x^2+2y^2$. The interval velocity is bounded by a constant times $r$ by @intervalends and smoothness.
+=collarerror \int_{\delta^2}^{\delta}r\left(1+\frac1{r^2N^2}\right)dr=\int_{\delta^2}^\delta r\,dr+\frac1{N^2}\int_{\delta^2}^{\delta}\frac{dr}r :: expand
+> =\frac{\delta^2-\delta^4}2+\frac{\log\delta-\log\delta^2}{N^2} :: evaluate the primitives
+> =\frac{\delta^2-\delta^4}2+\frac1N :: logarithmic width
+> \longrightarrow0 :: delta decreases to zero and N increases without bound
+The original integrand was bounded on the closed arc. Its omitted part and the remaining uniformly bounded terms from the modified integrand have total size at most a constant times the widths of the collars. Thus the candidate cost of the localized motion tends to that of the original one.
+### Recovering the full interval from interior tests
+For a smaller arc $H$ with closure inside $J$ as in Figure 12.2, the inverse image of its closure under $h$ stays away from both endpoints. For sufficiently small cutoff the two forward maps agree there and on a neighborhood. Their inverses then agree on $H$. The restricted transported states agree by @twelvelocalagree.
+=twelveinterior d_H(h)=d_H(h_\delta) :: same inverse action on H
+> \le d_J(h_\delta) :: @restrictrel
+> =C_J(h_\delta) :: local unitary case after @arcboundary
+> d_H(h)\le C_J(h) :: take the limit with H fixed
+The cutoff that suffices depends on the smaller arc, so $H$ stays fixed while $\delta$ goes to zero. Increase a nested sequence of interior arcs $H_n$ to $J$, exhausting every compact subarc. The costs increase by @restrictrel. We next verify that their limit gives the full cost. For the two states $\psi=\omega_J$ and $\phi=\omega_{h,J}$ let $R_n(t)$ denote the supremum in @optrials over operations in $\mathcal A(H_n)$ and $R(t)$ the corresponding supremum over $\mathcal A(J)$. Here $t>0$ is the resolvent parameter.
+The union of the nested algebras is a unital star algebra. It generates the large one by @tadensecones. By Kaplansky density at @taoffdiag in Chapter 10A every operation in the latter is approximable with a common norm bound, strongly together with its adjoint, by operations in the union. The two square terms in @optrials are squared norms of these actions on the two representing vectors. They converge, as does the linear term. Hence each trial value is bounded by the increasing limit of the smaller suprema. The opposite inequality follows by inclusion, proving $R_n(t)\uparrow R(t)$.
+For integration in $t$ we need a nonnegative increasing sequence. The same scalar trial is available in every interior algebra.
+=twelveresolvetrial [DEFINED] a=(1+t)^{-1}\mathbf1 :: scalar trial
+> 2\operatorname{Re}\psi(a)-t\psi(a^*a)-\phi(aa^*)=\frac2{1+t}-\frac t{(1+t)^2}-\frac1{(1+t)^2} :: states have unit mass
+> =\frac1{1+t} :: combine fractions
+> R_n(t)-(1+t)^{-1}\ge0 :: supremum over all trials
+> d_{H_n}(h)=\int_0^\infty (R_n(t)-(1+t)^{-1})\,dt :: @optrials and @tdintegrated
+> \lim_n d_{H_n}(h)=\int_0^\infty (R(t)-(1+t)^{-1})\,dt :: monotone convergence
+> =d_J(h) :: full resolvent formula
+Thus @twelveinterior gives $d_J(h)\le C_J(h)$. For the complement use the lifted endpoints $b,a+2\pi$. The lift fixes the second by periodicity of its displacement. Use $F_{J'}$ with the endpoint slopes of @intervalends and measure both collar distances inside $J'$. Then @collarcontrol and @collarerror apply there, and @twelveinterior followed by @twelveresolvetrial on arcs exhausting $J'$ gives $d_{J'}(h)\le C_{J'}(h)$. It remains to rule out a common shortfall in both.
+### Recovering equality from the complement
+Let $\zeta=\mathcal U(h)\Omega$. Since $h$ preserves both arcs, $\zeta$ is cyclic and separating for both algebras. Single-interval duality from @intervalmotion10d identifies them as commutants. Take the two restrictions of $\zeta$ as references $P_h,Q_h$. The spatial derivative for this pair is the ordinary modular operator of $\zeta$. In fact, using $\zeta$ to represent the right state in @spatialform gives the squared form $\|a^*\zeta\|^2=P_h(aa^*)$ on the reversal core. Conjugating the vacuum reversal by the implementing unitary gives precisely that reversal because the algebra is preserved. The two costs are finite by @largercost, so @spatialmean applies with the actual vacuum as the tested vector.
+=arcdeficit d_J(h)-d_{J'}(h)=\langle\Omega,(-\log\partial(P_h\mid Q_h))\Omega\rangle :: @spatialmean
+> =\langle\Omega,\mathcal U(h)(-\log\nabla_J)\mathcal U(h)^*\Omega\rangle :: transported reversal
+> =-\frac c6\int_0^{2\pi}F_J S_{\rm circ}(h)\,d\theta :: @transportmean for the full interval profile
+> =-\frac c6\int_J F_J S_{\rm circ}(h)+\frac c6\int_{J'}F_{J'} S_{\rm circ}(h) :: @twelvefullprofile
+> =C_J(h)-\tfrac c6\log(h'(a)h'(b))-C_{J'}(h)+\tfrac c6\log(h'(b)h'(a+2\pi)) :: @arcboundary on each arc
+> =C_J(h)-C_{J'}(h) :: periodic derivatives
+The two nonnegative differences $C-d$ coincide. We can now keep the original motion on $J$ and reduce the cost on its complement. Use $1-\chi_\delta$ as the displacement multiplier in @logcollar on the complementary side only, retaining $h$ on $J$. Call this new lift $k_\delta$. It matches $h$ near the endpoints on both sides and equals the identity beyond the complementary collars. Its first and second cutoff derivatives are the negatives of those in @twelvecollarder. The multiplier stays between zero and one, so @collarcontrol again gives a positive first derivative for large $N$. The cost on the complement vanishes in the limit by @collarerror and the shrinking portions where $h$ itself remains. On $J$ the cost and the candidate integral are unchanged, since the two inverse maps agree there.
+=onearcexact 0\le C_J(h)-d_J(h) :: @twelveinterior and exhaustion
+> C_J(h)-d_J(h)=C_J(k_\delta)-d_J(k_\delta) :: identical action on J
+> =C_{J'}(k_\delta)-d_{J'}(k_\delta) :: @arcdeficit for the modified map
+> \le C_{J'}(k_\delta) :: relative entropy is nonnegative
+> C_J(h)-d_J(h)=0 :: upper bound tends to zero
+> d_J(h)=C_J(h) :: rearrange
+If only the first ray moves and the second stays fixed, the same physical diamond and complement are still preserved. In @transportmean the second scalar contribution vanishes. The upper bound, complementary difference and cutoff proof apply with coefficient $c/12$ throughout. For a Möbius map preserving both endpoints the vacuum is unchanged, the circle Schwarzian is zero and the endpoint slopes multiply to one. The latter identity follows from the difference and derivative formulas of @mobdiff at the two fixed marks. Indeed, the squared chord is unchanged, so the product of the derivative magnitudes is one. The angular derivatives equal these magnitudes because the circle has unit radius and orientation is preserved. In that case both costs vanish.
+### A numerical comparison of the two cutoffs
+Choose $J=(0,\pi)$, central charge $c=12$ and $h(\theta)=\theta+0.24\sin\theta+0.08\sin(2\theta)+0.03(1-\cos(2\theta))$. Both endpoints are fixed. The slope differs from one by at most $0.24+0.16+0.06=0.46$, so the original lift is increasing. The velocity on the first semicircle is $\sin\theta$. For distance $r$ along either semicircle from its nearer endpoint the corresponding velocity is $\sin r$. Write $H=h'$ and $B=h''$ in the integrand. Recompute the slope and second derivative for each modified lift in the two cutoff columns. The factor of two below uses both rays.
+=twelvecollartable F_J''=-F_J :: semicircle
+> [DEFINED] j(\theta)=2\sin r\left[\log H+\tfrac12((B/H)^2+1-H^2)\right] :: integrand in @arcfunctional with charge twelve
+> \begin{array}{c|rrr}\text{arc}&\text{original}&\text{inside cutoff}&\text{reversed cutoff}\\\hline J&0.064419226&0.065963064&0.001543852\\J'&0.056879583&0.058423420&0.001543852\end{array} :: numerical integration in nats at N equal to 128
+In the Appendix to Chapter 12 the original column is evaluated in angle. The transition in the other columns is integrated in the rescaled logarithm of distance, which avoids subtracting nearly coincident angles. At this finite width the inside cutoff for $J$ exceeds the original by about $0.001544$ nat. Reversing the cutoff leaves a cost of about the same size on the complementary side. Equality at a fixed width was never needed. The limit is justified by the derivative and integral bounds above.
+## 12.3 | The mean
+Sliding one mark changes the lengths of two arcs and leaves two alone. We know the cost of changing each calibration, so we can compare the mean of the generator at the two configurations. Throughout this section use open arcs with four distinct endpoints. Equality of the opposite pair algebra with the commutant is assumed, and @twelvemarkmap transports it to every other ordered configuration. Finiteness of the two mutual informations follows from the thermal and split assumptions by @logend. The bound on the number of light states discussed in Scope note 1 is not needed for this mean.
+### Transporting the two references
+Write $\mathbf a=(\theta_1,\theta_2,\theta_3,\theta_4)$ for the old positions and $g\mathbf a$ for their images under a smooth spatial lift. Let $m(\mathbf a)$ be the vacuum mean in @flowconstant. It equals the mutual information on the first pair minus that on the second by @spatialmean. At the new positions we will compare the actual vacuum with the transported products $P_g,Q_g$ obtained from $P,Q$ by moving the preparations with $U=\mathcal U(g)$. For operations $a',b'$ on $gA,gC$ respectively their inverse conjugates lie in the original two arc algebras.
+=twelvecarried P_g(a'b')=P(U^*a'b'U) :: pull back the test
+> =P((U^*a'U)(U^*b'U)) :: insert the identity
+> =\omega_A(U^*a'U)\omega_C(U^*b'U) :: product on the old arcs
+> =\omega_{g,gA}(a')\omega_{g,gC}(b') :: @arccost
+> Q_g(c'd')=\omega_{g,gB}(c')\omega_{g,gD_{\rm arc}}(d') :: pull back the two tests on the opposite pair
+These products determine the states on finite sums by linearity. Bounded strong approximation and normality then determine the states on the generated algebras. They need not be the products of the actual vacuum marginals at the new positions.
+The spatial form at @spatialform admits a direct comparison on its defining core. Let $\xi_Q$ represent the old right reference. The vector $U\xi_Q$ represents the transported right reference because its expectation is the old expectation of the pulled-back operation. For $a$ in the old left algebra, denote the corresponding new operation by $a'=UaU^*$. The new core vector $a'U\xi_Q$ equals $Ua\xi_Q$.
+=twelveformmove \|\partial(P_g\mid Q_g)^{1/2}Ua\xi_Q\|^2=P_g(a'(a')^*) :: @spatialform
+> =P(U^*a'(a')^*U) :: pull back
+> =P(aa^*) :: cancel unitaries
+> =\|\partial(P\mid Q)^{1/2}a\xi_Q\|^2 :: original form
+The unitary maps the whole old core onto the new one. Taking the closures identifies the forms, and uniqueness after @spatialform identifies the positive operators. We can now take their logarithms while keeping the physical vacuum in the expectation fixed.
+=transportdata \partial(P_g\mid Q_g)=U\partial(P\mid Q)U^* :: transported closed form
+> [DEFINED] D_g=-\log\partial(P_g\mid Q_g) :: generator for the carried products
+> D_g=UDU^* :: logarithm under unitary conjugation
+> =UG_fU^*+m(\mathbf a)\mathbf1 :: @flowconstant
+> \langle D_g\rangle=m(\mathbf a)+\langle UG_fU^*\rangle :: unit vacuum
+> =m(\mathbf a)-\frac c6\int_0^{2\pi}f S_{\rm circ}(g)\,d\theta :: @transportmean
+To obtain the mean for the carried products, subtract from the original mean the integral of the alternating velocity times the circle Schwarzian, scaled by one sixth of the charge. It also has a second expression in terms of the new mutual informations. Denote the actual vacuum restrictions at the new positions by $\rho_g$ on $gA,gC$ and $\nu_g$ on $gB,gD_{\rm arc}$. They are faithful normal states by §11.3. The four single-arc costs are finite by @largercost. Together with @logend this verifies the three finiteness requirements of @chainproduct on each pair.
+=calbalance D_{\rm rel}(\rho_g\Vert P_g)=I(gA{:}gC)+d_{gA}(g)+d_{gC}(g) :: first pair, @chainproduct
+> D_{\rm rel}(\nu_g\Vert Q_g)=I(gB{:}gD_{\rm arc})+d_{gB}(g)+d_{gD_{\rm arc}}(g) :: second pair, @chainproduct
+> \langle D_g\rangle=D_{\rm rel}(\rho_g\Vert P_g)-D_{\rm rel}(\nu_g\Vert Q_g) :: @spatialmean for the carried references
+> =m(g\mathbf a)+d_{gA}(g)+d_{gC}(g)-d_{gB}(g)-d_{gD_{\rm arc}}(g) :: substitute both costs
+> =m(g\mathbf a)+\sum_{i=1}^4\epsilon_i d_{g I_i}(g) :: alternating signs
+> m(g\mathbf a)=\langle D_g\rangle-\sum_{i=1}^4\epsilon_i d_{g I_i}(g) :: isolate the new mean
+In particular the calibration cost for a positive arc is subtracted in recovering the new mean. This sign comes from taking the physical vacuum first in @arccost.
+### Displacing a single mark
+!Result|First change of the mean|Assume A601–A605, A609, A702, A1101–A1107, A1201–A1202 and the vacuum split identifications of §11.3 with finite pair mutual informations. Let $v$ be smooth, periodic and constant with value $v_i$ near each mark. Put $\mathbf v=(v_1,v_2,v_3,v_4)$ and $g_t=\operatorname{id}+tv$ with $|t|\sup|v'|<1$. Then $m(\mathbf a+t\mathbf v)-m(\mathbf a)=(ct/6)\sum_iJ_iv_i+O(t^2)$, with the jumps of @altjumps. This gives each partial derivative without assuming differentiability of entropy.
+Choose the four constants arbitrarily. Multiplying them by smooth cutoffs with disjoint supports around the four marks and adding gives the required velocity. Each cutoff can be chosen equal to one in a neighborhood of its own mark by the construction after @twelveinterpolate. Then the slope of $g_t$ is at least $1-|t|\sup|v'|>0$ and the endpoint shifts are exactly $tv_i$. Choose for each original arc a larger proper arc leaving a positive margin. Uniform convergence to the identity keeps the new closed arcs inside those respective larger arcs for sufficiently small times.
+The four terms in the signed cost sum are bounded in absolute value by their individual constants times $t^2$ by @quadraticcost. Their total error is at most the sum of those constants times $t^2$. The remainder in @firstschwarz is uniform in angle. Multiplication by the bounded function $f$ and integration therefore preserves its second order. This leaves the first-order stress contribution.
+=firstmean m(\mathbf a+t\mathbf v)-m(\mathbf a)=\langle D_{g_t}\rangle-m(\mathbf a)-\sum_i\epsilon_i d_{g_t I_i}(g_t) :: @calbalance
+> =\langle D_{g_t}\rangle-m(\mathbf a)+O(t^2) :: four cost bounds
+> =-\tfrac c6\int_0^{2\pi}f S_{\rm circ}(g_t)\,d\theta+O(t^2) :: @transportdata
+> =-\tfrac{ct}6\int_0^{2\pi}f(v'''+v')\,d\theta+O(t^2) :: @firstschwarz
+> =\tfrac{ct}6((\partial^3+\partial)f)(v)+O(t^2) :: both derivative orders are odd by @alttest
+> =\tfrac{ct}6\sum_i J_i v_i+O(t^2) :: point masses in @altmodes
+Moving a single mark by setting its entry to one and the others to zero gives a two-sided derivative. Indeed division by $t$ leaves an error bounded by a constant times $|t|$, which tends to zero. The derivative is $c/6$ times the jump at that mark. For positive arc lengths these cotangent formulas are continuous in all four positions.
+### The logarithm of the chord ratio
+!Result|Vacuum mean|Under A601–A605 with equal chiral charges $c$, A609, A702, A1101–A1107 and A1201–A1202 take the vacuum split products of §11.3 for four successive open arcs with distinct endpoints. For the cross-ratio $x$ in @chordx the vacuum mean of $D=-\log\partial(P\mid Q)$ equals the mutual information difference and is $(c/3)\log(x/(1-x))$. No count of light states enters this identity. It supplies the signed mean used at the end of Chapter 8.
+The adjoining intervals at one mark contributed two cotangents. Each is the derivative of the logarithm of a sine. The half-angle sines here give the chord lengths on the unit circle. Write $\ell_{ij}$ for the chord joining marks $i,j$. The diagonal chords cancel upon division of the cross-ratio by the complementary one.
+=oddsfield x=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}} :: @chordx
+> 1-x=\frac{\ell_{23}\ell_{41}}{\ell_{13}\ell_{24}} :: @complement
+> \frac{x}{1-x}=\frac{\ell_{12}\ell_{34}}{\ell_{23}\ell_{41}} :: divide by the positive complementary ratio
+> [DEFINED] y(\mathbf a)=\log\frac{x}{1-x} :: logarithm of the odds
+> y(\mathbf a)=\log\ell_{12}-\log\ell_{23}+\log\ell_{34}-\log\ell_{41} :: logarithms of products
+> =\sum_i\epsilon_i\log(2\sin h_i) :: @fivechord and cyclic half-lengths
+For each half-length write $L(h)=\log(2\sin h)$. Its derivative is $2\cos h/(2\sin h)=\cot h$. Under a change of mark $i$ only the outgoing and incoming half-lengths change. Their signs in the derivative of the logarithm must also include the opposite signs of their changes in length.
+=meanpartial \frac{\partial h_i}{\partial\theta_i}=-\tfrac12 :: outgoing half-length
+> \frac{\partial h_{i-1}}{\partial\theta_i}=\tfrac12 :: incoming half-length
+> \frac{\partial y}{\partial\theta_i}=\epsilon_i L'(h_i)(-\tfrac12)+\epsilon_{i-1}L'(h_{i-1})(\tfrac12) :: differentiate only the adjoining terms
+> =-\tfrac12\epsilon_i\cot h_i+\tfrac12\epsilon_{i-1}\cot h_{i-1} :: substitute the derivative
+> =\tfrac12 J_i :: @altjumps
+> \frac{\partial m}{\partial\theta_i}=\frac c6J_i :: change just one mark in @firstmean
+> =\frac c3\frac{\partial y}{\partial\theta_i} :: compare derivatives
+All four derivatives of the difference $m-cy/3$ vanish. To determine its value consider the lifted configurations satisfying $\theta_1<\theta_2<\theta_3<\theta_4<\theta_1+2\pi$. Each inequality is strict and linear. A straight line from equal spacing to any such configuration stays inside because every interpolated gap is a convex combination of two positive gaps. Write the path as $\mathbf a(s)=\mathbf a_0+s\mathbf b$ for $0\le s\le1$ and put $H=m-cy/3$.
+One may differentiate along this line by breaking a sufficiently small step into four successive single-coordinate changes. They stay inside the open set because the gaps at the starting point are positive. For each nonzero change, the one-variable mean value theorem supplies an intermediate point $\mathbf z_i$ on that coordinate step. A zero change contributes zero.
+=twelvealong H(\mathbf a(s+t))-H(\mathbf a(s))=\sum_i t b_i\,\partial_i H(\mathbf z_i) :: telescope the four differences
+> \frac{H(\mathbf a(s+t))-H(\mathbf a(s))}t=\sum_i b_i\,\partial_iH(\mathbf z_i) :: divide by nonzero t
+> \frac d{ds}H(\mathbf a(s))=\sum_i b_i\,\partial_iH(\mathbf a(s)) :: use continuity as all intermediate points approach the starting point
+> =0 :: @meanpartial
+Consequently the difference is constant along the whole segment. At the equal-arc end the mean vanishes by @quarterturn. All four chords are equal there by @symarcs, so the logarithm is zero too. Thus the constant is zero. With the actual vacuum marginals used in both product references, @spatialmean now gives the promised identity.
+=calibrated m=\langle D\rangle :: @flowconstant
+> =I(A{:}C)-I(B{:}D_{\rm arc}) :: @spatialmean and finiteness from @logend
+> =\frac c3\log\frac{x}{1-x} :: zero constant and @oddsfield
+For $x=3/4$ and $c=1$ the ratio is three, giving $(\log3)/3\simeq0.366$ nat. This is a numerical substitution and does not identify a particular field theory. Exchanging the pairs replaces $x$ by $1-x$ and reverses the sign of the mean.
+Near the exchange point put $x=1/2+u$, with $|2u|<1$. In the logarithm series the two signs cancel every even term. Bounding the denominators of the remaining terms by their smallest value bounds the remainder by a geometric series.
+=twelvetieslope \log\frac{x}{1-x}=\log(1+2u)-\log(1-2u) :: cancel the common half
+> =2\sum_{k=0}^\infty\frac{(2u)^{2k+1}}{2k+1} :: logarithm series
+> \left|\log\frac{x}{1-x}-4u\right|\le\frac23\sum_{k=1}^\infty|2u|^{2k+1} :: bound the odd tail
+> =\frac{2|2u|^3}{3(1-4u^2)} :: geometric sum
+This signed mean passes smoothly through zero. It agrees with the signed expression in @eightbridgecorner. Taking the positive part makes the corner in @rtsharp, but the identity determines only a difference of two mutual informations. The following numerical example measures this difference directly.
+### A finite ring with no modular generator in the calculation
+We can compute the difference in @calibrated by diagonalizing a matrix of single-particle correlations. To see why fermions provide a useful check, label the four blocks $A,B,C,D_{\rm arc}$ in cyclic order. For this example order the modes of $A,C$ first and those of $B,D_{\rm arc}$ second. The occupation basis then presents a pure vector as a rectangular matrix for the cut $AC:BD_{\rm arc}$. By §2.1 the two reduced states have equal entropies. Reordering occupied fermions can change signs. Within either side of this cut a change of order is a unitary on that side, and every single block can also be put first in its side when taking its restriction. Thus each block uses its own fermion correlations.
+=ringdiff [DEFINED] m_N=I(A{:}C)-I(B{:}D_{\rm arc}) :: difference on a ring of N sites
+> =S(A)+S(C)-S(AC)-I(B{:}D_{\rm arc}) :: first pair
+> =S(A)+S(C)-S(AC)-S(B)-S(D_{\rm arc})+S(BD_{\rm arc}) :: second pair
+> =S(A)+S(C)-S(B)-S(D_{\rm arc}) :: purity
+We use the entropy of the restriction to each set of fermion modes. Creation operators on distinct sites anticommute, which means that reversing their order multiplies the product by $-1$. Ordering the modes on one side before those on the other introduces a sign on the second side for each creation or annihilation there. It is minus one to the power of the number of occupied modes on the first side. This number stays fixed during operations on the second side, so an even number of factors cancels all such signs. An odd number of factors changes particle number parity. Its expectation vanishes both with and without the sign because the state used below has a fixed total particle number. Thus the reduced occupation matrix gives the fermionic restriction on the second side too. Ordering any chosen single block first within its side applies the same reasoning to that block. The cancellation in @ringdiff leaves four single blocks without requiring that separate fermion algebras be commuting relativistic observables.
+!Prerequisite|Fermion occupation states|Choose an ordered orthonormal basis of one-particle waves. A basis ket records each wave as empty or occupied once. Creating a particle in an already occupied wave gives zero. Otherwise insertion has sign $(-1)^r$ where $r$ counts occupied waves preceding the inserted wave. Annihilation is the adjoint. This realizes the antisymmetric product, written $\wedge$. Its empty product is the empty state.
+For two sites let $a_j^*$ create at site $j$ and let $a_j$ annihilate there. Thus $a_1^*|10\rangle=-|11\rangle$ whereas $a_0^*|01\rangle=|11\rangle$. For two distinct sites, one insertion changes the number of preceding occupied sites for the other operation in exactly one order. The two signs differ. If the requested operations are impossible both orders give zero. At the same site, remove then insert is the occupied projection, and insert then remove is the empty projection. With $\delta_{ij}$ equal to one for $i=j$ and zero otherwise, these facts give the canonical anticommutation relations
+=ringcar a_i a_j^*+a_j^*a_i=\delta_{ij}\mathbf1 :: mixed operations
+> a_i^*a_j^*+a_j^*a_i^*=0 :: two insertions
+> a_i a_j+a_j a_i=0 :: take adjoints
+For a unit column $w$ the creator $a^*(w)=\sum_j w(j)a_j^*$ is linear in the wave. Its adjoint $a(w)$ is conjugate linear. For waves $v,w$,
+=ringwaves a(v)a^*(w)+a^*(w)a(v)=\sum_{ij}\overline{v(i)}w(j)(a_i a_j^*+a_j^*a_i) :: expand sums
+> =\sum_{ij}\overline{v(i)}w(j)\delta_{ij}\mathbf1 :: @ringcar
+> =\langle v,w\rangle\mathbf1 :: evaluate diagonal
+The modes of any orthonormal wave basis therefore obey @ringcar. Their occupied subsets give orthonormal states. Indeed, moving each annihilator through the creators of a different mode costs a minus sign. For unequal lists take the adjoint pairing if needed to put an unmatched mode on the annihilator side. That mode leaves an annihilator acting on the empty state and gives zero. Matching ordered lists remove one matching pair at a time with unit coefficient. The $2^N$ lists on $N$ modes exhaust the dimension of the site occupation space.
+Take a periodic ring with sites $0,\ldots,N-1$. Fix the energy unit so a particle hops to either neighboring site with matrix entry $-1$. We choose $N=4k+2$ with $k$ a positive integer and $6$ dividing $N$. Thus the site count is divisible by six and leaves remainder two on division by four. The half-filled ground state has no ambiguous last mode. Take one periodic wave per site, labeled by consecutive integers from just above minus half the site count through positive half the count. In symbols we take integers satisfying $-N/2<m\le N/2$, with wave number $q_m=2\pi m/N$.
+=ringham [DEFINED] H_N=-\sum_{j=0}^{N-1}(a_{j+1}^*a_j+a_j^*a_{j+1}) :: site indices modulo N
+> [DEFINED] w_m(j)=N^{-1/2}e^{\mathrm i q_m j} :: normalized periodic wave
+> -w_m(j-1)-w_m(j+1)=-(e^{-\mathrm i q_m}+e^{\mathrm i q_m})w_m(j) :: substitute
+> =-2\cos(q_m)w_m(j) :: Euler formula
+The hopping energy of each wave is minus twice the cosine of its wave number. The waves with wave numbers strictly between minus and plus half pi therefore have negative energy. For distinct labels the overlap is a sum of successive powers of a nontrivial root of unity. If $m\ne m'$ then $r=e^{\mathrm i(q_{m'}-q_m)}$ satisfies $r^N=1$ and $r\ne1$.
+=ringorth \langle w_m,w_{m'}\rangle=N^{-1}\sum_{j=0}^{N-1}r^j :: inner product
+> =\frac{1-r^N}{N(1-r)} :: geometric sum
+> =0 :: different waves
+For a repeated wave the $N$ terms each give $1/N$. The waves form a basis. Write $b_m=a(w_m)$. Expanding the site operators in this basis gives
+=ringfill a_j=\sum_m w_m(j)b_m :: completeness
+> H_N=\sum_{mn}b_m^*b_n\sum_j\overline{w_m(j)}[-w_n(j-1)-w_n(j+1)] :: collect the two terms by arrival site
+> =\sum_{mn}b_m^*b_n[-2\cos(q_n)]\langle w_m,w_n\rangle :: @ringham
+> =\sum_m[-2\cos(q_m)]b_m^*b_m :: orthogonality
+The coefficient of an occupied wave is negative for $|m|<N/4=k+1/2$. Exactly $2k+1=N/2$ such labels occur. Fill all of them in increasing order to obtain the pure ground state. Removing and replacing one occupied mode returns the same ket. A different replacement gives an orthogonal ket or zero. Thus $\langle b_m^*b_n\rangle=\delta_{mn}\mathbf1_{\{|m|\le k\}}$.
+On a block of consecutive sites let $R$ be the matrix of occupied waves restricted to the block, with one column per occupied wave. Let $C_{\rm block}$ be the correlation matrix with entries $C_{ij}=\langle a_j^*a_i\rangle$ for sites in that block. In this calculation $C_{ij}$ is a matrix entry and $C$ without indices still names the third arc.
+=ringcorr C_{ij}=\sum_{mn}\overline{w_m(j)}w_n(i)\langle b_m^*b_n\rangle :: @ringfill
+> =\sum_{m=-k}^k w_m(i)\overline{w_m(j)} :: occupation
+> =(RR^*)_{ij} :: matrix multiplication
+> =\frac1N\sum_{m=-k}^k e^{2\pi\mathrm i m(i-j)/N} :: insert waves
+Only occupied waves enter the correlation matrix. Each contributes its value at the first site times the conjugate of its value at the second. For $d=i-j=0$ the sum is $N/2$ before division by $N$. For $0<|d|<N$ put $u=\pi d/N$.
+=ringsine C_{ij}=\frac{e^{-2\mathrm i k u}}N\sum_{j'=0}^{2k}e^{2\mathrm i j' u} :: shift the summation index
+> =\frac{e^{-2\mathrm i k u}}N\frac{1-e^{2\mathrm i(2k+1)u}}{1-e^{2\mathrm i u}} :: geometric sum
+> =\frac{e^{-2\mathrm i k u}}N\frac{-2\mathrm i e^{\mathrm i(2k+1)u}\sin((2k+1)u)}{-2\mathrm i e^{\mathrm i u}\sin u} :: factor midpoint phases
+> =\frac{\sin((2k+1)u)}{N\sin u} :: cancel phases
+> =\frac{\sin(\pi d/2)}{N\sin(\pi d/N)} :: half filling
+The matrix depends only on the separation, so equal-length blocks have identical spectra. For $N=6$ the one-site matrix is $(1/2)$. On two sites the off-diagonal is $1/[6\sin(\pi/6)]=1/3$. The symmetric and antisymmetric modes have occupations $1/2+1/3=5/6$ and $1/2-1/3=1/6$.
+!Result|Entropy from the correlation matrix|For a pure state obtained by filling orthonormal fermion waves, let $\lambda_i$ be the eigenvalues of the block correlation matrix @ringcorr. Its entropy is the sum of the binary entropies of these eigenvalues. We use this to test the vacuum mean independently of the stress calculation.
+Start with one occupied wave whose restriction to a single site has squared norm $1/2$. Choosing phases in the rest of the ring gives $(|10\rangle+|01\rangle)/\sqrt2$ on the two participating modes. Tracing the second gives probabilities $1/2,1/2$ and entropy $\log2$. For many waves we first need separate orthogonal partners.
+Write $T$ for the restrictions of the same occupied waves to the remaining sites. Let $V$ be a unitary diagonalizing their overlap on the block and set $R'=RV$, $T'=TV$. The new full columns differ from the old ones by a basis rotation within the occupied space. Their antisymmetric product changes by the factor $\det V$ because expansion in the old basis kills repeated columns and permutes the others with the permutation sign. The modulus of this determinant is one. The pure state is unchanged.
+=ringpartners R^*R+T^*T=\mathbf1 :: orthonormal occupied waves
+> (R')^*R'=V^*R^*RV :: substitute rotation
+> =\operatorname{diag}(\lambda_i) :: choice of V on occupied space
+> (T')^*T'=V^*(\mathbf1-R^*R)V :: use first line
+> =\mathbf1-\operatorname{diag}(\lambda_i) :: unitarity
+Here the lists of eigenvalues of $R^*R$ and $RR^*$ may have different numbers of zeros. Their nonzero eigenvalues agree with multiplicity by §2.1. Each squared column norm is nonnegative on both sides, so $0\le\lambda_i\le1$. Divide the nonzero columns of $R'$ and $T'$ by their lengths to get orthonormal modes $u_i$ on the block and $v_i$ outside it. For each $0<\lambda_i<1$ the occupied wave is
+=ringschmidt w'_i=\sqrt{\lambda_i}\,u_i+\sqrt{1-\lambda_i}\,v_i :: embed each normalized mode by zero extension
+Terms with $\lambda_i=1$ put a definite particle inside. Terms with $\lambda_i=0$ put one outside. They carry no uncertainty. Let $F$ be the indices with strictly intermediate eigenvalues. In the product of the waves @ringschmidt, select the first term for $i$ in a subset $X\subseteq F$ and the second elsewhere. Regrouping the modes by side can only change a sign. The two occupation lists specify $X$ separately, so different subsets are orthogonal on both sides. Absorb each sign into the corresponding outside ket. This is a Schmidt expansion.
+=ringprob p_X=\prod_{i\in X}\lambda_i\prod_{i\in F\setminus X}(1-\lambda_i) :: square each amplitude
+> \sum_{X\subseteq F}p_X=\prod_{i\in F}[\lambda_i+(1-\lambda_i)] :: independent choices
+> =1 :: each bracket is one
+> \sum_{X\ni i}p_X=\lambda_i :: sum all other choices
+> \sum_{X\not\ni i}p_X=1-\lambda_i :: complement
+The subsets have total probability one. The chance that any one split wave is present in the block is its correlation eigenvalue, independently of the remaining choices. Taking the logarithm of the product turns the joint entropy into a sum in which these single-wave probabilities suffice.
+=ringentropy S_{\rm block}=-\sum_Xp_X\log p_X :: Schmidt weights
+> =-\sum_Xp_X\left[\sum_{i\in X}\log\lambda_i+\sum_{i\in F\setminus X}\log(1-\lambda_i)\right] :: log of a product
+> =-\sum_{i\in F}\left[\lambda_i\log\lambda_i+(1-\lambda_i)\log(1-\lambda_i)\right] :: @ringprob
+> =\sum_i h_2(\lambda_i) :: binary entropy in nats with zero endpoint values
+Each eigenvalue thus contributes its binary entropy, including zero contribution for an empty or fully occupied mode. The comparison with the continuous theory uses block sizes $N/6,N/3,N/6,N/3$. The first and third blocks each cover one sixth of the ring, the other two one third each. The angular widths are $\pi/3,2\pi/3,\pi/3,2\pi/3$, and both diagonals are diameters. With the comparison value $c=1$,
+=ringgeometry x=\frac{[2\sin(\pi/6)]^2}{2\cdot2} :: two short chords over the two diagonals
+> =1/4 :: half-angle sine
+> m=\tfrac13\log[(1/4)/(3/4)] :: @calibrated
+> =-\tfrac13\log3 :: log of reciprocal
+> \simeq-0.366204096 :: nats
+The cross-ratio is one quarter. At charge one the continuous theory therefore predicts a negative difference of about −0.366204 nat. For $N=6$ the one-site and two-site entropies are $\log2$ and $2h_2(1/6)$. The larger rings below use occupied cosine sums, in which the imaginary parts of opposite waves cancel. The Appendix to Chapter 12 checks these entries against @ringsine and diagonalizes the real symmetric matrices by successive orthogonal plane rotations that remove off-diagonal entries. It checks the sum and sum of squares of the eigenvalues against the trace and sum of squared entries. Only eigenvalues in $(0,1)$ contribute.
+=ringtable m_N=2S_{\rm short}-2S_{\rm long} :: @ringdiff and translation invariance
+> [DEFINED] \delta_N=m_N+\tfrac13\log3 :: signed difference from the comparison
+> \begin{array}{r|rrr}N&S_{\rm short}&S_{\rm long}&m_N\\\hline 18&1.075611&1.261006&-0.370790\\42&1.359253&1.542619&-0.366732\\102&1.655088&1.838233&-0.366289\\210&1.895808&2.078920&-0.366224\\402&2.112258&2.295363&-0.366210\end{array} :: nats, rounded after subtraction
+> \begin{array}{r|rr}N&\delta_N&N^2\delta_N\\\hline 18&-0.004585799&-1.4858\\42&-0.000528324&-0.9320\\102&-0.000085110&-0.8855\\210&-0.000019937&-0.8792\\402&-0.000005432&-0.8778\end{array} :: scale the unrounded differences
+The five computed differences all lie slightly below the negative value predicted for the continuum. The absolute error falls from about 0.00459 nat at 18 sites to about 0.00000543 nat at 402 sites. Multiply the signed error by the square of the site count to test inverse-square decay. From $N=42$ onward the scaled difference stays between $-0.94$ and $-0.87$ at these sizes. This is numerical evidence for an error of order $1/N^2$ in the comparison. Five finite sizes cannot prove a limiting law or establish the algebraic assumptions of @calibrated. The calculation tests the sign and scale of the difference. It cannot separate two mutual informations whose difference stays the same.
+A second comparison removes the symmetry between opposite arcs. In cyclic order let their site counts be $9s,13s,15s,17s$ with $s=1,3,9$. Each total $N=54s$ is divisible by six and two more than a multiple of four, as required just before @ringham. Write $S_r$ for the entropy of a block of $r$ consecutive sites in this ring. All four entropies now enter the difference, but their angular fractions remain fixed as the ring grows.
+=twelveunequal m=\tfrac13\log\frac{\sin(9\pi/54)\sin(15\pi/54)}{\sin(13\pi/54)\sin(17\pi/54)} :: @oddsfield and @calibrated at charge one
+> \simeq-0.134466 :: nats
+> m_N=S_{9s}-S_{13s}+S_{15s}-S_{17s} :: @ringdiff
+> [DEFINED] \delta_N=m_N-m :: signed error for these arcs
+> \begin{array}{r|rrr}N&m_N&\delta_N&N^2\delta_N\\\hline 54&-0.134592&-0.000125897&-0.367\\162&-0.134479&-0.000013518&-0.355\\486&-0.134467&-0.000001497&-0.353\end{array} :: @ringentropy, nats, rounded after scaling
+The computed difference approaches the comparison value from below at these three sizes as well. The scaled errors are smaller in magnitude than in @ringtable. These two choices of arc lengths give no reason to use the same coefficient of the finite-size error for every arrangement.
+### A check using the entire displacement
+The first derivation followed the marks through many small changes. Applying the exact one-arc cost before summing over the four arcs allows a separate calculation for a single finite motion. The endpoint terms retained in @arcboundary will account for the entire answer.
+!Result|Change of the mean under finite transport|Under A601–A605, A609, A702, A1101–A1107 and A1201–A1202 with the split and finiteness hypotheses of @firstmean, take a smooth spatial lift $g$ and apply @onearcexact. The change in the vacuum mean is $c/3$ times the change in the logarithm of the chord odds @oddsfield. This route checks the coefficient without differentiating the endpoint positions.
+On each arc $I_i$ choose a circle Möbius motion $\mu_i$ sending its two endpoints to their respective images under $g$. Choose lifts matching the real endpoints. These four motions need not be the same. Put $h=\mu_i^{-1}\circ g$ on the arc under consideration. Conjugation of the two states on $gI_i$ back to $I_i$ by the Möbius implementer preserves relative entropy by the bijective substitution of trials in @optrials. The vacuum is fixed under $\mu_i$ by A1103. The transported vacuum goes to the one transported by $h$. Thus the endpoint-fixing formula is available.
+=twelvepostmobius h(\theta_i)=\theta_i,\quad h(\theta_{i+1})=\theta_{i+1} :: matched endpoint lifts
+> S_{\rm circ}(h)=(S_{\rm circ}(\mu_i^{-1})\circ g)(g')^2+S_{\rm circ}(g) :: @twelvecirclechain
+> =S_{\rm circ}(g) :: Möbius term vanishes by @twelvecircleshift
+> g'(\theta)=\mu_i'(h(\theta))h'(\theta) :: differentiate the composite
+> h'(\theta_j)=g'(\theta_j)/\mu_i'(\theta_j),\quad j=i,i+1 :: divide at the fixed endpoints
+For a single arc the interior term uses the same Schwarzian for all four choices of Möbius correction. Only the endpoint factors retain the dependence on that choice.
+=transportarc d_{g I_i}(g)=d_{I_i}(h) :: Möbius invariance just established
+> =C_{I_i}(h) :: @onearcexact
+> =-\tfrac c6\int_{I_i}F_{I_i}S_{\rm circ}(h)+\tfrac c6\log(h'(\theta_i)h'(\theta_{i+1})) :: @arcboundary
+> =-\tfrac c6\int_{I_i}F_{I_i}S_{\rm circ}(g)+\tfrac c6\log\frac{g'(\theta_i)g'(\theta_{i+1})}{\mu_i'(\theta_i)\mu_i'(\theta_{i+1})} :: @twelvepostmobius
+After multiplication by the alternating signs the four integrands sum to the alternating velocity times the Schwarzian. This part is exactly the change of the mean using the carried products. Each endpoint also appears once in the incoming arc and once in the outgoing arc, so its own log slope cancels.
+=twelvecancelends \sum_i\epsilon_i\log(g'(\theta_i)g'(\theta_{i+1}))=\sum_i\epsilon_i(\log g'(\theta_i)+\log g'(\theta_{i+1})) :: products of positive slopes
+> =\sum_i(\epsilon_i+\epsilon_{i-1})\log g'(\theta_i) :: relabel the second terms cyclically
+> =0 :: adjacent signs are opposite
+> \sum_i\epsilon_i d_{g I_i}(g)=-\tfrac c6\int f S_{\rm circ}(g)-\tfrac c6\sum_i\epsilon_i\log(\mu_i'(\theta_i)\mu_i'(\theta_{i+1})) :: @transportarc
+> m(g\mathbf a)-m(\mathbf a)=\tfrac c6\sum_i\epsilon_i\log(\mu_i'(\theta_i)\mu_i'(\theta_{i+1})) :: subtract this sum in @calbalance using @transportdata
+The remaining endpoint derivatives are determined by the two chord lengths. Let $M$ be the fractional linear disk map inducing $\mu_i$, written as $(Az+B)/(Cz+D)$ here with scalar matrix entries and nonzero determinant. At the two endpoints $z,w$ on the unit circle the denominators do not vanish.
+=twelvechordder M'(z)=\frac{A(Cz+D)-C(Az+B)}{(Cz+D)^2} :: quotient rule
+> =\frac{AD-BC}{(Cz+D)^2} :: cancel the terms in z
+> |M(z)-M(w)|^2=\frac{|AD-BC|^2|z-w|^2}{|Cz+D|^2|Cw+D|^2} :: squared modulus of @mobdiff
+> =|M'(z)|\,|M'(w)|\,|z-w|^2 :: substitute the two derivatives
+The absolute complex derivative equals the angular derivative. Indeed differentiation of $M(e^{\mathrm i\theta})=e^{\mathrm i \mu_i(\theta)}$ gives a unit-modulus tangent multiplier on either side after taking absolute values, and the angular derivative is positive. Denote the old and new chord lengths by $\ell_i,\ell_i^{\,g}$.
+=transportchord \mu_i'(\theta_i)\mu_i'(\theta_{i+1})=(\ell_i^{\,g}/\ell_i)^2 :: divide @twelvechordder by the old squared chord
+> m(g\mathbf a)-m(\mathbf a)=\tfrac c6\sum_i\epsilon_i\log((\ell_i^{\,g}/\ell_i)^2) :: @twelvecancelends
+> =\tfrac c3\sum_i\epsilon_i\log(\ell_i^{\,g}/\ell_i) :: logarithm of the square
+> =\tfrac c3\sum_i\epsilon_i(\log\ell_i^{\,g}-\log\ell_i) :: positive chord lengths
+> =\tfrac c3(y(g\mathbf a)-y(\mathbf a)) :: @oddsfield
+Starting at equal arcs sets both initial terms to zero by @quarterturn and @symarcs. A finite motion to the desired ordered marks exists by @twelvemarkmap. The result again gives @calibrated, with the coefficient coming entirely from the endpoint terms.
+### One ray and two rays
+There is also a comparison using a chiral theory and its spatial mirror. A chiral theory uses the observables of one oriented ray. The proportionality of the single-interval cost to the charge in @transportarc allows comparison of the coefficient in different theories obeying the hypotheses. The index of the inclusion of the opposite two-interval algebra in the commutant measures a possible failure of equality. Only its index-one case is used in this comparison. There the algebras are equal, the expectation onto the included algebra is the identity and comparison of the state with itself has zero relative entropy.
+Xu's crossing identity includes the inclusion term. The chiral example from the even unimodular lattice $E_8$, a lattice equal to its dual and having even squared lengths, has index one by the cited lattice results. This example at charge eight is distinct from the rank-one lattice used in Xu's 2026 proof. The comparison is by citation. Neither construction of the lattice net nor classification of its representations was needed in the two derivations above. [^7]
+In a single-ray calculation the prefactor in @transportmean and @transportarc is $c/12$, half the two-ray coefficient. Taking the logarithm of the squared chord ratio then gives $c/6$ per ray. The reflected contribution has the same sign by @twelvereflect, making $c/3$ for both rays. Thus changing the widths changes the signed difference with the same normalization in both calculations. The separate mutual informations still require additional information about the vacuum.
+## exercises | Exercises
+### 1. Displacing the second mark
+From four equally spaced marks move only $\theta_2$ forward by a small positive angle $t$. Find the four jumps before the move and the first-order change in $m$. Check it directly using chord lengths. Use $c=3$ and $t=0.01$ radian for a numerical comparison.
+### 2. A slow change at the joins
+Suppose a Fourier series has $|b_n|\le C/|n|^3$ for $n\ne0$. Bound the omitted weighted sum in @weightflow after $|n|=N$ using elementary integrals. Does the same bound follow from $|b_n|\le C/|n|^{5/2}$?
+### 3. Transporting a semicircle
+On $J=(0,\pi)$ take the lift $h(\theta)=\theta+\epsilon\sin\theta$, $|\epsilon|<1$. Use @arcfunctional to find the first nonzero power of $\epsilon$ in $d_J(h)$. The Möbius generator on this interval is proportional to $\sin\theta$, so the path agrees to first order with a vacuum symmetry. Check the answer by first removing that motion.
+### 4. Correlated counters
+Two fair counters record equal bits with certainty. The left calibration is carried to probabilities $(3/4,1/4)$ while the right one stays fair. Find the joint relative entropy against the carried product both directly and by @chainfinite. What part is due to the change of calibration?
+## solutions | Worked solutions
+<details><summary>1. Displacing the second mark</summary>
+Use the vacuum and transport hypotheses of @calibrated. Initially every half-length is a quarter of pi and has cotangent one. The second jump is positive. A forward displacement of that endpoint therefore makes the mean positive to first order.
+=twelveexshift J_i=-\epsilon_i(1+1) :: @altjumps
+> (J_1,J_2,J_3,J_4)=(-2,2,-2,2) :: alternating signs
+> m(t)-m(0)=\tfrac{ct}6 J_2+O(t^2) :: @firstmean with only the second velocity one
+> m(t)=\tfrac{ct}3+O(t^2) :: second jump and @quarterturn
+The first arc grows by the distance lost by the second arc. The other two chords remain equal, so their ratio is one. The chord calculation can be made without differentiating the jumps.
+=markmove m(t)=\tfrac c3\log\frac{\ell_{12}}{\ell_{23}} :: cancel unchanged chords in @oddsfield and @calibrated
+> =\tfrac c3\log\frac{2\sin(\pi/4+t/2)}{2\sin(\pi/4-t/2)} :: @fivechord
+> =\tfrac c3\log\frac{\cos(t/2)+\sin(t/2)}{\cos(t/2)-\sin(t/2)} :: sine addition and common factor
+> =\tfrac c3\log\frac{1+z}{1-z},\quad z=\tan(t/2) :: divide both by the nonzero cosine
+For small $t$ the tangent has bounded fifth derivative and vanishing even Taylor coefficients at zero. Its first derivative is one there. Differentiating $\tan'=1+\tan^2$ twice gives third derivative two at zero. In the log series, the odd tail starting at order five has absolute value at most $2|z|^5/(5(1-z^2))$ by the geometric sum for $|z|<1$.
+=twelveexcubic z=t/2+\tfrac{2}{6}(t/2)^3+O(t^5) :: Taylor formula with bounded fifth derivative
+> =t/2+t^3/24+O(t^5) :: simplify
+> \log\frac{1+z}{1-z}=2z+\tfrac23z^3+O(z^5) :: odd terms as in @twelvetieslope
+> =t+t^3/12+\tfrac23(t/2)^3+O(t^5) :: substitute
+> =t+t^3/6+O(t^5) :: add the two twelfths
+> m(t)=\tfrac c3(t+t^3/6+O(t^5)) :: @markmove
+With $c=3$ and $t=0.01$ radian the linear prediction is $0.0100000$ nat. The chord expression gives about $0.01000017$ nat. This substitution checks the coefficient and sign without selecting a theory at that charge.
+</details>
+<details><summary>2. A slow change at the joins</summary>
+The given coefficient bound for nonzero indices suffices. Take a positive integer $N$ and include both signs of the index. With the weight in @weightflow the two powers on the positive side are decreasing, so the tail integral from the last retained index bounds the discarded sum.
+=slowjoin \sum_{|n|>N}(1+|n|^{3/2})|b_n|\le 2C\sum_{n>N}(1+n^{3/2})n^{-3} :: equal bound on either sign
+> =2C\sum_{n>N}(n^{-3}+n^{-3/2}) :: multiply
+> \le2C\int_N^\infty(x^{-3}+x^{-3/2})\,dx :: @pseries
+> =2C[-x^{-2}/2-2x^{-1/2}]_N^\infty :: @nineintegral
+> =2C(N^{-2}/2+2N^{-1/2}) :: both upper values vanish
+> =C/N^2+4C/\sqrt N :: distribute
+At $N=10^4$ this is $0.04000001C$. For the weaker condition take $C>0$ and set $b_n=C/n^{5/2}$ for positive indices, with the same values at negative indices and zero constant term. The contribution from the positive weighted powers alone is $\sum_{n>N}C/n$. Its harmonic tail diverges by @pseries. Thus even finiteness cannot be concluded.
+</details>
+<details><summary>3. Transporting a semicircle</summary>
+Under the hypotheses of @onearcexact the lift fixes the two ends of $J$ and its slope is bounded below by $1-|\epsilon|>0$. The midpoint and half-length both equal $\pi/2$, so @twelvefullprofile gives $F_J=\sin\theta=-F_J''$. Put $u=\cos\theta$.
+=twelveexsemi h'=1+\epsilon\cos\theta :: derivative of the lift
+> h''=-\epsilon\sin\theta :: differentiate again
+> l=\log(1+\epsilon u) :: logarithm of slope
+> (l')^2=\frac{\epsilon^2(1-u^2)}{(1+\epsilon u)^2} :: square the logarithmic derivative
+> \tfrac12(1-(h')^2)=-\epsilon u-\tfrac12\epsilon^2u^2 :: expand the square
+The common factor in every term of the integral is the sine. It is the negative of the derivative of the new coordinate, whose range goes from one to minus one. Factoring it out first keeps the sign of the change of variable visible.
+=semicost \frac6c d_J(h)=\int_0^\pi\sin\theta\left[l+\tfrac12((l')^2+1-(h')^2)\right]d\theta :: @onearcexact for positive c
+> =-\int_1^{-1}\left[\log(1+\epsilon u)+\frac{\epsilon^2(1-u^2)}{2(1+\epsilon u)^2}-\epsilon u-\frac{\epsilon^2u^2}2\right]du :: @twelveexsemi and the cosine substitution
+> =\int_{-1}^{1}\left[\log(1+\epsilon u)+\frac{\epsilon^2(1-u^2)}{2(1+\epsilon u)^2}-\epsilon u-\frac{\epsilon^2u^2}2\right]du :: reverse limits
+Let $|\epsilon|\le r<1$. The logarithm series and the derivative of the geometric series converge uniformly here because $|\epsilon u|\le r$. After discarding odd powers, which are odd in $u$, we need only the following even coefficients. Write $[A]_{\rm even}$ for the average of $A(u)$ and $A(-u)$.
+=twelveexeven [\log(1+\epsilon u)]_{\rm even}=-\epsilon^2u^2/2-\epsilon^4u^4/4+O(\epsilon^6) :: logarithm series
+> [(1+\epsilon u)^{-2}]_{\rm even}=1+3\epsilon^2u^2+O(\epsilon^4) :: differentiated geometric series
+> -u^2/2+(1-u^2)/2-u^2/2=(1-3u^2)/2 :: collect the quadratic coefficient in @semicost
+> \int_{-1}^1(1-3u^2)/2\,du=[(u-u^3)/2]_{-1}^1 :: primitive
+> =0 :: evaluate both ends
+The logarithm tail is bounded by $|\epsilon|^6\sum_{j\ge0}r^j$. The reciprocal square tail is bounded by $|\epsilon|^4\sum_{j\ge0}(j+5)r^j$ before multiplication by the second-order prefactor in @semicost. Both numerical series converge, so the total error is bounded by a constant times $|\epsilon|^6$ on an interval of length two.
+=semifour \int_{-1}^1\left[-\frac{u^4}4+\frac32u^2(1-u^2)\right]du=\int_{-1}^1\left(\tfrac32u^2-\tfrac74u^4\right)du :: collect the quartic coefficient
+> =\tfrac32\cdot\tfrac23-\tfrac74\cdot\tfrac25 :: integrate even powers
+> =\tfrac3{10} :: subtract
+> d_J(h)=\tfrac c6\big(\tfrac3{10}\epsilon^4+O(\epsilon^6)\big) :: restore the normalization
+> =c\epsilon^4/20+O(\epsilon^6) :: simplify for fixed charge
+For the independent check remove the vacuum symmetry by postcomposing with the Möbius flow of $v(\theta)=\sin\theta$ for time $-\epsilon$. This preserves both the interval and the vacuum. Conjugating both states by this motion preserves the relative entropy by the same trial substitution as in @twelvepostmobius. With $F$ from @flowode evaluate the time derivatives before changing the starting point.
+=twelveexmob \partial_t F(0,x)=v(x) :: velocity at initial position
+> \partial_t^2 F(t,x)=v'(F(t,x))\partial_tF(t,x) :: differentiate the velocity
+> \partial_t^2 F(0,x)=v'(x)v(x) :: initial value
+> F(-\epsilon,x)=x-\epsilon v(x)+\tfrac12\epsilon^2v'(x)v(x)+O(\epsilon^3) :: Taylor formula
+At $x=\theta+\epsilon v(\theta)$ the velocity changes to first order. Its own first derivative matters in the linear-in-time term. The quadratic-in-time term needs only its value at the original point. Write $v,v'$ at $\theta$ in the following expansion.
+=twelveexmoved v(\theta+\epsilon v)=v+\epsilon v'v+O(\epsilon^2) :: Taylor formula
+> F(-\epsilon,\theta+\epsilon v)=\theta+\epsilon v-\epsilon(v+\epsilon v'v)+\tfrac12\epsilon^2v'v+O(\epsilon^3) :: @twelveexmob
+> =\theta-\tfrac12\epsilon^2v'v+O(\epsilon^3) :: cancel linear terms
+> [DEFINED] k(\theta)=-\tfrac12\sin\theta\cos\theta :: remaining second-order displacement coefficient
+Smoothness on the compact arc gives the same expansion after up to two spatial derivatives. For a small general displacement $b$ from the identity, the logarithm contributes $b'-(b')^2/2$ through degree two. The last squared slope contributes $-b'-(b')^2/2$ and the squared logarithmic derivative contributes $(b'')^2/2$. The linear terms cancel, leaving $-(b')^2+(b'')^2/2$. Inserting $b=\epsilon^2 k+O(\epsilon^3)$ leaves the following quartic term after the same cosine substitution.
+=twelveexcheck k'=-\tfrac12(\cos^2\theta-\sin^2\theta) :: product rule
+> =1/2-u^2 :: sine square
+> k''=2u\sin\theta :: differentiate
+> -(k')^2+(k'')^2/2=-(1/2-u^2)^2+2u^2(1-u^2) :: substitute
+> =-1/4+3u^2-3u^4 :: expand
+> \int_{-1}^1(-1/4+3u^2-3u^4)\,du=-1/2+2-6/5 :: integrate
+> =3/10 :: subtract
+The coefficient agrees with the integral in @semifour before restoring the factor $c/6$. A605 assumes positive charge. Formally setting $c=0$ in @arcfunctional gives zero without the division in @semicost.
+</details>
+<details><summary>4. Correlated counters</summary>
+Only the equal outcomes have positive probability. The conventions A04, A05 and A202 therefore allow @chainfinite on those two cells, without a faithfulness assumption on the joint law. First use the carried product directly.
+=twelveexcounters q_{00}=(3/4)(1/2)=3/8 :: carried zero probabilities
+> q_{11}=(1/4)(1/2)=1/8 :: carried one probabilities
+> D_{\rm rel}=\tfrac12\log\frac{1/2}{3/8}+\tfrac12\log\frac{1/2}{1/8} :: positive joint cells
+> =\tfrac12\log(4/3)+\tfrac12\log4 :: divide each ratio
+> =\tfrac12\log(16/3) :: combine
+> \simeq0.837\ \mathrm{nat} :: Appendix to Chapter 12
+Against the product of the actual marginals each occupied outcome has comparison weight one quarter. Only the left counter changes calibration.
+=twelveexcountercheck I=\tfrac12\log2+\tfrac12\log2 :: ratio two in both occupied cells
+> =\log2 :: sum weights
+> d_{\rm left}=\tfrac12\log(2/3)+\tfrac12\log2 :: first marginal as in @twelvefair
+> =\tfrac12\log(4/3) :: combine
+> d_{\rm right}=0 :: the two right probabilities agree
+> I+d_{\rm left}+d_{\rm right}=\log2+\tfrac12\log(4/3) :: @chainfinite averaged
+> =\tfrac12\log(16/3) :: combine logarithms
+The calibration change accounts for about $0.144$ nat. The remaining $\log2$ nats come from the agreement of the counters.
+</details>

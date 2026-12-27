@@ -1,0 +1,53 @@
+ghz|four-spin GHZ state|\ket{\psi_{\rm GHZ}}|2.1|An equal, in-phase superposition of the all-up and all-down four-spin vectors in our convention.||GHZ state,GHZ,Greenberger–Horne–Zeilinger state
+state-matrix|state matrix|M|2.1|The matrix of amplitudes of a pure state. Rows refer to AC and columns to the two gap regions. Its input vectors belong to the conjugate of the BD space.|M|amplitude table,amplitude matrix
+adjoint|adjoint|M^*|2.1|Complex conjugate transpose. Interchange rows and columns and conjugate each entry.|∗|complex conjugate transpose
+transpose|transpose|M^{\mathsf T}|2.1|Exchange the two indices without conjugating the entries.|T|transposing,transposition
+left-density|left density|\rho=MM^*|2.1|The reduced state on AC, obtained by discarding the gap spins.|ρ|
+right-density|right density|\nu=M^*M|2.1|Acts on the conjugate space. To measure a physical right vector, use its conjugated coordinates with this matrix or the original coordinates with the physical density.|ν|
+side-densities|side densities|\rho,\nu|2.1|Left and right densities of the state matrix. The physical density on the right is the transpose of the right density.||
+copy|conjugate space|\ket{\bar v}|2.1|A copy of a vector space in which each vector has conjugated coordinates in the copied basis. M acts linearly on the copy.||copied basis
+eigenbasis|eigenbasis|\ket{u_i},\ket{v_j}|2.1|An orthonormal basis of eigenvectors of the stated Hermitian matrix. The chosen basis can matter when eigenvalues repeat.||eigenbases
+rank|rank|-|2.1|Dimension of the range. Full rank for a square matrix means its range is the entire space in use.||full rank
+decomp|singular value decomposition|M|2.1|A choice of orthonormal bases in which the only nonzero entries are positive numbers in corresponding row and column positions.||
+schmidt|Schmidt decomposition|\sqrt{\mu_k}|2.1|Expansion of a bipartite pure state in paired orthonormal vectors. The positive coefficients are the singular values of the state matrix.||Schmidt coefficients,Schmidt bases
+products|product references|P,Q|2.1|Products of the individual marginals, formed separately on each side. The right product is transposed.||product reference
+ref-a|left product|P|2.1|Product of the A and C marginals. It gives the same single-region statistics as the left density.|P|
+ref-b|right product|Q|2.1|Transpose of the product of the B and fourth-region marginals. The transpose lets it act on the conjugate space.|Q|
+supp|support|\operatorname{supp}\rho|2.1|Span of eigenvectors with strictly positive eigenvalue for the indicated positive matrix.|supp|supports,product support,product supports
+kernel|kernel|-|2.1|The vectors mapped to zero, including the zero vector itself.||
+sproj|support projector|\mathbf1_\rho,\mathbf1_\nu|2.1|Identity on the support of the indicated density and zero on its kernel.||support projectors,support projections
+clrel|classical relative entropy|D_{\rm rel}(p\Vert q)|2.2|Mean excess surprise when using the second probability table to predict a trial from the first. It is infinite if an occupied outcome was given zero probability.||
+probref|reference probability|q_i|2.2|Probability assigned to outcome i by a specified prediction. The letter q without a reference label can denote any second probability.|q|reference probabilities
+qrel|quantum relative entropy|D_{\rm rel}(\varrho\Vert\varrho')|2.2|The mean in the first state of its own logarithm less the logarithm of the second, in nats. Infinite if the first support is not contained in the second.||relative entropy
+cond-supp|support condition|\operatorname{supp}\varrho\subseteq\operatorname{supp}\varrho'|2.2|The first state has no weight outside the support of the reference. In finite dimensions this is precisely the condition for finite relative entropy.||
+mlog|matrix logarithm|\log\varrho|2.2|On the support of a positive matrix replace every positive eigenvalue by its natural logarithm in the same eigenbasis.||
+klein|Klein’s inequality|-|2.2|For density operators the relative entropy is nonnegative, and vanishes only for equal states.||
+actions|left and right actions|PY,\ YQ|2.3|Left multiplication acts on the output of the rectangular matrix. Right multiplication acts on its input. Y is an arbitrary table of the indicated size.|Y|left action,right action
+ref-eig|reference eigenvalues|p_i^P,\ q_j^Q|2.3|Positive eigenvalues of the product references. The superscripts label the two products.||reference weights
+deriv|spatial derivative|\Delta(P\mid Q)|2.3|On the two product supports this map sends Y to P times Y times the inverse of Q.|Δ|
+inner|matrix inner product|\langle M,Y\rangle|2.3|The sum over entries of each conjugated amplitude of M times the corresponding entry of Y.||
+ratio|spatial log ratio|D|2.3|Negative logarithm of the spatial derivative. The fourth arc always has a subscript. In the product bases its multiplier is the log of the right reference weight divided by the left.|D|
+opposite|opposite log ratio|X=-D|2.3|The logarithm of the spatial derivative in these conventions.|X|
+mult|multiplier|D_{ij}|2.3|The scalar by which an action multiplies a given matrix entry in the chosen bases.||multipliers
+line|real line|\mathbb R|2.3|The set of all real numbers, the domain of the soft positive part.|ℝ|
+exp|exponential|\exp u=e^u|2.3|The natural exponential. Applied to a diagonal map it replaces each multiplier by its exponential.|exp|exponentials
+soft|soft positive part|s_{\log}(u)|2.3|Natural logarithm of one plus the exponential of the real argument. At zero it equals the natural logarithm of two.||
+positivepart|positive part|\max(0,u)|2.3|The greater of the argument and zero.|max|
+weight|logistic weight|w|2.3|On each entry, the left reference weight divided by the sum of the left and right weights.|w|
+residual|entropy residual|E_{\rm res}|2.3|Mutual information between A and C minus the average soft positive part of the spatial log ratio, in nats.||residual,residuals
+pinverse|inverse on the support|\nu^+,\rho^+|2.3|Replace positive eigenvalues by their reciprocals and leave zeros at zero.||restricted inverse
+faithful|faithful state|-|2.3|A state with a positive mean for every nonzero positive observable. In finite dimensions this means full rank on the specified space.||faithful
+mixedmaps|mixed spatial derivatives|U,V|2.3|U acts by P on the left and the restricted inverse of the right density on the right. V acts by the left density and the inverse of Q. Use the indicated support of the actual density.|U V|restricted averages
+subid|subtracted identity|-|2.3|The left entropy is the mean negative logarithm of the sum of the two reference weights, less the entropy residual.||
+scalar|real argument of a function|u|2.2|A real input. The scalar logarithm inequality requires a strictly positive input. The soft positive part accepts any real input.||
+norm|squared length of a vector|\lVert M\ket{\bar v}\rVert^2|2.1|Inner product of the vector with itself. Equivalently the sum of the squared moduli of its coordinates in an orthonormal basis.||
+two-gap|fourth arc|D_{\rm arc}|2.1|The region between C and A on the ring. The pair of gaps is abbreviated BD.||
+two-physical|physical right density|\varrho_{BD}=\nu^{\mathsf T}|2.1|Reduced state after discarding the observed pair. It acts on the original right vectors.||
+two-root|positive square root|R^{1/2}|2.1|A positive matrix with the same eigenvectors as R and eigenvalues the nonnegative square roots of those of R.||
+two-singular|singular values|\sqrt{\mu_k}|2.1|Nonnegative square roots of the eigenvalues of the adjoint times the matrix. Only the positive ones are used to build paired vectors.||
+two-fid|fidelity to a pure target|F|2.1|Probability of projecting a state onto the specified unit target vector. In the ion experiment its phase matches the coherence.||fidelity
+two-cohere|coherence|r|2.1|Magnitude of the off-diagonal density entry joining the two extreme strings in the ion example.||
+two-parity|parity|-|2.1|In the four-ion measurement, the probability of an even number of down readings minus the probability of an odd number.||
+two-unit|matrix unit|F_{kl}|2.3|The table with one at row k and column l and zero everywhere else. The units form an orthonormal basis for the table inner product.||matrix units
+two-purify|purification|\ket{\Psi_p}|2.3|A pure state whose marginal on the specified subsystem equals the given mixed state.||
+two-paired|paired logarithmic sum|C_{\rm sum}|2.3|Mean negative logarithm of the sum of the two product reference weights, using the squared amplitudes as probabilities.||

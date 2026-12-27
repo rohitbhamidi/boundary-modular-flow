@@ -1,0 +1,455 @@
+# Singular values, traces and tensor products
+When a pair of counters can each report arbitrarily large numbers, even the list of amplitudes for one fixed reading of the second counter can have infinitely many entries. That list is a column of the table in @state. If one column is a multiple of another, the latter and the factor relating them suffice to recover both. How many independent directions suffice to describe all the columns to a prescribed accuracy? Conversely, a fixed number of directions leaves us free to choose those giving the smallest possible error. That minimum will give us a standard for judging a detector that always keeps its first few channels.
+## 9.4 | Infinite matrices
+### Approximation by independent columns
+A bound on the worst output requires that the operation be defined on every admissible input, including limits of finite lists.
+!INPUT|A960|
+Let $T:\mathcal H\to\mathcal K$ send the input list $x$ to the output $Tx$, using Hilbert spaces as in A907 and A908. A replacement for $T$ makes an error measured by the length of the difference between the two outputs for the same input. Doubling the input doubles that difference, so the size of the error means little without a scale for the input. The operator norm $\|T\|=\sup_{\|x\|\le1}\|Tx\|$ uses the unit ball and controls the outputs at every other scale by rescaling any nonzero $x$.
+=ndunit \|T(x/\|x\|)\|\le\|T\| :: the scaled input has length one
+> \|Tx\|/\|x\|\le\|T\| :: linearity and homogeneity
+> \|Tx\|\le\|T\|\|x\| :: multiply by the input norm
+The same bound holds at zero, so approximating $T$ in this norm controls the error for every input of bounded length. The number of independent output directions is the dimension of the range, called the rank of the map. If that dimension is finite, the span of the columns is closed and contains the outputs on finite input lists. Since those lists are dense and the bound gives continuity, the column span contains the entire range, which therefore has a basis of finitely many columns.
+The rank may increase without bound as the approximation improves. Even then a restriction survives on how many outputs of bounded inputs can stay separated.
+!INPUT|A961|A map with this property is called a compact operator.
+!Result|Singular values|With A960–A961 the positive eigenvalues of the modulus of $T$, counted with multiplicity, form a finite list or tend to zero in decreasing order. They are the weights of the orthogonal rank-one expansion @compactsvd in operator norm. This expansion will specify which columns to keep. [^1]
+For a bounded sequence of inputs to a finite-rank map, @ndunit bounds all the output coordinates in an orthonormal basis of the range. A subsequence gives convergence of the first coordinate, a further subsequence gives convergence of the second as well, and the list ends after finitely many such choices. Since the squared norm of a difference is the sum of these finitely many squared coordinate differences, the selected outputs converge in norm. This proves compactness at finite rank.
+The difficulty in carrying this argument to a limit is that the subsequence selected for one approximation may fail at the next. A norm limit $T$ of compact maps $F_m$ is also compact. For a bounded input sequence first take a subsequence on which the images under $F_1$ converge. Thin it to obtain convergence under $F_2$ and continue. Take the $j$th term of the $j$th subsequence as $y_j$. For fixed $m$, all terms from $j=m$ on belong in increasing order to the $m$th subsequence. Thus $F_m y_j$ converges as $j$ increases. Let $C>0$ bound all input lengths.
+=ndcompact Ty_j-Ty_k=(T-F_m)y_j+(F_my_j-F_my_k)+(F_m-T)y_k :: insert both approximating outputs
+> \|Ty_j-Ty_k\|\le\|(T-F_m)y_j\|+\|F_my_j-F_my_k\|+\|(F_m-T)y_k\| :: triangle inequality
+> \le2C\|T-F_m\|+\|F_my_j-F_my_k\| :: @ndunit at both ends
+The advantage of measuring the error on a whole ball is that, given $\epsilon>0$, we can fix a single $m$ with $\|T-F_m\|<\epsilon/(4C)$ before choosing the two inputs. With this $m$ fixed, all sufficiently late $j,k$ make the remaining difference smaller than $\epsilon/2$. The outputs under $T$ are therefore Cauchy and converge by A908, proving that compactness survives the limit.
+A detector with fixed accuracy needs only finitely many representative outputs if every possible output is within its accuracy of one of the representatives. There is a useful finite version of the same estimate. A finite $\epsilon$-net for a set is a finite list of centers such that every point of the set has distance at most $\epsilon$ from some center. A bounded set in a finite-dimensional range has such a list. In $d>0$ real coordinates, enclose it in a finite box and divide each side into intervals of length at most $\epsilon/\sqrt d$. The squared distance to the corner of a small box is at most $d(\epsilon/\sqrt d)^2=\epsilon^2$. For complex coordinates take real and imaginary parts separately. A zero-dimensional range needs a single center. Given a finite-rank $F$ with $\|T-F\|<\epsilon/2$, use an $\epsilon/2$-net on its image of the unit ball. For each unit input choose a center $a$ with $\|Fx-a\|\le\epsilon/2$. Then
+=ndnet \|Tx-a\|\le\|(T-F)x\|+\|Fx-a\| :: insert the finite output
+> \le\|T-F\|+\epsilon/2 :: @ndunit
+> <\epsilon :: approximation bound
+The same finite list therefore covers the whole image of the unit ball to accuracy $\epsilon$, although no single finite-dimensional space need contain that image. For example, the calibration density of A901 in @ninecal has entries $2^{-j}$. On a unit vector the sum of squared coordinates after deleting the first $n$ outputs is bounded by $2^{-2(n+1)}$ times the sum of squared input coordinates. Testing on $e_{n+1}$ attains this bound. Its finite truncations therefore converge in operator norm and the density is compact. The identity on infinitely many channels leaves orthogonal unit inputs at distance $\sqrt2$ from one another.
+### Reading off the singular directions
+The reverse implication asks which directions a finite approximation should keep when all that is known about the map is compactness. Discarding an output makes an error equal to its length, so we separate the change of length from the change of direction. Use the polar decomposition of §9.2, $T=U\vert T\vert$ with $\vert T\vert=(T^*T)^{1/2}$. The partial isometry $U$ preserves lengths on the orthogonal complement of the kernel of $\vert T\vert$ and vanishes on that kernel. For $\delta>0$ let $E_\delta$ be the spectral projection of $\vert T\vert$ onto $[\delta,\infty)$. Write $\mu_w$ for the spectral measure in a vector $w$ as in @funcdom. If $E_\delta w=w$,
+=ndthreshold \|Tw\|^2=\|\vert T\vert w\|^2 :: @modulusop
+> =\int_{[\delta,\infty)}\lambda^2\,d\mu_w(\lambda) :: @funcdom on the indicated spectral subspace
+> \ge\delta^2\int_{[\delta,\infty)}d\mu_w(\lambda) :: lower bound on the integrand
+> =\delta^2\|w\|^2 :: total mass
+> \|Tw\|\ge\delta\|w\| :: positive roots
+The lower bound keeps outputs separated whenever their inputs stay apart within the selected subspace. If the range of $E_\delta$ were infinite dimensional, after any finite orthonormal list we could choose another vector outside its span, subtract its projection there and normalize. For distinct vectors $w_j,w_k$ on this list,
+=ndapart \|w_j-w_k\|^2=\|w_j\|^2+\|w_k\|^2 :: orthogonality
+> =2 :: unit vectors
+> \|Tw_j-Tw_k\|\ge\delta\|w_j-w_k\| :: @ndthreshold on their difference
+> =\sqrt2\,\delta :: take the positive length
+Such outputs cannot have a convergent subsequence, contrary to A961. Above any positive threshold, including the threshold itself, the spectral subspace therefore has finite dimension. The finite spectral theorem gives a diagonalization there.
+Lowering the threshold must preserve the directions we have already chosen. Diagonalize $\vert T\vert$ first on the range of $E_1$, then on the successive ranges of $E_{1/(m+1)}-E_{1/m}$ for positive integers $m$. These differences are orthogonal projections onto the added bands because the projections are nested. They commute with $\vert T\vert$, so on each such range the restriction is a finite positive matrix. The bands cover the entire positive spectrum in the following sense. For $w$ orthogonal to the kernel the measure has zero mass at zero, and
+=ndbands \|w-E_{1/m}w\|^2=\mu_w([0,1/m)) :: omitted spectral projection
+> \longrightarrow\mu_w(\{0\}) :: decreasing sets of finite mass
+> =0 :: orthogonality to the kernel
+The bands exhaust the orthogonal complement of the kernel, so all nonzero action of the map is accounted for by these eigenvectors. List the positive eigenvalues of these bands in nonincreasing order, repeating each according to its eigenspace dimension. These are the singular values $s_j=s_j(T)$. Pad a finite list with zeros. For every positive threshold only finitely many values reach it by @ndapart. Thus the padded sequence tends to zero. If any eigenvalue is positive, the first nonempty band has a largest one and none of the later bands can exceed it.
+We want to use each of these weights on a single input direction and read its contribution without interference from the others. Choose orthonormal eigenvectors $v_j$ in the input for $s_j>0$. Put $u_j=Uv_j$. These output vectors are orthonormal since $U$ preserves inner products on their input subspace. We call the $v_j$ right singular vectors and the $u_j$ left singular vectors. The rank-one map $\ket u\bra v$ sends $x$ to $u\langle v,x\rangle$.
+=ndaction Tv_j=U\vert T\vert v_j :: polar decomposition
+> =s_j Uv_j :: eigenvalue equation
+> =s_j u_j :: definition of the output vector
+> [DEFINED] T_n=\sum_{j\le n,\ s_j>0}s_j\ket{u_j}\bra{v_j} :: finite-rank approximation, with $T_0=0$
+> Tx=\sum_{s_j>0}s_j u_j\langle v_j,x\rangle :: act on the expansion from @ndbands, with zero output from the kernel
+> (T-T_n)x=\sum_{j>n,\ s_j>0}s_j u_j\langle v_j,x\rangle :: remove the retained terms
+Although the expansion gives the output for each fixed input, our approximation must work uniformly on the unit ball. Orthogonality of the output directions makes this possible, since the squared norm of any finite partial sum is the sum of its squared coefficients. Continuity of the norm gives the same formula for the series limit, where the first discarded weight bounds all those that follow.
+=ndtail \|(T-T_n)x\|^2=\sum_{j>n,\ s_j>0}s_j^2\vert\langle v_j,x\rangle\vert^2 :: orthogonality of the output vectors
+> \le s_{n+1}^2\sum_{j>n,\ s_j>0}\vert\langle v_j,x\rangle\vert^2 :: ordering
+> \le s_{n+1}^2\|x\|^2 :: squared projection bound in @ninecoords
+> \|(T-T_n)x\|\le s_{n+1}\|x\| :: nonnegative roots
+> \|T-T_n\|\le s_{n+1} :: supremum on the unit ball
+No smaller uniform bound is possible for this truncation. If $s_{n+1}>0$, then $T_n v_{n+1}=0$ by orthogonality and @ndaction gives error $s_{n+1}$ on that unit vector. If $s_{n+1}=0$, the upper bound forces zero error.
+=compactsvd \|T-T_n\|=s_{n+1} :: matching bounds
+> \lim_{n\to\infty}\|T-T_n\|=0 :: threshold finiteness
+> T=\sum_{s_j>0}s_j\ket{u_j}\bra{v_j} :: operator norm limit of @ndaction
+> \|T\|=s_1 :: error at rank zero
+Thus the expansion converges in operator norm, and a single singular value gives the worst truncation error. For @ninecal the first three weights are $1/2,1/4,1/8$, so keeping the first two directions gives worst error $1/8$, attained on the third counter channel. This still leaves open whether choosing two different directions might reduce the error.
+### The best rank approximation
+The apparatus might give a smaller error in a different basis even with the same maximum number of independent columns. How well could it do if the only constraint were a bound on the rank?
+!INPUT|A962|The Schatten error for exponent $p$ is the $p$th root of the sum of the $p$th powers of the singular values of the error map.
+!Result|Best rank approximation|For compact $T$ under A960–A962 the least error at rank at most $n$ is $s_{n+1}$ in operator norm and the norm of the omitted singular values in each stated Schatten class. Truncation attains both. The inequalities @twosided and @ndrankshift control bounded changes of apparatus and the effect of any rank-limited replacement. [^1]
+A competitor $R$ of rank at most $n$ could make a smaller error on the one vector that detected the tail of $T_n$. The input giving a lower bound on the error may therefore depend on $R$. When $s_{n+1}>0$, the first $n+1$ right singular vectors span a space on which $T$ produces an output of length at least $s_{n+1}$ times the input length. The restriction of $R$ to this space still has range dimension at most $n$, so rank plus nullity gives a kernel of dimension at least one there. Choose a unit vector $x$ in that kernel within the span.
+=ndcompete \|(T-R)x\|^2=\|Tx\|^2 :: $Rx=0$
+> =\sum_{j=1}^{n+1}s_j^2\vert\langle v_j,x\rangle\vert^2 :: @ndtail at rank zero on this span
+> \ge s_{n+1}^2\sum_{j=1}^{n+1}\vert\langle v_j,x\rangle\vert^2 :: each retained weight is at least the last
+> =s_{n+1}^2 :: unit vector in the span
+> \|T-R\|\ge s_{n+1} :: test on x and take roots
+For a padded zero the inequality follows from nonnegativity. Since $T_n$ has range in the first $n$ output directions, it is an allowed competitor.
+=bestrank \min_{\operatorname{rank} R\le n}\|T-R\|=\|T-T_n\| :: @ndcompete and attainment
+> =s_{n+1}(T) :: @compactsvd
+A change of input or output apparatus can mix the singular directions. The minimum just obtained lets us bound the new weights without diagonalizing the changed table. Let $A$ act after $T$ and $B$ before it. A bounded factor on the input can only restrict the range of a map, and a linear image of a finite-dimensional space has at most the original dimension. Thus $AT_nB$ has rank at most $n$. For every unit input $x$,
+=ndbound \|(ATB-AT_nB)x\|=\|A(T-T_n)Bx\| :: distribute
+> \le\|A\|\|(T-T_n)Bx\| :: @ndunit
+> \le\|A\|\|T-T_n\|\|Bx\| :: apply @ndunit to the middle map
+> \le\|A\|\|T-T_n\|\|B\| :: unit input
+The bound tends to zero by @compactsvd. Thus $ATB$ is compact by @ndcompact. For $j\ge1$ the allowed rank in @bestrank for the $j$th singular value is $j-1$.
+=twosided s_j(ATB)=\min_{\operatorname{rank}F\le j-1}\|ATB-F\| :: @bestrank
+> \le\|ATB-AT_{j-1}B\| :: test the transported truncation
+> \le\|A\|\|T-T_{j-1}\|\|B\| :: supremum in @ndbound
+> =\|A\|s_j(T)\|B\| :: @compactsvd
+Unitary factors preserve the list because applying @twosided with their inverses gives the reverse bound. Taking adjoints also preserves the list. The finite sums in @compactsvd exchange the two orthonormal lists on taking adjoints, and the same norm error holds since $\|F^*\|=\|F\|$. Indeed $\|Fx\|$ is the supremum of $\vert\langle y,Fx\rangle\vert$ over unit-ball $y$ by Cauchy–Schwarz and testing the normalized output when nonzero. Taking the supremum also over $x$ and moving the adjoint gives $\|F^*\|$.
+An error estimate that includes many discarded directions calls for a bound at every place in the list. For any replacement $R$ of rank at most $n$, the error $T-R$ is compact since $T_m-R$ is finite rank and the approximation error stays $\|T-T_m\|$ as $m$ increases. The $j$th singular value of $T-R$ is therefore the best error in operator norm when approximating this difference by a map of rank at most $j-1$. Write $F=(T-R)_{j-1}$ for its truncation. The range of $R+F$ lies in the sum of their ranges. The rank of $R+F$ is therefore at most the sum of the two ranks, and the remaining error is exactly the error in the second approximation.
+=ndrankshift \operatorname{rank}(R+F)\le n+j-1 :: dimension bound for a sum of two subspaces
+> s_{n+j}(T)\le\|T-(R+F)\| :: @bestrank with rank bound $n+j-1$
+> =\|(T-R)-F\| :: regroup
+> =s_j(T-R) :: @compactsvd for the difference
+An arbitrary replacement can therefore remove at most the first $n$ places from the list in this comparison. Every singular value left by truncation gives a lower bound at the corresponding place in the error of the competitor.
+### Three ways to measure the tail
+A small worst error on a unit input can still matter if it occurs in many independent directions. In an amplitude table the missing probability is the sum of the squared magnitudes of the discarded amplitudes. For a positive density it is the sum of the omitted weights themselves. These two tests and a fourth power used in products below lead us to take $p=1,2,4$. The Schatten class $\mathcal S_p$ consists of compact operators for which $\sum_j s_j^p$ is finite, with $\mathcal S_1$ called the trace class and members of $\mathcal S_2$ called Hilbert–Schmidt operators. We write $\|T\|_p$ for the Schatten norm, allowing infinity before checking membership, and call the $p=1$ case the trace norm. The individual singular-value bounds already tell us how a change of apparatus affects the sum, even before we verify the norm laws. [^2]
+=ndideal [DEFINED] \|T\|_p=\left(\sum_{j\ge1}s_j(T)^p\right)^{1/p} :: nonnegative root
+> s_j(ATB)^p\le\|A\|^p s_j(T)^p\|B\|^p :: raise @twosided to power p
+> \|ATB\|_p^p\le\|A\|^p\|T\|_p^p\|B\|^p :: sum for $T\in\mathcal S_p$
+> \|ATB\|_p\le\|A\|\|T\|_p\|B\| :: take the positive root
+The resulting stability under bounded multiplication on either side is the ideal property, and the resulting normed classes are called trace ideals. Since the error from any allowed replacement $R$ dominates the tail term by term, the same comparison by sums decides which replacement works best even when the error is spread over many directions.
+=pnorms \sum_{j\ge1}s_{n+j}(T)^p\le\sum_{j\ge1}s_j(T-R)^p :: sum the nonnegative powers in @ndrankshift
+> \sum_{k>n}s_k(T)^p\le\|T-R\|_p^p :: set $k=n+j$
+> \left(\sum_{k>n}s_k(T)^p\right)^{1/p}\le\|T-R\|_p :: take roots
+> \|T-T_n\|_p=\left(\sum_{k>n}s_k(T)^p\right)^{1/p} :: @ndaction on the omitted singular vectors
+> \min_{\operatorname{rank}R\le n}\|T-R\|_p=\|T-T_n\|_p :: attainment of the bound
+Truncation therefore minimizes all three errors with the same choice of directions, although their sizes can be different. In the calibration density $D$ of @ninecal, each step down the diagonal reduces the weight by the same fraction. This lets us compare the loss relative to the full norm even though the three norms assign different sizes to the full table.
+=ndcalibrate \|D\|_p^p=\sum_{j=1}^\infty 2^{-jp} :: diagonal singular values
+> =2^{-p}/(1-2^{-p}) :: geometric sum
+> =1/(2^p-1) :: clear the negative powers
+> \|D-D_n\|_p^p=\sum_{j\ge1}2^{-(n+j)p} :: @pnorms
+> =2^{-np}\|D\|_p^p :: take the common factor outside the sum
+> \|D-D_n\|_p^p/\|D\|_p^p=2^{-np} :: divide by the positive sum
+> \|D-D_n\|_p/\|D\|_p=2^{-n} :: take the positive root
+The trace norm is one, the second norm is $1/\sqrt3$ and the fourth norm is $1/\sqrt[4]{15}$. Because the tail is a scaled copy of the entire list, keeping ten terms gives the same dimensionless relative error $1/1024\simeq0.000977$ for each norm. That is less than one part in a thousand for the specified calibration, although a finite detector record by itself cannot establish a hypothesis on every omitted level.
+### Testing in arbitrary directions
+!Result|Completeness of the Schatten norms|On fixed spaces in A960, the compact operators of finite Schatten norm form a complete normed space for $p=1,2,4$. Under A963 the finite tables in prescribed input and output bases converge in that norm. This permits approximations even when the singular vectors cannot be selected directly.
+When we add two tables, the directions which diagonalize one of them need not diagonalize the other. If readings in arbitrary directions determine the norm, the triangle inequality can be tested on readings made in the same directions for both tables. Choose finite orthonormal lists $a_1,\ldots,a_m$ in the output and $b_1,\ldots,b_m$ in the input, allowing the empty test. Each diagonal reading sees contributions from several singular vectors. Denote the magnitude of the coefficient of $s_j$ in the $k$th reading by its overlap weight $w_{kj}$. A large total weight might occur in a single reading or through repeated use of one singular direction, so both totals require bounds.
+=orthoweight \langle a_k,Tb_k\rangle=\sum_{s_j>0}s_j\langle a_k,u_j\rangle\langle v_j,b_k\rangle :: @compactsvd
+> [DEFINED] w_{kj}=\vert\langle a_k,u_j\rangle\vert\,\vert\langle v_j,b_k\rangle\vert :: absolute coefficient
+> \sum_jw_{kj}\le\left(\sum_j\vert\langle a_k,u_j\rangle\vert^2\right)^{1/2}\left(\sum_j\vert\langle v_j,b_k\rangle\vert^2\right)^{1/2} :: Cauchy–Schwarz on each finite partial sum and its limit
+> \le\|a_k\|\|b_k\| :: projection onto the two singular lists, @ninecoords
+> =1 :: unit vectors
+The row bound limits what one reading can collect from all singular directions. We also need to know how much of a given singular direction can appear across all the readings, so hold the singular index fixed instead.
+=ndcolumn \sum_kw_{kj}\le\left(\sum_k\vert\langle a_k,u_j\rangle\vert^2\right)^{1/2}\left(\sum_k\vert\langle v_j,b_k\rangle\vert^2\right)^{1/2} :: Cauchy–Schwarz on the test lists
+> \le\|u_j\|\|v_j\| :: projection onto those lists
+> =1 :: singular vectors
+The first bound prevents one reading from concentrating too much weight, while the second prevents repeated use of a single direction from inflating the total. A weighted average would let us use the same bounds for squares and fourth powers, provided the weights add to one. All sums over singular vectors omit padded zeros. For fixed $k$ set $w_{k0}=1-\sum_j w_{kj}$ and $s_0=0$. This adds the unused weight at zero so the total is one. Write $d_k=\langle a_k,Tb_k\rangle$ and $H_k(q)=\sum_{j\ge0}w_{kj}s_j^q$ for $q>0$. The sum converges since the weights sum to one and $s_j\le\|T\|$.
+=ndweights \vert d_k\vert\le H_k(1) :: triangle inequality in @orthoweight
+> H_k(q)^2=\left(\sum_{j\ge0}\sqrt{w_{kj}}\sqrt{w_{kj}}s_j^q\right)^2 :: split the weight
+> \le\left(\sum_{j\ge0}w_{kj}\right)\left(\sum_{j\ge0}w_{kj}s_j^{2q}\right) :: Cauchy–Schwarz
+> =H_k(2q) :: completed weights
+> \vert d_k\vert^2\le H_k(1)^2 :: square the first inequality
+> \le H_k(2) :: take $q=1$
+> \vert d_k\vert^4\le H_k(2)^2 :: square again
+> \le H_k(4) :: take $q=2$
+Each power of the magnitude of a reading is now bounded by a weighted sum of the same powers of the singular values. Collecting the contributions of each singular direction first lets the column bound control their sum independently of the number of readings.
+=nddiagupper \sum_{k=1}^m\vert d_k\vert^p\le\sum_{k=1}^m H_k(p) :: @ndweights for each permitted p
+> =\sum_{j\ge0}s_j^p\sum_{k=1}^m w_{kj} :: interchange nonnegative sums
+> =\sum_{j\ge1}s_j^p\sum_{k=1}^m w_{kj} :: omit the zero term
+> \le\sum_{j\ge1}s_j^p :: @ndcolumn
+The sum of the $p$th powers of the reading magnitudes can never exceed the corresponding sum over singular values, so it remains to find tests that approach it. If at least $m$ singular values are positive, the first $m$ paired directions give the readings $s_1,\ldots,s_m$ by @ndaction. The partial sums increase to the full sum even if it is infinite. At finite rank we stop at the last positive value, with the empty test sufficient for the zero operator.
+=diagtest \sup_{(a_k),(b_k)}\sum_{k=1}^m\vert\langle a_k,Tb_k\rangle\vert^p=\sum_{j\ge1}s_j(T)^p :: upper bound and singular tests, supremum over all finite lengths m
+> \|T\|_p=\sup_{(a_k),(b_k)}\left(\sum_{k=1}^m\vert\langle a_k,Tb_k\rangle\vert^p\right)^{1/p} :: increasing continuous root, unbounded when the sum diverges
+Taking the supremum removes the dependence on the measurement directions, which would remain if we kept just one pair of lists. For example take the two diagonal entries $1/2,1/4$ of the calibration table and rotate both test lists to $(e_1\pm e_2)/\sqrt2$. Each diagonal reading is $(1/2+1/4)/2=3/8$. In second norm their summed squares give $2(3/8)^2=9/32$. The two singular tests give $1/4+1/16=10/32$. A single choice of lists need not detect all of the norm.
+### Why the three norms obey the triangle inequality
+For any one choice of directions the readings of a sum are the sums of the readings, so the first question is the triangle inequality for finite scalar lists $d,e$. Write $\|d\|_{\ell^p}=(\sum_k\vert d_k\vert^p)^{1/p}$ and take list products and absolute values entry by entry. At $p=1$ the result follows by summing the scalar triangle inequality term by term, and at $p=2$ it follows from @ninetriangle. Squaring the entries in the fourth norm reduces that case to the second norm as well, provided we can bound the mixed product created by squaring a sum.
+=ndscalarproduct \|de\|_{\ell^2}^2=\sum_k\vert d_k\vert^2\vert e_k\vert^2 :: modulus of a product
+> \le\left(\sum_k\vert d_k\vert^4\right)^{1/2}\left(\sum_k\vert e_k\vert^4\right)^{1/2} :: Cauchy–Schwarz
+> =\|d\|_{\ell^4}^2\|e\|_{\ell^4}^2 :: fourth norm definition
+> \|de\|_{\ell^2}\le\|d\|_{\ell^4}\|e\|_{\ell^4} :: take roots
+The product term is thus controlled by the two fourth norms. Squaring the scalar triangle inequality entry by entry gives three lists whose sum can be estimated by the second norm triangle inequality.
+=ndscalarfour \vert d_k+e_k\vert^2\le(\vert d_k\vert+\vert e_k\vert)^2 :: scalar triangle inequality
+> =\vert d_k\vert^2+2\vert d_ke_k\vert+\vert e_k\vert^2 :: expand
+> \|d+e\|_{\ell^4}^2\le\big\|\vert d\vert^2+2\vert de\vert+\vert e\vert^2\big\|_{\ell^2} :: take the second norm of the two nonnegative lists
+> \le\|d\|_{\ell^4}^2+2\|de\|_{\ell^2}+\|e\|_{\ell^4}^2 :: second norm triangle inequality
+> \le\|d\|_{\ell^4}^2+2\|d\|_{\ell^4}\|e\|_{\ell^4}+\|e\|_{\ell^4}^2 :: @ndscalarproduct
+> =(\|d\|_{\ell^4}+\|e\|_{\ell^4})^2 :: perfect square
+> \|d+e\|_{\ell^4}\le\|d\|_{\ell^4}+\|e\|_{\ell^4} :: take roots
+The mixed term now has just the size required to complete the square, so the list inequality works for all three exponents. For two compact maps $T,Y$, adding the finite-rank approximants of @compactsvd gives an error bounded by the sum of the two operator norm errors. Thus $T+Y$ is compact by @ndcompact and finite tests recover its norm. For any given choice of lists write $d(T)$ for the readings in @diagtest.
+=ndtriangle \|d(T+Y)\|_{\ell^p}=\|d(T)+d(Y)\|_{\ell^p} :: linearity
+> \le\|d(T)\|_{\ell^p}+\|d(Y)\|_{\ell^p} :: scalar list bound
+> \le\|T\|_p+\|Y\|_p :: @diagtest on the two maps
+> \|T+Y\|_p\le\|T\|_p+\|Y\|_p :: supremum over common tests
+Since the bound is independent of which lists we chose, the supremum proves the triangle inequality for the operators themselves. Scaling $T$ scales each reading by the same scalar, so the norm scales by its modulus. The norm vanishes only at zero because its first singular value is the operator norm.
+### Completeness
+We want a sequence of increasingly accurate finite tables to describe a table in the very norm used to test the errors. For a Cauchy sequence $T_m$ in the class, the largest singular value controls convergence on each input separately. This gives a candidate limit before we know whether its many singular values still have a finite sum of the required powers.
+=ndpointwise \|T_mx-T_nx\|\le\|T_m-T_n\|\|x\| :: @ndunit
+> \le\|T_m-T_n\|_p\|x\| :: largest singular value bounded by list norm
+> [DEFINED] Tx=\lim_m T_mx :: Cauchy sequence in the complete output space
+> T(cx+y)=\lim_m(cT_mx+T_my) :: linearity for each m
+> =cTx+Ty :: continuous vector operations
+Given $\eta>0$ take $N$ with $\|T_m-T_n\|_p\le\eta$ for $m,n\ge N$. For every unit input, let $m$ tend to infinity in @ndpointwise to get $\|(T-T_n)x\|\le\eta$. Thus $T-T_n$ is bounded with norm at most $\eta$. Adding $T_n$ shows that $T$ is bounded, and @ndcompact gives compactness because the convergence is in operator norm. Operator norm convergence controls only the largest error. The stronger Cauchy bound on the Schatten norm survives if we take the limit on each finite list of readings before varying the list.
+=ndcomplete \|d(T_m-T_n)\|_{\ell^p}\le\eta :: @diagtest for $m,n\ge N$
+> \|d(T-T_n)\|_{\ell^p}\le\eta :: pass to the limit on the fixed finite lists
+> \|T-T_n\|_p\le\eta :: take the supremum in @diagtest
+> \|T\|_p\le\eta+\|T_n\|_p :: @ndtriangle
+The limiting table thus belongs to the same class and the errors tend to zero in its norm. For example, the finite calibration tables form a Cauchy sequence since the band from rank $n+1$ to rank $m$ has norm at most $2^{-n}\|D\|_p$ by @ndcalibrate. Their limit describes the full calibration even if the apparatus can only report finite lists.
+### Keeping detector coordinates
+An apparatus with a fixed basis may gain access to more channels over time without being free to rotate them into singular directions. Its projections should eventually retain each fixed signal to arbitrary accuracy.
+!INPUT|A963|
+A limitation on how many directions may be stored leaves us free to align them with the largest singular values. Prescribing the directions can increase the error even at rank one. A detector may retain only the first coordinate on each side, in which case we call the table between the two retained spaces a compression. Consider the table $T=\ket{e_2}\bra{e_1}$ in two dimensions. Its first column is $e_2$, its second column is zero and its rank is one. Write $P=\ket{e_1}\bra{e_1}$.
+=nddeleted T=\begin{pmatrix}0&0\\1&0\end{pmatrix} :: the two columns
+> TP=T :: only the first input matters
+> PTP=0 :: the first output coordinate vanishes
+> T^*T=P :: matrix multiplication
+> s_1(T)=1,\quad s_2(T)=0 :: square roots of the two eigenvalues
+> \|T-PTP\|_p=1 :: one nonzero singular value
+> \min_{\operatorname{rank}R\le1}\|T-R\|_p=0 :: @pnorms
+The detector misses the entire output even though the target already has rank one. Keeping both coordinates recovers this example. On an infinite list, does enlarging the detector eventually bring the error below any prescribed bound? In A963 the output and input projections $P_m,Q_m$ converge strongly, meaning $P_m u\to u$ and $Q_m v\to v$ for each fixed pair of vectors. This gives no uniform error estimate over all unit vectors.
+A single term $F=\ket u\bra v$ involves only two fixed vectors. The lengths of these two vectors will determine the entire Schatten norm of the term, since it has at most one nonzero singular direction.
+=ndrankone F^*F=\ket v\bra u\ket u\bra v :: adjoint and product
+> =\|u\|^2\ket v\bra v :: evaluate the inner pair
+> (F^*F)v=\|u\|^2\|v\|^2v :: act on v
+> \|F\|_p=\|u\|\|v\| :: one possible nonzero singular value since the perpendicular directions vanish
+The last equality also holds if either vector vanishes. Changing both vectors at once would hide which projection caused an error. Inserting the intermediate map with only the output projected separates the two errors.
+=ndproject P_mFQ_m=\ket{P_m u}\bra{Q_m v} :: self-adjoint input projection
+> F-P_mFQ_m=\ket{u-P_m u}\bra v+\ket{P_m u}\bra{v-Q_m v} :: insert the term with only the output projected
+> \|F-P_mFQ_m\|_p\le\big\|\ket{u-P_m u}\bra v\big\|_p+\big\|\ket{P_m u}\bra{v-Q_m v}\big\|_p :: @ndtriangle
+> =\|u-P_m u\|\|v\|+\|P_m u\|\|v-Q_m v\| :: @ndrankone
+> \le\|u-P_m u\|\|v\|+\|u\|\|v-Q_m v\| :: projections cannot increase length
+> \longrightarrow0 :: A963
+The error for a rank-one term therefore tends to zero. For any fixed truncation $T_n$ in @ndaction, applying @ndproject to each term and adding finitely many weighted bounds gives $\|T_n-P_mT_nQ_m\|_p\to0$. We have yet to control the discarded tail, which occurs twice since both the original and the projected table have been truncated.
+=fixedbasis T-P_mTQ_m=(T-T_n)+(T_n-P_mT_nQ_m)-P_m(T-T_n)Q_m :: insert the two finite terms
+> \|T-P_mTQ_m\|_p\le\|T-T_n\|_p+\|T_n-P_mT_nQ_m\|_p+\|P_m(T-T_n)Q_m\|_p :: @ndtriangle
+> \le\|T-T_n\|_p+\|T_n-P_mT_nQ_m\|_p+\|T-T_n\|_p :: @ndideal for projections
+> =2\|T-T_n\|_p+\|T_n-P_mT_nQ_m\|_p :: collect
+Since the two tail errors are controlled independently of the detector, we may first choose $n$ by @pnorms so that their combined contribution is less than $\epsilon/2$. Keeping that $n$ fixed, all sufficiently large $m$ make the remaining error smaller than $\epsilon/2$. Thus any exhaustive pair of detector lists gives the same limit as the singular approximation, although the error at a fixed size can be greater.
+### Traces of operator products
+!Result|The trace|Under A960, for a trace class map $T$ on one space the diagonal sum in any orthonormal basis converges absolutely to the same value, of modulus at most $\|T\|_1$. Thus a trace can be evaluated in the detector basis even if that basis misses individual singular directions. [^2]
+For a finite table we could change basis inside a trace because we could freely exchange the two index sums. For an infinite table that exchange needs an absolute bound, even when we already know a diagonal sum in one basis. Take an orthonormal basis $(e_k)$, possibly uncountable. Each vector $x$ has at most countably many nonzero coordinates. Indeed, at most $m^2\|x\|^2$ coordinates can have magnitude at least $1/m$ by @ninecoords. Take the countable union over positive integers $m$. A countable union over the singular vectors still suffices for all of @compactsvd. Other coordinates give zero in every term of the diagonal sum.
+=ndabstrace \langle e_k,Te_k\rangle=\sum_{s_j>0}s_j\langle e_k,u_j\rangle\langle v_j,e_k\rangle :: @compactsvd
+> \sum_k\vert\langle e_k,u_j\rangle\langle v_j,e_k\rangle\vert\le\|u_j\|\|v_j\| :: Cauchy–Schwarz on the coordinate lists
+> =1 :: normalization
+> \sum_j s_j\sum_k\vert\langle e_k,u_j\rangle\langle v_j,e_k\rangle\vert\le\sum_j s_j :: multiply by nonnegative weights and sum
+> =\|T\|_1<\infty :: trace class hypothesis
+Absolute summability lets us collect all contributions from one singular direction before moving on to the next. For each such direction summing over the basis recovers an inner product that makes no reference to the choice of detector.
+=diagtrace [DEFINED] \Tr T=\sum_k\langle e_k,Te_k\rangle :: absolutely convergent diagonal sum
+> =\sum_k\sum_j s_j\langle e_k,u_j\rangle\langle v_j,e_k\rangle :: expand by @ndabstrace
+> =\sum_j s_j\sum_k\langle v_j,e_k\rangle\langle e_k,u_j\rangle :: interchange absolutely summable entries
+> =\sum_j s_j\langle v_j,u_j\rangle :: orthonormal basis expansion of the output vector
+> \vert\Tr T\vert\le\sum_j s_j\vert\langle v_j,u_j\rangle\vert :: triangle inequality
+> \le\|T\|_1 :: Cauchy–Schwarz for unit vectors
+The sum of the singular values bounds the absolute double sum, so changing the order of summation is legitimate in any detector basis. The final expression for the trace contains no $e_k$. Linearity follows by adding the absolutely convergent diagonal sums. In @nddeleted the trace is zero. On $(e_1+e_2)/\sqrt2$ its diagonal reading is $1/2$ and on $(e_1-e_2)/\sqrt2$ it is $-1/2$. The sum remains zero although neither reading vanishes.
+### Trace duality
+!Result|Trace duality|For $T$ trace class from $\mathcal H$ to $\mathcal K$ and $B$ bounded in the reverse direction under A960, the two cyclic traces in @tracepair agree. Their modulus is at most $\|B\|\|T\|_1$. A test of norm at most one attains $\|T\|_1$. This gives a way to measure the size of an error through bounded readings.
+The trace of a table can miss its entire size through cancellation. A bounded test can turn a selected output back into an input, allowing us to measure that part of the table by a trace even when the two spaces differ. From the diagonal sum the trace of $\ket u\bra v$ on one space is $\langle v,u\rangle$, by expanding $u$ in the chosen basis. For a rank-one map $F$ between the two spaces we therefore have
+=ndcycle BF=\ket{Bu}\bra v :: output multiplication
+> \Tr(BF)=\langle v,Bu\rangle :: trace on the input space
+> FB=\ket u\bra{B^*v} :: move B across the inner product
+> \Tr(FB)=\langle B^*v,u\rangle :: trace on the output space
+> =\langle v,Bu\rangle :: adjoint
+Linearity gives $\Tr(BT_n)=\Tr(T_nB)$ for every truncation. Both $BT$ and $TB$ have finite trace norm by @ndideal. The finite identity will pass to the limit if both traces of the errors tend to zero.
+=ndtraceapprox \vert\Tr(BT)-\Tr(BT_n)\vert=\vert\Tr(B(T-T_n))\vert :: linearity
+> \le\|B(T-T_n)\|_1 :: @diagtrace
+> \le\|B\|\|T-T_n\|_1 :: @ndideal
+> \vert\Tr(TB)-\Tr(T_nB)\vert=\vert\Tr((T-T_n)B)\vert :: linearity
+> \le\|(T-T_n)B\|_1 :: @diagtrace in the other space
+> \le\|T-T_n\|_1\|B\| :: @ndideal
+This is where a small trace norm error suffices even when the admissible test changes with the truncation, provided the test norms stay bounded. Both bounds vanish by @pnorms. The adjoint of the partial isometry in the polar decomposition undoes the change of direction, leaving the singular values to contribute to the trace. Its norm is at most one since its action preserves lengths on its initial space and vanishes on the orthogonal complement.
+=tracepair \Tr(BT)=\Tr(TB) :: equal finite sums and @ndtraceapprox
+> \vert\Tr(BT)\vert\le\|BT\|_1 :: @diagtrace
+> \le\|B\|\|T\|_1 :: @ndideal
+> U^*T=U^*U\vert T\vert :: polar decomposition
+> =\vert T\vert :: the projection acts as identity on the range of the modulus
+> \Tr(U^*T)=\sum_j s_j(T) :: diagonalize the modulus, with zeros on the kernel
+> =\|T\|_1 :: trace norm of T
+> \sup_{\|B\|\le1}\vert\Tr(BT)\vert=\|T\|_1 :: upper bound and attainment
+The polar adjoint recovers the full trace norm by undoing the change of direction. For @nddeleted, where the unweighted trace is zero, this amounts to taking $U=T$ so that $U^*T=P$ and the reading is one.
+### Summing squared entries
+!Result|The fourth-norm product bound|Under A960 two compatible factors of finite fourth norm have product of second norm at most the product of their fourth norms. Two factors of finite second norm have product of trace norm at most the product of their second norms, with equal cyclic traces when the product is square. Thus four fourth-class factors give a trace class product. This controls products that occur in trace computations.
+For an amplitude table it is the sum of squared magnitudes of the entries that normalizes the state. If that sum is to equal the square of the second norm defined through singular values, it must be independent of the bases chosen on both sides. Choose input and output orthonormal bases $e_k,f_l$. For an orthonormal basis $(e_k)$, Parseval's identity means $\sum_k\vert\langle e_k,x\rangle\vert^2=\|x\|^2$. This follows from the finite projection used in @ninecoords. Its squared length is the partial sum and the difference from $\|x\|^2$ is the squared norm of the perpendicular error. Finite combinations approximate $x$ by the definition of a basis. The projection has the smallest error in its subspace by the construction following @nearest through @ninevary. Hence the supremum of the finite partial sums is $\|x\|^2$.
+Take $T$ compact for now. In an uncountable basis every $v_j$ and $u_j$ in @compactsvd still has at most countably many nonzero coordinates by the argument before @ndabstrace. The whole table is supported on the product of two countable lists. The nonnegative squared magnitudes may therefore be summed in either order, including when the total is infinite.
+=squarematrix \sum_{l,k}\vert\langle f_l,Te_k\rangle\vert^2=\sum_k\|Te_k\|^2 :: Parseval in the output
+> =\sum_k\sum_{s_j>0}s_j^2\vert\langle v_j,e_k\rangle\vert^2 :: @ndtail at rank zero
+> =\sum_{s_j>0}s_j^2\sum_k\vert\langle v_j,e_k\rangle\vert^2 :: interchange nonnegative terms
+> =\sum_{s_j>0}s_j^2\|v_j\|^2 :: Parseval in the input
+> =\|T\|_2^2 :: unit singular vectors
+Thus a compact map has finite second norm precisely when its entries have finite total square. A table of measured amplitudes comes to us in the opposite order, since we know its entries before we know whether they define a bounded map. Conversely take a table $(t_{lk})$ of finite total squared magnitude $C^2$. Here too at most countably many entries can be nonzero since only finitely many have magnitude above any positive threshold. Write $x_k=\langle e_k,x\rangle$. Each row has finite square sum. Take the inner product of the conjugated row with the input in that order. The first slot conjugates the row a second time and gives ordinary matrix multiplication. This sum converges absolutely by Cauchy–Schwarz.
+=ndtable [DEFINED] (Tx)_l=\sum_k t_{lk}x_k :: table acting on a column
+> \vert(Tx)_l\vert^2\le\left(\sum_k\vert t_{lk}\vert^2\right)\left(\sum_k\vert x_k\vert^2\right) :: Cauchy–Schwarz
+> =\left(\sum_k\vert t_{lk}\vert^2\right)\|x\|^2 :: Parseval
+> \sum_l\vert(Tx)_l\vert^2\le C^2\|x\|^2 :: sum over rows
+> \|T\|\le C :: square root on the input unit ball
+The row bounds give both an output vector and control of the error when we omit entries. Keeping successively more of the nonzero entries leaves an omitted squared sum tending to zero, so @ndtable applied to the omission gives operator norm convergence of finite tables. Their limit is compact by @ndcompact, and @squarematrix now shows that the operator is Hilbert–Schmidt.
+### Products of two or four factors
+When a table describes a pure state we obtain the density on one side by multiplying two tables of finite second norm. The trace of such a product requires a bound valid for compatible Hilbert–Schmidt operators $A,B$. Although @ndbound makes $AB$ compact, it gives no sum of its singular values. The finite tests of @diagtest do, since moving one factor across the inner product leaves a pair of vectors whose lengths we can square and sum separately.
+=ndtwoproduct \sum_k\vert\langle a_k,ABb_k\rangle\vert=\sum_k\vert\langle A^*a_k,Bb_k\rangle\vert :: adjoint
+> \le\sum_k\|A^*a_k\|\|Bb_k\| :: Cauchy–Schwarz on vectors
+> \le\left(\sum_k\|A^*a_k\|^2\right)^{1/2}\left(\sum_k\|Bb_k\|^2\right)^{1/2} :: Cauchy–Schwarz on finite lists
+> \le\|A^*\|_2\|B\|_2 :: @squarematrix with partial basis sums
+> =\|A\|_2\|B\|_2 :: adjoints preserve singular values
+> \|AB\|_1\le\|A\|_2\|B\|_2 :: supremum in @diagtest
+For the partial sums one may directly replace Parseval in the input line of @squarematrix by the projection inequality @ninecoords. The product is trace class even if neither factor is. When $AB$ acts on one space, take entries $A_{kl}=\langle e_k,Af_l\rangle$ and $B_{lk}=\langle f_l,Be_k\rangle$ in bases for the two spaces. The intermediate index in one order is the diagonal index in the other, so comparing the traces involves exchanging the order of two sums.
+=ndtwocycle \sum_{k,l}\vert A_{kl} B_{lk}\vert\le\left(\sum_{k,l}\vert A_{kl}\vert^2\right)^{1/2}\left(\sum_{k,l}\vert B_{lk}\vert^2\right)^{1/2} :: Cauchy–Schwarz on entries
+> =\|A\|_2\|B\|_2<\infty :: @squarematrix
+> \Tr(AB)=\sum_k\sum_l A_{kl}B_{lk} :: @diagtrace with the intermediate basis inserted
+> =\sum_l\sum_k B_{lk}A_{kl} :: absolute convergence
+> =\Tr(BA) :: matrix multiplication in the other order
+For Hilbert–Schmidt tables $M,Y$ take $A=M^*$ and $B=Y$. Since $(M^*)_{kl}=\overline{M_{lk}}$, the double sum is precisely the inner product of the two entry lists. Thus @matrixip applies with infinitely many entries. Cauchy–Schwarz gives $\vert\Tr(M^*Y)\vert\le\|M\|_2\|Y\|_2$.
+A pair of factors of finite fourth norm can also be treated with a second norm estimate if we place the two copies of each factor together in the squared product norm. Moving factors inside a trace before proving it exists would beg the question, so first take finite-rank $A,B$. The relevant second norms are those of the two positive products on the intermediate space. Subscripts $j$ on singular vectors refer to the corresponding factor.
+=ndfourinputs A^*A v_j=A^*(s_j(A)u_j) :: @ndaction for A
+> =s_j(A)^2 v_j :: adjoint expansion
+> \|A^*A\|_2^2=\sum_j(s_j(A)^2)^2 :: eigenvalues on the singular directions, zero elsewhere
+> =\|A\|_4^4 :: @ndideal
+> \|A^*A\|_2=\|A\|_4^2 :: positive roots
+> \|BB^*\|_2=\|B^*\|_4^2 :: use the same formula on the adjoint of B
+> =\|B\|_4^2 :: adjoint invariance
+Both positive products have finite second norm. Moving the first factor of the trace to the end brings these products together, and the move is allowed because all the maps in the present calculation have finite rank.
+=fourbound \|AB\|_2^2=\Tr((AB)^*AB) :: table inner product
+> =\Tr(B^*A^*AB) :: reverse the adjoint order
+> =\Tr(A^*A\,BB^*) :: @tracepair on the finite-rank product
+> \le\|A^*A\|_2\|BB^*\|_2 :: Cauchy–Schwarz with self-adjoint first factor and nonnegative trace
+> =\|A\|_4^2\|B\|_4^2 :: @ndfourinputs
+> \|AB\|_2\le\|A\|_4\|B\|_4 :: positive roots
+The bound on finite products already has the desired exponents. Its dependence on both factors lets us use it on differences even if we cannot expand an infinite trace in advance. Now take $A,B$ of finite fourth norm. Write $A_m,B_m$ for their singular truncations. They converge in fourth norm by @pnorms and their fourth norms are bounded by the corresponding full norms.
+=ndfourlimit A_m B_m-A_n B_n=(A_m-A_n)B_m+A_n(B_m-B_n) :: insert the mixed product
+> \|A_mB_m-A_nB_n\|_2\le\|(A_m-A_n)B_m\|_2+\|A_n(B_m-B_n)\|_2 :: @ndtriangle
+> \le\|A_m-A_n\|_4\|B_m\|_4+\|A_n\|_4\|B_m-B_n\|_4 :: @fourbound for finite ranks
+> \le\|A_m-A_n\|_4\|B\|_4+\|A\|_4\|B_m-B_n\|_4 :: truncation bounds
+> \longrightarrow0 :: both sequences are Cauchy
+Convergence alone does not yet identify the limiting table as the product of the original factors. By @ndcomplete the products converge in second norm to some $Y$. They converge in operator norm to the same $Y$ by @ndpointwise. Replacing the second pair of approximants by the full operators gives a direct comparison with their product.
+=ndfouridentify A_m B_m-AB=(A_m-A)B_m+A(B_m-B) :: insert $AB_m$
+> \|A_mB_m-AB\|\le\|(A_m-A)B_m\|+\|A(B_m-B)\| :: triangle inequality
+> \le\|A_m-A\|\|B_m\|+\|A\|\|B_m-B\| :: operator norm bound in @ndbound
+> \longrightarrow0 :: @compactsvd and boundedness of the truncations
+> Y=AB :: uniqueness of the operator norm limit
+> \|AB\|_2=\lim_m\|A_m B_m\|_2 :: continuity of the norm
+> \le\lim_m\|A_m\|_4\|B_m\|_4 :: @fourbound on each truncation
+> =\|A\|_4\|B\|_4 :: convergence in fourth norm
+This establishes the bound for general factors, but the trace identity also requires convergence after we change the pairing. The same convergence argument for $A_m^*,A_m$ and for $B_m,B_m^*$ gives convergence of the two paired factors in second norm, since their adjoint sequences also converge in fourth norm. The factors entering the two traces are $X_m=A_m^*A_m$, $Y_m=B_mB_m^*$, $X=A^*A$ and $Y=BB^*$. Their second norms control the error in the trace.
+=ndfourtrace \Tr(X_mY_m)-\Tr(XY)=\Tr((X_m-X)Y_m)+\Tr(X(Y_m-Y)) :: insert the mixed trace
+> \vert\Tr(X_mY_m)-\Tr(XY)\vert\le\vert\Tr((X_m-X)Y_m)\vert+\vert\Tr(X(Y_m-Y))\vert :: scalar triangle inequality
+> \le\|X_m-X\|_2\|Y_m\|_2+\|X\|_2\|Y_m-Y\|_2 :: Cauchy–Schwarz on the entries
+> \longrightarrow0 :: second norm convergence and bounded norms
+> \|AB\|_2^2=\Tr(A^*A\,BB^*) :: limit of the finite trace identity
+> \|ABCD\|_1\le\|AB\|_2\|CD\|_2 :: @ndtwoproduct for two pairs of fourth-class factors
+> \le\|A\|_4\|B\|_4\|C\|_4\|D\|_4 :: @ndfouridentify twice
+For a numerical example take $A=\operatorname{diag}(1,2)$ and $B=\operatorname{diag}(2,1)$. Each fourth norm is $\sqrt[4]{17}$. Their product table is $\operatorname{diag}(2,2)$, giving second norm $\sqrt8\simeq2.828$ below the bound $\sqrt{17}\simeq4.123$. Replacing $B$ by $A$ aligns the largest entries and gives second norm $\sqrt{1^2+4^2}=\sqrt{17}$. With the original $B$ repeat the pair twice. The four-factor product is $\operatorname{diag}(4,4)$ with trace norm eight and bound seventeen.
+The product estimate also settles whether normalizing a positive table by its diagonal sum is legitimate before we know that its trace exists. As a useful test, let $D$ be bounded and positive on one space. Suppose its diagonal sum in just one orthonormal basis is finite.
+=ndpositive \sum_k\|\sqrt D\,e_k\|^2=\sum_k\langle e_k,(\sqrt D)^*\sqrt D\,e_k\rangle :: adjoint
+> =\sum_k\langle e_k,De_k\rangle :: positive square root
+> <\infty :: given basis
+Parseval on each output shows that the table of $\sqrt D$ has finite total sum of squared entries. The converse following @ndtable makes it Hilbert–Schmidt. Its square is trace class by @ndtwoproduct. Thus a positive calibration table normalized in one basis has the same trace in every basis.
+### From a table to a state
+An infinite table can represent a pure preparation only after we specify how the two lists of detector outcomes enter the joint state and which operations each detector can perform.
+!INPUT|A964|
+!Result|Tensors as tables|For Hilbert spaces $\mathcal H,\mathcal K$ in A960, the Hilbert tensor product is isometric to the Hilbert–Schmidt tables from $\overline{\mathcal K}$ to $\mathcal H$. Bounded $A\otimes B$ acts as $M\mapsto AM\overline{B^*}$. Under A964 a unit vector has two positive side densities of trace one and a norm-convergent Schmidt expansion. This extends @state to infinite outcome lists.
+The finite tensor rule tells us how to compare any two finite preparations, but a limit of these preparations may need infinitely many directions on either side. A table can describe that limit only if the product basis vectors leave no directions out. Complete the finite sums of product vectors in the product inner product of A01, using @nineclasses. Denote the result by $\mathcal H\otimes\mathcal K$. Take orthonormal bases $e_l,f_k$ in the two factors. The products $e_l\otimes f_k$ are orthonormal because the inner product is the product of the two coordinate deltas. Their span will be dense if finite basis sums $u_m\to u$ and $v_m\to v$ also give convergence of the products.
+=ndtensorbasis \|u\otimes v\|^2=\langle u,u\rangle\langle v,v\rangle :: product inner product
+> \|u\otimes v\|=\|u\|\|v\| :: square root
+> u\otimes v-u_m\otimes v_m=(u-u_m)\otimes v+u_m\otimes(v-v_m) :: insert $u_m\otimes v$
+> \|u\otimes v-u_m\otimes v_m\|\le\|(u-u_m)\otimes v\|+\|u_m\otimes(v-v_m)\| :: triangle inequality
+> =\|u-u_m\|\|v\|+\|u_m\|\|v-v_m\| :: product lengths
+> \longrightarrow0 :: $u_m$ stays bounded
+This separates the two sources of error and permits us to approximate the factors independently. Adding finitely many such bounds approximates every finite sum of products. Those sums are dense by construction. Now use the conjugate space of §2.1. Its vectors are written $\bar v$ with $\overline{cv}=\bar c\bar v$ and $\langle\bar v,\bar w\rangle=\langle w,v\rangle$. The bar on the output of a linear operation denotes conjugating the resulting vector. The tensor product depends linearly on both vectors, whereas a bra would conjugate the scalar multiplying the second vector. Conjugating the vector before taking its bra should remove that extra conjugation.
+=ndbar [DEFINED] F(u,v)=\ket u\bra{\bar v} :: table from the conjugate second space to the first
+> F(u,cv)=\ket u\bra{\bar c\bar v} :: conjugate the input vector
+> =c\ket u\bra{\bar v} :: conjugate linearity of the bra
+> F(cu,v)=c\ket u\bra{\bar v} :: linearity in the ket
+Both scalar multiplications now have the desired sign of the phase. For two preparations to have the same physical overlaps after translation into tables, their inner products must also be preserved. Addition holds separately in each slot because both conjugation and bras preserve addition. For $u,u'$ in the first space and $v,v'$ in the second,
+=ndtensorip \Tr(F(u,v)^* F(u',v'))=\Tr(\ket{\bar v}\bra u\ket{u'}\bra{\bar v'}) :: rank-one adjoint
+> =\langle u,u'\rangle\Tr(\ket{\bar v}\bra{\bar v'}) :: evaluate the inner pair
+> =\langle u,u'\rangle\langle\bar v',\bar v\rangle :: rank-one trace
+> =\langle u,u'\rangle\langle v,v'\rangle :: conjugate-space convention
+> =\langle u\otimes v,u'\otimes v'\rangle :: A964
+The product inner product is therefore exactly the table inner product on the individual products. By expansion this holds on all finite sums. A zero vector therefore maps to a table of zero norm, so the image is independent of the chosen sum. The map extends by limits because the second norm is complete. Its range is closed since a Cauchy sequence of images has Cauchy preimages. Every finite coefficient table occurs by assigning its entries to the basis products. Finite tables are dense by the sum of squares in @squarematrix. The range is therefore the entire Hilbert–Schmidt class.
+=tensoriso \mathcal H\otimes\mathcal K\simeq\mathcal S_2(\overline{\mathcal K},\mathcal H) :: onto isometry just established
+> u\otimes v\longleftrightarrow\ket u\bra{\bar v} :: @ndbar
+> \psi=\sum_{l,k} M_{lk}\,e_l\otimes f_k\longleftrightarrow M :: map the product basis to the matrix units
+> \|\psi\|^2=\sum_{l,k}\vert M_{lk}\vert^2 :: Parseval
+> =\Tr(M^*M) :: @ndtwocycle
+The equality of lengths tells us which tables represent unit vectors. Predicting the readings of local detectors also requires their action on a table. On the second side the input copy will reverse the usual order of multiplication. For a bounded linear $B$ on $\mathcal K$, define its conjugate by $\overline B\bar v=\overline{Bv}$. Taking conjugates preserves norms. A bounded $A$ on $\mathcal H$ and $B$ on $\mathcal K$ act first on products as $Au\otimes Bv$.
+=ndtensoract \langle\overline{Bv},\bar w\rangle=\langle w,Bv\rangle :: inner product on the conjugate space
+> =\langle B^*w,v\rangle :: adjoint
+> =\langle\bar v,\overline{B^*w}\rangle :: reverse order under conjugation
+> =\langle\bar v,\overline{B^*}\bar w\rangle :: conjugate operator
+> F(Au,Bv)=A F(u,v)\overline{B^*} :: evaluate on every input $\bar w$
+> \|AM\overline{B^*}\|_2\le\|A\|\|M\|_2\|B\| :: @ndideal and adjoint norm equality
+The action on finite sums extends continuously to every vector by this bound. In particular the entries of $\overline{B^*}$ are $B_{kl}$ at row $l$, column $k$, because conjugation removes the conjugation in the adjoint. Thus this factor acts as the transpose.
+### The two side densities
+The product estimates allow us to discard one side even when its list of outcomes is infinite. The expectation of an arbitrary bounded operation on the retained side determines the density through its trace pairing. This test avoids interchanging infinite component sums. For a unit vector $\psi$ use the table $M$ of @tensoriso. Both products $MM^*$ and $M^*M$ are positive by their quadratic forms and trace class by @ndtwoproduct.
+=ndsides \langle\psi,(A\otimes\mathbf1)\psi\rangle=\Tr(M^*AM) :: @ndtensorip and @ndtensoract
+> =\Tr(AMM^*) :: @ndtwocycle for $M^*$ and $AM$
+> \langle\psi,(\mathbf1\otimes B)\psi\rangle=\Tr(M^*M\overline{B^*}) :: right action in @ndtensoract
+> [DEFINED] \rho=MM^*,\qquad \nu=M^*M :: left and copied right densities
+> \Tr\rho=\Tr\nu :: @ndtwocycle
+> \Tr\nu=\|\psi\|^2=1 :: @tensoriso on a unit vector
+This gives trace one on both sides, although the second table still acts on copied vectors. A right-hand detector acts on the physical space, so the entire pairing must be returned there. On the physical right space the density is $\bar\nu$. It is positive since conjugating the real nonnegative quadratic form leaves its value unchanged. Its diagonal entries agree with those of $\nu$ because they are real. Conjugating the full trace and then taking the adjoint will let us check its action without interchanging conditionally convergent sums. A conjugated table and an adjoint table each conjugate the diagonal trace by @diagtrace.
+=ndright \Tr(\nu\overline{B^*})=\overline{\Tr(\bar\nu B^*)} :: conjugate twice
+> =\Tr((\bar\nu B^*)^*) :: trace of the adjoint
+> =\Tr(B\bar\nu) :: self-adjoint density
+Returning the density from the copied space changes off-diagonal phases, which a measurement in the original coordinate basis alone could miss. For example take $u=e_1$ and $v=(f_1+\mathrm i f_2)/\sqrt2$ in a unit product. The first row of $M$ is $(1,\mathrm i)/\sqrt2$ and the other rows vanish. Thus $\nu_{12}=\mathrm i/2$ and the physical right entry is $-\mathrm i/2$. A detector on $v$ has probability one. Using the copied density directly in the physical basis would instead give zero, since $\langle v,\bar v\rangle$ in those coordinates is $(1+(-\mathrm i)^2)/2=0$.
+The same copy enters when we ask which superposition of product states gives the two detector records. Convergence in operator norm of the singular expansion would control a single output, whereas convergence of the state itself requires control of its total squared amplitude. Finally write the input singular vectors of $M$ as $\bar v_j$ and the output ones as $u_j$. Since the squared singular values sum to one, the map in @tensoriso gives
+=ndschmidt M_n=\sum_{j\le n,\ s_j>0}s_j\ket{u_j}\bra{\bar v_j} :: @ndaction
+> \psi_n=\sum_{j\le n,\ s_j>0}s_j u_j\otimes v_j :: inverse isometry
+> \|\psi-\psi_n\|^2=\|M-M_n\|_2^2 :: @tensoriso
+> =\sum_{j>n}s_j^2 :: @pnorms
+> \longrightarrow0 :: convergent series tail
+The omitted probability goes to zero, so the Schmidt expansion of @schmidt converges in vector norm even when the two counters can record arbitrarily high levels.
+### A position measurement on each side
+For a pair of position readings, each small rectangle of the plane plays the role of one cell of the counter table. The description must assign a weight to such a rectangle and give a rule for adding the weights over the plane.
+!INPUT|A965|For changing the order of nonnegative or absolutely integrable expressions use A906.
+!Result|Square-integrable kernels|In A965 a square-integrable kernel $K(y,x)$ defines a Hilbert–Schmidt map by integration against the input in $x$. Its squared second norm equals the integral of $\vert K\vert^2$. Every Hilbert–Schmidt table in a real orthonormal basis gives such a kernel by a series converging in square norm. Thus @tensoriso also describes a pair of position readings.
+A measured position can range over a continuum, so individual positions cannot serve as a list of normalized basis vectors. Integration over the input position takes the place of a sum over columns. A kernel specifies the amplitude connecting two position coordinates. Choose a length unit for each axis and write the coordinates in these units. We distinguish $\|K\|_{L^2}$ on the plane from the operator norms of its map $T$ on functions of one coordinate. For a square-integrable wave function $f$ on the line we want to integrate $K(y,x)f(x)$ over the input position $x$. The integral of the squared kernel over the plane need not control any specified row, so we must first determine for which output positions $y$ the row integral exists.
+=ndrows \int dy\left(\int \vert K(y,x)\vert^2\,dx\right)=\|K\|_{L^2}^2<\infty :: @fubini for the nonnegative squared modulus
+> \int \vert K(y,x)\vert^2\,dx<\infty\quad\text{for almost every }y :: otherwise the outer integral would diverge
+> \int \vert K(y,x)f(x)\vert\,dx\le\left(\int\vert K(y,x)\vert^2\,dx\right)^{1/2}\|f\|_{L^2} :: Cauchy–Schwarz on such a row
+Only a null set of rows can fail the test, so their omission does not affect a square-integrable output. The product $K(y,x)f(x)$ is measurable. Integrating the positive and negative parts of its real and imaginary components in $x$ gives measurable functions by the measurability argument before @nineinner. These are finite on every row covered by the last bound. Define the output to vanish on the exceptional null set. Integrating the bound a second time tells us whether one input can produce an output of infinite length.
+=ndrowbound [DEFINED] (Tf)(y)=\int K(y,x)f(x)\,dx :: row action almost everywhere
+> \vert(Tf)(y)\vert\le\int\vert K(y,x)f(x)\vert\,dx :: integral triangle inequality
+> \vert(Tf)(y)\vert^2\le\left(\int\vert K(y,x)\vert^2\,dx\right)\|f\|_{L^2}^2 :: square the bound of @ndrows
+> \|Tf\|_{L^2}^2\le\int dy\left(\int\vert K(y,x)\vert^2\,dx\right)\|f\|_{L^2}^2 :: integrate in y
+> =\|K\|_{L^2}^2\|f\|_{L^2}^2 :: @ndrows
+> \|T\|\le\|K\|_{L^2} :: take roots on unit inputs
+This inequality also applies to kernel differences, so changing a representative on a null set does not change the operator. It still controls only the largest output for a unit input. The sum of all squared amplitudes requires a basis of normalized wave functions.
+Use a countable orthonormal basis $b_j$ of real-valued functions for the complex Hilbert space $L^2(\mathbb R)$. Such a basis can be built from the indicators of bounded intervals with rational endpoints. The interval step functions constructed after @nineccover span densely. Moving one endpoint of an interval by $\eta$ changes its indicator on an interval of length $\vert\eta\vert$, hence by $\sqrt{\vert\eta\vert}$ in square norm. Both endpoints can therefore be replaced by rationals with arbitrarily small error. In a finite sum the errors are multiplied by the absolute coefficients and added. Enumerate the rational intervals and use @ninegram. All subtraction coefficients are real for real functions, so each normalized remainder is real.
+The advantage of choosing real functions is that the integral against an input basis vector is then exactly a coordinate of the row, with no change of phase. For a row $K_y$ given by $K_y(x)=K(y,x)$, the inner product $\langle b_j,K_y\rangle$ contains $\overline{b_j(x)}=b_j(x)$. A single null set suffices for all indices since their list is countable.
+=squarekernel (Tb_j)(y)=\langle b_j,K_y\rangle :: @ndrowbound with a real basis function
+> \sum_j\|Tb_j\|_{L^2}^2=\sum_j\int\vert\langle b_j,K_y\rangle\vert^2\,dy :: integrate squared moduli
+> =\int\sum_j\vert\langle b_j,K_y\rangle\vert^2\,dy :: monotone convergence on nonnegative partial sums
+> =\int\|K_y\|_{L^2}^2\,dy :: Parseval on almost every row
+> =\iint\vert K(y,x)\vert^2\,dx\,dy :: row norm
+> =\|K\|_{L^2}^2 :: plane norm
+Parseval on each output $Tb_j$ identifies the first sum with the total squared sum of the table entries. The converse after @ndtable and then @squarematrix give $\|T\|_2^2=\|K\|_{L^2}^2$.
+The equality also lets us recover a position amplitude from a table of readings. A value specified at one point would have no effect on an integral, so the reconstruction must be in square norm and the test of the answer must be a comparison of matrix elements. For the reverse construction take a Hilbert–Schmidt map $T$ and write $t_{lj}=\langle b_l,Tb_j\rangle$. Products $B_{lj}(y,x)=b_l(y)b_j(x)$ are orthonormal in the plane.
+=ndkernelip \langle B_{lj},B_{rs}\rangle=\iint b_l(y)b_j(x)b_r(y)b_s(x)\,dx\,dy :: real basis
+> =\left(\int b_l(y)b_r(y)\,dy\right)\left(\int b_j(x)b_s(x)\,dx\right) :: Apply @fubini to the absolute value, finite after integration by Cauchy–Schwarz on each axis, then use the signed extension following @fubini.
+> =\delta_{lr}\delta_{js} :: orthonormality
+> [DEFINED] K_n=\sum_{l,j\le n}t_{lj}B_{lj} :: finite square of the table
+> \|K_m-K_n\|_{L^2}^2=\sum_{n<\max(l,j)\le m}\vert t_{lj}\vert^2 :: orthogonality for $m\ge n$
+> \longrightarrow0 :: @squarematrix and convergence of the entry sum
+The finite pieces of the series reproduce larger and larger squares of the table. Fixing an input and an output direction while the square grows tests whether the limit has the required readings. Completeness gives a square-norm limit $K$. Write $T_{K_n},T_K$ for the maps obtained by integration.
+=ndrecover \|T_{K_n}-T_K\|\le\|K_n-K\|_{L^2} :: @ndrowbound
+> \longrightarrow0 :: convergence in square norm
+> T_{K_n} b_s=\sum_{l,j\le n}t_{lj} b_l\langle b_j,b_s\rangle :: finite row integral
+> =\sum_{l\le n}t_{ls}b_l\quad(n\ge s) :: basis orthogonality
+> \langle b_r,T_{K_n} b_s\rangle=t_{rs}\quad(n\ge\max(r,s)) :: select the output coefficient
+> \langle b_r,T_K b_s\rangle=t_{rs} :: limit at fixed indices
+Thus $T_K$ and $T$ agree on every basis vector. By linearity they agree on finite sums and by boundedness on the entire space. This construction requires convergence in square norm only. It does not assign a value at an individual point of a null set.
+### From position bins to a norm
+A position detector measures only a finite number of bins, so an integral over a continuous row provides a test of how much squared amplitude the finite table misses. For a worked check take the unnormalized amplitude $K(y,x)=2y$ on the unit square, zero elsewhere. The output is proportional to $2y$ on the unit interval. Use @squarekernel as the continuous benchmark.
+=ndposition \|T\|_2^2=\int_0^1dy\int_0^1 4y^2\,dx :: square the amplitude
+> =4\int_0^1 y^2\,dy :: input interval has unit length
+> =4[y^3/3]_0^1 :: power rule
+> =4/3 :: endpoint values
+The continuous value gives the reference against which to judge a coarse detector. Now measure only a finite set of position bins. Divide each axis of the square into $N$ equal parts. Write $I_j=((j-1)/N,j/N]$ and $a_j=\sqrt N\,\mathbf1_{I_j}$. Each squared length is $N/N=1$ and distinct bins are orthogonal. These lists describe just the subspace of functions constant on the chosen bins, vanishing off the interval. Since a bin vector has unit length, both the width of the bin and its normalization enter the matrix element.
+=ndbins \langle a_l,Ta_j\rangle=N\int_{I_l}\int_{I_j}2y\,dx\,dy :: two normalization factors
+> =\int_{I_l}2y\,dy :: inner bin has length $1/N$
+> =[y^2]_{(l-1)/N}^{l/N} :: power rule
+> =\frac{l^2-(l-1)^2}{N^2} :: endpoint values
+> =\frac{2l-1}{N^2} :: expand
+> \sum_{l,j=1}^N\vert\langle a_l,Ta_j\rangle\vert^2=N\sum_{l=1}^N\frac{(2l-1)^2}{N^4} :: all input columns agree
+At $N=4$ the four numerators in each column are $1,3,5,7$. Their squares sum to $84$. The finite table therefore gives $4\cdot84/4^4=1.3125$, about $0.020833$ below $4/3$. Summing the entries for $40$ bins gives $1.333125$, about $0.00020833$ below the continuous value. The missing squared length comes from the variation of the output within bins. These are dimensionless squared amplitudes in the chosen coordinate units. The comparison tests a specified kernel with finite resolution. It does not determine an unknown kernel between measured positions.
+## exercises | Exercises
+### 4. Keeping the largest entries
+A diagonal table $T$ has entries $1/j$ for $j=1,2,\ldots$. Determine whether it can serve as a density up to a scalar multiple, and whether it can serve as a pure-state amplitude table after normalization. Bound the error in second norm for the best approximation of rank $100$ to the original table.
+## solutions | Worked solutions
+<details><summary>4. Keeping the largest entries</summary>
+To apply the best-rank theorem we need compactness, which in this example can be tested by cutting off the diagonal at a finite level. Keep the first $n$ diagonal terms in a finite table $F_n$. For a unit input $x$,
+=ndexercise \|(T-F_n)x\|^2=\sum_{j>n}\vert x_j\vert^2/j^2 :: diagonal action
+> \le(n+1)^{-2}\sum_{j>n}\vert x_j\vert^2 :: largest omitted weight
+> \le(n+1)^{-2} :: unit length
+> \|(T-F_n)e_{n+1}\|=1/(n+1) :: test the first omitted coordinate
+> \|T-F_n\|=1/(n+1) :: matching bound
+> \longrightarrow0 :: increasing n
+Thus $T$ is compact by @ndcompact. It is positive with singular values $1/j$. No positive multiple is a density because the trace norm contains the divergent series $\sum_j1/j$ by @pseries. The normalization for a pure state uses $Z=\sum_j1/j^2$. This sum is finite by @pseries and at least one from the first term. The normalized amplitude table $M=T/\sqrt Z$ has $\|M\|_2^2=Z/Z=1$. It represents a pure state by @tensoriso.
+The normalization changes the scale of the error. The exercise asks for the original scale, on which an integral comparison gives two bounds without evaluating the entire infinite sum. For the original unnormalized table let $E$ be the least second norm error at rank at most $100$. Since the entries decrease, $F_{100}$ is a singular truncation. For $j\ge101$ the rectangles in @pseries bound the two adjacent integrals.
+=tabletail E^2=\|T-F_{100}\|_2^2 :: @pnorms
+> =\sum_{j>100}j^{-2} :: omitted squared values
+> \int_j^{j+1}x^{-2}\,dx\le j^{-2}\le\int_{j-1}^j x^{-2}\,dx :: decreasing integrand
+> \int_{101}^{\infty}x^{-2}\,dx\le E^2\le\int_{100}^{\infty}x^{-2}\,dx :: sum and take increasing limits
+> [-1/x]_{101}^{\infty}\le E^2\le[-1/x]_{100}^{\infty} :: antiderivative
+> 1/101\le E^2\le1/100 :: reciprocal tends to zero at infinity
+> 1/\sqrt{101}\le E\le1/10 :: nonnegative roots
+The dimensionless norm error lies between approximately $0.09950$ and $0.10000$. These bounds concern the norm, while the preceding line of the calculation bounds its square.
+</details>

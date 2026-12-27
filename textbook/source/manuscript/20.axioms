@@ -1,0 +1,42 @@
+A601
+A602
+A603
+A604
+A605
+A609
+A702
+A703
+A704
+A905
+A906
+A907
+A1101
+A1102
+A1103
+A1106
+A1107
+A1201
+A1202
+A1301
+A1302
+A1408
+A1601
+A1602
+A1603
+A1604
+A1605
+A1701
+A1702
+A1703
+A1704
+A1801
+A1802
+A1803
+A1804
+A1901
+A1902
+A2001|Field hypotheses|Two separated pairs in the vacuum|Use A1601 and A1701 on the separable vacuum net of §10.1 with the split product references of A1302, finite mutual information at positive separation, inner continuity, interval cyclicity, factoriality and two-interval duality A1107. Use the two commuting stress actions with equal charges $c>0$, smooth local covariance A1201–A1202 with implementers in the supporting algebras, the reflected second spatial coordinate, trivial full spatial turn, nonnegative discrete energies with finite heat traces and thermal inversion. Chapter 10D proves the single-interval motion and reflection. Use the regular seams and the marked cuts of A1602–A1605 and A1702–A1704.|The charge-eight lattice example in §12.3 has index one. Pairing a chiral copy with its reflected partner illustrates the two stress actions. The finite counter comparisons alone cannot verify the net hypotheses.|If two-interval duality fails the product on the opposite arcs may leave some measurements in the commutant unspecified. A nontrivial turn could survive when the two marked cuts are compared.
+A2002|Geometric convention|Four independent tilts|Take four successive open arcs with cross-ratio $0<x<1$. Use $0<\operatorname{Re}r_j<1/4$ and the two markings of A1702. Compare imaginary displacements at a common real part $r$. At equal real tilts denote the cost and period by $e_0,z_0$. Endpoint choices mean one-sided limits.|Equal arcs and $r_j=1/8$ give a square with period parameter one.|An endpoint value for the real cost cannot be used as an interior integration line. One Gamma argument could reach zero.
+A2003|Spectral convention|Dimension and shift|Order the energies $\Delta_i$ of the total rotation from the vacuum upward with repetitions. Use $D_i=12\Delta_i/c-1$ and $D_s=4b^2$ at a trial dimension with A1803–A1804. The letter $D$ alone denotes the spatial log ratio.|For charge $120$ a dimension of ten gives $D_i=0$.|Replacing dimensions by distinct frequencies erases degeneracies. Subtracting the vacuum shift twice would put the change of sign at the wrong energy.
+A2004|Uniform spectral hypothesis|All states through the light threshold|In the large-charge estimates require A1802, including every descendant, through every dimension $t$ with $0\le t\le c/12$. The constants $K_0,d$ in that count are fixed independently of the theory, the dimension and the arc positions.|At fixed charge a finite count through the light threshold admits some constants. The three Ising factors of §18.1 illustrate the count. No unbounded family satisfying this hypothesis is known here.|Without fixed constants the estimate of a single energy bin could already lose an exponential factor, which the real choice of tilt would fail to offset.
+A2005|Integration convention|Independent times|Use $H$ of §13.2, $T=\lVert H\rVert_4^4$ and the four independent kernels of the absolutely convergent time integral there. The signs of the imaginary parts of the tilts are $+,-,+,-$.|For one certain outcome on each side the time average gives $T=1/2$.|Using one common time replaces the fourth power of an average by an average of fourth powers.

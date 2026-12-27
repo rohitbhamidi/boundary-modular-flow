@@ -1,0 +1,7 @@
+40-multiplicity|Multiplicity space|V_{\lambda j}|40.1|Space indexing the copies of a single irreducible sector after restriction to the fixed chiral net.||
+40-holevo|Holevo information|\chi_\pi|40.1|Mean relative entropy of the output states against the output mixture with their input probabilities. It bounds the information extracted by a measurement.||
+40-code|Codebook|\mathcal C_N|40.2|Set of distinct permutations from which a uniform message is selected.||
+40-capacity|Permutation capacity|C_{\rm perm}|40.2|Supremum of rates in nats per source pair with vanishing average error on a whole permutation message and unrestricted joint measurement.||
+40-bin|Bin of columns|J_i|40.3|Part of a partition of the columns containing the partner of row i. The entropy estimate includes the uncertainty of this label.||bin containing
+40-decoder|Position decoder|\Lambda_j|40.3|Measurement identifying the position of a candidate correlated with a given row by normalizing their binary effects with the inverse square root of their sum on its support.||
+40-wreath|Wreath product|K_0\wr S_b|40.3|Independent copies of the group acting within each block, together with permutations of the blocks.||

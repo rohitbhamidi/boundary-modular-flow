@@ -1,0 +1,16 @@
+37-weight|Weighted state of the square|\phi(B)=\operatorname{tr}(B Y^2)/F_0|37.1|Outcome law for the normalized fourth-moment weight on the left output. It differs from the ordinary vacuum sampling law.||weighted state
+37-red|Red outcome|q|37.1|The high reading of the sum of the even signs. The complement is the projection p.||red outcome
+37-fermion|Real Majorana field|\psi(f)|37.1|A self-adjoint field smeared with a real test. Its square equals the squared norm of that test times the identity.||
+37-lift|Lifted sign|B_j|37.1|The even product of two orthonormal real field tests on sheet j multiplied by minus the imaginary unit.||
+37-pf|Pfaffian|\operatorname{Pf}(A)|37.1|Signed sum of products of entries of a skew matrix over all pairings of its indices. The square equals the determinant.||
+37-separator|Separation margin|\gamma|37.1|A certified lower bound on the increase of both reference means over the physical mean.||
+37-row|Marked output|K_r|37.1|In a realigned two-arc operator, the output leg together with the coordinate labels of the detector.||
+37-lead|Top projection|\Pi_r|37.2|Rank-one projection on the eigenline of highest weight in the positive realigned product.||
+37-cost|One-arc transport cost|dc|37.2|Divergence of the physical vacuum against the transported vacuum on the two stress modules. It bounds all measurement divergences on the full arc.||
+37-lower|One-arc obstruction|(a-2d)c|37.2|Lower bound on a particular family of upper estimates of information.||
+37-subtract|Marginal subtraction|D_{\rm rel}(\omega\Vert\tau)/2|37.3|Amount removed from the balanced upper estimate when the changed reference cost on one arc is retained.||
+37-path|Logarithmic interpolation path|H_s|37.3|Logarithm of the weight squared between equal powers of the state density.||
+37-pin|Sharp pinching|\rho_{\rm pin}=p\rho p+q\rho q|37.4|Measurement of a binary projection with the outcome discarded. The off-diagonal blocks are lost.||
+37-branch|Complementary detector|e|37.4|Positive contraction on a complementary arc that induces a true decomposition of the original state.||
+37-smooth|Smooth cost|L_\epsilon|37.4|Least log domination constant, as an infimum over unit vector approximations within the specified norm tolerance.||
+37-vac|Length-one vacuum species|-|37.4|One allowed occupant of an ordinary length-one cycle. Summing its occupation counts produces a simple pole.||

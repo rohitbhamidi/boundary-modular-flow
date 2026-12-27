@@ -1,0 +1,1148 @@
+# Two spin detectors
+A source sends one spin to a detector on the left and one to a detector on the right at each pulse. After a thousand pulses the observer on the left has recorded about five hundred up spins, and the tally on the right is much the same. Only when they put their records side by side, with the readings from each pulse on the same line, do they notice that whenever one detector recorded up the other recorded down.
+Either tally by itself would have been quite ordinary for a source that sent the two spins independently. Even the two records together, which show such a striking relation between the readings, will leave us with a choice of explanations for how the source prepared the pair.
+## 1.1 | Joint records
+Call the detectors $A$ and $C$. Each receives a distinguishable spin-half system, for which the projection of angular momentum along any chosen axis has two possible values. With both ideal detectors set to the same vertical axis, we write $\ket0$ for up and $\ket1$ for down. These digits are labels for the readings $+\hbar/2$ and $-\hbar/2$, respectively, where $\hbar$ is the reduced Planck constant. We write a spin vector as a column, or ket, $\ket u$, and its conjugate transpose as a bra $\bra u$.
+In comparing the records we are treating the pulses as repeated trials of the same preparation. Later we shall turn both instruments, and unless the source continues to supply pairs by the same recipe, a change in the records could come from a change at the source.
+!INPUT|A06|
+### The four possible pairs
+Since the left spin can be found in either of two orthogonal directions in its state space, we use the orthonormal basis $\ket0,\ket1$ of a two-dimensional complex inner product space $\mathcal H_A$. The right spin has its own copy $\mathcal H_C$. In these finite examples we call such a space a Hilbert space, and a basis index runs over the whole basis unless a range is given. A description of one pulse must keep both labels in a single space, including which spin went to which instrument.
+!INPUT|A01|[^1]
+The two choices at each station give four possible pairs. With the left result first, order them as $00,01,10,11$ so that the first two positions correspond to an up spin on the left. The column coordinates in this order are
+=labelpair \ket{00}=(1,0,0,0)^T :: first basis direction, A01
+> \ket{01}=(0,1,0,0)^T :: second basis direction, A01
+> \ket{10}=(0,0,1,0)^T :: third basis direction, A01
+> \ket{11}=(0,0,0,1)^T :: fourth basis direction, A01
+Here $T$ transposes the displayed rows into columns. The label $ij$ itself specifies a vector built from the two spin vectors. Its overlap with another pair should vanish if the labels differ at either station. Each digit ranges over $0,1$, and the symbol $\delta_{ik}$ is one when $i=k$ and zero otherwise.
+=pairs [DEFINED] \ket{ij}=\ket i_A\otimes\ket j_C :: define the ordered pair, A01
+> \langle ij|kl\rangle=\langle i|k\rangle\langle j|l\rangle :: factor by A01
+> =\delta_{ik}\langle j|l\rangle :: left orthonormality
+> =\delta_{ik}\delta_{jl} :: right orthonormality
+Thus a pair of vectors in this basis has zero overlap as soon as either label differs, and each has unit length. For a pure preparation the source supplies a unit vector up to an overall phase by A01. Its four coefficients, the amplitudes $a_{ij}$, form a square array in which a row holds the left result fixed and a column holds the right result fixed.
+=arraypair [a_{ij}]=\begin{pmatrix}a_{00}&a_{01}\\a_{10}&a_{11}\end{pmatrix} :: arrange by left row and right column
+> \ket\psi=a_{00}\ket{00}+a_{01}\ket{01}+a_{10}\ket{10}+a_{11}\ket{11} :: basis expansion, A01
+The entries are complex numbers, whereas the normalization of the state is a single real condition. The inner product of the vector with itself expresses this condition in terms of the entries. A bar denotes complex conjugation, so that the product of each entry with its conjugate is its squared modulus $|a_{ij}|^2$.
+=amplitudes \ket\psi=\sum_{k,l}a_{kl}\ket{kl} :: expand in @pairs
+> \bra\psi=\sum_{i,j}\overline{a_{ij}}\bra{ij} :: take the adjoint
+> 1=\langle\psi|\psi\rangle :: normalize by A01
+> =\sum_{i,j}\overline{a_{ij}}\langle ij|\psi\rangle :: insert the bra
+> =\sum_{i,j,k,l}\overline{a_{ij}}a_{kl}\langle ij|kl\rangle :: insert the ket
+> =\sum_{i,j,k,l}\overline{a_{ij}}a_{kl}\delta_{ik}\delta_{jl} :: use @pairs
+> =\sum_{i,j,l}\overline{a_{ij}}a_{il}\delta_{jl} :: sum over k by the delta
+> =\sum_{i,j}\overline{a_{ij}}a_{ij} :: sum over l by the delta
+> =\sum_{i,j}|a_{ij}|^2 :: squared modulus
+The squared moduli therefore add to one. A single outcome picks out one term of that sum. The corresponding operation keeps just its component of the state. The outer product $\ket u\bra v$ sends $\ket b$ to $\ket u\langle v|b\rangle$. When $u=v$ is a unit vector, the resulting orthogonal projector keeps the component along $u$ and kills the perpendicular part. For the outcome $01$, it must pick the second entry in @labelpair.
+=pickpair (\ket{01}\bra{01})\ket\psi=\ket{01}\langle01|\psi\rangle :: projector action
+> =\ket{01}a_{01} :: second component of @arraypair
+This gives the vector for the selected component. A projector onto a larger subspace keeps all components along an orthonormal basis of that subspace. An observer may group different records together, or a coin may decide which recipe the source uses on each pulse. Both procedures require rules for combining probabilities.
+!INPUT|A04|
+The rule for adding weights leaves open how to assign a weight to the component selected by @pickpair. In his 1926 discussion of scattering, Born related the probability of a scattering outcome to the squared magnitude of its amplitude in a correction on p. 865 of <a class="cite" href="#ref-2">[2]</a>. For our spin measurements we assume the corresponding rule for any orthogonal projector.
+!INPUT|A02|[^2]
+Each observer has access to just one of the two spins. A test at one station therefore calls for a rule describing its action on the pair when the other station performs no test.
+!INPUT|A03|
+!Definition|Joint and marginal probabilities|The joint probability $p_{ij}$ describes the pair. For the left marginal $p_i^A$ keep the left result and sum over mutually exclusive right results. For the right marginal $p_j^C$ keep the right result.
+!Result|Probabilities from amplitudes|For a unit vector of two distinguishable finite systems, A01–A04 give $p_{ij}=|a_{ij}|^2$ in any product of local orthonormal bases. The marginal probabilities are the row and column sums. This rule supplies both the vertical and transverse tables.
+The inner product with the basis vector for any given pair extracts its amplitude. Orthogonality at each detector eliminates every term with the wrong label at that detector.
+=projection \langle ij|\psi\rangle=\sum_{k,l}a_{kl}\langle ij|kl\rangle :: insert @amplitudes
+> =\sum_{k,l}a_{kl}\delta_{ik}\delta_{jl} :: use @pairs
+> =\sum_l a_{il}\delta_{jl} :: contract k
+> =a_{ij} :: contract l
+> (\ket{ij}\bra{ij})\ket\psi=\ket{ij}\langle ij|\psi\rangle :: outer product
+> =a_{ij}\ket{ij} :: insert the amplitude
+The projected vector has only one component. Its squared length gives the probability of the pair, and since two different readings of the other detector exclude one another, adding their probabilities gives the record at a single station.
+=table p_{ij}=\|(\ket{ij}\bra{ij})\ket\psi\|^2 :: project, A02 and A03
+> =\|a_{ij}\ket{ij}\|^2 :: insert @projection
+> =|a_{ij}|^2\|\ket{ij}\|^2 :: norm homogeneity
+> =|a_{ij}|^2 :: unit norm by @pairs
+> p^A_i=p_{i0}+p_{i1} :: sum the row, A04
+> p^C_j=p_{0j}+p_{1j} :: sum the column, A04
+In the opening record neither $00$ nor $11$ occurred. A pure state with both of these amplitudes absent would enforce opposite vertical results, whatever phase we choose between the two remaining amplitudes. Bell’s calculation of spin correlations for a singlet gives opposite results whenever the detectors are aligned [^3]. The difference of the two remaining vectors gives a preparation in which the results can stay opposite when both instruments turn together. Below we check that the resulting pair has total angular momentum zero, which is what we mean by a singlet.
+=singlet [DEFINED] \ket{\psi_{\rm s}}=(\ket{01}-\ket{10})/\sqrt2 :: define the singlet
+Here and below the square root of a positive real number is positive. Reversing the sign of the denominator would change only the overall phase, which disappears from @table. The table assumes unit length, so the divisor has to give the pair just that length.
+=singnorm 2\langle\psi_{\rm s}|\psi_{\rm s}\rangle=(\bra{01}-\bra{10})(\ket{01}-\ket{10}) :: insert @singlet
+> =\langle01|01\rangle-\langle01|10\rangle-\langle10|01\rangle+\langle10|10\rangle :: distribute
+> =1-0-0+1 :: use @pairs
+> =2 :: add
+> \langle\psi_{\rm s}|\psi_{\rm s}\rangle=1 :: divide by two
+The probability rule now applies to the squared modulus of each amplitude separately. In particular the negative amplitude gives a positive weight and leaves no trace of its sign in the probability of that outcome.
+=singweights p_{00}=|0|^2 :: absent term, @table
+> =0 :: square
+> p_{01}=|1/\sqrt2|^2 :: use @singlet and @table
+> =1/2 :: square
+> p_{10}=|-1/\sqrt2|^2 :: use @singlet and @table
+> =1/2 :: square
+> p_{11}=|0|^2 :: absent term, @table
+> =0 :: square
+The observer on the left sees only her own record. Both cells in a row look the same to her, so their probabilities add. The observer on the right gets the corresponding tally by adding down the columns.
+=singtab [p_{ij}]_{\rm s}=\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix} :: arrange @singweights
+> p^A_0=0+1/2 :: row zero, @table
+> =1/2 :: add
+> p^A_1=1/2+0 :: row one, @table
+> =1/2 :: add
+> p^C_0=0+1/2 :: column zero, @table
+> =1/2 :: add
+> p^C_1=1/2+0 :: column one, @table
+> =1/2 :: add
+Each observer alone sees a fair coin, although the records never agree. Two sources that use actual coins to prepare the spins (A04) illustrate how little the individual tallies tell us about the source. In the first, two independent fair coins each select one of the vertical eigenvectors, whose reading is then certain by @table. Since independent choices have $p_{ij}=p^A_i p^C_j$, their joint probabilities follow from the two coin biases.
+=coinweights p_{00}=(1/2)(1/2) :: independent heads, A04
+> =1/4 :: multiply
+> p_{01}=(1/2)(1/2) :: heads then tails, A04
+> =1/4 :: multiply
+> p_{10}=(1/2)(1/2) :: tails then heads, A04
+> =1/4 :: multiply
+> p_{11}=(1/2)(1/2) :: independent tails, A04
+> =1/4 :: multiply
+All four combinations now occur with the same probability, so the observers sometimes agree. A single fair coin suffices to prevent agreement if the second source sends $01$ on heads and $10$ on tails. We call this the opposite-spin mixture. Because a coin decides which pair is sent, we weight the two lists of probabilities by the chances of heads and tails. Each column vector below follows the basis order of @labelpair.
+=coinshared p_{\rm mix}=\tfrac12 p_{\rm heads}+\tfrac12 p_{\rm tails} :: total probability, A04
+> =\tfrac12(0,1,0,0)^T+\tfrac12(0,0,1,0)^T :: apply @table per toss
+> =(0,1/2,0,0)^T+(0,0,1/2,0)^T :: multiply by weights
+> =(0,1/2,1/2,0)^T :: add probabilities
+Using the same row and column convention as in @singtab now lets us compare the two coin experiments with the singlet cell by cell.
+=others [p_{ij}]_{\rm independent}=\begin{pmatrix}1/4&1/4\\1/4&1/4\end{pmatrix} :: arrange @coinweights
+> [p_{ij}]_{\rm mix}=\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix} :: arrange @coinshared
+Both coin sources preserve the fair tally at each detector. The opposite-spin mixture also reproduces every joint probability in @singtab, although a coin has selected one of two preparations on each trial and no relative phase occurs in that recipe.
+### Counting matches
+If the observers wish to decide whether the readings agree, they need only multiply the two dimensionless signs $s_0=+1$ for up and $s_1=-1$ for down. The measured angular momentum is this sign times $\hbar/2$ by A01 and A02. A product of $+1$ identifies a match, with probability $p_{\rm same}=p_{00}+p_{11}$, and a product of $-1$ identifies a mismatch, with probability $p_{\rm diff}=p_{01}+p_{10}$. Averaging the product with the probabilities of the outcomes gives its expectation $\mathbb E$.
+!Result|The mean sign product|For any four-outcome table with the stated sign labels, the mean sign product is $2p_{\rm same}-1$. With identical one-pulse tables (A06), the expected number of matches is the number of pulses times $p_{\rm same}$. Figure 1.1 uses this conversion to compare the sources.
+Since every pulse belongs to one of the two classes, the fraction of matches suffices to compute the average of the product even when we do not know how the two matching cells divide that fraction between them.
+=signs p_{\rm same}+p_{\rm diff}=1 :: exhaustive outcomes, A04
+> p_{\rm diff}=1-p_{\rm same} :: subtract matches
+> \mathbb E[s_i s_j]=\sum_{i,j}p_{ij}s_i s_j :: expectation
+> =p_{00}s_0^2+p_{01}s_0s_1+p_{10}s_1s_0+p_{11}s_1^2 :: list pairs
+> =p_{00}-p_{01}-p_{10}+p_{11} :: multiply signs
+> =(p_{00}+p_{11})-(p_{01}+p_{10}) :: regroup
+> =p_{\rm same}-p_{\rm diff} :: definitions
+> =p_{\rm same}-(1-p_{\rm same}) :: use first two lines
+> =2p_{\rm same}-1 :: collect terms
+The mean sign product is twice the probability of a match less one. The two extreme values of the mean correspond to records that always disagree or always agree. The independent coins of @others give equal weight to matches and mismatches, so their mean should lie midway between these extremes.
+=signcases \mathbb E_{\rm opposite}[s_i s_j]=2(0)-1 :: @signs with @singtab
+> =-1 :: subtract
+> \mathbb E_{\rm independent}[s_i s_j]=2(1/4+1/4)-1 :: @signs with @others
+> =2(1/2)-1 :: add
+> =1-1 :: multiply
+> =0 :: subtract
+> \mathbb E_{\rm matching}[s_i s_j]=2(1)-1 :: @signs for certain matches
+> =1 :: subtract
+The mean product vanishes for the independent coins and is negative one for the opposite pairs. To compare these predictions with a count from a run, let the match indicator $X_t$ be one for a match on pulse $t$ and zero otherwise. The total $N_{\rm same}$ in 1,000 pulses is the sum of these indicators. The average over possible records $\omega$ with probabilities $p(\omega)$ is a sum of contributions from the individual pulses. Its mean needs only the common one-pulse table, even though A06 also supplies independence between pulses.
+=matchcount \mathbb E[X_t]=1p_{\rm same}+0p_{\rm diff} :: indicator mean, A06
+> =p_{\rm same} :: evaluate
+> \mathbb E[N_{\rm same}]=\sum_\omega p(\omega) N_{\rm same}(\omega) :: expectation
+> =\sum_\omega p(\omega)\sum_{t=1}^{1000}X_t(\omega) :: count matches
+> =\sum_{t=1}^{1000}\sum_\omega p(\omega)X_t(\omega) :: two finite sums
+> =\sum_{t=1}^{1000}\mathbb E[X_t] :: expectation
+> =\sum_{t=1}^{1000}p_{\rm same} :: insert common mean, A06
+> =1000p_{\rm same} :: sum constants
+Thus the number of pulses converts a one-pulse match probability to an expected count. With the same thousand pulses the two proposed tables give very different expectations.
+=checkcount \mathbb E_{\rm independent}[N_{\rm same}]=1000(1/2) :: use @matchcount
+> =500 :: multiply
+> \mathbb E_{\rm s}[N_{\rm same}]=1000(0) :: insert @singtab
+> =0 :: multiply
+The independent coins give an expected 500 matches in a thousand pulses, while the singlet gives none. An illustrative record for comparison with these means has counts $(0,499,501,0)$ in the order of @labelpair. Denote each count by $n_{ij}$ and its observed fraction by $f_{ij}$. Since each pulse supplies one pair under A06, dividing by the total pulse count puts the observation on the scale of @singtab. Multiplication by the same total converts the singlet predictions to counts for comparison.
+=observedpair \sum_{i,j}n_{ij}=0+499+501+0 :: count the four outcomes
+> =1000 :: add
+> [f_{ij}]=\tfrac1{1000}\begin{pmatrix}0&499\\501&0\end{pmatrix} :: normalize per pulse
+> =\begin{pmatrix}0&0.499\\0.501&0\end{pmatrix} :: divide
+> [\mathbb E_{\rm s}n_{ij}]=1000\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix} :: apply @matchcount to cells, A06
+> =\begin{pmatrix}0&500\\500&0\end{pmatrix} :: multiply
+Here the left station has 499 up spins and the right has 501, so the two occupied cells differ from their singlet means by minus and plus one pair. Both diagonal cells are empty. Independent coins permit two sorts of agreement. Counting each separately before adding them checks the predicted number of matches.
+=countdiag \mathbb E_{\rm independent}n_{00}=1000(1/4) :: @others and @matchcount, A06
+> =250 :: multiply
+> \mathbb E_{\rm independent}n_{11}=1000(1/4) :: @others and @matchcount, A06
+> =250 :: multiply
+> \mathbb E_{\rm independent}(n_{00}+n_{11})=250+250 :: linearity of the mean
+> =500 :: add
+These two diagonal counts account for the same expected 500 matches as @checkcount. A negative mean of the dimensionless product in @signs indicates that mismatches are more likely than matches with our labels. Reversing the signs at just one station reverses the product. A finite random count can differ from its mean. Even exact knowledge of the zero match probability in @singtab would leave a choice between the singlet and the opposite-spin mixture.
+### Changing the direction of both measurements
+!Result|Aligned detectors|For the singlet and the opposite-spin mixture with ideal aligned detectors (A01–A04), the vertical match probability vanishes. In the transverse setting the probabilities are zero for the singlet and one half for the mixture. We use these numbers to distinguish the two preparations on fresh trials (A06).
+The vertical test squared each amplitude before it could combine with the other one. With both instruments turned to a common transverse axis, both terms in @singlet can contribute to the same outcome. Use fresh preparations under A06 for this test. In the spin-half convention of A01 each transverse eigenvector contains both vertical basis vectors.
+=trans [ASSUMED] \ket{+}=(\ket0+\ket1)/\sqrt2 :: transverse up, A01
+> [ASSUMED] \ket{-}=(\ket0-\ket1)/\sqrt2 :: transverse down, A01
+The probability rule @table requires an orthonormal basis. We therefore have to check both lengths and the overlap, where the relative sign in the transverse down vector can produce cancellation.
+=spinortho 2\langle+|+\rangle=(\bra0+\bra1)(\ket0+\ket1) :: use @trans
+> =\langle0|0\rangle+\langle0|1\rangle+\langle1|0\rangle+\langle1|1\rangle :: distribute
+> =1+0+0+1 :: orthonormal basis
+> =2 :: add
+> \langle+|+\rangle=1 :: divide by two
+> 2\langle- |-\rangle=(\bra0-\bra1)(\ket0-\ket1) :: use @trans
+> =\langle0|0\rangle-\langle0|1\rangle-\langle1|0\rangle+\langle1|1\rangle :: distribute
+> =1-0-0+1 :: orthonormal basis
+> =2 :: add
+> \langle- |-\rangle=1 :: divide by two
+> 2\langle+|-\rangle=(\bra0+\bra1)(\ket0-\ket1) :: use @trans
+> =\langle0|0\rangle-\langle0|1\rangle+\langle1|0\rangle-\langle1|1\rangle :: distribute
+> =1-0+0-1 :: orthonormal basis
+> =0 :: subtract
+> \langle+|-\rangle=0 :: divide by two
+> \langle- |+\rangle=0 :: conjugate by symmetry
+The two transverse vectors are orthonormal, but @singlet gives the state in terms of the vertical vectors. Adding and subtracting the new vectors will isolate the old ones and let us express the same preparation in the new basis.
+=spinvert \ket{+}+\ket{-}=(\ket0+\ket1+\ket0-\ket1)/\sqrt2 :: add @trans
+> =2\ket0/\sqrt2 :: cancel opposite terms
+> =\sqrt2\ket0 :: simplify
+> \ket0=(\ket{+}+\ket{-})/\sqrt2 :: divide by positive root
+> \ket{+}-\ket{-}=(\ket0+\ket1-\ket0+\ket1)/\sqrt2 :: subtract @trans
+> =2\ket1/\sqrt2 :: cancel opposite terms
+> =\sqrt2\ket1 :: simplify
+> \ket1=(\ket{+}-\ket{-})/\sqrt2 :: divide by positive root
+Each vertical vector now contributes to both transverse results. The signs are easier to follow if we multiply each product vector by two to offset its two denominators. Write $U=\ket{+}+\ket{-}$ and $V=\ket{+}-\ket{-}$ just in this expansion.
+=spinproducts 2\ket{01}=(\sqrt2\ket0)\otimes(\sqrt2\ket1) :: bilinearity, A01
+> =U\otimes V :: insert @spinvert
+> =\ket{+}\otimes V+\ket{-}\otimes V :: expand left, A01
+> =\ket{++}-\ket{+-}+\ket{-+}-\ket{--} :: expand right, A01
+> 2\ket{10}=(\sqrt2\ket1)\otimes(\sqrt2\ket0) :: bilinearity, A01
+> =V\otimes U :: insert @spinvert
+> =\ket{+}\otimes U-\ket{-}\otimes U :: expand left, A01
+> =\ket{++}+\ket{+-}-\ket{-+}-\ket{--} :: expand right, A01
+Each product vector has a component at every transverse outcome. Since the singlet is a difference of vectors, the two coefficients at each outcome must be subtracted before the probability rule is applied.
+=expand 2(\ket{01}-\ket{10})=(1-1)\ket{++}+(-1-1)\ket{+-}+(1+1)\ket{-+}+(-1+1)\ket{--} :: subtract @spinproducts
+> =-2\ket{+-}+2\ket{-+} :: cancel equal terms
+> \ket{01}-\ket{10}=-\ket{+-}+\ket{-+} :: divide by two
+> \ket{\psi_{\rm s}}=(-\ket{+-}+\ket{-+})/\sqrt2 :: normalize by @singlet
+The two contributions to each matching outcome have canceled. By @table and @signs the singlet therefore retains a sign correlation of $-1$. In the mixture a trial uses just one of the two amplitude lists from @spinproducts, namely $(1,-1,1,-1)/2$ or $(1,1,-1,-1)/2$ in the order $++,+-,-+,--$. The coin chooses the pair actually sent, so the probabilities of a reading for the two choices enter an average over the coin.
+For any one of the four readings $r$, the conditional probability $p_{r\mid 01}$ refers to the trials in which the source sent $01$, the label to the right of the bar. It is the probability of sending $01$ and observing $r$ divided by the positive probability of sending $01$ (A04). The same rule applies to trials with $10$.
+=mixx p_{r\mid 01}=|{\pm}1/2|^2 :: use @spinproducts and A02
+> =1/4 :: square either sign
+> p_{r\mid 10}=|{\pm}1/2|^2 :: use @spinproducts and A02
+> =1/4 :: square either sign
+> p_r^{\rm mix}=\tfrac12 p_{r\mid 01}+\tfrac12 p_{r\mid 10} :: total probability, A04
+> =\tfrac12(1/4)+\tfrac12(1/4) :: insert both probabilities
+> =1/8+1/8 :: multiply
+> =1/4 :: add
+Every transverse pair has probability one quarter in the mixture, even though half the vertical pairs were absent. The independent coins allow any pair of vertical labels $i,j$ for the state sent. For each such pair, the probabilities of the transverse signs $\sigma,\tau$ will tell us whether the transverse table changes.
+=indcross |\langle\sigma,\tau|ij\rangle|^2=|\langle\sigma|i\rangle\langle\tau|j\rangle|^2 :: use A01
+> =|\langle\sigma|i\rangle|^2|\langle\tau|j\rangle|^2 :: modulus of product
+> =(1/2)(1/2) :: square @trans coefficients
+> =1/4 :: multiply
+> p_{\sigma,\tau}^{\rm independent}=\sum_{i,j}p_{ij}(1/4) :: average by A02 and A04
+> =\tfrac14\sum_{i,j}p_{ij} :: factor out constant
+> =1/4 :: normalize by @others
+In fact the probability of a specified transverse pair is the same for each vertical pair sent. The comparison of the mixture with the singlet in Figure 1.1 counts the two possible matches, $00$ and $11$ vertically or $++$ and $--$ transversely. For the mixture both vertical matches have probability zero in @others. A thousand fresh transverse trials give two ways of making the comparison, counting matches directly from @mixx or sorting the trials according to the pair sent. Write $n_{ij}^{\rm sent}$ for the preparation counts in the latter calculation.
+=mixtallies \mathbb E_{\rm mix}N_{\rm same}=1000(1/4+1/4) :: @mixx and @matchcount, A06
+> =1000(1/2) :: add
+> =500 :: multiply
+> \mathbb E_{\rm mix}n_{01}^{\rm sent}=1000(1/2) :: single fair coin, A04 and A06
+> =500 :: multiply
+> \mathbb E_{\rm mix}n_{10}^{\rm sent}=1000(1/2) :: complementary toss, A04 and A06
+> =500 :: multiply
+> \mathbb E_{\rm mix}N_{\rm same}=500(1/2)+500(1/2) :: condition on sent pair, @mixx
+> =250+250 :: multiply
+> =500 :: add
+Both counts give an expected 500 transverse matches for the mixture, up from zero vertically, whereas @expand gives none on either axis for the singlet. The difference tests whether the alternatives contribute coherently as they do in @expand, where the two amplitudes for $++$ cancel before squaring, or are chosen by a coin as in A04. This comparison assumes A06. The transverse match rate alone cannot distinguish the mixture from independent coins, and even both settings together leave some questions about the source unanswered. Exchanging the names of the two vertical preparations in the fair mixture leaves every entry unchanged, so neither test tells us which preparation followed heads.
+%spin
+<details><summary>Why the singlet has total spin zero</summary>
+!Result|Spin of the emitted pair|In the spin-half representation A01 the state @singlet has zero total angular momentum. This identifies the spin state used in the two-axis comparison.
+Opposite vertical readings guarantee a vanishing vertical total even for the mixture. Zero total spin requires the two horizontal components to vanish as well. It is convenient to work with the vertical angular momentum $J_z$ and the raising and lowering operators $J_+,J_-$, because each sends a vertical basis vector to a multiple of a single basis vector or to zero. In their spin-half action (A01) a zero on the right is the zero vector, distinct from $\ket0$.
+=ladderinput [ASSUMED] J_z\ket0=(\hbar/2)\ket0 :: vertical up, A01
+> [ASSUMED] J_z\ket1=-(\hbar/2)\ket1 :: vertical down, A01
+> [ASSUMED] J_+\ket0=0 :: upper limit, A01
+> [ASSUMED] J_+\ket1=\hbar\ket0 :: raise, A01
+> [ASSUMED] J_-\ket0=\hbar\ket1 :: lower, A01
+> [ASSUMED] J_-\ket1=0 :: lower limit, A01
+The vertical component multiplies up by half the reduced Planck constant and down by its negative. Raising sends down to up and annihilates up, while lowering sends up to down and annihilates down. Each surviving transition carries a factor of the reduced Planck constant. The total $J^{\rm tot}$ for each of these operators $J$ adds the contributions from acting once on the left spin and once on the right by A01. The vertical component admits a separate test on each product state, since each spin already has a definite vertical reading.
+=totalvertical J_z^{\rm tot}\ket{01}=(J_z\ket0)\otimes\ket1+\ket0\otimes(J_z\ket1) :: A01
+> =(\hbar/2)\ket{01}-(\hbar/2)\ket{01} :: use @ladderinput
+> =0 :: cancel
+> J_z^{\rm tot}\ket{10}=(J_z\ket1)\otimes\ket0+\ket1\otimes(J_z\ket0) :: A01
+> =-(\hbar/2)\ket{10}+(\hbar/2)\ket{10} :: use @ladderinput
+> =0 :: cancel
+Either product state has vanishing vertical total. Raising or lowering can change a product state, so we also need to know whether the same final vector can arise from the two different initial pairs.
+=totalraiselower J_+^{\rm tot}\ket{01}=(J_+\ket0)\otimes\ket1+\ket0\otimes(J_+\ket1) :: A01
+> =0+\hbar\ket{00} :: use @ladderinput
+> =\hbar\ket{00} :: add
+> J_+^{\rm tot}\ket{10}=(J_+\ket1)\otimes\ket0+\ket1\otimes(J_+\ket0) :: A01
+> =\hbar\ket{00}+0 :: use @ladderinput
+> =\hbar\ket{00} :: add
+> J_-^{\rm tot}\ket{01}=(J_-\ket0)\otimes\ket1+\ket0\otimes(J_-\ket1) :: A01
+> =\hbar\ket{11}+0 :: use @ladderinput
+> =\hbar\ket{11} :: add
+> J_-^{\rm tot}\ket{10}=(J_-\ket1)\otimes\ket0+\ket1\otimes(J_-\ket0) :: A01
+> =0+\hbar\ket{11} :: use @ladderinput
+> =\hbar\ket{11} :: add
+Raising either pair gives the same multiple of $\ket{00}$, and lowering either gives the same multiple of $\ket{11}$. The normalized difference of the two terms will show which contributions survive. Write $\ket s$ for $\ket{\psi_{\rm s}}$. The combinations $J_\pm=J_x\pm\mathrm iJ_y$ involve the two horizontal axes $x,y$ and the imaginary unit $\mathrm i$ with $\mathrm i^2=-1$. This convention applies also to the totals.
+=total J^{\rm tot}\ket s=(J^{\rm tot}\ket{01}-J^{\rm tot}\ket{10})/\sqrt2 :: linearity, @singlet
+> J_z^{\rm tot}\ket s=(0-0)/\sqrt2 :: use @totalvertical
+> =0 :: cancel
+> J_+^{\rm tot}\ket s=(\hbar\ket{00}-\hbar\ket{00})/\sqrt2 :: use @totalraiselower
+> =0 :: cancel
+> J_-^{\rm tot}\ket s=(\hbar\ket{11}-\hbar\ket{11})/\sqrt2 :: use @totalraiselower
+> =0 :: cancel
+Both combinations of the horizontal components annihilate the singlet. Their sum isolates the total along $x$ and their difference isolates the total along $y$, giving a separate test of each component.
+=horizontalspin J_+^{\rm tot}+J_-^{\rm tot}=2J_x^{\rm tot} :: add definitions
+> J_x^{\rm tot}=(J_+^{\rm tot}+J_-^{\rm tot})/2 :: divide by two
+> J_x^{\rm tot}\ket s=(0+0)/2 :: use @total
+> =0 :: add
+> J_+^{\rm tot}-J_-^{\rm tot}=2\mathrm iJ_y^{\rm tot} :: subtract definitions
+> J_y^{\rm tot}=(J_+^{\rm tot}-J_-^{\rm tot})/(2\mathrm i) :: divide by twice i
+> J_y^{\rm tot}\ket s=(0-0)/(2\mathrm i) :: use @total
+> =0 :: subtract
+Since each of the three components gives the zero vector on the first application, applying it once more still gives zero. Adding these three squares tests the quantity that defines the size of the total spin.
+=totalsquare (J^{\rm tot})^2\ket s=\sum_{a=x,y,z}J_a^{\rm tot}(J_a^{\rm tot}\ket s) :: squared spin
+> =\sum_{a=x,y,z}J_a^{\rm tot}0 :: @total and @horizontalspin
+> =\sum_{a=x,y,z}0 :: linearity
+> =0 :: add
+The total squared spin therefore has a definite reading of zero in units of $\hbar^2$ by A02. A vertical test alone misses the cancellation of the two raised vectors and would have given a vanishing vertical total even for the mixture.
+</details>
+## 1.2 | The state of one spin
+Suppose the cable carrying the readings from $C$ is cut. The observer at $A$ can still turn her instrument, and a table of vertical probabilities gives her no prescription for what to expect on another axis. We want to extract from the preparation of the pair a single object from which she can compute the probability of any local result, even if the right detector has been removed.
+### From a preparation to a matrix
+Even at one station the source might use a different vector on different trials. Suppose a classical choice $k$ selects a unit vector $\ket{\psi_k}$ from a finite list with probability $p_k$. In conditional probabilities we omit choices with zero weight. Omitting them leaves the matrix and all test probabilities unchanged. A test in a unit direction $\ket b$ succeeds if the projection onto that line gives the outcome one. Each remaining preparation gives its own conditional probability $\Pr(b\mid k)$, but the observer who sees only the detector record needs the probability averaged over the choices.
+!Result|The matrix of a preparation|For a finite random choice of unit vectors with weights $p_k$ (A01, A04), the matrix $\varrho=\sum_k p_k\ket{\psi_k}\bra{\psi_k}$ is positive and has trace one. Each unit test vector has probability $\langle b|\varrho|b\rangle$ under A02. We use this rule to treat the two random spin sources and the singlet in one notation.
+The test direction occurs twice in a squared amplitude, once as a bra and once as a ket. Since the same direction is tested for every choice of the source, these two factors may remain outside the sum. What remains between them depends only on the preparation.
+=density \Pr(b)=\sum_k p_k\Pr(b\mid k) :: total probability, A04
+> =\sum_k p_k|\langle b|\psi_k\rangle|^2 :: project by A02
+> =\sum_k p_k\langle b|\psi_k\rangle\langle\psi_k|b\rangle :: conjugate symmetry
+> =\langle b|\left(\sum_k p_k\ket{\psi_k}\bra{\psi_k}\right)|b\rangle :: factor by linearity
+> [DEFINED] \varrho=\sum_k p_k\ket{\psi_k}\bra{\psi_k} :: name the matrix
+> \Pr(b)=\langle b|\varrho|b\rangle :: substitute this definition
+The entire dependence on the source has thus been collected into a matrix. Every matrix describing a preparation must give nonnegative probabilities that sum to one for a complete test. These requirements restrict the possible matrices. In his treatment of quantum ensembles von Neumann expressed averages and the mixing of preparations in terms of such matrices.
+!Definition|Density operator|A density operator is a positive matrix of trace one. Positive means Hermitian with nonnegative quadratic form on every vector. The trace $\Tr$ is the sum of the diagonal entries in an orthonormal basis. [^4]
+The first restriction concerns all directions at once. For a matrix $X$ we write $X^\dagger$ for its adjoint and $\langle v|X|v\rangle$ for its quadratic form on $\ket v$. Each term in @density is a real weight times a projector, so taking the adjoint should leave it unchanged and testing the quadratic form should give a sum of nonnegative contributions.
+=rhopos \varrho^\dagger=\sum_k\overline{p_k}(\ket{\psi_k}\bra{\psi_k})^\dagger :: adjoint of @density
+> =\sum_k p_k(\ket{\psi_k}\bra{\psi_k})^\dagger :: real weights, A04
+> =\sum_k p_k\ket{\psi_k}\bra{\psi_k} :: adjoint of outer product
+> =\varrho :: definition in @density
+> \langle v|\varrho|v\rangle=\sum_k p_k\langle v|\psi_k\rangle\langle\psi_k|v\rangle :: expand @density
+> =\sum_k p_k|\langle v|\psi_k\rangle|^2 :: conjugate symmetry
+> \ge0 :: nonnegative weights, A04
+Positivity therefore holds even on vectors that have not been normalized to represent measurement directions. The total probability involves the diagonal sum of a projector. A calculation for an arbitrary outer product gives this sum as a special case.
+!Result|Trace in different bases|For any two vectors in the same finite-dimensional complex inner product space, $\Tr(\ket u\bra v)=\langle v|u\rangle$. The trace of every matrix on that space is independent of the orthonormal basis. This lets us compute each marginal without choosing a physical instrument for the discarded spin.
+Adding the projections onto every vector of an orthonormal basis $\{\ket i\}$ restores all the components of an input vector. The sum therefore acts as the identity operator $\mathbf1$, which returns every vector unchanged.
+=resolutionone \left(\sum_i\ket i\bra i\right)\ket v=\sum_i\ket i\langle i|v\rangle :: apply outer products
+> =\ket v :: basis expansion
+> \sum_i\ket i\bra i=\mathbf1 :: equality on every vector
+The same sum of projectors is hidden inside the diagonal sum of an outer product. Once we place the two scalar factors in the right order, the identity removes the sum over the basis and leaves just the inner product of the original vectors.
+=outer \Tr(\ket u\bra v)=\sum_i\langle i|(\ket u\bra v)|i\rangle :: trace definition
+> =\sum_i\langle i|u\rangle\langle v|i\rangle :: outer product
+> =\sum_i\langle v|i\rangle\langle i|u\rangle :: commute scalars
+> =\langle v|\left(\sum_i\ket i\bra i\right)|u\rangle :: linearity
+> =\langle v|u\rangle :: use @resolutionone
+> \Tr\varrho=\Tr\left(\sum_k p_k\ket{\psi_k}\bra{\psi_k}\right) :: insert @density
+> =\sum_k p_k\Tr(\ket{\psi_k}\bra{\psi_k}) :: finite diagonal sums
+> =\sum_k p_k\langle\psi_k|\psi_k\rangle :: first calculation
+> =\sum_k p_k :: unit vectors, A01
+> =1 :: total probability, A04
+This gives trace one for the preparation matrix. More generally the trace calculated for any outer product depends only on its two vectors. Every matrix $X$ has an expansion in the matrix units $\ket i\bra j$ of one fixed basis $\{\ket i\}$. Each unit has a one in position $(i,j)$ and zeros elsewhere. The trace $\Tr'$ in any second orthonormal basis follows by applying the first identity in @outer to those same units.
+=tracebasis X=\left(\sum_i\ket i\bra i\right)X :: left identity, @resolutionone
+> =\left(\sum_i\ket i\bra i\right)X\left(\sum_j\ket j\bra j\right) :: right identity
+> =\sum_{i,j}\langle i|X|j\rangle\ket i\bra j :: distribute finite sums
+> \Tr'X=\sum_{i,j}\langle i|X|j\rangle\Tr'(\ket i\bra j) :: linearity of trace
+> =\sum_{i,j}\langle i|X|j\rangle\langle j|i\rangle :: apply @outer
+> =\sum_{i,j}\langle i|X|j\rangle\delta_{ji} :: orthonormality
+> =\sum_i\langle i|X|i\rangle :: contract j
+> =\Tr X :: definition
+Thus the trace has the same value in both bases, even though every diagonal entry can change. The projector onto up illustrates how this happens. In the vertical basis the entries are one and zero, while in the transverse basis they are the two squared overlaps given by @trans.
+=tracenumber \Tr_{\rm vertical}(\ket0\bra0)=1+0 :: basis projector
+> =1 :: add
+> \Tr_{\rm transverse}(\ket0\bra0)=|\langle+|0\rangle|^2+|\langle-|0\rangle|^2 :: trace definition
+> =1/2+1/2 :: use @trans
+> =1 :: add
+The two equal contributions in the transverse basis have replaced a single contribution in the vertical basis. Each subscript here names the basis used for a full trace, since we have included both results in each case.
+### Eigenvectors and preparations
+!Result|Finite spectral theorem|A Hermitian matrix on a finite-dimensional complex inner product space has an orthonormal basis of eigenvectors, and all its eigenvalues are real. In particular every positive matrix of trace one can be prepared by a random choice of orthogonal unit vectors under A04. This supplies the probabilities used to define state entropy in §1.3.
+We know that a preparation gives a positive matrix of trace one. The eigenvectors of such a matrix are candidates for the vectors sent by a source that realizes the preparation. We first need enough of them to span the space. For a Hermitian matrix $X$ in positive finite dimension the characteristic polynomial has a complex root $\lambda$ by the fundamental theorem of algebra. Since $X-\lambda\mathbf1$ then has determinant zero, there is a nonzero vector in its kernel. Dividing by its positive norm gives a unit vector $\ket u$. Comparing the corresponding eigenvalue with its complex conjugate will use Hermiticity for the first time.
+=finiteroot (X-\lambda\mathbf1)\ket u=0 :: normalized kernel vector
+> X\ket u=\lambda\ket u :: move scalar term
+> \langle u|X|u\rangle=\lambda\langle u|u\rangle :: multiply by the bra
+> =\lambda :: unit norm
+> \overline{\lambda}=\overline{\langle u|X|u\rangle} :: conjugate
+> =\langle u|X^\dagger|u\rangle :: adjoint rule
+> =\langle u|X|u\rangle :: Hermiticity
+> =\lambda :: preceding equality
+Equality with its conjugate makes $\lambda$ real. The search for further eigenvectors can be confined to the subspace perpendicular to $\ket u$ if $X$ sends every vector $\ket v$ in that subspace back into it.
+=finitecomplement \langle u|X|v\rangle=\langle X^\dagger u|v\rangle :: adjoint rule
+> =\langle Xu|v\rangle :: Hermiticity
+> =\overline{\lambda}\langle u|v\rangle :: use @finiteroot
+> =0 :: perpendicularity
+This vanishing overlap allows us to restrict $X$ to the orthogonal complement of $\ket u$. The restriction is Hermitian, since the same inner product identity holds for any two vectors in that subspace, and the dimension is one less. In dimension one the single normalized eigenvector already spans the space. In higher dimension we apply induction to the complement and adjoin $\ket u$ to the resulting orthonormal eigenbasis, obtaining the required basis for the full space.
+For example, the projector $\ket{+}\bra{+}$ acts in two dimensions. Once we know that it keeps the vector $\ket{+}$, the complementary space has just the direction $\ket{-}$ by @spinortho.
+=finitespectralexample (\ket{+}\bra{+})\ket{+}=\ket{+}\langle+|+\rangle :: apply projector
+> =\ket{+} :: unit norm
+> (\ket{+}\bra{+})\ket{-}=\ket{+}\langle+|-\rangle :: apply projector
+> =0 :: orthogonality
+The direction kept gives eigenvalue one and the direction rejected gives eigenvalue zero. Their sum is the trace one obtained from @outer, as it must be when we compute the diagonal sum in the eigenbasis.
+For any positive matrix $\varrho$ of trace one, the same reasoning in its orthonormal eigenbasis $\ket{u_i}$ lets us test whether the eigenvalues $\lambda_i$ can serve as the selection probabilities of a source. Hermiticity supplies the basis, and the remaining two tests are positivity of the weights in the sense of nonnegativity and normalization of their sum.
+=rhospectrum \lambda_i=\langle u_i|\varrho|u_i\rangle :: unit eigenvector
+> \ge0 :: positivity
+> \sum_i\lambda_i=\Tr\varrho :: eigenbasis, @tracebasis
+> =1 :: density normalization
+> \varrho=\sum_i\lambda_i\ket{u_i}\bra{u_i} :: spectral theorem
+The last line gives a recipe of the form @density with classical weights $\lambda_i$ (A04), even if the original recipe used nonorthogonal vectors. For a pure state the matrix projects onto a single direction, so one eigenvalue is one and the rest vanish. We call the state mixed when at least two eigenvalues are positive.
+The eigenbasis of the density operator tells us how to prepare the state, whereas the instrument may test an entirely different basis. For a Hermitian observable $O$ choose an orthonormal eigenbasis $\ket b$ of that observable with real readings $o_b$. If several vectors have the same reading, orthogonality and A02 let us add their probabilities. Each basis outcome therefore contributes separately to the mean reading $\langle O\rangle$.
+!Result|Trace rule for readings|For a density operator $\varrho$ on a finite space and a Hermitian $O$ measured according to A02, the mean reading is $\Tr(\varrho O)$. We use it for local projectors and their products. [^4]
+In this basis the reading multiplies the same diagonal entry of the density matrix that gives its probability. That factor appears if we let the observable act on the ket before summing over the basis.
+=mean \langle O\rangle=\sum_b o_b\Pr(b) :: expectation, A02
+> =\sum_b o_b\langle b|\varrho|b\rangle :: insert @density
+> =\sum_b\langle b|\varrho(o_b\ket b) :: linearity in ket
+> =\sum_b\langle b|\varrho O|b\rangle :: eigenvalue equation
+> =\Tr(\varrho O) :: trace in this basis, @tracebasis
+The mean can thus be calculated in whatever basis makes the product convenient. For a spin in state $\varrho=\ket{+}\bra{+}$ tested with $O=\ket0\bra0$, the two numerical readings are one and zero, so the mean should be exactly the probability of vertical up.
+=tracereading \Tr(\varrho O)=\Tr(\ket{+}\bra{+}\ket0\bra0) :: substitute
+> =\langle+|0\rangle\Tr(\ket{+}\bra0) :: take scalar outside
+> =\langle+|0\rangle\langle0|+\rangle :: use @outer
+> =1/2 :: square the overlap in @trans
+For a spin prepared transverse up, the trace gives one half for the probability of vertical up, in agreement with the squared overlap from @trans. Although the mean of a projector fixes its success probability, this one probability alone leaves open how often a projection onto a different axis will succeed.
+### Two recipes for one matrix
+A source that chooses the two vertical states with equal probabilities and one that chooses the two transverse states with equal probabilities both give fair vertical readings. Their full matrices in the vertical basis determine whether another test could tell them apart. The transverse projectors contain off-diagonal terms that are absent in the vertical projectors, so the comparison depends on what happens to those terms when we mix the preparations. Write $\mathbf1_2$ for the two-dimensional identity.
+=crossproject 2\ket{+}\bra{+}=(\ket0+\ket1)(\bra0+\bra1) :: use @trans
+> =\ket0\bra0+\ket0\bra1+\ket1\bra0+\ket1\bra1 :: distribute
+> 2\ket{-}\bra{-}=(\ket0-\ket1)(\bra0-\bra1) :: use @trans
+> =\ket0\bra0-\ket0\bra1-\ket1\bra0+\ket1\bra1 :: distribute
+The two off-diagonal terms in one projector have the opposite signs to those in the other. At equal weights they cancel, leaving only the terms that also occur in the vertical mixture.
+=identity \tfrac12\ket0\bra0+\tfrac12\ket1\bra1=\tfrac12(\ket0\bra0+\ket1\bra1) :: factor
+> =\tfrac12\mathbf1_2 :: use @resolutionone
+> \tfrac12\ket{+}\bra{+}+\tfrac12\ket{-}\bra{-}=\tfrac14(2\ket{+}\bra{+}+2\ket{-}\bra{-}) :: factor one quarter
+> =\tfrac14\left[\begin{pmatrix}1&1\\1&1\end{pmatrix}+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\right] :: insert @crossproject
+> =\tfrac14\begin{pmatrix}2&0\\0&2\end{pmatrix} :: add entries
+> =\tfrac14(2\ket0\bra0+2\ket1\bra1) :: identify diagonal projectors
+> =\tfrac12(\ket0\bra0+\ket1\bra1) :: cancel factor two
+> =\tfrac12\mathbf1_2 :: first calculation
+Both recipes therefore give the same matrix, with diagonal entries $1/2$ and both off-diagonals zero. A pure plus preparation gives the same vertical probabilities, yet there is no second projector to cancel the upper right entry.
+=coherententry \langle0|(\ket{+}\bra{+})|1\rangle=\langle0|+\rangle\langle+|1\rangle :: outer product
+> =(1/\sqrt2)(1/\sqrt2) :: use @trans
+> =1/2 :: multiply
+A transverse plus test combines the components from both vertical directions, so this surviving entry can affect its probability even though it never entered the vertical table. Compare the two mixtures in @identity with the source that always sends $\ket{+}$.
+=recipecheck \Pr_{\rm mixed}(+)=\langle+|\mathbf1_2|+\rangle/2 :: @density and @identity
+> =\langle+|+\rangle/2 :: identity action
+> =1/2 :: use @spinortho
+> \Pr_{\rm pure}(+)=|\langle+|+\rangle|^2 :: Born rule, A02
+> =|1|^2 :: use @spinortho
+> =1 :: square
+Although the vertical records of all three sources are fair by @trans and @identity, the transverse test always succeeds on the pure plus state. As a direct check on the mixtures, either vertical eigenvector gives probability one half, while the two transverse eigenvectors give the average of one and zero when chosen equally. Since A02 and A04 give the same rule @density for every direction, even complete knowledge of these probabilities cannot distinguish two recipes for the same matrix.
+### Ignoring the second instrument
+Return to the severed cable and denote the joint state by $\varrho_{AC}$. If the right detector has been removed, there is no right result over which the observer can count trials. A sum over a right basis inside the calculation is still possible if the answer is independent of which basis we introduce.
+!Result|The reduced state|Given a joint density matrix on two finite tensor factors and arbitrary local projective tests (A01–A04), there is a unique density matrix reproducing all test probabilities on either chosen factor. Sum over a matching basis index of the other factor to obtain it. We use the construction for a spin and for the observed sites on a ring.
+A test on the left alone is a special case of a pair of operators acting on vectors in arbitrary directions. For linear maps $O,O'$ define $(O\otimes O')\ket{ij}=(O\ket i)\otimes(O'\ket j)$ on basis pairs and extend linearly. Write $\ket{u,v}=\ket u\otimes\ket v$ for a product vector. Expanding in the respective basis coefficients $u_i,v_j$ lets us see whether the separate actions on the basis persist for such a vector.
+=localop \ket{u,v}=\left(\sum_i u_i\ket i\right)\otimes\ket v :: expand left, A01
+> =\sum_i u_i\ket i\otimes\ket v :: distribute on left, A01
+> =\sum_i u_i\ket i\otimes\left(\sum_j v_j\ket j\right) :: expand right, A01
+> =\sum_{i,j}u_i v_j\ket{ij} :: distribute by A01
+> (O\otimes O')\ket{u,v}=\sum_{i,j}u_i v_j(O\otimes O')\ket{ij} :: linearity
+> =\sum_{i,j}u_i v_j(O\ket i)\otimes(O'\ket j) :: basis definition
+> =\sum_i u_i(O\ket i)\otimes(O'\ket v) :: sum over j, linearity
+> =(O\ket u)\otimes(O'\ket v) :: sum over i, linearity
+Thus each operator acts on its own factor. In particular choosing the identity on the right leaves its vector unchanged and gives the operation required by A03.
+!Application|Local measurement, A03|Testing for $\ket b$ at $A$ alone uses $(\ket b\bra b)\otimes\mathbf1_C$, where $\mathbf1_C$ is the identity on the right. [^1] [^6]
+We want to keep every right component while testing the left one. Each term in the resolution of the right identity picks one right label $j$. The product of this projector with the left one has a particularly simple action on a basis pair $\ket{i,l}$.
+=rightproject ((\ket b\bra b)\otimes(\ket j\bra j))\ket{i,l}=(\ket b\bra b\ket i)\otimes(\ket j\bra j\ket l) :: use @localop
+> =\ket{b,j}\langle b|i\rangle\langle j|l\rangle :: factor scalars, A01
+> =\ket{b,j}\langle b,j|i,l\rangle :: product overlap, A01
+> =(\ket{b,j}\bra{b,j})\ket{i,l} :: outer product
+This agrees with the projector on the joint direction $\ket{b,j}$ for every basis pair. Adding such joint projectors over $j$ therefore restores the right identity.
+=only (\ket b\bra b)\otimes\mathbf1_C=(\ket b\bra b)\otimes\left(\sum_j\ket j\bra j\right) :: use @resolutionone
+> =\sum_j(\ket b\bra b)\otimes(\ket j\bra j) :: distribute by A01
+> =\sum_j\ket{b,j}\bra{b,j} :: @rightproject on a basis
+For different $j$ the directions $\ket{b,j}$ are perpendicular by A01. Thus the cross terms vanish when the squared length is formed, and the projections can be counted separately even though the observer obtains no right result. Start with a single preparation $\ket{\psi_k}$.
+=localpure \Pr_A(b\mid k)=\|((\ket b\bra b)\otimes\mathbf1_C)\ket{\psi_k}\|^2 :: A02 and A03
+> =\left\|\sum_j\ket{b,j}\langle b,j|\psi_k\rangle\right\|^2 :: use @only
+> =\sum_j\|\ket{b,j}\langle b,j|\psi_k\rangle\|^2 :: Pythagoras, A01
+> =\sum_j|\langle b,j|\psi_k\rangle|^2 :: unit basis vectors, A01
+These are the left probabilities conditional on the source choice. Averaging over that choice puts the joint density matrix between the two test vectors. Expanding the left vectors isolates a matrix acting only at $A$ if we keep the sum over the right basis index inside each matrix entry.
+=ignore \Pr_A(b)=\sum_k p_k\Pr_A(b\mid k) :: total probability, A04
+> =\sum_k p_k\sum_j|\langle b,j|\psi_k\rangle|^2 :: insert @localpure
+> =\sum_j\sum_k p_k|\langle b,j|\psi_k\rangle|^2 :: two finite sums
+> =\sum_j\langle b,j|\varrho_{AC}|b,j\rangle :: use @density
+> =\sum_{j,i}\langle b|i\rangle\langle ij|\varrho_{AC}|b,j\rangle :: left resolution, @resolutionone
+> =\sum_{j,i,k}\langle b|i\rangle\langle ij|\varrho_{AC}|kj\rangle\langle k|b\rangle :: right resolution, @resolutionone
+> =\sum_{i,k}\langle b|i\rangle\left(\sum_j\langle ij|\varrho_{AC}|kj\rangle\right)\langle k|b\rangle :: regroup finite sums
+The preparation label has disappeared from this average, so $k$ in the last two lines now denotes a basis index. For a right test $\ket d$ the left projection is the identity. Inserting its resolution on the left of the product in @only gives perpendicular joint directions $\ket{i,d}$. The sum over $i$ must now remain inside each right matrix entry.
+=ignoreright \Pr_C(d\mid k)=\|(\mathbf1_A\otimes(\ket d\bra d))\ket{\psi_k}\|^2 :: A02 and A03
+> =\left\|\sum_i\ket{i,d}\langle i,d|\psi_k\rangle\right\|^2 :: left resolution as in @only
+> =\sum_i\|\ket{i,d}\langle i,d|\psi_k\rangle\|^2 :: Pythagoras, A01
+> =\sum_i|\langle i,d|\psi_k\rangle|^2 :: unit basis vectors, A01
+> \Pr_C(d)=\sum_k p_k\sum_i|\langle i,d|\psi_k\rangle|^2 :: average by A04
+> =\sum_i\sum_k p_k|\langle i,d|\psi_k\rangle|^2 :: finite sums
+> =\sum_i\langle i,d|\varrho_{AC}|i,d\rangle :: use @density
+> =\sum_{i,j}\langle d|j\rangle\langle ij|\varrho_{AC}|i,d\rangle :: left resolution, @resolutionone
+> =\sum_{i,j,l}\langle d|j\rangle\langle ij|\varrho_{AC}|il\rangle\langle l|d\rangle :: right resolution, @resolutionone
+> =\sum_{j,l}\langle d|j\rangle\left(\sum_i\langle ij|\varrho_{AC}|il\rangle\right)\langle l|d\rangle :: regroup finite sums
+The same operation on indices occurs in both answers. In treating a subsystem, Landau used a sum over the unobserved index to obtain the matrix giving expectations on the first system. Here that sum lets each observer work without any record from the other station.
+!Definition|Partial trace|The marginal or reduced state on a subsystem keeps the matrix in parentheses in @ignore or @ignoreright. We sum over a common index of the part discarded. [^5]
+The factor named below the trace is the one whose index disappears. If $C$ is the factor named below the trace, the surviving indices both refer to $A$, and conversely.
+=partial [DEFINED] \varrho_A=\Tr_C\varrho_{AC} :: name the left marginal
+> (\varrho_A)_{ik}=\sum_j(\varrho_{AC})_{ij,kj} :: read @ignore
+> \Pr_A(b)=\langle b|\varrho_A|b\rangle :: matrix multiplication
+> [DEFINED] \varrho_C=\Tr_A\varrho_{AC} :: name the right marginal
+> (\varrho_C)_{jl}=\sum_i(\varrho_{AC})_{ij,il} :: read @ignoreright
+> \Pr_C(d)=\langle d|\varrho_C|d\rangle :: matrix multiplication
+Although @partial appears to choose a basis for a detector that need not even be present, the sum defining each entry is a full trace on the discarded factor. For fixed $i,k$ on the left, collect the remaining entries into a right block $X_{ik}$ with $(X_{ik})_{jl}=(\varrho_{AC})_{ij,kl}$. Fixing $j,l$ on the right gives a left block $Y_{jl}$ with $(Y_{jl})_{ik}=(\varrho_{AC})_{ij,kl}$.
+For the block interpretation to work, a change of basis on the right must transform $X_{ik}$ as a matrix on that space alone. Take two vectors $\ket u,\ket v$ of the new right basis with old coefficients $u_j,v_l$.
+=blockchange \langle i,u|\varrho_{AC}|k,v\rangle=\sum_j\bar u_j\langle ij|\varrho_{AC}|k,v\rangle :: expand bra, A01
+> =\sum_{j,l}\bar u_j\langle ij|\varrho_{AC}|kl\rangle v_l :: expand ket, A01
+> =\sum_{j,l}\bar u_j(X_{ik})_{jl}v_l :: block definition
+> =\langle u|X_{ik}|v\rangle :: matrix multiplication
+The fixed left indices are unchanged. The other block keeps $j,l$ fixed while we use two vectors $\ket a,\ket b$ in a new left basis with coefficients $a_i,b_k$.
+=leftblockchange \langle a,j|\varrho_{AC}|b,l\rangle=\sum_i\bar a_i\langle ij|\varrho_{AC}|b,l\rangle :: expand bra, A01
+> =\sum_{i,k}\bar a_i\langle ij|\varrho_{AC}|kl\rangle b_k :: expand ket, A01
+> =\sum_{i,k}\bar a_i(Y_{jl})_{ik}b_k :: block definition
+> =\langle a|Y_{jl}|b\rangle :: matrix multiplication
+Each block thus transforms as an operator on the factor being discarded. In @partial only its diagonal entries are needed, and their sum is a trace of exactly the kind shown to be basis independent in @tracebasis.
+=partialblocks (\varrho_A)_{ik}=\sum_j(X_{ik})_{jj} :: substitute into @partial
+> =\Tr X_{ik} :: trace definition
+> (\varrho_C)_{jl}=\sum_i(Y_{jl})_{ii} :: substitute into @partial
+> =\Tr Y_{jl} :: trace definition
+Neither observer’s matrix therefore depends on the basis chosen for the discarded factor. These matrices qualify as density operators in their own right if they are Hermitian, positive and normalized. Taking the conjugate of a transposed entry exchanges the two joint labels, but the summed index is the same in both.
+=partialherm \overline{(\varrho_A)_{ki}}=\sum_j\overline{(\varrho_{AC})_{kj,ij}} :: conjugate @partial
+> =\sum_j(\varrho_{AC})_{ij,kj} :: Hermiticity
+> =(\varrho_A)_{ik} :: use @partial
+> \overline{(\varrho_C)_{lj}}=\sum_i\overline{(\varrho_{AC})_{il,ij}} :: conjugate @partial
+> =\sum_i(\varrho_{AC})_{ij,il} :: Hermiticity
+> =(\varrho_C)_{jl} :: use @partial
+This proves Hermiticity. Positivity follows by expressing each quadratic form as a sum of quadratic forms of the joint matrix, all of which are nonnegative.
+=partialpos \langle b|\varrho_A|b\rangle=\sum_j\langle b,j|\varrho_{AC}|b,j\rangle :: @ignore for arbitrary b
+> \ge0 :: joint positivity
+> \langle d|\varrho_C|d\rangle=\sum_i\langle i,d|\varrho_{AC}|i,d\rangle :: @ignoreright for arbitrary d
+> \ge0 :: joint positivity
+These expansions hold for vectors of any length by linearity in the ket and conjugate linearity in the bra, although the probability interpretation requires unit vectors. The final test is normalization. Tracing the retained factor after summing over the discarded one should include each joint diagonal entry exactly once.
+=partialtraces \Tr\varrho_A=\sum_i(\varrho_A)_{ii} :: trace definition
+> =\sum_i\sum_j(\varrho_{AC})_{ij,ij} :: use @partial
+> =\Tr\varrho_{AC} :: trace in @pairs
+> =1 :: joint normalization
+> \Tr\varrho_C=\sum_j(\varrho_C)_{jj} :: trace definition
+> =\sum_j\sum_i(\varrho_{AC})_{ij,ij} :: use @partial
+> =\sum_i\sum_j(\varrho_{AC})_{ij,ij} :: two finite sums
+> =\Tr\varrho_{AC} :: trace in @pairs
+> =1 :: joint normalization
+Each observer thus has a density operator, from which @partial supplies every local probability and @mean supplies every local average. The readings fix the state only if no different matrix can fit the same tests.
+### Uniqueness from local tests
+!Result|Reconstructing a marginal|If two finite density matrices give the same probability for every rank-one test (A02 and A03), they are equal. We use real and imaginary superpositions to recover the unknown off-diagonal entry in @complexinvert.
+Suppose two candidate left density matrices agree on all the tests in A03. By subtraction in @partial their difference $R_{\rm diff}$ has zero quadratic form on every unit vector. Write $r_{ik}=\langle i|R_{\rm diff}|k\rangle$ for its entries. Since subtraction preserves Hermiticity, $r_{ki}=\overline{r_{ik}}$, so each pair of indices leaves only two real numbers to determine, the coefficients of one and $\mathrm i$ in $r_{ik}$. We denote these real and imaginary parts by $\operatorname{Re}$ and $\operatorname{Im}$.
+Testing each basis vector gives $r_{ii}=0$ by A03, settling the problem in dimension one. In higher dimensions a basis test cannot see an entry with distinct indices $i,k$. Such an entry contributes only when the test vector has components along both directions, as in the superposition $\ket{b_z}=(\ket i+z\ket k)/\sqrt2$ with $|z|=1$. A03 requires a basis containing this vector. The proposed companion $\ket{b_{-z}}=(\ket i-z\ket k)/\sqrt2$ and the probe both have unit length by orthogonality of the two original directions. Their overlap will show whether they are perpendicular to each other.
+=uniqueprep \langle b_z|b_{-z}\rangle=(\bra i+\bar z\bra k)(\ket i-z\ket k)/2 :: take the adjoint of the first ket
+> =(\langle i|i\rangle-z\langle i|k\rangle+\bar z\langle k|i\rangle-\bar z z\langle k|k\rangle)/2 :: distribute
+> =(1-\bar z z)/2 :: use orthonormality
+> =(1-|z|^2)/2 :: squared modulus
+> =0 :: unit modulus
+> r_{ii}=0 :: test the basis vector $i$, A03
+> r_{kk}=0 :: test the basis vector k, A03
+> 0=\langle b_z|R_{\rm diff}|b_z\rangle :: agreement on this test, A03
+> =(\bra i+\bar z\bra k)R_{\rm diff}(\ket i+z\ket k)/2 :: insert test vector
+> 0=(\bra i+\bar z\bra k)R_{\rm diff}(\ket i+z\ket k) :: multiply by two
+> =r_{ii}+zr_{ik}+\bar z r_{ki}+|z|^2r_{kk} :: distribute
+> =zr_{ik}+\bar z r_{ki} :: zero diagonals
+The probe and companion can therefore replace the two original vectors in the basis. Every untouched vector is perpendicular to both since it was perpendicular to $\ket i$ and $\ket k$. In this basis the probe reads a combination of the two remaining entries. Taking $z=1$ selects the real part, while $z=\mathrm i$ selects the imaginary part. In the latter probe the upright $\mathrm i$ denotes the imaginary unit and italic $i$ the basis index. The sign on the bra changes because its coefficient is conjugated.
+=unique 0=r_{ik}+r_{ki} :: put $z=1$ in @uniqueprep
+> =r_{ik}+\overline{r_{ik}} :: Hermiticity
+> =2\operatorname{Re}r_{ik} :: real part
+> 0=\mathrm i r_{ik}+\overline{\mathrm i}r_{ki} :: put $z=\mathrm i$ in @uniqueprep
+> =\mathrm i r_{ik}-\mathrm i r_{ki} :: conjugate the imaginary unit in the bra
+> =\mathrm i r_{ik}-\mathrm i\overline{r_{ik}} :: Hermiticity
+> =\mathrm i(r_{ik}-\overline{r_{ik}}) :: factor imaginary unit
+> =\mathrm i(2\mathrm i\operatorname{Im}r_{ik}) :: imaginary part
+> =-2\operatorname{Im}r_{ik} :: square the imaginary unit
+Dividing the two results by two and minus two respectively leaves both real and imaginary parts zero. Hence every entry of the difference vanishes. Since the measurements involved just one factor, the argument works at either station and in any finite dimension.
+A state whose off-diagonal entry is entirely imaginary provides a check on the sign of the imaginary term. Prepare $\ket w=(\ket0+\mathrm i\ket1)/\sqrt2$ at $A$ and $\ket0$ at $C$. The right factor has unit length, so it should disappear from the test probability for any unit vector $\ket b$ at $A$.
+=complexlocal \Pr_A(b)=\|((\ket b\bra b)\otimes\mathbf1_C)\ket{w,0}\|^2 :: test locally, A02 and A03
+> =\|(\ket b\langle b|w\rangle)\otimes\ket0\|^2 :: apply @localop
+> =|\langle b|w\rangle|^2\|\ket{b,0}\|^2 :: norm homogeneity
+> =|\langle b|w\rangle|^2 :: unit product, A01
+The quadratic form of $\ket w\bra w$ gives this probability for every test, so @unique leaves it as the only possible answer. The observer has access to probabilities alone. Once these have been calculated, set aside the preparation recipe and recover the entries from those probabilities.
+=complexprobes \Pr_A(0)=|1/\sqrt2|^2 :: project w, A02 and A03
+> =1/2 :: square
+> \Pr_A(1)=|\mathrm i/\sqrt2|^2 :: project w, A02 and A03
+> =1/2 :: square modulus
+> \Pr_A(+)=|(1+\mathrm i)/2|^2 :: project by @trans, A02 and A03
+> =(1+1)/4 :: squared modulus
+> =1/2 :: divide
+> \Pr_A(w)=|\langle w|w\rangle|^2 :: project, A02 and A03
+> =1 :: unit vector
+Either vertical result has probability one half, as does transverse plus. The probe along the prepared direction with its imaginary relative phase succeeds with certainty. Write the unknown upper right entry as $x+\mathrm i y$ for real $x,y$. This time the matrix under test is a state, so its two diagonal entries add to one in @uniqueprep. Once that contribution is removed, the two probes in @unique measure $x$ and $y$ separately.
+=complexinvert 2\Pr_A(+)=1+2x :: real probe, @unique
+> 1=1+2x :: insert @complexprobes
+> 0=2x :: subtract one
+> x=0 :: divide by two
+> 2\Pr_A(w)=1-2y :: imaginary probe, @unique
+> 2=1-2y :: insert @complexprobes
+> 1=-2y :: subtract one
+> y=-1/2 :: divide by minus two
+> x+\mathrm i y=-\mathrm i/2 :: substitute both components
+The upper right entry thus has real part zero and imaginary part minus one half. The preparation gives the upper right entry $(1/\sqrt2)(-\mathrm i/\sqrt2)=-\mathrm i/2$ in $\ket w\bra w$, in agreement with the reconstruction. The real probe alone would have missed the entire imaginary part.
+### The severed cable
+When the right cable is cut, the left observer cannot compare pairs of results to distinguish the singlet from the coin sources. The entire matrix for her spin determines whether changing her axis could distinguish them. For the singlet, @density uses just one vector $\ket\psi$, so the reduced entries follow directly from its coefficients $a_{ij}$ in @amplitudes.
+=pureentries (\varrho_{AC})_{ij,kl}=\langle ij|(\ket\psi\bra\psi)|kl\rangle :: pure state, @density
+> =\langle ij|\psi\rangle\langle\psi|kl\rangle :: apply outer product
+> =a_{ij}\overline{a_{kl}} :: insert @projection
+> (\varrho_A)_{ik}=\sum_j a_{ij}\overline{a_{kj}} :: common right label, @partial
+> (\varrho_C)_{jl}=\sum_i a_{ij}\overline{a_{il}} :: common left label, @partial
+In the singlet the only nonzero amplitudes are the real numbers $a_{01}=1/\sqrt2$ and $a_{10}=-1/\sqrt2$. Since their right indices differ, the two amplitudes can never contribute to the same term in the sum for a left off-diagonal entry.
+=left (\varrho_A)_{00}=|0|^2+|1/\sqrt2|^2 :: use @pureentries
+> =0+1/2 :: square
+> =1/2 :: add
+> (\varrho_A)_{11}=|-1/\sqrt2|^2+|0|^2 :: use @pureentries
+> =1/2+0 :: square
+> =1/2 :: add
+> (\varrho_A)_{01}=0(-1/\sqrt2)+(1/\sqrt2)0 :: use @pureentries
+> =0 :: both products vanish
+> (\varrho_A)_{10}=\overline{(\varrho_A)_{01}} :: use @partialherm
+> =0 :: conjugate zero
+The left matrix therefore has equal diagonal weights and no off-diagonal entry. Exchanging the two labels in the singlet lets us apply the left calculation to the right matrix once we account for the sign introduced by the exchange.
+=rightswap \ket{\psi_{\rm swapped}}=(\ket{10}-\ket{01})/\sqrt2 :: exchange factors in @singlet
+> =-\ket{\psi_{\rm s}} :: factor minus one
+> \ket{\psi_{\rm swapped}}\bra{\psi_{\rm swapped}}=(-1)^2\ket{\psi_{\rm s}}\bra{\psi_{\rm s}} :: take outer product
+> =\ket{\psi_{\rm s}}\bra{\psi_{\rm s}} :: square sign
+> \varrho_C=\varrho_A :: swap indices in @partial
+> =\mathbf1_2/2 :: assemble @left
+Exchanging the labels changes only the overall phase, so the two matrices agree in their respective ordered bases. For the coin sources the pairs themselves are selected with the probabilities $p_{ij}$ in @others. A classical choice leaves the joint matrix diagonal in that basis, which brings the sum over a discarded spin back to the row or column sums of a table. Write $\operatorname{diag}$ for a diagonal matrix with the indicated diagonal entries.
+=coinmarg \varrho_{AC}=\sum_{i,j}p_{ij}\ket{ij}\bra{ij} :: classical choice, A04 and @density
+> =\operatorname{diag}(p_{00},p_{01},p_{10},p_{11}) :: basis projectors
+> (\varrho_A)_{ik}=\sum_j\delta_{ik}p_{ij} :: common column, @partial
+> =\delta_{ik}p^A_i :: row sum, @table
+> (\varrho_C)_{jl}=\sum_i\delta_{jl}p_{ij} :: common row, @partial
+> =\delta_{jl}p^C_j :: column sum, @table
+For the opposite-spin source these sums are the four marginal probabilities in @singtab, while every row and column of the independent table gives $1/4+1/4=1/2$. Both choices of coin source therefore leave each observer the same matrix as the singlet. A test of this common matrix in an arbitrary unit direction $\ket b$ shows why turning a detector cannot help.
+=localcheck \Pr_A(b)=\langle b|\mathbf1_2|b\rangle/2 :: insert marginal in @partial
+> =\langle b|b\rangle/2 :: identity action
+> =1/2 :: unit test vector
+> \Pr_A(0)=0+1/2 :: singlet row, @singtab
+> =1/2 :: add
+All three sources give an expected 500 up readings per thousand pulses on any fixed axis under A03 and A06. By comparison a source that always emits $01$ gives the left marginal $\ket0\bra0$ by @pureentries and vertical up probability one by A02. The difficulty with the three fair sources persists even for a long record, since under A06 the probability of any fixed sequence of left results is the product of the same one-pulse probabilities in all three cases.
+### Products and entanglement
+!Result|Independent preparations|For finite systems with independently chosen preparations (A01 and A04), the density matrix is the tensor product of the two local matrices. The probabilities and the mean products of local readings factor under A02 and A03. This is the independent reference in our calculation of mutual information.
+Independently supplied stations provide a comparison for studying the effect of a shared preparation. The left recipe chooses $\ket{u_k}$ with probability $p_k$ and the right chooses $\ket{v_l}$ with probability $q_l$. Independence gives the product of the selection weights, and if the projector for each selected pair also factors we shall be able to perform the two averages separately. The action on a basis ket tests that factorization for arbitrary unit vectors $\ket u,\ket v$.
+=pairprojection (\ket{u,v}\bra{u,v})\ket{ij}=\ket{u,v}\langle u,v|ij\rangle :: outer product
+> =\ket{u,v}\langle u|i\rangle\langle v|j\rangle :: product overlap, A01
+> =(\ket u\langle u|i\rangle)\otimes(\ket v\langle v|j\rangle) :: move scalars, A01
+> =((\ket u\bra u)\otimes(\ket v\bra v))\ket{ij} :: use @localop
+> \ket{u,v}\bra{u,v}=(\ket u\bra u)\otimes(\ket v\bra v) :: equality on a basis
+Since these operators agree on every basis ket, the joint projector is the product of its two component projectors. Inserting this identity in @density gives a sum in which each of the two selection labels occurs in just one factor.
+=sepweights \varrho_{AC}=\sum_{k,l}p_kq_l\ket{u_k,v_l}\bra{u_k,v_l} :: independence, A04
+> =\sum_{k,l}p_kq_l(\ket{u_k}\bra{u_k})\otimes(\ket{v_l}\bra{v_l}) :: use @pairprojection
+> =\sum_k p_k(\ket{u_k}\bra{u_k})\otimes\varrho_C :: sum over l, @density
+> =\varrho_A\otimes\varrho_C :: sum over k, @density
+The resulting matrix is called a product state. We have expressed independence at the source in terms of the state, but the observers are free to test other directions than the ones chosen in the recipes. For unit test vectors $\ket b$ and $\ket d$ the inner product rule in A01 lets us separate the two factors again.
+=product \Pr(b,d)=\langle b,d|\varrho_{AC}|b,d\rangle :: local tests, A03 and @density
+> =\langle b,d|(\varrho_A\otimes\varrho_C)|b,d\rangle :: use @sepweights
+> =\bra{b,d}((\varrho_A\ket b)\otimes(\varrho_C\ket d)) :: use @localop
+> =\langle b|\varrho_A|b\rangle\langle d|\varrho_C|d\rangle :: factor by A01
+> =\Pr_A(b)\Pr_C(d) :: use @partial
+Thus the joint probabilities factor in every local basis. If the numerical readings are $o_b$ and $o'_d$, the same separation inside the sum for their mean product gives a test directly in terms of averages at the two stations.
+=productmeans \mathbb E[o_b o'_d]=\sum_{b,d}o_b o'_d\Pr(b,d) :: expectation
+> =\sum_{b,d}o_b o'_d\Pr_A(b)\Pr_C(d) :: use @product
+> =\left(\sum_b o_b\Pr_A(b)\right)\left(\sum_d o'_d\Pr_C(d)\right) :: factor finite sums
+> =\mathbb E[o_b]\mathbb E[o'_d] :: expectation
+For independent fair spins each sign has mean $(1-1)/2=0$, giving zero for the product of the means. The reverse inference from a single zero correlation would fail for the opposite-spin mixture, whose transverse correlation is zero despite perfect vertical anticorrelation. Such a mixture can be prepared by a shared decision followed by two separate preparations. A test of whether a state admits this explanation must allow both the decision and the product states it selects to vary.
+!Definition|Entanglement|Here a state is separable if it can be prepared by randomly choosing from a finite list of product states. Otherwise it is entangled. The random choice may be shared between the two sides. [^6]
+!Result|Pure states and random preparation|For a pure state on a finite system, every vector occurring with positive probability in any classical preparation of that state lies on the same line (A01, A02, A04). This rules out explaining the singlet by a random choice of different product vectors.
+!Result|A test for pure-state entanglement|For a pure state on two finite tensor factors, a separable preparation under A01–A04 must be a product vector up to overall phase. Its left state must be pure. This gives an entanglement test for the singlet.
+The opposite-spin mixture is separable because each pair selected by its coin is a product. The singlet is pure, so its possible preparations are subject to a restriction shared by every pure state. Suppose a pure state $\ket\psi$ can be prepared by choosing vectors $\ket{\psi_k}$ with probabilities $p_k$. A test along a unit direction $\ket b$ perpendicular to $\ket\psi$ must never succeed, even though the different ingredients of the recipe might give different probabilities for that test.
+=purezero 0=|\langle b|\psi\rangle|^2 :: perpendicularity
+> =\Pr(b) :: Born rule, A02
+> =\sum_k p_k|\langle b|\psi_k\rangle|^2 :: total probability, @density
+> 0\le p_k|\langle b|\psi_k\rangle|^2 :: nonnegative weights, A04
+> \le 0 :: bounded by the entire sum
+Since the sum of these nonnegative contributions is zero, each contribution must vanish separately. When a choice has positive probability, division by its weight is allowed.
+=perpzero p_k|\langle b|\psi_k\rangle|^2=0 :: both bounds in @purezero
+> |\langle b|\psi_k\rangle|^2=0 :: divide by positive weight
+> |\langle b|\psi_k\rangle|=0 :: nonnegative square root
+> \langle b|\psi_k\rangle=0 :: zero modulus
+This holds for every perpendicular direction. Complete $\ket\psi$ to an orthonormal basis with vectors $\ket{b_r}$ to see which components of $\ket{\psi_k}$ remain when all those overlaps vanish.
+=pureray \ket{\psi_k}=\ket\psi\langle\psi|\psi_k\rangle+\sum_r\ket{b_r}\langle b_r|\psi_k\rangle :: use @resolutionone
+> =\ket\psi\langle\psi|\psi_k\rangle :: apply @perpzero for each r
+> \|\ket{\psi_k}\|=\|\ket\psi\langle\psi|\psi_k\rangle\| :: take norms
+> =\|\ket\psi\|\,|\langle\psi|\psi_k\rangle| :: norm homogeneity
+> 1=|\langle\psi|\psi_k\rangle| :: unit vectors, A01
+Each vector used with positive weight must therefore be on the line of the state it is supposed to prepare. For example, a source that always produces $\ket0$ has zero down probability. If a recipe chose $\ket{+}$ half the time, that choice alone would contribute $(1/2)(1/2)=1/4$ to the down probability by @trans and A02. None of the other choices can cancel this positive contribution.
+!Result|The singlet is entangled|For @singlet on two distinguishable spins under A01–A04, no finite random choice of product states reproduces the joint state. Its mixed left state supplies the test. In §1.3 this distinguishes the quantum pair from a separable source with the same vertical records.
+The line argument applies to a list of vectors, whereas the definition of separability also allows mixed product states. It applies to the whole class once each selected product has been refined into a choice of pure product vectors. For one selection write $\lambda_i,\mu_j$ for the eigenvalues of the two factors and $\ket{u_i},\ket{v_j}$ for their eigenvectors.
+=pureseparable \varrho_A\otimes\varrho_C=\sum_i\lambda_i(\ket{u_i}\bra{u_i})\otimes\varrho_C :: left expansion, @rhospectrum
+> =\sum_{i,j}\lambda_i\mu_j(\ket{u_i}\bra{u_i})\otimes(\ket{v_j}\bra{v_j}) :: right expansion
+> =\sum_{i,j}\lambda_i\mu_j\ket{u_i,v_j}\bra{u_i,v_j} :: apply @pairprojection
+A choice of the two eigenvectors can thus replace the original product matrix. For selection $t$ of probability $w_t$ denote the eigenvalues by $\lambda_{ti},\mu_{tj}$. All the refined weights are nonnegative by @rhospectrum and A04, so to make them probabilities it remains to check their total.
+=refinedproducts \sum_{t,i,j}w_t\lambda_{ti}\mu_{tj}=\sum_{t,i}w_t\lambda_{ti}\sum_j\mu_{tj} :: factor finite sum
+> =\sum_{t,i}w_t\lambda_{ti} :: right normalization, @rhospectrum
+> =\sum_t w_t\sum_i\lambda_{ti} :: factor finite sum
+> =\sum_t w_t :: left normalization, @rhospectrum
+> =1 :: selection probabilities, A04
+This gives a recipe using only pure products. If the state of the pair is pure, @pureray now forces its vector to agree with a product vector up to phase. Such a product has an observable consequence even after the cable is cut. With $u_i,v_j$ the coefficients of its two normalized factors, the sum over the right index in @pureentries will give the squared length of the right factor.
+=prodreduced a_{ij}=u_i v_j :: expand as in @localop
+> (\varrho_A)_{ik}=\sum_j u_i v_j\overline{u_k v_j} :: substitute into @pureentries
+> =\sum_j u_i v_j\overline{u_k}\overline{v_j} :: conjugate product
+> =u_i\overline{u_k}\sum_j v_j\overline{v_j} :: factor constants
+> =u_i\overline{u_k}\sum_j |v_j|^2 :: squared modulus
+> =u_i\overline{u_k} :: unit right vector, A01
+> \varrho_A=\ket u\bra u :: identify entries
+The remaining matrix projects onto $\ket u$, with eigenvalue one in that direction and zero on the perpendicular space. The pure product $01$ has just this left spectrum. The pure singlet instead has left eigenvalues $1/2,1/2$ by @left, which excludes every separable recipe and proves entanglement. We could draw this conclusion from the left spectrum only because we knew that the joint state was pure. The separable mixture in @coinmarg gives the very same left spectrum, so no increase in the precision of one-spin measurements could supply that missing information.
+### A comparison with proton pairs
+For the singlet our equal-axis measurements of §1.1 gave sign product $-1$. Sakai and colleagues studied correlations of proton pairs using several relative angles between the directions assigned to the two spin measurements [^11]. Comparing our prediction with their results therefore requires the dependence of the mean product on that angle.
+!Result|Singlet correlation|For @singlet and two ideal spin measurements in the same plane (A01–A03), the mean sign product at relative angle $\theta$ is $E(\theta)=-\cos\theta$. This gives the four correlations that enter the proton comparison.
+Choose the vertical and transverse directions in the measurement plane as coordinate axes, measuring angles from the vertical in radians. On either axis we want the observable with eigenvalue $+1$ for up and $-1$ for down. Writing both sign observables $Z$ and $X$ in the vertical basis will let us evaluate the effect of unequal settings on the two terms in @singlet.
+=spinsign [DEFINED] Z=\ket0\bra0-\ket1\bra1 :: vertical sign observable, A01 and A02
+> [DEFINED] X=\ket{+}\bra{+}-\ket{-}\bra{-} :: transverse sign observable, A01 and A02
+> =\tfrac12\left[\begin{pmatrix}1&1\\1&1\end{pmatrix}-\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\right] :: use @crossproject
+> =\tfrac12\begin{pmatrix}0&2\\2&0\end{pmatrix} :: subtract entries
+> =\begin{pmatrix}0&1\\1&0\end{pmatrix} :: multiply
+Thus $Z$ multiplies each vertical label by its sign, whereas $X$ exchanges the two labels. Their relation to the angular momentum components determines the combination for a direction at angle $\alpha$. The sign is the spin projection divided by $\hbar/2$, which lets us check the two matrices against the action in @ladderinput before using the vector projection rule of A01.
+=signcomponents 2J_z/\hbar=\begin{pmatrix}1&0\\0&-1\end{pmatrix} :: scale both eigenvalues in @ladderinput, A01
+> =Z :: vertical signs, @spinsign
+> 2J_x/\hbar=(J_++J_-)/\hbar :: add the single-spin definitions $J_\pm=J_x\pm\mathrm iJ_y$
+> =\left(\begin{pmatrix}0&\hbar\\0&0\end{pmatrix}+\begin{pmatrix}0&0\\\hbar&0\end{pmatrix}\right)/\hbar :: use @ladderinput, A01
+> =\begin{pmatrix}0&\hbar\\\hbar&0\end{pmatrix}/\hbar :: add
+> =\begin{pmatrix}0&1\\1&0\end{pmatrix} :: divide
+> =X :: transverse signs, @spinsign
+The rescaled components are exactly $Z$ and $X$. Projecting the angular momentum onto the chosen axis therefore amounts to weighting its vertical component by the cosine of the angle from vertical and its transverse component by the sine of that angle, then rescaling the result to obtain the sign observable $F(\alpha)$.
+=signangle [ASSUMED] J_{\rm axis}(\alpha)=J_z\cos\alpha+J_x\sin\alpha :: vector components of spin, A01
+> [DEFINED] F(\alpha)=2J_{\rm axis}(\alpha)/\hbar :: sign units, A01
+> =(2J_z/\hbar)\cos\alpha+(2J_x/\hbar)\sin\alpha :: distribute scale
+> =Z\cos\alpha+X\sin\alpha :: use @signcomponents
+Write $\ket s=\ket{\psi_{\rm s}}$ and $\langle O\rangle_s=\langle s|O|s\rangle$. We know from @signcases and @expand that the means of $Z\otimes Z$ and $X\otimes X$ are both $-1$. The remaining terms use different axes at the two stations, so they flip just one of the two vertical labels. Their contribution to the mean depends on whether the flipped vectors still have an overlap with $\ket s$.
+=signcross (Z\otimes X)\ket s=((Z\otimes X)\ket{01}-(Z\otimes X)\ket{10})/\sqrt2 :: expand @singlet
+> =(\ket{00}-(-\ket{11}))/\sqrt2 :: use @localop and @spinsign
+> =(\ket{00}+\ket{11})/\sqrt2 :: subtract a negative
+> \langle Z\otimes X\rangle_s=0 :: both directions perpendicular to @singlet
+> (X\otimes Z)\ket s=((X\otimes Z)\ket{01}-(X\otimes Z)\ket{10})/\sqrt2 :: expand @singlet
+> =(-\ket{11}-\ket{00})/\sqrt2 :: use @localop and @spinsign
+> \langle X\otimes Z\rangle_s=0 :: orthogonality in @pairs
+Both cross terms vanish. For settings $\alpha,\beta$, the products of the local eigenvectors are eigenvectors of $F(\alpha)\otimes F(\beta)$ with readings equal to the products of the two signs by @localop. The two coordinate axes give convenient settings of the left instrument for evaluating the mean by @mean while the right setting varies. Let $\theta=\alpha-\beta$.
+=angleaux \langle Z\otimes F(\beta)\rangle_s=\cos\beta\langle Z\otimes Z\rangle_s+\sin\beta\langle Z\otimes X\rangle_s :: expand right, @signangle
+> =-\cos\beta+\sin\beta\langle Z\otimes X\rangle_s :: aligned vertical result
+> =-\cos\beta :: use @signcross
+> \langle X\otimes F(\beta)\rangle_s=\cos\beta\langle X\otimes Z\rangle_s+\sin\beta\langle X\otimes X\rangle_s :: expand right, @signangle
+> =\sin\beta\langle X\otimes X\rangle_s :: use @signcross
+> =-\sin\beta :: aligned transverse result
+The two means at the fixed left axes are now the negative cosine and negative sine of the angle at the right station. Projecting onto the direction of the left instrument combines them into a function of the relative angle.
+=anglemean E(\theta)=\langle F(\alpha)\otimes F(\beta)\rangle_s :: joint reading, A02 and A03
+> =\cos\alpha\langle Z\otimes F(\beta)\rangle_s+\sin\alpha\langle X\otimes F(\beta)\rangle_s :: expand left, @signangle
+> =-\cos\alpha\cos\beta-\sin\alpha\sin\beta :: insert @angleaux
+> =-\cos(\alpha-\beta) :: cosine subtraction formula
+> =-\cos\theta :: angle convention
+The dimensionless mean thus depends only on the angle between the two instruments. Aligned axes give opposite results, a right angle gives mean product zero, and reversing one of two aligned axes gives positive correlation.
+The experiment used a dimensionless statistic combining four settings, named for Clauser, Horne, Shimony and Holt. Write $S_{\rm CHSH}$ to distinguish it from entropy. With the two angles at the first station chosen as $0,2t$ and at the second as $t,3t$, take $t=\pi/4$. The argument of each correlation is the angle at the right station minus the angle at the left. Reversing the subtraction in @anglemean leaves the cosine unchanged.
+=anglechoices t-0=t :: first setting pair
+> 3t-0=3t :: change second setting
+> t-2t=-t :: change first setting only from the initial pair
+> 3t-2t=t :: change both from the initial pair
+At the chosen setting the right instrument uses 45 and 135 degrees. With the left instrument at zero the two differences are therefore 45 and 135 degrees, and with the left instrument at 90 degrees they are minus 45 and 45 degrees. In the theoretical comparison of Eq. (3) of the experiment the four correlations enter two absolute values [^11]. The signs of the two expressions inside the absolute values at the chosen angle determine how the prediction compares with an analysis that takes a single magnitude.
+=protonstat [CITED] S_{\rm CHSH}=|E(t)-E(3t)|+|E(-t)+E(t)| :: statistic of [^11], Eqs. (2)–(3)
+> =|-\cos t+\cos(3t)|+|-\cos(-t)-\cos t| :: use @anglemean
+> =|-\cos t+\cos(3t)|+|-2\cos t| :: even cosine
+> =\cos t-\cos(3t)+|-2\cos t| :: $\cos t>0$ and $\cos(3t)<0$
+> =\cos t-\cos(3t)+2\cos t :: $\cos t>0$
+> =3\cos t-\cos(3t) :: collect
+> =|3\cos t-\cos(3t)| :: expression positive at this setting
+> =|3\cos(\pi/4)-\cos(3\pi/4)| :: insert t
+> =|3\sqrt2/2-(-\sqrt2/2)| :: unit circle
+> =|4\sqrt2/2| :: add coefficients
+> =2\sqrt2 :: positive square root
+> \simeq2.828 :: round to three decimals
+Both expressions inside the absolute values are negative for the ideal singlet at this angle. Taking the two magnitudes therefore reverses both signs, and adding them gives a positive prediction of about 2.828. The data analysis in the paper combines the measured correlations before taking the magnitude. Denote this signed combination by $B(t)$ and insert the same singlet predictions to compare the two procedures.
+=protonsign [CITED] B(t)=2E(t)+E(-t)-E(3t) :: combination used for Fig. 4 of [^11]
+> =3E(t)-E(3t) :: even singlet correlation, @anglemean
+> =-3\cos t+\cos(3t) :: insert @anglemean
+> |B(t)|=|3\cos t-\cos(3t)| :: absolute value removes the overall sign
+> =2\sqrt2 :: use @protonstat at $t=\pi/4$
+Its magnitude agrees with the sum of the two absolute values for the ideal singlet at this setting. We compare that magnitude with the positive number reported in the paper, since for arbitrary noisy correlations adding two separate magnitudes could give a different answer.
+A proton polarimeter infers a spin component from a preference for scattering to one side of an analyzer. Its analyzing power relates the measured left–right asymmetry to a known polarization, and the experiment calibrated this response using a polarized beam. To infer the correlation one must divide the coincidence asymmetry by the product of the two analyzing powers. The angles were assigned when the recorded scattering directions were analyzed. The comparison assumes that the selected low-relative-energy pairs represent a singlet source, that the calibration applies to these protons and that selecting events in which both scattered did not bias the sample. [^11]
+=protondata [CITED] S_{\rm exp}(\pi/4)=2.83\pm0.24_{\rm stat}\pm0.07_{\rm sys} :: measured value and uncertainties [^11], p. 150405-4
+> [DEFINED] \delta S=2.83-2\sqrt2 :: reported central value minus prediction
+> \simeq0.0016 :: round the difference
+The measured central value exceeds the prediction by less than either the statistical uncertainty from finite counts or the systematic uncertainty, which includes the calibration. Rounding the reported central value to hundredths alone can obscure a difference of a few thousandths. The data are consistent with the singlet prediction at the quoted precision. Since neighboring angle bins share events, counting them as independent repetitions would exaggerate that precision. The detector separation did not exclude communication during measurement, and the authors also leave open a possible dependence of the analyzing powers on hidden variables. [^11]
+## 1.3 | Entropy and shared information
+Suppose that before looking at her own record, the observer at $A$ opens an envelope containing the right observer’s record. For a singlet measured vertically, the first entry in the envelope settles the first left result. For independent fair spins the very same entry would leave the two left outcomes equally probable. The difference between these situations lies in how much uncertainty about one record remains after the other has been read. A comparison calls for a measure of that uncertainty.
+### A unit for information
+A message reporting two independent outcomes can be sent all at once or in two installments. If the information gained is to be the same either way, the surprise of the pair must be the sum of the two separate surprises, although their probabilities multiply. Write $J(p)$ for the surprise of learning that an event with probability $0<p\le1$ occurred. The letter $J$ without a spin index now denotes a real function. The scale is set by a particular probability involving $e$, the base of natural logarithms.
+In studying communication Shannon asked for a measure of the uncertainty of a whole distribution. We begin with the surprise of an individual event, so the condition on independent outcomes applies before any averaging over a distribution.
+!INPUT|A05|[^7]
+!Result|Surprise in the chosen unit|Under A04 and A05 the only possible surprise for $0<p\le1$ is $-\log p$. We use its average to measure the information in the detector records.
+For independent events of probabilities $p$ and $q$, A04 gives the probability $pq$ of learning that both occurred. The two demands on the surprise of this joint event and on our choice of unit give us a functional equation and a single known value.
+=post [ASSUMED] J(pq)=J(p)+J(q) :: independent events, A04 and A05
+> [ASSUMED] J(e^{-1})=1 :: unit convention, A05
+The unit convention assigns one nat to an event whose probability is the reciprocal of the base of natural logarithms. Repeated independent trials of an event with this probability give further values. For a positive integer $n$ we expect $n$ identical contributions to the total surprise. An event of probability one can be appended without changing any probability, which also settles the starting value for zero repetitions.
+=surprisepowers J(1)=J(1)+J(1) :: apply @post at one, A05
+> J(1)=0 :: subtract one copy
+> J(p^1)=J(p) :: first power
+> J(p^{n+1})=J(p^n p) :: exponent law
+> =J(p^n)+J(p) :: apply @post, A05
+> =nJ(p)+J(p) :: induction hypothesis
+> =(n+1)J(p) :: collect terms
+This proves the power rule by induction for positive integers, and it holds for zero as well since $p^0=1$ and $J(1)=0$. Running the argument backward gives fractions of a nat. If $n$ identical independent factors have product $e^{-1}$, each must supply one $n$th of the unit surprise. Taking $k$ copies of that factor gives the value for every integer $k\ge0$.
+=rational 1=J(e^{-1}) :: normalization, A05
+> =J((e^{-1/n})^n) :: positive real root
+> =nJ(e^{-1/n}) :: apply @surprisepowers
+> J(e^{-1/n})=1/n :: divide by positive n
+> J(e^{-k/n})=J((e^{-1/n})^k) :: exponent law
+> =kJ(e^{-1/n}) :: apply @surprisepowers
+> =k/n :: insert root value
+Thus the surprise of $e^{-u}$ is fixed whenever $u$ is a nonnegative rational. To approach any real $u\ge0$ from these known values, divide the axis into intervals of length $1/n$ and take the left endpoint $k_n/n$ of the interval starting at or immediately below $u$. Here $k_n=\lfloor nu\rfloor$ is the greatest integer no larger than $nu$.
+=surprisesqueeze k_n\le nu<k_n+1 :: definition of floor
+> 0\le nu-k_n<1 :: subtract the floor
+> 0\le u-k_n/n<1/n :: divide by positive n
+> \lim_{n\to\infty}(u-k_n/n)=0 :: squeeze since $1/n$ tends to zero
+> \lim_{n\to\infty}k_n/n=u :: subtract from constant u
+> \lim_{n\to\infty}e^{-k_n/n}=e^{-u} :: continuity of exponential
+The probabilities so obtained approach $e^{-u}$, which is positive even for a very large finite $u$. It therefore lies in the domain on which A05 requires continuity, allowing us to pass from the known surprises to that of the limiting event.
+=surprisereal J(e^{-u})=\lim_{n\to\infty}J(e^{-k_n/n}) :: @surprisesqueeze and A05
+> =\lim_{n\to\infty} k_n/n :: apply @rational for each n
+> =u :: use @surprisesqueeze
+Every allowed probability has this exponential form. Indeed $u=-\log p$ is nonnegative because $p\le1$ and the natural logarithm is increasing.
+=surprise J(p)=J(e^{\log p}) :: inverse functions
+> =J(e^{-u}) :: substitute u
+> =u :: use @surprisereal
+> =-\log p :: definition of u
+The assumptions thus leave only one candidate, the negative natural logarithm. It is continuous on $(0,1]$. The two tests that remain are the sum for independent events and the value chosen to define one nat.
+=surpriseverify -\log(pq)=-(\log p+\log q) :: logarithm of positive product
+> =(-\log p)+(-\log q) :: distribute minus
+> -\log(e^{-1})=-(-1) :: inverse functions
+> =1 :: change sign
+This choice assigns greater surprise to rarer events and gives a surprise tending to zero as the event approaches certainty. Two independent fair readings allow a direct comparison of the two ways of reporting the outcomes that motivated the sum rule. A specified pair occurs with probability $1/4$ and either specified reading alone with probability $1/2$.
+=surprisecheck J(1/4)=-\log(1/4) :: use @surprise
+> =\log4 :: reciprocal rule
+> =2\log2 :: logarithm of a square
+> J(1/2)+J(1/2)=2J(1/2) :: collect
+> =-2\log(1/2) :: use @surprise
+> =2\log2 :: reciprocal rule
+Either report conveys about $1.38629$ nats for the specified pair. A single coin biased to give heads with probability one quarter would give exactly as much surprise on heads, so the number alone cannot tell us which source supplied the message. We could estimate the underlying probabilities from repeated counts under A06. Choosing nats simply fixes the scale on which we report the answer.
+### From a single outcome to a distribution
+The observer does not know in advance which entry she will read, so the uncertainty before opening the envelope should account for the surprise of each possible outcome weighted by how often it occurs. This average is the Shannon entropy $S_{\rm cl}$ of the record. For the two possible outcomes of a coin we call it the binary entropy $h_{\rm bin}$.
+=classical [DEFINED] S_{\rm cl}(p)=\sum_{i:p_i>0}p_iJ(p_i) :: mean surprise, A04
+> =\sum_{i:p_i>0}p_i(-\log p_i) :: use @surprise
+> =-\sum_{i:p_i>0}p_i\log p_i :: factor minus
+> h_{\rm bin}(p)=-p\log p-(1-p)\log(1-p) :: two positive weights
+!Result|A vanishing weight|For a positive probability approaching zero, its contribution $-p\log p$ tends to zero. This justifies omitting zero cells in a record and zero eigenvalues in a spectrum.
+We left the empty cells out of the average because their individual surprises were undefined. For a very small positive weight, the contribution is the product of this weight and a large surprise. Write $p=e^{-u}$ with $u>0$. As $p$ decreases to zero, $u=-\log p$ grows without bound, while the probability multiplying it decays.
+=zeroentropy -p\log p=-e^{-u}\log(e^{-u}) :: substitute
+> =u e^{-u} :: inverse functions
+> =u/e^u :: reciprocal
+> e^u=\sum_{n=0}^\infty u^n/n! :: exponential series
+> \ge u^2/2 :: keep one term, others nonnegative
+> e^{-u}\le 2/u^2 :: invert positive sides
+> 0\le u e^{-u}\le 2/u :: multiply by positive u
+> \lim_{p\downarrow0}(-p\log p)=0 :: squeeze by $2/u$
+The weight decays faster than the logarithm grows and the contribution tends to zero. Assigning zero to an empty cell now lets us compare a coin that always shows the same face with one for which each face is as likely as the other.
+=coinentropy h_{\rm bin}(0)=-1\log1 :: omit zero weight, @zeroentropy
+> =0 :: logarithm of one
+> h_{\rm bin}(1)=0 :: exchange outcomes
+> h_{\rm bin}(1/2)=-\tfrac12\log(1/2)-\tfrac12\log(1/2) :: use @classical
+> =-\log(1/2) :: collect
+> =\log2 :: reciprocal rule
+The entropy per toss of a fair coin is the natural logarithm of two, about 0.69315 nat. For a coin that always shows one face, the only result that ever occurs carries zero surprise, whichever face it is.
+### Entropy of a preparation
+A spin prepared in $\ket0$ always gives up in a vertical measurement by A02, yet @trans gives either transverse result probability one half. Its recorded entropy can therefore change from zero to the fair-coin value when we turn the detector without touching the source. An entropy assigned to the preparation itself requires probabilities specified by the state. In his treatment of quantum ensembles von Neumann expressed the entropy in terms of the eigenvalues of the density matrix. We use those probabilities with the same choice of nats as for the records.
+!Definition|Von Neumann entropy|Let $\lambda_i$ be the eigenvalues of $\varrho$, counted with repetition. Use nats per system, without a thermodynamic conversion factor. [^8]
+=von [DEFINED] S(\varrho)=-\sum_{i:\lambda_i>0}\lambda_i\log\lambda_i :: eigenvalue entropy, @classical
+A measurement in an eigenbasis gives precisely these probabilities by @rhospectrum and @density. Changing the basis used to write the matrix leaves its eigenvalues unchanged, and even the freedom to choose different vectors within a degenerate eigenspace leaves the same repeated weights. The choice of spectrum is an additional definition, since @surprise fixed only the dependence on probability through the logarithm.
+!Result|Largest one-spin entropy|For a density matrix on a two-dimensional space the entropy in @von is at most $\log2$ nats. Equality requires both eigenvalues to be one half. This identifies the maximally mixed one-spin states used to define a Bell pair.
+A pure preparation has a single positive weight equal to one, hence entropy zero. For a single spin, @rhospectrum leaves only two weights $p,1-p$. Varying the first therefore covers every possible value of the uncertainty. The endpoint values are already known from @coinentropy. In the interior both logarithms are differentiable, and each contribution to the derivative has a term from the changing probability and a term from the changing surprise.
+=bmaxparts \frac{d}{dp}(-p\log p)=-\log p-p\frac{d}{dp}\log p :: product rule
+> =-\log p-p(1/p) :: derivative on positive domain
+> =-\log p-1 :: cancel p
+> \frac{d}{dp}\log(1-p)=\frac{1}{1-p}\frac{d}{dp}(1-p) :: chain rule
+> =-1/(1-p) :: differentiate affine function
+> \frac{d}{dp}[-(1-p)\log(1-p)]=\log(1-p)-(1-p)\frac{d}{dp}\log(1-p) :: product rule
+> =\log(1-p)+(1-p)/(1-p) :: insert derivative
+> =\log(1-p)+1 :: cancel positive factor
+Increasing one weight decreases the other by the same amount. When the two derivatives are added the constant terms cancel, leaving a slope determined by the ratio of the probabilities. Its derivative will tell us whether a stationary point gives a maximum.
+=bmax h_{\rm bin}'(p)=-\log p-1+\log(1-p)+1 :: add @bmaxparts
+> =\log(1-p)-\log p :: cancel constants
+> =\log((1-p)/p) :: positive quotient
+> h_{\rm bin}''(p)=-1/(1-p)-1/p :: differentiate log difference
+> <0 :: both denominators positive
+The slope is strictly decreasing throughout the interior, so it can pass through zero at most once. The crossing occurs where the ratio inside the logarithm is one.
+=bbalance h_{\rm bin}'(p)=0\iff \log((1-p)/p)=0 :: use @bmax
+> \iff (1-p)/p=1 :: exponentiate
+> \iff 1-p=p :: multiply by positive p
+> \iff 1=2p :: add p
+> \iff p=1/2 :: divide by two
+The equal weights give the unique interior maximum, since the strictly negative second derivative makes the slope decrease through zero there. The two endpoint values in @coinentropy are zero and hence smaller than $\log2$. Both @left and @coinmarg therefore attain the maximum of about $0.69315$ nat per spin. A pure transverse spin would also give fair vertical frequencies despite having zero state entropy, so a single selected record cannot establish this maximum. We call a pure pair of two-level systems whose marginal entropies both attain it a Bell pair. The singlet is one.
+### Independent systems
+!Result|Entropy of independent systems|For finite product states the joint entropy is the sum of the two individual entropies. A01 and A04 give this state for independent preparations. We use additivity both in defining mutual information and in removing the pure spectator spins in §1.4.
+A comparison that isolates what two systems share should keep the same individual states while preparing them independently. Suppose the two density matrices have eigenvectors $\ket{u_i},\ket{v_j}$ with eigenvalues $\lambda_i,\mu_j$ respectively. Since @sepweights gives the product of the two matrices in the independent case, the products of the eigenvectors give a basis in which its spectrum is explicit.
+=eigprod (\varrho_A\otimes\varrho_C)\ket{u_i,v_j}=(\varrho_A\ket{u_i})\otimes(\varrho_C\ket{v_j}) :: use @localop
+> =(\lambda_i\ket{u_i})\otimes(\varrho_C\ket{v_j}) :: left eigenvalue
+> =(\lambda_i\ket{u_i})\otimes(\mu_j\ket{v_j}) :: right eigenvalue
+> =\lambda_i\mu_j\ket{u_i,v_j} :: factor scalars, A01
+These vectors form an orthonormal basis by A01, and their weights are products. The logarithm of each positive product splits into two terms, each depending on just one system, so the sum over the remaining system should account for its total probability. We may restrict to $\lambda_i>0$ and $\mu_j>0$, since neither list has negative entries and omitting zero weights leaves each sum equal to one. Write $S_{AC}$ for the product entropy in this calculation.
+=add S_{AC}=-\sum_{i,j}\lambda_i\mu_j\log(\lambda_i\mu_j) :: @von and @eigprod
+> =-\sum_{i,j}\lambda_i\mu_j(\log\lambda_i+\log\mu_j) :: positive product
+> =-\sum_{i,j}\lambda_i\mu_j\log\lambda_i-\sum_{i,j}\lambda_i\mu_j\log\mu_j :: distribute
+> =-\sum_i\lambda_i\log\lambda_i\sum_j\mu_j-\sum_{i,j}\lambda_i\mu_j\log\mu_j :: factor first sum
+> =-\sum_i\lambda_i\log\lambda_i\sum_j\mu_j-\sum_j\mu_j\log\mu_j\sum_i\lambda_i :: regroup finite second sum
+> =-\sum_i\lambda_i\log\lambda_i-\sum_j\mu_j\log\mu_j\sum_i\lambda_i :: normalize right, @rhospectrum
+> =-\sum_i\lambda_i\log\lambda_i-\sum_j\mu_j\log\mu_j :: normalize left, @rhospectrum
+> =S(\varrho_A)+S(\varrho_C) :: identify @von
+An independent pure spin thus adds zero to the entropy, whereas an independent spin in state $\mathbf1_2/2$ adds $\log2$ nats. A direct count of joint outcomes checks this increase when a second maximally mixed spin is added independently to a first. Each has weights $1/2,1/2$, giving four products of weight $1/4$.
+=addcheck S_{AC}=-4(1/4)\log(1/4) :: four terms in @von
+> =-\log(1/4) :: multiply
+> =\log4 :: reciprocal
+> =2\log2 :: log of square
+The pair has about $1.38629$ nats. Two spins chosen by the same coin have the very same one-spin probabilities. The effect of sharing the coin can therefore be tested with the individual entropies held fixed.
+### A difference of entropies
+Write $S(A)$ for $S(\varrho_A)$ and $S(AC)$ for the entropy of the pair. The letters $AC$ specify which systems are kept, leaving open how they were prepared. By @add we already know what their joint entropy would be if each observer prepared a copy of her own state independently, which gives us a value to compare with the entropy of the actual pair.
+!Definition|Mutual information|For two finite quantum systems the mutual information compares the actual joint entropy with the entropy of independently prepared copies of the same marginals. [^9]
+=info [DEFINED] I(A{:}C)=S(A)+S(C)-S(AC) :: definition using @add
+At fixed marginal entropies any decrease in the joint entropy increases this difference by the same amount. Its general nonnegativity requires a separate proof, but the spectra of the three sources let us calculate it directly. Every marginal has weights $(1/2,1/2)$ by @left, @rightswap and @coinmarg. The independent joint spectrum is $(1/4,1/4,1/4,1/4)$ by @eigprod, the mixture has diagonal entries $(0,1/2,1/2,0)$ by @coinmarg, and the pure singlet has one eigenvalue one and three zeros.
+=threespectra S(A)=S(C)=h_{\rm bin}(1/2) :: marginal spectra, @von
+> =\log2 :: use @coinentropy
+> S_{\rm independent}(AC)=2\log2 :: use @addcheck
+> S_{\rm mix}(AC)=-\tfrac12\log(1/2)-\tfrac12\log(1/2) :: joint spectrum, @von
+> =\log2 :: use @coinentropy
+> S_{\rm s}(AC)=-1\log1 :: pure spectrum, @von
+> =0 :: logarithm of one
+The independent pair has the uncertainty of two fair coins, the mixture that of one coin, and the complete singlet has zero state entropy. Subtracting each of these from the same sum of marginal entropies puts the three sources on a common scale.
+=three I_{\rm independent}=\log2+\log2-2\log2 :: @info with @threespectra
+> =2\log2-2\log2 :: add
+> =0 :: subtract
+> I_{\rm mix}=\log2+\log2-\log2 :: @info with @threespectra
+> =2\log2-\log2 :: add
+> =\log2 :: subtract
+> I_{\rm s}=\log2+\log2-0 :: @info with @threespectra
+> =2\log2-0 :: add
+> =2\log2 :: subtract
+The mixture shares one fair coin’s worth of information, and the singlet twice that amount. Yet the two sources give identical vertical records in distribution, so the extra information of the singlet cannot be read from those records alone.
+### Opening the envelope
+To see what the entropy difference in @info measures for written records, return to the observer with the envelope and compare her uncertainty about the left result before she opens it with the average uncertainty that remains afterward. Denote the difference of entropies in @info for those records by $I_{\rm cl}(A{:}C)$, replacing each $S$ by the entropy $S_{\rm cl}$ of the corresponding probability table. [^7]
+!Result|Information in a record|For a finite normalized joint distribution under A04, the classical mutual information equals the decrease in mean uncertainty about the left result upon learning the right result. This allows a direct comparison of envelope counts with the quantum values in @three.
+Suppose the right result in the envelope is $j$. Only trials in that column can now have occurred, so each left probability is its cell weight divided by the column sum $p^C_j$. This requires a positive column sum. Write $p_{\cdot\mid j}$ for the resulting list of probabilities.
+=columnprob [DEFINED] p_{i\mid j}=p_{ij}/p^C_j :: conditional probability, A04
+> \sum_i p_{i\mid j}=\left(\sum_i p_{ij}\right)/p^C_j :: common denominator
+> =p^C_j/p^C_j :: marginal definition
+> =1 :: divide by positive weight
+Each column has its own entropy and the observer cannot tell in advance which column she will receive. Her remaining uncertainty $H_{\rm rem}$ is therefore the mean of these entropies weighted by the chances $p^C_j$ of opening the corresponding columns. Empty columns supply no trials and @zeroentropy lets us omit the empty cells of an occupied column. In the remaining cells the logarithm of the conditional probability separates into a term for the joint weight and one for the column sum. The former will give the entropy $S_{\rm cl}(p_{ij})$ of the entire table, while the latter subtracts the entropy of the right record.
+=cond [DEFINED] H_{\rm rem}=\sum_j p^C_j S_{\rm cl}(p_{\cdot\mid j}) :: average by A04
+> =-\sum_{i,j}p^C_j p_{i\mid j}\log p_{i\mid j} :: use @classical
+> =-\sum_{i,j}p^C_j(p_{ij}/p^C_j)\log p_{i\mid j} :: insert @columnprob
+> =-\sum_{i,j}p_{ij}\log p_{i\mid j} :: cancel positive denominator
+> =-\sum_{i,j}p_{ij}\log(p_{ij}/p^C_j) :: use @columnprob again
+> =-\sum_{i,j}p_{ij}(\log p_{ij}-\log p^C_j) :: positive quotient
+> =-\sum_{i,j}p_{ij}\log p_{ij}+\sum_{i,j}p_{ij}\log p^C_j :: distribute
+> =S_{\rm cl}(p_{ij})+\sum_{i,j}p_{ij}\log p^C_j :: identify first entropy
+> =S_{\rm cl}(p_{ij})+\sum_j\left(\sum_i p_{ij}\right)\log p^C_j :: group by column
+> =S_{\rm cl}(p_{ij})+\sum_j p^C_j\log p^C_j :: sum column, @columnprob
+> =S_{\rm cl}(p_{ij})-S_{\rm cl}(p^C) :: use @classical
+After reading the right result she is left, on average, with the entropy of the whole table less that of the right record. Before opening the envelope she could use only the row sums, so her initial uncertainty was $S_{\rm cl}(p^A)$. The amount learned is the drop from this initial value.
+=envelope S_{\rm cl}(p^A)-H_{\rm rem}=S_{\rm cl}(p^A)-(S_{\rm cl}(p_{ij})-S_{\rm cl}(p^C)) :: insert @cond
+> =S_{\rm cl}(p^A)-S_{\rm cl}(p_{ij})+S_{\rm cl}(p^C) :: distribute minus
+> =S_{\rm cl}(p^A)+S_{\rm cl}(p^C)-S_{\rm cl}(p_{ij}) :: reorder
+> =I_{\rm cl}(A{:}C) :: record version of @info
+The expression is symmetric in the two records, so the left one would have told her just as much about the right. For independent fair spins each column gives both left outcomes weight $(1/4)/(1/2)=1/2$, exactly as they had before she opened the envelope. For opposite vertical records the two normalized columns of @singtab are $(0,1)$ and $(1,0)$, leaving the left result certain.
+=recordcheck H_{\rm rem}^{\rm independent}=\tfrac12\log2+\tfrac12\log2 :: two fair columns, @coinentropy
+> =\log2 :: add
+> I_{\rm cl}^{\rm independent}=\log2-\log2 :: insert in @envelope
+> =0 :: subtract
+> H_{\rm rem}^{\rm opposite}=\tfrac12(0)+\tfrac12(0) :: certain columns, @coinentropy
+> =0 :: sum
+> I_{\rm cl}^{\rm opposite}=\log2-0 :: insert in @envelope
+> =\log2 :: subtract
+For opposite records the two positive joint weights of one half give a direct check. The pair of recorded outcomes has entropy $\log2$ nats, just as for the mixture in @threespectra. The right record therefore removes about $0.69315$ nat of uncertainty per pair of vertical readings, even when the source is the singlet with about $1.38629$ nats of quantum mutual information. Distinguishing that state from the mixture required fresh transverse trials as in @mixx under A03 and A06.
+If one right result is absent altogether, conditioning on it would ask us to divide by zero. Suppose, for instance, that a record contains only $00$ and $10$ in equal numbers and use the observed fractions as a distribution on that record. Its one occupied column has all the weight, so that column alone determines how much the right record tells us.
+=missingcolumn [p_{ij}]=\begin{pmatrix}1/2&0\\1/2&0\end{pmatrix} :: normalize the two observed cells
+> p^C_0=1/2+1/2 :: first column, @table
+> =1 :: add
+> p^C_1=0+0 :: second column, @table
+> =0 :: add
+> p_{\cdot\mid0}=(1/2,1/2)/1 :: condition only on column zero, A04
+> =(1/2,1/2) :: divide
+> H_{\rm rem}=1h_{\rm bin}(1/2) :: sole positive column, @cond
+> =\log2 :: use @coinentropy
+> I_{\rm cl}(A{:}C)=\log2-\log2 :: fair left record, @envelope
+> =0 :: subtract
+The right entry never changes in this sample and thus removes none of the uncertainty about the left. The absence of a right result in a finite record need not make it impossible on the next pulse, and the frequencies in this table supply no amplitudes for measurements at other settings.
+The numerical script in the Appendix to Chapter 1 constructs the projectors, multiplies the matrices and checks the spectra by reconstructing the matrices from candidate eigenvectors and weights. In the singlet case, for example, the eigenvector with weight one is the normalized difference in @singlet. Its orthogonal companions are the normalized sum, $\ket{00}$ and $\ket{11}$. This calculation tests the arithmetic of the ideal models. Only the proton comparison in §1.2 uses experimental data.
+## 1.4 | Replacing the spins by intervals
+Until now each observer has been responsible for just one spin. The size and position of each observer’s region enter the experiment once many spins are arranged on a ring and the two observers keep every spin in two separated runs of sites, $A$ and $C$. This leaves two gaps $B$ and $D_{\rm arc}$ in the cyclic order $A,B,C,D_{\rm arc}$. Write $AC$ for the observed regions together and $BD$ for both gaps.
+In the symmetric arrangements of Figure 1.2 the observed arcs each have angular length $\alpha_{\rm view}$ and the gaps each have angular length $\beta_{\rm view}$. Since all four lengths are positive and must fill the same circle of 360 degrees, specifying the size of one observed arc fixes the size of each gap.
+=ring 2\alpha_{\rm view}+2\beta_{\rm view}=360^\circ :: add four arc angles
+> 2\beta_{\rm view}=360^\circ-2\alpha_{\rm view} :: subtract observed arcs
+> \beta_{\rm view}=180^\circ-\alpha_{\rm view} :: divide by two
+Thus any increase in the common angular length of the observed arcs shortens each gap by exactly as much. The three arrangements in the figure illustrate this relation for a ring of twelve spins.
+%arcs
+Number the twelve equally spaced sites clockwise, with each site occupying one angular cell. For the first arrangement give $A$ sites 1 and 2, $B$ sites 3 through 6, $C$ sites 7 and 8, and $D_{\rm arc}$ sites 9 through 12. Counting the cells in each run converts these assignments to angular lengths and tells us how many spins the observers must leave out of their calculation of the joint state.
+=sitesizes \text{Angle per cell}=360^\circ/12 :: equal cells
+> =30^\circ :: divide
+> \alpha_{\rm view}=2(30^\circ) :: two observed cells per run
+> =60^\circ :: multiply
+> \beta_{\rm view}=180^\circ-60^\circ :: use @ring
+> =120^\circ :: subtract
+> \dim\mathcal H_A=2\times2 :: two spins, A01
+> =4 :: multiply
+> \dim\mathcal H_{AC}=4\times4 :: equal observed runs, A01
+> =16 :: multiply
+The first assignment hides twice as many sites as it keeps. Giving each run three cells, as in the second setting of Figure 1.2, makes the two numbers equal while preserving the symmetry.
+=ringequal \alpha_{\rm view}=3(30^\circ) :: three cells
+> =90^\circ :: multiply
+> \beta_{\rm view}=180^\circ-90^\circ :: apply @ring
+> =90^\circ :: subtract
+At $90^\circ$ all four arcs have equal length, leaving six of the twelve spins hidden. With four sites in each observed arc, as in the third setting, the observers together have access to a majority of the spins.
+=ringthird \alpha_{\rm view}=4(30^\circ) :: four cells in each observed arc
+> =120^\circ :: multiply
+> \beta_{\rm view}=180^\circ-120^\circ :: apply @ring
+> =60^\circ :: subtract
+Each gap now contains only two cells. In these settings both observed regions were resized together. Moving a single boundary past one site while holding the state fixed will let us test which spin is responsible for a change in the shared information.
+Return to the first arrangement of @sitesizes, with sites 1 and 2 in $A$ and sites 7 and 8 in $C$. The calculation of $S(AC)$ traces over the eight spins in the two gaps. Each of those spins has two possible labels, so @partial calls for a sum over $2^8=256$ strings, using the same string in the bra and the ket.
+### A singlet on the ring
+If all sites are prepared independently, A04 makes the preparations of the two runs independent even when each site is mixed. Write $S_r$ for the entropy at site $r$. Applying @add to the separate runs and to their union gives the information that the two observers share.
+=ringfree S(A)=S_1+S_2 :: independent sites, @add
+> S(C)=S_7+S_8 :: independent sites, @add
+> S(AC)=S(A)+S(C) :: independent runs, @add
+> I(A{:}C)=S(A)+S(C)-(S(A)+S(C)) :: substitute into @info
+> =0 :: cancel
+Independence gives zero mutual information whatever the individual entropies. Now keep the same arcs and put sites 2 and 7 in a singlet, preparing every other site independently in $\ket0$. A single observer sees only one end of the singlet, whereas together the observers keep both ends. Reordering tensor factors only permutes the product basis labels and leaves the eigenvalues unchanged, so in the joint entropy we may group the two singlet sites together. Write $S_{2,7}$ for the entropy of the pair.
+=ringsing S(A)=S_1+S_2 :: site 1 independent, @add
+> =0+\log2 :: pure spectator and @threespectra
+> =\log2 :: add
+> S(C)=S_7+S_8 :: site 8 independent, @add
+> =\log2+0 :: @threespectra and pure spectator
+> =\log2 :: add
+> S(AC)=S_{2,7}+S_1+S_8 :: independent spectators, @add
+> =0+0+0 :: each factor pure, @von
+> =0 :: sum
+> I(A{:}C)=\log2+\log2-0 :: substitute in @info
+> =2\log2 :: collect
+All the information shared between the runs is accounted for by the singlet. Shortening $A$ by one site while $C$ stays fixed tests that conclusion. If we keep only site 1 we discard a member of the singlet, whereas keeping only site 2 discards a spectator. The left region has the same size in both experiments and is now shorter than the right one. Write $I(1{:}C)$ and $I(2{:}C)$ for the respective mutual informations.
+=ringshort S(1C)=S_1+S(C) :: independent site 1, @add
+> =0+\log2 :: use @ringsing
+> =\log2 :: add
+> I(1{:}C)=0+\log2-\log2 :: substitute into @info
+> =0 :: cancel
+> S(2C)=S_{2,7}+S_8 :: independent site 8, @add
+> =0+0 :: pure factors, @von
+> =0 :: sum
+> I(2{:}C)=\log2+\log2-0 :: substitute into @info
+> =2\log2 :: collect
+In one case shortening the arc removes all the mutual information and in the other it removes none. The numerical trace in the Appendix to Chapter 1 keeps track of all twelve labels as a direct check of the difference. Only two strings have nonzero coefficients in the vertical basis. The one with its only down spin at site 2 has coefficient $-1/\sqrt2$ and the one with its only down spin at site 7 has coefficient $1/\sqrt2$. Whether the two amplitudes can contribute to the same term in @pureentries depends on whether their discarded bits agree.
+For instance, order the kept sites as $1,2,7,8$ and the hidden sites as $3,4,5,6,9,10,11,12$. Let $u=0100$ be the kept string with its down spin at site 2, and let $a_{u,h}$ be the amplitude for this string together with a hidden string $h$. Although the diagonal entry at $u$ requires summing over all hidden strings, only the all-up choice can accompany the down spin already seen.
+=ringentry (\varrho_{AC})_{u,u}=\sum_{h\in\{0,1\}^8}|a_{u,h}|^2 :: common hidden bits, @pureentries
+> =|a_{u,00000000}|^2+\sum_{h\ne00000000}|a_{u,h}|^2 :: separate one of 256 terms
+> =|a_{u,00000000}|^2+0 :: all hidden spins fixed up, A01
+> =|-1/\sqrt2|^2 :: site 2 down, @singlet
+> =1/2 :: square
+The other occupied string gives the same diagonal weight of one half. If both active sites are kept, the discarded bits agree and both cross terms survive in @pureentries. If only one is kept, the discarded bits differ and both cross terms vanish, leaving the two diagonal entries of one half each. If neither is kept, both strings have the same kept bits, so their two half weights enter a single diagonal entry.
+Thus the reduced state is pure when we keep both active spins, has two equal weights when we keep one, and is pure again when we keep neither. For the original cut each observer has entropy $\log2$ nats and together they have zero entropy. With sites 7 and 8 on the right, the mutual information is about $1.38629$ nats whether the observer on the left keeps sites 1 and 2 or just site 2. Keeping only site 1 gives zero because the only connection to the right was through site 2. Even the same two 60-degree arcs gave different results for the preparations in @ringfree and @ringsing, so the angles alone determine neither the state nor its spectrum.
+### From sites to a vacuum
+To pass from spins to a field, hold the ring and its four marked endpoints fixed as the sites get closer together. In place of the four runs of sites we have the open arcs between consecutive endpoints. A field assigns physical quantities to positions and times, and for a quantum field the observables have quantum probabilities. We take the field in its vacuum, a state of lowest energy. We want to know how much the readings on one of the separated arcs tell us about those on the other in this state.
+A continuum limit requires a choice of the state to be approximated as well as the physical regions the observers keep. For example, repeatedly doubling the twelve sites at fixed circumference halves the spacing each time. Any endpoint initially at a cell boundary remains at a boundary, so each refinement gives us more spins in the same physical arc.
+At every finite spacing A01 and @partial give a density matrix for each run. In the continuum a single arc may have no density matrix of this kind with finite entropy. If the individual entropies in @info diverge, their separate limits leave an undefined subtraction. To see how much can be lost by taking the limits first, consider two differences with a positive integer $n$ increasing without bound. Each of the three quantities in either difference tends to infinity.
+=divergenceillustration n+n-2n=2n-2n :: collect first two terms
+> =0 :: cancel
+> n+n-(2n-1)=2n-(2n-1) :: collect first two terms
+> =2n-2n+1 :: distribute minus
+> =1 :: cancel
+The two subtractions leave different finite answers even though the three separate limits agree in the two examples. These sequences illustrate arithmetic only. Assigning mutual information to a field calls for a definition comparing the joint state directly with the product of its marginals, and the ring calculation alone gives no continuum limit.
+There is also a geometric proposal for this comparison. With four endpoints on a circle one can pair them along the observed arcs or across the gaps. Ryu and Takayanagi proposed a static entropy rule in terms of area, and Headrick studied the competition between the two pairings for separated intervals. A prediction of entropy from those lengths requires an extra physical assumption.
+!INPUT|A07|[^10]
+The disk used for this comparison is a spatial section of three-dimensional anti-de Sitter space, a spacetime of constant negative curvature. [^10] Number the endpoints $1,2,3,4$ in order around the circle, with the observed arcs running from 1 to 2 and from 3 to 4. One candidate joins the endpoints of each observed arc, while the other joins 1 to 4 and 2 to 3 across the gaps. Under A07 the choice of the shorter total length can produce a corner when the preferred pairing changes. The curves in the drawing show which endpoints are joined. Their lengths on the page have no numerical significance.
+%disk
+A comparison with this corner depends on which theories and states the information calculation on the boundary covers. Its setting is the vacuum of a theory in one space and one time dimension with conformal symmetry, a symmetry under local changes of scale preserving angles. The central charge $c$ is a dimensionless parameter measuring the strength of particular energy fluctuations. The calculation requires equal positive charges for the two directions of propagation. Its conclusion is conditional, which means we may apply it to a model only after verifying the stated hypotheses.
+Some of these conditions specify what an observer can measure. The operators available in a region, together with their sums, products and adjoints and the appropriate limits, form its algebra of observables. In the vacuum description, two-interval duality requires the algebra generated by the two gaps to contain precisely the bounded operators commuting with the observed pair’s algebra. The split condition permits independent preparation on separated arcs, so the joint preparation can be compared with one that preserves the separate records and removes their correlations. We assume that mutual information is finite at positive separation. Chapter 10D shows how the rules for local measurements and spacetime transformations determine the motion associated with the vacuum on one interval.
+The other assumptions concern the vacuum, the implementation of coordinate changes, the operators measuring energy and momentum and thermal sums over states. In particular the uniform light-state count restricts the number of independent states below each energy threshold in a prescribed range. Counting only the starting states of the symmetry representations would omit their descendants, the states that the symmetry operators generate from those starting states. The bound includes both.
+!Status|Conditional two-interval law|Section 21.2 specifies the vacuum, symmetry and thermal assumptions and the uniform count of all low-energy states, and gives the proof. Under these conditions a smooth curve calculated with a normal probability distribution replaces the sharp corner. At large central charge $c$, the absolute error in mutual information is at most a constant times $\log(2+c)$ nats, uniformly in the positions of the separated arcs. See Scope note 1.
+The spin examples use A01–A06. They neither supply those continuum hypotheses nor establish the geometric proposal A07.
+## exercises | Exercises
+### 1. A biased source
+A coin sends $01$ with probability $1/4$ and $10$ otherwise. Find the eigenvalues of both marginals and of the joint state. Compute $I(A{:}C)$ to three decimals in nats. What happens as the probability of $01$ tends to zero?
+### 2. One spin, two preparations
+Find the two-by-two matrices for $\ket{+}$ and for an equal mixture of $\ket0$ and $\ket1$. Find the probability of transverse minus and the state entropy in each case.
+### 3. A phase in the source
+The source emits $(\ket{00}+\mathrm i\ket{11})/\sqrt2$. Find the two marginals and the quantum mutual information. Find all four transverse probabilities. How much information is in the transverse records?
+### 4. A pure companion
+Start with a spin whose density operator has eigenvalues $3/4,1/4$. Add a second spin independently prepared in $\ket1$. Give the full list of joint eigenvalues, including zeros. Check @info numerically.
+## solutions | Worked solutions
+<details><summary>1. A biased source</summary>
+The probability of $10$ is $1-1/4=3/4$. The selected vertical pairs give a diagonal matrix by @coinmarg. We sum first over the right index to obtain $A$, then separately over the left index to obtain $C$.
+=biased \varrho_{AC}=\operatorname{diag}(0,1/4,3/4,0) :: weights by A04
+> \varrho_A=\operatorname{diag}(0+1/4,3/4+0) :: rows, @partial
+> =\operatorname{diag}(1/4,3/4) :: add
+> \varrho_C=\operatorname{diag}(0+3/4,1/4+0) :: columns, @partial
+> =\operatorname{diag}(3/4,1/4) :: add
+All three matrices are diagonal. Each has the same two positive eigenvalues and hence the same entropy by @von. Logarithms below are evaluated numerically only after the algebra.
+=biasedval h_{\rm bin}(1/4)=-\tfrac14\log(1/4)-\tfrac34\log(3/4) :: insert @biased in @classical
+> =\tfrac14\log4-\tfrac34\log(3/4) :: first reciprocal
+> =\tfrac14\log4-\tfrac34(\log3-\log4) :: quotient rule
+> =\tfrac14\log4-\tfrac34\log3+\tfrac34\log4 :: distribute
+> =\log4-\tfrac34\log3 :: add coefficients
+> \simeq1.3862943611-\tfrac34(1.0986122887) :: evaluate logarithms
+> \simeq1.3862943611-0.8239592165 :: multiply
+> \simeq0.5623351446 :: subtract
+=biasedinfo I(A{:}C)=h_{\rm bin}(1/4)+h_{\rm bin}(1/4)-h_{\rm bin}(1/4) :: substitute into @info
+> =h_{\rm bin}(1/4) :: cancel
+> \simeq0.562\ \text{nat} :: round @biasedval
+For a general weight $p$ of $01$ the common entropy is $h_{\rm bin}(p)$. As $p$ tends to zero, $-p\log p$ tends to zero by @zeroentropy. The other weight tends to one and its logarithm tends to zero by continuity. Both contributions therefore vanish as the source approaches the product $10$.
+</details>
+<details><summary>2. One spin, two preparations</summary>
+Use the same vertical basis for both sources. The plus ket has the two components $1/\sqrt2,1/\sqrt2$ by @trans.
+=plusmat \ket{+}\bra{+}=\tfrac12\begin{pmatrix}1\\1\end{pmatrix}\begin{pmatrix}1&1\end{pmatrix} :: outer product
+> =\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix} :: multiply column by row
+> \varrho_{\rm coin}=\tfrac12(\ket0\bra0+\ket1\bra1) :: equal weights, A04
+> =\tfrac12\left[\begin{pmatrix}1&0\\0&0\end{pmatrix}+\begin{pmatrix}0&0\\0&1\end{pmatrix}\right] :: basis projectors
+> =\tfrac12\begin{pmatrix}1&0\\0&1\end{pmatrix} :: add matrices
+Both matrices have the same vertical diagonal. The upper right entry $1/2$ of the first is absent in the second. Apply them to each transverse eigenvector.
+=plusaction (\ket{+}\bra{+})\ket{+}=\ket{+}\langle+|+\rangle :: projector
+> =\ket{+} :: use @spinortho
+> (\ket{+}\bra{+})\ket{-}=\ket{+}\langle+|-\rangle :: projector
+> =0 :: use @spinortho
+> \varrho_{\rm coin}\ket{+}=\tfrac12\ket{+} :: identity action, @plusmat
+> \varrho_{\rm coin}\ket{-}=\tfrac12\ket{-} :: identity action, @plusmat
+The respective eigenvalue lists in this order are $(1,0)$ and $(1/2,1/2)$.
+=minusinfo \Pr_{\rm pure}(-)=0 :: minus eigenvalue, @density
+> \Pr_{\rm mix}(-)=1/2 :: minus eigenvalue, @density
+> S_{\rm pure}=-1\log1 :: omit zero, @von
+> =0 :: logarithm of one
+> S_{\rm mix}=-2(1/2)\log(1/2) :: two equal terms, @von
+> =-\log(1/2) :: multiply
+> =\log2 :: reciprocal rule
+The difference in entropy is about $0.69315$ nat per spin despite identical vertical probabilities.
+</details>
+<details><summary>3. A phase in the source</summary>
+Write $r=1/\sqrt2$. The two nonzero amplitudes are $a_{00}=r$ and $a_{11}=\mathrm i r$. Their squared moduli sum to one. The rows have disjoint support, as do the columns.
+=phasemarg (\varrho_A)_{00}=|r|^2+0 :: row zero, @pureentries
+> =1/2 :: square
+> (\varrho_A)_{11}=0+|\mathrm i r|^2 :: row one, @pureentries
+> =1/2 :: unit phase
+> (\varrho_A)_{01}=r(0)+0(-\mathrm i r) :: row overlap, @pureentries
+> =0 :: both products vanish
+> (\varrho_A)_{10}=0 :: conjugate by @partialherm
+> \varrho_A=\mathbf1_2/2 :: assemble
+> \varrho_C=\mathbf1_2/2 :: columns identical to rows
+> I(A{:}C)=\log2+\log2-0 :: pure pair, @von and @info
+> =2\log2 :: add
+Take $U=\ket{+}+\ket{-}$ and $V=\ket{+}-\ket{-}$ as in @spinproducts.
+=phase 2\ket{00}=U\otimes U :: insert @spinvert, A01
+> =\ket{+}\otimes U+\ket{-}\otimes U :: expand left, A01
+> =\ket{++}+\ket{+-}+\ket{-+}+\ket{--} :: expand right, A01
+> 2\ket{11}=V\otimes V :: insert @spinvert, A01
+> =\ket{+}\otimes V-\ket{-}\otimes V :: expand left, A01
+> =\ket{++}-\ket{+-}-\ket{-+}+\ket{--} :: expand right, A01
+Denote by $a_{\rm same}$ either amplitude for $++$ and $--$, and by $a_{\rm diff}$ either amplitude for $+-$ and $-+$. The contribution from $11$ carries the phase $\mathrm i$.
+=phaseamp a_{\rm same}=r(1/2+\mathrm i(1/2)) :: add equal components, @phase
+> =r(1+\mathrm i)/2 :: factor one half
+> =(1+\mathrm i)/(2\sqrt2) :: insert r
+> a_{\rm diff}=r(1/2+\mathrm i(-1/2)) :: add opposite components, @phase
+> =r(1-\mathrm i)/2 :: factor one half
+> =(1-\mathrm i)/(2\sqrt2) :: insert r
+> p_{++}=p_{--}=|(1+\mathrm i)/(2\sqrt2)|^2 :: Born rule, A02
+> =(1^2+1^2)/8 :: squared modulus
+> =2/8 :: add
+> =1/4 :: reduce
+> p_{+-}=p_{-+}=|(1-\mathrm i)/(2\sqrt2)|^2 :: Born rule, A02
+> =(1^2+(-1)^2)/8 :: squared modulus
+> =2/8 :: add
+> =1/4 :: reduce
+Every row and column sums to one half. Both conditional distributions are fair.
+=phasecond p_{+\mid +}=(1/4)/(1/2) :: use @columnprob
+> =1/2 :: divide
+> p_{+\mid -}=(1/4)/(1/2) :: use @columnprob
+> =1/2 :: divide
+> H_{\rm rem}=\tfrac12 h_{\rm bin}(1/2)+\tfrac12 h_{\rm bin}(1/2) :: average by @cond
+> =h_{\rm bin}(1/2) :: collect
+> =\log2 :: use @coinentropy
+> I_{\rm cl}(A{:}C)=\log2-\log2 :: use @envelope
+> =0 :: subtract
+The transverse records have zero mutual information in nats per pair. The pair itself has $2\log2$ nats of mutual information by @phasemarg. A product table for one measurement need not arise from a product state.
+</details>
+<details><summary>4. A pure companion</summary>
+The second spin has eigenvalues $0,1$ in the vertical basis. Use the first spin’s eigenbasis on the left and that vertical basis on the right. Write $\nu_{ij}$ for the product eigenvalues in this order, indexing from zero.
+=companion \nu_{00}=(3/4)0 :: use @eigprod
+> =0 :: multiply
+> \nu_{01}=(3/4)1 :: use @eigprod
+> =3/4 :: multiply
+> \nu_{10}=(1/4)0 :: use @eigprod
+> =0 :: multiply
+> \nu_{11}=(1/4)1 :: use @eigprod
+> =1/4 :: multiply
+=companionentropy S(A)=-\tfrac34\log(3/4)-\tfrac14\log(1/4) :: apply @von
+> =h_{\rm bin}(1/4) :: reorder in @classical
+> S(C)=-1\log1 :: omit zero, @von
+> =0 :: logarithm of one
+> S(AC)=-\tfrac34\log(3/4)-\tfrac14\log(1/4) :: @companion and @von
+> =h_{\rm bin}(1/4) :: same two positive weights
+> I(A{:}C)=h_{\rm bin}(1/4)+0-h_{\rm bin}(1/4) :: use @info
+> =0 :: cancel before rounding
+Numerically @biasedval gives $0.562335$ nat for both the first spin and the pair to six decimal places. Subtracting those equal numbers leaves zero nats.
+</details>

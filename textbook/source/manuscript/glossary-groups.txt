@@ -1,0 +1,100 @@
+# One line per reviewed name. Spaces separate keys within one sense. A bar starts a different sense.
+3-frequency 4-frequency 13-frequency-coordinate
+4-annulus 5-annulus
+ads 8-ads
+4-boltzmann 7-boltzmann 8-boltzmann
+charge 6-charge 7-charge 8-central
+3-chirality|6-chirality
+5-chord 8-chord 15-chord
+3-ring 5-circumference 7-circumference
+5-ratio 8-cross
+5-cylinder 6-cylinder
+6-hamiltonian 7-hamiltonian
+4-time 5-time 8-euclidean
+3-ham 4-hamiltonian
+3-hyp 4-hyperbolic
+4-beta 7-temperature
+3-coordinate 4-coordinate
+3-occupation 4-occupation
+5-plane 6-plane
+positivepart 8-positive 15-positive
+reim 5-parts
+3-planck 4-planck 7-planck 8-planck
+6-dimension 7-dimension
+5-symmetric 8-angle
+4-thermal-time 7-duration
+6-total 7-rotation 12-level
+vac|6-vacuum
+5-speed 7-speed
+ratio 11-logratio 14-ratio 15-reading
+mixedmaps 10-mixed 11-mixed 14-comparison
+4-cut|11-cut
+space 9-space
+9-weak 11-weak
+8-event|9-event
+adjoint 9-adjoint 9c-adj
+trace 9-trace
+side-densities 9d-side
+two-singular 9-singular
+3-convolve 9-convolution
+9-fourth|11-fourth
+add|10-additivity
+faithful 10-faithstate
+3-vacuum|10-vacuum 15-vacuum
+6-positive 10-energy
+8-contract|10-contraction
+10-split 11-split
+6-stress-transform|12-scalarstress
+6-coefficients 12-fourier 15-fourier
+9-strong-resolvent 12-resolvent
+10-duality 12-duality
+products 10-products 14-reference
+deriv 10-spatial-deriv
+mult|13-multiplier
+weight 13-logistic 14-logistic
+9c-cutoff|13-cutoff
+10-analytic 13-vector
+10-logratio 13-log
+11-pairdens 13-ref
+11-endpoints 13-ends
+binary 14-binary
+residual 14-residual 15-residual
+pinverse 14-singular
+10-cancellation 14-cancel
+11-absolute 14-moments
+11-unitary 14-small
+13-four 14-fourth
+13-weighted 14-legs
+14-soft 15-soft
+12-ray 15-flow
+12-mirror 15-reflected
+12-factor 15-wordfactor
+6-modes 15-modes
+6-descendant 15-descendant
+6-normal 15-order
+6-null 15-null
+7-light-parameter|18-light
+
+11-degree|17-degree
+12-mass|42-atom
+12-collar|31-collar
+12-duallattice 22-dual
+12-even 22-even
+14-harmonic 16-harmonic
+6-cap|16-cap
+8-jacobian|16-jacobian
+16-sector 17-developed
+16-realign 17-realign|27-realign
+17-cell|31-cell
+17-unshifted 45-trace
+rank 31-rank
+7-count 22-count
+7-poisson 22-poisson
+3-energy|31-density
+9-lowerlimit 34-lowerlimit
+9-upperlimit 34-upperlimit
+39-root 44-fidelity
+angular|33-turn
+10-residual|32-residual
+28-filter|45-filter
+28-bond 29-bond

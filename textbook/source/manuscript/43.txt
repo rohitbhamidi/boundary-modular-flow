@@ -1,0 +1,626 @@
+# Interior tests and six endpoints
+Two detectors cover separated arcs of a ring. Extend one detector a little toward the gap. Its extra readings can improve our prediction of the other detector. Extend the other detector too. How much more useful has the first extension become?
+This question involves four values of the mutual information, one for each choice of short or long arcs. There is also a way to ask it with a single yes or no decision on the joint vacuum. Both tests can miss information at a particular spacing if we never move the instruments far enough. With a third detector the problem changes again. If a record at the first detector has a possible partner at each of two others, were both partners really recorded in the same trial?
+## 43.1 | The edge of a range of thresholds
+Section 41.4 bounds the range in which the normalized information can bend in the large-charge limit. A bound on the range leaves the distribution inside it undetermined. We first find which changes of detector size detect that bending, including at the ends.
+!INPUT|A4301|
+Write $M$ for the full symmetric extension and $O$ for the separately invariant algebra. Use nats and regard each information as a function of the log odds $y$ of the cross ratio $x$. The tie is at zero log odds. Section 41.1 gives a symmetric probability measure $\mu_N$ on thresholds $z$.
+=thresholds43 [DEFINED] y=\log\frac{x}{1-x},\qquad \lambda=\frac c3,\qquad F_N(y)=I_M(x)/\lambda :: Use the same charge on both rays.
+> F_N(y)=\int(y-z)_+\,d\mu_N(z) :: Each threshold contributes only the excess above it, by Section 41.1.
+> [DEFINED] a=2\log\sinh(\pi/2)\simeq1.666947 :: The left edge in Section 41.4 is $-a$.
+> \int(|z|-a)_+\,d\mu_N(z)=O((\log N)/c) :: Apply the heat estimate at that edge in Section 41.4.
+The last bound forces all weak limits to be supported on the closed interval with ends $-a,a$. It also gives tightness and control of the first moment in the tails. Indeed outside a fixed interval twice as large, the excess in the integrand is at least half the absolute value. The finitely many early measures each have finite first moment by Section 41.1.
+### Two extensions of the detectors
+In the line chart of Section 41.1 start with $A=(-\infty,0)$ and $C=(1,1+e^y)$. The first extension moves the right end of $A$ to $1-e^{-h}$ and the second moves the right end of $C$ to $1+e^{y+k}$, with $h,k>0$. Call the added portions $X,Y$. Fill the internal cut points in the joined arcs $AX,CY$. Each move adds its own increment to the log odds. Write $\mathcal D$ for the change in the gain due to the first move when we make the second.
+=mixed43 [DEFINED] \mathcal D f=[f(y+h+k)-f(y+k)]-[f(y+h)-f(y)] :: Subtract the two gains.
+> [DEFINED] C_N=\mathcal D I_M=I_M(X:Y\mid AC)\ge0 :: Use the nested construction of Section 41.1.
+> C_N=\mathcal D T_{\rm tw}+\mathcal D I_O :: Section 38.1 gives the cost $T_{\rm tw}=I_M-I_O$ at each spacing.
+> =\mathcal D T_{\rm tw}+O_{y,h,k}(1) :: Each of the four invariant informations stays bounded by A4301.
+The length calculation of Section 41.1 locates the threshold weights. It counts how much of a window of length $h$ crosses a threshold when we slide it by $k$.
+=tent43 [DEFINED] K(z)=\mathcal D (y-z)_+ :: Apply the difference to one ramp.
+> =\big[\min(h,z-y)-\max(0,z-y-k)\big]_+ :: Use the intersection of $[0,h]$ with $[z-y-k,z-y)$ in Section 41.1.
+> =\max(0,\min(h,k,z-y,y+h+k-z)) :: Subtract each candidate left end from each candidate right end.
+> 3C_N/c=\int K(z)\,d\mu_N(z) :: Insert @thresholds43 in @mixed43.
+The threshold kernel is continuous and bounded. Its positive set is exactly the open interval from $y$ to $y+h+k$. On every convergent subsequence we can therefore test the limiting measure with it.
+### What was tried and failed
+Suppose the mixed twist cost is sublinear in the charge for all tests strictly inside the negative half of the range. Then every such kernel has limiting mean zero by @mixed43. Any point strictly between $-a$ and zero lies in a small test with positive kernel on a neighborhood of the point. The integral would be positive if the point were in the support. Symmetry excludes the corresponding positive points. We can still have mass at either edge. For a weak limit $\mu$ put $F(y)=\int(y-z)_+\,d\mu(z)$. The tail bound in @thresholds43 allows passage to this ramp integral by truncation.
+=edgefamily43 [DEFINED] \mu=u(\delta_{-a}+\delta_a)+(1-2u)\delta_0,\qquad 0\le u\le1/2 :: These are all symmetric probabilities on the remaining three points.
+> F(-a)=0,\qquad F(0)=ua :: Evaluate the ramps. Only the left atom contributes at the tie.
+> \int K\,d\mu=0\quad(-a<y<y+h+k<0) :: None of the three points is in the positive set.
+Conversely, if all weak limits have this form, every fixed interior test vanishes after division by the charge. Otherwise tightness would give a converging subsequence on which its normalized magnitude stayed bounded away from zero. At $u=1/2$ the constant sequence of abstract laws above has a tie value near $0.833474$. A physical realization is unnecessary for this test of the inference.
+!LEDGER|R159|Testing only the open interior misses the two endpoint masses. The example uses threshold laws, with no assertion that they are vacuum laws.
+%edge43
+Choose the solid window in Figure 43.1. It crosses the left edge and stops short of the tie.
+=edgetest [DEFINED] (y,h,k)=(-3a/2,a/2,a/2) :: The open positive set is now $(-3a/2,-a/2)$.
+> K(-a)=a/2,\qquad K(0)=K(a)=0 :: Evaluate @tent43 at the three possible masses.
+> \int K\,d\mu=ua/2 :: Insert @edgefamily43.
+> \int K\,d\mu\simeq0.416737\quad(u=1/2) :: Half the tie value when both edges together carry the entire probability.
+Vanishing of this additional test forces $u=0$. Tightness then gives convergence of the whole sequence to unit mass at zero. Conversely that convergence makes every test in the specified list vanish after normalization. Using the tail control in @thresholds43, the equivalence with the tie and the uniform approximation follows from Section 41.1.
+=uniform43 \mu_N\Rightarrow\delta_0\iff\int|z|\,d\mu_N(z)\longrightarrow0 :: Truncate the absolute value for the forward implication. Markov's inequality gives the reverse.
+> \frac{I_M(1/2)}c=\frac16\int|z|\,d\mu_N(z) :: Reflection gives equal means for $(-z)_+$ and $z_+$. Their sum has mean $\int|z|\,d\mu_N$. Apply @thresholds43.
+> =\sup_{0<x<1}\frac{|I_M(x)-\lambda y_+|}{c} :: Use the crossing comparison of Section 41.1.
+### A single yes or no test
+A mixed difference of four limiting entropies can be hard to measure. Fix one choice of $y,h,k$. We will replace the difference by a detector with two outcomes constructed from finite correlation matrices at that spacing.
+Take the finite tests of Section 41.1 on the two nested pairs. At each rank take the outer approximation and then the finite algebras sufficiently far along their exhaustions that all four pair informations are within one nat of their target values. Use $X,Y$ now for the added finite tensor factors and put $Z=AC$ for the two old ones. These factors can include scalar tail blocks. We never split the continuum at a touching point.
+Use consistent ordinary traces on the finite summands. Let $\rho$ be the faithful joint vacuum density and write $\rho_{XZ}$ for its marginal on $XZ$, with the same convention for other subscripts. Extend the marginal logarithms by the identity on the missing factors. Combine them in a single exponent, since logarithms involving $Z$ can fail to commute.
+=accept43 [DEFINED] \sigma=\exp(\log\rho_{XZ}+\log\rho_{ZY}-\log\rho_Z) :: This is positive and invertible on the finite test algebra.
+> [DEFINED] Q=\mathbf1_{(0,\infty)}(\rho-e^{\delta c}\sigma),\qquad \delta>0 :: Accept on the strictly positive spectral space.
+> [DEFINED] p=\operatorname{Tr}\rho Q,\qquad q=\operatorname{Tr}\sigma Q :: Call these success and false acceptance mass.
+> e^{\delta c}q\le p\le1 :: The trace of the tested difference on its positive support is nonnegative.
+Write $S$ for finite entropy. The log cost of $\sigma$ is exactly the conditional information of the finite tests.
+=conditional43 [DEFINED] d=\operatorname{Tr}\rho(\log\rho-\log\sigma) :: Use the unnormalized comparison.
+> =-S(XZY)+S(XZ)+S(ZY)-S(Z) :: Take each marginal expectation in @accept43.
+> =I(AX:CY)-I(AX:C)-I(A:CY)+I(A:C) :: Use the finite identity from Section 41.1.
+> |d-C_N|\le4 :: Each of the four differences costs at most one nat.
+To control the total mass of the comparison, substitute an arbitrary state $\tau$ in the first slot. Use $D$ for the same log cost with the stated two densities. Each marginal cross entropy splits into the marginal's own entropy and its relative entropy against the corresponding vacuum marginal.
+=mass43 -\operatorname{Tr}\tau\log\rho_W=S(\tau_W)+D(\tau_W\Vert\rho_W) :: Add and subtract the marginal log term, for $W=XZ,ZY,Z$.
+> D(\tau\Vert\sigma)=I_\tau(X:Y\mid Z)+D(\tau_{XZ}\Vert\rho_{XZ}) :: Use @conditional43 for the entropies.
+> \qquad{}+D(\tau_{ZY}\Vert\rho_{ZY})-D(\tau_Z\Vert\rho_Z) :: Keep the sign of the central logarithm.
+> \ge0 :: Strong subadditivity as in Section 41.1, nonnegativity and @restrictrel from $ZY$ to $Z$.
+> [DEFINED] s=\operatorname{Tr}\sigma,\qquad D(\sigma/s\Vert\sigma)=-\log s :: The two logarithms differ by a scalar.
+> 0<s\le1 :: Apply the preceding inequality to this state.
+Measuring $Q$ can only reduce the cost against the normalized comparison by Section 10.4. Both densities are faithful. A positive numerator can therefore never have a zero denominator. If $Q=0$ then $p=q=0$, and if $Q=1$ then $p=1$ and $q=s$. In either case omit the common absent outcome. In entropy terms set $0\log0=0$, since for $x=e^{-u}$ with $u>0$ we have $|x\log x|=u e^{-u}\le2/u$ by the quadratic term in the exponential series. We now remove the normalization.
+=binary43 d=D(\rho\Vert\sigma/s)-\log s :: Expand the reference logarithm.
+> \ge p\log(p/q)+(1-p)\log((1-p)/(s-q)) :: Restrict to the algebra of the projection by @restrictrel and cancel the scalar logarithm.
+> =-h_2(p)-p\log q-(1-p)\log(s-q) :: Collect the binary entropy terms.
+> \ge\delta c p-\log2 :: Use @accept43, @mass43 and the entropy maximum after @bbalance.
+Thus a fixed positive success in a sequence of ranks costs an amount proportional to the charge. For the converse the issue is whether a few enormously unlikely readings could account for nearly all of $d$.
+### Ruling out a large mean carried by rare readings
+We need a second moment independent of the sizes of the finite detectors. First use one of the four separated pairs. Write $\rho_j,P_j$ for its actual state and product of marginals. For its information variable use the negative logarithm of the relative modular operator with the product in the first position. Its distribution is taken in the actual state vector. Each smaller test inherits a bound on the positive exponential moment from the full pair.
+On the full pair let $\nu$ be the actual state on the commutant. Its cone vector is the vacuum, so @tdtransfer gives $\widetilde\nu=\rho_{j,{\rm full}}$. Thus the spatial operator $U=\partial(P_{j,{\rm full}}\mid\nu)$ of Chapter 11 equals $\Delta_{P_{j,{\rm full}},\rho_{j,{\rm full}}}$. For any positive scalar $r$ the following representation lets us apply the resolvent comparison @tdfewer before taking a fractional power.
+=halfkernel43 \int_0^\infty\frac{dt}{\pi\sqrt t(r+t)}=\frac2{\pi\sqrt r}\int_0^\infty\frac{du}{1+u^2} :: Substitute $t=ru^2$.
+> =r^{-1/2} :: The primitive is $\arctan u$.
+> [DEFINED] J_j=-\log\Delta_{P_j,\rho_j},\qquad\mathbb E e^{-J_j}=1 :: Both states are faithful by separation and restriction. Apply @relmoment.
+> \mathbb E e^{J_j/2}\le\mathbb E_{\rm full} e^{J_{j,{\rm full}}/2} :: Integrate @tdfewer against the positive weight in the first line, using Tonelli.
+> \le Z_N^{\rm un}(\beta_j)^{1/2} :: Use @powerend for the left product and @riesztable on the full pair at the spacing of Section 41.3.
+Here $Z_N^{\rm un}$ is the full unshifted heat trace and $\beta_j=4\operatorname{arcosh}(1/\sqrt{x_j})$ at that pair's cross ratio. The logarithm of this trace grows at most linearly at any of the four fixed spacings. In @series35 use the seed of A4301. The projection argument there uses only spin matching, bosonic occupations and independent cyclic rotations. In @phase35 the shift is now the vacuum shift for this seed.
+=rankheat43 [DEFINED] t=\beta_j/(2\pi),\qquad \kappa=\pi c_*/6,\qquad C=Z_1^{\rm un}(\pi\sqrt3) :: The shifted seed energy is lower by $c_*/12$.
+> |B_n(t)|\le C n^2 e^{\kappa n\max(t,1/t)} :: In @logbound35 use the height bound @image35 and the shift $\kappa$ instead of $\pi/12$.
+> [DEFINED] z=\tfrac12 e^{-\kappa\max(t,1/t)},\qquad z^N e^{N\kappa t} Z_N^{\rm un}(2\pi t)\le e^{2C} :: Take the positive coefficient bound @linear35 with this shift.
+> \log Z_N^{\rm un}(2\pi t)\le 2C-N\log z-N\kappa t :: Take logarithms.
+> \mathbb E e^{J_j/2}\le e^{Bc} :: Choose one positive $B$ for all four fixed values of $t$ using $c=Nc_*$ and @halfkernel43.
+This growth still permits an estimate for the second moment. Above a large enough multiple of the charge the spectral tails are exponentially small. Put $R=2Bc$.
+=tails43 \Pr(|J_j|>v)\le\min(1,e^{(R-v)/2})+e^{-v}\quad(v\ge0) :: Apply Markov's inequality to the two exponential moments.
+> \mathbb E J_j^2=\int_0^\infty 2v\Pr(|J_j|>v)\,dv :: Integrate $2v$ up to the absolute reading, then take the mean.
+> \le R^2+\int_0^\infty 2(R+u)e^{-u/2}\,du+2\int_0^\infty v e^{-v}\,dv :: Split the first bound at $R$ and translate the upper range.
+> =R^2+4R+8+2=O(c^2) :: Integrate the linear terms by parts.
+To combine the four estimates use the joint matrix vector $\rho^{1/2}$. The logarithm of a product of a left and a right multiplication is the sum of the logarithms because these actions commute. In a finite matrix block the simultaneous eigenvectors are matrix units between the two density eigenbases. For any faithful positive comparison $P$ and actual density $D_0$ this gives
+=matrixlog43 -\log\Delta_{P,D_0}\,D_0^{1/2}=-(\log P)D_0^{1/2}+D_0^{1/2}\log D_0 :: Left multiplication by $P$ and right multiplication by $D_0^{-1}$.
+> =(\log D_0-\log P)D_0^{1/2} :: Commute the two functions of $D_0$.
+> [DEFINED] H_j=\log\rho_j-\log P_j,\qquad \|H_j\rho^{1/2}\|_2^2=\operatorname{Tr}\rho_j H_j^2 :: Lift each difference to the full finite algebra and take the marginal.
+> =\mathbb E J_j^2 :: Use the second line with $D_0=\rho_j$.
+The four pairs in the order of @conditional43 have product reference logarithms that cancel on the joint algebra. Write $L_W=\log\rho_W$.
+=cancel43 \log P_1-\log P_2=(L_{AX}+L_{CY})-(L_{AX}+L_C)=L_{CY}-L_C :: Same first marginal.
+> \log P_3-\log P_4=(L_A+L_{CY})-(L_A+L_C)=L_{CY}-L_C :: Cancel the two occurrences of $L_A$.
+> H_1-H_2-H_3+H_4=\log\rho-L_{XZ}-L_{ZY}+L_Z :: Retain only the actual logarithms.
+> =\log\rho-\log\sigma :: Use @accept43.
+> [DEFINED] J=-\log\Delta_{\sigma,\rho},\qquad\mathbb E J=d :: Take the scalar product of @matrixlog43 with the actual vector.
+> (\mathbb E J^2)^{1/2}\le\sum_{j=1}^4(\mathbb E J_j^2)^{1/2}\le\sqrt{K_0}\,c :: Apply the triangle inequality on the joint vector and @tails43, with a fixed $K_0>0$.
+Only the first two moments are identified in this way. There is no substitution of a classical joint law for the four operators.
+Suppose now that $d$ is at least $3\delta c$. Above twice the threshold a positive fraction of the charge must remain in the mean.
+=large43 3\delta c\le d\le 2\delta c+\mathbb E[J\mathbf1_{J>2\delta c}] :: Bound the lower part by the cutoff.
+> \delta c\le\sqrt{K_0}\,c\sqrt{\Pr(J>2\delta c)} :: Use Cauchy–Schwarz and @cancel43.
+> \Pr(J>2\delta c)\ge\delta^2/K_0 :: Square and divide.
+A modular spectral event need not be an available test on the detectors. Section 38.6 bounds such a tail by the mass of the positive part of a tested difference, up to a change in threshold. We apply its square-root bound with the normalized left state and the right state represented by $\rho^{1/2}$ on the matrix space. By @tdtransfer that right state transfers to $\rho$ on the left. The spatial operator is therefore $\Delta_{P,\rho}$. The log threshold there can be any real number.
+=bridge43 [DEFINED] P=\sigma/s,\quad \ell=\delta c+\log s,\quad D_1=-\log\Delta_{P,\rho}=J+\log s :: Scaling the left density divides the relative operator by $s$.
+> e^\ell P=e^{\delta c}\sigma,\qquad \{D_1>\ell+\delta c\}=\{J>2\delta c\} :: The two shifts cancel.
+> \sqrt{\Pr(J>2\delta c)}\le e^{-\delta c/2}+\sqrt{\operatorname{Tr}(\rho-e^{\delta c}\sigma)_+} :: Use the comparison of Section 38.6 at displacement $\delta c$. Including equality can only enlarge the tail.
+> \le e^{-\delta c/2}+\sqrt p :: The positive-part trace is $p-e^{\delta c}q$ by @accept43.
+If $C_N/c$ stays above a positive number $r$ along a subsequence, choose $0<\delta<r/4$. The loss of four nats in @conditional43 is smaller than $\delta c$ eventually. At every such rank $d\ge rc-4>3\delta c$, the hypothesis of @large43.
+=equiv43 C_N/c\ge r\quad\Longrightarrow\quad p\ge(\delta/\sqrt{K_0}-e^{-\delta c/2})_+^2 :: At sufficiently large rank use @large43 and @bridge43.
+> C_N/c\ge\delta p-(4+\log2)/c :: The reverse estimate is @binary43 and @conditional43.
+> \limsup_N C_N/c>0\iff\exists\delta>0:\limsup_N p>0 :: Apply the two estimates on subsequences.
+> \liminf_N C_N/c>0\iff\exists\delta>0:\liminf_N p>0 :: Apply them on the entire tail of the sequence.
+### A spin in the overlap
+In a small detector example the two added readings $i,j$ are classical signs and the middle system is a spin. Denote its Pauli matrices by $X_s,Y_s,Z_s$. Take four blocks of equal trace. The $X_s$ component depends on the first sign, the $Z_s$ component on the second and the $Y_s$ component on both.
+=spin43 [DEFINED] \rho_{ij}=(1+i\alpha X_s+j\beta Z_s+ij\gamma Y_s)/8 :: Here $i,j=\pm1$ and $(\alpha,\beta,\gamma)=(0.3,0.4,0.5)$.
+> [DEFINED] R_0=\sqrt{\alpha^2+\beta^2+\gamma^2}<1,\qquad \operatorname{spec}(\rho_{ij})=\{(1\pm R_0)/8\} :: Anticommuting Pauli matrices square to one.
+> \rho_{iZ}=(1+i\alpha X_s)/4,\quad\rho_{Zj}=(1+j\beta Z_s)/4,\quad\rho_Z=1/2 :: Sum the missing signs.
+For a spin with direction matrix $B$ squaring to the identity, its two eigenspaces have projections $(1\pm B)/2$. Use these in the logarithm of each marginal block.
+=spinlog43 \log[(1+tB)/4]=A(t)1+u(t)B :: Take half the sum and half the difference of the two log eigenvalues.
+> [DEFINED] A(t)=\tfrac12\log(1-t^2)-\log4,\quad u(t)=\tfrac12\log[(1+t)/(1-t)] :: Combine the scalar terms for $|t|<1$.
+> [DEFINED] a_0=A(\alpha)+A(\beta)+\log2,\quad H=i u(\alpha)X_s+j u(\beta)Z_s :: Add both logarithms and subtract the central one.
+> [DEFINED] v=\sqrt{u(\alpha)^2+u(\beta)^2},\quad \sigma_{ij}=e^{a_0}(1\cosh v+H\sinh(v)/v) :: Separate even and odd powers using $H^2=v^2$.
+> \operatorname{Tr}\sigma=8e^{a_0}\cosh v\simeq0.997425 :: The spin part is traceless and all four blocks contribute.
+The comparison already has mass less than one. For a penalty exponent of $0.2$ the calculation in Exercise 1 gives success about $0.704$ and false mass about $0.458$. These are finite examples of the two measured numbers. Deciding their large-rank behavior in the full symmetric model would require its overlapping correlation matrices.
+!LEDGER|R117|Under A4301 the interior tests plus @edgetest are equivalent to sublinear tie information and to the uniform leading law. For any one fixed mixed test the finite detectors obey @equiv43 at every choice of cutoffs accurate to one nat per pair. Their success in the full symmetric family is unknown.
+### Comparing different groups
+One could also try to compare the full theories just by ordering their permutation groups. Reduction of the separately invariant algebra as the group grows does justify this order for invariant tests alone. The full theory has sectors added by the extension. Their lowest energies need not preserve that order.
+!LEDGER|R118|For two copies the proposed order of full information reverses near zero cross ratio. Section 43.2 proves the reversal from the lowest energies in @gaps43.
+## 43.2 | Which energy controls the information far from the tie?
+The detector of Section 43.1 does not tell us how large the full information is. Does inclusion of the invariant algebras predict an order for the full theories? To test this idea move the detectors far apart compared with their own lengths. Then one energy determines the power of the small cross ratio.
+For now fix one nontrivial theory with the single-interval hypotheses of A4301, a unique vacuum, discrete spectrum and heat trace finite at some positive inverse temperature $\beta_0$. Use the lowest positive eigenvalue $\Delta_*$ of $L$. A replica calculation also identifies the role of the lowest scaling dimension.[^2] We will obtain two bounds with the same power directly on the interval algebras.
+### A fixed pair of tests
+Use $K=(-1,1)$ and its complementary arc $C$. Shrink $K$ to $J=(-r,r)$ with $r=e^{-s}$. The separated pair is now $J,C$. In the following estimate $s$ is large enough that $2s\ge\beta_0$.
+=cold43 x=4r/(1+r)^2,\qquad r\le x\le4r :: Apply @frame35 and $0<r<1$.
+> I(x)\le\log Z^{\rm un}(2s)\le Z^{\rm un}(2s)-1 :: Use Section 41.3 and the tangent to the logarithm at one.
+> =\sum_{\Delta>0} e^{-2s\Delta} :: Subtract the unique vacuum and count eigenvalues with multiplicity.
+> \le e^{-(2s-\beta_0)\Delta_*}[Z^{\rm un}(\beta_0)-1] :: Retain the summable part and use the gap in the remaining factor.
+> =O(r^{2\Delta_*}) :: The temperature $\beta_0$ is fixed.
+To obtain the other direction we have to find a signal of the scale left by this bound. A test that moves with the new interval should keep its operator norm. Let $D_s$ be the unitary dilation carrying $K$ onto $J$ on both rays. It fixes the vacuum. Write $j_H(a)=\Delta_H^{1/4}a\Omega$ for the interval vector of Section 11.2. In the centered chart the unitary on the right of the heat operator in @nestedheat is the inverse displacement.[^1]
+=transport43 [DEFINED] a_s=D_saD_s^*,\qquad \|a_s\|=\|a\| :: Move $a\in M(K)$ to $M(J)$.
+> j_J(a_s)=D_sj_K(a) :: Conjugate the modular operator along with the interval by vacuum covariance.
+> \overline{\Delta_K^{1/4}\Delta_J^{-1/4}}D_s=e^{-sL} :: Cancel the inverse displacement in @nestedheat.
+> \omega(a_sb)=\langle j_C(b^*),e^{-sL}j_K(a)\rangle :: Use @nestedpair with $b\in M(C)$.
+Let $P_*$ be the projection onto the first positive energy space. By @quarterboth and the interval identification in Chapter 11, each of the two families of interval vectors is dense. Choose both within distance $1/4$ of the same unit vector $u$ at energy $\Delta_*$. Subtract the vacuum means of $a,b$. The corresponding orthogonal projection away from $\Omega$ keeps $u$ and cannot increase the errors. Denote the resulting vectors by $v=j_C(b^*)$ and $w=j_K(a)$.
+=overlap43 [DEFINED] d_*=\langle v,P_*w\rangle,\qquad d_*-1=\langle v-u,P_*w\rangle+\langle u,P_*(w-u)\rangle :: Insert $u$ in both slots.
+> |d_*-1|\le\tfrac14(1+\tfrac14)+\tfrac14<1 :: Use the errors and contractivity.
+> e^{s\Delta_*}e^{-sL}w\longrightarrow P_*w :: On the positive spectrum the multipliers have modulus at most one and converge pointwise to the indicator.
+> e^{s\Delta_*}\omega(a_s b)\longrightarrow d_*\ne0 :: Pair against the fixed vector $v$ in @transport43.
+### Converting the signal to nats
+For two different normal states take the support of the positive part of their difference, as in Section 39.4. Write $p,q$ for its probabilities. This support collects the positive mass. The negative mass has the same size because the states have equal total mass. For faithful states both numbers are strictly inside the unit interval.
+=pinsker43 [DEFINED] f(p)=p\log(p/q)+(1-p)\log((1-p)/(1-q)) :: The binary relative entropy at fixed $q$.
+> f'(p)=\log(p/q)-\log((1-p)/(1-q)),\qquad f'(q)=f(q)=0 :: The two constant derivative terms cancel.
+> f''(p)=1/[p(1-p)]\ge4 :: The product is at most one quarter.
+> f(p)\ge2(p-q)^2 :: Integrate the derivative bound twice starting at $q$, where $p\ge q$ by the choice of support.
+Apply the comparison to the joint vacuum and its product $P$. The latter gives zero mean for the chosen product test by centering.
+=firstenergy I(x)\ge 2(p-q)^2=\tfrac12\|\omega-P\|^2 :: Use @restrictrel and @pinsker43. Both masses contribute to the functional norm.
+> \ge\frac{|\omega(a_sb)|^2}{2\|a\|^2\|b\|^2} :: Apply the norm to the product test of @transport43.
+> \ge\frac{|d_*|^2r^{2\Delta_*}}{8\|a\|^2\|b\|^2} :: Eventually the modulus in @overlap43 is at least half its limiting value after rescaling.
+> I(x)=\Theta(x^{2\Delta_*})\quad(x\downarrow0) :: Combine with @cold43 and $x/4\le r\le x$.
+!LEDGER|R158|The implicit positive constants can depend on the theory. The argument determines a power and supplies no exact coefficient.
+### A counterexample with two copies
+Making the group larger removes separately invariant tests. Transferring this order to the full extensions fails because their lowest positive energies can be different. Compare the diagonal Ising tensor square with the full extension for the exchange of its two copies.
+=gaps43 \Delta_{*,{\rm tensor}}=1/8 :: In @sevenising the first excitation on one copy is the diagonal spin of @lightweights35.
+> \Delta_{*,S_2}=1/16 :: The spin-matched transposition vacuum of @lightweights35 survives rotation averaging, and all excitations above it cost nonnegative energy.
+> I_{M_{S_2}}(x)/I_{\rm tensor}(x)=\Theta(x^{1/8-1/4}) :: Apply @firstenergy in both theories.
+> \longrightarrow\infty :: The exponent is negative.
+The transposition vacuum with all other copies empty also survives for every larger symmetric group. Indeed the remaining identical vacuum factors are already symmetric. The same low energy is absent in the full wreath theory of Section 40.3 when the inner block length is at least three. Here keep both block length $m$ and count $b$ fixed. The two stages act first by rotations and then by block permutations.
+=wreathgap43 [DEFINED] e(d)=(d-1/d)/24 :: The unshifted vacuum cost on a length-$d$ inner cycle by @shift35.
+> e(d)\ge e(3)=1/9\quad(d\ge3) :: Both contributions to the difference increase with $d$.
+> 2e(2)=1/8 :: A nonidentity rotation of $m\ge3$ positions with cycle length two has at least two such cycles.
+> m e(2)=m/16 :: Least outer nontrivial cycle cost, since the inner seed has $m$ times the charge.
+> \Delta_{*,G}\ge\min(1/8,1/9,m/16)>1/16 :: Include untwisted excitations of @gaps43. The two-stage projection of Section 40.3 can only remove states.
+The full symmetric information therefore exceeds this full wreath information at sufficiently small cross ratio for each such fixed group. Nor could a vacuum-preserving covariant inclusion of the symmetric net into the wreath net realize a comparison. It would give an isometry on vacuum vectors by sending a local operation on the vacuum to its image on the vacuum. Preservation of all inner products extends this map from the dense orbit. Covariance would carry the missing eigenspace into an eigenspace of the same energy.
+The reverse inclusion would have a similar problem at chiral weights $(4,0)$ for $b\ge2$. By the right-vacuum argument of Section 40.3 the left space here consists of invariants in the chiral tensor vacuum. For distinct positions take one level-two vacuum descendant on each.
+=orbits43 [DEFINED] v_{ij}=L_{-2}^{(i)}L_{-2}^{(j)}\Omega,\qquad i<j :: These states have left weight four.
+> \|v_{ij}\|^2=(1/4)^2>0 :: Use @vacmode with charge one half on both independent copies.
+> \langle v_{ij},v_{kl}\rangle=0\quad(\{i,j\}\ne\{k,l\}) :: At least one copy has different energies in the two vectors.
+> [DEFINED] v_{\rm in}=\sum_{i<j\ {\rm in\ one\ block}}v_{ij} :: This sum is invariant under $G$.
+A permutation moving just one member of a pair into the next block changes this sum by orthogonality. All symmetric invariants are wreath invariants, and the finite-dimensional space of the latter is strictly larger at this weight. Thus the reverse covariant inclusion also fails.
+These comparisons keep the rank fixed. They give no conclusion about a sublinear comparison error at the tie.
+## 43.3 | Three detectors and the order of the readings
+A two-detector signal leaves open how a third record could help. Consider one row of three readouts. We may compare the first with the other two taken together, or compare just the last two. The same physical record can enter both comparisons. We need to know when we can treat the resulting numbers as samples of a common random vector.
+### Four settings on three photons
+In a polarization experiment let each of three stations have two settings, each producing a sign. A local deterministic description would assign signs $(a,d),(b,e),(c',f)$ before the setting choices. Test the following four settings, reversing the signs of three products.
+=bell43 [DEFINED] (t_1,t_2,t_3,t_4)=(abc',-aef,-dbf,-dec') :: One setting at each station per product.
+> t_1t_2t_3t_4=-a^2 b^2(c')^2 d^2e^2 f^2=-1 :: Each assigned outcome occurs twice.
+> |t_1+t_2+t_3+t_4|=2 :: Either one or three signs are negative.
+> \left|\sum_{j=1}^4\mathbb E t_j\right|\le2 :: Average over assignments with a law independent of the settings.
+Erven and colleagues used fourfold coincidences, with one photon heralding the other three. In the selected set of 1,232 out of 2,472 coincidences they reported the following correlations before the sign changes. The quoted uncertainties are one standard deviation from Poisson counting.[^10]
+=experiment43 [CITED] (E_1,E_2,E_3,E_4)=(0.689,-0.710,-0.718,-0.655) :: Use the four measured setting averages.[^10]
+> [CITED] (\sigma_1,\sigma_2,\sigma_3,\sigma_4)=(0.040,0.042,0.038,0.044) :: Errors in the same order.[^10]
+> |E_1-E_2-E_3-E_4|=2.772 :: The three negative correlations add after sign reversal.
+> \sqrt{\sigma_1^2+\sigma_2^2+\sigma_3^2+\sigma_4^2}\simeq0.082 :: Propagate the independent counting errors.
+The reported parameter was $2.77\pm0.08$.[^10] Comparing with @bell43 requires fair sampling of the detected events. The four averages were measured in separate settings. Treating all six signs as already recorded in each run would impose an extra constraint. We face a related question about simultaneous readings in the interval problem, where the observables will be logarithms of relative operators. The optical data supply no interval entropies.
+### A common vacuum vector
+!INPUT|A4302|
+Begin with one copy of the Ising seed. Use the intervals $A,C,E$ and let $\rho$ denote the joint vacuum state. Each nonempty subcollection and its commutant have cyclic vacuum, since each contains an interval algebra. Thus all the comparisons can be made on the same vacuum vector $\Omega$. Each comparison uses its own algebra and its own relative modular operator. Use the negative log convention of @araki.
+=cuts43 [DEFINED] P_{U:V}=\rho_U\otimes\rho_V,\qquad J_{U:V}=-\log\Delta_{P_{U:V},\rho_{UV}} :: The groups $U,V$ are disjoint and nonempty. Retain correlations within each group.
+> [DEFINED] P_*=\rho_A\otimes\rho_C\otimes\rho_E,\qquad J_*=-\log\Delta_{P_*,\rho} :: Here all three groups are separate.
+> [DEFINED] i_j=\langle J_j\rangle\quad(j=A:C,A:E,C:E),\qquad I_*=\langle J_*\rangle :: Denote the three pair informations and the total correlation. Brackets mean vacuum spectral average.
+For example $P_{A:CE}$ retains the correlations between $C$ and $E$. Enclose those two arcs in a single larger arc $H$ still positively separated from $A$. The comparison for $A,H$ restricts to exactly this product. Section 43.1 therefore gives the moments we need. Here the charge is fixed.
+=hull43 \mathbb E e^{-J_{A:CE}}=1,\qquad \mathbb E e^{J_{A:CE}/2}\le[Z_1^{\rm un}(\beta_{A:H})]^{1/2} :: Apply @halfkernel43 by restriction from the hull.
+> \|J_{A:CE}\Omega\|^2<\infty :: Use @tails43 with a fixed exponential bound and the domain test @funcdom.
+For the cut with $C$ alone, enclose $E,A$ in a single arc separated from $C$. For the cut with $E$ alone, enclose $A,C$ away from $E$. Each choice is possible because all three gaps have positive length, so @hull43 bounds both cuts. For a pair alone apply @halfkernel43 on its own two arcs. All six bounds continue to hold on finite restrictions because the product references restrict to the required products.
+For a comparison $j$ write $B_j(t)$ for the cocycle of @chainunit evaluated at negative time with the actual state as second index. Use the appropriate vacuum restriction $\rho_j$ on that algebra. The sign of time makes its action on the vacuum agree with the information variable.[^3]
+=cocycle43 [DEFINED] B_j(t)=u_{P_j,\rho_j}(-t)=\Delta_{P_j,\rho_j}^{-it}\Delta_{\rho_j,\rho_j}^{it} :: Choose the actual state as common denominator.
+> B_j(t)\Omega=e^{itJ_j}\Omega :: The right factor fixes the vacuum.[^3]
+> B_*(t)=u_{P_*,P_{A:CE}}(-t) B_{A:CE}(t) :: Take $\rho$ as denominator in both cocycles so that the adjacent opposite powers cancel.
+> =(1_A\otimes B_{C:E}(t))B_{A:CE}(t) :: Apply @twelveproductunit. Both products use the same first marginal.
+Write $B=B_{A:CE}$ and $V=1_A\otimes B_{C:E}$. In the common representation the embedded $V$ acts on $\Omega$ just as in the pair comparison. The derivative of the product on this vector exists without forming a product of generators. Each modular power in $V(t)$ tends strongly to the identity by dominated convergence of its spectral phases. Since each factor has norm one, their product does too.
+=vector43 \frac{(B_*(t)-1)\Omega}{it}=V(t)\frac{(B(t)-1)\Omega}{it}+\frac{(V(t)-1)\Omega}{it} :: Insert $V(t)\Omega$.
+> \longrightarrow J_{A:CE}\Omega+J_{C:E}\Omega :: Use @hull43 for the cut and the pair bound just after it for $C:E$. These second moments give both norm derivatives. The norm of $V(t)$ is one, so the error from replacing the first quotient by its limit tends to zero.
+> \mathbb E J_*^2\le\liminf_{t\to0}\mathbb E\left|\frac{e^{itJ_*}-1}{t}\right|^2<\infty :: Apply Fatou's lemma to the squared spectral quotients. The expectations are the squared norms in the first line by @cocycle43.
+> J_*\Omega=J_{A:CE}\Omega+J_{C:E}\Omega :: The domain test @funcdom now holds. Since $|(e^{itx}-1)/t|\le|x|$, dominated convergence in squared norm identifies the derivative.
+> =J_{C:AE}\Omega+J_{A:E}\Omega=J_{E:AC}\Omega+J_{A:C}\Omega :: The cocycle cancellation in @cocycle43 only requires the isolated marginal to be identical in both products. Isolate $C$ and then $E$, using the two further hull bounds.
+> [DEFINED] d_j=I_*-i_j=\langle J_{k:j}\rangle :: For pair $j$ and remaining interval $k$, take the inner product with $\Omega$. Here $k:j$ keeps the pair intact.
+In particular the total reading also has finite second moment. The vector equality tells us exactly what centering the sums will do. It gives no rule for multiplying two of the operators on that vector.
+### What was tried and failed
+For any chosen list of the readings, independent copies give an ordered correlation by taking the power of a single expectation. With $m$ copies and a real argument $t_j$ at each position, it is
+=ordered43 \left\langle\prod_j\exp\left(it_j\sum_{\ell=1}^m J_{j,\ell}\right)\right\rangle=\left\langle\prod_j e^{it_jJ_j}\right\rangle^m :: Regroup the tensor factors. Keep the same order inside each one.
+Each individual coordinate has its specified spectral law. Common copy labels alone cannot justify treating the product as a classical characteristic function. Even two spin observables can leave an ordering phase. Take $X_s,Y_s$ in the positive $Z_s$ eigenstate. Both have mean zero, and their product is $i Z_s$.
+=phase43 \langle e^{iuX_s}e^{ivY_s}\rangle=\cos u\cos v-i\sin u\sin v :: Expand each exponential into its even and odd parts using the unit square.
+> [DEFINED] u=t/\sqrt m,\qquad v=s/\sqrt m :: Fluctuation arguments for real $t,s$.
+> \cos u\cos v-i\sin u\sin v=1-\frac{t^2+s^2}{2m}-\frac{its}m+O(m^{-2}) :: Taylor expansion at fixed arguments.
+> \langle e^{iuX_s}e^{ivY_s}\rangle^m\longrightarrow e^{-(t^2+s^2)/2-its} :: Apply the exponential limit.
+This limit is unchanged on reversing both arguments. For an ordinary real random vector reversing all arguments conjugates the characteristic function. At $t=s=1$ the two operations differ.
+!LEDGER|R163|A common tensor label cannot supply a joint spectral law. The spin example demonstrates the logical obstruction. It makes no claim about a particular imaginary covariance in the seed.
+### Canceling the phase
+We can obtain an ordinary Gaussian law at the fluctuation scale by using each variable twice. Write $H_j=J_j-\langle J_j\rangle$ and use the real inner product of the vectors $H_j\Omega$. For $n$ entries take the list $j_1,\ldots,j_{2n}=1,\ldots,n,n,\ldots,1$. Both passes have the same sign.
+=passes43 [DEFINED] \Gamma_{jk}=\Re\langle H_j\Omega,H_k\Omega\rangle,\qquad A_a=t_{j_a}H_{j_a}/2 :: Split each argument equally.
+> [DEFINED] W_a=e^{iA_a/\sqrt m}-1,\qquad U_m=\prod_{a=1}^{2n}(1+W_a) :: Take factors in the order of the list.
+> \sqrt m\,W_a\Omega\longrightarrow iA_a\Omega,\qquad \sqrt m\,W_a^*\Omega\longrightarrow-iA_a\Omega :: Use the vector domains proved above.
+> m\langle W_a\rangle\longrightarrow-\tfrac12\|A_a\Omega\|^2 :: The linear term has mean zero. The second-order remainder after removing the constant and linear terms is bounded by the squared spectral argument divided by two, by integrating the phase twice.
+For two increments the first moves to the first slot of the inner product. For three or more, all intervening increments act on a convergent vector sequence after the last increment has been rescaled.
+=orderedpairs43 m\langle W_a W_b\rangle=\langle\sqrt m\,W_a^*\Omega,\sqrt m\,W_b\Omega\rangle\quad(a<b) :: Adjoint in the first slot.
+> \longrightarrow-\langle A_a\Omega,A_b\Omega\rangle :: Use @passes43 with conjugate linearity in the first slot.
+> \|W_a\|\le2,\qquad W_a v\longrightarrow0 :: Each unitary group is strongly continuous.
+> m\langle W_a W_{a_2}\cdots W_{a_{p-1}} W_b\rangle\longrightarrow0\quad(p\ge3) :: The innermost remaining increment sends the convergent last vector to zero. The other finitely many factors are bounded.
+Reversing the list pairs each limiting inner product in @orderedpairs43 with its complex conjugate. A term paired with itself has the same entry at each end and is real. Thus the sum of pair terms uses only the real inner products.
+=orderedgaussian m(\langle U_m\rangle-1)\longrightarrow-\tfrac12\sum_a\|A_a\Omega\|^2-\sum_{a<b}\Re\langle A_a\Omega,A_b\Omega\rangle :: Expand the finite product and use @orderedpairs43.
+> =-\tfrac12\left\|\sum_a A_a\Omega\right\|^2 :: Expand the squared norm.
+> =-\tfrac12\left\|\sum_j t_jH_j\Omega\right\|^2=-\tfrac12 t^\top\Gamma t :: Each entry occurs twice with half weight.
+> \langle U_m\rangle^m\longrightarrow\exp(-t^\top\Gamma t/2) :: Take the independent-copy power.
+The real Gram matrix is positive semidefinite by the squared norm in @orderedgaussian. Applying its positive square root to a standard normal vector therefore gives the stated law, allowing zero variances. In particular the centered version of each difference in @vector43 has squared norm zero. All three ways of adding one pair score to the remaining score agree almost surely in this Gaussian model.
+For a choice among $b$ possible columns, the threshold in nats is $\log b$. With two columns there are $b^2$ choices. The resulting shifts must be tracked separately from the random fluctuations.
+=offset43 [DEFINED] s_j=(mi_j-\log b)/\sqrt m,\qquad s_{k:j}=(md_j-\log b)/\sqrt m :: Subtract one log count from each block mean.
+> s_j+s_{k:j}=(mI_*-2\log b)/\sqrt m :: Use @vector43 for the means.
+!LEDGER|R162|The ordered double passage gives a centered Gaussian limit with compatible sums. A finite translated limit requires convergence of the deterministic shifts. The arithmetic does not locate a simultaneous tie.
+## 43.4 | Finding two partners for a row
+The Gaussian limit says which sums of scores must agree. It does not count how many alternative assignments remain plausible after the data arrive. For three columns a mistake can leave any one pair of observations correctly linked. Each kind of mistake has a different probability. This section counts them and finds the leading total correlation in the additive invariant algebra.
+Start with $b$ rows of $m$ identical independent triples each. As in Section 40.3 each entry of the array is now a block of $m$ systems. Initially let all three banks forget only the labels of the whole blocks. Treat the extra rotations inside each block last.
+### How much a wiring can hide
+Take the first bank in row order. Let $\pi,\tau$ map a row to its destinations in the second and third banks. Independent uniform permutations on all three banks reduce to two independent uniform relative permutations. Indeed, conditional on the first permutation, composing either remaining uniform permutation on the right with the inverse of the first permutation still gives a uniform permutation. The simultaneous relabeling leaves the independent triples invariant.
+Write $X=(\pi,\tau)$ for the wiring, $X_i=(\pi(i),\tau(i))$ for the two positions assigned to row $i$ and $Y$ for the entire output. Let $L_b$ be the Holevo information of $X$ in $Y$ as in Section 40.1. Denote total correlation by $\mathcal I$, with subscript $H$ for the whole-block invariants and $O$ for the final separately invariant algebras. On a triple the reference is the product of all three single-bank marginals.
+The mixture comparison of Section 40.1 applies with the three-bank reference. Each conditional state has the same total correlation since rearranging either bank preserves the product reference. Independent averages also preserve the product reference. Restricting the averaged state and the reference to the invariant algebras preserves the relative entropy by the common expectation of Section 10.4.
+=loss43 \mathcal I_H=bm I_*-L_b :: Use additivity on copies, then subtract the information of the mixture label.
+> \#(C_m^b)^2=m^{2b} :: Two extra sets of internal shifts suffice after fixing the first bank.
+> 0\le\mathcal I_H-\mathcal I_O\le 2b\log m :: Condition on the shifts applied to the two permuted banks. Each conditional ensemble is a relabeling and the shift label entropy bounds the additional Holevo information.
+These identities can first be used on identical finite tests in each copy. The finite entropy identity for a label in Section 40.3 gives the chain rule even for the two successive labels. Averaging over their independent actions is the product expectation onto the three fixed algebras. Use the factors in @exhaust35 and the finite algebras just after it. At both stages the relative entropies converge by @twelveresolvetrial and the argument preceding it. This argument applies to each normal conditional state and its mixture. There are only finitely many labels at a fixed rank, so we can take these limits term by term.
+Reveal the two positions one row at a time. Given all previously revealed positions the corresponding triples factor off on known systems. The remaining assignment law is uniform among bijections onto the remaining columns. Let $\chi_n$ be the Holevo information of just the next pair of positions in the whole remaining output with $n$ rows.
+=reveal43 L_b=\sum_{i=1}^b I(X_i:Y\mid X_1,\ldots,X_{i-1}) :: Apply the label chain rule on finite tests before taking limits.
+> =\sum_{n=1}^b\chi_n :: Relabel the unassigned columns and omit the common independent output of the known triples.
+> \mathcal I_O=bmI_*-\sum_{n=1}^b\chi_n+O(b\log m) :: Insert @loss43.
+The conditional information in @reveal43 is the average over earlier labels. It can depend on details of the output that a scalar score misses.
+### Two assignments with identical scores
+Take a classical pair uniform on the eight edges of a bipartite graph with four vertices on each side, all of degree two. Add an independent third observation. Each marginal of the pair is uniform on four letters. On each edge the ratio of joint probability to the product is two. Compare one eight-cycle with two disjoint complete two-by-two components. In either graph the pair score is always $\log2$ and the other two pair scores are zero. The total score is $\log2$. At each supported triple, dividing the total probability ratio by a pair ratio gives the remaining cut ratio because the pair probability cancels. Thus the remaining cut scores agree in both examples. Off-edge triples have probability zero and require no logarithm.
+Use two rows of one triple each. The assignment in the third bank has no effect. Given both first-bank letters, the second-bank wiring is ambiguous exactly when swapping the two second-bank letters still gives two edges. In that case both wirings have equal likelihood, even if the two letters happen to coincide. Write $B$ for the zero-one incidence matrix from the first side to the second and $n_{ij}$ for the number of common neighbors of first-side letters $i,j$.
+=graphs43 n_{ij}=(BB^\top)_{ij},\qquad P_{\rm amb}=8^{-2}\sum_{ij}n_{ij}^2 :: Each of the two second letters must be a common neighbor, with repetitions allowed.
+> P_{\rm cycle}=(4\cdot 2^2+8\cdot1^2)/64=3/8 :: Four equal first-letter pairs have two choices. Each first vertex shares one neighbor with two others.
+> P_{\rm components}=8\cdot 2^2/64=1/2 :: There are eight ordered pairs in a common component.
+> L_2=(1-P_{\rm amb})\log2 :: Subtract the mean posterior entropy from the entropy of the first relative permutation.
+> \mathcal I_{H,{\rm components}}-\mathcal I_{H,{\rm cycle}}=(1/2-3/8)\log2 :: Use @loss43 with identical original total correlation.
+This difference rules out exact determination by the row scores in general. The asymptotic calculation for the Ising seed will use tests of the actual triples.
+### The upper bound on lost information
+The wiring has at most its own classical entropy available. Also some of the initial correlation must survive if even one pair is informative enough. For each pair $j$ its relative permutation is uniform, including the pair formed by banks two and three. At most the entropy of that one permutation can be lost from the pair.
+=budget43 L_b\le 2\log(b!)\le2b\log b :: Two uniform permutations and the bound $b!\le b^b$.
+> L_b\le bmI_* :: Relative entropy left after averaging is nonnegative.
+> bmI_*-L_b=\mathcal I_H\ge bm i_j-\log(b!) :: Restrict the three-bank comparison to pair $j$, then use the one-permutation bound.
+> L_b\le bm d_j+b\log b :: Rearrange using @vector43.
+> [DEFINED] R_b=\min\{2\log b,mI_*,\min_j(\log b+md_j)\},\qquad L_b\le bR_b :: Take the smallest of the bounds.
+We will approach this loss up to an error small compared with $bm$. Near a tie the error will be larger than the scale of the Gaussian fluctuations.
+### Four separate binary tests
+At each fixed $m$ choose common finite restrictions of the three single-interval algebras as in the construction following @exhaust35. Use the same restrictions in every copy. There are four partitions $P$ of the triple with at least two cells, namely the three choices of a pair and a singleton, and the partition into three singletons. Denote the four continuum divergences by $D_P^\infty$, respectively $d_j$ and $I_*$. Take the restricted state $r$ and the product $s_P$ of its marginals over the cells. By the increasing test argument leading to @twelveresolvetrial we can choose both stages of approximation to make all four discrepancies at most $1/m$. Direct sums are represented by block diagonal matrices. Both logarithms act block by block. Taking the full matrix trace therefore gives the same divergence as summing the traces on the blocks.
+=finite43 [DEFINED] D_P=D_{\rm rel}(r\Vert s_P),\qquad 0\le D_P^\infty-D_P\le1/m :: Choose a common accuracy for this finite list.
+> [DEFINED] J_P=-\log\Delta_{s_P,r},\qquad \mathbb E J_P=D_P,\qquad \mathbb E e^{-J_P}=1 :: Use @araki and @relmoment on the faithful restrictions.
+For each cut with two cells, @hull43 and the next paragraph give a uniform second moment bound on the finite restrictions. To control the cut into three singletons we work directly on the matrix vector. Let $r_W$ denote the marginal of $r$ on $W$ and embed all differences on the joint space.
+=finitevector43 [DEFINED] H=\log r-\log(r_A\otimes r_{CE}),\qquad K=\log r_{CE}-\log(r_C\otimes r_E) :: Take the two separate log ratios.
+> \log r-\log(r_A\otimes r_C\otimes r_E)=H+1_A\otimes K :: Expand the two product logarithms and cancel the terms in $\log r_{CE}$.
+> \|(1_A\otimes K)r^{1/2}\|_2^2=\operatorname{Tr}r_{CE}K^2 :: Trace over $A$.
+> \|Hr^{1/2}\|_2+\|(1_A\otimes K)r^{1/2}\|_2=O(1) :: Use @matrixlog43 and the bounds following @hull43 for the joint cut and the pair.
+> \sup_{m,P}\mathbb E J_P^2<\infty :: Apply @matrixlog43 to the three-cell cut and use the triangle inequality.
+For a tilt $0\le v\le1/2$, the negative readings are the ones amplified by the exponential. The unit exponential moment at exponent minus one controls their entire contribution to the second derivative.
+=tilt43 [DEFINED] f(v)=\operatorname{Tr}r^{1-v}s_P^v=\mathbb E e^{-vJ_P} :: Use left and right powers in the matrix vector $r^{1/2}$.
+> f(0)=1,\qquad f'(0)=-D_P,\qquad f''(v)=\mathbb E[J_P^2 e^{-vJ_P}] :: Differentiate the finite sum.
+> u^2 e^{vu}\le 8e^u\quad(u\ge0) :: The quadratic term of $e^{u/2}$ is $u^2/8$.
+> f''(v)\le\mathbb E J_P^2+8\mathbb E e^{-J_P}\le2C :: Separate the signs, putting $u=-J_P$ on negative readings. Choose a fixed $C>0$ by @finite43 and @finitevector43.
+> f(v)\le1-vD_P+Cv^2\le\exp(-vD_P+Cv^2) :: Integrate twice and use the exponential tangent.
+Choose a threshold a little below $mD_P$. Denote by $T_P$ the strictly positive support of the difference of the two matrices below. The trace inequality of Audenaert and colleagues bounds the sum of the two weighted errors.[^4]
+=partition43 [DEFINED] w=A_0\sqrt{m\log m},\qquad v=w/(2Cm),\qquad A_0^2\ge48C :: Take $A_0>0$ fixed. Eventually $0<v\le1/2$.
+> [DEFINED] A_1=r^{\otimes m},\qquad B_1=e^{mD_P-w}s_P^{\otimes m},\qquad T_P=\mathbf1_{(0,\infty)}(A_1-B_1) :: Use the actual and scaled comparison matrices.
+> \operatorname{Tr}[A_1(1-T_P)+B_1T_P]=\tfrac12\operatorname{Tr}(A_1+B_1-|A_1-B_1|) :: Subtract the positive-part trace from the trace of $A_1$.
+> [CITED] \le\operatorname{Tr} A_1^{1-v}B_1^v :: Both matrices are positive. The exponent $1-v$ is between zero and one.[^4]
+> =e^{v(mD_P-w)}f(v)^m :: Take tensor powers before the trace.
+> \le e^{-vw+Cm v^2}=e^{-w^2/(4Cm)}\le m^{-12} :: Use @tilt43 and the choice of $A_0$.
+Thus each unscaled false acceptance can be made at most $e^{-mD_P+w}$ while rejection is at most $\epsilon=m^{-12}$. The four projections may fail to commute. We cannot intersect them by multiplying their success probabilities.
+### One effect for all partitions
+Sen's simultaneous test uses an enlarged system and changes the state slightly.[^5] Start with the actual state $r^{\otimes m}$ of the three blocks in @partition43. Pad each local block by an isometry into one common space of dimension $d$. This preserves all test probabilities in either direction by embedding or compressing the effects. Append a local pure flag and an independent uniformly mixed label of dimension $l$ at each site. In the larger spaces of the theorem use its first summand for this embedded state $r_0$. Receiving $r_0$ in every row is equivalent for the Holevo information to receiving the unaugmented blocks. The receiver can add the same independent factors or discard them, and the isometries are identical in each row of a bank.
+The theorem for three parties gives a state $\widehat r$ and an effect $Q$ on the enlarged triple. Write $\beta_P^\epsilon$ for the minimum false acceptance in the original block test at rejection at most $\epsilon$. With $\delta=1/m$ the first estimates in the theorem read
+=jointtest43 [CITED] \|\widehat r-r_0\|_1\le C_1\delta=O(m^{-1}) :: The constant depends only on the fixed number of parties.[^5]
+> [CITED] 1-\operatorname{Tr}\widehat r Q\le C_2\delta^{-6}\epsilon+C_1\delta :: Apply the rejection estimate with three parties.[^5]
+> =C_2m^{-6}+C_1/m=O(m^{-1}) :: Use the same $\epsilon$ for all alternatives.
+The alternative seen by this one effect must be exactly the product of the perturbed marginals, including their auxiliary labels. To check that point, write $z$ for a triple of labels, $R_z$ for the quantum density conditional on them, and $S$ for one cell of a partition. Its remaining labels are denoted by $z_{\bar S}$.
+=labels43 [CITED] \widehat r=l^{-3}\sum_z|z\rangle\langle z|\otimes R_z :: Use the classical label form of the enlarged state.[^5]
+> [DEFINED] R_{z_S}=l^{-|\bar S|}\sum_{z_{\bar S}}\operatorname{Tr}_{\bar S}R_z :: Average the missing labels and discard their quantum systems.
+> \widehat r_S=l^{-|S|}\sum_{z_S}|z_S\rangle\langle z_S|\otimes R_{z_S} :: Take the actual marginal in the first line.
+> \bigotimes_{S\in P}\widehat r_S=l^{-3}\sum_z |z\rangle\langle z|\otimes\bigotimes_{S\in P}R_{z_S} :: The disjoint cells exhaust all three parties, leaving no unused system.
+This is precisely the comparison of assertion 4 in Sen's corollary.[^5] The test divergence there is $-\log_2\beta_P^\epsilon$. Raising two to the negative of that divergence gives exactly the optimal false probability.
+=simultaneous43 [CITED] \operatorname{Tr}Q\bigotimes_{S\in P}\widehat r_S\le\max\{\beta_P^\epsilon,3(2d)^3/\sqrt l\} :: Use @labels43 for the complete partition.[^5]
+> \beta_P^\epsilon\le e^{-mD_P+w} :: Each separate test in @partition43 is feasible.
+> [DEFINED] l\ge\max_P[3(2d)^3 e^{mD_P-w}]^2 :: Choose one integer after the four accuracies are fixed.
+> \operatorname{Tr}Q\bigotimes_{S\in P}\widehat r_S\le e^{-mD_P+w}\le e^{-mD_P^\infty+1+w} :: Apply @finite43 to the exponent.
+No estimate of the total dimension of $Y$ would be useful at this point. The next step avoids it.
+### Changing the state one row at a time
+Replace the input blocks $r_0$ by $\widehat r$ in successive rows before applying the two permutations. For one replacement compare the two information values $I(X:Y)$, using the classical label rule of Section 40.3. Denote the change by $\Delta_i$. Once $X_i$ is revealed, the changed triple is in three known registers. It is independent of every remaining label and all other triples. It therefore contributes the same entropy to both terms of the conditional Holevo difference and cancels.
+=onerow43 I(X:Y)=I(X_i:Y)+I(X:Y\mid X_i) :: Append the deterministic component $X_i$ and apply the label chain rule.
+> \Delta_i I(X:Y\mid X_i)=0 :: Factor off the independent triple in each conditional ensemble.
+> \Delta_i I(X:Y)=-\Delta_i H(X_i\mid Y) :: The prior of $X_i$ is unchanged.
+For every complete wiring the two outputs differ only by the one replacement, up to a unitary permutation. Tensoring with states of trace one preserves trace norm. Averaging at a fixed $X_i$ cannot increase the uniform bound by convexity. Thus the half trace distance of the two states on $X_iY$ is bounded by $e=\|\widehat r-r_0\|_1/2$. Winter's general conditional entropy estimate uses the dimension of the first register.[^6]
+=continuity43 [CITED] |\Delta_i H(X_i\mid Y)|\le 2e\log(b^2)+(1+e)h_2(e/(1+e)) :: The label has $b^2$ possible values and eventually $e\le1$.[^6]
+> \le4e\log b+2\log2=O(1) :: Apply @jointtest43 with $\log b\le mI_0$.
+> [DEFINED] \widehat L_b=I_{\widehat r}(X:Y),\qquad L_b\ge\widehat L_b-O(b) :: Sum @onerow43 and use restriction from the original continuum ensemble to the finite test ensemble.
+This estimate gives a bounded error per row even when the individual block space is very large.
+### What goes wrong in a false match
+For a fixed row $i$ there are $b^2$ possible pairs of positions. Suppose we are told that the true pair belongs to a list of $K$ of them. Think of a list as a bin into which we put the pairs. If we can decode reliably within each bin on average, we can bound the information in $Y$ without giving the bin to the receiver.
+First keep the true permutations fixed. On the three systems $A_i,C_j,E_k$ place the effect $Q$ of @simultaneous43. Write $Q_{jk}$ for this effect tensored with the identity on all unused systems. Its expectation depends only on the row origins of the three chosen systems. After a relabeling we can count using the true pair $(1,1)$ in the first row and identity permutations.
+%collisions43
+A wrong pair in the first row of the grid keeps the first two systems together. A wrong pair in the first column keeps the first and third together. A wrong pair on the diagonal keeps the last two together, in a row different from the one sought. For each of these three cases the tested state is a product of a two-party marginal and a one-party marginal of $\widehat r$. In the remaining cells all three marginals come from different rows.
+=wrongpairs43 [DEFINED] n_{AC}=n_{AE}=n_{CE}=b-1 :: Choose the other row in each case.
+> n_*=b^2-1-3(b-1)=(b-1)(b-2) :: Remove the true pair and the three types with one correct link.
+> \sum_{\rm wrong}\langle Q_{jk}\rangle\le n_* e^{-mI_*+1+w}+\sum_j n_j e^{-md_j+1+w} :: Apply @simultaneous43. In the sum on the right $j$ runs over the three linked pairs.
+A large part of the right side can come from just one type of wrong match. The budget $R_b$ was chosen to allow for all four possibilities. When $R_b\le4w$, nonnegativity already gives $L_b\ge bR_b-4bw$. In the other case set $K=\lfloor e^{R_b-3w}\rfloor$. It is between one and $b^2$ by @budget43. Put all labels in uniformly random order and take successive bins of size $K$, allowing a shorter last bin.
+=bins43 \Pr(\text{a specified wrong pair shares the true bin})\le\frac{K-1}{b^2-1} :: Given the position of the true pair, at most $K-1$ positions in its bin remain.
+> \frac{K-1}{b^2-1}\le\frac K{b^2} :: Multiply through and use $K\le b^2$.
+> \mathbb E_{\rm bins}\sum_{\rm wrong\ in\ bin}\langle Q_{jk}\rangle\le K e^{-mI_*+1+w}+\sum_j\frac Kb e^{-md_j+1+w} :: Apply @wrongpairs43 by linearity with $n_*\le b^2$ and $n_j\le b$.
+> K e^{-mI_*+1+w}\le e^{1-2w} :: Use $R_b\le m I_*$.
+> (K/b)e^{-md_j+1+w}\le e^{1-2w} :: Use $R_b\le\log b+md_j$ for this pair.
+Take the square-root measurement of Section 40.3 in the true bin. Its sum $S$ now runs over the candidate pairs. The inverse acts on its support with failure on the kernel. Let $Q_0$ be the effect of the true pair and $B$ the sum of the other effects in that bin. For fixed permutations and binning the error probability $p$ satisfies
+=decode43 [CITED] p\le2\langle 1-Q_0\rangle+4\langle B\rangle :: Use the Hayashi–Nagaoka bound with parameter one, $0\le Q_0\le1$, $B\ge0$ and $S=Q_0+B$.[^7]
+> \mathbb E_{\rm bins}p\le O(m^{-1})+16e^{1-2w}=O(m^{-1}) :: The true triple has law $\widehat r$ by construction. Use @jointtest43 and @bins43.
+This bound still holds after averaging over the actual permutations. There must therefore be a fixed binning with average error $p_i=O(m^{-1})$ for the selected row. We can make this choice separately for each $i$.
+### Removing the bin information
+For a given row the bin number $J_i$ is a function of the position pair. Its entropy is bounded by the logarithm of the number of bins. We use the conditional Fano estimate of Section 40.3 on the perturbed output with this label and the measurement described just before @decode43. There are at most $K$ possibilities inside each bin, including the shorter last one.
+=binprice43 H(X_i\mid Y)\le H(J_i)+\log2+p_i\log K :: The conditional estimate counts an error bit and the possible choices on error. Add the cost of the bin.
+> \le\log\lceil b^2/K\rceil+\log2+O(m^{-1}\log b) :: Bound the bin entropy and use $K\le b^2$.
+> \le 2\log b-\log K+O(1) :: Round a number at least one by a factor at most two. Apply $\log b\le m I_0$.
+> \le 2\log b-R_b+3w+O(1) :: The floor defining $K$ retains at least half the unrounded number.
+The left side involves the original quantum output of the perturbed ensemble, before any decoding. We can sum the bounds even though the decoders may be incompatible.
+=lost43 \widehat L_b=2\log(b!)-H(X\mid Y) :: The two permutations are independent and uniform.
+> \ge2b\log b-2b-\sum_{i=1}^b H(X_i\mid Y) :: Use the integral estimate for the factorial and conditional subadditivity from Section 40.3.
+> \ge bR_b-3bw-O(b) :: Insert @binprice43 for every row.
+> bR_b-O(bw)\le L_b\le bR_b :: Use @continuity43, the small-budget case preceding @bins43 and @budget43.
+Subtract this bound from the total correlation before mixing. Each upper bound in the minimum defining $R_b$ gives a lower bound on what survives.
+=threerate \mathcal I_O=b(mI_*-R_b)+O(b\sqrt{m\log m}) :: Substitute @lost43 in @loss43. The extra $b\log m$ is smaller than the displayed error.
+> mI_*-(\log b+md_j)=mi_j-\log b :: Use $d_j=I_*-i_j$.
+> \mathcal I_O=b\max\{0,\max_j(mi_j-\log b),mI_*-2\log b\}+O(b\sqrt{m\log m}) :: Subtract all four partition bounds and the label entropy bound.
+> \lim_{b\to\infty}\frac{\mathcal I_O}{bm}=\max\{0,\max_j i_j-I_0,I_*-2I_0\} :: Divide by $bm$ and use $m-1<(\log b)/I_0\le m$.
+!LEDGER|R121|The leading rate in the separately invariant algebra is the largest surviving excess in @threerate. The estimate gives neither the fluctuation law at a tie nor the information of the full extension.
+To see why a common Gaussian limit cannot be inferred from this rate, suppose the pair and total block scores $Z_q$ have any common law with the correct marginal means and variances. Each score is the sum of $m$ independent readings within that coordinate. Set $a_q=\log b$ for a pair and $a_* =2\log b$ for the total.
+=insensitive43 \mathbb E|Z_q-\mathbb E Z_q|\le\sqrt{m\operatorname{Var}(J_q)} :: Cauchy–Schwarz and independence within this one sum.
+> |\max_q(Z_q-a_q)_+-\max_q(\mathbb EZ_q-a_q)_+|\le\sum_q|Z_q-\mathbb E Z_q| :: The maximum changes by at most the largest change in a component.
+> \mathbb E\max_q(Z_q-a_q)_+=mI_*-R_b+O(\sqrt m) :: Use the pair bounds just after @hull43 and the total second moment in @vector43. Sum the four standard deviations.
+That correction fits inside the error of @threerate for every proposed dependence structure.
+### Bounds that retain the individual fluctuations
+There is a second use of a pair. We can keep its own information and estimate the remaining single-versus-pair information from above by letting the two banks in the pair remember their relation. For each pair $j$ write $k$ for the remaining bank. For a pair cut or a cut $k:j$ set
+=partscore43 [DEFINED] r(q)=\mathbb E\left(\sum_{\ell=1}^m J_{q,\ell}-\log b\right)_+ :: Take independent copies of the single-cut spectral law.
+> I_O(j)=b r(j)+O(b\log(m+1)) :: Use the two-bank row estimate of Section 42.1 for this pair.
+> I_O(k:j)\le b r(k:j)+O(b\log(m+1)) :: Enlarge the pair leg to its simultaneous invariants and apply Section 42.1 for $m\ge2$.
+For the last step every observable fixed independently on each of the two banks is fixed by the common group acting on both. The product reference for the cut restricts to the original one, because each of its two marginals restricts correctly. The common group now permutes $m$-copy blocks of joint systems and rotates the copies simultaneously within each block. This is exactly the two-bank action of the row estimate. The first absolute moments needed there are bounded by the square roots of the second moments from @hull43 and the paragraph that follows.
+=keepcut43 \mathcal I_O=I_O(j)+I_O(k:j) :: Split total correlation by the product identity of Chapter 12, first on finite tests and then by exhaustion.
+> \mathcal I_O/b\le\min_j\{r(j)+r(k:j)\}+O(\log(m+1)) :: Use @partscore43 for each pair.
+> \mathcal I_O/b\ge\max\{0,\max_j r(j),mI_*-2\log b\}-O(\log(m+1)) :: Use nonnegativity, pair restriction and the first bound in @budget43 with @loss43.
+These bounds can be sharper away from a tie. At competing equalities they leave the joint fluctuation question open.
+## 43.5 | Alternating detectors in the full theory
+The row argument used an algebra that forgets the labels separately in each detector. It gives no upper bound on the information in the extra observables of the full theory. To constrain that information we use the three gaps too. Together the six arcs exhaust the circle apart from the endpoints. Moving one endpoint changes just two neighboring arcs.
+### Which chords enter?
+Label the marks in cyclic order with lifted angles $\theta_1<\cdots<\theta_6<\theta_1+2\pi$. Use $\theta_7=\theta_1+2\pi$. On a unit circle write $\ell_{ij}$ for the length of the chord from $i$ to $j$. In a sum of costs write $ij$ for its subtracted logarithm. The six endpoint scales $s_i>0$ must be the same for all pairings.
+=pairings43 [DEFINED] \ell_{ij}=2\sin((\theta_j-\theta_i)/2),\qquad ij=\log\frac{\ell_{ij}}{\sqrt{s_i s_j}}\quad(i<j) :: Use @fivechord with the same subtraction at each appearance of an endpoint.
+> [DEFINED] D=12+34+56,\qquad T=16+23+45 :: Take alternate sides, beginning with the three detectors and then the three gaps.
+> [DEFINED] U_1=14+23+56,\quad U_2=16+25+34,\quad U_3=12+36+45 :: Exchange the partners of two detector chords.
+> [DEFINED] U=\min_j U_j :: Pick the cheapest exchanged pairing.
+These are the five noncrossing pairings. Indeed a chord from 1 must terminate at 2, 4 or 6 to leave even numbers on its two sides. Ending at 2 or 6 leaves a choice of two matchings on four points. Ending at 4 forces both remaining pairs.
+%chords43
+Put $\lambda=c/3$ and $F(v)=I_M(v)/\lambda$, where the argument is now log odds. Denote by $\mathcal I_M$ the total correlation of the three odd arcs, and by $\mathcal I_{\rm gaps}$ that of the even arcs. For the first pair, $12$ and $34$, the smallest closed arc covering them and avoiding the third detector runs from 1 to 4. We use its open interior for the hull algebra. Write $A,C,E$ for the odd arcs in order.
+=chordcuts43 y(A,C)=12+34-14-23=D-U_1 :: Use @oddsfield. All endpoint scales cancel.
+> y(\mathrm{hull}(A,C),E)=14+56-16-45=U_1-T :: Use endpoint order $1,4,5,6$.
+> y((4,5),(6,1))=45+16-14-56=T-U_1 :: Use the two gap chords other than $23$.
+Taking the pairs $56,12$ and $34,56$ in place of $12,34$ gives $U_2$ and $U_3$ respectively. Each pair has a separated hull relative to the remaining detector. All the pair and hull informations are finite by the heat bound of Section 41.3 at fixed rank. Restriction bounds the single-versus-pair information by its hull version. Applying @chainproduct to the joint pair as one leg gives
+=hullcost43 \mathcal I_M=I_M(A:C)+I_M(AC:E) :: Use the actual pair marginal as the product comparison on the first leg before changing it to independent marginals.
+> 0\le I_M(AC:E)\le\lambda F(U_1-T) :: Restrict the hull comparison of @chordcuts43.
+> F(D-U_j)\le\mathcal I_M/\lambda\le F(D-U_j)+F(U_j-T) :: Divide by $\lambda$ and take each pair in turn.
+> F(T-U_j)\le\mathcal I_{\rm gaps}/\lambda :: Repeat the pair restriction on the other color.
+Both total correlations are finite. Their difference will let us combine the lower bounds. We calculate it using a relation between the two triples of algebras.
+### Duality of the alternating triples
+The multi-interval index formula gives one for the vacuum triple when the two-interval index is one.[^8] Here is a direct check from the two-interval duality in A4302. Denote an individual interval algebra by $M_i$. Write $M_{[612]}$ for the algebra of the entire open arc formed by joining arcs 6, 1, 2 through their inner endpoints. Use $\vee$ for the von Neumann algebra generated by separate pieces. We first take the commutant of just the two separated arcs 3 and 5.
+=dualpair43 (M_3\vee M_5)'=M_4\vee M_{[612]} :: The two complementary gaps are arc 4 and the connected arc through 1.
+> M_{[612]}\cap M_1'=M_{[345]}'\cap M_1' :: Single-interval duality.
+> =(M_{[345]}\vee M_1)'=M_2\vee M_6 :: The two gaps of this pair are arcs 2 and 6.
+The first line is a split product since 4 and the arc through 1 have disjoint closures. In this product $M_1$ acts in the second factor alone. To impose commutation with $M_1$ we can work in the product of two vacuum spaces. On either space each algebra used below has a cyclic separating vacuum, by cyclicity in any retained interval and any gap. For these spatial products the commutant is the product of commutants. Indeed the modular conjugation is the product conjugation as proved before @productembed, and each conjugation takes its algebra to its commutant by Section 10.3.
+=tripledual43 [DEFINED] B=M_{[612]},\qquad C_1=B'\vee M_1 :: Use the second vacuum space.
+> C_1'=B\cap M_1'=M_2\vee M_6 :: Take commutants and use @dualpair43.
+> [(M_4\bar\otimes B)\cap(1\otimes M_1)']'=M_4'\bar\otimes C_1 :: The commutant of an intersection is generated by the two commutants. The first supplies $M_4'$ and $B'$, the second supplies $M_1$.
+> (M_4\bar\otimes B)\cap(1\otimes M_1)'=M_4\bar\otimes (M_2\vee M_6) :: Take the commutant back using the product rule.
+> (M_1\vee M_3\vee M_5)'=M_2\vee M_4\vee M_6 :: Undo the split identification in the first line of @dualpair43.
+Thus the positive and negative arcs give a factor and its entire commutant. A larger commutant could have carried extra information invisible to gap measurements.
+### Moving one endpoint
+Let $P,Q$ be the products of the three respective vacuum marginals on the odd and even algebras. They are normal and faithful by split, which can first separate one interval from the hull of the others and then split the remaining pair. Denote the vacuum vector by $\Omega$. We use the signed mean of Section 12.3 with spatial operator $-\log\partial(P\mid Q)$.
+=sixmean43 [DEFINED] m_6=\langle\Omega,-\log\partial(P\mid Q)\Omega\rangle :: The commutant identification is @tripledual43.
+> m_6=\mathcal I_M-\mathcal I_{\rm gaps} :: Use @spatialmean with @hullcost43 on both colors, interchanging detectors and gaps for the second upper bound.
+The proof of the stress formula in Section 12.1 used four intervals. We verify what changes at six. On each interval use the same velocity @altvelocity, positive for an odd interval and negative for an even one. The half-length and midpoint are $h_i,p_i$ and the alternating sign is $\epsilon_i=(-1)^{i+1}$. At a join, both the value and the first derivative match.
+=sixjoins43 f(\theta)=\epsilon_i\frac{\cos(\theta-p_i)-\cos h_i}{\sin h_i}\quad(\theta_i<\theta<\theta_{i+1}) :: Product modular action on each side, with opposite time on the commutant as in Section 12.1.
+> f(\theta_i-)=f(\theta_i+)=0,\qquad f'(\theta_i-)=-\epsilon_{i-1}=\epsilon_i=f'(\theta_i+) :: Use @altends at each interface, including the last.
+> J_i=-\epsilon_i(\cot h_i+\cot h_{i-1}) :: Apply @altjumps to the two incident arcs with indices taken cyclically.
+> (\partial^3+\partial)f=\sum_{i=1}^6J_i\delta_{\theta_i} :: Apply the one-arc integration of @altpiece and @altmodes. The first two orders have no endpoint masses.
+Smooth on six disjoint collars of radius $r$, taking $2r$ smaller than the shortest of all six arcs, including the detector arcs. The estimate in @altvariation now has six contributions of width $2r$ and bound $C'/r$. Their sum of integrals is at most $12C'$ in addition to the regular part. Hence the weighted Fourier convergence of @weightflow and the generator limit @flowlimit still apply on both rays, with the reflected second argument of @tworaygen. On each strictly interior diamond the trajectories stay away from the joins for bounded time. The comparison at @twelveadjlimit thus holds for all six algebras. By @tripledual43 and the factor property the ratio of the two implementations is scalar as in @twelveratio. With the same centered stress $G_f$, @flowconstant gives the spatial logarithm as $G_f+m_6\mathbf1$.
+Now move mark $i$ using a smooth velocity $v$ equal to one near that mark and zero outside a small neighborhood missing every other mark. Put $g_t=\mathrm{id}+tv$ with $|t|\sup|v^\prime|<1$, so the slope is positive. The carried triple products agree with the products of the three carried marginals, by inserting two identity factors $U^*U$ between successive tests as in @twelvecarried. For a moved arc let $d_{g_t I}(g_t)$ be the relative entropy of its actual vacuum against its carried marginal as in Section 12.2. Let $D_{g_t}$ denote the spatial logarithm for the carried products. On each side the product change involves the three marginals, obtained by applying @chainproduct twice as in @hullcost43. All marginals except the two incident ones stay fixed since the motion is trivial on their interiors.
+=sixtransport43 \langle D_{g_t}\rangle=m_6(\boldsymbol\theta+t e_i)+\sum_{j=i-1,i}\epsilon_jd_{g_t I_j}(g_t) :: Apply @spatialmean to the carried references. Here $e_i$ is the coordinate unit vector.
+> \sum_{j=i-1,i}\epsilon_jd_{g_t I_j}(g_t)=O(t^2) :: Apply @quadraticcost in larger proper arcs containing the two moving closures.
+> m_6(\boldsymbol\theta+t e_i)-m_6(\boldsymbol\theta)=-\frac c6\int f S_{\rm circ}(g_t)+O(t^2) :: The core identity @twelveformmove applies to the carried products. Use @transportdata with @transportmean on both rays and subtract the marginal costs.
+> =\frac{ct}6 J_i+O(t^2) :: Apply @firstschwarz and the distributional identity @sixjoins43 with $v(\theta_j)=\delta_{ij}$ as in @firstmean.
+The derivative of the alternating chord cost also sees only the two incident arcs. Compare these derivatives before integrating over the angles.
+=matched43 \partial_{\theta_i}(D-T)=\tfrac12 J_i :: Use @meanpartial. Each endpoint subtraction cancels between the two colors.
+> \partial_{\theta_i}[m_6-\lambda(D-T)]=cJ_i/6-(c/3)J_i/2=0 :: Compare @sixtransport43.
+> m_6=\lambda(D-T) :: Vary one angle at a time in a small box. Each zero derivative implies constancy along that coordinate. Thus the difference is locally constant on the connected convex set of lifts as in @twelvealong. At equal spacing a rotation exchanges the colors and both differences vanish.
+> [DEFINED] S=D-\mathcal I_M/\lambda=T-\mathcal I_{\rm gaps}/\lambda :: Insert @sixmean43.
+We call $S$ the matched entropy in log-chord units. The endpoint convention changes its value by a common additive constant. No individual continuum entropy has been assigned to a detector factor.
+### A region with a determined answer
+The matched identity makes both lower bounds in @hullcost43 available at once.
+=fivecosts D-S\ge\max_j\{F(D-U_j),D-T+F(T-U_j)\} :: Write $D-S$ first with the odd arcs and then with the gaps.
+> D-S\le\min_j\{F(D-U_j)+F(U_j-T)\} :: The odd-arc hull bound holds for every choice of pair.
+At the critical scaling Section 42.1 gives $I_M(0)=O(b\sqrt m)$. Crossing and monotonicity now control the error of replacing every two-interval term by a positive part.
+=approx43 F(v)-v_+=F(-|v|) :: Apply crossing for $v\ge0$ and the definition for $v<0$.
+> 0\le F(-|v|)\le F(0)=O(m^{-1/2}) :: Use monotonicity and $\lambda=bm/6$.
+> \max_j\{(D-U_j)_+,D-T+(T-U_j)_+\}=\max\{0,D-T,D-U\} :: Expand each positive part, then take the least $U_j$.
+> =D-\min\{D,T,U\} :: Subtract each option from $D$.
+For the upper bound choose the least exchanged cost. If $U\le T$ its second positive part is zero. Otherwise the condition $U\le\max(D,T)$ puts $U$ between $T$ and $D$.
+=least43 (D-U)_++(U-T)_+=(D-U)_+=D-\min(D,U)\quad(U\le T) :: Drop the vanishing term.
+> (D-U)_++(U-T)_+=D-T\quad(T<U\le D) :: Both arguments are nonnegative and the middle costs cancel.
+> S=\min(D,T,U)+O(m^{-1/2})\quad(U\le\max(D,T)) :: Use @approx43 and both bounds in @fivecosts.
+!LEDGER|R119|When an exchanged pairing costs at most the larger alternating cost, the leading matched entropy is the least of the five costs. The bounds in @fivecosts remain valid beyond that region.
+## 43.6 | A random chord rule for a free fermion
+The least of five costs in @least43 belongs to a large-charge limit. Even there the argument left some geometries undecided. We now change the theory and ask a finite question. For a massless Dirac field the interval formula is known. Can its answer at six fixed marks be the average of the least cost when each chord carries a random error? Requiring every four-mark subset to give the correct two-interval answer restricts the errors we can use.
+!INPUT|A4303|
+### The determinant and its signs
+Cut the circle in a gap and put the marks on the line in the order $a_1,b_1,a_2,b_2,a_3,b_3$. We use the entropy of the specified Dirac interval algebra in units of $1/3$. Keep the marks fixed and take a common cutoff $\epsilon>0$ with $2\epsilon$ below the least distance between any two marks. On both chiralities use exactly these intervals and the same cutoff. Then the two-chirality formula of Casini and Huerta gives an integral over the three intervals.[^9] We integrate it explicitly because the two indices on the mixed distances matter.
+=diracline43 [CITED] S_{\rm free}=\tfrac12\sum_{i,j=1}^3\int_{a_j+\epsilon}^{b_j-\epsilon}\left(\frac1{x-a_i}-\frac1{x-b_i}\right)\,dx+o(1) :: Take twice the single-chirality coefficient $1/12$ and divide by $1/3$.[^9]
+> =\tfrac12\sum_{i,j}\left[\log|x-a_i|-\log|x-b_i|\right]_{a_j+\epsilon}^{b_j-\epsilon}+o(1) :: Differentiate the logarithms away from the endpoints.
+> =\sum_{i,j}\log|b_j-a_i|-\sum_{i<j}\log(|a_i-a_j|\,|b_i-b_j|)-3\log\epsilon+o(1) :: Each opposite-color distance occurs twice with positive sign. The same-color terms give two ordered copies or two cutoff logs per interval.
+Here $o(1)$ tends to zero as the cutoff tends to zero. In the rest of the section keep the finite expression with the specified endpoint subtractions. We can work with unsubtracted distances first, since every pairing uses each endpoint once. Under the tangent chart the conversion from a line distance to a chord also uses one factor per endpoint.
+=chart43 \left|\tan(\theta_j/2)-\tan(\theta_i/2)\right|=\frac{\ell_{ij}}{2|\cos(\theta_i/2)\cos(\theta_j/2)|} :: Use the sine of the difference with the pole of the chart in a gap.
+> [DEFINED] d_{ij}=\ell_{ij}/\sqrt{s_i s_j}=r_i r_j |x_i-x_j|,\qquad r_i=\sqrt{2/s_i}\,|\cos(\theta_i/2)| :: Take $x_i=\tan(\theta_i/2)$ at all six marks.
+> S_{\rm free}(d)-S_{\rm free}(|x_i-x_j|)=\sum_i(3-2)\log r_i :: Each mark has three opposite-color partners and two of its own color in @diracline43 after the cutoff term is absorbed into the scales.
+Thus the chord factors shift this entropy by the same amount as each pairing cost. In particular choosing all the line scales equal to $\epsilon$ supplies the term $-3\log\epsilon$.
+On the line use the signed matrix $C_{ij}=1/(b_j-a_i)$. Its determinant is easy to evaluate by eliminating the first column. For $i,j>1$ write $C'_{ij}$ for the surviving entries. All denominators below are nonzero.
+=eliminate43 C'_{ij}=\frac1{b_j-a_i}-\frac{b_1-a_1}{b_1-a_i}\frac1{b_j-a_1} :: Subtract row one times the multiplier that cancels the first entry in row $i$.
+> =\frac{(a_i-a_1)(b_1-b_j)}{(b_1-a_i)(b_j-a_1)(b_j-a_i)} :: Expand the two products in the numerator and cancel the common terms.
+> \det C=\frac1{b_1-a_1}\prod_{i>1}\frac{a_i-a_1}{b_1-a_i}\prod_{j>1}\frac{b_1-b_j}{b_j-a_1}\det(C_{ij})_{i,j>1} :: Expand down column one. Pull one factor out of each remaining row and column.
+> \det C=\frac{\prod_{i<j}(a_j-a_i)(b_i-b_j)}{\prod_{i,j}(b_j-a_i)} :: Apply the same two-row elimination to the remaining determinant.
+> \det C=\exp[-S_{\rm free}(|x_i-x_j|)] :: Three numerator factors and three denominator factors are negative. Use the unsubtracted part of @diracline43.
+In a determinant term list the three column numbers chosen by rows one, two and three. A negative entry occurs exactly when the column number is smaller than the row number. We can therefore check the determinant signs without evaluating a distance.
+=signlist43 [DEFINED] (\pi_D,\pi_T,\pi_1,\pi_2,\pi_3,\pi_\times)=(123,312,213,321,132,231) :: Read the partners in @pairings43. The last triple pairs $14,25,36$.
+> (\operatorname{sgn}\pi_i)_i=(+,+,-,-,-,+) :: Count inversions in each string.
+> (\#\{k:\pi_i(k)<k\})_i=(0,2,1,1,1,1) :: Count negative factors in each product.
+> (\operatorname{sgn}\pi_i\,(-1)^{\#\{k:\pi_i(k)<k\}})_i=(+,+,+,+,+,-) :: Multiply the signs.
+Now use chord units throughout. Each determinant product acquires the common factor $\prod_i r_i^{-1}$ for inverse distances. Write $w_i$ for the exponential of minus the cost of pairing $i$, with $i$ running over $D,T,1,2,3$ unless explicitly indicated.
+=diracchords [DEFINED] w_\times=e^{-(14+25+36)} :: The three crossing chords form the sixth product.
+> e^{-S_{\rm free}}=\sum_i w_i-w_\times :: Combine @signlist43, @eliminate43 and @chart43.
+> \operatorname{rank}(b_j-a_i)_{ij}\le2 :: Every column is a multiple of the all-ones vector minus the same vector of coordinates $a_i$.
+> 0=\sum_i w_i^{-1}-w_\times^{-1} :: Use direct signed distances in the determinant, now scaling the rows and columns by the factors $r_i$. The signs are unchanged.
+> w_\times=\left(\sum_i w_i^{-1}\right)^{-1}<\min_i w_i :: Every weight is positive and there is more than one.
+The five positive terms alone would have given the logarithm of a sum of weights. The sixth term makes the entropy larger than that approximation. We can use a common random variable for some of the pairings to produce this increase.
+### Coupling the five scores
+A higher score means a lower cost. Add a centered fluctuation $G_i$ to the score $\log w_i$ and take the maximum. Start with independent exponential variables $E_i$ of mean one. A centered Gumbel variable is the negative logarithm of such an exponential, minus its mean $\gamma_0$. That mean exists since the logarithm is integrable at zero and the density decays exponentially at infinity.
+=gumbel43 [DEFINED] \gamma_0=\mathbb E[-\log E_i],\qquad G_i=-\log E_i-\gamma_0 :: Use the same centering for all five.
+> \Pr\{\min_i(E_i/w_i)>u\}=e^{-u\sum_iw_i}\quad(u\ge0) :: Multiply the independent survival probabilities.
+> \mathbb E\max_i(\log w_i+G_i)=\log\sum_i w_i=M_{\rm I} :: The minimum has the law of a unit exponential divided by the sum. Taking its negative logarithm reverses order.
+For a second law take $G_D,G_T$ and a third independent centered Gumbel, assigning this last one to all three $U_j$. Among these three the largest weight always gives the largest score.
+=mixchord43 M_{\rm II}=\log(w_D+w_T+\max_j w_j) :: Apply @gumbel43 to the three independent variables. Here $j=1,2,3$.
+> M_{\rm II}<-S_{\rm free}<M_{\rm I} :: Of the three intermediate weights the two omitted ones together exceed $w_\times>0$ by @diracchords.
+> [DEFINED] p=\frac{-S_{\rm free}-M_{\rm II}}{M_{\rm I}-M_{\rm II}}\in(0,1) :: Choose the first law with this probability.
+> -p M_{\rm I}-(1-p)M_{\rm II}=S_{\rm free} :: Take the negative expected maximum, which is the expected minimum cost.
+So far the randomness has been assigned to the five matchings. A six-point test requires a single collection of errors on the chords themselves. A chord used by two different pairings must carry the same error in both.
+### Assigning every chord
+Subtract $G_D$ from every score fluctuation. This leaves the expected maximum unchanged because the common shift has mean zero. Call the new fluctuations $0,t,a_1',a_2',a_3'$. The primes distinguish these differences from endpoint coordinates. Let $n_{ij}$ denote the addition to the score of chord $ij$, so the addition to the cost has the opposite sign. Put $t$ on side $16$ and use chords $14,25,36$ to set the three intermediate scores. The second exchanged pairing already contains side $16$, so compensate on chord $25$. Assign $t$ also to four of the six diagonals that skip one mark so that every four-point flip gives just one difference of Gumbels.
+=noise43 [DEFINED] t=G_T-G_D,\qquad a_j'=G_j-G_D :: All these variables are centered.
+> [DEFINED] n_{12}=n_{23}=n_{34}=n_{45}=n_{56}=n_{15}=n_{26}=0 :: Give seven chords no noise.
+> [DEFINED] n_{16}=n_{13}=n_{24}=n_{35}=n_{46}=t :: Give five chords the difference of the alternating scores.
+> [DEFINED] (n_{14},n_{25},n_{36})=(a_1',a_2'-t,a_3') :: Use the three remaining chords for the intermediate matchings.
+> (n_D,n_T,n_{U_1},n_{U_2},n_{U_3})=(0,t,a_1',t+a_2'-t,a_3') :: Add the chord noises of @pairings43.
+For four ordered marks $i<j<k<l$ let the flip be the change from the score noise on the nested pair to that on the two separate chords. For example the first four marks have only $n_{14}$ nonzero among the four entries of this difference. The following lists cover all fifteen subsets, grouped by the first two labels.
+=flips43 [DEFINED] f_{ijkl}=n_{ij}+n_{kl}-n_{il}-n_{jk} :: Take separate minus nested.
+> (f_{1234},f_{1235},f_{1236})=(-a_1',t,a_3'-t) :: Use @noise43 with $n_{23}=0$.
+> (f_{1245},f_{1246},f_{1256})=(-t,-t,-a_2') :: Subtract $n_{24}$ in each of the first two comparisons and $n_{25}$ in the third.
+> (f_{1345},f_{1346},f_{1356},f_{1456})=(t,t,-t,a_1'-t) :: Use $n_{13}=n_{35}=n_{46}=t$.
+> (f_{2345},f_{2346},f_{2356},f_{2456},f_{3456})=(t-a_2',t,-t,t,-a_3') :: Substitute the remaining five subsets in the definition.
+Every entry is a difference of two independent Gumbels even in the second law. No entry uses a difference of two of the three variables that were set equal. Write $r,s$ for the deterministic scores of the separate and nested pairings, with score noises $n_{\rm sep},n_{\rm nest}$. We can calculate the flip distribution and the expected two-pair cost directly.
+=flipmean43 \Pr(G_i-G_j\le u)=\int_0^\infty e^{-v e^{-u}} e^{-v}\,dv :: Condition on $E_j=v$ with $E_i$ independent.
+> =(1+e^{-u})^{-1} :: Integrate the exponential. This is the standard logistic distribution.
+> \mathbb E(z+G_i-G_j)_+=\int_0^\infty\frac{dv}{1+e^{v-z}} :: Integrate the upper tail of the positive part.
+> =\log(1+e^z) :: Use the antiderivative $-\log(1+e^{z-v})$.
+> \mathbb E\max(r+n_{\rm sep},s+n_{\rm nest})=s+\log(1+e^{r-s}) :: Subtract the second perturbed score and use the centered nested noise.
+> =\log(e^r+e^s) :: Combine the two terms.
+This expected score is the logarithm of the two-row determinant obtained as in @eliminate43 with the endpoint factors of @chart43. Both noncrossing terms are positive. A single chord has its original mean. The same two facts hold after mixing since the flip law in both schemes is identical. Thus at any fixed sextuple one positive law realizes all single, double and triple costs in question. The common static geometry used in geometric cut inequalities would impose an additional requirement on each realization.[^2]
+### One signed law for all positions
+The mixing weight $p$ in @mixchord43 changes with the endpoints. To study what would be needed to remove this dependence, temporarily let the five deterministic scores vary independently. Number them $1,\ldots,5$ in the order $D,T,U_1,U_2,U_3$. We start with the law of the differences $g_i=G_i-G_1$ of independent Gumbels for $i>1$, setting $g_1=0$. The four differences share $-G_1$ and are dependent. Its expected maximum is $\log S_+$ below. The missing term on geometric inputs follows from the reciprocal identity in @diracchords.
+=correction43 [DEFINED] S_\pm=\sum_{i=1}^5e^{\pm z_i},\qquad q=(S_+S_-)^{-1},\qquad R(z)=\log(1-q) :: Put $z_i=\log w_i$ on the geometric subset.
+> -S_{\rm free}=\log(S_+-1/S_-)=\log S_++R(z) :: Substitute $w_\times=1/S_-$ for such inputs.
+> R(z+t\mathbf1)=R(z) :: The two sums acquire reciprocal factors.
+> 0<q\le\min\{1/25,e^{-\operatorname{range}(z)}\} :: Cauchy–Schwarz gives $S_+S_-\ge25$. Keep the largest term in each factor for the other bound.
+For a signed measure we allow negative contributions to an integral. We require finite total variation and finite absolute first moments. The linear change from $(G_1,\ldots,G_5)$ to $(G_1,g_2,\ldots,g_5)$ is triangular with determinant one. Integrating the transformed density over $G_1$ gives a density for the four differences. Add to this probability density the following signed density, which depends on no chord lengths.
+=correctiondensity43 [DEFINED] f(g)=(\partial_1\partial_2\partial_3\partial_4\partial_5R)(0,-g_2,-g_3,-g_4,-g_5) :: Take one derivative in each score before restricting the arguments.
+> [DEFINED] p_j^\pm=e^{\pm z_j}/S_\pm,\qquad \partial_i p_j^\pm=\pm p_j^\pm(\delta_{ij}-p_i^\pm) :: Differentiate the normalized exponential.
+> \partial_i q=q(p_i^--p_i^+),\qquad \partial_i R=-\frac{q(p_i^--p_i^+)}{1-q} :: Product and chain rules.
+> |\partial^\alpha R(z)|\le C_\alpha e^{-\operatorname{range}(z)}\quad(0\le|\alpha|\le5) :: Each further derivative retains a factor $q$, bounded weights and powers of $(1-q)^{-1}\le25/24$. For order zero use $-\log(1-q)\le q/(1-q)$.
+> |f(g)|\le C e^{-\|g\|_\infty} :: The range of five numbers including zero is at least their largest absolute value.
+The last bound is integrable even after multiplication by a polynomial. For instance the shell with maximum absolute coordinate in $[n,n+1)$ lies in a cube of volume $16(n+1)^4$, and the exponential contributes at most $e^{-n}$. Thus we can integrate in any order. If we integrate away any one coordinate, the remaining derivative vanishes at both ends.
+=zerocharges43 \int_{\mathbb R}f(g)\,dg_j=-\left[(\prod_{i\ne j}\partial_i)R(0,-g_2,\ldots,-g_5)\right]_{g_j=-\infty}^{g_j=+\infty}=0 :: Use @correctiondensity43 and the minus sign in the argument, for $j>1$.
+> \int f=0,\qquad \int F(g_I)f(g)\,dg=0\quad(I\subsetneq\{2,3,4,5\}) :: Integrate out a missing coordinate for any bounded test $F$.
+In particular all proper coordinate marginals are preserved. Each chord noise in @noise43 and each flip in @flips43 uses at most two coordinates. Each such linear form is integrable against $|f|$ by @correctiondensity43. Fubini therefore permits integrating first over a missing coordinate, giving zero by @zerocharges43. This preserves centering.
+To verify the effect on the triple, let $H(z)$ be the integral of $\max_i(z_i+g_i)$ against just the correction. Differentiating in $z_1$ is legitimate because the difference quotients are bounded by one, and ties lie on finitely many hyperplanes of Lebesgue measure zero.
+=correctmax43 \partial_1 H(z)=\int_{\{g_i<z_1-z_i,\ i>1\}} f(g)\,dg :: The derivative is one exactly when the first score wins, away from ties.
+> =(\partial_1 R)(0,z_2-z_1,\ldots,z_5-z_1) :: Integrate four derivatives to the indicated upper endpoints. The four minus signs cancel and all lower-end terms vanish.
+> =\partial_1R(z) :: Use translation invariance of @correction43.
+> H(z)=\int [\max_i(z_i+g_i)-z_1]f(g)\,dg :: Subtract a constant by @zerocharges43.
+> H(z)\longrightarrow0\quad(z_1\to+\infty) :: The bracket tends to zero and for $z_1\ge0$ is dominated by $\sum_{i>1}(|z_i|+|g_i|)$.
+> H(z)=R(z) :: The derivatives agree and @correctiondensity43 gives the same zero limit for $R$.
+Adding the signed correction therefore gives the desired expected maximum on every geometric input. The common law of the differences also makes the changes from $D$ to $U_j$ and onward to $T$ sum to the same change along every route. This identity holds before integration. The covariance stays unchanged. Each product of two differences is integrable against $|f|$ by @correctiondensity43 and omits a coordinate, so its correction vanishes by @zerocharges43.
+!LEDGER|R120|The determinant @diracchords has a positive chord representation at each fixed sextuple and a common signed representation for moving sextuples. The unrestricted score extension in @correction43 will require negative weights.
+## 43.7 | What the regular hexagon leaves undecided
+Can we apply the least-cost conclusion to very symmetric detectors? The three detectors and the three gaps of a regular hexagon are equivalent by rotation. This fixes their information difference exactly. It might appear to fix the common information too. We check the bounds before drawing that conclusion.
+Use the full critical wreath theory of Section 43.5 again, on a circle of radius one with all endpoint scales one. The six sides have length one and the three diameters have length two.
+=hexagonrange D=T=0,\qquad U_1=U_2=U_3=\log2 :: In @pairings43 each exchanged matching contains one diameter.
+> U=\log2>\max(D,T) :: The hypothesis of @least43 fails.
+> F(-\log2)\le D-S\le F(-\log2)+F(\log2) :: Evaluate @fivecosts.
+> =2F(-\log2)+\log2\quad\text{for the upper bound} :: Apply crossing.
+> 0\le\liminf(D-S)\le\limsup(D-S)\le\log2 :: Send $b$ to infinity in @approx43.
+For a numerical comparison, use the free Dirac theory instead. Its two alternating weights are one and the three intermediate weights are each one half. The same hexagon has an exact answer there.
+=hexdirac43 w_\times=(2+3\cdot2)^{-1}=1/8 :: Apply the reciprocal rule in @diracchords.
+> -S_{\rm free}=\log(2+3/2-1/8)=\log(27/8) :: Subtract the crossing term.
+> p=\frac{\log(27/8)-\log(5/2)}{\log(7/2)-\log(5/2)}\simeq0.891915 :: Use @mixchord43 at the hexagon.
+The Dirac number exceeds $\log2$. The large-charge estimate in @approx43 is specific to the critical wreath family. It cannot be inserted in the calculation for this fixed free field.
+!LEDGER|R140|Open. In the critical wreath family the regular hexagon leaves the full leading total correlation in the range @hexagonrange. The additive answer in @threerate omits the extra observables of the full extension.
+## 43.8 | Can one random law follow the moving marks?
+An experiment with moving endpoints would ask for a common draw of the chord errors. The positive law of Section 43.6 can change as the endpoints move. The common signed law gives the desired means but may assign negative weights. We first ask how much freedom a law has when the five scores can be varied independently.
+### What a derivative measures
+Let $g_1=0$ and let $g_2,\ldots,g_5$ have any proposed joint probability law with finite first moments. Subtracting the first centered noise to reach this convention leaves the expected maximum unchanged. For fixed $z_2,\ldots,z_5$ let $M$ be the expected maximum as a function also of $z_1$. Increasing $z_1$ raises the maximum at unit rate exactly when the first score wins or ties.
+=cdf43 \partial_1^+ M(z)=\Pr(g_i\le z_1-z_i\ \text{for every }i>1) :: Right difference quotients are between zero and one. Use dominated convergence including ties.
+> [DEFINED] u_i=z_1-z_i\quad(i>1),\qquad C(u)=\partial_1^+ M(0,-u_2,\ldots,-u_5) :: Set the first score to zero and allow four independent differences.
+> \Pr(a_i<g_i\le b_i,\ i>1)=\prod_{i=2}^5(\mathcal E_{i,b_i}-\mathcal E_{i,a_i})C :: Take $a_i\le b_i$ for every $i>1$. Here $\mathcal E_{i,t}$ sets coordinate $i$ to $t$. Expand the four indicator differences.
+If $M$ is smooth, integrate the derivatives of $C$ over that box, using the fundamental theorem of calculus in each variable. A negative value of the derivative at even one point would persist on a small box and give it negative probability.
+=density43 \partial_{u_2}\cdots\partial_{u_5} C(u)=(\partial_1\cdots\partial_5 M)(0,-u_2,\ldots,-u_5) :: There are four sign changes.
+> (\partial_1\cdots\partial_5 M)(z)\ge0 :: Apply @cdf43 to arbitrarily small boxes. Translation of every score adds a constant to the maximum.
+### A negative density
+For the extension $M=\log S_++R$ of @correction43 we test @density43 at two high scores and three low ones. Write $z=(L,L,0,0,0)$, $B=e^L$ and let $B$ tend to infinity. Use $p_j^\pm$ from @correctiondensity43.
+=highscores43 S_+=2B+3,\qquad S_-=3+2/B :: Count the two levels.
+> q=(6B+13+6/B)^{-1}=\frac1{6B}+O(B^{-2}) :: Multiply the two factors and expand at infinity.
+> p_1^+=p_2^+=1/2+O(B^{-1}),\qquad p_3^-=p_4^-=p_5^-=1/3+O(B^{-1}) :: Divide by the respective sums.
+> p_1^-=p_2^-=O(B^{-1}),\qquad p_3^+=p_4^+=p_5^+=O(B^{-1}) :: The other entries have small numerator relative to their sum.
+For a set $I$ of coordinate labels write $\partial_I$ for differentiating once in each of those distinct variables. In a derivative of the reciprocal of a sum, each new derivative must hit the power of the sum. It does not hit any of the already extracted exponential numerators, whose indices are different.
+=scoreder43 \partial_I S_\pm^{-1}=(\mp1)^{|I|}|I|!\, S_\pm^{-1}\prod_{i\in I}p_i^\pm :: Each successive denominator power contributes its exponent and each numerator its sign.
+> \partial_{\{1,\ldots,5\}}q=q\sum_{I\subseteq\{1,\ldots,5\}}(-1)^{|I|}|I|!(5-|I|)!\prod_{i\in I}p_i^+\prod_{i\notin I}p_i^- :: Allocate the five derivatives between the two reciprocals.
+> =2!3!\,q\,p_1^+p_2^+p_3^-p_4^-p_5^-+O(B^{-2}) :: Every other allocation has at least one small entry in @highscores43, in addition to $q$.
+> =\frac{12}{6B}\left(\frac12\right)^2\left(\frac13\right)^3+O(B^{-2})=\frac1{54B}+O(B^{-2}) :: Substitute the limiting weights.
+To pass from $q$ to $R$, the derivative of the remainder after the first term has two small factors. The weight derivatives stay bounded as in @correctiondensity43.
+=negative43 \partial_i(R+q)=-\frac{q\,\partial_i q}{1-q} :: Differentiate the logarithm.
+> \partial_{\{1,\ldots,5\}}(R+q)=O(B^{-2}) :: Every further derivative of either small factor remains $O(q)$ by @scoreder43. Derivatives of $(1-q)^{-1}$ stay bounded.
+> \partial_{\{1,\ldots,5\}}\log S_+=4!\prod_{i=1}^5 p_i^+=O(B^{-3}) :: Differentiate $p_1^+$ in the other four coordinates as in @scoreder43.
+> \partial_{\{1,\ldots,5\}}M=-\frac1{54B}+O(B^{-2})<0 :: Combine the last two lines with @scoreder43 for sufficiently large $B$.
+The program at the end of the chapter evaluates the derivative by keeping the coefficient of a product of five independent increments in a truncated logarithm. At $B=100$ the independent density is about $6.96\times10^{-7}$. The corrected density is about $-1.61\times10^{-4}$.
+### What was tried and failed
+The sign in @negative43 rules out every positive law giving this smooth function on all of score space. To use the same test on ordered geometries we would have to vary all four score differences independently. A common fractional linear change of coordinates instead leaves every difference fixed. To see this, take a real-line chart and write $h(x)=(a x+b)/(c_1 x+d)$ with nonzero determinant and finite images of the marks.
+=movingchords |h(x)-h(y)|=\frac{|ad-bc_1|\,|x-y|}{|c_1x+d|\,|c_1y+d|} :: Subtract the two fractions.
+> \sum_{ij\ {\rm in\ a\ pairing}}\log\frac{|h(x_i)-h(x_j)|}{|x_i-x_j|}=3\log|ad-bc_1|-\sum_{i=1}^6\log|c_1x_i+d| :: Each endpoint occurs once.
+> (z_i-z_j)_{\rm new}=(z_i-z_j)_{\rm old} :: The right side is independent of the pairing.
+As in the three-point normalization for a cross ratio, send three ordered marks to fixed positions on the projective line. One can send the first three to $0,1,\infty$ by the ratio of differences below. Apply @movingchords by a limit when one of the images is infinity.
+=coordinates43 h(x)=\frac{(x-x_1)(x_2-x_3)}{(x-x_3)(x_2-x_1)} :: The prescribed images fix the overall factor.
+> \lim_{x\to\infty}\frac{|x-u|}{|x-v|}=1 :: Cancel the single unbounded chord in each pairing when taking a difference of scores.
+The four score differences are now smooth functions of the remaining three ordered coordinates away from coincidences. Their image cannot contain a four-dimensional box. Indeed, on a closed three-dimensional cube inside the coordinate domain the derivative is bounded. Divide the cube into $n^3$ cubes of side proportional to $1/n$. The image of each lies in a four-dimensional cube of side at most a constant times $1/n$, by the derivative bound. Their total volume is $O(1/n)$. A countable cover by closed cubes inside the domain therefore gives zero four-dimensional volume. The derivative test on an open box needs data that this family does not supply.
+!LEDGER|R141|Open. A common positive law on the ordered geometries would only have to agree on this smaller set. The signed extension supplies no proof of positivity there, and its negative derivative off the constrained problem does not prove impossibility.
+## exercises | Exercises
+### 1. Testing a noncommuting comparison
+For the spin in @spin43 find the success probability and false acceptance mass in @accept43 with exponent $\delta c=0.2$. Check which eigenspaces are accepted before computing either probability.
+### 2. A bin drawn without replacement
+Use the grid in Section 43.4 with $b=4$ and bins of size four. For a fixed true pair find the expected number of false candidates in its bin from each of the four classes. Compare with the estimate using $K/b^2$.
+### 3. A sign left by the order
+For the positive $Z_s$ eigenstate specified before @phase43 take the two centered entries $Y_s,X_s$ in that order and use unit arguments. Compute the limiting ordered correlation without the reverse passage and compare it with @orderedgaussian.
+### 4. A common chord error
+At the regular hexagon use the independent law introduced before @gumbel43 and the shared law described before @mixchord43. Compute the variance of the difference of the score noises of $U_1$ and $U_2$ in terms of $\operatorname{Var}G_D$. What fraction of that variance remains after mixing? Explain why none of the flip distributions detects the change.
+## solutions | Worked solutions
+### 1. The positive eigenspace
+Use the ordered Pauli triple $\boldsymbol B=(X_s,Z_s,Y_s)$. In block $i=j=1$ let $\boldsymbol r=(\alpha,\beta,\gamma)$ and $\boldsymbol h=(u(\alpha),u(\beta),0)$. The other blocks multiply the entries of both vectors by $i,j,ij$ respectively, preserving lengths and dot products.
+=spindifference43 [DEFINED] b_0=e^{a_0}\cosh v,\qquad b_1=e^{a_0}\sinh(v)/v :: Separate scalar and vector parts in @spinlog43.
+> \rho_{11}-e^{0.2}\sigma_{11}=d_0 1+\boldsymbol w\cdot\boldsymbol B :: Use the coefficients defined below.
+> [DEFINED] d_0=1/8-e^{0.2}b_0\simeq-0.0272822,\quad \boldsymbol w=\boldsymbol r/8-e^{0.2}b_1\boldsymbol h :: Subtract the corresponding terms.
+> |\boldsymbol w|\simeq0.0634307,\qquad d_0-|\boldsymbol w|<0<d_0+|\boldsymbol w| :: The vector is approximately $(-0.005738,-0.009181,0.0625)$. Its Pauli square is its squared length times the identity.
+Thus each block accepts one direction. For $\boldsymbol n=\boldsymbol w/|\boldsymbol w|$ the projection has trace one. The trace of any two different Pauli matrices multiplied together is zero.
+=spinresult43 Q_{11}=(1+\boldsymbol n\cdot\boldsymbol B)/2 :: Use the positive eigenvalue.
+> p=4\operatorname{Tr}\rho_{11}Q_{11}=(1+\boldsymbol r\cdot\boldsymbol n)/2\simeq0.703815 :: Sum four equal contributions from @spin43.
+> q=4\operatorname{Tr}\sigma_{11}Q_{11}=4(b_0+b_1\boldsymbol h\cdot\boldsymbol n)\simeq0.457852 :: Use @spindifference43 for the comparison coefficients.
+### 2. Counting competitors
+Of the fifteen wrong positions exactly three slots in the bin are available. Every wrong position has the same chance to occupy one of those slots.
+=binexample43 p_{\rm share}=(4-1)/(16-1)=1/5 :: The bins are full.
+> (\mathbb E n_{AC}^{\rm bin},\mathbb E n_{AE}^{\rm bin},\mathbb E n_{CE}^{\rm bin},\mathbb E n_*^{\rm bin})=(3,3,3,6)/5 :: Multiply the counts in @wrongpairs43 by $p_{\rm share}$.
+> \sum_{j\in\{AC,AE,CE,*\}}\mathbb E n_j^{\rm bin}=3<15/4 :: The upper estimate uses $K/b^2=1/4$ on every wrong label.
+### 3. Ordered spin readings
+Both spin observables have mean zero and second moment one. Put $t=m^{-1/2}$.
+=spinphase43 \langle e^{itY_s}e^{itX_s}\rangle^m=\overline{(\cos^2 t-i\sin^2 t)^m} :: Reverse the order by taking the adjoint at negative arguments in @phase43.
+> \longrightarrow e^{-1+i} :: Conjugate the limit of @phase43 at unit arguments.
+> \Gamma=\mathbf1_2,\quad \exp[-(1,1)\Gamma(1,1)^\top/2]=e^{-1} :: The cross term is purely imaginary and drops out in @orderedgaussian.
+### 4. Sharing a fluctuation
+The Gumbel has finite second moment since both tails of the square of the logarithm are integrable against the exponential density. The common shift $G_D$ drops out when subtracting the two matching noises.
+=shared43 \operatorname{Var}_{\rm I}(a_1'-a_2')=2\operatorname{Var}G_D :: The two independent Gumbels have the same variance.
+> \operatorname{Var}_{\rm II}(a_1'-a_2')=0 :: Both scores receive the same Gumbel.
+> \operatorname{Var}_{\rm mix}(a_1'-a_2')=2p\operatorname{Var}G_D :: Both conditional means vanish, so average the variances.
+> \frac{\operatorname{Var}_{\rm mix}}{\operatorname{Var}_{\rm I}}=p\simeq0.891915 :: Use @hexdirac43 for the regular hexagon.
+In @flips43 each difference involves at most one of the three intermediate Gumbels. The flip never compares the two whose covariance has changed.

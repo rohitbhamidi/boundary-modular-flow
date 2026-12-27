@@ -1,0 +1,40 @@
+A501
+A502
+A503
+A504
+A505
+A506
+A509
+A601
+A602
+A603
+A604
+A605
+A609
+A702
+A904
+A905
+A906
+A907
+A908
+A909
+A910
+A960
+A964
+A1002
+A1003
+A1022
+A1101
+A1102
+A1103
+A1106
+A1107
+A1201
+A1202
+A1301
+A1302
+A1601|Field hypotheses|Vacuum on two separated arcs|Use the two-interval setting H0. The net is local, unitary and bosonic with split, two-interval duality and finite mutual information at positive separation. Use the separable vacuum setting of A1101–A1103, A1106–A1107 and A1302. Interval motion and reflection follow from @intervalmotion10d. Use the positive-energy stress representations A601–A605 and A609 with smooth local implementers A1201–A1202. Assume inner continuity, cyclicity for every nonempty interval and the trivial spatial turn $e^{2\pi\mathrm i(L_0-\bar L_0)}=\mathbf1$. The full thermal trace obeys A702.|The vacuum row of @rowpair is the input. The finite table of @thirteenfair tests the algebra alone.|The cap rotation uses the interval motion obtained from the net axioms. Without finiteness of the thermal trace the summability argument for the annulus is lost.
+A1602|Convention|Propagation between circles|For smooth labeled boundaries use a round disk or a round annulus of radii $e^{-\ell},1$, with $\ell>0$ and both angles increasing counterclockwise. Propagate by the heat operator of the energy above the vacuum. An outgoing edge uses the inverse change of labels. Normalize by an empty insertion only where it is nonzero.|The round annulus of inner radius one half has length $\log 2$.|The derivation with positive heat time does not give propagation for curves touching on a patch.
+A1603|Geometry convention|Tilted faces and their marking|Take the four distinct marks of A509 in order, with chord ratio $0<x<1$. The tube consists of four independent parameters with $0<\operatorname{Re}r_j<1/4$. For real tilts set $\theta_j=2\pi r_j$ on the observed arcs and $\beta_j=\pi/2-\theta_j$ on the gaps. Keep the original ratio labels at each join. Use rows $(1,2)$ and $(4,3)$ with reflections in the common sides.|When all four parameters are one eighth, both angles on every face are a quarter of a straight angle.|Changing the correspondence of points along a side changes the prescribed joining of the faces.
+A1604|Regularity hypotheses|Seams and limits|Use regular simple boundary curves with fixed normalizations and convergence in $H^2$ in smooth charts. For annuli in this limit assume positive finite limiting modulus. In the insertion calculation leave analytic patches unchanged while smoothing the junctions and keep the two small disks fixed in those charts.|Shift the label on a round circle by an angle tending to zero. In a round annulus hold the inner radius fixed strictly between zero and one.|The collapsing annulus of §16.1 needs its own argument. At zero length the bound by a fixed positive heat time is unavailable.
+A1605|Convention|Tilt and row labels|Take $M=\Omega$, $X=\log\partial(P\mid Q)=-D$ and $Y(r)$ of @legrelations. Use the reflected adjoint of @thirteensharp. For the geometric row take $s_j=1/4-r_j$ real, positive and sufficiently small.|At $s=0$ the boundary returns to its original position. The two observed arcs move out for small positive $s$.|The holomorphic period on the tube in A1603 does not give a geometric identification of the row on the entire tube.

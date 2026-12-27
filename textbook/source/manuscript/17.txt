@@ -1,0 +1,582 @@
+# Covering the sewn torus
+The integral for $T$ in @sixteenfourleg needs the number $F(\mathbf r)$ at four specified tilts $\mathbf r=(r_1,r_2,r_3,r_4)$. Chapter 16 gave a torus with a marked horizontal and vertical direction. Its vertical period, when the horizontal period is one, is $\mathrm i z$ for real tilts. We will express $F$ as a thermal trace $Z(z)$ times a scalar $\beta(\mathbf r)$. The useful information about that scalar comes from joining several copies of the torus cell. Repeating the cell $p$ times gives the factor $\beta(\mathbf r)^p$ in either direction. The thermal traces that accompany it are $Z(pz)$ and $Z(p/z)$. These two tests of the same factor will be needed for the reflection bounds. Its absolute value on the equal real diagonal still needs a separate calculation.
+## 17.1 | The scalar left by a cut
+A measurement of a trace gives a single number. Joining two copies of the same preparation can measure a different trace, even if no new detector is added. We first separate two ways of combining outcomes. The distinction will tell us which operation we have to repeat.
+### A trace and its square
+With two incoming atoms, one at each input of a balanced splitter, the parity of an output is a sign. At the first balanced setting in the calibration of Islam and collaborators the measured split probability was $0.05\pm0.02$ and the mean parity was $0.90\pm0.04$, with one standard deviation of statistical error. [^1] The conversion for two indistinguishable atoms is @thirteenparity. In two independent runs at this setting, write $P_1,P_2$ for the two signs and $m$ for their common mean.
+=seventeenindependent \mathbb E(P_1 P_2)=\mathbb E P_1\,\mathbb E P_2 :: independent runs
+> =m^2 :: equal means
+> (0.90)^2=0.81 :: prediction at the central estimate
+The number 0.81 uses the same measured mean twice. It is a prediction for independent trials. The experiment did not measure propagation on our torus.
+For comparison suppose a table of amplitudes has two possible input labels and the same two output labels. Let its map $R$ be diagonal with entries $3/4,1/4$. The trace connects each output to the input with the same label. The trace of the square connects the first output to the second input and the second output back to the first. Each closed path in this example has just one allowed label.
+=seventeencelltrial \Tr R=3/4+1/4 :: add diagonal entries
+> =1 :: sum
+> (\Tr R)^2=1 :: independent contraction of two copies
+> R^2=\operatorname{diag}((3/4)^2,(1/4)^2) :: multiply the two diagonal maps
+> \Tr R^2=9/16+1/16 :: sum the squared entries
+> =5/8 :: add
+The two connections give different answers. On the torus the end of one cell is joined to the beginning of the next. We need a map whose output labels can pass to that next cell before taking a trace.
+!INPUT|A1701|
+Write $L=L_0+\bar L_0$ for rotation energy above the vacuum, with nonnegative eigenvalues $d_j$ listed with their multiplicities. The thermal trace uses the shifted energy in @cylham with the full thermal sum of A702. The inversion below is A703. In the choice of units with circumference $2\pi$ the inverse temperature is $2\pi y$.
+=seventeenthermal Z(y)=\Tr e^{-2\pi y(L-c/12)} :: shifted trace of @torustrace under A1701 for $y>0$
+> =\sum_j e^{-2\pi y(d_j-c/12)} :: @torustrace in the energy basis
+> =e^{2\pi yc/12}\sum_j e^{-2\pi y d_j} :: exponential of a difference
+> [ASSUMED] Z(y)=Z(1/y)<\infty :: real thermal inversion in A1701
+The shift multiplies all amplitudes by the same scalar. We keep it because the thermal inversion compares traces at two different arguments. We need no upper bound on the number of low energy states beyond the finiteness conditions in A1701.
+!INPUT|A1702|
+With the marked faces of A1603 and row labels of A1605, use the complex parameter $r_j$ and put $s_j=1/4-r_j$. The open tube is the product of the four strips $0<\operatorname{Re}r_j<1/4$. The direct real box has all four $s_j$ real, positive and sufficiently small for the row construction of §16.4. The exchanged real box instead has all four $r_j$ real, positive and sufficiently small. An identification obtained in the first box need not be available anywhere in the second. Section 17.3 will connect the two calculations.
+!INPUT|A1703|
+### The trace of the two realigned rows
+In the propagation convention of A1602 with the seam regularity of A1604, we will apply the field construction of A1302. In @sixteenfourleg the legs $Y_j=Y(r_j)$ and $Y_j^\sharp=Y(\bar r_j)^*$ have finite fourth norm. Adjacent legs give a vector of finite second norm. In the split representation this is a vector on the two observed arcs $A,C$. Write their Hilbert spaces as $\mathcal H_A=L^2(A)$ and $\mathcal H_C=L^2(C)$. Realignment means writing its coefficients as a matrix from the conjugate space $\overline{\mathcal H_C}$ to $\mathcal H_A$, as in @tensoriso. We denote this linear isometry by $\operatorname{mat}$. It preserves norms and inner products, but does not carry arbitrary multiplication of vectors into matrix multiplication.
+!Result|The trace of the two realigned rows|Under A1701–A1703, the operator $R_{\mathbf r}$ of @seventeenrows is trace class and holomorphic throughout the open tube. Its trace is $F(\mathbf r)$. In the direct real box it is $B_{12}B_{43}^*$ up to a fixed unitary conjugation, where $B_{ij}$ is the annular row map of @sixteenrow. The detector labels retained after realignment can therefore be connected to the same labels of a second cell.
+Take two test rows, already written as matrices, with one column and two output labels. Suppose the column entries are $(1,\mathrm i)$ and $(2,1)$. The order of the bra and ket can be checked without a thermal model.
+=seventeencolumn [DEFINED] A_0=\begin{pmatrix}1\\ \mathrm i\end{pmatrix},\qquad B_0=\begin{pmatrix}2\\1\end{pmatrix} :: test columns
+> B_0^*=\begin{pmatrix}2&1\end{pmatrix} :: adjoint
+> A_0B_0^*=\begin{pmatrix}2&1\\2\mathrm i&\mathrm i\end{pmatrix} :: matrix product
+> \Tr(A_0B_0^*)=2+\mathrm i :: diagonal sum
+> B_0^*A_0=(2+\mathrm i) :: reverse product on the one-dimensional space
+> \langle A_0,B_0\rangle=2-\mathrm i :: conjugate the first vector
+The desired trace has the second row in the conjugate slot. This decides which pair of neighboring legs to reverse. We need the adjoint of the ordered product of legs three and four before applying the realignment. Write $\tau=\operatorname{tr}_{\rm H}$ for the trace used on integrable densities in @rowproduct. We reserve $\Tr$ for the ordinary operator trace.
+=seventeenrows Z_{12}=Y_1Y_2^\sharp,\qquad Z_{34}=Y_3Y_4^\sharp :: orders in @sixteenfourleg
+> Z_{34}^*=(Y_4^\sharp)^*Y_3^* :: reverse the order
+> =Y(\bar r_4)Y_3^* :: @thirteensharp
+> [DEFINED] A_{\mathbf r}=\operatorname{mat}(Z_{12}),\qquad B_{\mathbf r}=\operatorname{mat}(Z_{34}^*) :: realign the two vectors
+> [DEFINED] R_{\mathbf r}=A_{\mathbf r}B_{\mathbf r}^* :: connect the two copies of the C labels
+Both matrices take inputs from the same conjugate space. We call $R_{\mathbf r}$ the direct operator. It acts on $\mathcal H_A$. We must show that summing over all the labels is permissible before evaluating the trace. The estimate for multiplying two operators of second norm is distinct from the fourth-norm estimate for the legs.
+=seventeentracebound \|R_{\mathbf r}\|_1\le\|A_{\mathbf r}\|_2\|B_{\mathbf r}^*\|_2 :: @ndtwoproduct
+> =\|A_{\mathbf r}\|_2\|B_{\mathbf r}\|_2 :: adjoint invariance
+> =\|Z_{12}\|_2\|Z_{34}^*\|_2 :: @tensoriso
+> =\|Z_{12}\|_2\|Z_{34}\|_2 :: @pairtrace
+> \le\|Y_1\|_4\|Y_2^\sharp\|_4\|Y_3\|_4\|Y_4^\sharp\|_4 :: @holderfour for each pair
+All four factors are finite in the tube. The trace of this product can be computed by returning to the original two vectors, taking care to keep the adjoint on the correct side.
+=seventeentrace \Tr R_{\mathbf r}=\Tr(B_{\mathbf r}^*A_{\mathbf r}) :: @ndtwocycle for the compatible matrices
+> =\langle B_{\mathbf r},A_{\mathbf r}\rangle_2 :: Hilbert–Schmidt pairing
+> =\langle Z_{34}^*,Z_{12}\rangle :: @tensoriso
+> =\tau((Z_{34}^*)^*Z_{12}) :: pairing after @pairreal
+> =\tau(Z_{34}Z_{12}) :: double adjoint
+> =\tau(Z_{12}Z_{34}) :: @pairreal for second-norm factors
+> =F(\mathbf r) :: @rowproduct
+The two traces need not be traces on the same algebra. Their equality here follows from the common Hilbert space pairing. There is a second reason to keep the adjoint order explicit. An adjoint conjugates the scalar coefficients of a power series.
+For second-norm vectors $U,V$ define the following map. Here the star inside the realignment acts on the vector, while the star outside acts on the matrix.
+=seventeenmap [DEFINED] \mathcal B(U,V)=\operatorname{mat}(U)\operatorname{mat}(V^*)^* :: realigned product
+> \mathcal B(U,aV)=\operatorname{mat}(U)\operatorname{mat}(\bar a V^*)^* :: inner adjoint
+> =\operatorname{mat}(U)(\bar a\operatorname{mat}(V^*))^* :: linear realignment
+> =a\mathcal B(U,V) :: outer adjoint
+> \|\mathcal B(U,V)\|_1\le\|U\|_2\|V\|_2 :: first four lines of @seventeentracebound
+Additivity in each argument follows from additivity of all three operations. Scalar multiplication in the first argument passes through unchanged. The two conjugations in the second argument have made this a bounded bilinear map.
+Around any point in the tube take smaller closed disks inside the four strips. The legs have absolutely convergent fourth-norm power series there by @thirteencauchy and @thirteensharp. For example let $U_a,V_b$ denote coefficients of the first and second legs in $Z_{12}$, with the reflected adjoint already taken on the second. Write $t_1,t_2$ for the radii of the two smaller disks.
+=seventeenseries \sum_{a,b\ge0}\|U_a V_b\|_2 t_1^a t_2^b\le\sum_{a,b\ge0}\|U_a\|_4\|V_b\|_4 t_1^a t_2^b :: @holderfour
+> =\left(\sum_{a\ge0}\|U_a\|_4 t_1^a\right)\left(\sum_{b\ge0}\|V_b\|_4 t_2^b\right) :: factor nonnegative sums
+> <\infty :: chosen radii
+The same estimate applies to the ordered pair three and four. Thus both rows $Z_{12},Z_{34}$ have absolutely summable second-norm series at these radii. Write $U_\alpha',V_\gamma'$ for their respective two-index coefficients. For $\alpha=(a,b)$ use $t^\alpha=t_1^at_2^b$ and for $\gamma=(d,e)$ use $t^\gamma=t_3^dt_4^e$.
+=seventeenseriesproduct \sum_{\alpha,\gamma}\|\mathcal B(U_\alpha',V_\gamma')\|_1 t^\alpha t^\gamma\le\sum_{\alpha,\gamma}\|U_\alpha'\|_2\|V_\gamma'\|_2t^\alpha t^\gamma :: @seventeenmap
+> =\left(\sum_\alpha\|U_\alpha'\|_2t^\alpha\right)\left(\sum_\gamma\|V_\gamma'\|_2t^\gamma\right) :: factor nonnegative sums
+> <\infty :: @seventeenseries on the two pairs
+The resulting series converges in trace norm and represents $R_{\mathbf r}$ by continuity of the bilinear map. This proves holomorphy without extending any surface construction to complex labels.
+Now take all four parameters in the direct real box. The annular calculation @sixteenrow applies to both ordered pairs. Its two end identifications are fixed independently of the parameters. Write $U_A$ for the output identification from the physical space to $\mathcal H_A$ and $U_C$ for the input identification from $\overline{\mathcal H_C}$ to the physical space. The latter uses the conjugation specified in @sixteenunitary.
+=seventeenrowglue A_{\mathbf r}=U_A B_{12}U_C :: @sixteenrowcompare and @sixteenunitary
+> B_{\mathbf r}=U_A B_{43}U_C :: same identification on the reversed real pair
+> R_{\mathbf r}=U_A B_{12}U_C(U_A B_{43}U_C)^* :: substitute in @seventeenrows
+> =U_A B_{12}U_C U_C^*B_{43}^*U_A^* :: take the adjoint
+> =U_A B_{12} B_{43}^*U_A^* :: unitary input identification
+Thus after a complete traversal only the choice of basis at the starting cut remains. A trace does not depend on that choice.
+### The cut through the two midlines
+For an example take a rectangular torus with periods one and $2\mathrm i$. The points at heights one and minus one agree because they differ by a full vertical period. At height one half the reflected point has height minus one half and belongs to another circle. We will locate the entire fixed set and use its position to divide the propagation equally.
+!Result|The cut through the two midlines|Under A1702 and A1703 on the direct real box, reflection across the row midlines fixes two parallel circles. With the same angular origin, cutting on both gives two cylinders without a twist. A detector at a marked position can therefore return after a full cycle without a residual translation of its label.
+Use the coordinates $(S,V)$ of §16.2 on the array with both periods four. In the flat coordinate write $W=u+\mathrm i v$, with periods $1,\mathrm i z$ and $z>0$ real. The normalized reflection has already been determined by the two increments and uniqueness in @sixteenreflectmarks. For clarity let $Z_{\rm arr}=S+\mathrm i V$ denote a point on the repeated array.
+=seventeencut W(\overline{Z_{\rm arr}})=\overline{W(Z_{\rm arr})} :: @sixteenreflectmarks
+> W(Z_{\rm arr}+4)=W(Z_{\rm arr})+1 :: @sixteenmarked
+> W(Z_{\rm arr}+4\mathrm i)=W(Z_{\rm arr})+\mathrm i z :: @sixteenreflectincrement
+> W(S)=\overline{W(S)} :: first line at $V=0$
+> \operatorname{Im}W(S)=0 :: real value
+The first midline therefore lies on the real axis. The image covers this axis because it advances by one over each horizontal period and is continuous. At the other midline the reflection differs from the original point by a vertical period.
+=seventeenotherline W(S+2\mathrm i)=W(S-2\mathrm i)+\mathrm i z :: vertical increment in @seventeencut
+> =\overline{W(S+2\mathrm i)}+\mathrm i z :: reflection
+> 2\mathrm i\operatorname{Im}W(S+2\mathrm i)=\mathrm i z :: subtract the conjugate
+> \operatorname{Im}W(S+2\mathrm i)=z/2 :: divide
+The horizontal increment again fills the whole line. A third fixed circle would require another solution of the congruence between a point and its conjugate.
+=seventeenfixed W-\bar W=m+\mathrm i n z\quad(m,n\in\mathbb Z) :: fixed modulo the two periods
+> 2\mathrm i v=m+\mathrm i n z :: imaginary part of W
+> m=0 :: compare real parts
+> 2v=nz :: compare imaginary parts
+> v=nz/2 :: divide by two
+> v\bmod z\in\{0,z/2\} :: parity of n
+Figure 17.1 writes $y$ for the real value of $z$. Each half is a cylinder once we identify points on its two vertical edges.
+%midlines17
+Use the coordinate $u$ modulo one on both cuts. A point with label zero at the first cut travels along a vertical line to label zero at the second. The upward arrows mark the two positive heights. The operator order starts at the original cut with $B_{43}^*$ followed by $B_{12}$. In the first face the latter goes from $C$ at the top to $A$ at the bottom. Reversing a flat cylinder with the common labels gives the adjoint by @sixteenreverse. Its radial heat operator is self-adjoint by the real spectral multiplier there, so either direction uses the same positive heat time. On continuing upwards the return translation is purely imaginary by @seventeencut. This is why no angular translation is inserted between the two cylinders. In the units of @seventeenthermal, each height is multiplied by $2\pi$ to convert a circumference of one into a circumference of $2\pi$. The two equal lengths together therefore give the heat time $2\pi z$.
+### Regularity at a four-face junction
+Each straight cylinder still contains a seam between the two original rows. The seam goes through the points where four faces meet. For the composition rule the direction of travel and the speed assigned by the labels must agree there. A tangent alone does not determine the speed. For example take the same real axis on both sides of zero, with parameter $a$.
+=seventeenspeed [DEFINED] d(a)=a\ (a\le0),\qquad d(a)=2a\ (a>0) :: two linear parametrizations
+> d'(0-)=1 :: left slope
+> d'(0+)=2 :: right slope
+> d'(0+)-d'(0-)=1 :: subtract
+This jump would give a point mass in the second derivative. Such a seam would fail the square-integrability test for the limit of the labeled annuli.
+!Result|Regularity at a four-face junction|With A1702 and A1703 for the direct real box, the continuation round a vertex has derivative one. In @seventeenvertex the sector coordinates give matching first derivatives and a square-integrable second derivative along the seam. The seam can be smoothed in the fixed cylinder in the $H^2$ norm. A detector position therefore has a common regular label at the join.
+Use the original circle parameter on both copies of an edge. The edge identifications in @sixteentilt are Möbius after conjugating the reflected charts. The angles of the ratio rotations are real. By @sixteentiltjets and @sixteenfixedjet, at both ends the linear multiplier has modulus one in that common parameter. The four angles are right angles by the face construction in §16.2. This is the four-sector case of @sixteensectorturn. In particular the monodromy, the coordinate change after a complete circuit, has derivative one.
+Write $\xi$ for the developed coordinate vanishing at the join. Let $\kappa$ be the reciprocal translation from @sixteenreturn. A flat coordinate on a neighborhood is a regular analytic change of the local coordinate $t$ below by @sixteensectororder. Put $r=|\xi|$ and $L_r=1+|\log r|$ locally.
+=seventeenvertex \frac1\xi=\frac1t+\frac{\kappa}{2\pi\mathrm i}\log t :: @sixteensector on successive branches
+> t=\xi+O(r^2L_r) :: @sixteensectoriterate at the fixed point
+> t'=1+O(r L_r) :: @sixteensectorderivative
+> t''=O(L_r) :: @sixteensectorsecond
+For the identity return map $\kappa$ vanishes and one can take $t=\xi$. The estimates also cover nonzero translations, for which the second derivative may be unbounded. We must apply them to a curve, since the operator uses the regularity of the one-dimensional label.
+At one vertex choose a signed label $a$ increasing along the seam, with $a=0$ at the vertex. The two outward rays are separated by two right angles. Their outward velocities have equal length by the endpoint multipliers. Passage along the incoming edge reverses its outward velocity. If $v$ is the incoming edge's outward velocity in the developed chart, the two derivatives along the seam are therefore
+=seventeentangent \xi'(0-)=-v :: decreasing outward distance
+> \xi'(0+)=e^{\mathrm i\pi}v :: opposite ray at equal speed
+> =-v :: rotation by a half turn
+> (t\circ\xi)'(0\pm)=-v :: @seventeenvertex and the chain rule
+Composition with the same regular analytic change of coordinate preserves this agreement and the nonzero speed. To bound the second derivative, use the smooth regular parametrizations up to the endpoint separately on the two sides. Their first two derivatives are bounded there. The common first derivative also controls the size of the logarithm.
+=seventeenedge \xi(a)=-va+O(a^2) :: one-sided Taylor expansions
+> |\xi(a)|/|a|\longrightarrow |v|>0 :: divide in modulus
+> \log|\xi(a)|=\log|a|+O(1) :: the ratio stays bounded above and away from zero
+> (t\circ\xi)''=t''(\xi)(\xi')^2+t'(\xi)\xi'' :: second derivative chain rule
+> =O(1+|\log |a||)+O(1) :: @seventeenvertex and the bounded label derivatives
+> =O(1+|\log |a||) :: absorb the constant
+The bound persists under the final analytic change by the same chain rule. Its square is integrable on either side by @sixteencontractlog. Integration by parts on the two pieces gives opposite endpoint terms for the common tangent in @seventeentangent. Because the seam tangent agrees across the join, this cancellation excludes a point mass. The labeled seam thus has two square-integrable weak derivatives. Away from the finitely many junctions it is smooth.
+In a planar annulus chart of the straight cylinder we can now use the smooth approximation in §16.3 through @sixteendiagonal. The seam is embedded and regular, and its compact image is separated from both fixed edges. The approximations converge also in first derivative by the one-dimensional estimate @sixteenedgevariation applied to the tangent difference together with its vanishing mean for closed curves. They remain embedded and inside the cylinder as in the collar construction of §16.3. Each approximating seam carries exactly the same label on its two copies.
+### The scalar on the direct real box
+A single number multiplies the entire operator when we change a cut by the rule of @sixteencompose. Such a scalar cancels between two measurements divided by the same empty reading. It remains in a trace. There is also a second scalar from shifting the zero of energy.
+For a numerical illustration retain levels zero and one, once each, in a table with $c=12$. Choose $z=(\log2)/(2\pi)$ and multiply the unshifted table by an amplitude $\alpha=2$. These two levels are only a check on the shift. We impose no thermal inversion on this table.
+=seventeenshiftcheck e^{-2\pi z}=e^{-\log2} :: chosen period
+> =1/2 :: exponential
+> \Tr e^{-2\pi z L}=1+1/2 :: sum over the two levels
+> =3/2 :: add
+> \Tr(\alpha e^{-2\pi z L})=2(3/2) :: scalar multiplication
+> =3 :: evaluate
+> e^{2\pi zc/12}=e^{\log 2} :: chosen period and charge
+> =2 :: exponential
+> Z(z)=2(3/2) :: @seventeenthermal on these levels
+> =3 :: evaluate
+> 3/Z(z)=1 :: divide the observed trace by the shifted trace
+Here the amplitude of the unshifted table is two, but the multiplier of the shifted trace is one. We will recover the latter directly from the observed trace.
+!INPUT|A1704|
+!Result|The scalar on the direct real box|Under A1701–A1704 in the direct real box, with the same labels on both sides of each join and positive limiting annulus lengths, propagation between midlines is proportional to radial heat propagation. The multiplier of the shifted trace for one cell is $\beta(\mathbf r)=F(\mathbf r)/Z(z)$. The empty reading of the cell determines the normalization for every detector label.
+Split the traversal into four pieces. Start at the original cut just before $B_{43}^*$ acts in @seventeenrowglue. In travel order let $X_1,X_2$ be the parts of this row before and after its midline, and $X_3,X_4$ the parts of $B_{12}$ before and after its midline. Reversal of the first row uses @sixteenreverse. These four annuli have positive lengths. Each midline is an interior smooth circle, disjoint from the two edges of its row. In smooth annuli a cut along such a circle gives the original row up to a nonzero factor by @sixteencompose.
+For the limiting rows we must also justify that proportionality. Work in the fixed flat torus. Smooth each of the two original seams as described after @seventeenedge, keeping both midlines fixed. Each entire row and each piece, lifted between its two simple closed boundary curves, lies in a cylinder chart with the horizontal period identified. Exponentiating that chart gives a planar annulus chart. The distinct boundary components stay disjoint. The labeled curves converge in $H^2$. With the separated regular boundaries and positive finite limiting modulus of A1703, the lengths converge by the strip comparison after @sixteenannularreturn using @sixteenstripmark. Both conditions of @sixteenheatlimit are therefore met. The operators of all these annuli converge in Hilbert–Schmidt norm in suitable phases. The same choice of representatives can be used in every product, since the scalar in a proportionality can absorb any change of phase.
+For clarity suppose the two consecutive factors of a product are $G_n,H_n$ in operator order, with respective limits $G,H$. We will need convergence in the stronger trace norm after multiplication.
+=seventeenproduct G_nH_n-GH=G_nH_n-GH_n+GH_n-GH :: insert a mixed product
+> =(G_n-G)H_n+G(H_n-H) :: factor
+> \|G_nH_n-GH\|_1\le\|(G_n-G)H_n\|_1+\|G(H_n-H)\|_1 :: triangle inequality
+> \le\|G_n-G\|_2\|H_n\|_2+\|G\|_2\|H_n-H\|_2 :: @ndtwoproduct
+> \longrightarrow0 :: convergent second norms are bounded
+Both limiting factors are injective by the heat formula @sixteenannulus with unitary changes of labels from §16.3. Thus their product is nonzero. Denote the corresponding whole smooth row by $D_n$ and its limit by $D$. Select a nonzero $w$ and set $v=Dw$. The limiting row is also injective, so the following denominator tends to a positive number.
+=seventeenproportion G_nH_n=\lambda_n D_n :: @sixteencompose on the smooth row
+> \langle v,G_nH_n w\rangle=\lambda_n\langle v,D_n w\rangle :: fixed vectors
+> \lambda_n=\frac{\langle v,G_nH_n w\rangle}{\langle v,D_nw\rangle} :: divide for sufficiently large $n$
+> \longrightarrow\frac{\langle v,GHw\rangle}{\langle v,Dw\rangle}=:\lambda :: @seventeenproduct and convergence of $D_n$
+> GH=\lambda D :: operator norm limit in the first line
+> \lambda\ne0 :: nonzero product
+The normalized rows in @sixteenrow already contain their own nonzero factors. By absorbing these and the inverse proportionalities into one piece of each row we can choose $X_2 X_1=B_{43}^*$ and $X_4 X_3=B_{12}$. This fixes the total scalar per cell. We can group the very same pieces between midlines without making a new normalization choice.
+With the starting cut moved to the first midline the two cylinder operators, in travel order, are $K_1=X_3X_2$ and $K_2=X_1X_4$. The common seam labels on any smooth approximation make the edge generators cancel in @sixteencompose. At the round comparison cut of @sixteencompose the intermediate label changes are inverses. If the two lifts there differ by an integral spatial turn, that turn acts trivially by A1701. The two outer labels are the common flat coordinates of Figure 17.1. Each cylinder then has the same heat operator $H=e^{-\pi z L}$ up to a scalar. To recover this scalar take the vacuum matrix element. For either cylinder use $K_n^{\rm sm}$ for its approximating product and $K$ for its limit.
+=seventeenvacuum K_n^{\rm sm}=\alpha_n H :: smooth composition at the old seam
+> \langle\Omega,K_n^{\rm sm}\Omega\rangle=\alpha_n\langle\Omega,H\Omega\rangle :: take the vacuum entry
+> =\alpha_n :: unit vacuum of energy zero
+> \alpha_n\longrightarrow\langle\Omega,K\Omega\rangle :: @seventeenproduct
+> K=\langle\Omega,K\Omega\rangle H :: pass to the limit in the first line
+Both products are nonzero, so their vacuum entries are nonzero by this last equality. Denote them by $\alpha_1^{\rm cyl},\alpha_2^{\rm cyl}$ and put $\alpha=\alpha_2^{\rm cyl}\alpha_1^{\rm cyl}$. The full propagation with the new cut is
+=seventeenheat K_2 K_1=\alpha H^2 :: multiply the two cylinder operators
+> =\alpha e^{-2\pi z L} :: multiplication on each energy level
+The traces at the original cut and at the first midline coincide. In fact $X_4 X_3 X_2$ has finite second norm by @ndideal since each of its factors is bounded and $X_2$ has finite second norm. This permits cycling $X_1$ across the trace.
+=seventeenscalar F(\mathbf r)=\Tr(X_4 X_3 X_2 X_1) :: @seventeentrace and @seventeenrowglue
+> =\Tr(X_1 X_4 X_3 X_2) :: @ndtwocycle
+> =\Tr(K_2 K_1) :: definitions
+> =\alpha\Tr e^{-2\pi z L} :: @seventeenheat
+> =\alpha e^{-2\pi z c/12}Z(z) :: @seventeenthermal
+> [DEFINED] \beta(\mathbf r)=\alpha e^{-2\pi z c/12} :: absorb the energy shift
+> \beta(\mathbf r)=F(\mathbf r)/Z(z) :: divide the trace equality by $Z(z)>0$
+All these geometric operations used real tilts in the direct box. The final division used the sign of a real thermal sum. Neither step requires a statement about the zeros of a complex trace.
+## 17.2 | The two cycle directions
+After closing one cell every label has been summed. A repetition before closure keeps track of which states can return after several traversals. We will compute these returns first along the axis perpendicular to the midlines, then along the other axis. To use the same row construction a second time we have to change which arcs carry the detectors. We also need to track the origins of the labels in this change.
+### Direct repetition
+Use the two levels and the amplitude of @seventeenshiftcheck. In the order of increasing energy, the actual cell has diagonal entries two and one. Compare closing the two cells together with multiplying the two closed traces.
+=seventeenrepeattrial \Tr(\operatorname{diag}(2,1)^2)=2^2+1^2 :: squares of the two entries
+> =5 :: add
+> (\Tr\operatorname{diag}(2,1))^2=3^2 :: one-cell value from @seventeenshiftcheck
+> =9 :: square
+> Z(2z)=e^{4\pi z}+1 :: shifted levels minus one and zero
+> =e^{2\log 2}+1 :: chosen $z$
+> =5 :: evaluate
+The trace at twice the heat length agrees with the value five. The amplitude relative to the shifted trace is one here. In general we must repeat the amplitude with each cell as well.
+!Result|Direct repetition|Under A1701–A1704 in the direct real box, $\Tr(R_{\mathbf r}^p)=\beta(\mathbf r)^p Z(pz)$ for every positive integer $p$. For each fixed $p$ the trace can be taken after the limit of smooth seams. The sum over detector labels is delayed until the last return.
+Write $G=X_4X_3X_2$ and $H_1=X_1$, using the factors of §17.1. Both have finite second norm. To move the cut we cycle only the rightmost factor. The string $(GH_1)^{p-1}G$ has finite second norm by @ndideal, also when $p=1$ since the zeroth power is the identity.
+=seventeencyclic \Tr(R_{\mathbf r}^p)=\Tr((GH_1)^p) :: unitary conjugation in @seventeenrowglue
+> =\Tr\big((GH_1)^{p-1}G H_1\big) :: isolate the last pair
+> =\Tr\big(H_1(GH_1)^{p-1}G\big) :: @ndtwocycle
+> =\Tr((H_1G)^p) :: group the alternating string into $p$ pairs
+> =\Tr((K_2 K_1)^p) :: definitions in §17.1
+The new starting cut belongs to a straight circle. At each passage through this circle the same unshifted propagation acts. We can therefore raise its diagonal action to the required power.
+=seventeendirect \Tr(R_{\mathbf r}^p)=\Tr((\alpha e^{-2\pi z L})^p) :: @seventeenheat
+> =\alpha^p\Tr((e^{-2\pi z L})^p) :: extract the scalar
+> =\alpha^p\Tr e^{-2\pi pz L} :: spectral calculus
+> =\alpha^p e^{-2\pi pzc/12} Z(pz) :: @seventeenthermal at $pz$
+> =(\alpha e^{-2\pi zc/12})^p Z(pz) :: combine powers
+> =\beta(\mathbf r)^p Z(pz) :: @seventeenscalar
+Thus the heat time increases in proportion to the number of cells. To compare with a repetition performed before taking the seam limit we still need a continuity estimate for the power.
+Let $T_n$ be the one-cell product on an approximation with limit $T$. The paired products converge in trace norm by @seventeenproduct. To apply the product estimate again we need convergence of each pair in second norm. For a trace-class difference $E$, let $s_j$ denote its nonnegative singular values.
+=seventeenclass \|E\|_2^2=\sum_j s_j^2 :: singular-value definition in @ndideal
+> \le\sum_j s_j\left(\sum_k s_k\right) :: each $s_j$ is bounded by the entire sum
+> =\left(\sum_j s_j\right)^2 :: factor the common finite sum
+> =\|E\|_1^2 :: trace norm in @ndideal
+> \|E\|_2\le\|E\|_1 :: nonnegative square roots
+The differences of the paired products from their limits thus tend to zero in second norm. Applying @seventeenproduct to those pairs gives trace norm convergence of the entire cell. Choose $M_0\ge1$ larger than all the resulting operator norms including that of $T$. No commutativity is needed. For $0\le j\le p$ put $D_j=T_n^{p-j}T^j$.
+=seventeentelescope T_n^p-T^p=D_0-D_p :: endpoint values
+> =\sum_{j=0}^{p-1}(D_j-D_{j+1}) :: telescope
+> =\sum_{j=0}^{p-1}T_n^{p-1-j}(T_n-T)T^j :: factor on the two sides
+> \|T_n^p-T^p\|_1\le\sum_{j=0}^{p-1}\|T_n^{p-1-j}(T_n-T)T^j\|_1 :: triangle inequality
+> \le\sum_{j=0}^{p-1}M_0^{p-1-j}\|T_n-T\|_1 M_0^j :: @ndideal on both sides
+> =\sum_{j=0}^{p-1}M_0^{p-1}\|T_n-T\|_1 :: add exponents
+> =pM_0^{p-1}\|T_n-T\|_1 :: equal terms
+> \longrightarrow0 :: fixed $p$ and trace norm convergence
+Trace continuity in @diagtrace gives the same limiting return whichever order is chosen. The multiplier in this estimate depends on the degree. We have no estimate here uniform in the number of returns.
+### The opposite algebra and the exchanged rows
+Move the two detectors from $A,C$ to $B,D_{\rm arc}$. Two-interval duality identifies the new algebra with the commutant. We first compare the new and old trace without trying to match any circles on the surface.
+In the finite convention A1301 take one nonzero table entry with amplitude $\mathrm i$, row weight $1/16$ and column weight one. Put the remaining row probability on an unused row. The new entry uses the same amplitude with its row and column exchanged. Take $r=1/16$, so the new tilt is $3/16$. At the chosen entries @finiteleg gives
+=seventeenentry Y(1/16)=(1/16)^{-1/16}\mathrm i\,1^{-3/16} :: original weights
+> =2^{1/4}\mathrm i :: powers of two
+> Y'(3/16)=1^{-3/16}\mathrm i\,(1/16)^{-1/16} :: exchanged weights
+> =2^{1/4}\mathrm i :: powers of two
+Entrywise conjugation would have changed the sign of the imaginary entry. In a table we need the linear transpose. In the field calculation this is the passage to the opposite algebra from §11.3.
+!Result|The opposite algebra and the exchanged rows|With A1701–A1703 throughout the open tube, cycle to $B,C,D_{\rm arc},A$ and set $\mathbf r'=(s_1,s_4,s_3,s_2)$. Then $P'=Q^{\rm t}$, the spatial generator changes sign under transposition and $Y'(1/4-r)=Y(r)^{\rm t}$. The trace-class family $R_{\mathbf r}^{\rm v}$ of @seventeenopposite is holomorphic with trace $F(\mathbf r)$. Exchanging the two observed arcs for the two gaps leaves the complete one-cell reading unchanged with these new tilts.
+Write $\mathcal T V=V^{\rm t}$ for this map. It is linear and reverses products by @splittranspose. The auxiliary vacuum can be chosen the same on both sides as in @splittransweight. The right cut in @transcut gives the domain on measurable operators. Write $\tau'$ for the density trace on the exchanged side. It agrees on transposed positive integrable densities with $\tau$ by @splittranseval at the identity and hence on the whole first class by linearity. The transpose also commutes with translation of the auxiliary variable by §11.3, so it preserves the degree of a measurable operator.
+For $k=1,2$ take $V$ in the class of exponent $2k$. The square of the absolute value after transposition involves the original factors in the reverse order. The $k$th power of this square is of degree one.
+=seventeentransnorm (V^{\rm t})^*V^{\rm t}=(V^*)^{\rm t}V^{\rm t} :: transpose preserves adjoints
+> =(VV^*)^{\rm t} :: @splittranspose extended after @transcut
+> ((V^{\rm t})^*V^{\rm t})^k=((VV^*)^{\rm t})^k :: raise to the power $k$
+> =((VV^*)^k)^{\rm t} :: reversing identical factors leaves their order immaterial
+> \|V^{\rm t}\|_{2k}^{2k}=\tau'(((V^{\rm t})^*V^{\rm t})^k) :: @halfvector for $k=1$, fourth power in @holderfour for $k=2$
+> =\tau'(((VV^*)^k)^{\rm t}) :: substitute the fourth line
+> =\tau((VV^*)^k) :: @splittranseval on this positive density
+> =\tau((V^*V)^k) :: cycle the first $V$ to the end by @pairreal for $k=1$ or @cycleline for $k=2$
+> =\|V\|_{2k}^{2k} :: the same norm formulas in the original space
+> \|V^{\rm t}\|_{2k}=\|V\|_{2k} :: nonnegative root
+Transposition preserves the second norm of every row and the fourth norm of every leg. For the fourth power the factors grouped for that interchange have degrees one quarter and three quarters, just as in @holderfour. These conclusions are unchanged by the change of auxiliary reference in §11.3.
+Let $M$ be the vacuum in the original density representation. The vacuum represents the same state after exchange, with vector $M'=\mathcal T M$ because the positive representative transposes. The product of the two old right marginal states is now the reference on the left. The product of the old left marginal states is the new reference on the right. Use $P'=Q^{\rm t}$ and $Q'=P^{\rm t}$. For any second-norm vector $V$ compare the real-time groups before taking unbounded generators.
+=seventeengroup \mathcal T(e^{\mathrm i tX}V)=(P^{\mathrm i t}VQ^{-\mathrm i t})^{\rm t} :: @imagresult for faithful references
+> =(Q^{-\mathrm i t})^{\rm t}V^{\rm t}(P^{\mathrm i t})^{\rm t} :: reverse the order
+> =(Q^{\rm t})^{-\mathrm i t}V^{\rm t}(P^{\rm t})^{\mathrm i t} :: spectral calculus on the positive densities
+> =(P')^{-\mathrm i t}V^{\rm t}(Q')^{\mathrm i t} :: new references
+> =e^{-\mathrm i tX'}\mathcal T V :: @imagresult on the exchanged algebra
+> \mathcal T X\mathcal T^{-1}=-X' :: uniqueness of the generator in @clocklaw
+The second-norm isometry is onto, since returning to the original algebra undoes the transpose. The corresponding spectral projections therefore move by unitary conjugation. For a complex $r$ in the strip put $s=1/4-r$. Both exponentials on the vacuum below are defined by @legrelations on the respective algebras. Conjugation transports their domains as well by the square integral in @funcdom.
+=seventeenleg (P')^{1/4}Y(r)^{\rm t}=(Q^{1/4})^{\rm t}Y(r)^{\rm t} :: $P'=Q^{\rm t}$ and spectral calculus
+> =(Y(r)Q^{1/4})^{\rm t} :: reverse the product
+> =\mathcal T(e^{-rX}M) :: first product of @legrelations
+> =e^{rX'}M' :: @seventeengroup by spectral calculus
+> =e^{(1/4-s)X'}M' :: complement of the new tilt
+> =(P')^{1/4}Y'(s) :: second product of @legrelations
+> Y'(s)=Y(r)^{\rm t} :: left multiplication is injective after @fourorbit
+The exchanged leg at the complementary tilt is the transpose of the original leg at its original tilt. All products with a fourth root here are elements of the second class by @holderfour. Faithfulness on the new left side is essential to the cancellation. In particular this calculation needs no bounded inverse of a density.
+For the exchanged order the original faces are read around the cell starting with one, then four, three and two. This reverses the order of the neighbors of one. The direction of travel giving this order will be checked with the axes below. A fixed permutation of the input labels, if used to order the factors, acts on both matrices on the same side. For its unitary $V_0$ the total product contains $V_0 V_0^*=\mathbf1$ as in @seventeenrowglue. Suppress this permutation. Reflection in the real axis commutes with the complement of a tilt, so sharp and transpose satisfy
+=seventeensharp (Y')^\sharp(s)=Y'(\bar s)^* :: @thirteensharp
+> =Y'(1/4-\bar r)^* :: take the conjugate of $s$
+> =(Y(\bar r)^{\rm t})^* :: @seventeenleg
+> =(Y(\bar r)^*)^{\rm t} :: transpose preserves adjoints
+> =(Y^\sharp(r))^{\rm t} :: @thirteensharp
+Taking the reflected adjoint commutes with this exchange. At the complementary tilt the new reflected adjoint is the transpose of the old reflected adjoint. In @seventeenrows the second vector comes from the adjoint of the last pair. For the new order the two vectors before realignment are the exchanged rows
+=seventeennewrows C_1=Y'(s_1)(Y')^\sharp(s_4) :: first pair
+> =Y_1^{\rm t}(Y_4^\sharp)^{\rm t} :: @seventeenleg and @seventeensharp
+> =(Y_4^\sharp Y_1)^{\rm t} :: reverse the product
+> C_2=Y'(\bar s_2)Y'(s_3)^* :: reversed last pair from @seventeenrows
+> =Y(\bar r_2)^{\rm t}(Y_3^{\rm t})^* :: @seventeenleg on each entry
+> =Y(\bar r_2)^{\rm t}(Y_3^*)^{\rm t} :: adjoint
+> =(Y_3^*Y(\bar r_2))^{\rm t} :: reverse the product
+Use $\operatorname{mat}'$ for realignment on $B,D_{\rm arc}$. We call the product of the resulting matrices, with the second adjointed, the transverse operator. Since taking complements and permuting the entries gives a holomorphic map of the tube into itself, the trace class and holomorphy assertions of @seventeenseriesproduct apply directly.
+=seventeenopposite [DEFINED] R_{\mathbf r}^{\rm v}=\operatorname{mat}'(C_1)\operatorname{mat}'(C_2)^* :: connect the new input labels
+> \Tr R_{\mathbf r}^{\rm v}=\tau'(C_1 C_2^*) :: @seventeentrace in the exchanged order
+> =\tau'((Y_4^\sharp Y_1)^{\rm t}((Y_3^*Y(\bar r_2))^*)^{\rm t}) :: @seventeennewrows and preservation of adjoints
+> =\tau'((Y_4^\sharp Y_1)^{\rm t}(Y_2^\sharp Y_3)^{\rm t}) :: take the inner adjoint
+> =\tau'((Y_2^\sharp Y_3 Y_4^\sharp Y_1)^{\rm t}) :: reverse the two factors
+> =\tau(Y_2^\sharp Y_3 Y_4^\sharp Y_1) :: preservation of the trace
+> =\tau(Y_1Y_2^\sharp Y_3Y_4^\sharp) :: interchange the last leg with three legs by @cycleline
+> =F(\mathbf r) :: @rowproduct
+The cyclic interchange uses complementary degrees one quarter and three quarters, as in @holderfour. The calculation determines the one-cell trace only. The spaces on which the two operators act can differ, and the calculation gives no equality of traces of higher powers.
+### The exchanged period
+Moving the starting mark from the first endpoint to the second exchanges the two cycle directions. A relabeling of just the endpoints would still allow an error in the position of a detector inside an edge. We check also the point where the unrotated ratio has a prescribed value.
+For example take $x=1/4$. The old third mark is four and the new one is $4/3$. The midpoint in the old second interval in the line chart is $5/2$. Its old ratio of distances from the ends is one. The fractional map sending the old second mark to zero, the old third mark to one and zero to infinity acts there as follows.
+=seventeenorigintrial g(5/2)=\frac43\,\frac{5/2-1}{5/2} :: substitute the point
+> =\frac43\,\frac{3/2}{5/2} :: subtract
+> =\frac43\,\frac35 :: clear halves
+> =4/5 :: multiply
+> H'_0(g(5/2))=\frac{4/5}{1-4/5} :: first ratio in the new chart
+> =\frac{4/5}{1/5} :: subtract
+> =4 :: divide
+The factor four changes the origin of the logarithm of the ratio. The normalized side label in @sixteenedges already includes a scale factor. We must check that these two effects agree.
+!Result|The exchanged period|Under A1702 for real tilts, the exchanged cross-ratio is $x'=1-x$. With the corresponding complementary tilts the face axes change by $(u',v')=(v,-u)$. The new marked periods before normalization are $\mathrm i z,-1$, giving period parameter $1/z$. The detector keeps the label prescribed on the shared edge, including its origin.
+By @oddsfield the cyclically next pair of arcs has cross-ratio $1-x$. Write $R_{\rm f}=1/x$ and $R'_{\rm f}=1/(1-x)$. Both exceed one. Primes on the ratios designate the new chart. The required map of endpoints has real coefficients and positive determinant $R'_{\rm f}$, so it preserves the upper half-plane.
+=seventeenmarks [DEFINED] g(\zeta)=R'_{\rm f}(\zeta-1)/\zeta :: zero at one and pole at zero
+> g(1)=0 :: numerator vanishes
+> g(R_{\rm f})=R'_{\rm f}(1-1/R_{\rm f}) :: divide the numerator by $R_{\rm f}$
+> =R'_{\rm f}(1-x) :: reciprocal of the third mark
+> =1 :: definition of the new third mark
+> g(\infty)=R'_{\rm f} :: leading coefficients
+> g(0)=\infty :: nonzero numerator at the pole
+We compare the two ratio coordinates on the open edges. First take a point on the old second side. Its new first ratio uses the distance to the new mark one in the denominator.
+=seventeenfirstorigin 1-g(\zeta)=\frac{(1-x)\zeta-(\zeta-1)}{(1-x)\zeta} :: common denominator
+> =\frac{1-x\zeta}{(1-x)\zeta} :: cancel
+> H'_0(g(\zeta))=\frac{g(\zeta)}{1-g(\zeta)} :: @sixteenedges in the new chart
+> =\frac{\zeta-1}{1-x\zeta} :: cancel the common denominator
+> =\frac{R_{\rm f}(\zeta-1)}{R_{\rm f}-\zeta} :: multiply above and below by $R_{\rm f}$
+> =R_{\rm f}J_0(\zeta) :: @sixteenedges
+The new first ratio is the old second ratio multiplied by the position of the old third mark, the reciprocal of the old cross-ratio. The new second side is the old third side. Its original labels come from the first side by the half turn $\iota$ of @sixteenopposite. Compute the new second ratio first at a general point to separate the change of chart from the half turn.
+=seventeensecondorigin R'_{\rm f}-g(\zeta)=R'_{\rm f}\left(1-\frac{\zeta-1}\zeta\right) :: factor
+> =R'_{\rm f}/\zeta :: subtract
+> J'_0(g(\zeta))=\frac{g(\zeta)-1}{R'_{\rm f}-g(\zeta)} :: @sixteenedges in the new chart
+> =\frac{(x\zeta-1)/((1-x)\zeta)}{1/((1-x)\zeta)} :: use @seventeenfirstorigin and the second line
+> =x\zeta-1 :: cancel
+> =(\zeta-R_{\rm f})/R_{\rm f} :: write in terms of the old mark
+> J'_0(g(\iota(\zeta)))=(\iota(\zeta)-R_{\rm f})/R_{\rm f} :: substitute the opposite point
+> =\frac{R_{\rm f}-1}{R_{\rm f}}H_0(\zeta) :: @sixteenopposite
+> =(1-x)H_0(\zeta) :: simplify the factor
+Before the half turn, the new second ratio measures the complex displacement from the old third mark in units of that mark’s position. After the half turn it is the old first ratio multiplied by the complementary cross-ratio. For each real face write $\theta=2\pi r$ and $\beta_{\rm f}=\pi/2-\theta$. The new first angle uses the complementary tilt. It is the old second angle, while the new second angle is the old first. On the old second side use the parameter $v$ increasing from minus one to one. By @sixteenedges the phase on that side is $e^{\mathrm i\beta_{\rm f}}$.
+=seventeenfirstlabel \theta'=2\pi(1/4-r) :: new first angle
+> =\pi/2-\theta :: expand
+> =\beta_{\rm f} :: complement
+> H'_0(g(\zeta))=R_{\rm f} e^{\mathrm i\beta_{\rm f}}\sqrt x\,\frac{1+v}{1-v} :: @seventeenfirstorigin with @sixteenedges
+> =e^{\mathrm i\beta_{\rm f}}\frac1{\sqrt x}\frac{1+v}{1-v} :: $R_{\rm f}\sqrt x=1/\sqrt x$
+> =e^{\mathrm i\theta'}\frac1{\sqrt x}\frac{1+v}{1-v} :: substitute the first angle of the new chart
+> =\frac{e^{\mathrm i\theta'}}{\sqrt{1-x'}}\frac{1+v}{1-v} :: substitute $x'=1-x$
+> u'=v :: compare the injective first parameter of @sixteenedges
+The chart factor converts the old square-root scale into exactly the reciprocal square-root scale required on the new first side. Once that scale is removed, the new horizontal label is the old vertical label. On the old first side start with label $w$. Its opposite point on the third side has horizontal coordinate $u=-w$ by the sign reversal in @sixteenpullchart. The first side runs to the right and the third to the left. The new second side runs upward.
+=seventeensecondlabel \beta'_{\rm f}=\pi/2-\beta_{\rm f} :: first angle from @seventeenfirstlabel
+> =\theta :: complement
+> J'_0(g(\iota(\zeta)))=(1-x)\frac{e^{\mathrm i\theta}}{\sqrt{1-x}}\frac{1+w}{1-w} :: @seventeensecondorigin with @sixteenedges
+> =e^{\mathrm i\theta}\sqrt{1-x}\frac{1+w}{1-w} :: cancel a square root
+> =e^{\mathrm i\beta'_{\rm f}}\sqrt{x'}\frac{1+w}{1-w} :: exchanged angle and ratio
+> v'=w :: compare the injective second parameter of @sixteenedges
+> =-u :: opposite point
+At the opposite point the new vertical label is the negative of the old horizontal coordinate. The other two sides follow from the old and new half turns. Conjugating the old half turn by $g$ interchanges the first and third new marks and the second and fourth new marks. A Möbius map is fixed by three images by §5.2, so this is the new half turn. It reverses both side directions in either chart.
+We can also check the interior length elements. Write $a,b$ for the horizontal and vertical factors of @sixteenmetric. The complementary angles interchange the cosine and sine in these factors.
+=seventeenmetric a'(v)=\sqrt{1-x'}(1+v^2)+\cos\theta'(1-v^2) :: @sixteenhorizontal
+> =\sqrt x(1+v^2)+\cos\theta'(1-v^2) :: exchanged ratio
+> =\sqrt x(1+v^2)+\sin\theta(1-v^2) :: complementary angle
+> =b(v) :: @sixteenvertical
+> b'(-u)=\sqrt{x'}(1+u^2)+\sin\theta'(1-u^2) :: @sixteenvertical and even powers
+> =\sqrt{1-x}(1+u^2)+\sin\theta'(1-u^2) :: exchanged ratio
+> =\sqrt{1-x}(1+u^2)+\cos\theta(1-u^2) :: complementary angle
+> =a(u) :: @sixteenhorizontal
+Thus the horizontal length in the new face is the old vertical length and the upward length runs in the old negative horizontal direction. For neighboring faces we must track the reflected labels as well. Denote the change on a single face by $T$. A reflection in either coordinate before the change acts in the other coordinate afterward.
+=seventeenreflections [DEFINED] T(u,v)=(v,-u) :: @seventeenfirstlabel and @seventeensecondlabel
+> T(-u,v)=(v,-(-u)) :: reflect the first input
+> =(v,u) :: negate twice, reversing the second output
+> T(u,-v)=(-v,-u) :: reflect the second input, reversing the first output
+> T(-u,-v)=(-v,-(-u)) :: reflect both inputs
+> =(-v,u) :: negate twice, reversing both outputs
+The signed exchange therefore carries the matching labels across the singly and doubly reflected faces of the entire repeated array. In its coordinates $S,V$ the centers were $(0,0),(2,0),(2,-2),(0,-2)$ for faces one through four, respectively. The new centers follow by rotating, then adding periods of four where necessary.
+=seventeencenters [DEFINED] (S',V')=(V,-S) :: signed exchange of the axes
+> (0,0),(2,0),(2,-2),(0,-2)\ \longmapsto\ (0,0),(0,-2),(-2,-2),(-2,0) :: apply to the four centers in order
+> \equiv(0,0),(0,-2),(2,-2),(2,0)\pmod4 :: add four to negative horizontal coordinates
+Hence the top row now contains one and four, the bottom row two and three. The new order for the row contraction is exactly the order of @seventeennewrows. The new positive horizontal step traverses the old vertical period, and the new positive vertical step traverses the old horizontal period backward.
+=seventeenexchange (\omega'_1,\omega'_2)=(\mathrm i z,-1) :: old increments in @seventeencut
+> \mathrm i z'=\omega'_2/\omega'_1 :: normalize the first period to one by @sixteenmarked
+> =-1/(\mathrm i z) :: substitute
+> =\mathrm i/z :: reciprocal of the imaginary unit
+> z'=1/z :: divide by $\mathrm i$
+After normalization the new period parameter is the reciprocal of the old one. The positive sign is needed for a positive heat length in the new direction. A bare exchange of the coordinates without reversing one axis would have given the wrong sign.
+### Transverse repetition on its real box
+When $r$ is close to zero it is the new tilt that is close to one quarter. Take four equal sample tilts $r=1/128$ to see the direction of this change. The size of the real box needed for sewing depends on the geometry.
+=seventeenendcheck s=1/4-1/128 :: sample complement
+> =31/128 :: subtract
+> 1/4-s=1/4-31/128 :: distance of the new tilt from the upper end
+> =1/128 :: subtract
+This check gives the distance from the end. It does not fix an admissible neighborhood size. For a check of the heat time, a cell with period parameter two has exchanged parameter one half. Three copies along the exchanged direction have total heat time
+=seventeentime 2\pi p/z=2\pi\cdot 3/2 :: choose $z=2$ and $p=3$
+> =3\pi :: cancel
+The time is measured with the exchanged circumference set to $2\pi$. The amplitude at this new scale still has to be found from the one-cell trace.
+!Result|Transverse repetition on its real box|Under A1701–A1704 in the exchanged real box, $\Tr((R_{\mathbf r}^{\rm v})^p)=\beta(\mathbf r)^p Z(p/z)$ with $\beta(\mathbf r)=F(\mathbf r)/Z(z)$ there. The one-cell normalization of the transverse return can be computed using the original detectors.
+By @seventeencenters the exchanged geometry is the direct construction on the permuted, complemented tilts. Choose all original $r_j$ real, positive and sufficiently small that the new tilts are in its direct box. The cyclic rotation preserves the assumptions on the four arcs and gives faithful product references on the new pair by A1703. The marked charts satisfy the hypotheses of the cut calculation by @seventeenfirstlabel and @seventeensecondlabel. Thus @seventeenscalar applies with the exchanged period. Denote the shifted multiplier obtained this way by $\beta_{\rm v}$.
+=seventeencommon \beta_{\rm v}=\frac{\Tr R_{\mathbf r}^{\rm v}}{Z(1/z)} :: one cell with @seventeenexchange
+> =\frac{F(\mathbf r)}{Z(1/z)} :: @seventeenopposite
+> =\frac{F(\mathbf r)}{Z(z)} :: real thermal inversion in A1701
+> [DEFINED] \beta(\mathbf r)=F(\mathbf r)/Z(z) :: same quotient on this real box
+The denominators are strictly positive since there is at least one vacuum contribution and every term is positive. For a return of higher degree, the period of a single exchanged cell enters once for each traversal.
+=seventeentransverse \Tr((R_{\mathbf r}^{\rm v})^p)=\beta_{\rm v}^p Z(pz') :: @seventeendirect in the exchanged chart
+> =\beta_{\rm v}^p Z(p/z) :: @seventeenexchange
+> =\beta(\mathbf r)^p Z(p/z) :: @seventeencommon
+The two formulas use the same quotient but have been obtained near different ends of the real interval. In particular no tilts have yet been shown to admit both computations by smooth cuts. In the next section we compare the results without requiring the two real boxes to intersect.
+## 17.3 | Continuation through trace zeros
+For complex tilts we still have the two operators and their power traces. We also have the complex parameter from §16.2, whose real part is positive. The remaining task is to connect these analytic quantities by a common multiplier, including at a possible zero of the shifted trace. We will first move the denominator across the equality, then use a second trace at a longer time to control the quotient near the zero.
+### The quotient away from zeros
+A finite list of levels illustrates the danger in division. Take one state of energy zero and two of energy one. Write $B(w)$ for the unshifted trace of this list. These levels test complex damping only. At $w_0=(\log 2)/(2\pi)+\mathrm i/2$ the damping and phase have the values
+=seventeenzero e^{-2\pi w_0}=e^{-\log 2-\mathrm i\pi} :: substitute $w_0$
+> =e^{-\log2}e^{-\mathrm i\pi} :: split the exponent
+> =-1/2 :: evaluate
+> B(w_0)=1+2(-1/2) :: add the vacuum and the two excited states
+> =0 :: cancel
+The vacuum energy shift multiplies this zero by a nonzero exponential. Taking a quotient at this point would require a separate argument, even though the real part of the time is positive.
+!Result|The quotient away from zeros|Under A1701–A1704 the two identities @seventeenquotient hold throughout the open tube. Wherever $Z(z)\ne0$ they give both power traces with the same meromorphic quotient $F(\mathbf r)/Z(z)$. Thus the real-box detector calculation fixes the complex readings at every such point.
+Here $z=z(\mathbf r)$ is holomorphic by the series after @sixteenopseries and has positive real part by @sixteenpositive. By @seveninverse its reciprocal has positive real part as well. The discrete spectrum, common charge and finite positive-time sums of A1701 give exactly the hypotheses of @tracemajor, @seventail and @sevencircle. Thus the shifted trace is holomorphic at each of the three arguments $z,pz,p/z$ for every fixed positive integer $p$.
+To see that taking a power of a row operator also preserves holomorphy, let $D$ and $E$ be trace-class operators on the same Hilbert space. The product of their trace norms controls the trace norm of their product.
+=seventeenpowernorm \|DE\|_1\le\|D\|\|E\|_1 :: @ndideal
+> \le\|D\|_1\|E\|_1 :: largest singular value is at most the sum
+> |\Tr(DE)|\le\|DE\|_1 :: @diagtrace
+Consequently the absolutely converging local operator series of @seventeenseriesproduct can be multiplied a fixed number of times, since at every multiplication the new sum of norm bounds is at most the product of the two old sums. The trace acts continuously term by term. This applies to both $R_{\mathbf r}$ and $R_{\mathbf r}^{\rm v}$ by @seventeenopposite.
+Write $D(\mathbf r)=Z(z(\mathbf r))$ for the scalar denominator and put $T_p=\Tr(R_{\mathbf r}^p)$, $T_p^{\rm v}=\Tr((R_{\mathbf r}^{\rm v})^p)$. We first compute on each family's own box, where the denominator is positive.
+=seventeenboxes T_p=(F/D)^p Z(pz) :: @seventeendirect on the direct box
+> D^p T_p=F^p Z(pz) :: multiply by $D^p$
+> T_p^{\rm v}=(F/D)^p Z(p/z) :: @seventeentransverse on the exchanged box
+> D^p T_p^{\rm v}=F^p Z(p/z) :: multiply by $D^p$
+Each equality without a quotient compares holomorphic functions on the whole tube. The one-variable identity theorem is enough to enlarge the set on which they agree. For each such equality let $h$ be its left side minus its right side. Write $J_1,\ldots,J_4$ for the four real intervals of the applicable box and $S$ for the open strip of a single tilt. Holding three parameters fixed gives a holomorphic function of the fourth on the connected strip. Each $J_j$ has accumulation points inside that strip.
+=seventeenextend h=0\ \text{on }J_1\times J_2\times J_3\times J_4 :: @seventeenboxes
+> h=0\ \text{on }S\times J_2\times J_3\times J_4 :: @fiveidentity in the first variable
+> h=0\ \text{on }S\times S\times J_3\times J_4 :: @fiveidentity in the second variable
+> h=0\ \text{on }S\times S\times S\times J_4 :: @fiveidentity in the third variable
+> h=0\ \text{on }S^4 :: @fiveidentity in the fourth variable
+This argument uses the first box for the first difference and the other box for the other difference. We have proved both equations at every common argument.
+=seventeenquotient D^p T_p=F^p Z(pz) :: first difference vanishes
+> D^p T_p^{\rm v}=F^p Z(p/z) :: second difference vanishes
+> [DEFINED] \beta=F/D\quad(D\ne0) :: quotient with a nonzero denominator
+Here meromorphic means expressible locally as the quotient of two holomorphic functions with the denominator not identically zero. The denominator is positive on each real box. It cannot vanish throughout any smaller open set, since that set contains a product of four disks and the argument of @seventeenextend on these disks would force it to vanish on the whole tube. Division by $D^p$ is therefore valid on a dense open subset. At the remaining points the equations alone could lose information through multiplication by zero.
+### Removable zeros in the scalar
+Keep the finite spectrum of @seventeenzero. Although the first trace vanishes, at a larger degree the positive vacuum term exceeds the sum of the absolute values of the other terms. At degree three,
+=seventeenlarger B(3w_0)=1+2(e^{-2\pi w_0})^3 :: unshifted trace
+> =1+2(-1/2)^3 :: @seventeenzero
+> =1-1/4 :: evaluate the excited contribution
+> =3/4 :: subtract
+Thus a trace for several traversals can carry information about the cell even when the first trace cancels. We only need to find one such degree on a neighborhood of each point.
+!Result|Removable zeros in the scalar|Under A1701–A1704 the unshifted trace at $pz$ converges to the positive vacuum multiplicity uniformly for $z$ in any compact subset of the open right half-plane as $p$ tends to infinity through positive integers. The quotient of @seventeenquotient extends holomorphically across every zero of $D$. The normalization of the detector readings can be continued through a vanishing one-cell thermal trace.
+Denote the number of zero-energy states of $L$ by $g_0$. It is positive because the vacuum is present, and finite by @sevenfinite with threshold zero. Here A702 in A1601 fixes $g_0=1$. We keep the multiplicity visible to identify the limiting term. On a compact subset of the right half-plane take $\eta>0$ no larger than the least real part there. To control all the complex traces at once, remove the common shift and then separate the zero-energy terms.
+=seventeenlargedegree [DEFINED] B(w)=e^{-2\pi wc/12}Z(w) :: unshifted trace for the full spectrum
+> B(pz)=\sum_j e^{-2\pi pz d_j} :: @seventeenthermal with the convergent complex series of §7.1
+> B(pz)-g_0=\sum_{d_j>0}e^{-2\pi pz d_j} :: zero-energy terms each equal one
+> |B(pz)-g_0|\le\sum_{d_j>0}|e^{-2\pi pz d_j}| :: triangle inequality
+> =\sum_{d_j>0}e^{-2\pi p(\operatorname{Re}z)d_j} :: modulus
+> \le\sum_{d_j>0}e^{-2\pi p\eta d_j} :: lower bound on the real part
+The last bound does not depend on $z$. Each term in it tends to zero because its energy is strictly positive. For the counting measure on these states there is a summable majorant independent of the degree.
+=seventeenmajor e^{-2\pi p\eta d_j}\le e^{-2\pi\eta d_j} :: $p\ge1$
+> \sum_{d_j>0}e^{-2\pi\eta d_j}\le B(\eta) :: include vacuum terms
+> <\infty :: A1701
+> \lim_{p\to\infty}\sum_{d_j>0}e^{-2\pi p\eta d_j}=\sum_{d_j>0}\lim_{p\to\infty}e^{-2\pi p\eta d_j} :: @ninedom
+> =0 :: termwise limit
+This gives uniform convergence by @seventeenlargedegree. Now fix a zero of $D$ and a small closed product of disks centered there inside the tube. The image of this compact set under $z$ is compact in the right half-plane by @sixteenpositive and continuity. Choose one positive integer $p$ so large that the last sum in @seventeenlargedegree is less than $g_0/2$ on this set.
+=seventeenlower |B(pz)|\ge g_0-|B(pz)-g_0| :: reverse triangle inequality
+> >g_0/2 :: choice of degree
+> |Z(pz)|=|e^{2\pi pzc/12}|\,|B(pz)| :: undo the shift
+> \ge|B(pz)| :: $c>0$ and $\operatorname{Re}z>0$
+> >g_0/2 :: first bound
+On the same closed set choose $C\ge1$ bounding $|T_p|$ by continuity. Wherever $D$ is nonzero the first equality of @seventeenquotient now gives
+=seventeenremovable T_p=(F/D)^p Z(pz) :: divide by $D^p$
+> (F/D)^p=T_p/Z(pz) :: divide by the nonzero trace from @seventeenlower
+> |F/D|^p=|T_p|/|Z(pz)| :: modulus
+> \le C/|Z(pz)| :: bound the numerator
+> \le 2C/g_0 :: @seventeenlower
+> |F/D|\le (2C/g_0)^{1/p} :: increasing positive real root
+The root bounds a magnitude. It does not select a value of a complex root. The value of the quotient at nearby regular points is already known. We use those values to fill each missing point.
+### Extension from parallel disks
+Let $\mathbf r_0$ be the zero under consideration. We need a complex line through it on which $D$ does not vanish identically. The local power series of $D$ is not the zero series by the density statement after @seventeenquotient. Let $m$ be its least degree with a nonzero coefficient, and $P_m$ the polynomial formed by all terms of that degree. There is a vector $v$ for which $P_m(v)\ne0$. In fact a polynomial zero at every input has, as a polynomial in the first variable, zero coefficients for every fixed choice of the other inputs. Repeating this argument for each remaining variable would make every coefficient zero.
+Write $\alpha$ for a four-component index of nonnegative integers, $|\alpha|$ for their sum and $v^\alpha$ for the product of the four corresponding powers. With $d_\alpha$ the Taylor coefficients of $D$ at $\mathbf r_0$, restriction to the chosen line gives
+=seventeenline D(\mathbf r_0+t v)=\sum_{|\alpha|\ge m}d_\alpha(tv)^\alpha :: local power series
+> =\sum_{|\alpha|\ge m}d_\alpha t^{|\alpha|}v^\alpha :: separate the scalar
+> =\sum_{k\ge m}t^k\sum_{|\alpha|=k}d_\alpha v^\alpha :: group absolutely convergent terms
+> =t^m\left(P_m(v)+\sum_{k>m}t^{k-m}\sum_{|\alpha|=k}d_\alpha v^\alpha\right) :: factor the first power
+The bracket is nonzero at zero. Choose a small circle $|t|=\rho$ on which $D$ is nonzero by @fiveidentity, keeping its whole disk inside the neighborhood of @seventeenremovable. Complete $v$ to a basis of the four-dimensional parameter space. Write $w=(w_1,w_2,w_3)$ for the coordinates along the other three vectors and $Jw$ for their linear combination. A point near $\mathbf r_0$ now has the form $\mathbf r_0+t v+Jw$.
+The minimum modulus of $D$ on the chosen circle is positive. On sufficiently small closed disks $|w_j|\le a$ all the parallel disks stay inside the neighborhood, and the difference in $D$ along each rim from its original value is less than half that minimum by uniform continuity. Hence each parallel rim still misses the zeros. On each disk the zeros are isolated by @fiveidentity since its rim is nonzero. They are finite in number by compactness. Off those points write $q(t,w)$ for $F/D$ in these coordinates.
+For each fixed $w$ the bound @seventeenremovable holds on the punctured neighborhoods of all its zeros. The bounded puncture argument at @sixteensectorremove uses only holomorphy on punctured disks and boundedness there. It applies to $q$ after moving each puncture to the origin. Each such zero is therefore a removable singularity of the quotient on the disk. Its holomorphic filling is unique by continuity. Its values are given by the integral on its rim,
+=seventeenfill \widetilde q(t,w)=\frac1{2\pi\mathrm i}\oint_{|\zeta|=\rho}\frac{q(\zeta,w)}{\zeta-t}\,d\zeta\qquad(|t|<\rho) :: @cauchy on the filled disk
+This one-variable calculation does not yet say how the filled values vary from disk to disk. On the rim of integration we have the original quotient, holomorphic also in the three variables $w_j$ near their closed disks. Apply the same Cauchy formula to it successively in those variables. For fixed $(t,w)$ inside the four disks let $\xi_0=\zeta$, $h_0=t$ and $h_j=w_j$ for $j=1,2,3$. Set $a_0=\rho$ and $a_1=a_2=a_3=a$. Write $I_j$ for integration in $\xi_j$ around $|\xi_j|=a_j$ divided by $2\pi\mathrm i$. The integral following $I_j$ includes the differential $d\xi_j$.
+=seventeenrims \widetilde q(t,w)=I_0 I_1\frac{q(\xi_0,\xi_1,w_2,w_3)}{(\xi_0-t)(\xi_1-w_1)} :: @cauchy in $w_1$ inside @seventeenfill
+> =I_0 I_1 I_2\frac{q(\xi_0,\xi_1,\xi_2,w_3)}{(\xi_0-t)(\xi_1-w_1)(\xi_2-w_2)} :: @cauchy in $w_2$
+> =I_0 I_1 I_2 I_3\frac{q(\xi_0,\xi_1,\xi_2,\xi_3)}{\prod_{j=0}^3(\xi_j-h_j)} :: @cauchy in $w_3$
+In the numerator the last three entries are the three coordinates of the parallel displacement. The product of rims is compact and avoids every zero of $D$, so $|q|$ there has a finite bound $M_1$. Expand each kernel by the geometric expansion in @taylorc. For $0<b_j<a_j$ the total absolute bound on $|h_j|\le b_j$ is controlled by four convergent geometric series.
+=seventeenjoint \frac1{\xi_j-h_j}=\sum_{n\ge0}\frac{h_j^n}{\xi_j^{n+1}} :: $|h_j|<a_j$
+> \sum_{\alpha\ge0}\left|q(\xi)\prod_{j=0}^3\frac{h_j^{\alpha_j}}{\xi_j^{\alpha_j+1}}\right|\le M_1\sum_{\alpha\ge0}\prod_{j=0}^3\frac{b_j^{\alpha_j}}{a_j^{\alpha_j+1}} :: bounds on the four rims
+> =M_1\prod_{j=0}^3\sum_{n\ge0}\frac{b_j^n}{a_j^{n+1}} :: factor nonnegative sums
+> =M_1\prod_{j=0}^3\frac1{a_j-b_j} :: geometric sums
+The uniform absolute bound permits termwise integration on the finite circles. The result is a power series in all four variables together, so the filling is holomorphic on their open product. The inverse coordinate change is linear after subtracting $\mathbf r_0$. This gives a holomorphic extension in the original tilts. On overlaps two fillings agree on the dense set where $D\ne0$, hence everywhere by continuity. We use $\beta$ for the resulting single holomorphic function on the tube.
+### Both trace families throughout the tube
+Take the four equal faces at $x=1/2$ and $r_j=1/8$. The computation @sixteenperiodsquare gives $z=1$. For degree three the two predicted thermal arguments coincide.
+=seventeensquare pz=3\cdot1 :: direct argument
+> =3 :: multiply
+> p/z=3/1 :: transverse argument
+> =3 :: divide
+The geometry chosen for this check sits in the interior. We need no estimate of whether a particular neighborhood used to sew the rows includes it. Once the analytic identities hold here the two degree-three traces must agree even if their common multiplier is unknown.
+!Result|Both trace families throughout the tube|With A1701–A1704, for all four independent complex tilts $0<\operatorname{Re}r_j<1/4$ and every positive integer $p$, both equalities in @seventeencovers hold with one holomorphic scalar $\beta$. Its value at a zero of $Z(z)$ is the extension constructed above. The two ways of connecting the detectors for $p$ traversals therefore test the same multiplier against the thermal arguments $pz$ and $p/z$, which agree at $z=1$.
+Where $D\ne0$ division in @seventeenquotient gives both formulas. At a zero $\mathbf r_0$ take a sequence $\mathbf r_n$ with $D(\mathbf r_n)\ne0$ tending to $\mathbf r_0$, available by the density proved there. Write $z_n=z(\mathbf r_n)$ and $z_0=z(\mathbf r_0)$. The locally large degree served only to establish continuity of $\beta$. Return to any fixed positive integer $p$, including one.
+=seventeenatzeros T_p(\mathbf r_0)=\lim_{n\to\infty}T_p(\mathbf r_n) :: trace continuity after @seventeenpowernorm
+> =\lim_{n\to\infty}\beta(\mathbf r_n)^p Z(pz_n) :: @seventeenquotient at the regular points
+> =\beta(\mathbf r_0)^p Z(pz_0) :: continuity of all factors
+> T_p^{\rm v}(\mathbf r_0)=\lim_{n\to\infty}T_p^{\rm v}(\mathbf r_n) :: same trace continuity for the exchanged operators
+> =\lim_{n\to\infty}\beta(\mathbf r_n)^p Z(p/z_n) :: second equation of @seventeenquotient at the regular points
+> =\beta(\mathbf r_0)^p Z(p/z_0) :: continuity, since $\operatorname{Re}z_0>0$
+In the notation of the two cuts we thus have the following identities, with $z=z(\mathbf r)$.
+=seventeencovers \Tr(R_{\mathbf r}^p)=\beta(\mathbf r)^p Z(pz) :: direct return, including @seventeenatzeros
+> \Tr((R_{\mathbf r}^{\rm v})^p)=\beta(\mathbf r)^p Z(p/z) :: transverse return, including @seventeenatzeros
+At degree one the direct formula gives $F$ by @seventeentrace. The argument used no logarithm of the thermal trace. It supplied the two families needed to compare repeated returns by reflection. The size of the scalar on the real diagonal is still to be determined.
+## exercises | Exercises
+### 1. A cyclic trace at a rectangular cut
+Take $A=(1,\mathrm i)$ and $B=(2,1)^{\rm T}$. Compute $AB$, $BA$ and the two traces of their squares. Compare with the trace obtained by replacing $A$ with its entrywise conjugate. Which step of the cut argument allows the two spaces to have different dimensions?
+### 2. An exchanged edge label
+At $x=1/4$ use the first-side point $\zeta=1/3$ before rotation. Find its ratio, its image under the half turn and its new second ratio after applying $g$. Compare with the multiplicative factor of @seventeensecondorigin.
+### 3. A nonzero higher trace
+Use the unshifted three-state example of @seventeenzero. For $\operatorname{Re}w\ge (\log2)/(2\pi)$ find a degree from which the absolute contribution of the two excited states stays strictly below one half. Evaluate $B(2w_0)$ and explain the distinction between the sufficient bound and a nonzero trace at a single point.
+### 4. Filling a quotient
+Let $D(t,w)=t-w$ and $F(t,w)=t^2-w^2$ for complex numbers $t,w$ with $|t|<1$ and $|w|<1/2$. Check that the rim $|t|=1$ avoids the zeros for every such $w$. Compute the filled quotient on $t=w$ from the integral @seventeenfill and evaluate it at $w=\mathrm i/4$.
+## solutions | Worked solutions
+<details><summary>1. A cyclic trace at a rectangular cut</summary>
+The first product acts on one label and the reversed product acts on two. The row $A$ has already been specified, so no adjoint is required in their ordinary product.
+=seventeenexrect AB=1\cdot2+\mathrm i\cdot1 :: row by column
+> =2+\mathrm i :: collect
+> BA=\begin{pmatrix}2&2\mathrm i\\1&\mathrm i\end{pmatrix} :: column by row
+> \Tr((AB)^2)=(2+\mathrm i)^2 :: one label
+> =4+4\mathrm i+\mathrm i^2 :: expand
+> =3+4\mathrm i :: $\mathrm i^2=-1$
+For the opposite cut, factoring the scalar out of the middle avoids forming a second square table.
+=seventeenexreverse (BA)^2=B(AB)A :: associativity
+> =(2+\mathrm i)BA :: one-dimensional middle factor
+> \Tr((BA)^2)=(2+\mathrm i)\Tr(BA) :: linearity
+> =(2+\mathrm i)(2+\mathrm i) :: diagonal sum
+> =3+4\mathrm i :: @seventeenexrect
+Entrywise conjugation of $A$ conjugates both products since $B$ is real. Using the conjugate on the entries also conjugates their diagonal sum.
+=seventeenexconjugate \Tr((\bar A B)^2)=\overline{\Tr((AB)^2)} :: real $B$ and entrywise conjugation
+> =\overline{3+4\mathrm i} :: @seventeenexrect
+> =3-4\mathrm i :: reverse the imaginary sign
+> \Tr((B\bar A)^2)=\Tr((\bar A B)^2) :: @seventeencyclic for these rectangular factors
+> =3-4\mathrm i :: preceding value
+The imaginary sign distinguishes the two choices of row. In @seventeencyclic the two-dimensional and one-dimensional spaces are permitted by @ndtwocycle, which sums over separate input and output bases.
+</details>
+<details><summary>2. An exchanged edge label</summary>
+Here $R_{\rm f}=4$ and $R'_{\rm f}=4/3$. The starting point precedes the mark one, so the denominator of the first ratio is positive.
+=seventeenexlabel H_0(1/3)=\frac{1/3}{1-1/3} :: @sixteenedges
+> =\frac{1/3}{2/3} :: subtract
+> =1/2 :: divide
+> \iota(1/3)=\frac{1/3-4}{1/3-1} :: @sixteenopposite
+> =\frac{-11}{-2} :: multiply above and below by three
+> =11/2 :: simplify
+The half turn places this point beyond the old third mark. In the exchanged chart it must lie between one and the new third mark.
+=seventeeneximage g(11/2)=\frac43\,\frac{11/2-1}{11/2} :: @seventeenmarks
+> =\frac43\,\frac9{11} :: clear halves
+> =12/11 :: multiply
+> J'_0(12/11)=\frac{12/11-1}{4/3-12/11} :: second ratio
+> =\frac{36-33}{44-36} :: multiply above and below by 33
+> =3/8 :: subtract
+> (1-x)H_0(1/3)=(1-1/4)(1/2) :: starting ratio
+> =(3/4)(1/2) :: subtract
+> =3/8 :: multiply
+This checks the second scale factor separately from the first.
+</details>
+<details><summary>3. A nonzero higher trace</summary>
+The two excited states have identical energy. At fixed degree the largest possible absolute contribution is at the smallest allowed real part.
+=seventeenexbound |2 e^{-2\pi pw}|=2e^{-2\pi p\operatorname{Re}w} :: modulus
+> \le 2e^{-p\log2} :: real part bound
+> =2^{1-p} :: powers of two
+> 2^{1-p}<1/2\ \Longleftrightarrow\ 1-p<-1 :: compare exponents
+> \Longleftrightarrow\ p>2 :: solve
+Thus degree three suffices, along with every larger integer. Degree two need not satisfy the strict bound. At the chosen point the second degree reverses the effect of the phase in the first.
+=seventeenexdegree B(2w_0)=1+2(-1/2)^2 :: @seventeenzero
+> =1+2(1/4) :: square
+> =3/2 :: add
+The excited contribution is exactly one half and positive. The strict half bound in @seventeenlower was chosen for a uniform estimate. It is unnecessary for nonvanishing at this particular point.
+</details>
+<details><summary>4. Filling a quotient</summary>
+Fix $w$ in its disk and use $\zeta$ on the unit circle. The same formulas for the polynomials hold on its rim.
+=seventeenexrim |\zeta-w|\ge|\zeta|-|w| :: reverse triangle inequality
+> =1-|w| :: rim radius
+> >1/2 :: allowed $w$
+> \frac{F(\zeta,w)}{D(\zeta,w)}=\frac{(\zeta-w)(\zeta+w)}{\zeta-w} :: difference of squares
+> =\zeta+w :: denominator nonzero
+The rim data are values of a polynomial in $\zeta$. Evaluating the integral therefore requires only the one-variable Cauchy formula.
+=seventeenexfill \widetilde q(w,w)=\frac1{2\pi\mathrm i}\oint_{|\zeta|=1}\frac{\zeta+w}{\zeta-w}\,d\zeta :: @seventeenfill at $t=w$
+> =w+w :: @cauchy for $\zeta\mapsto\zeta+w$
+> =2w :: collect
+> \widetilde q(\mathrm i/4,\mathrm i/4)=2(\mathrm i/4) :: substitute
+> =\mathrm i/2 :: multiply
+The integral recovers the value along the whole diagonal despite the original denominator vanishing there.
+</details>

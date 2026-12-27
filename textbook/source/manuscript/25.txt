@@ -1,0 +1,1595 @@
+# Boundary intervals and the thermal double
+Put two identical systems with reflecting walls in the standard thermal purification, a joint pure state in which each side supplies the purifying partner of the other. Each system alone looks thermal. Section 25.5 specifies how the two clocks are paired. Leave the strips nearest the two walls in the laboratory and collect everything beyond distance $b$ on both sides. Advance both clocks by the same time. How much entropy does the collected part carry, and what value does it approach at late times?
+There are two useful upper estimates for the entropy after a fixed subtraction. One grows with time and one stays constant. For example, set the speed to one, take inverse temperature $2\pi$ seconds and collect beyond about $1.44$ light-seconds. For a wall with unit degeneracy the estimates agree at about $1.32$ seconds. We choose the distance to make the hyperbolic sine of the scaled distance equal to two and calculate both numbers in @boundaryclockexample. The exact entropy after the same subtraction is bounded above by both estimates. The distance below the smaller estimate reaches a maximum at their meeting, even if the entropy itself is smooth there.
+The two distances below the estimates are information costs. One measures how well a detector can tell that the wall is present. The other measures correlations between the two strips left behind. Under the vacuum field hypotheses of @arcs21, @profile21 uses a mean and a variance. Under the uniform count in @count21 the large-charge estimate @transition21 applies to the observed pair of arcs and, after exchanging the pairs, to its complement at $1-x$. Here reflection ties the outgoing ray to the incoming one. Section 25.1 finds the shift in the mean due to the wall and the variance contributed by the single remaining stress field. Sections 25.2 and 25.3 ask how many energy levels we have to count to control the error. Section 25.4 uses that count to estimate each cost. Section 25.5 returns to the clocks and gives the precise subtraction. Section 25.6 asks whether a shorter count would suffice for physical walls.
+## 25.1 | The boundary degeneracy shifts the mean
+The two rays used independently on the line meet at a wall, so the difference of the two costs has to be computed with a single stress field. We begin with a stationary detector. We will first find how the difference changes as the detector moves, then fix its absolute value by shrinking the detector.
+### A count inferred from a charge sensor
+In a gallium arsenide quantum dot the empty state has one configuration. At zero magnetic field the first electron has two spin orientations available if the next orbital is thermally inaccessible. Hartman and collaborators varied the reservoir temperature. They fitted the resulting change of the charge sensor conductance across the first electron step. For the twofold spin-degenerate addition the asymmetry of that response gave the change of entropy. [^1]
+=boundarydot [CITED] \Delta S/k_{\rm B}=(1.02\pm0.03)\log2 :: first step, Fig. 2c and Eq. (3) [^1]
+> \simeq0.707\pm0.021 :: multiply both the estimate and its quoted error by $\log2$
+> [DEFINED] s_{\rm spin}=\log(2/1) :: equiprobable states in each sector
+> \frac{1.02\log2-s_{\rm spin}}{0.03\log2}=\frac{1.02-1}{0.03} :: cancel the common entropy unit
+> =\frac23 :: difference in units of the reported error
+Other equally occupied levels would give the same count. The spin interpretation uses the field dependence as well. Here we also seek a number whose logarithm contributes to an entropy. The boundary degeneracy $g$ will be the square root of a coefficient in a heat trace. It can be nonintegral. The dot measurement explains why we look for a logarithm and supplies no value of $g$.
+### Two questions about the same four marks
+Place the detector between distances 1 and 3 from a wall. A pulse moves at unit speed and reflects at the wall. Drawing the reflected trajectory straight through the wall puts a mirror image of the interval between $-3$ and $-1$. Two null coordinates, one in each interval, label an event inside the detector's diamond. Call the algebra of all its measurements $N$.
+The first experiment asks whether the state of $N$ is distinguishable from the vacuum in the same diamond in a world without a wall. Call the relative entropy for this test $I_1$. The second experiment uses the gap $(-1,1)$ and the region outside $[-3,3]$, considered as one interval through infinity. It asks whether those two regions have been prepared independently, keeping their individual statistics. The complementary mutual information $I_2$ is the relative entropy against that product.
+Here is a prediction we can check at the end of the section. For charge $c=8$ and $g=1$ the correlations in the second experiment cost more than removing the wall in the first. We use nats throughout.
+=boundaryexample [DEFINED] x=\frac{(-1+3)(3-1)}{(1+3)(3+1)} :: cross-ratio of the four ordered marks
+> =1/4 :: divide
+> \frac{x}{1-x}=\frac13 :: odds
+> I_1-I_2=\frac86\log\frac{x}{1-x} :: prediction from @boundarymean at unit degeneracy
+> =-\frac43\log3 :: substitute the odds
+> \simeq-1.465\ \text{nats} :: numerical logarithm
+A change in distance can imitate a change in degeneracy. We will keep the positions in the formula. Here are the assumptions on the vacuum and on the two experiments.
+!INPUT|A2501|
+!INPUT|A2502|
+!INPUT|A2503|
+The interval theorem @intervalmotion10d gives the modular motion and reflection for the vacuum net of §10.1. Its argument uses the full cylinder. The local hypotheses above also allow a boundary representation in which a full spatial turn acts differently on different sectors. For these more general theories we specify the interval motions explicitly.
+On the doubled line name the consecutive arcs $A,B,C,D_0$, with $D_0$ through infinity. The interior uses $A,C$. The measurements commuting with the interior form $N'$, generated by $K_B$ and $K_{D_0}$. The vacuum vector is $M$. Write $\rho$ for its state on $N$ and $\nu$ for its state on $N'$. In the formulas below $\omega_J$ is the vacuum state on the single piece $J$. The chord between marks $i,j$ has length $\ell_{ij}$ on the circle.
+=boundaryreferences [DEFINED] x=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}} :: four distinct cyclic marks, $0<x<1$
+> [DEFINED] P=\omega_{\rm bulk}\big|_N :: pull back on the full diamond by A2503
+> [DEFINED] Q=\omega_B\otimes\omega_{D_0} :: independent marginals, initially on an abstract product
+> [DEFINED] I_1=S_{\rm rel}(\rho\Vert P) :: relative entropy @araki
+> [DEFINED] I_2=S_{\rm rel}(\nu\Vert Q) :: same definition once the product has been justified
+The first reference is supplied on the entire algebra. There may be fields beyond the ones generated by the stresses on the two rays. Prescribing the state on each stress algebra separately would leave their statistics in doubt. For the second reference we must show that the physical pair admits the independent preparation. Commutation alone gives no such guarantee in infinite dimension.
+### Making the independent preparation
+The open rotation generator $L_o$ counts energies above the vacuum. We shall convert a sum of squares of correlations into its heat trace. It helps to distinguish the direct heat trace from the one with the vacuum energy shifted.
+=boundaryheat [DEFINED] a=\pi c/12 :: exponential scale
+> [DEFINED] Z_o(y)=\operatorname{Tr}\exp[-2\pi y(L_o-c/24)] :: shifted trace for $y>0$
+> =e^{ay}\operatorname{Tr}e^{-2\pi yL_o} :: scalar shift
+> <\infty :: A2501
+These assumptions also give the separability used in Chapter 10D. Take any fixed $t>0$ and use the spectral projections of $L_o$.
+=boundaryseparable \mathbf1_{[0,n]}(L_o)\le e^{tn}e^{-tL_o} :: scalar bound on the spectrum
+> \dim\mathbf1_{[0,n]}(L_o)\mathcal H\le e^{tn}\operatorname{Tr}e^{-tL_o}<\infty :: trace order and A2501
+> \mathbf1_{[0,n]}(L_o)\uparrow\mathbf1 :: nonnegative energy
+The union of finite orthonormal bases of these subspaces has dense span. The same separability holds on smaller vacuum orbit spaces identified by A2503.
+Use a Möbius frame with marks $-b,-r,r,b$, where $0<r<b$. Indeed three ordered marks fix the frame, and the formula below for $x$ reaches every number between zero and one as the radius ratio varies. The separation between the two concentric semicircles is the logarithm of their radius ratio.
+=boundaryseparation x=(b-r)^2/(b+r)^2 :: @boundaryreferences on the line
+> \sqrt x=(b-r)/(b+r) :: $b>r$
+> b(1-\sqrt x)=r(1+\sqrt x) :: clear the denominator and collect terms
+> b/r=(1+\sqrt x)/(1-\sqrt x) :: a ratio greater than one for every $0<x<1$
+> 1-x=4br/(b+r)^2 :: difference of squares
+> (1-x)^{-1/2}=(b+r)/(2\sqrt{br}) :: positive root
+> =\tfrac12(\sqrt{b/r}+\sqrt{r/b}) :: split the numerator
+> =\cosh\!\left(\tfrac12\log(b/r)\right) :: exponential form
+> [DEFINED] \ell(v)=2\operatorname{arcosh}(v^{-1/2}) :: positive inverse branch
+> \ell(1-x)=\log(b/r) :: $b>r$
+Put $h_0=1/4$ and $j_J(z)=\Delta_J^{h_0}zM$ for the modular operator of a single piece. These symmetric embeddings are defined in @jinterval. The argument after @jgraph proves that their ranges are dense. Nest $B$ inside the complement of $D_0$. The calculation of @nestedheat uses only the modular motions prescribed here in A2502. There is one rotation generator in this calculation.
+=boundaryright [DEFINED] H=\overline{\Delta_{D_0}^{-h_0}\Delta_B^{-h_0}} :: closed product
+> [CITED] H=U_1 e^{-\ell(1-x)L_o}U_2 :: vacuum-preserving unitaries by @boundaryseparation and [^2]
+> \langle j_{D_0}(d^*),Hj_B(b')\rangle=\langle M,b'd M\rangle :: @nestedpair for $b'\in K_B,d\in K_{D_0}$
+> \|H\|_2^2=\operatorname{Tr}e^{-2\ell(1-x)L_o} :: unitaries drop out of the Hilbert–Schmidt norm
+> <\infty :: A2501 at positive length
+Thus a square-summable table represents the correlations between $B$ and $D_0$ in the second test. Section 11.3 turns such a table into a normal state on the abstract product. The operator $H$ maps the space for $B$ to that for $D_0$. In this order @riesztable forms the tensor $R_Q$ by conjugating the pairing coefficients. Equation @rieszsum gives equality of the two norms. The density in @jointdensity is integrable by @jointnorm. It defines a normal functional by the predual identification after @lone. Agreement on products by @jointoperation gives positivity on squares by @jointpositive and then on the whole product by the limit argument after @jointlimit. The product is a factor and $M$ is cyclic by A2502, so the split identification before @splitunitary applies. We can now use $Q$ as a faithful normal state on $N'$.
+=boundaryrightfactor \nu=Q^{h_0}R_Q Q^{h_0} :: @jointdensity for the state in @boundaryright, using the self-adjointness proved next
+> R_Q\ge0 :: @rieszpos, @rieszcontinuity and the test @posnegative
+> M=VQ^{h_0},\quad V^*V=R_Q :: right polar factorization @rightfactor
+> \|V\|_4^4=\|R_Q\|_2^2 :: definition of fourth norm
+A stress unitary $U_B$ supported inside $B$ acts trivially on the diamond by A2502–A2503. It commutes with the other complementary piece by A2502. The product identification tells us exactly where such a unitary belongs.
+=boundarystressplace U_B\in N'\cap K_{D_0}' :: the two commutations
+> N'\cap K_{D_0}'=K_B\,\overline\otimes\,(K_{D_0}\cap K_{D_0}') :: commutant in the product
+> =K_B\otimes\mathbf1 :: the second piece is a factor
+Interchanging the pieces gives the other inclusion. This lets us move a mark using local stresses on either side. We still need a factorization on the interior, with $P^{h_0}$ on the left. We cannot repeat @boundaryright there because A2503 gives no product decomposition of $N$.
+### Moving the four arcs with one stress
+Instead of guessing a factorization, compare the two reference clocks. Write $X=\log\partial(P\mid Q)$ and $D=-X$. By @oppositetimes the group of $D$ moves measurements in the interior by inverse modular time and those in the complement by ordinary modular time. It therefore uses the signed velocity of Chapter 12 with sign $\epsilon_i=+1$ on $A,C$ and $-1$ on $B,D_0$. Write $p_i,l_i$ for the midpoint and half-width of arc $i$.
+=boundarystress [DEFINED] f(\theta)=\epsilon_i\frac{\cos(\theta-p_i)-\cos l_i}{\sin l_i} :: @altvelocity on arc $i$
+> [DEFINED] b_j=\frac1{2\pi}\int f(\theta)e^{\mathrm i j\theta}\,d\theta :: Fourier coefficient
+> [DEFINED] K=2\pi\sum_j b_j L_{-j} :: @oneraygen, initially on the vacuum stress module
+The velocity and its derivative match at the joins by @altends. Use the smooth velocities $f_n$ of @smooththird. On the vacuum stress module @weightflow and @weightedstress apply to the single field. The real-field theorem gives the self-adjoint closure. [^3] Thus the convergence argument of @flowlimit gives the group limit there. What happens to an excitation outside that module?
+Let $a_1$ be a product of bounded observations supported on compact patches inside the arcs, and $U_n(t)$ the smooth group for $f_n$. During a bounded interval of times each patch stays a positive distance from the endpoints. By A2502–A2503 the actions there eventually agree. Call that action $\alpha_t$.
+=boundaryextend U_n(t)a_1M=(U_n(t)a_1U_n(t)^*)U_n(t)M :: insert the identity
+> =\alpha_t(a_1)U_n(t)M :: for all sufficiently large $n$
+> \longrightarrow\alpha_t(a_1)e^{\mathrm itK}M :: @flowlimit on the vacuum module
+These vectors span a dense subspace by inner continuity and cyclicity. Write $y$ for a vector in that span and $x_1$ for an arbitrary vector. The norm bound transfers the Cauchy property to the whole space.
+=boundarystrong \|(U_n(t)-U_m(t))x_1\|\le2\|x_1-y\|+\|(U_n(t)-U_m(t))y\| :: triangle inequality and unitarity
+> \limsup_{m,n\to\infty}\|(U_n(t)-U_m(t))x_1\|\le2\|x_1-y\| :: @boundaryextend
+> [DEFINED] U(t)x_1=\lim_n U_n(t)x_1 :: take $y$ arbitrarily close, then use completeness
+> \|U(t)x_1\|=\|x_1\| :: norm continuity
+The same argument applies at negative times. Products converge because the first factor preserves norms.
+=boundarygroup U_n(t)U_n(s)x_1\longrightarrow U(t)U(s)x_1 :: @nbproduct with the first factors uniformly bounded by one
+> U(t)U(s)=U(t+s) :: group law before the limit
+> U(t)U(-t)=U(-t)U(t)=\mathbf1 :: take opposite times
+> \|(U(t)-\mathbf1)x_1\|\le2\|x_1-y\|+\|(U(t)-\mathbf1)y\| :: triangle inequality
+> \limsup_{t\to0}\|(U(t)-\mathbf1)x_1\|\le2\|x_1-y\| :: continuous patch motion and vacuum group in @boundaryextend
+> U(t)x_1\longrightarrow x_1 :: approximate by the dense span
+Thus $U$ is a strongly continuous unitary group. Denote its self-adjoint generator again by $K$.
+The two groups act identically on $N$ and $N'$. Their quotient commutes with both, hence is scalar by factoriality. We use the scalar character of @twelvecharacter.
+=boundaryoffset e^{\mathrm itD}=e^{\mathrm it m_*}e^{\mathrm itK} :: some real $m_*$, by @twelveratio
+> D=m_*\mathbf1+K :: @flowconstant on the generator domain
+> \langle D\rangle_M=m_* :: the vacuum stress has zero mean
+Thus we know every centered fluctuation. The missing number is the absolute setting of the relative clock.
+### Moving one mark
+Move one mark by a smooth flow $W_t$ supported between its two neighbors. At the new positions there are two pairs of states to compare. Transporting the old references gives $P_t,Q_t$. Setting up the two experiments afresh gives $P',Q'$. We need to know whether the difference between transporting and resetting contributes to first order in $t$.
+Consider the new interior diamond in its bulk vacuum representation. Let $\Omega$ be its vacuum and $S$ the stress algebra of the moved ray in its new interval. The modular flow leaves $S$ invariant by A2503. The vacuum-preserving conditional expectation $E$ onto $S$ therefore exists. [^4] The useful feature is that the very same expectation preserves the moved state.
+Write $M_t^{\rm bulk}$ for the vector implementing $P_t$ in this representation. The change on the moving ray extends smoothly over its whole circle by A2503. Its stress unitary takes the vacuum into the vacuum module. The stress algebra on the new open arc already generates that module from the vacuum. We can therefore use the compression proved in Chapter 10D, just as in @twelvesubnet.
+=boundarycompress M_t^{\rm bulk}=U_{\rm ray}(g_t)\Omega :: extension of the transported coordinate change, A2503
+> M_t^{\rm bulk}\in\overline{S\Omega} :: generation on any open subarc
+> P_t(E(a_1))=P_t(a_1) :: @compress and @twelvesubnet on this vector
+> P'(E(a_1))=P'(a_1) :: vacuum preservation
+On the moving complementary piece the localized stress algebra lies in that piece by @boundarystressplace. Its geometric modular flow preserves the stress algebra by A2502. The same compression applies in the open vacuum module. The unmoved partner stays in its original state.
+A change cocycle compares two modular motions using the same denominator, as in @chainunit. We need the change itself inside the stress algebra. Put the reset state $\varphi$ first and the transported state $\psi$ second in a two by two matrix. Write $E_2$ for the entrywise expectation, and $e_{21}$ for the matrix with the identity in the bottom left corner and zeros elsewhere. Both states are faithful and normal. In the faithful representation on the orbit closure the matrix map is compression by the direct sum of the two orbit projections by @compress. It is therefore normal and contractive, and fixes every matrix over $S$. In particular it is a norm-one projection. Use the off-diagonal action in [^4].
+=boundarymatrix [DEFINED] \Theta([a_{ij}])=\tfrac12[\varphi(a_{11})+\psi(a_{22})] :: faithful normal matrix state
+> \Theta(E_2([a_{ij}]))=\tfrac12[\varphi(E(a_{11}))+\psi(E(a_{22}))] :: act entry by entry
+> =\Theta([a_{ij}]) :: @boundarycompress
+> [CITED] \sigma_u^\Theta(e_{21})=e_{21}(D\psi:D\varphi)_u :: [^4] Lemma 7.5 and Theorem 7.6, common state scaling cancels
+> \sigma_u^\Theta(e_{21})=\sigma_u^{\Theta|_{M_2(S)}}(e_{21}) :: matrix expectation preserves the state, [^4] Theorem 6.6 and its proof
+> (D\psi:D\varphi)_u=(D(\psi|_S):D(\varphi|_S))_u :: compare the two bottom left entries by the same matrix formula
+Thus each change can be evaluated within one stress algebra. The untouched factor contributes the identity by @twelveproductunit.
+The vacuum statistics of this stress algebra in $M$ are exactly those of the new reference. On a fixed larger interval containing the moving arc and the support of the flow, the change is implemented by a local unitary. Write $H$ for this interval, $F_H$ for its modular velocity as in @quadraticcost and $g_t$ for the smooth motion on that ray. The coefficient of the transported vacuum mean in @transportmean has two equal contributions there. We keep only one. Denote the two resulting scalar cocycle expectations by $p(u),q(u)$, with the time sign on the right reversed.
+=boundarycost [DEFINED] p(u)=\langle(DP_t:DP')_u\rangle_M,\qquad q(u)=\langle(DQ_t:DQ')_{-u}\rangle_M :: comparison on the new algebras
+> |p'(0)|=S_{\rm rel}(P'|_S\Vert P_t|_S) :: reference vector in @chainincrement and negative mean logarithm in @araki
+> \le S_{\rm larger} :: restrict both stress states from the larger interval [^5]
+> S_{\rm larger}=-\frac c{12}\int F_H S_{\rm circ}(g_t)\,d\theta :: @largercost with the single ray in @transportmean
+> =O(t^2) :: @firstschwarz and @twelvefirstcancel as in @quadraticcost, with support inside $H$
+> |q'(0)|=O(t^2) :: same argument on the moving complementary piece
+The primes on $p'(0),q'(0)$ mean derivatives in the cocycle time $u$. A prime on a state, on $D'$ or on $m_*'$ instead denotes resetting at the moved positions. The sign reversal changes a derivative's sign and leaves its modulus unchanged. To differentiate the product below we also need control of vector increments. For either cocycle $C(u)$ its scalar derivative is imaginary, since it is a signed imaginary multiple of a finite entropy.
+=boundaryincrement \|(C(u)-\mathbf1)M\|^2=2-2\operatorname{Re}\langle C(u)\rangle_M :: unitarity
+> =o(|u|) :: the real part has derivative zero
+> \|(e^{-\mathrm iuD'}-\mathbf1)M\|=O(|u|) :: $M$ belongs to the domain by @boundaryoffset
+The transported generator can also be differentiated in the vacuum. The vector $W_t^*M$ lies in the vacuum stress module by smooth implementation. The energy domain is enough there.
+=boundarytransport W_t^*M\in\bigcap_{n\ge1}\operatorname{Dom}L_o^n :: A2501 applied to the smooth inverse motion
+> W_t^*M\in\operatorname{Dom}K :: @weightedstress and @twelvetrunc on the vacuum module
+> -\log\partial(P_t\mid Q_t)=W_t D W_t^* :: @twelveformmove and @transportdata, the unitary maps both spatial form cores
+> M\in\operatorname{Dom}(W_tDW_t^*) :: @boundaryoffset on $W_t^*M$
+To compare the two clocks, change first the interior reference and then the complementary one. Write $R(P,Q)$ for the spatial derivative on the new interior algebra and $R'(Q,P)$ for that on its commutant. Each pair is faithful and normal. In @chainunit we can take the vector of the opposite state as denominator, using its corresponding state in the same standard form as in @spatialform. The column comparison @tdcolumn permits this choice separately for each change. It is the inversion between the two sides that reverses the time in the second change.
+=boundarymove e^{-\mathrm i u W_tDW_t^*}=R(P_t,Q_t)^{\mathrm i u} :: @boundarytransport
+> =(DP_t:DP')_u R(P',Q_t)^{\mathrm i u} :: @chainunit with the common denominator from $Q_t$
+> R(P',Q_t)^{\mathrm i u}=R'(Q_t,P')^{-\mathrm i u} :: @reciprocate
+> =(DQ_t:DQ')_{-u}R'(Q',P')^{-\mathrm i u} :: @chainunit on the commutant with the common denominator from $P'$
+> =(DQ_t:DQ')_{-u}e^{-\mathrm i u D'} :: @reciprocate and the reset negative logarithm
+> e^{-\mathrm i u W_tDW_t^*}=(DP_t:DP')_u(DQ_t:DQ')_{-u}e^{-\mathrm i uD'} :: substitute in the second line
+> -\mathrm i\langle W_tDW_t^*\rangle_M=p'(0)+q'(0)-\mathrm i m_*' :: differentiate at zero, mixed terms vanish by @boundaryincrement, @chainerror and @twelvechainfinish
+> \langle W_tDW_t^*\rangle_M=m_*'+O(t^2) :: @boundarycost
+> m_*'=m_*+\langle W_t K W_t^*\rangle_M+O(t^2) :: @boundaryoffset
+To see why resetting disappears at first order, take the difference quotient in the position parameter $t$.
+=boundaryquotient \frac{m_*'-m_*}t=\frac{\langle W_t K W_t^*\rangle_M-\langle K\rangle_M}t+O(|t|) :: @boundarymove, centered vacuum and $t\ne0$
+> O(|t|)\longrightarrow0 :: $t\to0$
+What remains is the mean of a transported stress, already calculated in §12.3. Let $v$ be the velocity of the flow and $J_i$ the jump in $f''$ at mark $i$.
+=boundaryvariation \dot m_*=-\frac c{12}\int f(v'''+v')\,d\theta :: @boundarymove and one ray of @transportmean with @firstschwarz
+> =\frac c{12}\sum_i J_i v(\theta_i) :: distributional derivative @altmodes
+> =\frac d{dt}\left[\frac c6\log\frac{x}{1-x}\right] :: chord derivative @meanpartial with one ray
+> [DEFINED] m_0=\frac c6\log\frac{x}{1-x} :: position-dependent part
+> m_*=m_0+\delta_* :: vanishing partial derivatives, as in @twelvealong
+The ordered configurations are connected. In a small neighborhood we can move all four marks one at a time, preserving order. Thus the same $\delta_*$ works for every position. No sequence of such motions can tell us what its value is.
+### A comparison in which the clock is set
+There is one useful case in which the wall calculation can be done both ways. In an index-one chiral vacuum the two-interval inclusion is equality, so the alternating pairs are mutual commutants. We take independent product references on both pairs. A quarter turn $R$ at equal spacing interchanges them, just as in @quarterturn. Write a subscript $8$ for the charge-eight example of §12.3.
+=boundaryeight R D_8 R^*=-D_8 :: reference reversal at equal spacing, @twelvequarterd
+> \langle D_8\rangle_M=-\langle D_8\rangle_M :: $R$ fixes the vacuum
+> \langle D_8\rangle_M=0 :: solve the scalar equation
+> m_0=\tfrac86\log1=0 :: $x=1/2$ at equal spacing
+> \delta_{*,8}=0 :: @boundaryvariation, hence at every spacing
+We need the trace of this example, and will also use its first few levels in §25.3. The lattice is obtained from a binary code as follows. Take all affine functions $s\mapsto z_0+z\cdot s$ on the eight binary triples $s$. Each list of eight values is a word. Evaluation at zero and at the three unit vectors determines the four coefficients. Denote the code by $\mathcal C$, the number of ones in a word by $\operatorname{wt}$ and the number of common ones by $n(u,v)$.
+=boundarycode |\mathcal C|=2^4 :: four independent binary coefficients
+> \operatorname{wt}(u)\in\{0,4,8\} :: a translation with $z\cdot s=1$ pairs zeros and ones for a nonconstant function
+> 2n(u,v)=\operatorname{wt}(u)+\operatorname{wt}(v)-\operatorname{wt}(u+v) :: common ones cancel in the binary sum
+> \equiv0\pmod4 :: all three words have weight divisible by four
+> \mathcal C\subseteq\mathcal C^\perp :: every binary inner product vanishes
+> \dim\mathcal C^\perp=8-4=4 :: dimension formula, giving equality of the codes
+Take the integral vectors $z$ reducing to these words modulo two and divide by $\sqrt2$. Call the resulting lattice $\Lambda$. For two such integral representatives $z,z'$ even overlap gives integrality of the rescaled pairing.
+=boundarypairing z\cdot z'\equiv n(z\bmod2,z'\bmod2)\pmod2 :: reduce every product modulo two
+> \equiv0\pmod2 :: @boundarycode
+> (z/\sqrt2)\cdot(z'/\sqrt2)=(z\cdot z')/2\in\mathbb Z :: even numerator
+To see both evenness and the size of a fundamental cell, use the residues of squares modulo four.
+=boundaryvolume \sum_i z_i^2\equiv\operatorname{wt}(z\bmod2)\pmod4 :: even squares give zero and odd squares give one
+> \|z/\sqrt2\|^2\in2\mathbb Z :: @boundarycode and division by two
+> \operatorname{vol}(\Lambda)=\frac{2^8}{2^4}(1/\sqrt2)^8 :: index of the residue subgroup times the scale factor in volume
+> =1 :: cancel powers of two
+> \Lambda\subseteq\Lambda^* :: @boundarypairing
+> \operatorname{vol}(\Lambda^*)=|\det(B^{-1})^{\rm T}| :: $B$ is a basis matrix, the dual basis pairs with it to the identity
+> =1/|\det B|=1 :: reciprocal determinant
+> \Lambda=\Lambda^* :: inclusion of equal-volume lattices has index one
+This is the $E_8$ lattice. The lattice construction gives index one and its vacuum trace. [^6] The factor $\eta$ accounts for the oscillators and the sum $\Theta$ for the lattice energies.
+=boundarylattice [DEFINED] q=e^{-2\pi y},\quad\eta(iy)=q^{1/24}\prod_{n\ge1}(1-q^n) :: $y>0$, §7.2
+> [DEFINED] \Theta_{E_8}(iy)=\sum_{v\in\Lambda} e^{-\pi y\|v\|^2} :: Gaussian sum
+> [CITED] Z_8(y)=\Theta_{E_8}(iy)/\eta(iy)^8 :: lattice character [^6]
+To transform the numerator we must respect the restrictions on parity. For a codeword $u$ write the representatives as $2n+u$. Each such class is a Cartesian product, so we may apply @sevenpoisson on its eight coordinates. All Gaussian sums converge absolutely. The code sum is finite.
+=boundaryparity \Theta_{E_8}(i/y)=\sum_{u\in\mathcal C}\sum_{n\in\mathbb Z^8}e^{-2\pi\|n+u/2\|^2/y} :: substitute $(2n+u)/\sqrt2$
+> =(y/2)^4\sum_{u\in\mathcal C}\sum_{k\in\mathbb Z^8}e^{-\pi y\|k\|^2/2}(-1)^{k\cdot u} :: @sevenpoisson at $2/y$ with the eight half-shifts
+> [DEFINED] S_k=\sum_{u\in\mathcal C}(-1)^{k\cdot u} :: finite sum of signs
+> S_k=(-1)^{k\cdot v}S_k\quad(v\in\mathcal C) :: translation by $v$ permutes the words
+> S_k=16\,\mathbf1_{k\bmod2\in\mathcal C} :: all signs positive on the dual code, otherwise one negative sign forces zero, @boundarycode
+> \Theta_{E_8}(i/y)=16(y/2)^4\sum_{k\bmod2\in\mathcal C}e^{-\pi y\|k\|^2/2} :: sum the signs
+> =y^4\Theta_{E_8}(iy) :: @boundarylattice and $16=2^4$
+> \eta(i/y)=\sqrt y\,\eta(iy) :: @sevenstringratio
+> Z_8(1/y)=Z_8(y) :: cancel the fourth powers
+### Carrying exponential moments to any charge
+The comparison lets us apply @boundaryrightfactor to both alternating pairs. Call the factors $U,V$ as in @endfactors. The spatial power rule turns their fourth norms into finite exponential moments at the two ends of a strip.
+=boundaryends M_8=P_8^{h_0}U,\qquad M_8=VQ_8^{h_0} :: @endfactors in the product example
+> e^{-h_0 X_8}M_8=UQ_8^{h_0} :: inverse form of @quarterrule
+> e^{h_0 X_8}M_8=P_8^{h_0}V :: direct form of @quarterrule
+> \langle e^{\pm K_8/2}\rangle_8=e^{\mp m_0/2}\|e^{\mp h_0 X_8}M_8\|_2^2 :: @boundaryoffset and @boundaryeight
+> <\infty :: Hölder @holderfour
+These expectations can be compared across theories because the vacuum stress readings depend on charge alone. In Chapter 15 the summands of @diagvir had equal charges. We need two possibly different charges $d_1,d_2$ on one ray. On the product of the two modules, denote the modes acting on the separate factors by $L_j^{(a)}$. Let $M_\otimes$ be the product vacuum.
+=boundarydiag [DEFINED] L_j^\Sigma=L_j^{(1)}+L_j^{(2)} :: diagonal action
+> [L_j^\Sigma,L_k^\Sigma]=[L_j^{(1)},L_k^{(1)}]+[L_j^{(2)},L_k^{(2)}] :: different factors commute
+> =(j-k)L_{j+k}^\Sigma+\frac{d_1+d_2}{12}(j^3-j)\delta_{j+k,0}\mathbf1 :: @vir on each factor
+> L_j^\Sigma M_\otimes=0\quad(j\ge-1) :: vacuum relations in both factors
+Thus commuting the modes through any pair of vacuum words gives precisely the inner products at charge $d_1+d_2$ by the vacuum word calculation just after @diagvir. Taking the empty word on the other ray in @fifteenwordunitary shows that this identification preserves every linear combination of zero norm. The intertwining argument between @diagvir and @copylaw uses only the relations just checked, the orthogonal finite levels and the mode estimate @weightedstress. It therefore applies to this one-ray sum. Write $J_\Sigma$ for the isometry sending a vacuum word to the same word in the summed modes.
+=boundarycopies J_\Sigma K_{d_1+d_2}=(K_{d_1}+K_{d_2})J_\Sigma :: closed generators by the core and closure argument after @fifteendiaggraph
+> J_\Sigma e^{\mathrm i t K_{d_1+d_2}}=(e^{\mathrm i t K_{d_1}}\otimes e^{\mathrm i t K_{d_2}})J_\Sigma :: spectral calculus on the reducing vacuum space
+> K_{d_1+d_2}\ \stackrel{\rm law}{=}\ K_{d_1}+K_{d_2} :: product vacuum gives the independent sum
+We also need the restriction for a smooth label change $g_1$. First let the change be the time-one flow of a real smooth velocity $v$. The same domain check as for @boundarycopies applies to the smooth mode sum $T(v)$. For a product of flows we use projective equality, denoted by $\equiv$. On the vacuum modules all levels are integers, so full turns act trivially there.
+=boundarysmooth J_\Sigma e^{\mathrm iT_{d_1+d_2}(v)}=(e^{\mathrm i T_{d_1}(v)}\otimes e^{\mathrm i T_{d_2}(v)})J_\Sigma :: spectral calculus for the summed stress
+> J_\Sigma U_{d_1+d_2}(\exp v)\equiv(U_{d_1}(\exp v)\otimes U_{d_2}(\exp v))J_\Sigma :: [^7] Eq. (29) on the vacuum modules
+> J_\Sigma U_{d_1+d_2}(g_1)\equiv (U_{d_1}(g_1)\otimes U_{d_2}(g_1))J_\Sigma :: finite products of flows by [^3] before Corollary 3.4
+> J_\Sigma e^{-tL_{d_1+d_2}}=(e^{-tL_{d_1}}\otimes e^{-tL_{d_2}})J_\Sigma :: $t>0$, summed rotation generator by @boundarydiag
+Keep the four marks fixed. For any allowed vacuum charge $d$ choose an integer $n$ so large that $d'=8n-d\ge1$. The auxiliary module at $d'$ exists by [^7].
+=boundarycomplement [DEFINED] G_d(w)=\langle e^{wK}\rangle_d :: stress vacuum moment at charge $d$
+> G_d(w)G_{d'}(w)=G_8(w)^n :: @boundarycopies iterated, Tonelli for real $w$
+> G_{d'}(w)\ge e^{w\langle K\rangle_{d'}}=1 :: Jensen and centering
+> 1\le G_d(w)\le G_8(w)^n<\infty :: $|w|\le1/2$ by @boundaryends and convexity
+We will repeatedly need the following consequence. Suppose a finite nonnegative quantity $A(d)$ adds under independent sums of charges. Take a large number $n$ of copies of charge $d$. Choose the nearest multiples of eight leaving at least a unit of space on either side of $nd$. Both differences are then allowed charges by [^7].
+=boundarylinear [DEFINED] k_-=\lfloor(nd-1)/8\rfloor,\qquad k_+=\lceil(nd+1)/8\rceil :: round outwards
+> 1\le nd-8k_-<9,\quad 1\le8k_+-nd<9 :: defining inequalities for the integers
+> k_-A(8)\le nA(d)\le k_+A(8) :: add the nonnegative quantities of the two differences
+> \left|A(d)-\tfrac d8 A(8)\right|\le\frac9{8n}A(8) :: divide by $n$ and use both roundings
+> A(d)=\tfrac d8 A(8) :: let $n$ tend to infinity
+For real $w$ the logarithm of the moment adds under sums of charges by @boundarycopies. It is nonnegative by @boundarycomplement. For complex $w$ the same multiplication holds by absolute convergence. To see the required domination, use $k$ for a real reading of the centered stress.
+=boundarymomentbound |e^{wk}|=e^{k\operatorname{Re}w}\le e^{|k|/2}\quad(|\operatorname{Re}w|\le1/2) :: bound the exponent
+> e^{|k|/2}\le e^{k/2}+e^{-k/2} :: one term equals the left side
+> \langle e^{|K|/2}\rangle_d\le G_d(1/2)+G_d(-1/2)<\infty :: @boundarycomplement
+> G_{d_1+d_2}(w)=G_{d_1}(w)G_{d_2}(w) :: @boundarycopies and @fubini
+> \log G_d(s)=(d/8)\log G_8(s)\quad(-1/2\le s\le1/2) :: @boundarylinear on the real axis
+Domination gives holomorphy on the open strip by integrating the entire functions against the vacuum law. At a fixed point $w$ there, let $n_w(d)$ be the order of vanishing of $G_d$, taking zero for a nonzero value. It is finite since $G_d(0)=1$. The order must be zero because charges at least one fill an interval.
+=boundaryzero n_w(d_1+d_2)=n_w(d_1)+n_w(d_2) :: the first nonzero powers multiply in @boundarymomentbound
+> n_w(d)=d\,n_w(8)/8 :: @boundarylinear
+> n_w(1+t)-n_w(1)=t\,n_w(8)/8\in\mathbb Z\quad(t>0) :: both charges exist by [^7]
+> n_w(8)=0 :: otherwise a small positive $t$ puts the integer strictly between zero and one
+> n_w(d)=0 :: substitute in the second line
+We now have the vectors needed to supply the missing interior factor. The exponential has the opposite sign from the one used on the first pair in @sixteenray.
+=boundarytilt [DEFINED] Y_r=e^{-rX}M :: tilt parameter $r$
+> =e^{r m_*}e^{rK}M :: @boundaryoffset
+> \|Y_r\|_2^2=e^{2m_*\operatorname{Re}r}G_c(2\operatorname{Re}r) :: spectral theorem
+> <\infty :: $|\operatorname{Re}r|\le h_0$ by @boundarycomplement
+At either edge the squared spectral multiplier in the centered part is bounded by $e^{|k|/2}$ by @boundarymomentbound with $w=2r$. This gives vector continuity up to the edges by dominated convergence. Integration against test vectors on closed triangles gives holomorphy inside by the same domination and Cauchy's theorem. We will use the value at $r=h_0$ itself.
+### Cutting the disk on the complementary pair
+Our two commuting detectors in $B,D_0$ let us test how the tilted state correlates their readings. At the full quarter tilt we want to recover the entire table of these correlations. The table will give the missing factor of the original state by @quarterrule. We cut out the two detector patches as caps and glue along the other arcs, where there are no measurements. This makes an annulus. Its operator, up to one common multiplier, gives the table. Testing both detectors with the identity will fix that multiplier.
+The comparison in @sixteenray identifies a disk for small tilts using both stress actions. We have only one action and need the whole quarter interval. First check the signs. In an arc coordinate taking the endpoints to zero and infinity and the arc to the positive ray, the logarithm of that coordinate is the logit.
+=boundaryexchange (A',B',C',D'_0)=(B,C,D_0,A) :: put the two detectors first and third
+> [DEFINED] p=1-x :: @oddsfield in the cyclic chart of @seventeenmarks
+> \epsilon'_i=-\epsilon_i :: each original arc exchanges parity
+> s'_i=r_i,\qquad r'_i=1/4-r_i :: @sixteencut in the exchanged marking
+> -2\pi\mathrm i s'_i\epsilon'_i=2\pi\mathrm i r_i\epsilon_i :: @sixteentilt in the original logit
+For $r=\mathrm it$ near zero let $h_r$ be the change of label and $\varphi_t$ the flow of the signed velocity in @boundarystress. The outgoing adjoint of @sixteenannulus, used on the disk at @sixteendiskedge, fixes the sign.
+=boundarylabel 2\pi\mathrm i r\epsilon_i=-2\pi t\epsilon_i :: insert the imaginary argument
+> h_{\mathrm it}=\varphi_{-t} :: the signed flow adds $2\pi t\epsilon_i$ to the logit
+> U(h_{\mathrm it})^*M\equiv U(t)M :: inverse motion by @boundaryextend and @boundarygroup
+> =e^{\mathrm itK}M :: definition of the group generator
+> \equiv Y_{\mathrm it} :: @boundarytilt differs only by a phase
+For a real tilt $0\le r\le h_0$, multiplication of the positive coordinate by $e^{2\pi\mathrm i r\epsilon_i}$ bends $A,C$ upwards and $B,D_0$ downwards. In the circular chart each arc stays inside the region between its old position and the geodesic semicircle perpendicular to the boundary at its ends. The two such regions on either side have disjoint interiors and disjoint endpoint sets. No two nonadjacent arcs cross.
+A regular join is also needed. Measure distance to the end of arc $i$ in the reciprocal coordinate and distance from the start of the following arc in the ordinary coordinate. In each case we use the same chart before and after tilting, so the change of scale from the chart cancels.
+=boundaryjets \lambda_i^{\rm end}=e^{-2\pi\mathrm i r\epsilon_i} :: end multiplier from @sixteentiltjets with exchanged signs
+> \lambda_{i+1}^{\rm start}=e^{2\pi\mathrm i r\epsilon_{i+1}} :: start multiplier in @sixteentiltjets
+> =\lambda_i^{\rm end} :: opposite signs, independent of chart by @sixteenfixedjet
+This gives a regular piecewise analytic simple closed curve. Fix any real tilt in the closed quarter interval and use a chart with pole off that curve. On a sufficiently small complex disk about this tilt the four arc formulas still have denominators bounded away from zero on their closed arcs. Thus the formulas and their first two label derivatives are holomorphic in the tilt and uniformly bounded on each smaller closed disk. By @boundaryjets the first derivatives match even for complex tilts. Applying @altpiece to the curve and then to its first derivative leaves no point terms in the second derivative.
+For a convergent sequence of tilts in the smaller disk, the curves and their first two derivatives converge pointwise off the joints. The uniform bounds give convergence in square mean by dominated convergence. Thus the image of the closed disk is compact in $H^2$, the space with two derivatives in square mean. The power series argument just before @sixteenmirror gives holomorphy in this norm, using @taylorc on a common parameter circle. The curves stay regular and simple after shrinking the disk by @sixteenedgevariation and @sixteencollarmap.
+Convolution in the label converges uniformly on this compact family by @sixteenuniformapprox. The disk formula of @sixteenvariation uses only the one stress here. For each smoothing, @sixteenholspeed gives the complex linear variation modulo scalars. In @sixteenvacnormalize use the single scalar derivative and replace the vacuum test by a fixed unit vector representing the limiting ray at the central tilt. The quotient is holomorphic wherever this entry is nonzero.
+The first estimate of @sixteenimplement suffices for the one ray in @sixteenprojective and @sixteentwosides. Thus the limiting ray varies continuously. The modulus of the chosen entry on a unit representative stays above one half on a smaller closed disk, since it is one at the center. The compactness argument following @sixteenuniformapprox now applies with this entry. Let the tilts tend to a point in that disk and the smoothing widths tend to zero. Both the smoothed and the original curves converge in $H^2$ to the curve at the point. Their unit representatives converge up to phases to the same vector. Thus the smoothed entry also stays away from zero and division cancels the phases. Failure of uniform convergence after division would give a sequence with errors bounded below, contradicting this conclusion on a convergent subsequence of tilts. Cauchy's formula passes to the limit in each fixed pairing by @cauchy.
+Near zero compare with $Y_r$ of @boundarytilt by @boundarylabel on the imaginary axis. As in @sixteenray, @fiveidentity gives agreement of the rays. On each overlapping disk use its own test vector. The local representative multiplied by the chosen entry of $Y_r$ agrees with $Y_r$ on the overlap, hence throughout the disk inside the strip by @fiveidentity on each pairing. A finite chain of such disks carries the comparison along the real interval. At $h_0$ the disk ray is continuous by the construction above and $Y_r$ converges in norm by @boundarytilt. Both are nonzero there. No continuation of the physical vector beyond that edge is required.
+Use real tilts for the rest of this construction. In the exchanged chart with marks $0,1,1/p,\infty$, @seventeenfirstlabel and @seventeensecondlabel give the axes $(v,-u)$, including the origins. At each fixed point inside a side, the two angle factors $e^{2\pi\mathrm i r_i}$ and $e^{\mathrm i(\pi/2-2\pi r_i)}$ tend to the corresponding endpoint phases as $r_i$ approaches either end of $[0,h_0]$. The square-root scales are fixed and positive for $0<x<1$. Thus the label identities hold up to either tilt limit, with the same marked ends. On the reflected faces the signs follow @seventeenreflections. Remove a quarter turn from the disk on $B,D_0$. The change in the remaining face is
+=boundaryfaceangles \theta=2\pi r'_i=\pi/2-2\pi r_i :: angle on $B,D_0$ by @boundaryexchange
+> \pi/2-\theta=2\pi r_i :: angle on $C,A$
+> 0\le\theta\le\pi/2 :: $0\le r_i\le h_0$
+The rectangle chart of @sixteenchart applies at interior angles with parameter $p$. The half turn of @sixteenpullchart is purely geometric. We need the actual face also at the endpoint tilts. There the poles reach the real line. We must locate them relative to the arcs that were removed.
+=boundaryendpoles [DEFINED] q_\theta(\zeta)=\zeta(1-p\zeta)+e^{2\mathrm i\theta}(1-\zeta) :: denominator in @sixteenchart
+> q_0(\zeta)=1-p\zeta^2 :: cancel the two linear terms
+> q_0(\zeta)=0\iff\zeta=\pm1/\sqrt p :: solve
+> -1/\sqrt p<0,\qquad 1<1/\sqrt p<1/p :: $0<p<1$
+At zero angle the second and fourth arcs lose a quarter turn. Both poles lie strictly inside those original intervals, which are absent from the closed face. At the other extreme it is the first and third arcs that lose a quarter turn.
+=boundaryrightpoles q_{\pi/2}(\zeta)=-1+2\zeta-p\zeta^2 :: @boundaryendpoles with phase $-1$
+> [DEFINED] d_*=\sqrt{1-p}\in(0,1) :: complementary root
+> q_{\pi/2}(\zeta)=-[1-(1+d_*)\zeta][1-(1-d_*)\zeta] :: $(1+d_*)(1-d_*)=p$
+> q_{\pi/2}(\zeta)=0\iff\zeta=1/(1\pm d_*) :: solve either factor
+> 0<1/(1+d_*)<1 :: $d_*>0$
+> 1/(1-d_*)=(1+d_*)/p>1/p :: rationalize
+Thus both endpoint faces avoid their poles. We still need a single primitive near the closed face, since the slightly larger disk of §16.2 would include the poles. Denote the two roots in increasing order by $a_*,b_*$. Use the ratio below with value one at infinity.
+=boundaryfaceprimitive [DEFINED] H_*(\zeta)=\frac{\zeta-a_*}{\zeta-b_*}=1+\frac{b_*-a_*}{\zeta-b_*} :: subtract the denominator
+> \operatorname{Im}H_*=-\frac{(b_*-a_*)\operatorname{Im}\zeta}{|\zeta-b_*|^2}\le0 :: the closed face lies in the upper half-plane
+> d\log H_*=\left(\frac1{\zeta-a_*}-\frac1{\zeta-b_*}\right)d\zeta :: choose the argument between $-3\pi/2$ and $\pi/2$
+> =\frac{a_*-b_*}{(\zeta-a_*)(\zeta-b_*)}\,d\zeta :: common denominator
+> d\mathcal W=\frac{e^{\mathrm i\theta}}{p(b_*-a_*)}\,d\log H_* :: factor $q_\theta$ in @sixteenchart
+The ratio avoids zero, infinity and the positive imaginary ray on the closed face. Compactness gives a neighborhood with the same property, so this logarithm is single valued there. Regularity at infinity is @sixteeninfinity. The opposite edges still follow by the half turn. The positive speeds of @sixteenloweredges give the same single traversal in @sixteenboundaryrectangle, so @sixteenprinciple again gives one sheet. For two identical faces the circumference of the row is twice the width of one face.
+=boundaryfaces [DEFINED] a_\theta(s)=\sqrt{1-p}(1+s^2)+\cos\theta(1-s^2) :: @sixteenhorizontal with $x$ there set to $p$
+> [DEFINED] b_\theta(s)=\sqrt p(1+s^2)+\sin\theta(1-s^2) :: @sixteenvertical in the same marking
+> a_\theta(s)\ge\sqrt{1-p}>0\quad(|s|\le1) :: @sixteenloweredges on the horizontal edge
+> b_\theta(s)\ge\sqrt p>0\quad(|s|\le1) :: @sixteenloweredges on the vertical edge
+> W=\int_{-1}^1\frac{ds}{a_\theta(s)},\qquad H=\int_{-1}^1\frac{ds}{b_\theta(s)} :: width and height in @sixteenboundaryrectangle
+> [DEFINED] y_0=H/W :: aspect ratio
+> l_{ii}=(2\pi)/(2W)\cdot H :: rescale circumference to $2\pi$
+> =\pi y_0 :: heat length of the row
+Both denominators stay strictly positive for fixed $0<p<1$, even at either endpoint tilt. Thus we still have an annulus of positive length after cutting. For two real tilts $r_i,r_j$ glue along $C,A$, with $D_0$ as input and $B$ as output. Denote the marked annulus operator by $A_{ij}$. The label changes $U_{\rm in},U_{\rm out}$ are unitary. Write $Y_i=Y_{r_i}$.
+The choice of lifts matters. Start with the two round diameter caps at $r_i=r_j=0$, with both angles in the thin collar on the same lift. Continue this choice throughout the real parameter square. On the common cuts take inverse lifts. Continue a path between marked points on the two edges throughout the deformation. Composition joins the paths, while an adjoint reverses the path. For integer winding $n$ let $Z=e^{2\pi\mathrm i L_o}$. The full turn commutes with heat since both depend on $L_o$. For the stress action the integer shift is decisive.
+=boundaryturn ZL_nZ^*=e^{-2\pi\mathrm i n}L_n :: $[L_o,L_n]=-nL_n$ by @vir on energy vectors
+> =L_n :: integer mode
+> ZU(g_1)Z^*=U(g_1) :: smooth changes are generated by the stresses along their paths, A2501
+A full turn can still act differently in different sectors. The transported paths implement the composition rule of @sixteencompose since they agree at the round cut and the winding is integer valued during smooth deformation.
+=boundarywind [DEFINED] A_{ij}=U_{\rm out}^*e^{-l_{ij}L_o}U_{\rm in} :: lifts continued from the round caps
+> (Z^n A_{ij})(Z^n A_{kl})^*=Z^n A_{ij}A_{kl}^*Z^{-n} :: a common extra winding
+> =A_{ij}A_{kl}^* :: commute and cancel the inverse turns
+Here is the patch condition even at a limiting angle. The cuts can shrink to zero angle. The removed caps in the exponentiated ratio are still half-plane caps carrying their original diameter labels. On each diameter choose a compact insertion interval strictly inside a larger analytic patch away from the ends. The small insertion disk in the first quadrant can be chosen inside its cap at any fixed real tilt, including $h_0$. In smoothing the rest we keep a neighborhood of the compact patch fixed as a labeled contour with the same inward disk germ. The common labeled patch construction at @sixteendisk then moves the remaining boundary inside the union of the two disks. This is applied to smooth disks at positive width before taking limits.
+An observable on that patch commutes with the motion away from it by A2502, hence also with the generator on its domain by @sixteencommute. The inserted and empty entries therefore acquire the same scalar by the variation and insertion rules of @sixteenvariation and @sixteeninsert. The thin collar identifies their ratio on the common circle by @sixteenpairlimit. For the quarter turn use the modular cap flow of @sixteencap on the single piece $J$. Only geometric modular action of this piece is needed, supplied by A2502.
+=boundarycapflow W_{\pi/2}(a_1)=\Delta_J^{(\pi/2)/(2\pi)}a_1M :: cap vector of @sixteencap at a quarter turn
+> =j_J(a_1) :: $(\pi/2)/(2\pi)=1/4$
+> j_J(a_1^*)=J_J j_J(a_1) :: adjoint side of the same cap, with modular conjugation $J_J$
+The output on $B$ is a bra and the input on $D_0$ a ket. Along each remaining edge two right angles meet, with matching endpoint scales by @boundaryjets and the fixed logit origins. These are the regular contracted caps of @sixteencontracttransport and @sixteencontractlog. The two cap boundaries are disjoint even for unequal tilts. Each of the two intervening faces retains both positive side lengths in @boundaryfaces. Thus the strip construction at @sixteenstripmark gives a positive finite limiting length. The boundary correspondence theorem following @sixteenboundary gives convergence in $H^2$. The argument after @sixteenweldanalytic gives smooth convergence of the insertion charts on the fixed patches. The first bound in @sixteenimplement applies with the central charge of A2501. For thick factors the positive limiting length and finite heat trace give Hilbert–Schmidt convergence by @sixteenheatlimit. Thus we may use the two separate limits in @sixteenpatchlimit and the argument of @sixteenrowquotient after cross multiplication. This avoids any presumption that the limiting empty entry is nonzero.
+=boundaryrow \langle Y_j,bdY_i\rangle\langle M,A_{ij}M\rangle=\langle Y_j,Y_i\rangle\langle j_B(b^*),A_{ij}j_{D_0}(d)\rangle :: @sixteenrowquotient before division on $b\in K_B,d\in K_{D_0}$
+> \langle Y_j,Y_i\rangle=e^{(r_i+r_j)m_*}G_c(r_i+r_j)>0 :: @boundarytilt and @boundarycomplement
+> \langle M,A_{ij}M\rangle\ne0 :: otherwise all entries on the two dense ranges vanish, contradicting injectivity
+> [DEFINED] B_{ij}=A_{ij}\frac{\langle Y_j,Y_i\rangle}{\langle M,A_{ij}M\rangle} :: include the empty-entry multiplier
+For compact patches the identity was obtained before division. Its left side is separately normal by the vector pairing. The annulus has positive length and is Hilbert–Schmidt. Its right pairing is therefore normal on the product by @sixteenrealign and @sixteenunitary, then @jointdensity and @jointnorm. Inner continuity now gives the same identity on the two full pieces, which justifies the density argument for the denominator. On equal tilts the right state of $Y_i$ is represented by the table $B_{ii}$, including its mass. Indeed @sixteenrealign places the conjugate input on the second leg, and @sixteenunitary with @boundarycapflow changes that input from the conjugate of $j_{D_0}(d^*)$ to $j_{D_0}(d)$ by modular conjugation. Normality and agreement on products then identify the state by @jointoperation. Write $R_i$ for its positive second-norm representative by @rieszpos and @rieszcontinuity.
+The vector $Y_i$ need not itself be a positive table. Apply the right factorization first to the positive square root of its right state and then restore its polar part. Write $w$ for the partial isometry and $p_i$ for its initial projection in the following calculation.
+=boundarypolar [DEFINED] \nu_i=Y_i^*Y_i=Q^{h_0}R_i Q^{h_0} :: right state just identified
+> Y_i=w\nu_i^{1/2},\qquad w^*w=p_i=\operatorname{supp}\nu_i :: polar decomposition
+> \nu_i^{1/2}=V_i Q^{h_0},\qquad V_i^*V_i=R_i :: @rightend and @rightfactor on the positive table
+> (1-p_i)V_i Q^{h_0}=0 :: support of the square root
+> p_iV_i=V_i :: take adjoints and use the support argument for faithful $Q$ after @rightend
+> [DEFINED] U_i=wV_i :: restore the polar part
+> Y_i=U_iQ^{h_0} :: multiply
+> U_i^*U_i=V_i^*p_iV_i=R_i :: initial projection
+> \|U_i^*U_i\|_2=\|B_{ii}\|_2 :: isometry @tensoriso and the unitary input conversion @sixteenunitary
+### The quarter tilt gives the interior factor
+At $r=h_0$ the angle $\theta$ is zero. We first find the heat length in this case. Write $z=\ell(x)/\pi$. The width and height in @boundaryfaces are the quadratic integrals of @twentysides. The following computation uses the exchanged variable $p$.
+=boundaryratio W=\operatorname{arsinh}\sqrt{p/(1-p)}/\sqrt p :: @twentycrossend at zero angle with $x$ there set to $p$
+> H=\pi/(2\sqrt p) :: height in @twentycrossend
+> \cosh\!\left(\operatorname{arsinh}\sqrt{p/(1-p)}\right)=1/\sqrt{1-p} :: hyperbolic identity
+> \operatorname{arsinh}\sqrt{p/(1-p)}=\ell(x)/2 :: $1-p=x$ and the positive branch
+> y_0=\pi/\ell(x)=1/z :: divide the height by the width
+Now factor $Y_{h_0}$ on the right and bring it back to the original vacuum. The spatial quarter power changes the side of the fourth root.
+=boundaryleft Y_{h_0}=UQ^{h_0} :: @boundarypolar at $r_i=h_0$ with $\|U^*U\|_2=\|B_{ii}\|_2$
+> M=e^{h_0X}Y_{h_0} :: inverse on the range in @boundarytilt
+> =P^{h_0}U :: @quarterrule
+> [DEFINED] R_P=UU^* :: interior collision representative
+> [DEFINED] F(h_0)=\|R_P\|_2^2 :: squared norm
+> =\|U\|_4^4 :: definition of fourth norm
+> =\|B_{ii}\|_2^2 :: the two squares $UU^*,U^*U$ have the same second norm
+This is the missing factorization. It uses a product only on the complementary pair. Its norm retains the unknown scalar $m_*$. To isolate it let $C_c$ be the modulus of the vacuum entry of $A_{ii}$ in the charge-$c$ representation.
+=boundaryentry \|A_{ii}\|_2^2=\operatorname{Tr}e^{-2\pi L_o/z} :: @boundarywind and @boundaryratio
+> =e^{-a/z}Z_o(1/z) :: @boundaryheat
+> \|B_{ii}\|_2^2=\|A_{ii}\|_2^2\|Y_{h_0}\|_2^4/C_c^2 :: @boundaryrow
+> =e^{m_*}G_c(1/2)^2 C_c^{-2} e^{-a/z}Z_o(1/z) :: @boundarytilt with $4h_0=1$
+The label changes depend only on the geometry. The tensor identities of @boundarysmooth apply to the heat and label factors in @boundarywind. They hold also at the regular seam by the convergence just checked. An overall phase disappears from the vacuum modulus. To apply @boundarylinear we must first exclude zero even on auxiliary modules.
+=boundaryentryproduct C_{d_1+d_2}=C_{d_1}C_{d_2} :: @boundarysmooth on product vacua
+> C_d C_{8n-d}=C_8^n :: complete to charge $8n$ as in @boundarycomplement
+> >0 :: @boundaryrow for the rank-eight example
+> 0<C_d\le1 :: nonzero product, unitary label changes and contractive heat
+> -\log C_{d_1+d_2}=-\log C_{d_1}-\log C_{d_2} :: logarithm of positive factors
+> -\log C_d=-(d/8)\log C_8 :: @boundarylinear on a nonnegative additive quantity
+Separate out everything whose logarithm is linear in the charge. Write $a_8=\pi\cdot8/12$.
+=boundarymult [DEFINED] J_c=m_0+2\log G_c(1/2)-2\log C_c-a/z :: @boundaryentry after removing $\delta_*$
+> J_c=(c/8)J_8 :: @boundarylinear on the two logs, direct scaling on the other terms
+> F_8(h_0)=e^{J_8}Z_8(1/z) :: $\delta_{*,8}=0$ by @boundaryeight
+> F_8(h_0)=\operatorname{Tr}e^{-2\ell(x)L_o^{(8)}} :: @boundaryright on the other pair in this example
+> =e^{-a_8 z}Z_8(z) :: @boundaryheat in the comparison theory
+> =e^{-a_8 z}Z_8(1/z) :: @boundaryparity
+The same positive trace occurs in both expressions for $F_8(h_0)$. This is the reason for using the lattice example.
+=boundarycal J_8=-a_8 z :: cancel $Z_8(1/z)$ and take the real logarithm
+> J_c=-az :: @boundarymult
+> F(h_0)=e^{\delta_*}e^{-az}Z_o(1/z) :: @boundaryleft and @boundaryentry
+### Shrinking a detector sets the clock
+There is one last unknown in @boundarycal. As a detector shrinks to a point, we expect it to lose the ability to distinguish the state from the bulk vacuum. We will prove this directly in the squared norm $F(h_0)$, which tests even more than relative entropy. It will determine the high-temperature coefficient of the open trace after its leading exponential is removed.
+Keep the center $R>0$ fixed and shrink the half-length from $u_0<R$ to $u>0$. Use the bulk identification of A2503 inside the larger diamond. Its vacuum vector will be called $\Omega$. Write $\Delta_u$ for the corresponding modular operator and $j_u$ for its symmetric embedding. The restriction of the physical state to either diamond is consistent because it comes from the same $M$.
+=boundarynested x=\frac{(2u)^2}{(2R)^2}=(u/R)^2 :: @boundaryseparation for radii $R-u,R+u$
+> [DEFINED] T=\overline{\Delta_{u_0}^{h_0}\Delta_u^{-h_0}} :: inclusion in the bulk vacuum representation
+> Tj_u(a_1)=j_{u_0}(a_1) :: cancel the inner powers on the dense test domain
+> \langle j_u(a_1),T^*R_P(u_0)\rangle=\langle j_{u_0}(a_1),R_P(u_0)\rangle :: adjoint
+> =\rho(a_1^*) :: test the larger collision representative
+> =\langle j_u(a_1),R_P(u)\rangle :: restriction to the smaller diamond
+> T^*R_P(u_0)=R_P(u) :: density of the symmetric vectors by the argument after @jgraph
+On each of the two bulk rays fix the frame sending the outer endpoints to $\pm1$. The heat representation of the inclusion has a moving unitary on the right. It matters that this unitary will end up on the outside of the norm. Otherwise strong convergence on a fixed vector would tell us too little.
+=boundaryshrink [DEFINED] d=\log(u_0/u) :: concentric separation
+> [CITED] T=e^{-d(L_0+\bar L_0)}V_d :: nested product [^2] on each commuting ray with the outer frame fixed
+> \|R_P(u)\|_2=\|V_d^*e^{-d(L_0+\bar L_0)}R_P(u_0)\|_2 :: @boundarynested and adjoint order
+> =\|e^{-d(L_0+\bar L_0)}R_P(u_0)\|_2 :: unitarity
+Write $\mu$ for the finite spectral measure of the fixed vector $R_P(u_0)$ for $L_0+\bar L_0$. The unitary which depended on the radius is gone.
+=boundarynormlimit \|R_P(u)\|_2^2=\int_{[0,\infty)}e^{-2dE}\,d\mu(E) :: @boundaryshrink in spectral form
+> e^{-2dE}\downarrow\mathbf1_{\{0\}}(E) :: $d\uparrow\infty$ and $E\ge0$
+> \|R_P(u)\|_2^2\downarrow\mu(\{0\}) :: domination by one for the finite measure
+> \mu(\{0\})=|\langle\Omega,R_P(u_0)\rangle|^2 :: unique joint vacuum by A2503
+> =1 :: test the identity in @boundarynested
+Translate the decrease into a statement about the reciprocal temperature variable $z$.
+=boundaryradius z=\ell(x)/\pi :: @boundaryratio
+> =\tfrac2\pi\operatorname{arcosh}(R/u) :: @boundarynested and @boundaryseparation
+> u=R/\cosh(\pi z/2) :: invert on the positive branch
+> u\downarrow0\quad\text{as }z\uparrow\infty :: increasing hyperbolic cosine
+> u\uparrow R\quad\text{as }z\downarrow0 :: $\cosh0=1$
+> e^{-az}Z_o(1/z)=e^{-\delta_*}\|R_P(u)\|_2^2 :: @boundarycal and @boundaryleft
+Letting $u_0$ vary in $(0,R)$ therefore tests every positive $z$. The same limit applies to every initial radius.
+=boundaryg [DEFINED] g^2=\lim_{z\to\infty}e^{-az}Z_o(1/z) :: high-temperature vacuum coefficient
+> =e^{-\delta_*}\lim_{u\downarrow0}\|R_P(u)\|_2^2 :: @boundarycal
+> =e^{-\delta_*} :: @boundarynormlimit
+> \delta_*=-2\log g :: take $g$ positive
+The monotonicity at finite lengths will be just as important as the limit in §25.4.
+=boundarymonotonetrace e^{-az_2}Z_o(1/z_2)\le e^{-az_1}Z_o(1/z_1)\quad(0<z_1<z_2) :: @boundaryradius and @boundarynormlimit
+> e^{-a/y_1}Z_o(y_1)\le e^{-a/y_2}Z_o(y_2)\quad(0<y_1<y_2) :: take $z_2=1/y_1$ and $z_1=1/y_2$
+### Reading off the difference and the width
+The logarithmic means defining $I_1,I_2$ must both be finite before we subtract. The quarter powers and the half powers supply opposite tails as in Chapter 11. Record both sides explicitly for the two relative operators.
+=boundaryfinitecost [DEFINED] A_0=\partial(P\mid\nu),\qquad B_0=\partial(Q\mid\rho) :: @spatialvars with $B_0$ the inverse of its second operator by @reciprocate
+> \langle A_0\rangle_M=\langle B_0\rangle_M=1 :: form expectations by @relmoment
+> A_0^{-h_0}M=U\nu^{h_0} :: @quarterrule on @boundaryleft
+> B_0^{-h_0}M=\rho^{h_0}V :: @quarterrule on @boundaryrightfactor
+> \langle A_0^{-1/2}\rangle_M+\langle B_0^{-1/2}\rangle_M<\infty :: @powerend and Hölder
+> \langle|\log A_0|\rangle_M+\langle|\log B_0|\rangle_M<\infty :: @logpieces
+Thus the derivative giving the information difference in @spatialmean is legitimate.
+=boundarymean I_1-I_2=\langle D\rangle_M :: @spatialmean with @boundaryfinitecost
+> =m_* :: @boundaryoffset
+> =\frac c6\log\frac{x}{1-x}-2\log g :: @boundaryvariation and @boundaryg
+Only $K$ fluctuates. Section 15.1 already calculated its variance from the jumps of $f''$ at the four marks. There is just one stress in @boundarystress, so we use the single-ray part of that calculation.
+=boundarymodes [DEFINED] \sigma^2=\operatorname{Var}_M D :: width squared
+> =\operatorname{Var}_M K :: @boundaryoffset drops a constant
+> =\frac c{12}\sum_{j\ge2}\frac{|\sum_iJ_i e^{\mathrm i j\theta_i}|^2}{j(j^2-1)} :: @varmodes
+Use the chord sum from @varpairs to evaluate this series.
+=boundaryvariance \sigma^2=c\kappa_2 :: one ray in @varmodes
+> =-\frac c3\left[\frac{\log x}{1-x}+\frac{\log(1-x)}x\right] :: @variance
+!LEDGER|R011|Under A2501–A2503, @boundarymean is the finite difference of relative entropies and @boundaryvariance is the exact vacuum variance of the negative spatial logarithm.
+For an independent numerical check truncate @boundarymodes after mode $N$ for an integer $N\ge2$ and call the result $V_N$. The tail has a definite sign. For the four angles $-\alpha,\alpha,\pi-\alpha,\pi+\alpha$ with $\sin^2\alpha=x$ the absolute jumps are $1/\sqrt{x(1-x)}$ by @fifteenchords.
+=boundarytailcheck \frac1{j(j^2-1)}=\frac12\left[\frac1{j(j-1)}-\frac1{(j+1)j}\right] :: common denominator
+> \sum_{j>N}\frac1{j(j^2-1)}=\frac1{2N(N+1)} :: telescope
+> 0\le\sigma^2-V_N\le\frac c{12}\frac{(\sum_i|J_i|)^2}{2N(N+1)} :: triangle inequality in @boundarymodes
+> \sum_i |J_i|=4/\sqrt{(1/4)(3/4)} :: four equal magnitudes at $x=1/4$
+> =16/\sqrt3 :: take the positive root
+> 0\le\sigma^2-V_{5000}\le\frac8{12}\frac{256/3}{2\cdot5000\cdot5001} :: $c=8$ as in @boundaryexample
+> <1.14\cdot10^{-6} :: evaluate and round upwards
+> V_{5000}\simeq7.9976551,\qquad \sigma^2\simeq7.9976554 :: direct finite sum and @boundaryvariance, in square nats
+We now know the mean difference and its exact width at every spacing. The detector at distances 1 and 3 gives the predicted difference of about $-1.465$ nats. Changing the wall at fixed charge and positions can shift that mean through $g$ while leaving the width unchanged.
+## 25.2 | Two cases in which counting can stop at zero
+The difference in §25.1 lets both costs grow by the same amount. To estimate them separately we will bound the number of energy levels in each range. At charge $24$ and $g=1$ the method of §25.4 asks us to count all states up to energy two. We will give two situations in which measurements through energy one already provide the required bound. The difference of one unit matters because many levels may fit in that interval.
+### The extra band
+Use $h$ for an eigenvalue of $L_o$ and include each state with its own multiplicity. We call the states up through $c/24$ light. Zero shifted energy is the upper end of that range. The symbol $D_h$ is a number, distinct from the operator $D$ of §25.1. Recall that $a=\pi c/12$.
+=boundarycount [DEFINED] D_h=24h/c-1 :: shifted energy
+> aD_h=2\pi(h-c/24) :: expand
+> Z_o(y)=\sum_h e^{-ayD_h} :: @boundaryheat
+> [DEFINED] \gamma=6\log g/c,\qquad\delta=4\gamma/\pi :: boundary shift and its thermal normalization
+> a\delta=2\log g :: cancel the charge
+There are two vacuum estimates of this sum. The direct vacuum term is $e^{ay}$. At small $y$ the leading term in @boundaryg is $g^2e^{a/y}$. We call the length at which these estimates agree the thermal crossing $Y$.
+=boundarycross e^{aY}=e^{a\delta+a/Y} :: equality of the two estimates
+> Y=\delta+1/Y :: take logs and divide by $a$
+> Y^2-\delta Y-1=0 :: multiply by the positive length
+> Y=(\delta+\sqrt{\delta^2+4})/2 :: positive root
+> [DEFINED] D_b=Y^{-2} :: cutoff for the direct thermal estimate of §25.4
+> [DEFINED] D_c=4\operatorname{arsinh}^2(e^{-\gamma})/\pi^2 :: where the two formulas for the counting rate meet
+In the example the entire extra band is visible in Figure 25.1. Contact marks a change in the allowed growth of the count inside that band.
+=boundarybandexample \gamma=\delta=0 :: $g=1$
+> Y=1 :: @boundarycross
+> D_b=1,\qquad D_c\simeq0.314833 :: substitute the parameters
+> D_h=h-1 :: @boundarycount at $c=24$
+> 0<D_h\le D_b\ \Longleftrightarrow\ 1<h\le2 :: add one
+%boundarybands
+!INPUT|A2504|
+Write $s$ for the upper limit on shifted energy and $t_+=\max(t,0)$. The counting rate $R_\gamma$ fixes the exponential part of the allowance for the cumulative count. The first integral supplies all of it below zero. Above zero the first integral keeps its full value and the second starts contributing. We will derive the reason for this particular rate from the geometry in §25.4.
+=boundaryrate [DEFINED] J_\gamma(u)=\int_u^1\operatorname{arsinh}(e^\gamma\sin(\pi t/2))\,dt :: $0\le u\le1$
+> [DEFINED] H_\gamma(v)=\int_0^v\arcsin(e^\gamma\sinh(\pi t/2))\,dt :: $0\le v\le\sqrt{D_c}$
+> [DEFINED] R_\gamma(s)=\frac4\pi[J_\gamma(\sqrt{(-s)_+})+H_\gamma(\sqrt{s_+})] :: $-1\le s\le D_c$
+> [DEFINED] R_\gamma(s)=\delta+2\sqrt s :: $s>D_c$
+> [DEFINED] N_o(s)=\#\{h:D_h\le s\} :: count repeated states separately
+> [ASSUMED] N_o(s)\le K_0(1+c)^d\exp[aR_\gamma(s)] :: A2504 for $-1\le s\le D_*$ at the chosen cutoff $D_*$
+How many states may the condition permit right at zero when $g=1$? The exponential part of the bound need not be small.
+=boundaryrateexample R_0(0)=\tfrac4\pi\int_0^1\operatorname{arsinh}(\sin(\pi t/2))\,dt :: @boundaryrate at $\gamma=0$
+> \simeq0.742454 :: numerical quadrature
+> aR_0(0)\simeq0.19437c :: exponential scale in @boundaryheat
+A2505 below takes the count through $D_b$ as input. A2506 and A2507 are two different ways of dispensing with the input in the extra band. Both will let us apply the inversion argument of Chapters 18 and 19.
+!INPUT|A2505|
+!INPUT|A2506|
+!INPUT|A2507|
+### How much the rate can change
+The earlier inversion estimate uses the rate with $\gamma=0$. We must bound the error of changing the parameter uniformly in $s$, even when contact moves past $s$. First check that the pieces of @boundaryrate agree at contact. For short formulas put $v_c=\sqrt{D_c}$.
+=boundaryinverse [DEFINED] F_\gamma(t)=\arcsin(e^\gamma\sinh(\pi t/2)) :: integrand of $H_\gamma$
+> e^\gamma\sinh(\pi v_c/2)=1 :: @boundarycross
+> F_\gamma(v_c)=\pi/2 :: positive branch
+> F_\gamma^{-1}(v)=\tfrac2\pi\operatorname{arsinh}(e^{-\gamma}\sin v) :: solve on $0\le v\le\pi/2$
+> H_\gamma(v_c)=\tfrac\pi2 v_c-\int_0^{\pi/2}F_\gamma^{-1}(v)\,dv :: complementary areas inside the rectangle
+> =\tfrac\pi2 v_c-J_{-\gamma}(0) :: substitute $v=\pi t/2$
+Thus the difference between $J_\gamma(0)$ and $J_{-\gamma}(0)$ determines the join. The derivative of the integrand in $J$ is bounded by one. We can differentiate under the integral, then use $u=\cos(\pi t/2)$.
+=boundaryjder \partial_\gamma J_\gamma(0)=\int_0^1\frac{e^\gamma\sin(\pi t/2)}{\sqrt{1+e^{2\gamma}\sin^2(\pi t/2)}}\,dt :: chain rule
+> =\frac2\pi\int_0^1\frac{e^\gamma\,du}{\sqrt{1+e^{2\gamma}-e^{2\gamma}u^2}} :: reverse the limits after substitution
+> =\frac2\pi\arcsin\frac{e^\gamma}{\sqrt{1+e^{2\gamma}}} :: evaluate the arcsine primitive
+> =\frac2\pi\arctan(e^\gamma) :: right triangle of legs $1,e^\gamma$
+Apply the chain rule to the negative parameter too. Both angles are between zero and a right angle.
+=boundaryjoin \partial_\gamma[J_\gamma(0)-J_{-\gamma}(0)]=\tfrac2\pi[\arctan(e^\gamma)+\arctan(e^{-\gamma})] :: @boundaryjder
+> =1 :: complementary angles
+> J_\gamma(0)-J_{-\gamma}(0)=\gamma :: zero difference at zero
+> R_\gamma(D_c)=\tfrac4\pi[\gamma+\tfrac\pi2 v_c] :: @boundaryinverse and @boundaryrate
+> =\delta+2\sqrt{D_c} :: @boundarycount
+For $-1\le s\le0$ the derivative of the shorter integral $J_\gamma(\sqrt{-s})$ is between zero and the whole derivative in @boundaryjder by positivity. For $0<s<D_c$ differentiate at fixed $s$. The integrand and its derivative stay bounded on compact parameter intervals strictly before contact.
+=boundaryhder \partial_\gamma H_\gamma(\sqrt s)=\int_0^{\sqrt s}\frac{e^\gamma\sinh(\pi t/2)}{\sqrt{1-e^{2\gamma}\sinh^2(\pi t/2)}}\,dt :: chain rule
+> =\frac2\pi\int_1^{\cosh(\pi\sqrt s/2)}\frac{e^\gamma\,du}{\sqrt{1+e^{2\gamma}-e^{2\gamma}u^2}} :: $u=\cosh(\pi t/2)$
+> \partial_\gamma[J_\gamma(0)+H_\gamma(\sqrt s)]=\frac2\pi\arcsin\frac{e^\gamma\cosh(\pi\sqrt s/2)}{\sqrt{1+e^{2\gamma}}} :: join to the integral in @boundaryjder
+> \le1 :: the argument is at most one by @boundaryinverse
+The outer formula has constant slope in $\gamma$. At fixed positive $s$ there is at most one branch change, since $D_c$ decreases strictly with $\gamma$. We can integrate the slope up to either side of that point using continuity from @boundaryjoin.
+=boundaryshift 0\le\partial_\gamma R_\gamma(s)\le4/\pi :: @boundaryjder, @boundaryhder or the outer branch, away from contact
+> |aR_\gamma(s)-aR_0(s)|\le4a|\gamma|/\pi :: integrate piecewise
+> =2|\log g| :: @boundarycount
+This error costs only a polynomial factor in the count whenever $\log g$ is bounded in absolute value by a constant times $\log(2+c)$. We will get just that much control in both short cases.
+### Obtaining a positive sum invariant under inversion
+Under A2506 take $W=Z_o$. The open trace itself has the symmetry we need, and the boundary coefficient is fixed.
+=boundaryinversion g^2=\lim_{z\to\infty}e^{-az}Z_o(1/z) :: @boundaryg
+> =\lim_{z\to\infty}e^{-az}Z_o(z) :: A2506
+> =\lim_{z\to\infty}\operatorname{Tr}e^{-2\pi zL_o} :: @boundaryheat
+> =1 :: unique vacuum and domination by the heat sum at length one
+In A2507 instead we will add the inverted trace. To see the problem, suppose there are two sectors $0,\tau$ with multiplication rule $\tau^2=0_{\rm vac}+\tau$, where $0_{\rm vac}$ denotes the unit. The following calculation concerns their weights only. Let $N_\tau$ be the matrix of multiplication by $\tau$ and put $\varphi=(1+\sqrt5)/2$.
+=boundarysectors [DEFINED] N_\tau=\begin{pmatrix}0&1\\1&1\end{pmatrix} :: columns from the multiplication rule
+> N_\tau\binom{1}{\varphi}=\varphi\binom{1}{\varphi} :: $\varphi^2=1+\varphi$
+> N_\tau\binom{\varphi}{-1}=-\varphi^{-1}\binom{\varphi}{-1} :: $\varphi-1=1/\varphi$
+> S=\frac1{\sqrt{1+\varphi^2}}\begin{pmatrix}1&\varphi\\\varphi&-1\end{pmatrix} :: normalize the two orthogonal columns
+> n=(1,1)^{\rm T} :: take the second diagonal entry of $I,N_\tau$
+> (Sn)_0=(1+\varphi)/\sqrt{1+\varphi^2}\simeq1.376382 :: multiply
+> (S(1,0)^{\rm T})_\tau=\varphi/\sqrt{1+\varphi^2}\simeq0.850651 :: instead use the first diagonal entry
+In the last line the transformed sum gives positive weight to a sector absent in the original sum. An upper bound on the original count can miss every level in this sector. This explains why A2507 asks for every sector.
+For general sectors let $\chi_i(y)$ be their heat traces with the same shift as $Z_o$. The matrices $N_i$ commute with one another and with their adjoints by the star property. They have simultaneous orthogonal eigenspaces, labeled by the characters in A2507. Let $P_j$ project onto the space of character $j$, including multiplicity.
+=boundaryweights [DEFINED] p_j=\|P_je\|^2 :: weight of the chosen unit vector on character $j$
+> \sum_j p_j=1 :: orthogonal decomposition
+> n_i=\sum_j p_j S_{ij}/S_{0j} :: expectation of $N_i$ in this basis
+> [DEFINED] b'=Sn,\qquad M_n=\|n\|_2 :: transformed weights and original norm
+> b'_i=\sum_j (S^2)_{ij}p_j/S_{0j} :: substitute $n$ and sum over the middle index
+> =p_{\bar i}/S_{0\bar i}\ge0 :: $S^2$ conjugates labels and the vacuum row is positive
+> b'_i\le\|Sn\|_2=M_n :: component bound and unitarity
+Thus the reflected weights are nonnegative. We can read off the vacuum coefficient by taking a long cylinder in the reflected channel, where all excited levels decay.
+=boundaryvacweight Z_o(1/y)=\sum_i n_i\sum_j S_{ij}\chi_j(y) :: A2507 on each character
+> =\sum_j b'_j\chi_j(y) :: symmetry of $S$
+> g^2=b'_0 :: @boundaryg and a unique zero state with convergent heat sum
+> =\sum_i S_{0i}n_i :: @boundaryweights
+> \ge\sum_i S_{0i} :: each $n_i\ge1$
+> \ge\sqrt{\sum_i S_{0i}^2}=1 :: positive row of unit norm
+> 0\le\log g\le\tfrac12\log M_n :: upper bound on $b'_0$ in @boundaryweights
+The last comparison of norms is strict if the row has two or more positive entries. Consequently $g=1$ under A2507 requires a single sector. Now apply the comparison to every level. For any set of energies $J$, $N_W(J)$ means the sum of the weights contributed by the individual states.
+=boundaryweightcount [DEFINED] W(y)=Z_o(y)+Z_o(1/y) :: invariant by interchanging the two terms
+> =\sum_i(n_i+b'_i)\chi_i(y) :: @boundaryvacweight
+> 0\le b'_i\le M_n n_i :: @boundaryweights and full support
+> N_o(J)\le N_W(J)\le(1+M_n)N_o(J) :: add the inequalities for all states in $J$
+### Transferring the bound on a single bin
+In either short case $W$ is positive and invariant. Set $M_n=1$ for A2506, so the looser upper comparison in @boundaryweightcount still holds. For a real $s$ the count uses $J=\{h:D_h\le s\}$. First transfer the given light bound to this sum.
+=boundarylightweight N_W(s)\le(1+M_n)K_0(1+c)^d e^{aR_\gamma(s)} :: $-1\le s\le0$ by @boundaryrate and @boundaryweightcount
+> \le(1+M_n)K_0(1+c)^d e^{2|\log g|}e^{aR_0(s)} :: @boundaryshift
+> \le(1+M_n)M_nK_0(1+c)^d e^{aR_0(s)} :: @boundaryinversion or @boundaryvacweight
+Only polynomial factors have been lost by A2507. To use the bin estimate in @nineteenbins we check its energy scale, injection and use of spectral weights. Use $c_p$ for the charge parameter of that estimate. The rescaling below has no effect on the physical charge of the boundary.
+=boundaryhalf [DEFINED] c_p=c/2,\qquad u=h-c_p/12 :: parameters in §18.1
+> u=h-c/24 :: thermal shifts agree
+> b_{\rm sp}^2=3u/c_p :: use the positive imaginary root below zero
+> =6h/c-1/4 :: substitute $c_p,u$
+> =D_h/4 :: @boundarycount
+> 2c_p/3=4a/\pi :: coefficient of the light integral in @eighteenlight
+For a vector $\xi$ at positive energy $h$ use the shift of @eighteenshift with the second ray absent. Its norm difference now involves only one commutator.
+=boundaryinject \|L_{-1}\xi\|^2-\|L_1\xi\|^2=\langle\xi,[L_1,L_{-1}]\xi\rangle :: adjoints
+> =2h\|\xi\|^2 :: Virasoro commutator with zero central term
+> L_{-1}\xi=0\ \Longrightarrow\ \xi=0 :: positivity for $h>0$
+> L_o L_{-1}\xi=(h+1)L_{-1}\xi :: energy shift
+The injection keeps the same sector weight since $L_{-1}$ acts within that sector. Thus it moves the first open interval $0<u<1$ into $1<u<2$ exactly as required in @eighteenshift. The assumed count includes $u=0$. The differentiated inversion used there is justified by heat convergence. For example, for $h\ge0$ and any integer $j\ge0$,
+=boundarydom (\pi yh)^j/j!\le e^{\pi yh} :: positive series for $y>0$
+> h^je^{-2\pi yh}\le j!(\pi y)^{-j}e^{-\pi yh} :: multiply by the heat factor
+This gives an absolute majorant from the heat sum at half the length. The vacuum weight is at most $1+M_n$. Hence the coarse bounds of @eighteencoarse hold with polynomial losses.
+The zeros placed in §18.2 belong to the analytic test function, so their discretization involves no rounding of state weights. The pairing with the spectrum in Chapter 19 starts with inversion on exponentials. Its derivatives and integrals use precisely the thermal and coarse majorants just checked. The signed comparison of §19.4 sums pointwise inequalities against positive weights. Its final translation of the first bin uses @boundaryinject again. This verifies the use of the unit-bin result on the weighted sum.
+Write $A_{\rm sp}$ for the potential of @eighteenpotential. On the light side set $-1\le s\le0$. We need the boundary values of the potential on the imaginary axis, including the origin.
+=boundarylightmatch c_p A_{\rm sp}(\mathrm i\sqrt{-s}/2)=\tfrac{2c_p}3 J_0(\sqrt{-s}) :: @eighteenpotential with imaginary parameter $\sqrt{-s}$
+> =\tfrac{4a}\pi J_0(\sqrt{-s}) :: @boundaryhalf
+> =aR_0(s) :: @boundaryrate with $H_0(0)=0$
+Check that the exponents still match above zero. For $0<s<D_c(0)$, use $b_{\rm sp}=\sqrt s/2$.
+=boundaryshort \frac d{ds}c_pA_{\rm sp}(\sqrt s/2)=\frac{c_p}{4\sqrt s}A'_{\rm sp}(\sqrt s/2) :: chain rule
+> =\frac{c_p}{3\sqrt s}\arcsin(\sinh(\pi\sqrt s/2)) :: derivative in @eighteenpartials
+> =aR'_0(s) :: @boundaryrate with @boundaryhalf
+> c_pA_{\rm sp}(\sqrt s/2)=aR_0(s) :: same value at zero and equal derivatives
+> c_p\frac{2\pi}{3}\frac{\sqrt s}{2}=2a\sqrt s :: outer formula of @eighteenintercept for $s\ge D_c(0)$
+> =aR_0(s) :: @boundaryjoin and @boundaryrate
+It remains to sum half-open bins. First bound the moving cutoff in both short cases.
+=boundaryshortlimit 0\le\gamma\le3\log M_n/c :: @boundarycount and @boundaryvacweight, zero for A2506
+> \gamma\longrightarrow0 :: $M_n$ grows at most polynomially
+> \delta=4\gamma/\pi\longrightarrow0 :: @boundarycount
+> Y\longrightarrow1 :: continuous positive root in @boundarycross
+> D_b=Y^{-2}\longrightarrow1 :: reciprocal square
+Write $\mathcal P(c)$ for a polynomial upper bound that can increase between lines. For $0\le s\le D_b$ use bins starting at $h_j=c/24+j$ for integers $j\ge0$.
+=boundarybins D_{h_j}=24j/c :: @boundarycount
+> D_{h_j}\le s\ \Longleftrightarrow\ j\le cs/24 :: multiply by $c/24$
+> N_W([h_j,h_j+1))\le\mathcal P(c)e^{aR_0(D_{h_j})} :: @nineteenbins and @boundaryshort
+> N_o(s)\le N_W(0)+\sum_{j=0}^{\lfloor cs/24\rfloor}N_W([h_j,h_j+1)) :: @boundaryweightcount, harmless double count at zero
+> \le(2+cs/24)\mathcal P(c)e^{aR_0(s)} :: @boundarylightweight and monotonicity by @boundaryrate and @boundaryjoin
+> \le\mathcal P(c)e^{aR_\gamma(s)} :: @boundaryshift, bounded $s$ and polynomial $M_n$
+!LEDGER|R013|With A2501–A2503 either A2506 or A2507 implies the count of A2505 with polynomial losses.
+We have filled the extra band using inversion of a positive sum comparable to the open spectrum. Only this count transfers back. We still use the physical open trace $Z_o$ and its own $g$ to compute the entropy.
+## 25.3 | Equal vacuum coefficients leave a gap in the count
+Could we replace the extra hypotheses of §25.2 by equal vacuum coefficients in two different heat sums related by inversion? A level at shifted energy $1/4$ shows where the difficulty begins. At length one its contribution has the wrong sign for the direct thermal bound.
+=boundaryobstruction 0\le\frac d{dy}(e^{-a/y}Z_o(y)) :: @boundarymonotonetrace
+> =e^{-a/y}\sum_h(ay^{-2}-aD_h)e^{-ayD_h} :: product rule and @boundarydom
+> =-a e^{-a/y}\sum_h(D_h-y^{-2})e^{-ayD_h} :: extract the common factor
+> D_h-y^{-2}<0\quad(0<D_h<y^{-2}) :: subtract the larger number
+> 1/4-1=-3/4 :: the test level at length one
+An upper bound on the positive part of the last sum needs an upper bound on its negative part in absolute value. The light count stops at zero and misses the indicated band. The same sign problem arises if we have a second sum $Z_b$, called the closed channel. Write its unshifted energies as $\tilde h$ with weights $w_{\tilde h}\ge0$.
+=boundaryclosed Z_o(y)=Z_b(1/y) :: proposed inversion relation
+> e^{-a/y}Z_o(y)=\sum_{\tilde h}w_{\tilde h}e^{-2\pi\tilde h/y} :: remove the closed vacuum exponential
+> \frac d{dy}(e^{-a/y}Z_o(y))=\sum_{\tilde h}\frac{2\pi\tilde h}{y^2}w_{\tilde h}e^{-2\pi\tilde h/y}\ge0 :: nonnegative energies and heat convergence
+Maybe information elsewhere in the full inversion relation repairs this problem. We will construct two formal character sums to show it does not. Each has vacuum coefficient one. All extra levels satisfy the required integer and positivity tests. Even so, a single unit energy bin above the light range exceeds the proposed allowance by an exponential factor.
+The construction has two parts. We first arrange the large negative vacuum energy while keeping the count of light states under control. We then add a large number of copies of a small spectrum with a different partner under inversion. The copies can be nearly invisible in the light count but easily visible in a carefully chosen positive bin.
+### A common spectrum below the threshold
+Use $\operatorname{Im}\tau>0$ and $q=e^{2\pi\mathrm i\tau}$. Write $\mathcal P(q)=\prod_{j\ge1}(1-q^j)^{-1}$ for one oscillator product. At charge $c>1$ we test Virasoro multiplicities by removing the common factor and then the vacuum numerator. To see how the reduced characters in [^8] give this test, first take $\tau=\mathrm it$ with $t>0$.
+=boundaryreduced [CITED] \widehat\chi_h(t)=t^{1/4}q^{h-(c-1)/24}\quad(h>0) :: [^8] Eq. (3.2)
+> [CITED] \widehat\chi_{\rm vac}(t)=t^{1/4}q^{-(c-1)/24}(1-q) :: [^8] same equation
+> \eta(\mathrm it)=q^{1/24}/\mathcal P(q) :: @boundarylattice
+> \chi_h(t)=\widehat\chi_h(t)/(t^{1/4}\eta(\mathrm it)) :: undo the reduction in [^8]
+> =q^{h-c/24}\mathcal P(q) :: combine powers
+> \chi_{\rm vac}(t)=q^{-c/24}\mathcal P(q)(1-q) :: same division retaining the vacuum numerator
+The desired form in either channel is
+=boundarycharacter Z=q^{-c/24}\mathcal P(q)\left(1-q+\sum_{h>0}n_hq^h\right) :: one vacuum and its descendants, then positive-weight characters [^8]
+> \frac{Z}{q^{-c/24}\mathcal P(q)}-(1-q)=\sum_{h>0}n_hq^h :: check every $n_h$ is a nonnegative integer
+We use the charge-eight character of @boundarylattice in the modular coordinate, writing $Z_8(\tau)$ in this subsection. We need its first nontrivial coefficient. In @boundaryvolume the lattice vectors of squared length two have integral coordinates with squares summing to four before division by $\sqrt2$. They have either a single entry $\pm2$ or four entries $\pm1$.
+=boundaryroots \#\{\text{weight-four words}\}=2^4-2=14 :: @boundarycode excluding the two constants
+> \#\{\text{vectors of squared length two}\}=8\cdot2+14\cdot2^4 :: one signed even entry or four independent signs
+> =240 :: add
+> \Theta_{E_8}(\tau)=1+240q+O(q^2) :: squared length divided by two is the exponent
+> \mathcal P(q)^8=1+8q+O(q^2) :: choose one first oscillator
+> Z_8(\tau)=q^{-1/3}(1+248q+O(q^2)) :: @boundarylattice
+> Z_8(\tau)^3=q^{-1}+744+O(q) :: choose one of three first excitations
+The cube has integer powers. Every positive exponent has positive integer coefficient because the oscillators alone allow every level. Subtract the constant and sum shifted arguments to produce a single negative exponent of any desired integer size.
+=boundaryhecke [DEFINED] J(\tau)=Z_8(\tau)^3-744 :: remove the constant
+> =q^{-1}+\sum_{m\ge1} j_m q^m :: @boundaryroots
+> [DEFINED] H_k(\tau)=\sum_{rd=k}\sum_{b=0}^{d-1}J((r\tau+b)/d) :: positive divisors and integer $k\ge1$
+> \sum_{b=0}^{d-1}e^{2\pi\mathrm i mb/d}=d\,\mathbf1_{d\mid m} :: equal terms when $d$ divides $m$, otherwise a geometric sum of zero
+> H_k(\tau)=q^{-k}+\sum_{rd=k}d\sum_{n\ge1}j_{dn}q^{rn} :: only $d=1$ retains the exponent from $m=-1$
+> H_2(\tau)=q^{-2}+\sum_{n\ge1}j_nq^{2n}+2\sum_{n\ge1}j_{2n}q^n :: the pairs $(2,1),(1,2)$
+All these series converge absolutely in the upper half-plane by their product bounds at $|q|$. The substitution $\tau\mapsto-1/\tau$ preserves $J$ by @boundaryparity on the imaginary axis and uniqueness of holomorphic continuation. The substitution $\tau\mapsto\tau+1$ preserves it by the integer exponents. Together they generate the changes of coordinate by determinant-one integer matrices. To see this write an integer matrix with rows $R_1,R_2$. The two operations are inversion and translation by an integer $m$.
+=boundaryoperations \begin{pmatrix}0&-1\\1&0\end{pmatrix}\binom{R_1}{R_2}=\binom{-R_2}{R_1} :: signed interchange
+> \begin{pmatrix}1&m\\0&1\end{pmatrix}\binom{R_1}{R_2}=\binom{R_1+mR_2}{R_2} :: add a multiple of the second row
+> \gcd(a,c_1)=1\quad(ad_1-b_1c_1=1) :: any common divisor divides the determinant
+> \begin{pmatrix}a&b_1\\c_1&d_1\end{pmatrix}\sim\begin{pmatrix}1&b_2\\0&1\end{pmatrix} :: Euclidean algorithm on the first column, determinant fixes the last entry
+> \sim\begin{pmatrix}1&0\\0&1\end{pmatrix} :: add $-b_2$ times the last row
+To see why inversion also preserves $H_k$, take integer matrices of determinant $k$ and identify two whenever one is obtained from the other by such row operations. Write $A\cdot\tau$ for the fractional linear coordinate of a matrix $A$. Left multiplication does not change $J(A\cdot\tau)$. The first column now has positive greatest common divisor $r$.
+=boundaryclasses \begin{pmatrix}a&b_1\\c_1&d_1\end{pmatrix}\ \sim\ \begin{pmatrix}r&b_2\\0&d\end{pmatrix} :: Euclidean algorithm on the first column
+> d=k/r :: determinant
+> \begin{pmatrix}r&b_2\\0&d\end{pmatrix}\ \sim\ \begin{pmatrix}r&b\\0&d\end{pmatrix},\quad0\le b<d :: add a multiple of the second row
+> \begin{pmatrix}r&b\\0&d\end{pmatrix}\cdot\tau=(r\tau+b)/d :: arguments in @boundaryhecke
+The first column fixes $r$. Check which determinant-one operations still preserve that column.
+=boundarystabilizer \begin{pmatrix}a&b_1\\c_1&d_1\end{pmatrix}\binom r0=\binom r0 :: preserve the reduced column
+> a=1,\qquad c_1=0 :: $r>0$
+> d_1=1 :: determinant one
+> b\longmapsto b+b_1d :: top-right entry after the row operation
+> b_1=0\quad(0\le b,b+b_1d<d) :: multiples of $d$ in an interval of length less than $d$
+Each class therefore has exactly one representative. Right multiplication by a determinant-one matrix $G$ permutes the classes, since it commutes with left multiplication and has an integer inverse. If $[A]$ denotes a class, its contribution is independent of its representative by @boundaryoperations.
+=boundaryinvariant H_k(G\cdot\tau)=\sum_{[A]}J(A\cdot(G\cdot\tau)) :: @boundaryclasses
+> =\sum_{[A]}J((AG)\cdot\tau) :: composition
+> =H_k(\tau) :: relabel by the permutation
+We now have a reference spectrum for an unbounded sequence of charges. Set $\tau=\mathrm i y$, so $q=e^{-2\pi y}$.
+=boundarybaseline [DEFINED] c=24k+8,\qquad Z^{(0)}(y)=H_k(\mathrm i y)Z_8(\mathrm i y) :: same beginning for both channels
+> Z^{(0)}(y)=Z^{(0)}(1/y) :: invariance of both factors
+> q^{-k}q^{-1/3}=q^{-c/24} :: vacuum power
+> \frac{Z^{(0)}(y)}{q^{-c/24}\mathcal P(q)}=q^k H_k(\mathrm i y)\Theta_{E_8}(\mathrm i y)\mathcal P(q)^7 :: @boundarylattice
+Every factor on the right has constant one and nonnegative integer coefficients. Subtracting $1-q$ removes that one and adds one at the first level. This passes @boundarycharacter. The terms from $H_k$ other than its pole all miss the light range.
+=boundarylightstart h\le c/24\ \Longleftrightarrow\ h-c/24\le0 :: range of exponents to inspect
+> rn-1/3\ge1-1/3>0 :: smallest power in each nonpolar contribution, @boundaryhecke and @boundaryroots
+> N_o^{(0)}(D_h)=\#\{L_8\le h\} :: only $q^{-k}Z_8$ contributes for $h\le c/24$, $L_8$ the unshifted lattice energy
+To bound this count write $R=R_0$. Set $v=\sqrt{-s}$ and $F(v)=\operatorname{arsinh}(\sin(\pi v/2))$ on $0\le v\le1$. The two functions being composed are increasing and concave there. Since $F(0)=0$, the chord slope from zero decreases as $v$ increases.
+=boundarylight R'(s)=\frac{2F(v)}{\pi v} :: lower limit derivative in @boundaryrate for $-1<s<0$
+> R'(-1)=2\operatorname{arsinh}(1)/\pi,\qquad R'(0-)=1 :: endpoint limits
+> R(s)\ge R'(-1)(s+1) :: increasing derivative in $s$ and $R(-1)=0$
+> aR(D_h)\ge 2\pi R'(-1)h :: @boundarycount
+> N_o^{(0)}(D_h)\le e^{2\pi yh}\operatorname{Tr}e^{-2\pi y L_8} :: each counted state has heat weight at least $e^{-2\pi yh}$
+> \le C e^{aR(D_h)} :: fix $0<y<R'(-1)$ with finite heat trace $C$
+The prefactor is independent of $k$. Even with the changing vacuum energy, we have spent only a fixed multiple of the allowance for the light states.
+### A spectrum whose partner is different
+To this common spectrum we add copies of a one-dimensional lattice sum with one oscillator product. For a radius $L>0$ the unshifted levels are $m^2/(2L^2)$ plus nonnegative oscillator integers. At $L=2$ the first momentum excitation is at $1/8$.
+=boundarytheta [DEFINED] \Theta_L(y)=\sum_{m\in\mathbb Z}e^{-\pi y m^2/L^2},\qquad A_L(y)=\frac{\Theta_L(y)}{\eta(\mathrm i y)} :: one oscillator
+> \Theta_L(1/y)=L\sqrt y\,\Theta_{1/L}(y) :: @sevenpoisson
+> A_L(1/y)=L A_{1/L}(y) :: cancel the square root by @sevenstringratio
+> [DEFINED] f(y)=\log A_2(y) :: log of the new open term
+We need to know where $A_2$ is smallest. For a single copy let $E=2\pi(h-1/24)$ and average with the normalized weights $e^{-yE}/A_2(y)$. Use @boundarydom to differentiate.
+=boundarycurvature f'(y)=A'_2(y)/A_2(y) :: derivative of a logarithm
+> =-\mathbb E_y E :: derivative of the exponential
+> f''(y)=A''_2(y)/A_2(y)-(A'_2(y)/A_2(y))^2 :: quotient rule
+> =\mathbb E_y E^2-(\mathbb E_y E)^2 :: differentiate the heat sum twice
+> >0 :: two different energies have positive weight
+> \lim_{y\to\infty} f'(y)=\pi/12 :: vacuum $E=-\pi/12$ and domination of the excited first moment at length one
+It remains to show $f'(1)<0$. The inverted numerator of the lattice sum is particularly convenient here, since the first excited factor in that sum is $e^{-4\pi}$. Write $l(y)=\log\eta(\mathrm i y)$.
+=boundaryeta l(1/y)=\tfrac12\log y+l(y) :: @sevenstringratio
+> -y^{-2}l'(1/y)=1/(2y)+l'(y) :: chain rule
+> -l'(1)=1/2+l'(1) :: substitute one
+> l'(1)=-1/4 :: subtract and divide by two
+> \Theta_2(y)=2y^{-1/2}\sum_m e^{-4\pi m^2/y} :: @boundarytheta at $1/y$
+> f'(1)=-\tfrac12+4\pi\frac{\sum_m m^2 e^{-4\pi m^2}}{\sum_m e^{-4\pi m^2}}-l'(1) :: logarithmic derivative of both factors
+Put $z=e^{-4\pi}$. Bound the two equal tails of the numerator by replacing $m^2$ in the exponent by $m$ for positive integers. In the denominator keep only the term at zero.
+=boundaryminimum f'(1)\le-\tfrac14+8\pi\sum_{m\ge1} m^2 z^m :: @boundaryeta and the two tail bounds
+> \sum_{m\ge1}mz^m=z/(1-z)^2 :: apply $z\,d/dz$ to the geometric series
+> \sum_{m\ge1}m^2z^m=z(1+z)/(1-z)^3 :: apply it once more
+> f'(1)\le-\tfrac14+8\pi z(1+z)/(1-z)^3 :: substitute
+> <0 :: $z<4\cdot10^{-6}$
+By @boundarycurvature the derivative is strictly increasing to a positive limit. There is therefore a unique minimum $f_0=f(b)$ with $b>1$. A numerical check locates this change in slope.
+=boundaryminexample f'(1)\simeq-0.249912 :: evaluate @boundaryeta
+> b\simeq1.851828 :: bisect for $f'(b)=0$ using @boundarycurvature
+It is the strict inequality $b>1$ that will allow a large positive bin.
+### How many copies fit below the light bound?
+Use $n=\lfloor10^{-3}c\rfloor$ factors in a product. As the charge increases so does the number of factors, in integer steps. We want a whole number of copies of this product whose value at $b$ nearly fills the allowance at zero. First show that even a single copy fits easily. Recall that $R=R_0$.
+=boundaryallow [DEFINED] B=\pi R(0)/12,\qquad \kappa=10^{-3},\qquad n=\lfloor\kappa c\rfloor :: then $cB=aR(0)$
+> c=24\cdot42+8=1016 :: @boundarybaseline for $k=42$
+> n=\lfloor1.016\rfloor=1 :: first integer in this example
+> B=\tfrac13\int_0^1\operatorname{arsinh}(\sin(\pi t/2))\,dt :: @boundaryrate
+> \ge\operatorname{arsinh}(1/\sqrt2)/6 :: keep the last half interval and use its minimum
+For $f(1)$ bound the Gaussian sum by an integral and the oscillator product by a geometric series. Here $q=e^{-2\pi}$.
+=boundarycopybound \Theta_2(1)\le1+2\int_0^\infty e^{-\pi t^2/4}\,dt :: decreasing summand on the positive half-line
+> =3 :: Gaussian integral
+> -\log(1-q^j)=\int_0^{q^j}\frac{dt}{1-t} :: elementary primitive
+> \le q^j/(1-q) :: $q^j\le q$
+> \log\mathcal P(q)\le q/(1-q)^2 :: sum over $j\ge1$
+> f_0\le f(1)\le\log3+\pi/12+q/(1-q)^2 :: @boundarytheta
+> <2 :: insert $q=e^{-2\pi}$
+> B>\kappa f_0 :: @boundaryallow
+The margin in $cB-nf_0$ grows linearly with the charge. We can round the number of copies down and keep at least half of our target for all sufficiently large $k$.
+=boundaryextra [DEFINED] M_*=\lfloor e^{cB-nf_0}\rfloor :: positive integer for large $k$
+> cB-nf_0\ge c(B-\kappa\max(f_0,0)) :: $0\le n\le\kappa c$
+> \longrightarrow+\infty :: @boundarycopybound and $B>0$
+> M_*\ge e^{cB-nf_0}-1 :: round down by at most one
+> \ge\tfrac12e^{cB-nf_0} :: once the exponential is at least two
+> [DEFINED] Z_o(y)=Z^{(0)}(y)+M_*A_2(y)^n :: open sum
+> [DEFINED] Z_b(y)=Z^{(0)}(y)+M_*2^n A_{1/2}(y)^n :: closed sum
+> Z_o(y)=Z_b(1/y) :: @boundarytheta and common invariant part
+Both sums converge at every positive length. Each added product has a positive shift after dividing out the character denominator.
+=boundaryextrashift \frac{A_L(y)^n}{q^{-c/24}\mathcal P(q)}=q^{(c-n)/24}\Theta_L(y)^n\mathcal P(q)^{n-1} :: $q=e^{-2\pi y}$ in @boundarytheta
+> h_{\rm first}=(c-n)/24>0 :: $1\le n\le10^{-3}c$
+The two vacuum coefficients stay one, and every new multiplicity is an integer by @boundaryextrashift. In particular $g=1$. Would the open sum also invert into itself? Test the derivative at length one. Every differentiable invariant sum $F$ obeys the following condition.
+=boundaryselftest F'(y)=-y^{-2}F'(1/y) :: differentiate $F(y)=F(1/y)$
+> F'(1)=-F'(1) :: set $y=1$
+> F'(1)=0 :: add $F'(1)$ and divide by two
+> Z_o'(1)=M_* n A_2(1)^{n-1} A_2'(1) :: @boundaryextra, invariant baseline has zero derivative
+> =M_* n A_2(1)^n f'(1) :: @boundarycurvature
+> <0 :: @boundaryminimum and positive factors
+The open sum therefore fails the test.
+At length $b$ every counted state has a weight bounded below. Translate this into an upper bound on the added count for $-1\le s\le0$.
+=boundarycap N^{\rm extra}_o(s)e^{-a b s}\le M_* A_2(b)^n :: $D_h\le s$ implies $e^{-abD_h}\ge e^{-a b s}$
+> N^{\rm extra}_o(s)\le e^{a b s+cB} :: $A_2(b)^n=e^{nf_0}$ cancels the allowance in @boundaryextra
+> \le e^{a[s+R(0)]} :: $b>1$ and $s\le0$
+> \le e^{aR(s)} :: tangent of slope one at zero by @boundarylight
+> N_o(s)\le(C+1)e^{aR(s)} :: add the common count in @boundarylight
+### Finding one excessive bin
+We have controlled the entire light range. At a slightly shorter length $1<y<b$ the average shifted energy of the added states turns positive. This gives a way to locate many levels in just a few bins. Normalize the added open term to a probability law with the heat weights at $y$.
+=boundarywindow [DEFINED] Z_+(y)=M_*A_2(y)^n :: added open sum
+> \partial_y\log Z_+=nf'(y) :: $M_*$ constant
+> \mathbb E_y D_h=-nf'(y)/a :: @boundarycurvature applied to $E=aD_h$
+> \operatorname{Var}_y D_h=nf''(y)/a^2 :: same second derivative
+> [DEFINED] D(y)=-12\kappa f'(y)/\pi>0 :: slope before the minimum
+> |\mathbb E_yD_h-D(y)|\le |f'(y)|/a :: $|n-\kappa c|\le1$
+Now choose $y$ once. Since $f'(b)=0$ the positive number $D(y)$ tends to zero as $y$ approaches $b$ from below. We need the chord slope of $R$ just above zero.
+=boundarywindowrate R'(s)=\frac2{\pi\sqrt s}\arcsin(\sinh(\pi\sqrt s/2)) :: @boundaryrate for $0<s<D_c$
+> R'(0+)=1 :: both odd functions have derivative one at zero
+> \lim_{y\uparrow b}\frac{R(D(y))-R(0)}{D(y)}=1 :: right derivative
+> R(D_*)<R(0)+yD_* :: choose $y$ close enough to $b>1$ with $D_*=D(y)<D_c$
+A small positive gap matters because it multiplies $a$, which grows linearly with $c$. At one possible choice of length the gap is visible in the fifth decimal place.
+=boundaryexcessexample D(1.1)\simeq0.00075935 :: evaluate the derivative in @boundarywindow
+> R(0)+1.1D(1.1)-R(D(1.1))\simeq0.00007570 :: quadrature using @boundaryrate
+Use the window of radius $c^{-1/3}$ about the exact mean. Its probability tends to one. Write $N_{\rm win}$ for the ordinary number of states of the added product in this window, including the $M_*$ copies.
+=boundaryprob \Pr_y(|D_h-\mathbb E_y D_h|>c^{-1/3})\le c^{2/3}\operatorname{Var}_y D_h :: Chebyshev
+> =c^{2/3}nf''(y)/a^2 :: @boundarywindow
+> =O(c^{-1/3}) :: fixed $y$ and $n=O(c)$
+> \sum_{\rm win} e^{-ayD_h}\ge Z_+(y)/2 :: complementary probability at least a half for large $c$
+A level inside this narrow window cannot have much more heat weight than a level exactly at $D_*$. Here is the cost of undoing the weighting.
+=boundarywinweight D_h\ge D_*-|f'(y)|/a-c^{-1/3} :: @boundarywindow and window radius
+> -ayD_h\le-ayD_*+y|f'(y)|+ayc^{-1/3} :: negative multiplier
+> Z_+(y)/2\le N_{\rm win}\exp[-ayD_*+O(c^{2/3})] :: @boundaryprob and $a=\pi c/12$
+> \log N_{\rm win}\ge\log(M_*/2)+nf(y)+ayD_*-O(c^{2/3}) :: take logs and isolate the count
+> \ge cB-nf_0-2\log2+nf(y)+ayD_*-O(c^{2/3}) :: one half for flooring by @boundaryextra and one half for the window
+> \ge cB+n(f(y)-f_0)+ayD_*-o(c) :: both losses are sublinear
+We compare this window with the desired bound at its limiting energy. The window need not fit in one bin, but the number of bins costs only a logarithm in this comparison.
+=boundarybin \log N_{\rm win}-aR(D_*)\ge a[R(0)+yD_*-R(D_*)]-o(c) :: @boundarywinweight and minimality of $f_0$
+> \ge\epsilon c :: some fixed $\epsilon>0$ by @boundarywindowrate
+> \text{width in }h=\frac c{24}\cdot2c^{-1/3} :: inverse shift in @boundarycount
+> =c^{2/3}/12 :: combine powers
+> \max_j\log N_o([j,j+1))\ge\log N_{\rm win}-\log(2+c^{2/3}/12) :: maximum over unit bins meeting the window
+For any bin meeting the window choose one $h$ in the intersection. The bin starts at energy $j$, whose shifted coordinate differs from the limiting energy by a vanishing amount.
+=boundarybinstart |D_j-D_h|=24|h-j|/c\le24/c :: unit width and @boundarycount
+> |D_j-D_*|\le |D_j-D_h|+|D_h-\mathbb E_y D_h|+|\mathbb E_y D_h-D_*| :: triangle inequality
+> \le24/c+c^{-1/3}+|f'(y)|/a :: window definition and @boundarywindow
+> \longrightarrow0 :: fixed $y$ and growing charge
+The rate is continuous there. Thus for a maximizing bin with start $j_c$,
+=boundaryexcess a|R(D_{j_c})-R(D_*)|=o(c) :: continuity and $a=\pi c/12$
+> \log N_o([j_c,j_c+1))-aR(D_{j_c})\ge\epsilon c-o(c) :: @boundarybin and logarithmic division cost
+> \ge\epsilon c/2 :: all sufficiently large $c$
+!LEDGER|R014|Positive formal character inversion, unit vacuum coefficients and the open light bound with fixed prefactor permit unit bins exponentially above the rate at a fixed limiting shifted energy strictly between zero and contact.
+This rules out deriving the positive bin bound from these character tests alone. The example supplies no local boundary fields and no sewing identities. It also gives no lower bound on the integrated fourth moment needed for the actual information estimate.
+## 25.4 | A uniform error for the two information estimates
+Section 25.3 tested the count alone. To turn a count into a bound on the error in each information cost we must connect the heat trace to the cost of actual clicks. Chapter 14 supplies that connection through the fourth power of a norm. We will control its logarithm uniformly in the spacing of the marks.
+Return to the detector at distances 1 and 3 from the wall. The mean reading is about $-1.465$ nats. If we discarded negative readings only after taking the mean, we would predict zero for $I_1$. But the standard deviation is about $2.828$ nats. A normal variable with these moments contributes about $0.544$ nats from its positive readings. We compute this number in @boundarygaussexample and estimate the error of the prediction. The bound must work even if the meeting of the two costs moves very close to an endpoint of the range of $x$.
+### Which fourth moment enters
+The standard vector $M$ and the faithful states $P,Q$ of §25.1 live on a factor and its full commutant. In Chapters 13 and 14 both references came from products. Here $Q$ is a product and $P$ is the full bulk reference. The interpolation argument from @legrelations to @fourtimes uses the standard space, the faithful references and the two endpoint vectors. The standard space is supplied by A2502, faithfulness by A2503 and the independent preparation of §25.1, and the endpoint vectors by @boundaryleft and @boundaryrightfactor. We will form a row on the complementary pair only. We do not apply the product formula @rowpair to the interior. Write $U(r)$ for the interpolating leg, so $U(0)=V$ and $U(h_0)=U$ with $h_0=1/4$. Use $H$ now for the average of the legs.
+=boundaryaverage U(r)Q^{h_0}=e^{-rX}M,\qquad P^{h_0}U(r)=e^{(h_0-r)X}M :: @legrelations after the smoothing limit
+> [DEFINED] k_{\rm F}(t)=\frac{\Gamma(1/8+\mathrm i t)\Gamma(1/8-\mathrm i t)}{2\pi\Gamma(1/4)} :: @betakernel
+> [DEFINED] H=\int_{\mathbb R} k_{\rm F}(t)U(1/8+\mathrm i t)\,dt,\qquad T=\|H\|_4^4 :: @averagedleg
+> [DEFINED] w_X=(1+e^{-X})^{-1} :: spectral weight
+> P^{h_0}H=w_X^{h_0}M,\qquad HQ^{h_0}=(1-w_X)^{h_0}M :: @legweight
+The two multipliers of @weightlegs give the weighted vectors required by the entropy comparison. The two relative operators in that comparison are $A_0$ and $B_0^{-1}$ by @reciprocate. Their logarithmic first moments are finite by @boundaryfinitecost. The spatial cancellation is @spatialcancel. These are the hypotheses used in the two inequalities @refinederr and their consequence @entropybound. The bound on the support masses uses only that each reference is a state. Its first relative entropy here compares the interior with $P$, even if there are extra fields in the diamond.
+=boundarystrip [DEFINED] E_{\rm res}=I_1+\langle\log w_X\rangle_M :: residual in Chapter 14
+> =I_1-\langle\log(1+e^D)\rangle_M :: $D=-X$
+> -\log2\le E_{\rm res}\le\log T+6\log2 :: @entropybound with the preceding domain checks
+There are two tasks. The distribution of $D$ controls the average on the second line. A heat trace will control $T$ on the last line. Only the second task uses the energy count.
+### Why use the middle of the strip?
+Let $G_c$ be the centered exponential moment of @boundarycomplement. We know it is finite at the two real arguments $\pm1/2$. We want a much more specific statement, a bound on its logarithm by a constant times the variance, even for very uneven spacings. The vacuum argument of Chapter 15 controls the normal approximation in its own ranges of the mean. Here the term $-2\log g$ can shift the mean independently of the shape of the centered law. We will get an error uniform in every real shift.
+The difficulty with estimating the moment right at the endpoints can be seen already at charge eight. The relevant heat lengths in @boundaryright are $\ell(t)$ with $t=x$ or $t=1-x$. One of these can be very small. Set $z_t=\ell(t)/\pi$ and $a_8=8\pi/12$.
+=boundaryloss \operatorname{Tr} e^{-2\ell(t)L_o^{(8)}}=e^{-a_8z_t}Z_8(z_t) :: @boundaryheat
+> =e^{-a_8z_t}Z_8(1/z_t) :: @boundaryparity
+> \ge e^{a_8(1/z_t-z_t)} :: keep the vacuum term
+> \ell(t)=2\operatorname{artanh}\sqrt{1-t} :: @boundaryseparation and $1-\cosh^{-2}v=\tanh^2v$
+> \sim 2\sqrt{1-t} :: derivative at zero
+The logarithm of this trace grows at least as fast as an inverse square root. In @boundaryvariance the singularity is only logarithmic. The endpoint estimate loses too much, so we move to the middle of the strip.
+Use the rank-eight vacuum of §25.1 and its reflected copy on the plane. We check the field hypotheses for @seventeencovers on this plane. Each lattice net has the local smooth stress action, split and vacuum properties of §25.1. The vacuum result @intervalmotion10d gives its interval motion and reflection. Index one gives two-interval duality on each side, hence on the tensor product. Split gives both faithful product references for separated arcs. The plane heat trace is $Z_8^2$ and inverts by @boundaryparity. Its finiteness at every positive time gives the two finite second norms in @nestednorm for the two positive gaps. Thus both mutual informations are finite by @logend.
+The lattice energies are integers by @boundaryvolume and the oscillator levels are integers by @boundarylattice. The difference of the two chiral energies is therefore integral, so a full spatial turn acts trivially. In the symmetric frame reflection exchanges the equally signed arcs. The reflected centered stress therefore has the same vacuum law. The two independent copies add their means. Use $m_8=m_0(x,8)$ and put $r=h_0/2=1/8$.
+=boundaryplane [DEFINED] F_{\rm pl}(r)=\|U_{\rm pl}(r)\|_4^4 :: plane leg in the comparison product
+> \|e^{-rX_{\rm pl}}M_{\rm pl}\|_2=\|U_{\rm pl}(r)Q_{\rm pl}^{h_0}\|_2 :: @boundaryaverage
+> \le F_{\rm pl}(r)^{1/4} :: @holderfour and unit mass
+> \|e^{rX_{\rm pl}}M_{\rm pl}\|_2=\|P_{\rm pl}^{h_0}U_{\rm pl}(r)\|_2 :: $h_0-r=r$ in @boundaryaverage
+> \le F_{\rm pl}(r)^{1/4} :: the same norm bound on the other side
+Now square those two norms. The centered part of each exponential expectation is the product of the two one-ray expectations.
+=boundaryquarter \|e^{\mp rX_{\rm pl}}M_{\rm pl}\|_2^2=e^{\pm2r(2m_8)}G_8(\pm2r)^2 :: independence of the two rays by the product argument before @fifteenfourthsum
+> G_8(\pm1/4)^2\le e^{|2m_8|/4}F_{\rm pl}(r)^{1/2} :: solve for the moment and use @boundaryplane
+> F_{\rm pl}(r)=\operatorname{Tr}R_{(r,r,r,r)} :: @seventeentrace with four equal real arguments
+> =\beta(r,r,r,r)Z_8(z)^2 :: direct formula of @seventeencovers at degree one, $0<r<1/4$
+> =e^{-(8\pi/6)e} Z_8(z)^2 :: @twentydata on the positive real diagonal at charge eight per ray
+The right side involves the plane period $z$ and real scalar cost $e$. In this comparison alone use the original marking $x$ and the angle $\theta=\pi/4$. Write $\Lambda=1+|\log(x(1-x))|$. We show that the logarithm of the right side grows at most like $\Lambda$.
+For $0<\alpha<1$ abbreviate one edge integral by $J(\alpha)$. The denominator is at most three and at least $(\alpha+1-|t|)/\sqrt2$. That gives the logarithmic scale directly.
+=boundaryedge [DEFINED] J(\alpha)=\int_{-1}^1\frac{dt}{\alpha(1+t^2)+2^{-1/2}(1-t^2)} :: @boundaryfaces in the plane marking
+> 2/3\le J(\alpha)\le 2\sqrt2\int_0^1\frac{dt}{\alpha+1-t} :: even integrand and denominator bounds
+> =2\sqrt2\log(1+1/\alpha) :: integrate
+> z=J(\sqrt x)/J(\sqrt{1-x}) :: height over width in @sixteenboundaryrectangle
+> z+1/z\le C\Lambda :: bound each numerator by the logarithm and each denominator below by $2/3$
+Here and below $C$ denotes an absolute constant which may increase. Use the diagonal cost of the comparison plane. Write $k,p_*$ for $k_0,\varphi$ of @twentyangles. When $d^2<0$ take the positive imaginary branch. The products in the derivative have limiting value one at zero.
+=boundaryaction [DEFINED] d^2=x-\sin^2\theta,\qquad k=\operatorname{arsinh}(d/\sqrt{1-x}),\qquad p_*=\arcsin(d/\sqrt x) :: @twentyangles
+> e(0)=2\operatorname{artanh}(\sqrt x)/\pi :: @twentycrossend on the comparison plane
+> \partial_\theta e=\frac4{\pi^2}\big[k\coth k-p_*\cot p_*-\log(x/(1-x))\big] :: @twentyanomaly with $2w=\log(x/(1-x))$
+An imaginary $k$ or real $p_*$ leads to the real product $u\cot u$ for $0\le u\le\pi/2$. A real $k$ or imaginary $p_*$ leads to $u\coth u$ for $u\ge0$. The imaginary substitutions use the exponential forms of sine and cosine.
+=boundarycot \mathrm i u\coth(\mathrm i u)=\mathrm i u\frac{\cos u}{\mathrm i\sin u}=u\cot u :: imaginary argument of hyperbolic functions
+> \mathrm i u\cot(\mathrm i u)=\mathrm i u\frac{\cosh u}{\mathrm i\sinh u}=u\coth u :: imaginary argument of circular functions
+> \lim_{u\to0}u\cot u=\lim_{u\to0}u\coth u=1 :: both denominators are asymptotic to $u$
+> 0\le u\cot u\le1 :: $\sin u-u\cos u$ starts at zero with derivative $u\sin u\ge0$ on $[0,\pi/2]$
+> u\coth u=u+\frac{2u}{e^{2u}-1} :: exponential form
+> \le u+1 :: $e^{2u}-1\ge2u$
+> \operatorname{arsinh}t=\log(t+\sqrt{1+t^2})\le\log(1+2t) :: $t\ge0$
+> |k|+|p_*|\le C\Lambda :: either a bounded angle or the preceding logarithm with $t\le1/\sqrt x$ or $1/\sqrt{1-x}$
+For the starting value rationalize the denominator of the inverse hyperbolic tangent.
+=boundaryscalarbound e(0)=\frac1\pi\log\frac{(1+\sqrt x)^2}{1-x} :: @boundaryaction
+> 0\le e(0)\le\frac1\pi\log\frac4{1-x} :: bound the numerator
+> |\partial_\theta e|\le C\Lambda :: @boundarycot and @boundaryaction
+> |e(\pi/4)|\le |e(0)|+\int_0^{\pi/4}|\partial_\theta e|\,d\theta :: fundamental theorem of calculus
+> \le C\Lambda :: combine bounds
+It remains to count the plane heat factor in @boundaryquarter. Use $z_+=\max(z,1/z)$ so the unshifted trace can be estimated at length one.
+=boundarylog \log Z_8(z)=\log Z_8(z_+) :: @boundaryparity
+> =a_8 z_++\log\operatorname{Tr}e^{-2\pi z_+L_o^{(8)}} :: @boundaryheat
+> \le a_8 z_++\log\operatorname{Tr}e^{-2\pi L_o^{(8)}} :: nonnegative energies
+> \le C\Lambda :: @boundaryedge and a fixed finite trace
+> 2\log G_8(\pm1/4)\le |2m_8|/4-(8\pi/12)e+\log Z_8(z) :: logarithm in @boundaryquarter
+> \le C\Lambda :: @boundaryvariation and @boundaryscalarbound
+Pass back to the physical charge. Jensen provides the lower bound and convexity of the moment gives the upper bound at every point between the two quarter arguments.
+=boundaryscale 0\le\log G_c(s)=\tfrac c8\log G_8(s) :: @boundarymomentbound for real $|s|\le1/4$
+> \le Cc\Lambda :: @boundarylog and convexity
+> \sigma^2\ge\tfrac c3|\log(x(1-x))| :: @boundaryvariance, both denominators at most one
+> |\log(x(1-x))|\ge\log4 :: $x(1-x)\le1/4$
+> 0\le\log G_c(s)\le C\sigma^2 :: absorb the constant in $\Lambda$
+### A normal approximation uniform in the shift
+The moment $G_c$ has no zeros in the strip $|\operatorname{Re}w|<1/2$ by @boundaryzero. Use its holomorphic logarithm $L_c$ with $L_c(0)=0$. We need a bound on the complex logarithm, while @boundaryscale only applies on the real axis. Put $A=C\sigma^2$ from that bound. For $|w|\le1/4$ first control the real part.
+=boundarydisk \operatorname{Re}L_c(w)=\log|G_c(w)| :: logarithm of a modulus
+> \le\log G_c(\operatorname{Re}w) :: triangle inequality for the expectation
+> \le A :: @boundaryscale
+> |2A-L_c(w)|^2-|L_c(w)|^2=4A(A-\operatorname{Re}L_c(w))\ge0 :: expand
+> \left|\frac{L_c(w)}{2A-L_c(w)}\right|\le4|w| :: @fivediskbound on a disk of radius $1/4$, quotient vanishes at zero
+> |L_c(w)|\le\tfrac12(2A+|L_c(w)|) :: triangle inequality on $|w|\le1/8$
+> |L_c(w)|\le2A :: solve
+The first derivative of the logarithm gives the centered mean and the second gives the variance, as in @boundarycurvature. Cauchy's coefficient estimate on the smaller disk controls every higher order.
+=boundaryseries L'_c(0)=0,\qquad L''_c(0)=\sigma^2 :: @boundaryoffset and @boundarymodes
+> |[w^j]L_c(w)|\le2A\,8^j :: @taylorc and @boundarydisk on the circle of radius $1/8$
+> |L_c(\mathrm it)+\sigma^2t^2/2|\le2A\sum_{j\ge3}(8|t|)^j :: subtract the quadratic polynomial
+> \le4A(8|t|)^3 :: $|t|\le1/16$
+> =C'\sigma^2|t|^3 :: fixed $C'=4\cdot8^3 C$
+Choose $\tau>0$ with $\tau\le1/16$ and $C'\tau\le1/4$. On $|t|\le\tau$ write $q=-\sigma^2t^2/2$ and $r_t=L_c(\mathrm it)-q$. We can retain exponential damping when comparing the two exponentials.
+=boundarychar |r_t|\le \sigma^2t^2/4 :: @boundaryseries and choice of $\tau$
+> \operatorname{Re}(q+u r_t)\le-\sigma^2t^2/4\quad(0\le u\le1) :: add the maximal real change
+> G_c(\mathrm it)-e^q=r_t\int_0^1e^{q+ur_t}\,du :: integrate on the segment
+> |G_c(\mathrm it)-e^q|\le C'\sigma^2|t|^3e^{-\sigma^2t^2/4} :: @boundaryseries and the real-part bound
+Let $Z$ be standard normal with density $\phi$ and distribution function $\Phi$. The two variables $m+K$ and $m+\sigma Z$ have the same mean. For their positive parts it therefore suffices to compare their mean absolute values. An integral of cosines will make the effect of shifting $m$ disappear.
+The phase integral of Chapter 10D is the form we need after taking its real part.
+=boundaryabsolute |e^{\mathrm itu}-1|^2=2(1-\cos(tu)) :: multiply by the complex conjugate
+> 2\pi|u|=4\int_0^\infty\frac{1-\cos(tu)}{t^2}\,dt :: @phaseintegral and evenness
+> |u|=\frac2\pi\int_0^\infty\frac{1-\cos(tu)}{t^2}\,dt :: divide by $2\pi$
+For the normal characteristic function take $A=1/2$ and $k=\sigma t$ in the Gaussian integral $I(k)$ of @heatfree.
+=boundarynormalchar \mathbb E e^{\mathrm i t\sigma Z}=I(\sigma t)/I(0) :: normalize the density
+> =e^{-(\sigma t)^2/(4A)} :: @heatfree
+> =e^{-\sigma^2t^2/2} :: substitute $A$
+Both absolute first moments are finite. Apply Tonelli to the two nonnegative integrands separately and then subtract. Put $A_t=G_c(\mathrm it)-e^{-\sigma^2t^2/2}$ and denote the difference of the positive-part means by $\Delta_+$.
+=boundarypositive \Delta_+=\tfrac12(\langle|m+K|\rangle_M-\mathbb E|m+\sigma Z|) :: $2u_+=u+|u|$ and the means agree
+> =-\frac1\pi\int_0^\infty\frac{\operatorname{Re}(e^{\mathrm itm}A_t)}{t^2}\,dt :: @boundaryabsolute
+> |\Delta_+|\le\frac1\pi\int_0^\infty\frac{|A_t|}{t^2}\,dt :: the shift contributes only a phase
+> \le\frac{C'}\pi\int_0^\tau \sigma^2t e^{-\sigma^2t^2/4}\,dt+\frac2\pi\int_\tau^\infty t^{-2}\,dt :: @boundarychar near zero, both characteristic functions bounded by one elsewhere
+> \le\frac{2C'}\pi\int_0^\infty e^{-v}\,dv+\frac2{\pi\tau} :: $v=\sigma^2t^2/4$ and extend the positive integral
+> =(2C'+2/\tau)/\pi :: independent of $m,x,c$
+We may now replace the smooth logarithm in @boundarystrip by its normal positive-part estimate. The extra error of using a sharp positive part is at most one binary digit in nats.
+=boundarynormal [DEFINED] G(m,\sigma)=\mathbb E(m+\sigma Z)_+ :: mean of positive readings
+> =\sigma\phi(m/\sigma)+m\Phi(m/\sigma) :: @gausspositive
+> 0\le\log(1+e^u)-u_+\le\log2 :: @softcompare on each real reading
+> \langle\log(1+e^D)\rangle_M=G(m,\sigma)+O(1) :: @boundaryoffset with $m=m_*$ and @boundarypositive
+### From four legs to a single open trace
+It remains to estimate $T$. Two traces enter. The first pairs a product of four fourth-norm vectors with the identity. We write it as $\tau_{\rm H}$ to distinguish it from the ordinary trace over energy levels that will appear after cutting the annulus.
+=boundaryfour [DEFINED] U^\sharp(r)=U(\bar r)^*,\qquad \epsilon_j=(-1)^{j+1} :: holomorphic adjoint convention
+> [DEFINED] F(\mathbf r)=\tau_{\rm H}(U(r_1)U^\sharp(r_2)U(r_3)U^\sharp(r_4)) :: canonical pairing on $L^1$
+> T=\int_{\mathbb R^4}F(\mathbf r)\prod_j k_{\rm F}(t_j)\,d^4t :: @fourtimes with $r_j=1/8+\mathrm i\epsilon_j t_j$
+The integral is absolutely convergent by @fourtimes. Throughout the open tube @seventeenseries gives absolutely summable second-norm series on smaller disks for the pairs $(1,2)$ and $(3,4)$, using our fourth-norm legs from @boundaryaverage. Their trace pairing is the Hilbert space pairing with one adjoint by @halfvector and the polarization argument after @pairreal, hence continuous by Cauchy–Schwarz. Thus $F$ is holomorphic. We will later change the real parts of the tilts to control a chosen set of energies. The positive real part of the period of the four-face cell permits us to sum heat weights.
+Use the labels of @sixteenedges in the marking $p=1-x$. Rotating the four centers as in @seventeencenters fixes the order of the complementary rows. The substitutions are
+=boundarymark [DEFINED] \mathbf r'=(h_0-r_1,h_0-r_4,h_0-r_3,h_0-r_2) :: complementary order, rows $(1,4)$ and $(2,3)$ in original labels
+> \theta_j=2\pi(h_0-r_j)=\pi/2-2\pi r_j :: angle of original label $j$ after exchange
+> 0<\operatorname{Re}\theta_j<\pi/2 :: $0<\operatorname{Re}r_j<h_0$
+> [DEFINED] G_{\rm face}=\operatorname{diag}(a_{\theta_j}/b_{\theta_j},b_{\theta_j}/a_{\theta_j}) :: @sixteenenergy with @boundaryfaces on the corresponding face
+Use the potential $q$ of @sixteenperiod with horizontal increment one and vertical increment zero. Its periodic correction has fixed mean. The face matrices are those of @sixteencoercive, with the admissible angles in @boundarymark. The period calculation there uses only geometry. No field hypothesis has to be transferred for this step.
+=boundaryperiod y=\int_{\rm cell}\nabla q\cdot G_{\rm face}\nabla q :: conjugate flux in @sixteenperiod and the holomorphic extension after @sixteenopseries
+> \operatorname{Re}y=\int_{\rm cell}\nabla\bar q\cdot(\operatorname{Re} G_{\rm face})\nabla q :: @sixteenpositive on the open tube
+> >0 :: @sixteencoercive and the nonzero increment in @sixteenmeangradient
+Now take small positive real tilts. In the algebra of Chapter 17 its fourth-norm leg $Y(r_i)$ corresponds to our $U_i=U(r_i)$. Here $Y_i=U_i Q^{h_0}$ is already a second-norm vector. We know its complementary row by @boundaryrow. Write $\rm t$ for the linear transpose from the opposite action, and use $Q$ for the same density on the appropriate side of this identification. Transposition reverses products, preserves their degrees and carries the trace to the opposite trace by @splittranseval and @seventeentransnorm. We denote both density traces by $\tau_{\rm H}$.
+=boundarypair F=\tau_{\rm H}((U_4^*U_1)(U_3^*U_2)^*) :: @cycleline on degrees $3/4$ and $1/4$ at real arguments
+> \langle Y_j,bdY_i\rangle=\langle U_jQ^{h_0},bd\,U_iQ^{h_0}\rangle :: @boundaryaverage
+> =\tau_{\rm H}(Q^{h_0} U_j^*U_i Q^{h_0}(bd)^{\rm t}) :: the right action is multiplication on the right
+> =\tau_{\rm H}(bdQ^{h_0}(U_j^*U_i)^{\rm t}Q^{h_0}) :: transpose the whole product
+> =\tau_{\rm H}((U_j^*U_i)^{\rm t}Q^{h_0}bdQ^{h_0}) :: @cycleline moving $bdQ^{h_0}$ to the end
+> [DEFINED] C_{ij}=(U_j^*U_i)^{\rm t} :: reversed product as in @seventeennewrows
+> F=\tau_{\rm H}(C_{14}C_{23}^*) :: trace interchange of @seventeenopposite
+> =\operatorname{Tr}(\operatorname{mat}'(C_{14})\operatorname{mat}'(C_{23})^*) :: @seventeentrace realigning on $B,D_0$
+> =\operatorname{Tr}(B_{14}B_{23}^*) :: @boundaryrow and cancellation of the common input unitary as in @seventeenrowglue
+The last trace is an ordinary Hilbert space trace. Here the two independent pieces are $B$ and $D_0$, which were proved to form a product in §25.1. No such claim is needed for the interior.
+Recut at the two straight midlines. In the exchanged marking @seventeencut and @seventeenotherline place them at heights zero and $y/2$ with a common angular origin. Each junction has four right angles and equal endpoint scales by @boundaryjets and @boundaryfaces. Thus @seventeentangent and @seventeenedge give a common tangent and square-integrable second derivative. Smooth the seams in the fixed cylinder with the same labels on their two copies. The approximations converge in $H^2$ and hence with one continuous derivative. We can drag the marked paths with them by @sixteencollarmap. The compact seams stay separated from the midlines.
+Each of the four pieces has a positive finite limiting modulus since its two limiting curves are disjoint regular circles in the cylinder. With A2501 the smoothed operators converge in Hilbert–Schmidt norm in suitable phases by @sixteenheatlimit. Products of consecutive pieces then converge in trace norm by @seventeenproduct. All limiting rows and pieces are injective by @sixteenannulus. Thus @seventeenproportion lets us absorb nonzero factors into the pieces so each row has exactly the normalization of @boundaryrow.
+Call the two products between successive midlines $K_1,K_2$ in travel order. At a smooth seam the inverse label changes in @sixteencompose cancel up to a possible integral turn. Here we must retain that turn $Z^{n_j}$ for each cylinder. The integers are constant under continuous smoothing with the paths just chosen. Removing the fixed turn gives the smooth heat operator up to a scalar. Its scalar is the vacuum entry since the turn fixes $M$. The entry converges by trace norm convergence, just as in @seventeenvacuum.
+At zero tilt the two rows coincide, one taken adjoint, so their total winding is zero by @boundarywind. Relative winding is integer valued and continuous as the real tilts move from zero, so the sum stays zero throughout the small real box. The remaining scalar is common to every module. In @sixteenvariation only the central commutator contributes a scalar, and the possible sector dependence of a full turn cancels across the two cylinders. Use $\alpha_j$ for their limiting vacuum entries and $C_{\rm cut}$ for their product.
+=boundarycut K_j=\alpha_j Z^{n_j}e^{-\pi yL_o}\quad(j=1,2) :: restore the turn after the vacuum limit
+> K_2K_1=\alpha_2\alpha_1 Z^{n_2+n_1}e^{-2\pi yL_o} :: @seventeenheat with the commuting turns of @boundaryturn
+> =C_{\rm cut}e^{-2\pi yL_o} :: $n_2+n_1=0$ by the marked paths
+> F=\operatorname{Tr}(K_2K_1) :: cycle one of the four Hilbert–Schmidt pieces as in @seventeenscalar
+> =C_{\rm cut}\operatorname{Tr}e^{-2\pi yL_o} :: substitute the product
+> =C_{\rm cut}e^{-ay}Z_o(y) :: @boundaryheat
+> \langle Y_j,Y_i\rangle=e^{(r_i+r_j)m_0}G_c(r_i+r_j)e^{-2(r_i+r_j)\log g} :: @boundaryrow and @boundaryg
+The two rows contain all four parameters. Remove the last exponential in each row so that we can compare theories at different charges.
+=boundaryscalar [DEFINED] b_c=\frac{F}{Z_o(y)}\exp\!\left(2\log g\sum_j r_j\right) :: initially a meromorphic quotient
+> b_c=C_{\rm cut}\exp\!\left[-ay+2\log g\sum_j r_j\right] :: @boundarycut on the real box
+> F=b_c\,e^{-2\log g\sum_j r_j}Z_o(y) :: recover the original trace
+### Why the scalar comparison controls its phase
+The two-ray lattice example meets the field hypotheses of @twentyreflections by the checks before @boundaryplane. It has the required product structure on both pairs. We must transfer the answer to our wall without transferring that product assumption. The comparison works because the corrected scalar $b_c$ can be evaluated entirely within the stress vacuum module.
+For any allowed vacuum charge $q$ define $b_q$ on the small real box by that vacuum calculation. Use the unshifted mean $m_0(x,q)$, the stress moment $G_q$ and the heat correction for charge $q$. The auxiliary modules exist by [^7] and @boundarycomplement. Their heat traces converge because the ordered lowering modes span each level. The number of spanning monomials at level $j$ is bounded by the partition number $p(j)$.
+=boundaryaux \operatorname{Tr}_{q} e^{-t L_0}\le\sum_{j\ge0}p(j)e^{-tj} :: spanning count for the vacuum module, $t>0$
+> =\prod_{j\ge1}(1-e^{-tj})^{-1} :: count the multiplicity of each lowering mode
+> <\infty :: logarithm bound in @boundarycopybound
+The diagonal vacuum construction in @boundarysmooth multiplies the entries for independent charges. Each row is divided by its own empty entry. A projective phase in composing the row therefore cancels. This leaves a multiplicative scalar. To take its logarithm we must still show that the entries are nonzero on a common real box and control the phase there.
+First take $1\le q\le2$. For fixed marks the moments approach one uniformly in these charges. We can see this by comparing a short argument with the fixed endpoint in @boundarycomplement.
+=boundaryauxmoment 1\le G_q(s)\le(1-2s)G_q(0)+2sG_q(1/2) :: Jensen and convexity for $0\le s\le1/2$
+> \le1+2s[G_8(1/2)-1] :: complement $q$ to eight in @boundarycomplement
+> \sup_{1\le q\le2}|G_q(s)-1|\longrightarrow0 :: let $s$ decrease to zero
+At zero tilt the caps are round in Möbius frames. The midlines are concentric in the annulus coordinate. The two thick halves of each row thus have limiting Möbius labels. Their label maps converge with two derivatives in square mean by the boundary correspondence result following @sixteenboundary. Remove the limiting Möbius maps, which fix the vacuum. For a remaining map $\psi$ close to the identity, choose the inverse path of @sixteenquotient with velocity $v_s$. We need the size of that estimate uniformly in $q$. For a smooth approximating label let $h=\psi-\mathrm{id}$ and write $g_s$ for the inverse of the interpolated label $\psi_s$. Small $H^2$ distance controls the derivative uniformly.
+=boundaryauxvelocity \|h'\|_\infty\le\frac{\|h'\|_2}{\sqrt{2\pi}}+\sqrt{2\pi}\|h''\|_2 :: @sixteenedgevariation applied to $h'$
+> \le[(2\pi)^{-1/2}+\sqrt{2\pi}]\|h\|_{H^2} :: bound both terms by the norm defined after @sixteenboundary
+> \le1/2 :: sufficiently close labels
+> [DEFINED] \psi_s=\mathrm{id}+s h,\quad g_s=\psi_s^{-1}\qquad(0\le s\le1) :: inverse path
+> \psi_s'=1+s h' :: spatial derivative
+> 1/2\le\psi_s'\le3/2 :: $|s h'|\le1/2$
+> [DEFINED] v_s=\dot g_s/g_s'=-h\circ g_s :: @sixteenquotient with interpolation displacement $h$
+The two chain rules make every constant here independent of the charge.
+=boundaryauxderivative v_s'(\psi_s(x))=-h'(x)/\psi_s'(x) :: differentiate $v_s\circ\psi_s=-h$
+> v_s''(\psi_s(x))=-\frac{h''(x)\psi_s'(x)-h'(x)\psi_s''(x)}{\psi_s'(x)^3} :: quotient and chain rules
+> =-h''(x)/\psi_s'(x)^3 :: $\psi_s'=1+s h'$ and $\psi_s''=s h''$
+> \int|v_s|^2=\int |h|^2\psi_s'\le\tfrac32\int |h|^2 :: change variable to $\psi_s(x)$ and use @boundaryauxvelocity
+> \int|v_s'|^2=\int |h'|^2/\psi_s'\le2\int|h'|^2 :: same change after the first chain rule
+> \int|v_s''|^2=\int |h''|^2/(\psi_s')^5\le32\int|h''|^2 :: the Jacobian cancels one of the six denominator factors
+> \|v_s\|_{H^2}\le C\|h\|_{H^2} :: combine the squared norms and take the square root
+Choose a lift of the inverse path with zero scalar velocity as in @sixteenremovescalar. Its derivative on $M$ has the same norm as the stress applied to $M$ because the unitary factor is outside. The displacement of a unit vector by a unitary and by its inverse has the same norm. Here $T$ denotes the unscaled stress, with the $2\pi$ factor of @fifteenone removed.
+=boundaryauxpath \|T(v_s)M\|^2=\frac q{12}\sum_{n\ge2}(n^3-n)|(v_s)_n|^2 :: vacuum modes as in @fifteenone
+> \le C q\|v_s\|_{H^2}^2 :: @sixteenfractional with $n^3-n\le1+n^3$ for $n\ge2$
+> \inf_\alpha\|(e^{\mathrm i\alpha}U(\psi)-\mathbf1)M\|\le C\sqrt q\int_0^1\|v_s\|_{H^2}\,ds :: @sixteenshortmotion on the vacuum with one action
+> \le C'\sqrt q\|\psi-\mathrm{id}\|_{H^2} :: @boundaryauxderivative, then projective continuity at @sixteentwosides
+Heat is contractive and preserves the vacuum. We can therefore choose the phases of the four half-row contractions $T_j$ to make each displacement at most $\epsilon$, uniformly on $1\le q\le2$, with $\epsilon$ tending to zero. This also works on taking adjoints, by applying the label estimate to the inverse maps.
+=boundaryauxprod \|T_1T_2M-M\|\le\|T_1(T_2M-M)\|+\|T_1M-M\| :: insert $T_1M$
+> \le2\epsilon :: contraction
+> |\langle M,T_1T_2M\rangle-1|\le2\epsilon :: Cauchy–Schwarz
+> |\langle M,T_1T_2T_3T_4M\rangle-1|\le4\epsilon :: apply the same estimate twice more in cut order
+Call the recut vacuum entry $A$ and the two empty row entries $B,C$, taking the conjugate in the second row as required by the adjoint on $B_{23}$. Each empty row uses its own pair of halves in the original order. With the same four phases in numerator and denominator, these phases cancel exactly.
+=boundaryauxratio A=\langle M,T_1T_2T_3T_4M\rangle :: halves numbered in recut order
+> |B-1|\le2\epsilon,\qquad |C-1|\le2\epsilon :: @boundaryauxprod in each original row, unchanged by conjugation
+> |BC|\ge(1-2\epsilon)^2 :: reverse triangle inequality, $\epsilon<1/2$
+> A-BC=(A-1)+(1-B)+B(1-C) :: add and subtract the empty values
+> \left|\frac A{BC}-1\right|\le\frac{|A-1|+|1-B|+|B|\,|1-C|}{(1-2\epsilon)^2} :: divide and bound
+> \le\frac{4\epsilon+2\epsilon+(1+2\epsilon)2\epsilon}{(1-2\epsilon)^2} :: @boundaryauxprod
+With $\Sigma=\sum_jr_j$, the two real moment factors account for the masses of the rows. The heat correction and the mean correction remain after removing the boundary shift. For fixed $x$ they are continuous in the tilts, uniformly for $q$ in the bounded charge interval.
+=boundaryauxvalue b_q(\mathbf r)=e^{-\pi q y/12+m_0(x,q)\Sigma}G_q(r_1+r_4)G_q(r_2+r_3)\frac A{BC} :: @boundaryrow, @boundarycut and @boundaryscalar
+> b_q(\mathbf0)=e^{-\pi q y_0(0)/12} :: vacuum entries and moments one in the initial round frames
+> b_q(\mathbf r)/b_q(\mathbf0)\longrightarrow1 :: @boundaryauxratio and @boundaryauxmoment, uniformly for $1\le q\le2$
+> b_{q+q'}=b_q b_{q'} :: multiply normalized tensor entries wherever the denominators are nonzero
+For any other allowed $q$ choose an integer $n$ with $n-q\ge1$. The unnormalized empty entries for the complementary pair multiply in modulus to the corresponding entries of $n$ copies of charge one by @boundarysmooth. Those entries are nonzero on this same box. Thus both factors are nonzero, and multiplicativity in @boundaryauxvalue applies. The corrected scalars are also nonzero since their product is the nonzero $b_1^n$. Choose continuous logarithms $L(q)=\log b_q$ from the real values at zero tilt.
+=boundaryauxadd L(q+q')-L(q)-L(q')\in2\pi\mathrm i\mathbb Z :: exponentiate and use @boundaryauxvalue
+> L(q+q')=L(q)+L(q') :: continuous integer ambiguity, zero initially
+> \sup_{1\le q\le2}|L(q)|<\infty :: uniform control near the positive initial values in @boundaryauxvalue
+Unlike the real logs in @boundarylinear, these logarithms need not be nonnegative. Here is the bounded additive argument for this situation. For a real $t$ write $t=p-q$ with $p,q\ge1$. If $p-q=p'-q'$, then $p+q'=p'+q$, so additivity gives independence of the representation below.
+=boundaryauxlinear [DEFINED] A(t)=L(p)-L(q) :: difference extension
+> A(t+t')=A(t)+A(t') :: add the two representations
+> |A(t)|\le2\sup_{1\le q\le2}|L(q)|\quad(|t|\le1) :: use representatives in $[1,2]$
+> |A(t)|=\frac{|A(nt)|}n\le\frac2n\sup_{1\le q\le2}|L(q)|\quad(|t|\le1/n) :: integer scaling
+> A(t)=tA(1) :: true on rationals by additivity, then on reals by continuity at zero
+> L(q)=A(q) :: use $(q+1)-1$ and @boundaryauxadd, also for allowed $q<1$
+At symmetric positions the spatial mirror fixes $B,D_0$ as sets and exchanges $A,C$. To compare the phases, use the increasing coordinate of each ray as in @sixteenmirror. Reflection sends the lifted interval $J=(a,b)$ to $J'=(-b,-a)$ and a complex angle $z$ to $-\bar z$. Write $z_r$ for the displaced angle of the real label $z$ on $J$. Take only small real tilts, for which the displaced points stay near the circle.
+=boundarymirrorphase e^{\mathrm i(-\bar z_r)}=\overline{e^{\mathrm i z_r}} :: conjugate the point as in @sixteenmirror
+> Y_{J'}(-\bar z_r)=\frac{\sin((b-\bar z_r)/2)}{\sin((\bar z_r-a)/2)} :: @logit in the reflected interval
+> =1/\overline{Y_J(z_r)} :: sine respects conjugation
+> =1/\overline{e^{2\pi\mathrm i r\epsilon_J}Y_J(z)} :: @boundaryexchange and @sixteentilt in the sine ratio coordinate
+> =e^{2\pi\mathrm i r\epsilon_J}/Y_J(z) :: $r$ real and original ratio positive
+> =e^{2\pi\mathrm i r\epsilon_{J'}}Y_{J'}(-z) :: same sign on the reflected arc and the same sine ratio at zero tilt
+The two chiral factors therefore use the same labeled curves, with the same input and output caps in @boundaryrow. Reflection preserves the order in @boundaryfour. Each factor gives the same charge-eight diagram, including its phase. On this small real box write $F_{\rm pl}(\mathbf r)$ for @boundaryfour in the plane of @boundaryplane. Its heat trace includes two shifts of $8/24$. Each copy has $g=1$ by @boundaryg and @boundaryparity since only the vacuum survives in the long heat limit. We can identify the product of the corrected scalars by the transverse plane trace.
+=boundaryauxplane b_{16}=b_8^2 :: @boundaryauxvalue on the two vacuum factors
+> =\frac{F_{\rm pl}(\mathbf r)}{Z_8(y)^2} :: product of the two normalized diagrams with the heat shifts included
+> y=1/z :: signed exchange of periods by @seventeenexchange
+> F_{\rm pl}(\mathbf r)=\beta(\mathbf r) Z_8(y)^2 :: @seventeenopposite and transverse @seventeencovers at degree one
+> b_{16}=\beta(\mathbf r) :: positive real denominator
+> \log b_c=(c/16)\log b_{16} :: @boundaryauxlinear on the small real box
+> \frac{db_c}{b_c}=\frac c{16}\frac{db_{16}}{b_{16}} :: differentiate there and use @seventeenextend after clearing denominators
+> |b_c|=|b_{16}|^{c/16} :: integrate the real parts along regular paths
+Here $b_{16}$ on the tube means the holomorphic plane scalar. The denominator $Z_o(y)$ in @boundaryscalar is positive on the real box. Factor out $e^{ay}$ as in @boundaryheat. On each compact subset of the tube this factor is bounded and $m=\min\operatorname{Re}y>0$ by @boundaryperiod. Each remaining term $e^{-2\pi yh}$ with $h\ge0$ has modulus at most $e^{-2\pi mh}$. The bound is summable by A2501, so the series defines a holomorphic function as in @sevencircle. To justify the last line of @boundaryauxplane, join a point of this box to any regular point by a segment inside the convex tube. On its complex line the numerator, denominator and plane scalar have isolated zeros since all three are nonzero at the starting point. Detour around the finitely many zeros on the segment inside this line. The logarithm of the ratio of moduli has zero derivative along the path and starts at zero.
+Thus $b_c$ stays locally bounded wherever the quotient is defined, even near a zero of the denominator. Indeed, away from the denominator zeros both the quotient and the plane scalar are holomorphic. At zeros of either one, approach along the same complex line from regular points. The two moduli converge to their values at the point and the power is continuous at zero since $c/16>0$. This bounds the quotient locally by a positive power of the local bound for the plane scalar. Use @seventeenline with $D=Z_o(y)$, which is not identically zero. The local bound just obtained permits the filling on parallel disks in @seventeenfill. The rim estimate @seventeenjoint makes the extension holomorphic in all four variables. Taking limits of the two continuous moduli from points with nonzero denominator now gives the modulus relation everywhere. No complex fractional power is needed.
+### Using reflection in the two directions
+Suppose the four tilts have common real part $0<r<1/4$. Use @twentyreflections on the comparison plane in the exchanged marking of @boundarymark. Its four real parts are all $1/4-r$ and its period is $y$ by @seventeenexchange. Its direct scalar agrees with $b_{16}$ by @seventeencommon and @boundaryauxplane on the small real box. Both are holomorphic on the tube, so @seventeenextend applies to their difference. Remove all imaginary parts to define the real values $e_0,y_0$ of the scalar cost and period below. In particular $y_0$ is the aspect ratio in @boundaryfaces. At zeros of the scalar take $e=+\infty$.
+=boundaryreflection [DEFINED] e=-a^{-1}\log|b_c|,\qquad v=\operatorname{Re}y :: scalar cost and damping length
+> e=-\frac6{8\pi}\log|b_{16}| :: @boundaryauxplane and $a=\pi c/12$
+> e\ge e_0+\max(0,v-y_0,1/v-1/y_0) :: @twentyreflections with real period part $v$ and diagonal period $y_0$
+The reciprocal in the last term is the reciprocal of the real part. The reflected periods are positive real numbers, so @twentymean compares their average reciprocal with the reciprocal of their average. Taking the real part after inversion could give a strictly weaker estimate. For example take the period $1+\mathrm i$.
+=boundaryreciprocal 1/\operatorname{Re}(1+\mathrm i)=1 :: real part first
+> (1+\mathrm i)^{-1}=(1-\mathrm i)/2 :: multiply by the conjugate
+> \operatorname{Re}((1+\mathrm i)^{-1})=1/2 :: inverse first
+For a single energy level $h$, the modulus of its heat factor depends only on $v$. We will keep the boundary shift in the scalar cost and optimize the decay that remains. For the common real tilt put $\theta=\pi/2-2\pi r$.
+=boundarydampcost 2\log g\sum_j\operatorname{Re}r_j=4ar\delta :: @boundarycount
+> =a\delta(1-2\theta/\pi) :: solve for $r$
+> \left|b_c e^{-2\log g\sum_jr_j}e^{-ayD_h}\right|=\exp[-a(e+\delta(1-2\theta/\pi)+vD_h)] :: @boundaryscalar and @boundaryreflection
+### Deriving the count from the real periods
+To estimate one group of levels we may choose a real tilt separately for that group. The permitted growth in @boundaryrate can be offset by making the scalar and the heat factor small together. We first look for the best possible decay with real periods. We will check later that adding the imaginary parts in the integral preserves that estimate.
+Use a position coordinate $w$ in the exchanged marking $p=1-x$. For now $y$ denotes the period on the real diagonal. For the unshifted differential use @twentytransport on that plane with $x,z$ there replaced by $p,y$. The correction in @boundarydampcost changes the angle term in that differential.
+=boundaryreal [DEFINED] w=\tfrac12\log[p/(1-p)],\qquad \theta=\pi/2-2\pi r :: position and real tilt angle
+> [DEFINED] d^2=p-\sin^2\theta,\qquad k=\operatorname{arsinh}(d/\sqrt{1-p}),\qquad \varphi=\arcsin(d/\sqrt p) :: exchanged inputs to @boundaryaction
+> y=\varphi/k :: @twentysides, with $y=\sqrt{(1-p)/p}$ at $d=0$
+> de_0=-4k^2\,dy/\pi^2-8w\,d\theta/\pi^2 :: @twentytransport with $k_0=k$
+> [DEFINED] E=e_0+\delta(1-2\theta/\pi) :: real scalar cost after the boundary correction
+> dE=de_0-(2\delta/\pi)\,d\theta :: differentiate at fixed charge and wall
+> =-4k^2\,dy/\pi^2-8(w+\gamma)\,d\theta/\pi^2 :: $\delta=4\gamma/\pi$
+The accessible periods depend on the marks. We use $l(w)$ and $u(w)$ for their lower and upper ends. When $d^2<0$ take positive imaginary branches. At $\theta=\pi/2$ the angle $k$ is $\mathrm i\pi/2$. At $\theta=0$ it is $\varphi$ that reaches $\pi/2$.
+=boundaryaccess [DEFINED] l(w)=\tfrac2\pi\operatorname{arsinh}(e^{-w}) :: $\theta=\pi/2$ in @boundaryreal
+> [DEFINED] u(w)=\pi/[2\operatorname{arsinh}(e^w)] :: $\theta=0$ in @boundaryreal
+> E(l)=l :: @twentydirect in the exchanged marking and @boundaryreal at $\theta=\pi/2$
+> E(u)=\delta+1/u :: @twentycrossend in the exchanged marking and @boundaryreal at $\theta=0$
+Both partial derivatives $y_w,y_\theta$ are negative in the interior by @twentyfixed. To find where a given damping length is most expensive, hold the period fixed and move the marks. A small cost $E$ means a large scalar factor.
+=boundaryfixed 0=y_w+y_\theta\,d\theta/dw :: constant period
+> d\theta/dw=-y_w/y_\theta :: solve
+> \left.\frac{dE}{dw}\right|_y=\frac8{\pi^2}(w+\gamma)\frac{y_w}{y_\theta} :: @boundaryreal at $dy=0$
+> \operatorname{sign}\left.\frac{dE}{dw}\right|_y=\operatorname{sign}(w+\gamma) :: positive derivative ratio
+> m=-(c/3)(w+\gamma) :: @boundarymean and @boundarycount
+The smallest scalar cost at fixed period occurs at $w=-\gamma$ whenever that position is accessible. This is exactly the position of equal information costs. The equality position now depends on the wall. A bound valid only for $x$ near one half would miss it.
+### Optimizing on the equality slice
+Fix $w=-\gamma$. For a level of shifted energy $s$ the damping exponent divided by $a$ is $E+sy$. Increase $y$ from $l$ to $u$. The angle $\theta$ decreases by @twentyfixed, $d^2$ increases and then so does $k^2$. On the negative side $k$ is imaginary with decreasing absolute value. On the positive side it is real and increasing.
+=boundaryopt \partial_y(E+sy)=s-4k^2/\pi^2 :: @boundaryreal on $w=-\gamma$
+> 4k^2/\pi^2\big|_{y=l}=-1 :: $k=\mathrm i\pi/2$
+> 4k^2/\pi^2\big|_{y=u}=4\operatorname{arsinh}^2(e^{-\gamma})/\pi^2 :: $d=\sqrt p$
+> =D_c :: @boundarycross
+> k^2=\pi^2s/4 :: for $-1<s<D_c$ the derivative changes from positive to negative at the maximum. At $s=-1$ it vanishes at $l$ and is negative thereafter. At $s=D_c$ it is positive up to $u$ and vanishes there
+Denote the maximizing period by $y_s$ and the maximum by $R_*(s)$. At the two ends take one-sided limits. The relation between the two angles follows from their common $d$.
+=boundaryoptslope \sin\varphi=\sqrt{(1-p)/p}\,\sinh k :: eliminate $d$ from @boundaryreal
+> =e^\gamma\sinh k :: $w=-\gamma$
+> R_*'(s)=y_s+(E_y(y_s)+s)y_s' :: differentiate $E(y_s)+sy_s$ inside either branch
+> =y_s :: @boundaryopt cancels the second term
+> =\varphi/k :: @boundaryreal
+> R_*(-1)=l-l=0 :: @boundaryaccess
+For negative $s$ use $s=-t^2$. The imaginary angles give real inverse hyperbolic sines. Integrate the slope from the vacuum.
+=boundarynegative k=\mathrm i\pi t/2 :: @boundaryopt for $0<t<1$
+> \varphi=\mathrm i\operatorname{arsinh}(e^\gamma\sin(\pi t/2)) :: @boundaryoptslope with $\sin(\mathrm iu)=\mathrm i\sinh u$
+> \frac{d}{dt}R_*(-t^2)=-2t\frac{\varphi}k :: chain rule
+> =-\frac4\pi\operatorname{arsinh}(e^\gamma\sin(\pi t/2)) :: divide the imaginary angles
+> R_*(-t^2)=\frac4\pi J_\gamma(t) :: integrate from $t=1$ in @boundaryrate
+For positive $s$ use $s=t^2$. Before integrating from zero we must match the two maxima there. At $s=0$ the maximizing tilt has $k=d=0$ by @boundaryopt and @boundaryreal. It lies in the interior since $\sin^2\theta=p$ with $0<p<1$. In each of the period quotients below the numerator vanishes at zero. Its derivative there follows by the chain rule since $\sin,\sinh,\arcsin$ and $\operatorname{arsinh}$ all have derivative one at zero.
+=boundarypositivebranch k=\pi t/2 :: @boundaryopt for $0<t<\sqrt{D_c}$
+> \varphi=\arcsin(e^\gamma\sinh(\pi t/2)) :: @boundaryoptslope
+> [DEFINED] z=\pi t/2 :: compare both branches for $0<t<\min(1,\sqrt{D_c})$
+> y_{-t^2}=\frac{\operatorname{arsinh}(e^\gamma\sin z)}{z} :: divide the imaginary angles in @boundarynegative
+> y_{t^2}=\frac{\arcsin(e^\gamma\sinh z)}{z} :: divide the real angles above
+> \lim_{s\to0}y_s=1\cdot e^\gamma\cdot1=e^\gamma :: derivative at zero of each numerator
+> y_{s=0}=\frac{1/\sqrt p}{1/\sqrt{1-p}} :: ratio of the derivatives of $\varphi,k$ in $d$ at zero by @boundaryreal
+> =e^\gamma :: $w=-\gamma$ in @boundaryoptslope
+> s y_s\longrightarrow0 :: finite limiting period
+> \lim_{s\to0}R_*(s)=E(e^\gamma) :: $E$ is differentiable at the interior period by @boundaryreal
+> =R_*(0) :: @boundaryopt at $s=0$ and the period just found
+> \frac{d}{dt}R_*(t^2)=\frac4\pi\arcsin(e^\gamma\sinh(\pi t/2)) :: multiply the period by $2t$
+> R_*(t^2)=\tfrac4\pi[J_\gamma(0)+H_\gamma(t)] :: integrate from zero
+> R_*(s)=R_\gamma(s)\quad(-1\le s\le D_c) :: both formulas in @boundaryrate
+> sy_s^2=4\varphi^2/\pi^2\le1\quad(0<s\le D_c) :: @boundaryopt and $\varphi\le\pi/2$
+The last inequality is the reason for keeping track of the maximizing period. It will protect the estimate under imaginary displacements. At contact $\varphi=\pi/2$. Beyond contact we will handle the entire remaining spectrum at once. The high-temperature endpoint $u(w)$ takes every positive value as $w$ varies. Its cost gives a different optimization, taking the least damping available over the endpoint periods.
+=boundaryouter \delta+1/y+sy=\delta+2\sqrt s+(\sqrt{sy}-1/\sqrt y)^2 :: complete the square for $s>0$
+> \inf_{y>0}(\delta+1/y+sy)=\delta+2\sqrt s :: equality at $y=1/\sqrt s$
+> =R_\gamma(s)\quad(s\ge D_c) :: @boundaryrate and @boundaryjoin
+> y_{D_c}=1/\sqrt{D_c} :: equality in the last line of @boundarypositivebranch
+This is the source of the upper branch. We need a sufficient bound for this calculation. There is no claim that every wall with a good entropy estimate must obey it.
+### How far to count
+Return to $w=-\gamma$ with $l=l(-\gamma)$ and $u=u(-\gamma)$. The real cost is bounded by two simple curves. To obtain their slopes use the ranges of the real and imaginary angles.
+=boundaryslopes E_y=-4k^2/\pi^2\le1 :: @boundaryreal and $k^2\ge-\pi^2/4$
+> y^2 E_y=-4\varphi^2/\pi^2\ge-1 :: $y=\varphi/k$ and $\varphi^2\le\pi^2/4$
+> E(y)-l\le y-l :: integrate the first bound from $l$, using @boundaryaccess
+> E(u)-E(y)\ge 1/u-1/y :: integrate $E_y\ge-1/y^2$ from $y$ to $u$
+> E(y)\le\min(y,\delta+1/y) :: use $E(u)=\delta+1/u$
+Both slope bounds are strict in the interior. At each endpoint the opposite curve is therefore strictly higher. Since $y-\delta-1/y$ increases strictly on $y>0$, its zero lies between the endpoints.
+=boundarycrossrange l<\delta+1/l,\qquad \delta+1/u<u :: strict endpoint comparisons in @boundaryslopes
+> l<Y<u :: unique zero from @boundarycross
+> 0<D_c<D_b :: $D_c=1/u^2$ and $D_b=1/Y^2$
+> R_\gamma(D_b)=\delta+2/Y :: @boundaryouter
+> =Y+1/Y :: @boundarycross
+We will need a straight line above the rate when estimating the heat trace at this crossing. On the upper branch the difference is a square.
+=boundaryline Y(1+s)-R_\gamma(s)=Y-\delta+Ys-2\sqrt s :: @boundaryouter for $s\ge D_c$
+> =(\sqrt{Ys}-1/\sqrt Y)^2 :: $Y-\delta=1/Y$
+> R_\gamma(s)\le Y(1+s)\quad(-1\le s\le D_b) :: below contact use the convexity argument below
+Indeed on $[-1,D_c]$ the maximum in @boundaryopt is a maximum of affine functions of $s$, hence convex. The line dominates its two endpoints by @boundaryoptslope and the square inequality. Convexity bounds every intermediate value by the same line.
+### Bounding high energies just beyond the crossing
+Take A2505, also available under either short alternative by @boundarybins. Use $K=K_0(1+c)^d$ in this estimate. The cutoff $D_b$ moves with $g$, so we need the size of the range in the rate variable.
+=boundarygrowth [DEFINED] M_Y=\max(Y,Y^{-1}) :: larger of the two positive thermal scales
+> M_Y=|\delta|+\min(Y,Y^{-1}) :: @boundarycross
+> \le1+|\delta| :: smaller scale at most one
+> \le(1+24G/\pi)c^{j-1} :: A2505 and @boundarycount for $c\ge1$
+> aR_\gamma(D_b)=a(Y+1/Y)\le 2aM_Y :: @boundarycrossrange
+Split the spectrum through $D_b$ into bins of width at most one in $aR_\gamma$, splitting separately at zero and contact. Assign a shared endpoint to the upper bin, keeping the last endpoint in the last bin. In particular count any states exactly at contact in the group $D_c\le D_h\le D_b$. In the final integral this puts them in the tail $D_h\ge D_c$ and excludes them from every bin below contact. The number of bins is $O(cM_Y)$ by @boundarygrowth. For a bin with shifted ends $s,t$ the count at the upper end bounds the total number, while the heat weight at the lower end bounds each contribution.
+=boundaryonebin \#\{\text{states in bin}\}\le K e^{aR_\gamma(t)} :: @boundaryrate
+> \le\mathrm e K e^{aR_\gamma(s)} :: width at most one in the exponent
+> \sum_{\rm bin}e^{-avD_h}\le\mathrm e K e^{a[R_\gamma(s)-vs]} :: $v>0$ and $D_h\ge s$
+At $Y$ the multiplier in @boundaryobstruction vanishes right at $D_b$. Move a little beyond $Y$ so that every remaining level has a multiplier bounded away from zero. The small shift can depend on the charge.
+=boundaryhot [DEFINED] \epsilon=c^{-2}\min(1,Y^2),\qquad y_+=Y+\epsilon :: shifted thermal length
+> R_\gamma(s)-y_+s\le Y-\epsilon s :: @boundaryline
+> \le y_+ :: $s\ge-1$
+> \sum_{D_h\le D_b}e^{-ay_+D_h}\le C K c M_Y e^{a y_+} :: @boundaryonebin over all counted bins
+The derivative inequality has the needed sign now. Denote the sums below and above $D_b$ at this length by $S_-$ and $S_+$, including equality in $S_-$.
+=boundarythermalsign (Y^{-2}-y_+^{-2})S_+\le\sum_{D_h>D_b}(D_h-y_+^{-2})e^{-ay_+D_h} :: $D_b=Y^{-2}$
+> \le\sum_{D_h\le D_b}(y_+^{-2}-D_h)e^{-ay_+D_h} :: @boundaryobstruction
+> \le(1+y_+^{-2})S_- :: $D_h\ge-1$
+> S_+\le\frac{1+y_+^{-2}}{Y^{-2}-y_+^{-2}}S_- :: positive denominator because $y_+>Y$
+The ratio may grow as the cutoff moves. The chosen $\epsilon$ keeps this growth polynomial.
+=boundarythermalratio \frac{1+y_+^{-2}}{Y^{-2}-y_+^{-2}}=\frac{Y^2(1+y_+^2)}{\epsilon(2Y+\epsilon)} :: clear denominators
+> \le\frac{Y(1+4Y^2)}{2\epsilon} :: $\epsilon\le Y$ gives $y_+\le2Y$
+> \le\begin{cases}5c^2Y^3/2&Y\ge1\\5c^2/(2Y)&Y\le1\end{cases} :: substitute the two choices of $\epsilon$
+> \le3c^2 M_Y^3 :: @boundarygrowth
+> Z_o(y_+)\le C K c^3M_Y^4 e^{ay_+} :: add both sums using @boundarythermalsign and @boundaryhot
+Bring the estimate back to the crossing. Use @boundarymonotonetrace, since increasing the temperature could add arbitrarily many levels.
+=boundaryreturn e^{-a/Y}Z_o(Y)\le e^{-a/y_+}Z_o(y_+) :: monotonicity
+> Z_o(Y)\le C K c^3 M_Y^4 e^{aY}\exp\!\big(a[\epsilon+1/Y-1/y_+]\big) :: @boundarythermalratio
+> a[\epsilon+1/Y-1/y_+]=a\epsilon(1+1/(Y y_+)) :: common denominator
+> \le a\epsilon(1+1/Y^2) :: $y_+>Y$
+> \le\pi/(6c) :: @boundaryhot and $a=\pi c/12$
+The extra factor is bounded. Write $P_c=C K c^3 M_Y^4$ with a constant enlarged as needed. For shorter lengths use the same monotonicity. For longer lengths the direct unshifted trace decreases because the energies are nonnegative.
+=boundarythermal Z_o(v)\le e^{a(1/v-1/Y)} Z_o(Y)\quad(0<v\le Y) :: @boundarymonotonetrace
+> \le P_c e^{a(\delta+1/v)} :: @boundaryreturn and $Y-1/Y=\delta$
+> Z_o(v)\le e^{a(v-Y)}Z_o(Y)\quad(v\ge Y) :: @boundaryheat
+> \le P_c e^{av} :: @boundaryreturn
+For $v>Y$ that last estimate still contains the direct vacuum exponential. We need a stronger estimate on the part starting at $D_c$. On counted bins above contact @boundaryouter applies. On the remaining states start at the crossing and keep the additional decay from $D_h>D_b$.
+=boundarytailcalc R_\gamma(s)-vs\le\delta+1/v\quad(s\ge D_c) :: @boundaryouter with $y=v$
+> \sum_{D_c\le D_h\le D_b}e^{-avD_h}\le C K c M_Y e^{a(\delta+1/v)} :: @boundaryonebin
+> \sum_{D_h>D_b}e^{-avD_h}\le e^{-a(v-Y)/Y^2}Z_o(Y) :: $v>Y$ and $D_b=1/Y^2$
+> (\delta+1/v)-(Y-(v-Y)/Y^2)=\frac{(v-Y)^2}{vY^2}\ge0 :: $Y=\delta+1/Y$
+Thus the common tail has the high-temperature estimate at every length. We record both results together.
+=boundarytail Z_o(v)\le P_c\exp[a\max(v,\delta+1/v)] :: @boundarythermal for every $v>0$
+> \sum_{D_h\ge D_c}e^{-avD_h}\le P_c e^{a(\delta+1/v)} :: @boundarytailcalc and @boundaryreturn for $v>Y$, full trace otherwise
+### Moving each finite bin to its own tilt
+We can now dispose of very uneven geometries directly. If the whole interval of accessible periods is on one side of the thermal crossing, the corresponding endpoint already has a polynomial bound. Recall that $U(0)=V$ and $U(h_0)=U$.
+=boundaryendpoints \|U(0)\|_4^4=e^{-al}Z_o(l) :: $\|V\|_4^4=\|R_Q\|_2^2$ by @boundaryrightfactor. Use @riesztable, @boundaryright and @boundaryheat with $\ell(1-x)=\pi l$ by @boundaryaccess
+> \le P_c\quad\text{if }l\ge Y :: @boundarythermal
+> \|U(h_0)\|_4^4=e^{-a(\delta+1/u)}Z_o(u) :: @boundaryleft and @boundarycal with $z=1/u$ by @boundaryaccess and $\delta_*=-a\delta$ by @boundaryg and @boundarycount
+> \le P_c\quad\text{if }u\le Y :: @boundarythermal
+> T\le4\min(\|U(0)\|_4^4,\|U(h_0)\|_4^4) :: @endpointlegs with the two available endpoint vectors
+> T\le4P_c\quad\text{if }l\ge Y\text{ or }u\le Y :: use the corresponding endpoint
+Suppose instead $l<Y<u$. The marks can still move with the charge, but their logarithmic position has a useful bound.
+=boundarypositions \operatorname{arsinh}(e^t)=\log(e^t+\sqrt{1+e^{2t}})\ge t :: increasing logarithm
+> -w\le\pi l/2<\pi Y/2 :: @boundaryaccess at $t=-w$
+> w\le\pi/(2u)<\pi/(2Y) :: @boundaryaccess at $t=w$
+> |w|\le\pi M_Y/2 :: @boundarygrowth
+> |\gamma|=\pi|\delta|/4\le\pi M_Y/4 :: @boundarycount and @boundarygrowth
+Consider a bin below contact, with lower end $s$. The period $y_s$ of @boundaryopt was chosen at $w=-\gamma$. At the present marks we must use a period between $l(w)$ and $u(w)$. Keep $y_s$ if possible. Both endpoints decrease as $w$ increases, so a period accessible at both positions remains accessible all the way between them. By @boundaryfixed its cost can only rise on the way from $-\gamma$. Write $E_*(y)$ for the real cost on the equality slice and $E(y)$ for the cost here.
+=boundarykeep R_\gamma(s)=E_*(y_s)+sy_s :: @boundarynegative and @boundarypositivebranch
+> \le E(y_s)+sy_s\quad(l\le y_s\le u) :: @boundaryfixed along the permitted path
+If $y_s$ is inaccessible, take the nearer endpoint. To compare the new cost with the old one we use the two different upper bounds on $E_*$ in @boundaryslopes.
+=boundarybelow R_\gamma(s)\le (1+s)y_s :: $E_*(y_s)\le y_s$
+> \le(1+s)l\quad(y_s<l) :: $s\ge-1$
+> =E(l)+sl :: @boundaryaccess
+> sl^2\le D_cY^2<1\quad(s>0) :: $l<Y$ and @boundarycrossrange
+For a period above the permitted range we will use the reciprocal. The positive slope condition at the old optimum makes the direction of comparison work.
+=boundaryabove \frac d{dy}(1/y+sy)=s-1/y^2 :: derivative
+> \le0\quad(0<y\le y_s) :: immediate for $s\le0$, otherwise @boundarypositivebranch
+> R_\gamma(s)\le\delta+1/y_s+sy_s :: @boundaryslopes
+> \le\delta+1/u+su\quad(u<y_s) :: derivative sign
+> =E(u)+su :: @boundaryaccess
+> su^2\le sy_s^2\le1\quad(s>0,\ u<y_s) :: @boundarypositivebranch
+Denote the chosen period by $y_0$. We have a choice for each bin, guaranteed to offset the allowed growth of the count. We now need to keep that guarantee when the integration variables in @boundaryfour vary.
+=boundarychoice [DEFINED] y_0=\min(u,\max(l,y_s)) :: nearest accessible period
+> E(y_0)+sy_0\ge R_\gamma(s) :: @boundarykeep, @boundarybelow and @boundaryabove
+> sy_0^2\le1\quad(s>0) :: the same three cases with @boundarypositivebranch
+> [DEFINED] E'=e+\delta(1-2\theta/\pi) :: scalar cost after imaginary displacements
+> E'\ge E(y_0)+\max(0,v-y_0,1/v-1/y_0) :: @boundaryreflection, the correction is unchanged
+For $s\le0$ the energy contribution can decrease only when $v$ grows. For $s>0$ a decrease is possible only when $v$ shrinks. The slope condition of @boundarychoice then lets the reciprocal term cover the loss. Use the scalar comparisons @twentybelow and @twentyabove with $D_s=s$. Both scalar costs have gained the identical boundary correction by @boundarychoice. The comparisons require only the three differences there, $s\ge-1$ and the stated slope bound for positive $s$.
+=boundarydisplace E'+sv-E(y_0)-sy_0\ge(1+s)(v-y_0)\ge0\quad(v\ge y_0) :: linear term of @boundarychoice and $s\ge-1$
+> E'+sv-E(y_0)-sy_0\ge(1/v-1/y_0)-s(y_0-v)\quad(v<y_0) :: reciprocal term of @boundarychoice
+> =(y_0-v)(1/(vy_0)-s) :: common denominator in @twentyabove, an identity for any real $s$
+> \ge0 :: $1/(vy_0)\ge1/y_0^2$ and @boundarychoice
+The resulting bound no longer depends on the displaced period. This is enough for every level of the bin because the real part of the period stays positive.
+=boundarybincost \sum_{\rm bin}e^{-a(E'+vD_h)}\le \mathrm e K\exp[a(R_\gamma(s)-E'-vs)] :: @boundaryonebin with the scalar included
+> \le\mathrm e K :: @boundarychoice and @boundarydisplace
+For the entire tail we would like to choose $\theta=0$, with real period $u$. First write a bound at any interior angle with real period $y_0$. Use the reciprocal inequality even if $v$ increases. This works because @boundarytail controls this particular group at every length.
+=boundarytailcost \sum_{D_h\ge D_c}e^{-a(E'+vD_h)}\le P_c\exp[a(\delta+1/v-E')] :: @boundarytail
+> \le P_c\exp[a(\delta+1/y_0-E(y_0))] :: @boundaryreflection
+> \delta+1/u-E(u)=0 :: @boundaryaccess at the desired endpoint
+### Keeping away from the poles
+The endpoint choices are limiting real tilts. In the actual integral we have to stay inside the open strip. How far inside can we move without losing the bound? We need estimates independent of the spacing, because the position of the crossing itself can vary with the charge.
+First control the change of scalar cost. In the marking $p=1-x$ both small parameters in the logarithms of @boundarycot are controlled by the position.
+=boundarylogposition p^{-1}=1+e^{-2w},\qquad(1-p)^{-1}=1+e^{2w} :: @boundaryreal
+> |\log(p(1-p))|\le2\log2+2|w| :: bound $1+e^t$ by $2e^{\max(t,0)}$
+> |\partial_\theta E|\le C(1+|w|)+2|\delta|/\pi :: @boundaryscalarbound and @boundaryreal
+> \le C M_Y :: @boundarypositions and $M_Y\ge1$
+Near angle zero the period may be large. We will bound the derivative of its reciprocal. Temporarily denote the geometric width and height in @boundaryfaces by $W$ and $H_0$. For $0\le\theta\le\pi/4$ the width admits the same bound as the middle-angle integral of @boundaryedge. Differentiate the finite integrals with $p$ fixed, so the denominators have positive lower bounds.
+=boundarywidth W=\int_{-1}^1\frac{dt}{a_\theta(t)},\qquad H_0=\int_{-1}^1\frac{dt}{b_\theta(t)},\qquad y=H_0/W :: @boundaryfaces
+> W\le J(\sqrt{1-p}) :: $\cos\theta\ge1/\sqrt2$
+> \le C(1+|w|) :: @boundaryedge and @boundarylogposition
+> |\partial_\theta a_\theta(t)|=\sin\theta(1-t^2)\le a_\theta(t) :: $\sin\theta\le\cos\theta$
+> |W'|\le\int_{-1}^1\frac{|\partial_\theta a_\theta(t)|}{a_\theta(t)^2}\,dt\le W :: differentiate the reciprocal
+For the height put $\alpha=\sqrt p$, $s_0=\sin\theta$ and $u_1=1-|t|$. The two ends of the interval give equal contributions.
+=boundaryclip \alpha+s_0u_1\le b_\theta(t)\le2(\alpha+s_0u_1) :: $1\le1+t^2,1+|t|\le2$
+> H_0\ge2/(2\alpha+s_0) :: $b_\theta(t)\le2\alpha+s_0$
+> |\partial_\theta b_\theta(t)|=\cos\theta(1-t^2)\le2u_1 :: factor the difference of squares
+> |H_0'|\le4\int_0^1\frac{u_1\,du_1}{(\alpha+s_0u_1)^2} :: differentiate and use the lower denominator
+If the sine is smaller than the constant part of the denominator we may use that constant alone. Otherwise we need a logarithm in both the derivative estimate and the lower bound for the height.
+=boundaryclipsmall |H_0'|\le 2/\alpha^2 :: replace the denominator by $\alpha^2$ and integrate $u_1$
+> H_0\ge2/(3\alpha)\quad(s_0\le\alpha) :: @boundaryclip
+> |H_0'|\le(9/2)H_0^2\quad(s_0\le\alpha) :: substitute
+In the remaining case $s_0>\alpha$ cancel one factor against the numerator before integrating.
+=boundarycliplarge |H_0'|\le\frac4{s_0}\int_0^1\frac{du_1}{\alpha+s_0u_1} :: $s_0u_1\le\alpha+s_0u_1$
+> =\frac4{s_0^2}\log(1+s_0/\alpha) :: integrate
+> H_0\ge\int_0^1\frac{du_1}{\alpha+s_0u_1} :: upper denominator in @boundaryclip
+> =\frac1{s_0}\log(1+s_0/\alpha) :: integrate
+> |H_0'|\le(4/\log2)H_0^2 :: $\log(1+s_0/\alpha)\ge\log2$
+Together these give the required reciprocal estimate. Interchanging the two edge lengths gives the other endpoint estimate.
+=boundaryclipboth H_0\ge2/3 :: @boundaryclip with $\alpha,s_0\le1$
+> |(1/y)'|\le |W'|/H_0+W|H_0'|/H_0^2 :: quotient rule
+> \le C M_Y\quad(0\le\theta\le\pi/4) :: @boundarywidth, @boundaryclipsmall, @boundarycliplarge and @boundarypositions
+> y(1-p,\pi/2-\theta)=1/y(p,\theta) :: the two integrals exchange
+> |y'|\le C M_Y\quad(\pi/4\le\theta\le\pi/2) :: apply the reciprocal bound with $w$ replaced by $-w$
+Move each chosen angle only as far as necessary to stay between $c^{-B}$ and $\pi/2-c^{-B}$. Choose a fixed exponent $B>1+3(j-1)$ and take $c$ sufficiently large. Denote the new period and cost by $y_1,E_1$, and the old cost by $E_0=E(y_0)$. The following bound allows even an extra factor of the largest positive energy in a finite bin.
+=boundaryclipscale D_c<D_b=Y^{-2}\le M_Y^2 :: @boundarycrossrange
+> a(1+D_c)M_Y c^{-B}\le C c^{1+3(j-1)-B} :: @boundarygrowth and $a=\pi c/12$
+> \longrightarrow0 :: choice of $B$
+> a|E_1-E_0|\le C a M_Y c^{-B} :: mean value theorem and @boundarylogposition
+For a move away from zero the period decreases. This helps the energy term if $s\le0$. For positive $s$ the slope condition persists with the smaller period.
+=boundaryclipzero a|1/y_1-1/y_0|\le C a M_Y c^{-B} :: @boundaryclipboth
+> sy_1^2\le sy_0^2\le1\quad(s>0) :: $y_1\le y_0$ and @boundarychoice
+> s(y_0-y_1)\le(y_0-y_1)/(y_0y_1) :: $s\le1/y_0^2$
+> =1/y_1-1/y_0 :: common denominator
+> a(E_1+sy_1)\ge aR_\gamma(s)-o(1) :: @boundarychoice and @boundaryclipscale
+> a(\delta+1/y_1-E_1)=o(1)\quad(y_0=u) :: @boundarytailcost at zero angle and the same estimates
+For a move away from $\pi/2$ the period increases. For nonpositive $s$ the loss is bounded by the period change since $s\ge-1$. For positive $s$ the slope condition may fail. The square in @twentyovershoot gives the minimum when $sy_1^2>1$. Here the bound has to work for all $s>0$ and all marks.
+=boundaryclipminimum E'+sv-E_1\ge\max(0,1/v-1/y_1)+sv :: @boundaryreflection at the new angle
+> sv\ge sy_1\quad(v\ge y_1) :: positive slope
+> \frac{d}{dv}(1/v+sv)=s-1/v^2 :: derivative on $0<v\le y_1$
+> v_*=\min(y_1,1/\sqrt s) :: minimum on this interval by the derivative sign
+> 1/v_*+sv_*-1/y_1=\begin{cases}sy_1&y_1\le1/\sqrt s\\2\sqrt s-1/y_1&y_1>1/\sqrt s\end{cases} :: substitute as in @boundaryouter
+This last minimum is at most $sy_1$ because $y_1$ is among the candidates. Combine the two ranges of $v$ by writing the loss as the square of a positive part.
+=boundaryclipright a|y_1-y_0|\le Ca M_Y c^{-B} :: @boundaryclipboth
+> s(y_1-y_0)\ge-(y_1-y_0)\quad(s\le0) :: $s\ge-1$
+> E'+sv\ge E_1+sy_1-(\sqrt s\,y_1-1)_+^2/y_1\quad(s>0) :: @boundaryclipminimum in both ranges
+> sy-(\sqrt s\,y-1)_+^2/y=\begin{cases}sy&y\le1/\sqrt s\\2\sqrt s-1/y&y>1/\sqrt s\end{cases} :: expand the square
+> \frac d{dy}\left[sy-(\sqrt s\,y-1)_+^2/y\right]=\min(s,1/y^2)>0 :: slopes agree at the threshold
+> E'+sv\ge E_1+sy_0\quad(s>0) :: $y_1\ge y_0$ and $sy_0^2\le1$
+The exponent lost in either move is therefore bounded uniformly. At the new angles @boundarybincost and @boundarytailcost still give bounds by $C K$ for each finite bin and $C P_c$ for the whole tail.
+### Integrating the groups
+We have estimated different groups at different tilts. We must show that these are still integrals of the original groups. Use the common increment of @twentytranslate. The signs in @boundaryfour alternate as in @twentyintegral, with its Gamma kernel on each leg.
+=boundarycontour [DEFINED] r_j=1/8+b+\mathrm i\epsilon_jt_j,\qquad k_j=k_{\rm F}(t_j-\mathrm i\epsilon_j b) :: $|\operatorname{Re}b|<1/8$ in @boundaryfour
+> \theta=\pi/4-2\pi\operatorname{Re}b :: @boundarymark
+> 1/8-|\operatorname{Re}b|=\min(\theta,\pi/2-\theta)/(2\pi) :: distance to the nearer pole
+> \ge c^{-B}/(2\pi) :: at each selected real increment
+> \int_{\mathbb R}|k_j|\,dt_j\le C(1+B\log c) :: first four lines of @twentykernel at distance at least $c^{-B}/(2\pi)$
+Here is why the contour argument there applies. The group sums are holomorphic by @boundaryperiod, @boundaryscalar and heat convergence. At fixed charge and marks the diagonal period and cost stay in bounded intervals on compact substrips with a positive lower bound on the period. For the finite groups the two linear comparisons in @boundarydisplace bound the terms uniformly in imaginary displacements for $s\le0$. For $s>0$ the first line of @boundaryclipminimum already bounds the exponent below by the real scalar cost. The tail bound @boundarytailcost applies throughout. Thus @twentydom and the compact substrip bound following it dominate the four translated kernels by an integrable product. The translation argument of @twentyconstant applies to each group separately. Each integral is constant in $b$ and may be evaluated at its selected real increment.
+The product of the four kernel bounds is the only logarithmic factor in the estimate for the fourth power. There are $O(cM_Y)$ finite groups and one tail. The endpoint cases of @boundaryendpoints satisfy the same final bound.
+=boundaryfourth T\le C(KcM_Y+P_c)\log^4(2+c) :: sum the absolute bounds
+> \le C K c^3M_Y^4\log^4(2+c) :: definition of $P_c$ and $c,M_Y\ge1$
+> \le C_1(1+c)^{d+4j-1}\log^4(2+c) :: $K=K_0(1+c)^d$ and @boundarygrowth
+> \log T\le\log C_1+(d+4j-1)\log(1+c)+4\log\log(2+c) :: logarithm of the product
+> -\log2\le E_{\rm res}\le C_2\log(2+c) :: @boundarystrip at large charge
+The count therefore costs at most a logarithm in the entropy. The replacement of the stress readings by normal readings in @boundarynormal cost only a constant. Call their combined signed error $\mathcal E$.
+=boundarygaussian I_1=E_{\rm res}+\langle\log(1+e^D)\rangle_M :: @boundarystrip
+> =G(m,\sigma)+\mathcal E,\qquad|\mathcal E|\le C\log(2+c) :: @boundarynormal and @boundaryfourth
+> G(m,\sigma)-G(-m,\sigma)=\mathbb E[(m+\sigma Z)_+-(-m-\sigma Z)_+] :: $Z$ and $-Z$ have the same law
+> =\mathbb E(m+\sigma Z)=m :: $u_+-(-u)_+=u$ and $Z$ is centered
+> I_2=I_1-m :: @boundarymean
+> =G(-m,\sigma)+\mathcal E :: substitute
+!LEDGER|R012|With A2501–A2503 and one of A2505–A2507 the two normal estimates have the same signed error, bounded uniformly for every $0<x<1$ by a constant times $\log(2+c)$. The constant depends only on the chosen uniform bounds.
+For the fixed charge-eight example the two predictions can be computed even though a family with unbounded charge satisfying the hypotheses is still missing.
+=boundarygaussexample m/\sigma\simeq-1.464816/\sqrt{7.9976554} :: @boundaryexample and @boundarytailcheck
+> \simeq-0.51797 :: divide
+> G(m,\sigma)\simeq0.544\ \mathrm{nats} :: @boundarynormal
+> G(-m,\sigma)\simeq2.009\ \mathrm{nats} :: subtract the negative mean by @boundarygaussian
+We now have a uniform estimate for each information cost. We can apply them together even if the two costs cross at a position that changes with the wall.
+## 25.5 | Two forward clocks in a thermal purification
+The observers in the opening want an entropy as a function of time. Section 25.4 gives information costs as functions of four positions. We must identify the positions of the moving detectors and determine which finite part of the entropy those costs measure.
+Leave the strip from the wall to distance $b$ in each laboratory and collect the regions farther away. Call what stays in the laboratories the retained pieces. At zero time our example has two identical strips about 1.44 light-seconds wide. We will track them as both clocks advance and see why the entropy estimates meet at about 1.32 seconds.
+!INPUT|A2508|
+!INPUT|A2509|
+!INPUT|A2510|
+### The thermal coordinates
+The thermal double consists of one algebra, its commutant and their common standard vector. Take $I=(-1,1)$ and write $\mathcal M=K(I)$. The two sides generate all bounded operators. Indeed an operator commuting with both sides would belong to the center of the factor.
+=boundarydouble (\mathcal M\vee\mathcal M')'=\mathcal M'\cap\mathcal M :: commutation with both algebras
+> =\mathbb C\mathbf1 :: factoriality A2508
+> \mathcal M\vee\mathcal M'=\mathcal B(\mathcal H) :: bicommutant theorem of Chapter 10A
+Thus $M$ gives a pure joint state. No tensor decomposition of the two full sides is needed. Let $\Delta,J$ denote the modular operator and conjugation for $\mathcal M,M$. We will use $B_0$ in this section for an interval. The relative operator of that name in @boundaryfinitecost will be written $B_{\rm rel}$.
+On the right a pulse at distance $r\ge0$ has null labels $v=t\pm r$ in units with speed one. The following map takes the whole range of either label into $I$. The coordinate $w$ then maps $I$ onto the positive half-line.
+=boundarycoordinates [DEFINED] \kappa=2\pi/\beta,\qquad T_t=\kappa t,\qquad L_b=\kappa b :: scaled time and distance
+> [DEFINED] z(v)=\tanh(\kappa v/2),\qquad w(z)=(1+z)/(1-z) :: coordinates
+> z(v)=\frac{e^{\kappa v}-1}{e^{\kappa v}+1} :: exponential form
+> w(z(v))=\frac{2e^{\kappa v}}{2}=e^{\kappa v} :: clear the common denominator
+> [DEFINED] q=\tanh(L_b/2),\qquad B_0=(-q,q),\qquad L=(-1/q,1/q) :: $z(\pm b)=\pm q$ and $0<q<1$
+Translation of $v$ is now dilation of $w$. On $\mathcal M$ geometric modular motion multiplies $w$ by $e^{-2\pi s}$ at modular time $s$. Choose the right clock to carry $v$ to $v+t$.
+=boundarytimes w(z(v+t))=e^{\kappa t}w(z(v)) :: exponentiate the sum
+> -2\pi s=\kappa t\quad\Longleftrightarrow\quad s=-t/\beta :: compare dilation rates
+> [DEFINED] U_t=\Delta^{-\mathrm it/\beta} :: right forward clock by A2508
+> \Delta_{\mathcal M'}=\Delta^{-1} :: @othermod
+> \Delta_{\mathcal M'}^{-\mathrm it/\beta}=U_{-t} :: left forward clock
+Both clocks give equilibrium at inverse temperature $\beta$. Indeed @tcequilibrium and @tckmsedges give the KMS strip of height one in the reversed modular time on either standard side. [^4] Substituting $t/\beta$ gives height $\beta$ in laboratory time. The opposite signs in @boundarytimes specify two separate changes of observables. We have assumed no joint motion implementing both forward clocks.
+### Finding the left detector
+The retained piece on the right at zero time is $K(B_0)$. On the left it is its mirror $J K(B_0)J$. To compute the mirror we only have to know what $J$ does to the unitaries that shrink $I$ to $B_0$. This avoids assuming any rule for carrying an arbitrary boundary field through infinity.
+In the positive coordinate $w$ of $I$ consider two Möbius flows. Write $V_j(a)$ for their strongly continuous unitary implementations on the lifts starting at the identity. For $a\ge0$ both send the positive half-line into itself.
+=boundaryflows [DEFINED] T_1(a)w=w+a,\qquad T_2(a)w=w/(1+aw) :: translation and reciprocal translation
+> T_1(a)(0,\infty)=(a,\infty)\quad(a>0) :: ordinary translation
+> 1/(T_2(a)w)=1/w+a :: take the reciprocal
+> T_2(a)(0,\infty)=(0,1/a)\quad(a>0) :: invert the translated range
+> V_j(a)\mathcal M V_j(a)^*\subseteq\mathcal M\quad(a\ge0) :: covariance and isotony in the bounded $z$ interval by A2508
+The vacuum is fixed and cyclic separating. The generator sign calculation on one ray in the proof of @intervalmotion10d uses only a strongly continuous covering Möbius action with nonnegative rotation energy. These are precisely the representation hypotheses of A2508. It gives opposite signs for the two flows just defined. Thus both versions of Borchers' theorem apply. [^9]
+=boundaryborchers V_j(a)=e^{\mathrm i a H_j},\qquad H_1\ge0,\quad H_2\le0 :: @tdpositivegen and @tdsecond in the $w$ coordinate
+> [CITED] JV_j(a)J=V_j(-a)\qquad(a\in\mathbb R) :: [^9] Theorem 2.2 with @boundaryflows and the invariant standard vector
+The same two flows generate the connected covering group by @tdgenerate, @tdlocalgroup and the connectedness argument following it on a single ray. Conjugation by the reflection $R(w)=-w$ agrees on both flows with parameter reversal. All identities are for lifts continued from the identity.
+=boundarymirror R T_1(a) R(w)=w-a :: reflect twice
+> R T_2(a) R(w)=w/(1-aw) :: substitute the negative argument
+> w(1/z)=\frac{z+1}{z-1}=-w(z) :: multiply by $z$ in both parts
+> [DEFINED] d_q(z)=qz :: maps $I$ onto $B_0$
+> 1/d_q(1/z)=z/q=d_{1/q}(z) :: conjugate by the reflection in $z$
+> JU(d_q)J=U(d_{1/q}) :: @boundaryborchers on products of the generating flows
+Here $U(d)$ denotes a Möbius implementer. The maps scaling $z$ from $1$ to $q$ or $1/q$ keep the moved interval bounded throughout. We may therefore apply A2508 on the line.
+=boundaryleftpiece K(B_0)=U(d_q)\mathcal M U(d_q)^* :: covariance
+> JK(B_0)J=U(d_{1/q})(J\mathcal M J)U(d_{1/q})^* :: @boundarymirror
+> =U(d_{1/q})\mathcal M' U(d_{1/q})^* :: @modrules
+> =K(L)' :: take the commutant after covariance for $d_{1/q}$
+### A common motion exposes the four marks
+At equal forward times apply $U_t$ once more to both detectors. This simultaneous change preserves the vacuum. The left clock returns to zero while the right clock reaches $2t$.
+=boundarycommon U_t(U_{-t}K(L)'U_{-t}^*)U_t^*=K(L)' :: opposite clock parameters cancel
+> U_t(U_tK(B_0)U_t^*)U_t^*=U_{2t}K(B_0)U_{2t}^* :: add the parameters
+> =K(B_t) :: A2508, with the two endpoints transported by @boundarytimes
+> [DEFINED] B_t=(u,v)=(\tanh(T_t-L_b/2),\tanh(T_t+L_b/2)) :: $z(2t-b)$ and $z(2t+b)$
+The ordered points are now $-1/q,u,v,1/q$. The inner endpoints stay within $I$ at every finite time, as in Figure 25.2.
+%boundaryclock
+The exterior on the right has null labels below $t-b$ and above $t+b$, respectively. After the common motion these label intervals project to $(-1,u)$ and $(v,1)$. Inner continuity allows us to exhaust this open region by compact subdiamonds. The left exterior is obtained from the mirrored retained piece at time zero. For nested intervals write $N(B,L)=K(B)'\cap K(L)$ as in A2508.
+=boundaryexterior \mathcal M\cap K(B_t)'=N(B_t,I) :: exterior commuting with the right strip
+> \mathcal M'\cap(K(L)')'=\mathcal M'\cap K(L) :: bicommutant on the left
+> =N(I,L) :: relative commutant
+> (K(B_t)\vee K(L)')'=K(B_t)'\cap K(L) :: commute with both retained pieces
+> =N(B_t,L) :: dual completion of the exterior
+> N(B_t,I)\vee N(I,L)\subseteq N(B_t,L) :: isotony on both pieces
+The literal join equals the last diamond under A2509. Without that input our answer concerns the dual completion, the commutant of both retained pieces. Their mutual information is $I_2$ of the four marks by @boundaryreferences.
+We can now compute the cross-ratio. To see precisely which factors cancel put $s=\tanh T_t$ and use the addition formula for the two inner endpoints.
+=boundarymarks u=\frac{s-q}{1-sq},\qquad v=\frac{s+q}{1+sq} :: @boundarycommon and @boundarycoordinates
+> u+1/q=\frac{qs-q^2+1-sq}{q(1-sq)}=\frac{1-q^2}{q(1-sq)} :: common denominator
+> 1/q-v=\frac{1+sq-qs-q^2}{q(1+sq)}=\frac{1-q^2}{q(1+sq)} :: same operation
+> v-u=\frac{(s+q)(1-sq)-(s-q)(1+sq)}{1-s^2q^2} :: subtract the endpoints
+> =\frac{2q(1-s^2)}{1-s^2q^2} :: cancel the common terms
+The odds of the cross-ratio divide the product of the two exterior lengths by the product of the inner and outer lengths.
+=boundaryclock \frac{x(t)}{1-x(t)}=\frac{(u+1/q)(1/q-v)}{(2/q)(v-u)} :: @oddsfield on the line
+> =\frac{(1-q^2)^2}{q^2(1-s^2q^2)}\frac{1-s^2q^2}{4(1-s^2)} :: @boundarymarks
+> =\frac{(1-q^2)^2}{4q^2(1-s^2)} :: cancel the common factor
+> \frac{2q}{1-q^2}=2\sinh(L_b/2)\cosh(L_b/2)=\sinh L_b :: $q=\tanh(L_b/2)$ and double angle
+> \frac{x(t)}{1-x(t)}=\frac{\cosh^2 T_t}{\sinh^2 L_b} :: substitute and use $1-s^2=1/\cosh^2 T_t$
+> x(t)=\frac{\cosh^2 T_t}{\cosh^2 T_t+\sinh^2 L_b} :: solve for the probability ratio
+> m(t)=\frac c3\log\frac{\cosh T_t}{\sinh L_b}-2\log g :: @boundarymean and logarithm of a square
+### The finite matrix subtraction
+The radiation and the retained strips are complementary in a pure state. For matrix algebras this would identify their entropies immediately. In the field, an individual strip may have no density matrix with a finite entropy. We will first subtract the two separate strip entropies while all three entropies are still finite. This determines the entire time dependence.
+The required matrix approximation follows from the split already proved in §25.1. We give the construction because a different finite approximation at each time might introduce a spurious time dependence. First approximate the zero-time right strip from inside by intervals $J_n$ with closures strictly inside $J_{n+1}$ and union $B_0$. The product of $K(J_n)$ and $K(J_{n+1})'$ is spatially split by the argument immediately before @boundaryrightfactor applied to this nested pair. The joint representation is standard by A2502. The product of the separate standard forms is standard by the product construction in Chapter 11. The normal product isomorphism can therefore be implemented by a unitary $W_n$ by [^4], Theorem 3.13.
+=boundarytypeone W_n K(J_n)W_n^*=K(J_n)\otimes\mathbf1 :: split representation on the two standard spaces
+> W_nK(J_{n+1})'W_n^*=\mathbf1\otimes K(J_{n+1})' :: second product leg
+> [DEFINED] F_n=W_n^*(\mathcal B(\mathcal H_1)\otimes\mathbf1)W_n :: all bounded operations on the first space
+> K(J_n)\subseteq F_n\subseteq K(J_{n+1}) :: contains the first leg, commutes with the second
+> F_n\subseteq F_{n+1} :: intermediate interval algebra belongs to the next factor
+> \bigvee_n F_n=K(B_0) :: inner continuity A2508 and the two inclusions
+A factor such as $F_n$, acting by all bounded operators on one tensor factor, is of type I. Its space may still be infinite dimensional. We will build an increasing sequence of finite matrix algebras by preserving the previous matrix algebra at each step. Start with the scalars. Suppose a full algebra of $d$ by $d$ matrices has already been selected in $F_n$. Use the first space of @boundarytypeone and let $e_{ij}$ denote its matrix units there.
+=boundaryunits [DEFINED] \mathcal H_0=e_{11}\mathcal H_1,\qquad V(e_i\otimes\xi)=e_{i1}\xi :: standard basis of $\mathbb C^d$, $\xi\in\mathcal H_0$
+> \langle e_{i1}\xi,e_{j1}\eta\rangle=\langle\xi,e_{1i}e_{j1}\eta\rangle :: adjoint
+> =\delta_{ij}\langle\xi,\eta\rangle :: matrix units and $e_{11}\eta=\eta$
+> \sum_i e_{i1}e_{1i}=\sum_i e_{ii}=\mathbf1 :: ranges exhaust the space
+> V^* e_{ij} V=\ket i\bra j\otimes\mathbf1 :: act on the basis by matrix multiplication
+This is a unitary identification of $\mathcal H_1$ with $\mathbb C^d\otimes\mathcal H_0$. To enlarge the old matrix algebra we may tensor it with finite matrices on $\mathcal H_0$. In finite dimension take all matrices there. In infinite dimension the space is separable by @boundaryseparable. Give it an orthonormal basis indexed by the binary strings eventually equal to zero.
+Let $D_m$ be the matrices acting on the first $m$ bits and leaving the rest fixed. They form an increasing family. If a bounded operator $A_1$ commutes with all of them it commutes with the projections $P_m$ testing whether the first $m$ bits are zero. Write $\Omega_0$ for the all-zero string.
+=boundarybits P_m\longrightarrow\ket{\Omega_0}\bra{\Omega_0}\quad\text{strongly} :: true on each basis string, projections bounded by one
+> A_1\Omega_0=\lambda_0\Omega_0 :: commutation with the limiting rank-one projection
+> A_1D\Omega_0=\lambda_0D\Omega_0\quad(D\in D_m) :: commutation with the finite matrices
+> A_1=\lambda_0\mathbf1 :: finite bit flips take $\Omega_0$ to every basis string
+> \bigvee_m D_m=\mathcal B(\mathcal H_0) :: bicommutant theorem
+Kaplansky density from Chapter 10A now gives simultaneous strong star approximation of a finite list in the unit ball of $F_n$ by contractions in a sufficiently large finite matrix algebra containing our old one. Strong star approximation tests an operator and its adjoint on the chosen vectors. In the unit ball of each $F_i$ choose a countable weak operator dense list $a_{ij}$ of contractions by the construction after @tavball on the separable space of @boundaryseparable. Fix a dense sequence of vectors $\xi_k$ there.
+At stage $n$ choose the enlargement $R_n\subseteq F_n$ to meet the following finitely many tests. At $n=1$ use the scalars as $R_0$. For $n>1$ the preceding $R_{n-1}$ is available since $F_{n-1}\subseteq F_n$.
+=boundarysequence \|(a_{ij}-r_{ij}^{(n)})\xi_k\|+\|(a_{ij}^*-(r_{ij}^{(n)})^*)\xi_k\|<1/n :: $i,j,k\le n$, choose contractions $r_{ij}^{(n)}\in R_n$
+> r_{ij}^{(n)}\longrightarrow a_{ij}\quad\text{strongly star} :: fixed $i,j$, uniform norm bound and dense vectors
+> F_i\subseteq\bigvee_n R_n :: weak closure and weak density in the unit ball of $F_i$
+> \bigvee_n R_n=K(B_0) :: @boundarytypeone
+> \bigvee_n JR_nJ=K(L)' :: @boundaryleftpiece
+We have therefore constructed two increasing sequences at zero time. Transport the first by $U_t$ and the second by $U_{-t}$ as in @boundarytimes. Call them $R_n(t),L_n(t)$ and put $C_n(t)=R_n(t)\vee L_n(t)$. Their split product is a full finite matrix algebra. In its representation on $\mathcal H$ the matrix-unit calculation @boundaryunits identifies its commutant with all operators on the remaining space. In the pure vector the two sides have the same positive Schmidt probabilities. Their number is finite because $C_n(t)$ is finite dimensional.
+=boundarysubtract S(C_n(t)')=S(C_n(t)) :: @ndschmidt for the possibly infinite partner and @equal on the finite positive list
+> S(C_n(t)')-S(R_n(t))-S(L_n(t))=-I(R_n(t){:}L_n(t)) :: @info
+> I(R_n(t){:}L_n(t))=S_{\rm rel}(\nu_n(t)\Vert Q_n(t)) :: @irel with the joint state and product of marginals
+> \longrightarrow I_2(x(t)) :: [^5] Theorem 4.1(v) on increasing algebras
+Here $\nu_n(t)$ and $Q_n(t)$ are the restrictions to $C_n(t)$ of the joint normal state and the product of its two normal marginals. Their restrictions agree with the finite matrix definitions since each algebra is a tensor product of its two finite subalgebras. Their union generates the joint retained algebra by @boundarysequence. Conjugation by the common motion in @boundarycommon identifies its relative entropy with $I_2(x(t))$.
+The separate finite matrix entropies are constant in time because the corresponding unitaries fix $M$. This fact makes the subtracted entropy an observable difference between times.
+=boundarytimedifference S(R_n(t))=S(R_n(0)) :: $U_t$ transports the matrix algebra and fixes $M$
+> S(L_n(t))=S(L_n(0)) :: $U_{-t}$ fixes $M$ on the opposite side
+> [DEFINED] \mathcal S(t)=\lim_{n\to\infty}[S(C_n(t)')-S(R_n(t))-S(L_n(t))] :: subtract at finite size
+> =-I_2(x(t)) :: @boundarysubtract
+> \lim_{n\to\infty}[S(C_n(t)')-S(C_n(0)')]=\mathcal S(t)-\mathcal S(0) :: separate marginal terms cancel before taking limits
+> =I_2(x(0))-I_2(x(t)) :: substitute
+### Centering the detector
+To calibrate an individual strip, we will compare two nearly coincident caps on the same side. We first check that the positions enter the mutual information through $x$ alone. The inner interval can be far off center in @boundarycommon. Keep the outer interval $(-R,R)$ fixed and call the inner endpoints $z_1<z_2$. The following Möbius motion centers the inner pair.
+=boundarycenter [DEFINED] y(z)=\frac{R+z}{R-z},\qquad y_i=y(z_i)>0 :: positive coordinates inside the outer interval
+> z(y)=R\frac{y-1}{y+1} :: inverse coordinate
+> [DEFINED] y_i'=y_i/\sqrt{y_1y_2} :: dilation of the positive half-line
+> y'_1y'_2=1 :: cancel the product
+> z(1/y)=-z(y) :: multiply numerator and denominator by $y$
+> z(y'_1)=-z(y'_2) :: reciprocal coordinates give opposite endpoints
+During this dilation the multiplier can be moved continuously from one to the desired value through positive numbers. All intervals stay on the line. The unitary of A2508 fixes $M$, maps the inner algebra onto the new inner algebra and preserves the outer commutant. It carries each marginal, and hence their product, to the new one. Write $W$ for the unitary, with primes for the transported data.
+=boundarycarry B_{\rm rel}'=W B_{\rm rel}W^* :: transported relative form as in @twelveformmove and @transportdata
+> I_2'=-\langle M,W(\log B_{\rm rel})W^* M\rangle :: @araki and spectral calculus
+> =I_2 :: $W^*M=M$
+> \sqrt x=(R-r)/(R+r) :: centered inner radius $r$ by @boundaryseparation
+> r/R=(1-\sqrt x)/(1+\sqrt x) :: solve for the radius ratio
+A further ordinary dilation can set $R$ to one. Thus $I_2$ is fixed by $x$, and @boundarymean gives the same conclusion for $I_1$. As $x$ increases the centered inner interval shrinks. The pair tested in $I_2$ then has fewer observables. The product reference restricts to the new product because each marginal restricts. The interior diamond, on the contrary, gains observables commuting with the smaller inner algebra. Its bulk reference is consistent under restriction by A2503.
+=boundarymonotone I_2(x_1)\ge I_2(x_2)\quad(0<x_1<x_2<1) :: @restrictrel for the complementary pair
+> I_1(x_1)\le I_1(x_2) :: @restrictrel for the interior diamond
+> m(x_2)-m(x_1)=I_1(x_2)-I_1(x_1)+I_2(x_1)-I_2(x_2) :: subtract @boundarymean
+> 0\le I_2(x_1)-I_2(x_2)\le m(x_2)-m(x_1) :: both differences are nonnegative
+> 0\le I_1(x_2)-I_1(x_1)\le m(x_2)-m(x_1) :: keep the other difference
+Since $m$ is continuous on the open interval, so are both information costs. This argument also bounds a small change of each cost without differentiating it.
+### Collision limits at fixed charge
+Near either end of the range of $x$ one information cost goes to zero. The estimates that show this come from the two quarter powers in @boundaryfinitecost. There the logarithms are absolutely integrable, and the negative half powers have finite means. We can use the logarithm inequality of @jensen24 on the spectral probabilities of each half power.
+=boundarylimits 0\le I_2,\qquad 0\le I_1 :: @restrictrel to the scalars, where the two unit states agree
+> I_2=2\langle\log(B_{\rm rel}^{-1/2})\rangle_M :: @araki and the logarithm of a power
+> \le2\log\langle B_{\rm rel}^{-1/2}\rangle_M :: @jensen24
+> \le2\log\|R_Q\|_2 :: @powerend and @boundaryrightfactor
+> =\log\operatorname{Tr} e^{-2\ell(1-x)L_o} :: square the norm in @boundaryright
+> I_1=2\langle\log(A_0^{-1/2})\rangle_M :: @araki on the other algebra
+> \le2\log\langle A_0^{-1/2}\rangle_M :: @jensen24
+> \le\log\|R_P\|_2^2 :: @powerend and @boundaryleft
+At fixed theory, the trace at positive length provides a summable bound over energies, counted with multiplicities. Only the vacuum survives at infinite length.
+=boundaryextremes \ell(1-x)=2\operatorname{arcosh}((1-x)^{-1/2})\longrightarrow\infty\quad(x\uparrow1) :: @boundaryseparation
+> 0\le e^{-2\ell(1-x)h}\le e^{-h}\quad(2\ell(1-x)\ge1) :: each energy $h\ge0$
+> \lim_{x\uparrow1}\operatorname{Tr}e^{-2\ell(1-x)L_o}=1 :: dominated convergence, A2501 gives one zero state
+> \lim_{x\uparrow1}I_2(x)=0 :: @boundarylimits and $\log1=0$
+> \lim_{x\downarrow0}\|R_P\|_2^2=1 :: @boundarynormlimit in the shrinking frame
+> \lim_{x\downarrow0}I_1(x)=0 :: @boundarylimits in that frame and invariance at fixed $x$
+### Giving each strip a finite part
+The convention A2510 measures correlations across a gap. On the right, measure the slightly smaller strip against everything commuting with the slightly larger one. This uses the full commutant, including the opposite side of the thermal double. Denote the two centered intervals at zero time by $B_-\subset B_+$. The physical endpoints are at distances $b-\epsilon/2$ and $b+\epsilon/2$. Let $q_\pm$ be the corresponding radii in the $z$ coordinate.
+=boundarygap [DEFINED] h=\pi\epsilon/\beta,\qquad v_\pm=(L_b\pm h)/2 :: @boundarycoordinates at the two endpoints
+> q_\pm=\tanh v_\pm,\qquad B_\pm=(-q_\pm,q_\pm) :: $0<h<L_b$ by A2510
+> q_+-q_-=\frac{\sinh(v_+-v_-)}{\cosh v_+\cosh v_-} :: common denominator and subtraction formula
+> q_++q_-=\frac{\sinh(v_++v_-)}{\cosh v_+\cosh v_-} :: addition formula
+> [DEFINED] x_\epsilon=\left(\frac{q_+-q_-}{q_++q_-}\right)^2 :: @boundaryseparation for $K(B_-)$ and $K(B_+)'$
+> =\frac{\sinh^2h}{\sinh^2L_b} :: $v_+-v_-=h$ and $v_++v_-=L_b$
+> \left(\frac{1/q_--1/q_+}{1/q_-+1/q_+}\right)^2=x_\epsilon :: multiply by $q_-q_+$ after reflection by @boundaryleftpiece
+Each of the two calibrations is half the mutual information at this same ratio. Take the gap to zero with $b,\beta$ and the theory fixed. Then $x_\epsilon$ tends to zero, so the opposite cost $I_1$ vanishes.
+=boundarycalibrate \tfrac12 I_2(x_\epsilon)=\tfrac12 I_1(x_\epsilon)-\tfrac12 m(x_\epsilon) :: @boundarymean
+> =\tfrac12 I_1(x_\epsilon)-\tfrac c{12}\log x_\epsilon+\tfrac c{12}\log(1-x_\epsilon)+\log g :: expand the mean
+> -\tfrac c{12}\log x_\epsilon=\tfrac c6\log\frac{\sinh L_b}{\sinh h} :: @boundarygap
+> =\tfrac c6\log\frac{\beta\sinh L_b}{\pi\epsilon}+\tfrac c6\log\frac h{\sinh h} :: insert $h/h$ and use its definition
+> \tfrac12 I_2(x_\epsilon)=\tfrac c6\log\frac{\beta\sinh L_b}{\pi\epsilon}+\log g+o(1) :: @boundaryextremes, $h/\sinh h\to1$ and $1-x_\epsilon\to1$
+We can now put back both marginal terms in @boundarytimedifference. Their divergent part is independent of time. The length $\lambda$ sets the zero of the remaining entropy.
+=boundaryfinite [DEFINED] S_\lambda(t)=\lim_{\epsilon\downarrow0}\left[\mathcal S(t)+I_2(x_\epsilon)-\tfrac c3\log(\lambda/\epsilon)\right] :: A2510
+> \log\frac{\beta\sinh L_b}{\pi\epsilon}-\log\frac{\lambda}{\epsilon}=\log\frac{\beta\sinh L_b}{\pi\lambda} :: cancel the gap
+> [DEFINED] C_\lambda=\tfrac c3\log\frac{\beta\sinh L_b}{\pi\lambda}+2\log g :: surviving constant in @boundarycalibrate for both strips
+> S_\lambda(t)=C_\lambda-I_2(x(t)) :: @boundarytimedifference
+> [DEFINED] R_\lambda(t)=\tfrac c3\log\frac{\beta\cosh T_t}{\pi\lambda} :: growing reference for nonnegative times
+> R_\lambda(t)-C_\lambda=\tfrac c3\log\frac{\cosh T_t}{\sinh L_b}-2\log g :: cancel the common length factor
+> =m(t) :: @boundaryclock
+> S_\lambda(t)=R_\lambda(t)-I_1(x(t)) :: replace $C_\lambda$ by $R_\lambda-m$ and use @boundarymean
+Both reference values therefore bound the calibrated entropy from above. Changing $\lambda$ moves both by the same constant and leaves measured changes unchanged. The expression with $C_\lambda$ also tells us how the entropy moves.
+=boundarytimeorder S_\lambda(t_2)-S_\lambda(t_1)=I_2(x(t_1))-I_2(x(t_2)) :: @boundaryfinite
+> x(-t)=x(t) :: evenness of the hyperbolic cosine in @boundaryclock
+> x(t_1)\le x(t_2)\quad(0\le t_1\le t_2) :: the odds increase with $\cosh^2 T_t$
+> S_\lambda(t_2)\ge S_\lambda(t_1)\quad(0\le t_1\le t_2) :: @boundarymonotone
+> \lim_{t\to\infty}x(t)=1 :: the odds diverge
+> \lim_{t\to\infty}S_\lambda(t)=C_\lambda :: @boundaryextremes
+The exact curve is even, continuous and nondecreasing for positive time. The limiting value follows at each fixed theory. For an estimate over a family add one of A2505–A2507 after taking the gap limit. At each time write $\sigma(t)$ for the width in @boundaryvariance at $x(t)$.
+=boundarytwopredictions S_\lambda(t)=C_\lambda-G(-m(t),\sigma(t))-\mathcal E :: @boundaryfinite and the second estimate in @boundarygaussian
+> =R_\lambda(t)-G(m(t),\sigma(t))-\mathcal E :: use the first estimate instead
+> |\mathcal E|\le C\log(2+c) :: @boundarygaussian, uniform in $0<x(t)<1$
+The two errors have the same sign and size at the same time. The bound is uniform in all real times and positive lengths because only the cross-ratio enters the information estimates.
+### The equality time and the largest deficit
+The Page time here means the first nonnegative time of equality of the two reference values. Equality by itself would tell us nothing about a singularity in the entropy.
+=boundarypage [DEFINED] A=e^\gamma\sinh L_b :: $\gamma=6\log g/c$ by @boundarycount
+> m(t)=\tfrac c3\log\frac{\cosh T_t}{A} :: absorb $2\log g$ in @boundaryclock
+> m(t)=0\ \Longleftrightarrow\ \cosh T_t=A :: the logarithm vanishes only at one
+> t_P=\frac{\beta}{2\pi}\operatorname{arcosh} A\quad(A\ge1) :: take the nonnegative inverse and divide by $\kappa$
+The hyperbolic cosine increases strictly from one on the nonnegative axis. The equality is unique and positive for $A>1$, occurs only at zero for $A=1$, and is absent for $A<1$. In the last case $m$ stays positive and the constant reference stays lower.
+Return to the wall with $g=1$ in the opening. Take $c=8$ for the numerical entropy estimates and set $\sinh L_b=2$ for the strip width.
+=boundaryclockexample \kappa=2\pi/(2\pi\,\mathrm s)=1\,\mathrm s^{-1} :: inverse temperature in the opening
+> L_b=\operatorname{arsinh}2=\log(2+\sqrt5) :: positive inverse
+> b=L_b/\kappa\simeq1.443635\,\mathrm s :: light travel time across one strip
+> q=\frac{\sinh L_b}{1+\cosh L_b}=\frac{2}{1+\sqrt5}\simeq0.618034 :: half-angle formula and $\cosh^2 L_b=1+\sinh^2 L_b$
+> A=e^0\cdot2=2 :: unit degeneracy
+> t_P=\log(2+\sqrt3)\,\mathrm s\simeq1.316958\,\mathrm s :: @boundarypage and the logarithmic inverse
+> x(0)=1/(1+4)=1/5 :: @boundaryclock at $\cosh 0=1$
+> x(t_P)=4/(4+4)=1/2 :: $\cosh T_{t_P}=2$
+At equality the exact entropy is as far below the smaller reference as it ever gets. To show this, let $d(t)$ denote the entropy deficit below that reference and consider the two signs of $m$.
+=boundarydip [DEFINED] d(t)=\min(R_\lambda(t),C_\lambda)-S_\lambda(t) :: distance in nats
+> =\min(I_1(x(t)),I_2(x(t))) :: @boundaryfinite
+> =I_1(x(t))\quad(m(t)\le0) :: $I_1-I_2=m$ by @boundarymean
+> =I_2(x(t))\quad(m(t)\ge0) :: use the opposite ordering
+For $t\ge0$ the cost $I_1$ is nondecreasing until equality by @boundarymonotone. After equality $I_2$ is nonincreasing. Thus the deficit reaches a maximum at equality. When $A<1$ only the second case occurs, so the maximum is $I_2(x(0))$ at zero. These are weak inequalities. They do not count how many times the maximum is attained.
+!LEDGER|R016|The inference of several maximizing times fails at the weak inequalities in @boundarymonotone. They allow both a single peak and a plateau. The reference equality, when it exists, is unique among nonnegative times.
+With the additional spectral bound we can also estimate the size of this deficit. The two choices of sign in @boundarydip both select the negative absolute value as the argument of the normal estimate.
+=boundarydepth d(t)=G(-|m(t)|,\sigma(t))+\mathcal E :: @boundarygaussian and @boundarydip
+> \log\frac{x_P}{1-x_P}=\frac{12\log g}{c}=2\gamma\quad(A\ge1) :: set $m=0$ in @boundarymean at $x_P=x(t_P)$
+> x_P=(1+e^{-2\gamma})^{-1} :: exponentiate and solve
+> G(0,\sigma(x_P))=\sigma(x_P)/\sqrt{2\pi} :: @boundarynormal with $\phi(0)=1/\sqrt{2\pi}$
+> d(t_P)=\sqrt{-\frac c{6\pi}\left[\frac{\log x_P}{1-x_P}+\frac{\log(1-x_P)}{x_P}\right]}+\mathcal E :: @boundaryvariance
+The symmetric position gives the smallest possible leading term. To see this, consider the first summand with its minus sign. On any closed subinterval inside $(0,1)$ the denominator in the integral below is bounded away from zero. This justifies two differentiations under the integral.
+=boundaryconvex [DEFINED] F(x)=\int_0^1\frac{du}{1-u(1-x)} :: positive denominator
+> =\left[-\frac{\log(1-u(1-x))}{1-x}\right]_0^1 :: integrate in $u$
+> =-\frac{\log x}{1-x} :: evaluate the endpoints
+> F'(x)=-\int_0^1\frac{u\,du}{[1-u(1-x)]^2} :: differentiate the reciprocal
+> F''(x)=2\int_0^1\frac{u^2\,du}{[1-u(1-x)]^3}>0 :: the integrand is positive away from zero
+Strict convexity now bounds the average of the two terms from below by its value at their midpoint, with equality only when the two arguments agree.
+=boundarydepthbound F(x_P)+F(1-x_P)\ge2F(1/2) :: midpoint inequality
+> =4\log2 :: @boundaryconvex at $1/2$
+> \frac{\sigma(x_P)}{\sqrt{2\pi}}\ge\sqrt{\frac{2c\log2}{3\pi}} :: @boundarydepth
+> x_P=1/2\ \Longleftrightarrow\ \gamma=0\ \Longleftrightarrow\ g=1 :: equality in the bound by @boundarydepth
+> \frac{\sigma(1/2)}{\sqrt{2\pi}}=\sqrt{\frac{16\log2}{3\pi}}\simeq1.085\ \mathrm{nats} :: leading term at charge eight
+The number at charge eight illustrates the leading term only. Consider now a family with $|\log g|\le Kc$ for fixed $K\ge0$ and suppose the reference values meet.
+=boundarydepthorder |\gamma|\le6K :: @boundarycount
+> [DEFINED] \eta=(1+e^{12K})^{-1}>0 :: fixed lower endpoint
+> \eta\le x_P\le1-\eta :: @boundarydepth with $-12K\le-2\gamma\le12K$
+> F(x_P)+F(1-x_P)\le2\max_{\eta\le x\le1-\eta} F(x) :: continuous function on a closed interval inside $(0,1)$
+> \frac{\sigma(x_P)}{\sqrt{2\pi}}\le\sqrt{\frac c{3\pi}\max_{\eta\le x\le1-\eta} F(x)} :: @boundarydepth
+> |\mathcal E|/\sqrt c\le C\log(2+c)/\sqrt c\longrightarrow0 :: @boundarygaussian and logarithmic growth
+Together with @boundarydepthbound this shows that the deficit at equality is of order $\sqrt c$. With unbounded $|\log g|/c$ use the moving value $x_P$ in @boundarydepth.
+!LEDGER|R015|Under A2501–A2503, A2508 and A2510 the entropy after subtraction is @boundaryfinite for the dual completion. A2509 gives it for the literal exterior join. The exact deficit attains a maximum at the branch equality if it exists, otherwise at zero. The approximation in @boundarydepth adds one of the three uniform spectral conditions.
+We have an exact monotone entropy curve and a separate estimate for its deficit under a count of states. The maximum concerns the distance below the smaller estimate, while the entropy itself is nondecreasing.
+## 25.6 | The remaining question for physical walls
+The estimate of the deficit uses extra spectral information, so its validity for a physical wall with only the light count is still in question. At $g=1$ and charge $24$ that count ends at energy one. Consider the next possible contribution at energy $5/4$.
+=boundaryquestion D_{5/4}=24(5/4)/24-1=1/4 :: @boundarycount
+> D_{5/4}-1=-3/4 :: numerical test already evaluated in @boundaryobstruction at $y=1$
+> 1<5/4<2 :: in the band above the measured range and below the long cutoff
+The level lies on the wrong side of the derivative test. Section 25.3 showed that even positive character sums with the right inversion can violate the count needed in our argument. A physical theory has further requirements. For example, repeating a cut with local observables inserted must give consistent answers when we join the pieces in different orders. The formal character sums say nothing about those insertions.
+Even a physical excess in one bin would leave two more questions. The amplitudes in @boundaryfour are complex and could cancel in the integral. Moreover, a large fourth moment would enlarge the upper bound in @boundarystrip without giving a lower bound on the information error.
+!LEDGER|R017|For physical boundaries with full sewing, A2501–A2503 and A2504 through zero, it remains open whether the uniform information estimate follows without the additional hypotheses in A2505–A2507.
+We have identified the failed inference from inversion to a bound on bins. The question for the entropy of a physical wall remains open.
+## exercises | Exercises
+### 1. A change of boundary
+Take $c=8$, $x=1/2$ and change $g$ from one to $\sqrt2$. Compute the new mean and the new position of equality. Does the variance change at the original position?
+### 2. Two sector weights
+In @boundarysectors calculate the transformed weights for $n=(1,1)^{\rm T}$. Check their squared sum. Show numerically where a support comparison fails for $n=(1,0)^{\rm T}$.
+### 3. A sign at the threshold
+At $g=1$ take $y=2$. Which positive shifted energies make the multiplier in @boundaryobstruction negative? Give the corresponding unshifted interval at $c=24$.
+### 4. Mean before and after equality
+Use the clock example with $\lambda=\beta/\pi$. Find $m(0)$, the nonnegative time at which $x=4/5$, and the mean at that later time. Compare the predicted deficits. Does the comparison fix the exact entropy change?
+## solutions | Worked solutions
+<details><summary>1. A change of boundary</summary>
+=boundaryexone m=\frac86\log1-2\log\sqrt2 :: @boundarymean with odds one
+> =-\log2 :: logarithm of a square
+> \log\frac{x_P}{1-x_P}=\frac{12}8\log\sqrt2 :: set the new mean to zero
+> \frac{x_P}{1-x_P}=2^{3/4} :: exponentiate
+> x_P=2^{3/4}/(1+2^{3/4}) :: solve for the ratio
+The variance at the original position is unchanged since @boundaryvariance contains only $c$ and $x$. At the new equality one must use the new cross-ratio.
+</details>
+<details><summary>2. Two sector weights</summary>
+=boundaryextwo Sn=\frac1{\sqrt{1+\varphi^2}}(1+\varphi,\varphi-1)^{\rm T} :: multiply @boundarysectors by the two ones
+> \|Sn\|_2^2=\frac{(1+\varphi)^2+(\varphi-1)^2}{1+\varphi^2} :: square and add
+> =\frac{2+2\varphi^2}{1+\varphi^2}=2 :: cross terms cancel
+> S(1,0)^{\rm T}=\frac1{\sqrt{1+\varphi^2}}(1,\varphi)^{\rm T} :: first column
+> \frac{\varphi}{\sqrt{1+\varphi^2}}\simeq0.850651>0 :: substitute $\varphi=(1+\sqrt5)/2$
+The old second component in the last case is zero. No finite multiple of it can dominate the new weight.
+</details>
+<details><summary>3. A sign at the threshold</summary>
+=boundaryexthree D_h-2^{-2}=D_h-1/4 :: multiplier at $y=2$
+> 0<D_h<1/4 :: intersect negativity of the multiplier with positive shifted energies
+> 0<h-1<1/4 :: @boundarycount at $c=24$
+> 1<h<5/4 :: add one
+At the upper endpoint the coefficient vanishes, so the derivative gives no direct control there either.
+</details>
+<details><summary>4. Mean before and after equality</summary>
+=boundaryexfour m(0)=(8/3)\log(1/2)=-(8/3)\log2 :: @boundaryclock at $T_t=0$
+> x/(1-x)=(4/5)/(1/5)=4 :: later odds
+> \cosh^2 T_t=4\sinh^2 L_b=16 :: @boundaryclock and @boundaryclockexample
+> \cosh T_t=4 :: take the positive square root
+> t=\operatorname{arcosh}4\ \mathrm s\simeq2.063437\ \mathrm s :: invert for $t\ge0$ and use $\kappa=1\,\mathrm s^{-1}$
+> m(t)=(8/3)\log(4/2)=(8/3)\log2 :: @boundaryclock
+The two positions are $1/5$ and $4/5$. The variance is symmetric in them. The predicted deficits therefore agree.
+=boundaryexfourcost \sigma^2=-\frac83\left(\frac{\log(1/5)}{4/5}+\frac{\log(4/5)}{1/5}\right) :: @boundaryvariance
+> \sigma\simeq2.887913,\qquad -|m|/\sigma\simeq-0.640044 :: positive root and @boundaryexfour
+> G(-|m|,\sigma)\simeq2.887912809\cdot0.325053023-\tfrac83\log2\cdot0.261071860 :: @boundarynormal with the normal density and distribution at this argument
+> \simeq0.456162\ \mathrm{nats} :: subtract
+> S_\lambda(t)-S_\lambda(0)=I_2(1/5)-I_2(4/5) :: @boundarytimeorder
+The error bound in @boundarygaussian gives no relation between the errors at different positions, so this comparison alone does not fix the exact change.
+</details>

@@ -1,0 +1,63 @@
+4-equilibrium|thermal equilibrium|-|4.1|The state of greatest entropy at the prescribed mean energy when no further constraints are imposed.||equilibrium prescription
+4-energy|energy level|E_n|4.1|Energy of the nth state in an orthonormal energy basis. Equal energies appear once per independent state.|E|level energies,energy levels,energies
+4-mean|mean energy|U_{\rm th}|4.1|Probability-weighted mean of the energies. The oscillator calculation includes the ground energy.|U|thermal energy
+4-probability|occupation probabilities|p_n|4.1|Probabilities of the energy basis states in a proposed mixture. Their sum is one and the energy constraint fixes their weighted mean energy.|p|occupation probability,excited population
+4-boltzmann|Boltzmann constant|k_{\rm B}|4.1|Converts absolute temperature to an energy scale. Its exact value is 1.380649 times ten to the power minus 23 joules per kelvin.|k|
+4-temperature|temperature|\Theta|4.1|Absolute thermodynamic temperature measured in kelvins. This chapter approaches zero temperature from above.|Θ|absolute temperature
+4-beta|inverse temperature|\beta=\beta_{\rm th}=1/(k_{\rm B}\Theta)|4.1|Reciprocal of the thermal energy scale. It equals the slope of the equilibrium entropy in nats as a function of mean energy.|β|inverse temperatures
+4-hamiltonian|Hamiltonian|\widehat H|4.1|Operator giving the energies of the system. The choice of energy zero affects unnormalized thermal traces.|H|
+4-weight|Boltzmann weight|e^{-\beta E_n}|4.1|Unnormalized weight of an energy eigenstate at the chosen inverse temperature.||Boltzmann weights
+4-partition|thermal partition function|Z_{\rm th}=\operatorname{Tr}e^{-\beta\widehat H}|4.1|Sum of the Boltzmann weights over all energy eigenstates, including each copy at a repeated energy. It normalizes the Gibbs state.|Z|partition function,partition functions,thermal trace
+4-gibbs|Gibbs state|\varrho_\beta=e^{-\beta\widehat H}/Z_{\rm th}|4.1|The thermal density operator. Its eigenvalues in the energy basis are the normalized Boltzmann weights.|ϱ|thermal state,equilibrium state
+4-q|Gibbs probabilities|q_n=e^{-\beta E_n}/Z_{\rm th}|4.1|The probability of each energy eigenstate in equilibrium. For one oscillator, the ratio of successive probabilities is constant.|q|Gibbs weights,thermal probabilities
+4-gap|energy gap|\hbar\omega|4.1|Difference between two energy levels. For the harmonic oscillator the displayed gap separates any two successive levels.||adjacent gap,level spacing,energy gaps
+4-planck|reduced Planck constant|\hbar|4.1|Planck’s constant divided by twice pi. It converts angular frequency into energy and inverse energy into time by multiplication.|ℏ|
+4-frequency|angular frequency|\omega|4.1|Rate of oscillation of the selected standing wave, measured in radians per second. The occupation calculation assumes it is positive.|ω|
+4-occupation|occupation number|n|4.1|Number of quanta in a single mode. Its possible values are the nonnegative integers and its ground-state value is zero.|n|occupation,occupations,occupation states
+4-ground|ground energy|E_0=\hbar\omega/2|4.1|Energy of the lowest oscillator state before any change of energy origin.||ground-state energy,zero-point energy
+4-b|dimensionless gap|b=\beta\hbar\omega|4.1|Spacing of oscillator levels divided by the thermal energy scale. It grows as the temperature falls.|b|
+4-ratio|geometric ratio|z=e^{-b}|4.1|Ratio of consecutive thermal occupation probabilities for one oscillator. It also equals the probability of at least one quantum.|z|
+4-mean-number|mean occupation|1/(e^b-1)|4.1|Expected number of quanta in the mode, counting a trial with several quanta at its full value.||mean count
+4-time|Euclidean time|t_{\rm E}|4.2|Real duration used in the exponential of minus the Hamiltonian divided by the reduced Planck constant. It is measured in seconds.|t|imaginary time
+4-thermal-time|thermal duration|\hbar\beta|4.2|Euclidean time for which the evolution operator equals the unnormalized Boltzmann operator.||thermal value
+4-coordinate|mode coordinate|Q|4.1|The real displacement coefficient of the selected mode. In position space it acts by multiplication by the coordinate.|Q|position operator
+4-endpoints|kernel endpoints|x,y|4.2|Initial and final values of the mode coordinate. The heat kernel lists the final value first.|x y|endpoints
+4-mass|mode mass parameter|r|4.1|The kinetic energy is half the squared mode momentum divided by this parameter. With the normalization of Chapter 3 it is the line density.|r|mass parameter
+4-potential|potential energy|V(x)=r\omega^2 x^2/2|4.2|Energy stored by displacing the oscillator from equilibrium to position x. One primitive step evaluates it at both endpoints.|V|oscillator potential
+4-kernel|heat kernel|K_{\rm heat}(y,x;t_{\rm E})|4.2|Position matrix element of Euclidean evolution from x to y. Integrating it against the initial wavefunction gives the propagated wavefunction.|K|heat kernels
+4-gaussian|Gaussian integral|\int_{\mathbb R}e^{-Ax^2+Bx}\,dx|4.2|Integral of an exponential whose exponent is a quadratic polynomial with a negative leading coefficient. Completing the square reduces it to a translated and rescaled Gaussian.||Gaussian integrals
+4-coefficients|Gaussian coefficients|A,B,C|4.2|In the integral joining two free steps A and C are the positive coefficients of the negative squares. B is the linear coefficient after expansion. In the ground wave integral C instead denotes the term independent of the initial position.|A B C|
+4-step|Euclidean time step|\delta=t_{\rm E}/n|4.2|Duration of one of the equal slices. It tends to zero at fixed total duration as the slice count grows.|δ|step duration,short step
+4-slices|slice count|n=t_{\rm E}/\delta|4.2|Number of successive time steps. There is one fewer intermediate position than there are steps.||number of slices,time slices
+4-primitive|symmetric primitive step|K_\delta(y,x)|4.2|A free Gaussian step weighted by half a step of potential energy at each endpoint.||primitive step,primitive approximation
+4-path|discrete path|q_0,\ldots,q_n|4.2|Sequence of positions at the slice boundaries with prescribed first and last values.||intermediate positions
+4-path-integral|path integral|\lim_{n\to\infty}K^{(n)}(y,x)|4.2|Limit of the integrals over all intermediate positions as the slice count grows at fixed total duration. The oscillator calculation proves this limit exists.||path integrals
+4-duration|dimensionless duration|u=\omega t_{\rm E}|4.2|Euclidean duration in units of the inverse angular frequency. Parameters of successive kernels with the same scale add under composition.|u|
+4-slice-parameter|step parameter|u_\delta|4.2|Positive number whose hyperbolic cosine is one plus half the squared product of frequency and step duration. It determines how the discrete kernels compose.||
+4-scale|oscillator scale|\gamma=r\omega/\hbar|4.2|Inverse squared coordinate scale of the oscillator Gaussian. It sets the shape of the ground-state wavefunction.|γ|
+4-discrete-scale|finite-step scale|\gamma_\delta=r\sinh u_\delta/(\hbar\delta)|4.2|Gaussian scale that makes the trial kernel equal to one primitive step. It approaches the oscillator scale as the step shrinks.||
+4-hyperbolic|hyperbolic functions|s_u=\sinh u,\ c_u=\cosh u|4.2|Short forms for the hyperbolic sine and cosine used when composing kernels.|s c sinh cosh|hyperbolic sine,hyperbolic cosine
+4-composition|kernel composition|K^\gamma_{u+v}|4.2|Join two kernels of the same Gaussian scale by integrating over their shared position. The two dimensionless durations add.||composition law
+4-wavefunctions|oscillator wavefunctions|\psi_n(x)|4.2|Position representation of the normalized oscillator eigenstates. The ground wavefunction is Gaussian and each raising step adds a quantum.|ψ|ground wavefunction,initial wavefunction
+4-trace|closed integral|\int_{\mathbb R}K_{\rm heat}(x,x;t_{\rm E})\,dx|4.3|Set the final and initial positions equal and integrate over that position. For the oscillator at the thermal duration the result is the partition function.||closed integrals
+4-cylinder|Euclidean cylinder|-|4.3|A spatial ring evolved through a finite Euclidean duration. The ring winds around the cylinder and time runs along its axis.||cylinder
+4-cut|cut|-|4.3|A cross section of the cylinder carrying a complete basis of states of the ring.||cuts
+4-sewing|sewing|K(t_2)K(t_1)=K(t_1+t_2)|4.3|Join two time intervals by summing over a common orthonormal basis on the cut. Identifying the two remaining ends gives a trace.||joining two cuts
+4-empty|empty cylinder amplitude|e^{-t_{\rm E}E_0/\hbar}|4.3|Matrix element of evolution with no observable inserted, evaluated here between copies of the same normalized ground state.||empty cylinder
+4-double|normalized doubled vector|\ket{\Psi_\beta}|4.3|Pure vector built from half the thermal evolution on a system and its conjugate copy. Tracing out the copy gives the Gibbs state.|Ψ|doubled vector,thermofield double
+4-annulus|annulus|-|4.3|Region between two nested closed curves. Assigning continuum operators to its boundaries requires additional input.||annuli
+4-stokes|Stokes scattering|\Gamma_{\rm S}|4.1|A photon loses one quantum of energy to a vibration in the transition used here. The symbol denotes the rate for this process.||Stokes rate
+4-antistokes|anti-Stokes scattering|\Gamma_{\rm AS}|4.1|A photon takes one quantum of energy from a vibration. The symbol denotes the rate for this reverse process.||anti-Stokes rate
+4-sideband|sideband|-|4.1|A peak shifted in frequency from the incident light. The two peaks here resolve adding and removing a quantum from one mode.||sidebands
+4-raman|Raman ratio|R_{\rm sa}|4.1|Ratio of the scattering rate for adding one quantum to the rate for removing one. The response factors must match after corrections.||Raman thermometer
+4-mode-temp|effective mode temperature|\Theta_{\rm eff}|4.1|Temperature of a thermal oscillator with the observed mean occupation and the measured mode frequency.||mode temperature
+4-damping|optical damping|-|4.1|Rate of loss of mechanical energy induced by the cooling light.||
+4-linewidth|linewidth|-|4.1|Width of a resonance in frequency units. The mechanical linewidth enters the extrapolation to the temperature without optical cooling.||mechanical linewidth
+4-ordinary-frequency|frequency in cycles per second|\nu=\omega/(2\pi)|4.1|Number of oscillation cycles per second, measured in hertz.|ν|
+4-planck-full|Planck constant|h_{\rm P}=2\pi\hbar|4.1|Converts cycles per second to the energy of one quantum. It has units of joule seconds.||
+4-thermometers|diode and optical temperatures|T_{\rm D},T_{\rm R}|4.1|The first reading comes from a diode. The second comes from extrapolating the measured response of the vibrating membrane.||
+4-kernel-action|integral kernel|K(y,x)|4.2|Multiply the input wave at x by this function of output and input, then integrate over x to obtain the wave at y.||integral kernels
+4-mehler|Mehler kernel|K^\gamma_u(y,x)|4.2|Positive Gaussian kernel used to propagate oscillator waves at positive Euclidean time.||
+4-gap-ground|spectral gap|g|4.3|A strictly positive lower bound for the difference between the energy of any excited level and the ground energy.|g|
+4-thermal-pure|thermal purification|\ket{\Psi_\beta}|4.3|A pure vector on a system and a copy with a thermal state on the first system. Here the copied basis is conjugated.||
+4-suppression|relative excited weight|R_\beta|4.3|Total weight of all excited levels divided by the weight of the unique ground level.||

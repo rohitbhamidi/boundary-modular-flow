@@ -1,0 +1,52 @@
+chapter,reader,chapter_lines_read,reason_hypothesis_formula,locator_wording,substantive_lines,all_findings,retest
+1,B/Iris,1148,1,0,1 at L287,L287 omit zero weights before conditioning,"B/Coordinator, B/Sable predictions"
+2,C/Coordinator,807,0,4,0,"L365 nonnegativity, L521 definition, L578,640 actual and product weights",C/Cygnus
+3,C/Orion,722,1,0,1 at L405,L405 position representation,C/Lyra
+4,C/Coordinator,692,7,13,"7 at L97,119,180,448,449,553,585","L34,79,97,119,122,129,133,180,217,221,373,418,441,444,448,449,480,537,553,585 finite output, equality and zero spectrum",C/Orion and C/Lyra
+5,D/Coordinator,607,2,2,"2 at L278,361","L162,171 theorem scope and L278,361 finite coordinates",D/Pavo
+6,C/Coordinator,766,8,12,"8 at L102,151,284,460,522,632,675,736","L17,102,134,151,186,199,265,284,380,402,460,493,522,591,632,633,670,672,675,736 zero charge, both parities, empty blocks, smooth convergence",C/Lyra and C/Orion
+7,C/Cygnus,756,4,8,"4 at L190,390,393,589","L40,127,177,179,190,355,366,390,393,589,633 and note 6, closure, limits, Fourier recovery, raising, bands and fit",C/Orion
+8,C/Cygnus,977,3,4,"3 at L174,247,679","L131,174,247,382,679,884,905 including tensoriality before contraction",C/Coordinator
+9A,B/Orion,539,4,11,"4 at L88,139,195,480","L12,43,88,139,145,195,273,296,301,305,465,480,481,486,490 empty allowances, finite measure, signed functions, basis",B/Iris
+9B,C/Orion,624,2,7,"2 at L2,4","L2,4,15,206,221,331,484,506,619 negative log, zero domain, locators",C/Lyra
+9C,B/Iris,375,1,7,1 at L273,"L73,179,192,204,207,273,279,338 complex extension, steps, null set and polarization","B/Coordinator, B/Orion and B/Sable predictions"
+9D,C/Lyra,455,0,4,0,"L250,387,395,406 projection, measurability, steps, extension",C/Cygnus
+10A,D/Pavo,697,6,0,"6 at L78,155,171,463,488, glossary L8","L78 and glossary L8 nonempty order, L155,171,488 zero space and L463 empty chain",D/Hydra
+10B,D/Coordinator,322,1,8,1 at L71,"L14,27,51,71,149,163,231,281,293 frame and cited proofs",D/Hydra
+10C,C/Orion,802,2,19,"2 at L54,754","L54,65,97,125,132,162,186,216,230,295,329,334,363,411,426,538,554,613,650,750,754 zero exponent, order, domains and locators",C/Lyra
+10D,C/Cygnus,882,2,19,"2 at L110,138","L22,46,57,67,85,91,110,138,170,227,240,268,290,337,361,448,544,710,751,817,825 finite positive measures and references",C/Orion
+11,B/Orion,2000,18,27,"18 at L46,59,120,137,210,424,445,459,789,790,913,919,1378,1399,1400,1744,1745,1841","L46,59,86,99,120,137,210,220,383,424,433,445,447,459,464,469,491,534,606,789–790,913,919,1012,1017,1067,1199,1206,1378,1399–1400,1575,1618,1647,1663,1708,1718,1720,1725,1744–1745,1771,1820,1841,1962 including zero, domains and support","B/Coordinator, B/Iris predictions"
+12,B/Iris,1058,2,16,"2 at L144,854","L144,177,187,291,300,302,304,314,405,407,454,469,728,731,756,854,915,1039 trace, column membership, empty level and CAR",B/Orion and B/Coordinator
+13,C/Lyra,699,5,14,"5 at L67,86,374,521,547","L24–25,33,67,71,73,75,85–86,89,96,147,374,376,385,521,537,547–548 disk, damping, integration, Fourier and inverse",C/Orion
+14,D/Coordinator,889,3,10,"3 at L12,211,487","L12,13,62,114,151,211,411,487,618,622,683,821,874 spectral mean, rectangular Hölder estimate and locators","D/Hydra, C/Cygnus prediction"
+15,D/Hydra,1242,3,10,"3 at L28,271,364","L28,136,185,239,247,271,364,611,640,958,967,976 and note 1 including zero spread, CAR and Hammar fit",D/Coordinator
+16,D/Crux,2316,3,21,"3 at L3,187,1077","L3,187,188,268,850,1077,1339,1457,1521,1530,1689,1698,1719,1730,1744,1811,1889,2019,2040,2066,2204,2205,2235,2245 equality, domains, perpendicular axes, projection, proof locators",D/Coordinator
+17,D/Pavo,582,0,1,0,L77 unitarity in the matrix identity,D/Hydra
+18,A/Archivist,500,2,0,"2 at L386,476",L386 zero height and L476 Gauss calculation for the following two bounds,D/Crux
+19,D/Hydra,521,2,4,"2 at L426,433","L123,325,337,356,426,433 imaginary continuation, slope, sign and empty bin",D/Coordinator
+20,B/Coordinator,964,1,27,1 at L482,"L46,163,285,311,314,317,421,426,442,443,449,481,482,494,511,542,543,560,564,565,575,629,710,717,723,783,868,929 complex trace, cancellation, nonvanishing derivative at the boundary and limits","B/Iris, C/Orion and B/Sable predictions"
+21,B/Sable,458,2,13,"2 at L256,365","L8,28,71,91,96,107,118,171,174,256,336,346,365,400,414 positive rescaling, fourth-power datum, ring estimate and row sources","B/Orion and B/Coordinator, C/Orion prediction"
+22,B/Orion,577,5,11,"5 at L137,138,232,348,431","L65,137,138,147,221,222,232,283,326,348,350,410,424,426,431,565 zero contribution, integer grids, choice and comparison","B/Sable, B/Coordinator prediction"
+23,B/Sable,258,2,1,"2 at L133,212","L98,133,212 field locator, zero spread and both supports",B/Orion
+24,A/Student15,843,1,1,1 at L772,"L92 theorem credit, L772 Gaussian mixture",C/Cygnus
+25,A/Archivist,1595,6,22,"6 at L65,494,731,1016,1059,1394","L59,65,66,209,210,316,321,327,331,379,426,494,731,814,904,951,953,1016,1044,1045,1059,1161,1163,1330,1374,1394,1395,1510 tensor order, endpoints, heat majorant and locators",D/Crux
+26,A/Student15,1015,4,12,"4 at L11,180,399,841","L11,124,129,180,314,327,347,366,367,385,399,415,499,507,550,841 separability, positive denominator, harmonic action, supports",C/Cygnus
+27,A/Corvus,1553,1,1,1 at L1121,L1094 physical link and L1121 trace subtraction,A/Vela
+28,D/Pavo,954,1,1,1 at L71,L71 centered Gram diagonal and L707 zero loss,D/Hydra
+29,A/Lynx,1355,2,3,"2 at L174,421","L144,174,196,279,421 equality, variable and references",D/Pavo
+30,A/Vela,538,2,2,"2 at L2,495","L2,44,435,495 cutoff limit, empty complement, cancellation, fixed marks",D/Pavo
+31,D/Crux,1046,2,1,"2 at L219,220",L6 source discussion and L219–220 unchanged legs,D/Pavo and D/Coordinator
+32,C/Lyra,1288,5,17,"5 at L147,177,178,250,867","L93,147,177,178,223,250,313,332,377,383,429,611,769,867,886,908,914,928,1035,1184,1275 and note 9 reconstruction, kernels, outer branch and Hammar fit",C/Cygnus and C/Orion
+33,D/Hydra,1283,1,7,1 at L1206,"L516,917,930,1046,1112,1155,1206,1220 including derivative and endpoint","D/Coordinator, D/Crux predictions"
+34,C/Orion,640,2,16,"2 at L3,518","L3,256,324,350,357,358,361,383,406,407,471,518,532,535,542,549,557,560 seed dimension, uniqueness, references",C/Lyra
+35,B/Sable,540,4,7,"4 at L79,258,341,356","L79,85,170,258,294,341,356,361,391,392,482 including binary maximum",B/Iris
+36,B/Sable,609,11,12,"11 at L5,53,66,144,174,203,297,433,435,499,537","L2,5,23,53,66,136,144,174,203,281,282,297,334,429,433,435,442,499,529,537,538,560,600 degree one, reflection averaging, convergence and divisor",B/Orion
+37,A/Covered15,845,4,8,"4 at L353,479,574,804","L118,183,305,353,479,574,672,677,698,758,804,827 continuation, heat majorant, cancellation, binary endpoints and locators","D/Pavo, D/Hydra predictions"
+38,A/Lynx,960,2,5,"2 at L552,621","L266,412,414,489,552,621,650 index products, modular action, exact remainder, full permutation hypothesis",D/Coordinator
+39,A/Vela,692,2,0,"2 at L271,485",L271 positive determinant and L485 uniform gap,B/Sable
+40,A/Corvus,482,0,5,0,"L48,90,131,164,475 including permutation capacity and Schur argument",A/Reader15Masked and D/Crux
+41,A/Reader15Masked,691,4,5,"4 at L394,397,402,521","L56,253,394,397,402,420,464,521,676 locators, orthogonality, overlap and constant bound",A/Corvus
+42,A/Covered15,721,0,9,0,"L36,131,239,267,451,464,514,616,719 exhaustion, first moments, exponent range, contradiction and derivative",D/Crux
+43,A/Reader15Masked,626,10,10,"10 at L21,240,284,379,419,494,513,537,559,614","L21,213,240,256,260,284,287,353,372,379,419,494,506,513,529,537,559,596,598,614 half-open boxes, moments, integrability, bounds and exercise references",D/Hydra
+44,A/Covered15,798,0,8,0,"L146,310,419,510,564,569,611,623 eigenbasis, convexity, chord equality, projection and expectation locators",D/Pavo
+45,A/Student15,482,1,3,1 at L292,"L138,292,295,307 log expansion, empty sum, rotation and rate",D/Hydra

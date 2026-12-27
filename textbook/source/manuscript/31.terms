@@ -1,0 +1,36 @@
+31-disk|disk|-|31.1|Here the inside of a topological circle, equipped with a complete spatial metric.||open disk,topological disk
+31-ideal|ideal circle|-|31.1|The circle of angular labels approached as the outward coordinate tends to infinity. Its points are at infinite distance from the interior.||ideal boundary,ideal mark,ideal marks,ideal ends
+31-collar|collar|dt^2+e^{2t}h(t,u)^2du^2|31.1|Part of an end beyond a fixed compact interior, with radial coordinate t and circle coordinate u.||collar metric
+31-cone|hyperbolic cone|dr^2+\sinh^2 r\,d\theta^2|31.1|Radial model with angular coordinate of period γ and the radius-zero circle collapsed to one tip.|γ|cone point,cone points,cone tip,cone tips
+31-deficit|positive deficit|2\pi-\gamma|31.1|Missing angle when the angular period at the tip is smaller than one full turn.||positive deficits
+31-subtraction|radial subtraction|\ell_{ij}=\lim_{T,U\to\infty}(d(i_T,j_U)-T-U)|31.1|Remove both heights before taking the limit, using the same rule every time a mark occurs.|ℓ|ideal length,subtracted length,subtracted distance
+31-exponential|exponential ratio|e^{(d-a-b)/2}|31.1|Exponential of half the opposite distance minus half the sum of the two leg lengths. At finite lengths this need not obey the limiting upper bound.||finite ratio
+31-hinge|hinge|-|31.1|Two minimizing legs from one point and the smaller angle between their initial directions.||hinges
+31-angle|comparison angle|\widetilde\phi(a,b)|31.1|The angle opposite the measured third distance in a triangle with the same lengths in the plane of curvature minus one.|φ̃|comparison angles
+31-length|length space|-|31.1|A metric space in which distance is the infimum of path lengths.||length spaces
+31-compact|locally compact|-|31.1|Every point has a neighborhood with compact closure.||local compactness
+31-proper|proper|-|31.1|For a metric space, every closed bounded ball is compact.||properness
+31-minimum|minimizing segment|-|31.1|A path parametrized by length on a finite interval on which distances agree with absolute differences of parameters.||minimizing segments
+31-curvature|Gaussian curvature|K=R_{1212}|31.1|Curvature in a spatial orthonormal frame, using the index order of Chapter 8.|K|regular curvature
+31-line|minimizing line|-|31.1|A curve on the full real length axis minimizing on every finite subinterval.||minimizing lines
+31-parity|crossing parity|-|31.1|The number of transverse crossings reduced modulo two. A path with odd count changes sides.||parity of crossings
+31-density|energy density|\rho=T_{\mu\nu}n^\mu n^\nu|31.2|The stress tensor evaluated on two copies of the timelike unit normal to the slice.|ρ|normal density,normal energy density
+31-extrinsic|extrinsic curvature|-|31.2|The tangential change of the normal along the surface. It vanishes on a slice fixed by time reflection.||
+31-homology|homology|-|31.2|The observed boundary region and the proposed cut must bound an allowed region of the surface together.||homologous,homologous cuts
+31-cmi|conditional mutual information|I(A:C\mid B)=S(AB)+S(BC)-S(B)-S(ABC)|31.2|The combination of overlapping entropies with the entropy of the overlap and the union subtracted.|I|conditional information
+31-properarc|properly embedded|-|31.3|An open arc is simple and leaves every compact set at both ends.||
+31-cell|cell|-|31.3|All points with a specified pair of membership bits for the two minimizing regions. It can have more than one connected component.||cells
+31-homotopy|homotopic|-|31.3|Paths with the same endpoints can be deformed continuously into one another while keeping those endpoints fixed.||homotopy,relative homotopy
+31-pathclass|path class|-|31.3|Paths from the base to one point that agree up to a deformation with both endpoints held fixed.||path classes
+31-cover|universal cover|-|31.3|The space obtained by keeping the path class from a fixed base to each point, with local copies of the intrinsic metric.||
+31-decoration|endpoint decoration|D_{ij}\mapsto e^{a_i+a_j}D_{ij}|31.4|An additive change of length at a mark applied to every interval using it. The length increment at i is twice the displayed exponent contribution.|a|endpoint decorations,endpoint scales
+31-turn|turning radius|F_a(p)|31.4|The least radius on a nonradial minimizing line of the smooth rotational family.||turning point
+31-angular|length per radian|f_a(r)=(1-a)r+a\sinh r|31.4|Length of a small arc at fixed radius divided by its angle in radians in the smooth family.||angular coefficient
+31-develop|development|-|31.4|Continue local hyperbolic coordinates along a path by fitting the coordinate charts on successive overlaps.||develop,developed
+31-holonomy|holonomy|-|31.4|The isometry by which developed coordinates change on going around a closed path.||
+31-chiral|chiral coordinates|u=y+t,\qquad v=y-t|31.5|The two real coordinates increasing in spatial order. Each is constant along one of the two light directions.||chiral lists,chiral direction,chiral directions
+31-rank|rank|\operatorname{rank}M|31.5|The number of independent columns of the matrix formed from squared exponentials of interval entropy.||
+31-congruence|congruence|C\mapsto L^{\rm T}CL|31.5|An invertible real change of variables on a symmetric quadratic form.||
+31-inertia|inertia|-|31.5|The numbers of positive and negative eigenvalues counted with multiplicity, in that order.||
+31-schur|Schur complement|H=B-X^{\rm T}A^{-1}X|31.5|The block left after eliminating the coupling to the invertible leading block A.|H|Schur complements
+31-minor|minor|-|31.5|A determinant with an equal number of selected rows and columns. A principal minor uses the same labels for both.||minors,principal minor,principal minors,mixed minor

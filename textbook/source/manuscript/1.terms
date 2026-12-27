@@ -1,0 +1,75 @@
+spin|spin-half system|\hbar|1.1|A quantum system with spin projection plus or minus half the reduced Planck constant along a chosen axis. The symbol denotes that constant.|ℏ|reduced Planck constant
+axis|vertical basis|\ket0,\ket1|1.1|The up and down eigenvectors of the vertical spin measurement. The digits label outcomes.| |vertical spins
+space|Hilbert space|\mathcal H|1.1|A complex inner product space, finite dimensional in the spin calculations of Chapter 1. It holds the state vectors of a system.|H ℋ|Hilbert spaces
+pair|tensor product|\otimes|1.1|Combines systems. Products of their separate basis vectors form a basis for the pair. A tensor product of maps acts separately on the two factors.|⊗|tensor products
+indices|basis index|i,j,k,l|1.1|Indices run over the specified basis or list. A repeated index is summed only when a sum is shown or explicitly stated.|i j k l|basis indices
+delta|Kronecker delta|\delta_{ik}|1.1|One for equal labels and zero otherwise.|δ|
+pure|pure state|\ket\psi|1.1|A normalized vector up to overall phase, or equivalently its rank-one projector.|ψ|pure preparation,pure states
+coeff|amplitude|a_{ij}|1.1|Complex coefficient of a basis vector. Its squared modulus gives that outcome’s probability.|a|amplitudes
+bar|complex conjugation|\overline{a_{ij}}|1.1|The bar reverses the sign of the imaginary part.||
+born|Born rule|\Pr|1.1|The probability of a projective outcome equals the squared length of the projected normalized vector.|Pr|
+prob|probability|p_i|1.1|Nonnegative weight of an outcome. The weights of mutually exclusive exhaustive alternatives sum to one.|p|probabilities
+joint|joint distribution|p_{ij}|1.1|The table of probabilities for pairs of readings in the selected bases.||joint probabilities
+mprob|marginal distribution|p^A_i,p^C_j|1.1|Keep one reading and sum over the possible values of the other.||marginal probabilities
+ind|independence|p_{ij}=p^A_i p^C_j|1.1|Every joint probability factors into the corresponding two individual probabilities.||independent fair coins,independent records
+sing|singlet|\ket{\psi_{\rm s}}|1.1|The normalized difference of the vectors for 01 and 10, with zero total spin.||
+mixrecipe|opposite-spin mixture|\varrho_{\rm mix}|1.1|Prepare 01 or 10 with equal probability on each pulse. Add the probabilities for the two alternatives.||
+sign|sign reading|s_i|1.1|A dimensionless detector reading of plus one or minus one.|s|signs
+avg|expectation|\mathbb E|1.1|The probability-weighted average of a numerical reading.|E 𝔼|mean reading
+cross|transverse basis|\ket{+},\ket{-}|1.1|The normalized sum and difference of the vertical basis vectors.||transverse axis
+angular|angular momentum|J_z,J_+,J_-|1.1|Vertical spin component and raising and lowering operators. A superscript tot indicates their sums on the two spins.||ladder operators
+imag|imaginary unit|\mathrm i|1.1|The positive imaginary square root of minus one. We print it upright to distinguish it from an index.||
+outer|outer product|\ket u\bra v|1.1|A linear map that takes the inner product with v and multiplies u by the result.|u v|outer products
+project|orthogonal projector|\ket b\bra b|1.1|Projection onto a subspace perpendicular to its discarded complement. The displayed case projects onto a unit test vector b.|b|projector,projectors
+rho|density operator|\varrho|1.2|A positive matrix of trace one that gives the probabilities of all measurements on a system.|ϱ|density matrix,density operators
+positive|positive matrix|-|1.2|A Hermitian matrix whose quadratic form is nonnegative on every vector. Zero eigenvalues are allowed.||positive operator
+trace|trace|\operatorname{Tr}|1.2|Sum of the diagonal entries in any orthonormal basis.|Tr|traces
+identity|identity operator|\mathbf1|1.2|Returns the input vector unchanged. A numerical subscript specifies the dimension. A system subscript specifies the space.|𝟏|resolution of the identity
+reading|observable|O|1.2|A Hermitian operator. Its eigenvalues are measurement readings. A prime denotes the observable on a second factor.|O o|observables
+average|state average|\langle O\rangle|1.2|The mean of the readings in a specified quantum state, computed by the trace rule.||trace rule
+mixed|mixed state|-|1.2|A state with at least two strictly positive density eigenvalues. It admits a random preparation by distinct pure states.||mixed states
+ptr|partial trace|\operatorname{Tr}_C|1.2|To discard C, sum matrix entries whose C labels on the two sides coincide.||partial traces
+reduced|marginal|\varrho_A,\varrho_C|1.2|The density operator that reproduces all local readings of the indicated subsystem.||marginals,reduced state,reduced states
+diff|difference of candidate states|R_{\rm diff},r_{ik}|1.2|Matrix difference and its entries in the uniqueness proof.|R r|
+product|product state|\varrho_A\otimes\varrho_C|1.2|Joint state formed by independent preparation of its two factors.||product states
+sep|separable|-|1.2|Obtainable by a random choice of product states, including the case of a single product.||separable state
+ent|entanglement|-|1.2|A joint state is entangled when no mixture of product states gives it.||entangled
+surprise|surprise|J(p)|1.3|Information assigned to learning an event of probability p. In nats this is minus its natural logarithm.|J|
+nat|nat|-|1.3|The unit in which an event with probability one over Euler’s number has surprise one.||nats
+log|natural logarithm|\log|1.3|The logarithm to base e, the inverse of the exponential function.|log e|natural logarithms
+classical|Shannon entropy|S_{\rm cl}|1.3|The mean surprise of a classical distribution, with zero-probability outcomes omitted.||classical entropy
+binary|binary entropy|h_{\rm bin}|1.3|Entropy of probabilities p and one minus p.|h|
+eigen|density eigenvalues|\lambda_i,\mu_j|1.2|Nonnegative eigenvalues with multiplicities. Each density operator’s list sums to one.|λ μ|marginal eigenvalues
+entropy|von Neumann entropy|S|1.3|Mean surprise of the eigenvalue distribution of a density operator, in nats.|S|state entropy,joint entropy,entropy
+bell|Bell pair|-|1.3|A pure pair of two-level systems, each of whose reduced states has two equal eigenvalues.||
+add|additivity|-|1.3|For independent states the entropy of the pair equals the sum of individual entropies. For surprise it is the rule for independent events.||
+info|mutual information|I(A{:}C)|1.3|Sum of the two marginal entropies minus their joint entropy. Use density operators for quantum systems and probability tables for records.|I|quantum mutual information,classical mutual information
+cond|conditional probability|p_{i\mid j}|1.1|Probability of an outcome given a preparation or another reading. Divide the joint probability by the positive probability of the condition.||conditional distributions
+regions|observed regions|A,C|1.1|The first and second detectors or systems. On the ring, the two observed regions.|A C|detectors
+gaps|gaps|B,D_{\rm arc}|1.4|The two unobserved intervals in cyclic order between A and C.|B|cyclic arcs
+unions|opposite unions|AC,BD|1.4|The joint observed region and the joint complementary region, respectively. A juxtaposition of subsystem labels does not imply independence.|AC BD|
+degrees|angular length|\alpha_{\rm view},\beta_{\rm view}|1.4|The opening angles of each observed arc and each gap in the symmetric drawing, measured in degrees.|α β|
+field|field|-|1.4|A physical quantity specified over space and time. A quantum field requires a quantum description of its observables.||fields
+vac|vacuum|-|1.4|The distinguished lowest-energy state under consideration.||
+rt|Ryu–Takayanagi formula|-|1.4|A proposed static correspondence between entropy and the smallest allowed area in an associated gravitational space.||RT formula
+charge|central charge|-|1.4|A dimensionless parameter setting the strength of stress fluctuations in the class of theories at issue.||
+light|light states|-|1.4|States whose energies lie at or below a specified threshold. Each independent state is counted.||light state
+ads|anti-de Sitter space|-|1.4|Spacetime of constant negative curvature. The disk in the geometric comparison depicts a spatial section.||
+diag|diagonal matrix|\operatorname{diag}|1.2|A matrix with the listed entries on its diagonal and zeros elsewhere.|diag|
+vector|basis vector|\ket i,\bra i|1.1|A ket denotes a vector and a bra its conjugate-transposed row. The digits or signs inside a ket specify outcomes in the chosen basis.|∣ ⟨ ⟩|basis vectors
+reim|real and imaginary parts|\operatorname{Re},\operatorname{Im}|1.2|For a complex number, these are the real coefficients of one and of the imaginary unit, respectively.|Re Im|
+number|integer exponent|n,k|1.3|The integer n is positive. The integer k counting factors may be zero.|n|
+realvar|real argument|u|1.3|Nonnegative real argument used to parametrize a probability as the exponential of its negative.||
+modulus|squared modulus|\lvert a_{ij}\rvert^2|1.1|Multiply an amplitude by its complex conjugate. The result is the squared length of the corresponding complex number.||squared magnitude
+1-conditional|conditional theorem|-|1.4|A result that follows once all its hypotheses hold. The two-interval statement requires the vacuum and spectral conditions described in §1.4.||conditional result
+1-count|match indicator|X_t|1.1|The value one for a match on pulse t and zero for a mismatch. Its sum over the pulses is the match count.||indicator
+1-sent|preparation count|n_{ij}^{\rm sent}|1.1|Number of times the source sends the specified pair. The detector labels can differ when the axes change.||preparations sent
+1-rem|remaining uncertainty|H_{\rm rem}|1.3|Average entropy of the left readings after conditioning on each right reading with positive probability.||mean remaining uncertainty
+1-record|record information|I_{\rm cl}(A{:}C)|1.3|Difference between left record entropy and the average uncertainty after seeing the right record.||record quantity
+1-coin|one-spin coin mixture|\varrho_{\rm coin}|solutions|A single spin prepared in either vertical eigenstate with equal probabilities.||
+1-countlight|light-state count|-|1.4|An upper bound on the number of linearly independent states up to each specified energy threshold, including descendants.||
+1-signaxis|sign observable|F(\alpha)|1.2|Spin along an axis divided by half the reduced Planck constant. Its two readings are plus and minus one.||sign observables
+1-anglemean|singlet correlation|E(\theta)|1.2|Mean product of the two spin signs measured along axes at relative angle theta.||
+1-chsh|CHSH statistic|S_{\rm CHSH}|1.2|Dimensionless combination of four correlations, with a sum of two absolute values in the theoretical comparison. The signed data combination is written separately.||CHSH
+1-polar|polarimeter|-|1.2|Instrument that infers spin polarization from an asymmetry of scattering counts.||proton polarimeter
+1-analysis|analyzing power|-|1.2|Left–right scattering asymmetry per unit polarization of a calibrated incident beam.||analyzing powers

@@ -1,0 +1,721 @@
+# The critical wreath family and recovery
+Each row of detectors on the left has a partner column on the right that nobody can name. The labels on the wires between the two laboratories have been erased. Even within a matched block the laboratories do not know which wire starts the cycle. When they measure copies of the vacuum at the tie of Chapter 34, how much correlation can they still see?
+Chapter 40 gave an arrangement in which the available information per copy goes to zero. That answer leaves open a practical distinction. The information in a whole run could stay bounded, or it could grow almost as fast as the number of wires. Here the mean information in a matched block equals the information needed to name its partner, up to rounding. A fluctuation above the mean can leave a surplus. Its size will tell us how the total grows. The second experiment allows twists and can recover additional information.
+## 42.1 | One row with a hidden partner
+The number of possible partners alone leaves the probability of a large surplus unknown. Accidental matches change this probability. Suppose two rows each send two independent fair bits, copied perfectly to the right, and only the order of the two rows is lost. One row always finds its own string among the columns. With probability one quarter it finds the same string in the other column as well.
+=bits42 [DEFINED] K=\#\{\text{columns matching the first row}\} :: The true match counts once.
+> \Pr(K=1)=3/4,\qquad\Pr(K=2)=1/4 :: The other string is uniform on four choices.
+> \Pr(\text{row string}\mid\text{columns})=K/2 :: The hidden match is uniform before the row is seen.
+> \frac{\Pr(\text{row string}\mid\text{columns})}{\Pr(\text{row string})}=2K :: Divide by one quarter.
+> I(\text{row}:\text{columns})=\tfrac34\log2+\tfrac14\log4=0.86643\ldots :: Average the log ratio in nats.
+Both rows use the same columns. Adding the two answers would miss a constraint. After one partner has been assigned, the other has no choice left.
+### Accounting for the permutation
+!INPUT|A4201|
+Write $A,C$ for the left and right diamonds. Keep any strict separation for the moment. The seed vacuum is $\rho$, its marginal product is $\sigma$, and their divergence is $i$. At equal spacing, called the tie, this value is $I_0$. Each of $b$ rows has $m$ copies. Start with the group $H=S_b$ that shuffles the rows without rotating any block. Then use the wreath product of @wreath40.
+=size42 [DEFINED] G=C_m\wr S_b,\qquad g=m^b b!,\qquad N=bm,\qquad c=N/2 :: Count rotations, permutations, wires and charge per ray.
+> [DEFINED] O=F^G,\qquad M=\operatorname{LR}((\mathrm{Vir}_{1/2}^{\otimes N})^G) :: Take additive fixed points of the tensor seed $F$ and the full diagonal extension.
+> [DEFINED] L=Ni-I_O,\qquad T=I_M-I_O :: Use the permutation loss and twist cost of @split40 at this separation.
+For the first row, a right column $j$ is chosen uniformly. Other columns retain their original product state. Denote the row by $A_1$ and all columns by $C^b$. Use the split identification to insert identities on every unused factor.
+=row42 [DEFINED] \rho_m=\rho^{\otimes m},\qquad \sigma_m=\sigma^{\otimes m} :: True pair and independent pair.
+> [DEFINED] \tau_j=\rho_{m,A_1 C_j}\otimes\bigotimes_{k\ne j}(\rho_C^{\otimes m})_{C_k} :: Only column $j$ is paired with this row.
+> [DEFINED] \tau=b^{-1}\sum_j\tau_j,\qquad P=\rho_A^{\otimes m}\otimes(\rho_C^{\otimes m})^{\otimes b} :: Average the match or remove it.
+> [DEFINED] U=D_{\rm rel}(\tau\Vert P) :: This is the mutual information of one row with all columns.
+Let $Y=A^b C^b$, $Y_i=A_i C^b$ and $X$ be the uniform permutation whose entries are the hidden column names $X_i$. In this paragraph first take identical matrix tests in every copy. Write $I_H$ for the mutual information between the banks in the averaged state. The left rows are independent of one another in their marginal.
+=lowerperm42 I_H=\sum_i I(A_i:C^b\mid A_{<i}) :: Telescope the entropy differences for successive rows.
+> I(A_i:C^b\mid A_{<i})=I(A_i:C^b A_{<i})-I(A_i:A_{<i}) :: Expand both mutual informations.
+> =I(A_i:C^b A_{<i}) :: The last marginal is a product.
+> \ge I(A_i:C^b)=U :: Restrict to the row and the columns by @restrictrel.
+> I_H\ge bU :: Sum over the rows.
+The opposite estimate uses the entropy left in a classical label after a quantum observation. Use the label formula @label40 and the chain bound @rows40. In the next display $i$ in the product $Ni$ denotes the seed information on the chosen tests.
+=upperperm42 I(X:Y)=S(Y)-\mathbb E_X S(Y\mid X=x) :: Use @label40, where the second entropy is evaluated in each branch $x$.
+> =Ni-I_H :: Each branch has $N$ matched pairs. Its two bank entropies agree with those of the average, so they cancel on subtracting the two mutual informations.
+> I(X_j:Y_j)=mi-U :: Each branch in @row42 has $m$ matched pairs and independent extra columns. Its marginal entropies again agree with those of the average.
+> H(X\mid Y)\le\sum_j H(X_j\mid Y_j) :: Apply the chain bound, then discard unused rows by @restrictrel.
+> \log(b!)-Ni+I_H\le b(\log b-mi+U) :: Use uniformity for the whole permutation and for each entry.
+> I_H\le bU+b\log b-\log(b!) :: Cancel the seed terms by @size42.
+Take the matrix limit inside each interior type I factor of @exhaust35 and @strong35, then increase the interior diamonds. Each side of the first and last bounds is a finite sum of mutual informations and constants at fixed $b,m$, so @increase35 applies term by term. On the limiting pair independent averaging by $H$ reduces to a single shuffle by simultaneous invariance as in @average40. This expectation preserves both the averaged state and the marginal product. By the equality after @tdbothcosts, restriction to the separate fixed points therefore gives the same information. The split identification allows either bank to be permuted. Permuting both together just reorders identical paired states, whatever the separation.
+A uniform choice among left cosets of $H$ in $G$ now permutes the output of that experiment. Its Holevo information is bounded by the entropy of the coset name. Indeed the mean state dominates each coset state times its weight, just as in @average40. The product reference is unchanged by each output permutation. To use @prior40 on the coset label and this reference, take the uniform direct sum of the relabeled states and average over the label. Each state is faithful and has divergence $I_H$ from that product. The average is the full group average because the cosets partition $G$.
+=cosets42 I_H=\chi_{\rm cosets}+I_O :: Use the expectation chain rule of @split38 on the direct sum, as in @prior40. The label cost is @holevo40 and the mean state has information $I_O$.
+> 0\le I_H-I_O\le\log(g/b!) :: Apply the label bound to the $g/b!$ equal weights.
+> \log(g/b!)=b\log m :: Insert @size42.
+> bU-b\log m\le I_O\le bU+b\log b-\log(b!) :: Combine @lowerperm42 and @upperperm42 with the coset bounds.
+> U-\log m\le I_O/b\le U+1 :: The integral estimate for $\log(b!)$ in @factorial40 bounds the excess above $bU$ by $b$.
+### Testing the unlabeled bank
+We need a bound on $U$ small enough to resolve fluctuations of order $\sqrt m$. For the matched pair use its standard vector $\xi=\xi_{\rho_m}$. Let $J$ denote the seed reading of the negative logarithm of the relative modular operator in the joint state, with product reference.
+=sum42 [DEFINED] J=-\log\Delta_{\sigma,\rho},\qquad J_m=-\log\Delta_{\sigma_m,\rho_m} :: Use the two ordered pairs in @row42.
+> J_m\ \overset{\rm law}{=}\ \sum_{k=1}^m J^{(k)} :: The tensor power rule at @twelveproductunit multiplies spectral phases on the product vector. The readings are independent copies.
+> [DEFINED] R=\mathbb E(J_m-\log b)_+,\qquad x_+=\max(x,0) :: Charge the cost of naming the column before keeping a surplus.
+> [DEFINED] C(\ell)=\sup_{0\le X\le1}(\tau-e^\ell P)(X) :: Use a penalty $e^\ell$ for a false alarm.
+> \int_0^\infty C(\ell)\,d\ell\le U\le 1+\int_0^\infty C(\ell)\,d\ell :: The log integral in @logarea39 gives this area bound for any two normal states.
+At $\ell\ge0$ take the positive support of the signed functional as maximizing test $X$ by @test39. Average out every column except $j$ with its product marginal, obtaining $Y_j$. Averaging out every column gives a row operator $B_0$. Both are positive contractions.
+=slices42 [DEFINED] Z_j=Y_j-B_0,\qquad a_j=\rho_m(Y_j),\qquad p=P(X) :: Identify the retained pair with the model pair in @row42.
+> a=\tau(X)=b^{-1}\sum_j a_j :: Evaluate the branches of @row42.
+> \rho_m(B_0)=p :: The row marginals agree.
+> p\le e^{-\ell}a\le e^{-\ell} :: The reward is nonnegative and $X$ is a contraction.
+Although the measurements share a row, their centered slices are orthogonal in the product state. In its Hilbert space the projection $P_j$ retains the row and column $j$ and projects all other factors onto their product vectors. Let $P_0$ retain only the row. These actions give the averages on elementary tensor vectors, hence on the closure by the normal product representation.
+=orth42 P_j X\xi_P=Y_j\xi_P,\qquad P_0 X\xi_P=B_0\xi_P :: Take inner products against vectors of the retained factors.
+> P_jP_k=P_0\quad(j\ne k),\qquad P_jP_0=P_0 :: Each discarded column is projected at least once.
+> (P_j-P_0)(P_k-P_0)=0\quad(j\ne k) :: The expansion gives $P_0-P_0-P_0+P_0$.
+> \sum_j\sigma_m(Z_j^2)=\sum_j\|(P_j-P_0)X\xi_P\|^2 :: Use the product restriction to each pair.
+> \le\|X\xi_P\|^2\le p :: Sum orthogonal projection lengths and use $X^2\le X$.
+Choose $t>0$ and lower the threshold by $t$. Apply the spectral split of @splitpower39 to each signed test $Z_j$. Its high part is estimated in the joint state and its low part in the product state.
+=high42 [DEFINED] s=\log b+\ell-t,\qquad r=\Pr(J_m>s) :: Keep the strict upper tail.
+> \|Z_j\xi\|\le\|Y_j\xi\|+\|B_0\xi\| :: Use the triangle inequality.
+> \le\sqrt{a_j}+\sqrt p :: Bound the square of each effect by the effect in @slices42.
+> a_j-p\le \sqrt r(\sqrt{a_j}+\sqrt p)+e^{s/2}\sqrt{\sigma_m(Z_j^2)} :: Apply the split with both states faithful and $Z_j$ bounded self-adjoint.
+> b^{-1}\sum_j\sqrt{a_j}\le\sqrt a :: Cauchy–Schwarz on the uniform mean.
+> b^{-1}\sum_j\sqrt{\sigma_m(Z_j^2)}\le\sqrt{p/b} :: Apply Cauchy–Schwarz to the column average and use @orth42.
+> e^{s/2}\sqrt{p/b}\le e^{-t/2} :: Use @slices42 and the chosen $s$.
+To isolate $a$, absorb half of it into the left side by completing a square.
+=rewardupper42 a\le p+\sqrt{ra}+\sqrt{rp}+e^{-t/2} :: Average @high42.
+> 2\sqrt{ra}\le r+a,\qquad\sqrt{rp}\le\sqrt p :: Use the square of the difference of the roots and $r\le1$.
+> a\le r+2p+2\sqrt p+2e^{-t/2} :: Double the first inequality and subtract $a$.
+> C(\ell)\le\Pr(J_m>\log b+\ell-t)+2e^{-\ell}+2e^{-\ell/2}+2e^{-t/2} :: Drop the penalty from $a-e^\ell p$ and use @slices42.
+For a lower bound increase the threshold by $t$. On a single pair take the positive support test. The threshold estimate in @threshold38 uses a state on the commutant as its denominator. Here take the right state of $\xi$. It is faithful and transfers back to $\rho_m$ by @tdtransfer. Thus the spatial reading there is exactly $J_m$.
+=pairtest42 [DEFINED] s'=\log b+\ell+t,\qquad q=\operatorname{supp}(\rho_m-e^{s'}\sigma_m)_+ :: Use the new threshold on one pair.
+> \sigma_m(q)\le e^{-s'}\rho_m(q)\le e^{-s'} :: The reward is nonnegative.
+> \rho_m(q)\ge\Pr(J_m>s'+t)-2e^{-t/2} :: Drop the penalty on the left and allow the strict tail on the right of the threshold estimate.
+The copies $q_j$ on the different pairs all act on the row. Their sum $Y$ may exceed one. Use a function of the sum to make one allowed test. The inverse reverses the order by @tavinverse on strictly positive operators as in Section 38.6.
+=aggregate42 [DEFINED] Y=\sum_j q_j,\qquad d=e^{-t/2},\qquad X_*=Y(Y+d)^{-1} :: The scalar function has values between zero and one on the positive axis.
+> (Y+d)^{-1}\le(q_j+d)^{-1} :: Each term is positive and $d>0$.
+> X_*=1-d(Y+d)^{-1}\ge 1-d(q_j+d)^{-1} :: Multiply by the negative scalar and add one.
+> 1-d(q_j+d)^{-1}=q_j/(1+d) :: Test eigenvalues zero and one.
+> \tau(X_*)\ge\rho_m(q)/(1+d)\ge\rho_m(q)-d :: Use the matching term in each branch and $\rho_m(q)\le1$.
+> e^\ell P(X_*)\le e^\ell P(Y)/d :: Bound the scalar function by its argument divided by $d$.
+> \le e^\ell b e^{-s'}/d=d :: Every product restriction is $\sigma_m$. Insert @pairtest42.
+> C(\ell)\ge\Pr(J_m>\log b+\ell+2t)-4e^{-t/2} :: Subtract the penalty and include the two units of $d$ lost in @pairtest42.
+### Integrating the two tests
+Use $m\ge2$. Make the shift grow slowly with the penalty. It must make the error integrable while keeping both threshold slopes positive.
+=tilt42 [DEFINED] t=2\log(m+1)+\ell/m :: Start above zero and grow with slope $1/m$.
+> \int_0^\infty e^{-t/2}\,d\ell=\frac1{m+1}\int_0^\infty e^{-\ell/(2m)}d\ell=\frac{2m}{m+1}<2 :: Extract the constant factor and integrate the exponential.
+> \int_0^\infty(2e^{-\ell}+2e^{-\ell/2})d\ell=2+4=6 :: Divide each coefficient by its decay rate.
+> \int_0^\infty\Pr(J_m>\log b+v+k\ell)d\ell=\frac1k\mathbb E(J_m-\log b-v)_+\quad(k>0) :: Exchange the nonnegative integrals. At fixed reading the allowed interval has this positive length.
+> \left|\mathbb E(J_m-\log b-v)_+-R\right|\le|v| :: The positive part is one-Lipschitz.
+The upper estimate uses a downward shift and the lower estimate uses twice the upward shift.
+=rowbounds42 U\le 1+6+4+\frac{R+2\log(m+1)}{1-1/m} :: Integrate @rewardupper42 by @tilt42 and include the unit in @sum42.
+> U\ge\frac{R-4\log(m+1)}{1+2/m}-8 :: Integrate @aggregate42 by @tilt42.
+> R\le m\mathbb E|J| :: Drop the nonnegative charge $\log b$ and use the triangle inequality in @sum42.
+> \left|\frac R{1-1/m}-R\right|=\frac R{m-1}\le2\mathbb E|J| :: Use $m\ge2$.
+> \left|\frac R{1+2/m}-R\right|=\frac{2R}{m+2}\le2\mathbb E|J| :: The second denominator exceeds $m$.
+> I_O=bR+O(b\log(m+1)) :: Apply @cosets42. The constant is uniform for bounded $\mathbb E|J|$.
+> L=b\,\mathbb E\min(J_m,\log b)+O(b\log(m+1)) :: Subtract from $Ni$ in @size42 using $\mathbb E J_m=mi$ and $x-(x-d)_+=\min(x,d)$.
+### The tie
+At equal spacing both sides have the same separation. The seed moment in @seedmoment38 and the normalized first modular moment give exponential control of both tails.
+=variance42 \mathbb E e^{J/2}\le\sqrt{1.7183},\qquad \mathbb E e^{-J}=1 :: Use the heat estimate there and @relmoment with full supports.
+> \mathbb E e^{|J|/2}\le\sqrt{1.7183}+1 :: Split at zero and use the stronger exponent on the negative side.
+> [DEFINED] V=\operatorname{Var}J,\qquad V<\infty :: The exponential dominates the second power.
+> V=0\quad\Longrightarrow\quad e^{-I_0}=1 :: A constant reading equals its mean and has inverse exponential mean one.
+> V>0 :: Use @nonproduct38 and @signal38. The two binary outcomes are correlated, so their information is positive by @irel and the equality test @coincide. Restriction by @restrictrel gives $I_0>0$.
+The row average may change as the detector moves. Consider a row of independent copies whose centered readings have variances tending to $V$ and uniformly bounded absolute third moments. Let $W_m$ be the centered sum divided by $\sqrt m$, and let $z_m$ tend to $z$. Denote the standard normal variable, density and distribution function by $Z,\varphi,\Phi_0$. The moving threshold limit of @normally38 applies.
+=positive42 \Pr(W_m\ge a-z_m+\epsilon)\le \Pr(W_m+z_m>a)\le\Pr(W_m\ge a-z_m)\quad(\epsilon>0) :: Compare thresholds.
+> \Pr(W_m+z_m>a)\longrightarrow\Pr(\sqrt V Z+z>a) :: Apply @normally38 to both bounds. Their limiting difference is at most $\epsilon/\sqrt{2\pi V}$ by the normal density. Let $\epsilon$ decrease to zero.
+> \mathbb E(W_m+z_m)^2=\operatorname{Var}W_m+z_m^2=O(1) :: The variance is the single-copy variance by independence.
+> \mathbb E(W_m+z_m-K)_+\le K^{-1}\mathbb E(W_m+z_m)^2\qquad(K>0) :: On the positive tail the square divided by $K$ dominates the excess.
+> \mathbb E(W_m+z_m)_+\longrightarrow h(z)=\mathbb E(\sqrt V Z+z)_+ :: Integrate the bounded probabilities on $[0,K]$ by @ninedom. The normal excess is at most $(V+z^2)/K$ by its second moment. Both excess bounds vanish as $K$ grows.
+We now know the mean and the strictly positive spread of the limiting reading. Chapter 15 gives its positive part.
+=normal42 h(z)=\mathcal G(z,\sqrt V) :: Use the normal positive part in @gausspositive.
+> =\sqrt V\,\varphi(z/\sqrt V)+z\Phi_0(z/\sqrt V) :: Insert the mean and standard deviation in that formula.
+> [DEFINED] \gamma=h(0)=\sqrt{V/(2\pi)},\qquad h(z)-h(-z)=z :: Evaluate at zero, then use $\Phi_0(v)+\Phi_0(-v)=1$.
+For a numerical check use a binary match that agrees with probability $0.73$ against a fair reference. The variance then comes entirely from the difference of the two possible readings.
+=binary42 J_+=\log(1.46),\qquad J_-=\log(0.54) :: Take the log ratios against one half.
+> i=0.73J_++0.27J_-=0.109888\ldots :: Use the true probabilities.
+> \sqrt V=\sqrt{0.73\cdot0.27}\,(J_+-J_-)=0.441572\ldots :: Evaluate the two-point standard deviation.
+> \gamma\simeq0.176162\quad\text{to six decimal places} :: Divide by $\sqrt{2\pi}$ in @normal42.
+> \frac{\mathbb E(J_m-mi)_+}{\sqrt m}=\frac{J_+-J_-}{\sqrt m}\sum_{k>0.73m}(k-0.73m){m\choose k}0.73^k0.27^{m-k} :: Count agreements by their binomial probabilities.
+> \simeq0.177526,\ 0.176204,\ 0.176163\quad(m=32,512,32768) :: Evaluate the sum at the indicated lengths.
+For the vacuum take the critical length of @length40. Its rounding error is bounded independently of the block size.
+=critical42 [DEFINED] m=\lceil\log b/I_0\rceil,\qquad B=b\sqrt m :: Let $b$ increase to infinity.
+> 0\le mI_0-\log b<I_0 :: Use the defining interval of the ceiling.
+> R/\sqrt m\longrightarrow\gamma :: Apply @positive42 with $z_m=(mI_0-\log b)/\sqrt m$ and @variance42.
+> \log g-NI_0=b\log m+\log(b!)-b\log b-b(mI_0-\log b) :: Expand @size42 and insert the rounded threshold.
+> =O(b\log m)=o(B) :: Apply the factorial bound in @factorial40 and $\log m/\sqrt m\to0$.
+> \log c=\log b+\log m-\log2\sim mI_0 :: Insert $c=bm/2$ and use the bounded rounding error.
+> B=2c/\sqrt m\sim2\sqrt{I_0}\,c/\sqrt{\log c} :: Solve the previous asymptotic relation for $\sqrt m$.
+The full comparison in @subgroupbounds at the tie bounds the twist by the part of the log group order left after subtracting the permutation loss.
+=wreathtie I_O(0)/B\longrightarrow\gamma :: Use @rowbounds42 and @critical42. The argument zero denotes the tie in log odds.
+> I_O(0)\le I_M(0)\le 2I_O(0)+\log g-NI_0 :: Substitute @size42 in the full comparison.
+> \gamma\le\liminf I_M(0)/B\le\limsup I_M(0)/B\le2\gamma :: Divide the adjacent bounds by $B$ and apply @critical42.
+!LEDGER|R105|The critical additive information has the normal positive-part coefficient. The full information lies between one and two times that scale asymptotically.
+A whole run thus retains information of order $c/\sqrt{\log c}$ even though the information per wire vanishes. The two possible sources of uncertainty, the use of common columns and the rotational labels, cost less than this scale.
+## 42.2 | Varying the rate and moving the detectors
+The value at the tie leaves the required precision of the apparatus unknown. How far can we change the number of wires per row or the detector angle before the coefficient changes? In both cases compare the change of the mean with the standard deviation of a row.
+### Changing the row length
+For the next calculation allow arbitrary $b,m\to\infty$ at the tie. Let $X_m$ denote the centered sum of the row readings. At a large positive excess only an unusually negative fluctuation can remove any of it.
+=offset42 [DEFINED] D_b=mI_0-\log b,\quad z_b=D_b/\sqrt m,\quad X_m=J_m-mI_0 :: Measure the excess in nats and in units of $\sqrt m$.
+> \mathbb E X_m=0,\qquad\mathbb E X_m^2=mV :: Use independence in @sum42.
+> R=\mathbb E(D_b+X_m)_+ :: Substitute in @sum42.
+> R-D_b=\mathbb E(-X_m-D_b)_+\quad(D_b>0) :: Subtract the mean using $x_+-x=(-x)_+$.
+> R=\mathbb E(X_m-|D_b|)_+\quad(D_b<0) :: Replace the negative shift by its signed magnitude.
+> 0\le R-(D_b)_+\le mV/(4|D_b|)\quad(D_b\ne0) :: Apply the scalar square bound in @capped38 with threshold $|D_b|$ in either case.
+If the normalized excess stays bounded, every subsequence has a further subsequence on which it converges. On that subsequence use @positive42. The function $h$ in @normal42 is continuous since changing its argument by a given amount changes each positive part by at most that amount. This gives the bounded case below, since a discrepancy bounded away from zero would persist on some such subsequence.
+=regimes42 I_O(0)/b=R+O(\log(m+1)) :: Use @rowbounds42.
+> \frac{mV}{4|D_b|\sqrt m}=\frac V{4|z_b|}\longrightarrow0\quad(|z_b|\to\infty) :: Divide the last error in @offset42 by $\sqrt m$.
+> \frac{I_O(0)}b=\begin{cases}D_b+o(\sqrt m)&z_b\to+\infty,\\ \sqrt m\,h(z_b)+o(\sqrt m)&z_b\ \text{bounded},\\ o(\sqrt m)&z_b\to-\infty\end{cases} :: Use $\log(m+1)=o(\sqrt m)$ in all three regimes.
+For example, adding ten wires to each row in @critical42 adds only $10 I_0$ to the excess. The coefficient stays at $\gamma$. In the third case even a signal of one nat per row would satisfy the estimate while the total would increase without bound.
+!LEDGER|R194|The last line of @regimes42 controls the ratio to $b\sqrt m$. Inferring absolute vanishing of the total from this line drops a diverging multiplier.
+### Changing the preparation on a fixed pair
+!INPUT|A4202|
+Restore the critical length. Use the logarithm of the odds of the cross ratio $x$. In line coordinates keep $A=(-\infty,0)$ and move the right end of the second interval.
+=move42 [DEFINED] C_y=(1,1+e^y),\qquad x=e^y/(1+e^y) :: The four ordered ends have one point at infinity.
+> y=\log[x/(1-x)] :: Solve for the exponential.
+> [DEFINED] \lambda_*=1/6,\qquad i(y)=D_{\rm rel}(\rho_y\Vert\sigma) :: Charge per copy divided by three and seed information on the fixed pair described below.
+> i(y)-i(-y)=\lambda_*y :: Apply @ends41 to the seed under A4202 and multiply by $\lambda_*$.
+An even contribution with a corner at zero would cancel from the difference. To find the slope, first justify differentiation. Choose a small closed range of $y$ about zero. Localize the velocity $r-1$ of dilation about 1 to a smooth field equal to that velocity on a neighborhood of the union of these $C_y$, and zero near $A$. Its support lies strictly inside a larger proper arc containing both detectors on the circle. This is possible by keeping an open subarc of the gap outside the larger arc. Use the reflected flow on the other ray.
+Let $u_y$ implement this flow in the larger diamond $U$. Pulling the moved detectors back leaves the product state unchanged because the flow acts on each interval as a vacuum-preserving Möbius motion there. On the fixed pair the joint state $\rho_y$ has vector $\psi_y=u_y^*\Omega$. Write $\omega_U[\xi]$ for the vector state of $\xi$ on $U$.
+=motion42 \psi_y=\Omega+yv+o(|y|) :: Choose a differentiable phase using A4202.
+> 0\le D_{\rm rel}(\rho_y\Vert\rho_0)\le D_{\rm rel}(\omega_U[u_y^*\Omega]\Vert\omega_U[\Omega]) :: Restrict by @restrictrel.
+> D_{\rm rel}(\omega_U[u_y^*\Omega]\Vert\omega_U[\Omega])=D_{\rm rel}(\omega_U[\Omega]\Vert\omega_U[u_y\Omega]) :: Conjugation by the internal unitary is reversible, so restriction to the isomorphic algebra preserves both costs.
+> D_{\rm rel}(\rho_y\Vert\rho_0)=O(y^2) :: Use the localized larger-arc estimate @largercost and the last two lines of @quadraticcost. The entire chosen velocity has an interior margin.
+### A uniform phase estimate
+The vacuum separates the moved pair since a gap diamond commutes with the pair and has cyclic vacuum. Pullback by the isomorphism preserves faithfulness. Thus $\rho_y$ is faithful for every displacement, in particular at zero. The product $\sigma$ is faithful by split and the faithful marginals. Use the standard form in which $\Omega$ is the cone vector of $\rho_0$. Let $J_y$ denote @sum42 on this pair and $J'_y$ the corresponding reading with reference $\rho_0$ in place of $\sigma$. Both use the actual state $\rho_y$. In the next calculation take common denominator $\rho_y$ in @chainunit. The signs correspond to the density powers in Hiai's convention.[^1]
+=phases42 [DEFINED] B_y(t)=u_{\sigma,\rho_y}(-t),\qquad W_y(t)=u_{\rho_0,\rho_y}(-t) :: Use negative time because the reading is a negative logarithm.
+> B_0(t)W_y(t)=\Delta_{\sigma,\rho_y}^{-\mathrm it}\Delta_{\rho_0,\rho_y}^{\mathrm it}\Delta_{\rho_0,\rho_y}^{-\mathrm it}\Delta_{\rho_y,\rho_y}^{\mathrm it} :: Use denominator independence in @chainunit.
+> =B_y(t) :: Cancel adjacent inverse powers.
+> B_y(t)\xi_{\rho_y}=e^{\mathrm it J_y}\xi_{\rho_y},\qquad W_y(t)\xi_{\rho_y}=e^{\mathrm it J'_y}\xi_{\rho_y} :: The ordinary modular group fixes its state vector.
+> \langle B_y(t)\rangle_{\psi_y}=\mathbb E e^{\mathrm it J_y},\qquad \langle W_y(t)\rangle_{\psi_y}=\mathbb E e^{\mathrm it J'_y} :: These operators belong to the algebra. The two vectors give it the same state.
+The phase estimate @smallinc holds for each fixed law. Here the law changes as time goes to zero. A single function with a known mean bounds both the scalar error and the squared length.
+=error42 [DEFINED] f(r)=e^{-r}-1+r :: Remove the constant and linear terms.
+> \mathbb E f(J'_y)=1-1+D_{\rm rel}(\rho_y\Vert\rho_0)=O(y^2) :: Use @relmoment with faithful states, @araki and @motion42.
+> f(r)\ge r^2/(2e)\quad(|r|\le1) :: The second derivative on this interval is at least $1/e$ and $f(0)=f'(0)=0$.
+> f(r)\ge |r|\min(f(1),f(-1))\quad(|r|\ge1) :: Compare secants from zero on each ray by convexity.
+> f(1)=e^{-1}>0,\qquad f(-1)=e-2>0 :: Substitute the two endpoints.
+For a real phase $a$ bound the first difference both by its arc length and by the diameter of the unit circle.
+=uniform42 |e^{\mathrm ia}-1|\le\min(|a|,2) :: Integrate the derivative or use the triangle inequality.
+> |e^{\mathrm ia}-1-\mathrm ia|\le\min(a^2/2,2|a|) :: Integrate the first difference or bound the two summands separately.
+> |e^{\mathrm ia}-1|^2\le\min(a^2,2|a|) :: Bound the two factors separately.
+> [DEFINED] L_t(r)=|e^{\mathrm itr}-1-\mathrm itr|+|e^{\mathrm itr}-1|^2 :: Add the two errors for the phase $a=tr$.
+> L_t(r)\le 3t^2r^2/2\le 3e t^2 f(r)\quad(|r|\le1) :: Add the quadratic bounds and use @error42.
+> L_t(r)\le 4|t||r|\le\frac{4|t|f(r)}{\min(f(1),f(-1))}\quad(|r|\ge1) :: Add the linear bounds and use the secant estimate.
+> [DEFINED] C_t=\max\left\{3e t^2,\frac{4|t|}{\min(f(1),f(-1))}\right\} :: Retain the larger coefficient.
+> L_t(r)\le C_t f(r) :: The two regions cover the real line.
+> C_t\le C_1 |t|\quad(|t|\le1) :: Bound $t^2$ by $|t|$ in the first coefficient.
+Take $C=C_1$ for small times. The first moment of $J'_y$ itself is the small relative entropy in @motion42.
+=control42 |\langle W_y(t)-1\rangle_{\psi_y}|\le |t|\,|\mathbb E J'_y|+C|t|\mathbb E f(J'_y) :: Use @phases42 and @uniform42 for $|t|\le1$.
+> =O(|t| y^2) :: Apply @motion42 and @error42.
+> \|(W_y(t)-1)\psi_y\|^2=2-2\operatorname{Re}\langle W_y(t)\rangle_{\psi_y} :: Expand the square of the difference of unit vectors.
+> =\mathbb E|e^{\mathrm itJ'_y}-1|^2=O(|t|y^2) :: Use @phases42 and @uniform42.
+### Moving moments
+At fixed real time $t$ the last norm is $O_t(|y|)$ after taking the square root, including the larger times just discussed. The other cocycle at zero displacement is unitary. The tail estimate concerns the moved geometry. The relative law is unchanged by the pullback. Indeed, on each of the two cyclic orbits send the vector obtained with a test to the vector obtained with its transported test in the moved geometry. These maps preserve inner products by equality of the corresponding states. Their ranges are dense, so they extend to unitaries. Taking adjoints of tests commutes with transport, hence the two maps intertwine the relative reversals on the orbit cores and then on their graph closures. The unitary on the input orbit therefore intertwines the squared moduli and carries the actual vector to the moved one.
+=phaseconv42 |\mathbb E e^{\mathrm itJ_y}-\mathbb E e^{\mathrm itJ_0}|\le\|(W_y(t)-1)\psi_y\|+2\|\psi_y-\Omega\| :: Use @phases42, then change each vector of the remaining expectation separately.
+> \longrightarrow0 :: Use @control42 and @motion42.
+> \mathbb E e^{|J_y|/2}\le 1+\sqrt{Z_{\rm seed}(\beta(y))} :: Split at zero as in @variance42. Apply @powerend and @riesztable with the actual right state and product reference.
+The inverse temperature in this formula is twice the nested separation in @frame35. The cross ratio stays strictly between zero and one on a small closed interval of displacements.
+=temperature42 \beta(y)=4\operatorname{arcosh}\left(1/\sqrt{x(y)}\right) :: Insert the separation into the trace in @riesztable.
+> \beta(y)\ge \beta_{\min}>0 :: The argument is continuous by @move42 and its minimum exceeds one. The inverse hyperbolic cosine is increasing from zero there.
+> Z_{\rm seed}(\beta(y))\le Z_{\rm seed}(\beta_{\min})<\infty :: Nonnegative energy makes each Boltzmann weight decreasing. Use A4201.
+To pass to the first three moments, multiply $r,r^2,|r|^3$ by a smooth cutoff between zero and one equal to one on $[-K,K]$ and zero outside $[-2K,2K]$. Denote each resulting function by $q$. It has two continuous derivatives, including at zero. The integrations in @tdkernel and inversion in @tdspectral require only two continuous derivatives and compact support. The sign and location of the support used for the detector there do not enter these bounds. Write $k$ for its transform in @tdkernel.
+=moments42 \mathbb E q(J_y)=\int_{\mathbb R} k(t)\mathbb E e^{\mathrm it J_y}\,dt :: Apply @tdspectral to the cone vector.
+> \mathbb E q(J_y)\longrightarrow\mathbb E q(J_0) :: Use @phaseconv42 and the integrable majorant $|k|$ from @tdintegrable.
+> \mathbb E[|J_y|^j\mathbf1_{\{|J_y|>K\}}]\le \sup_{r>K}(r^j e^{-r/2})\,\mathbb E e^{|J_y|/2}\quad(j=1,2,3) :: Multiply by the inverse exponential in the tail.
+> \operatorname{Var}J_y\to V,\qquad\sup_{|y|<\epsilon}\mathbb E |J_y|^3<\infty :: Let $K$ grow. Each supremum over $r$ tends to zero and the exponential bound is uniform for small $\epsilon$.
+### Taking the derivative
+Set $t=|y|>0$. We can now read the mean from the sine of the phase. The time $t$ varies with $y$, so the pointwise limit in @phaseconv42 leaves a question about the error when we replace $B_y(t)$ by $B_0(t)$.
+=sin42 |\sin a-a|\le |a|^3/6 :: Taylor's theorem with bounded third derivative.
+> i(y)=t^{-1}\operatorname{Im}\langle B_y(t)\rangle_{\psi_y}+O(t^2) :: Average with $a=tJ_y$ by @moments42 and divide by $t$.
+> \|(B_0(t)^*-1)\Omega\|=\|(B_0(t)-1)\Omega\|\le |t|\sqrt{\mathbb E J_0^2} :: Use unitarity, @phases42 at zero and @uniform42.
+> \|(B_0(t)^*-1)\psi_y\|\le |t|\sqrt{\mathbb E J_0^2}+2\|\psi_y-\Omega\| :: Use the triangle inequality and the bound two on the operator norm.
+The product expansion separates the scalar error from the error in the direction of the vector.
+=replace42 \langle B_y(t)-B_0(t)\rangle_{\psi_y}=\langle W_y(t)-1\rangle_{\psi_y}+\langle(B_0(t)^*-1)\psi_y,(W_y(t)-1)\psi_y\rangle :: Use @phases42 and add and subtract the identity.
+> |\langle B_y(t)-B_0(t)\rangle_{\psi_y}|\le O(t y^2)+O((t+|y|)|y|\sqrt t) :: Use Cauchy–Schwarz, @control42 and @sin42.
+> t^{-1}|\langle B_y(t)-B_0(t)\rangle_{\psi_y}|=O(t^2)+O(t^{3/2})=o(|y|) :: Insert $t=|y|$.
+Write $A_t=B_0(t)-1$ and $d_y=\psi_y-\Omega$. On each fixed vector the two relative powers in @chainunit tend to the identity by spectral integration of the phases. The squared difference is bounded by four. In the product, subtract the first factor and then the identity. Unitarity bounds the resulting norm by the sum of the two individual difference norms.
+=linear42 A_t\Omega/t\longrightarrow\mathrm i J_0\Omega :: Use @phases42 and dominated convergence in squared norm with majorant $4J_0^2$ by @uniform42.
+> A_t^*\Omega/t=-B_0(t)^*A_t\Omega/t\longrightarrow-\mathrm i J_0\Omega :: Multiply the first limit by strongly convergent unitaries with a minus sign.
+> y^{-2}\langle d_y,A_t d_y\rangle\longrightarrow0 :: Both divided vectors tend to $v$ by @motion42 and $A_t$ tends strongly to zero.
+With the inner product linear in its second argument the two first-order terms have the same imaginary sign.
+=slope42 \langle A_t\rangle_{\psi_y}-\langle A_t\rangle_{\Omega}=\langle d_y,A_t\Omega\rangle+\langle A_t^*\Omega,d_y\rangle+\langle d_y,A_t d_y\rangle :: Expand around $\Omega$.
+> \frac{i(y)-i(0)}y=\operatorname{Im}\frac{\langle A_t\rangle_{\psi_y}-\langle A_t\rangle_{\Omega}}{ty}+o(1) :: Use @sin42 on both laws and @replace42. The scalar identities have real means.
+> i'(0)=\operatorname{Im}\{\langle v,\mathrm i J_0\Omega\rangle+\langle-\mathrm i J_0\Omega,v\rangle\} :: Use @linear42 and $|ty|=y^2$.
+> =2\operatorname{Re}\langle v,J_0\Omega\rangle :: Conjugate the scalar in the first slot.
+> 2i'(0)=\lambda_* :: Differentiate @move42 at zero using both signs.
+> i(y)=I_0+y/12+o(|y|) :: Insert $\lambda_*=1/6$.
+### The moved row
+At fixed scaled displacement $s$ we can now evaluate the change in the row mean. In this paragraph $s$ is the scaled log odds, and $Z$ still denotes a standard normal variable.
+=scaled42 [DEFINED] y=s/\sqrt m,\qquad u=\lambda_* s/2=s/12 :: Use the seed slope in @slope42.
+> \frac{mi(y)-\log b}{\sqrt m}=\frac{mI_0-\log b}{\sqrt m}+\sqrt m(i(y)-I_0) :: Subtract and add the tie mean.
+> \longrightarrow u :: Apply @critical42 and @slope42.
+> \mathbb E|J_y-i(y)|^3\le4\mathbb E|J_y|^3+4|i(y)|^3 :: Apply convexity of the cube to the two absolute values.
+> R(y)/\sqrt m\longrightarrow h(u) :: Apply @positive42 using @moments42, the centered third moment bound and the displayed shift.
+> I_O(y)/B\longrightarrow h(u) :: Use @rowbounds42. The first absolute moments stay bounded by @phaseconv42 and @temperature42.
+The trial binary law in @binary42 illustrates the size of the response. At normalized mean shifts of opposite signs the predicted readings per unit $B$ are quite different.
+=trial42 h(-0.4)\simeq0.043874,\qquad h(0.4)\simeq0.443874 :: Use @normal42 with standard deviation $0.441572\ldots$.
+> h(0.4)-h(-0.4)=0.4 :: Check the odd part by @normal42.
+### The complementary comparison away from the tie
+At the tie @dual40 used a quarter turn to exchange the measured arcs and the gaps. Off the tie those two configurations can have different informations. We need an exact comparison connecting the two. Its input is an observation on the common invariant vacuum space $H_O=H_F^G$. Let $\mathcal E=A\cup C$ and let $\mathcal E^c$ denote the pair of open gaps. Write $B_F$ for the simultaneous invariants to distinguish them from the separate invariants $D$.
+=middle42 [DEFINED] D=O(\mathcal E),\quad B_F=F(\mathcal E)^{G_{\rm diag}}|_{H_O},\quad S=O(\mathcal E^c)' :: Use the vacuum space $H_O$ for all three.
+> D\subset B_F\subset S,\qquad [B_F:D]=[S:B_F]=g :: Apply the pair index calculation of @pairindex40 under A4202.
+> [DEFINED] J_D:B_F\to D,\qquad K_B:S\to B_F :: Use the normalized minimal expectations.
+> [DEFINED] \rho_S=\omega_O|_S,\qquad \rho_B=\rho_S|_{B_F} :: The two states are restrictions of the same vacuum.
+> D_{B_F}(\rho_B\Vert\rho_B J_D)=L(y) :: Use the simultaneous restriction in @part38 for this group.
+Here $J_D$ averages the two legs independently on the lifted tensor pair. Both states there are preserved by simultaneous averaging. It fixes the vacuum and merely permutes the terms of the independent average, so @tdbothcosts applies. Restriction to $H_O$ is faithful by the separating tensor vacuum. The gaps give another strictly separated pair. Exchanging arcs and gaps interchanges $x$ and $1-x$, hence negates the log odds. Simultaneous permutation still reorders identical paired states.
+To identify the dual of $K_B$, let $p$ be the projection onto $H_O$ and let $U(h)$ implement the simultaneous permutation $h$. Work first on $H_F$. A fixed operator commutes with all these unitaries.
+=commute42 F(\mathcal E)^{G_{\rm diag}}=F(\mathcal E)\cap U(G)' :: Express simultaneous invariance.
+> (F(\mathcal E)^{G_{\rm diag}})'=F(\mathcal E)'\vee U(G) :: Take the commutant. The commutant of the right side is the preceding intersection.
+> =F(\mathcal E^c)\vee U(G) :: The complete tensor seed has two-interval duality by Section 35.1 and A4202.
+> vU(h)wU(k)=v[U(h)wU(h)^*]U(hk) :: Take $v,w$ in the tensor gap algebra and use covariance.
+> (vU(h))^*=[U(h)^*v^*U(h)]U(h^{-1}) :: The bracket is again in the gap algebra.
+The linear span of these products is therefore an algebra closed under adjoints containing both generating sets. Its weak closure is the indicated commutant. The invariant algebra reduces $p$, so its restricted commutant is obtained by compression. Indeed an operator in the restricted commutant extends by zero on the orthogonal summand and then commutes with every invariant.
+=simultaneous42 p=g^{-1}\sum_{k\in G}U(k) :: The average fixes every invariant vector and has invariant range. Inversion shows it is self-adjoint.
+> pvU(h)p=pvp :: $U(h)$ fixes the range of $p$.
+> pvp=g^{-1}\sum_k U(k)vp :: Expand the first projection.
+> =\left[g^{-1}\sum_k U(k)vU(k)^*\right]p :: Insert $U(k)^*p=p$.
+> B_F'=F(\mathcal E^c)^{G_{\rm diag}}|_{H_O} :: Compress the span and take weak limits. Each simultaneous invariant on the gaps already occurs in the span.
+In the last line the restricted fixed algebra is weakly closed, as the image of a normal faithful representation of a von Neumann algebra. The upper inclusion in @middle42 therefore has exactly the lower inclusion for the gaps as its commutant inclusion. These are irreducible because the full inclusion is irreducible. The uniqueness in @unique38 identifies the normalized dual of $K_B$ with the independent average on the gaps. We can use the certainty relation of @certainty38 on this smaller inclusion.[^2]
+=certainty42 [DEFINED] D_i(y)=D_S(\rho_S\Vert\rho_S K_B) :: This is the input divergence.
+> [CITED] D_i(y)+L(-y)=\log g :: Use the same unit vector on the factor $S$ and on $B_F'$ with dual minimal expectations of index $g$.[^2]
+> D_i(y)=\log g-L(-y) :: Subtract the cost on the gaps.
+Use now the full pair $\mathcal B=M(A)\vee M(C)$ on $H_M$. Let $i_O$ identify $D$ with its copy there. Write $E_A,E_C$ for the two single-leg expectations, extended by the identity on the other leg. Their product $E_M$ takes values in $i_O(D)$. Use the compression $\Phi$ of Section 40.1. Its construction in Section 38.3 uses localization in a containing diamond, strong additivity at the two cuts and the product representation on a split pair. The sector disjointness proved for all subgroups just after @orbit40 is a single-diamond property. Each of these hypotheses holds at arbitrary separated ends under A4201 and A4202.
+=comparison42 K_B\Phi=i_O^{-1} E_M :: Use the last line of @channel38 for the product contraction, in the notation of @identify40.
+> \rho_S\Phi=\omega_M,\qquad\rho_S K_B\Phi=\omega_M E_M :: Compression preserves the vacuum. The states on the common observables agree.
+> T(y)=D_{\mathcal B}(\rho_S\Phi\Vert\rho_S K_B\Phi) :: Apply the full expectation formula of @split40 at the chosen separation.
+> 0\le T(y)\le D_i(y)=\log g-L(-y) :: Use nonnegativity and data processing for the same compression on both states, as in @twist40.
+### The response of the full pair
+The change of the seed information affects the complementary bound on exactly the scale of the row fluctuations.
+=allowance42 \frac{\log g-L(-y)}B=\frac{\log g-NI_0}B+\frac N B[I_0-i(-y)]+\frac{I_O(-y)}B :: Expand @size42.
+> \frac N B=\sqrt m :: Use @critical42.
+> \frac{\log g-L(-y)}B\longrightarrow u+h(-u)=h(u) :: Use @critical42, @slope42, @scaled42 and @normal42.
+We are interested in the information beyond the sharp prediction. The two orientations have the same excess.
+=even42 [DEFINED] R_N(s)=\frac{I_M(y)-N\lambda_*y_+}B :: Subtract the sharp branch of Chapter 8.
+> B[R_N(s)-R_N(-s)]=I_M(y)-I_M(-y)-N\lambda_*y :: The two positive parts differ by $y$.
+> R_N(s)=R_N(-s) :: Full crossing in @ends41 under A4202 has slope difference $c/3=N\lambda_*$.
+> R_N(s)=\frac{I_O(-|y|)+T(-|y|)}B :: Evaluate on the negative side with zero sharp term.
+Combining the two estimates at opposite displacements now bounds the full excess.
+=wreathwindow I_O(s/\sqrt m)/B\longrightarrow h(u) :: Recall @scaled42.
+> h(-|u|)\le\liminf R_N(s)\le\limsup R_N(s)\le2h(-|u|) :: Use @even42 and @comparison42 with @allowance42 on the negative side.
+### Measuring the width
+An experiment can plot how the slope changes as a function of separation. The representation @hinge41 expresses the normalized curve as the mean of a positive part with a random threshold. Let $Y_N$ have the symmetric threshold law of @symmetry41, denoted by $\mu_N$ and let $\nu_N$ be the law of the rescaled threshold $Z_N$.
+=threshold42 [DEFINED] Z_N=\sqrt m\,Y_N,\qquad w=2\sqrt V/\lambda_* :: Scale the location by the reciprocal of the displacement unit.
+> \frac{I_M(-y)}{N\lambda_*}=\mathbb E(-y-Y_N)_+ :: Apply the threshold representation.
+> R_N(s)=\lambda_*\mathbb E(-Z_N-s)_+\qquad(s\ge0) :: Use @even42 at $-s$ and $N/B=\sqrt m$.
+> =\lambda_*\mathbb E(Z_N-s)_+ :: The law of $Y_N$ is unchanged by reflection, so its positive rescaling has the same property.
+> \mathbb E|Z_N|=2 R_N(0)/\lambda_* :: At $s=0$ the negative half-line contributes the same expectation as the positive half-line by reflection.
+> \Pr(|Z_N|>K)\le \mathbb E|Z_N|/K :: Markov's inequality for $K>0$.
+The last probabilities are uniformly small for large $K$ by @wreathwindow at zero, which proves tightness. Passing the first moment to a limit requires a separate estimate.
+=width42 |z|\mathbf1_{\{|z|>2s\}}\le 2(|z|-s)_+ :: Beyond $2s$ subtracting $s$ removes at most half the magnitude.
+> (|z|-s)_+=(z-s)_++(-z-s)_+\quad(s\ge0) :: Check the signs of $z$ separately.
+> \mathbb E[|Z_N|\mathbf1_{\{|Z_N|>2s\}}]\le 4R_N(s)/\lambda_* :: Each term has mean $R_N(s)/\lambda_*$ by the two formulas for the excess in @threshold42.
+> \limsup_N\mathbb E[|Z_N|\mathbf1_{\{|Z_N|>2s\}}]\le 8h(-\lambda_*s/2)/\lambda_* :: Use @wreathwindow.
+> h(-\lambda_*s/2)\longrightarrow0\quad(s\to\infty) :: Dominate the positive parts by $\sqrt V\,|Z|$ in @normal42.
+Given an error tolerance first choose $s$ so that the upper limit is below it. All sufficiently late terms meet the tolerance. Increasing $s$ again deals with the finitely many remaining integrable laws. This proves uniform integrability of the first absolute moments. Any weak limit $\nu$ is symmetric by testing bounded continuous functions and their reflections. For the positive parts, truncate at a constant, pass to the limit of these bounded continuous functions and use @width42 to remove the truncation.
+=limits42 h(-\lambda_*s/2)=\frac{\lambda_*}2\mathbb E(wZ-s)_+\quad(s\ge0) :: Factor the positive constant out of the normal positive part.
+> \frac12\mathbb E(wZ-s)_+\le\int(z-s)_+d\nu(z)\le\mathbb E(wZ-s)_+ :: Divide @wreathwindow by $\lambda_*$ and use @threshold42.
+> 2\gamma/\lambda_*\le\int |z|\,d\nu(z)\le4\gamma/\lambda_* :: Take $s=0$. The first absolute moment is twice the positive-part mean since reflected variables have the same law.
+!LEDGER|R111|In the original log odds the mean absolute width has order $1/\sqrt m$. Each weak limit in rescaled units obeys @limits42. The available moment control does not identify a unique limiting law.
+Adding a number of wires proportional to the square root of the row length changes the additive coefficient. A displacement proportional to the reciprocal square root also changes it. The seed slope converts displacement to a shift of the mean. The full curve can still vary between the two bounds.
+## 42.3 | The odd part of the twist signal
+The two bounds for the excess are even. A detector of the additional information $T$ alone can distinguish the two orientations. We can determine the difference of its readings even without knowing either reading at the tie.
+### Which average is being tested
+The vacuum of the full extension gives the same state after averaging either leg alone as after both averages. In Section 38.1 this follows from the common vacuum projection for a single diamond. Its hypotheses here are the preserving expectations, the same local inclusions in both diamonds and the split identification of the pair. Call the resulting state $\eta$.
+=singleleg42 [DEFINED] \eta=\omega_M E_A=\omega_M E_C=\omega_M E_M :: Apply the common projection identity in @common38 with the embeddings of @embed40.
+> T(y)=D_{\mathcal B}(\omega_M\Vert\eta) :: Use @comparison42.
+In the two-copy example with a single exchange the intermediate index is two. The product of the two full single-leg expectations has index four. The full dual domain is the commutant of the separate invariants on $H_M$, whereas the experiment on the gaps uses the full gap algebra. The index comparison in @fulldual38 shows that the second algebra is a proper subalgebra of that commutant when $g>1$. Applying the logarithm to the two indices gives different sums of costs.
+=twoindices42 \log g=\log2\simeq0.69315,\qquad\log(g^2)=2\log2\simeq1.38629 :: Use natural logarithms for the two comparison experiments.
+> D_i(y)+L(-y)=\log2 :: Apply @certainty42 to the exchange.
+The distinction persists for arbitrary nontrivial finite permutation groups considered in Section 40.1. The index and compression comparison above depend on the group order and the sector comparison. They do not use the block length.
+### The loss in compression
+At critical scaling, the loss in compression is the part of the input divergence that the experiment on the full pair misses. Since the full and tensor theories have the same charge, the crossing differences cancel when one is subtracted from the other.
+=loss42 T(y)-L(y)=I_M(y)-Ni(y) :: Subtract the two definitions in @size42.
+> \left[T(y)-L(y)\right]-[T(-y)-L(-y)]=N\lambda_*y-N\lambda_*y=0 :: Use full crossing and @move42.
+> T(y)-T(-y)=L(y)-L(-y) :: Move the loss terms to the other side.
+> [DEFINED] \Delta(y)=D_i(y)-T(y)=\log g-L(-y)-T(y)\ge0 :: Use @comparison42 and @certainty42.
+> \Delta(y)-\Delta(-y)=L(y)-L(-y)-[T(y)-T(-y)]=0 :: Insert the difference of twists.
+Subtracting the two orientations now fixes the odd part of the rescaled reading.
+=wreathodd [DEFINED] t_N(u)=T(y)/B,\qquad u=\lambda_* s/2 :: Use @scaled42.
+> t_N(u)-t_N(-u)=N\lambda_*y/B-[I_O(y)-I_O(-y)]/B :: Subtract the additive difference from full crossing.
+> =2u-[h(u)-h(-u)]+o(1)=u+o(1) :: Insert @scaled42 and @normal42.
+> u_++o(1)\le t_N(u)\le h(u)+o(1) :: Use nonnegativity at both signs for the lower bound and @allowance42 for the upper bound.
+> 0\le \Delta(y)/B\le h(-|u|)+o(1) :: Evaluate the even loss at negative displacement and drop its nonnegative twist.
+!LEDGER|R112|The complementary identity @certainty42 uses the upper inclusion of index $g$. The compression leaves the nonnegative even loss @loss42. At fixed positive $u$ both the twist and the additive information have order $B$.
+!LEDGER|R113|At negative $u$ the lower bound in @wreathodd is zero to leading order. The trial function $u_+$ obeys both the difference and the bounds, so the inference of a positive leading twist on this side fails.
+The sign of the displacement can thus select a side on which a large twist signal is certain. The remaining uncertainty in that signal is the same on both sides.
+## 42.4 | Testing the rule on one copy
+A detector built for just one copy of the seed is much easier to operate than a detector on a row of growing length. Could we use its surplus and multiply by the number of rows? The error in @rowbounds42 was small compared with the width of a long row. For one copy the upper integral there even loses its positive slope. We need to know if the prediction itself works in this case.
+!INPUT|A4203|
+Take $m=1$ and $b=N$. Then the action is the full symmetric group. Section 38.4 gives the uniform bound below at the tie. The second line is the proposed prediction for this same additive information.
+=onesite42 I_O(S_N)\le1.10702 :: Use @occupy38 and @logseries38 with inverse temperature $4\operatorname{arsinh}1$.
+> [DEFINED] P_N=N\,\mathbb E(J-\log N)_+ :: Charge each seed the cost of an address among $N$ choices.
+A single-site test will show that $P_N$ is unbounded. We first find a necessary inequality for any fast decay of the right tail of $J$. We then build an observable whose vacuum average violates that inequality.
+### A moment would limit every signal
+Use the joint state $\rho$, the product $\sigma$ and the standard vector $\xi=\xi_\rho$ for one seed. Both states are faithful. In this section write $D=\Delta_{\sigma,\rho}$ and let $X$ be any bounded operation in the pair algebra. It can include a complex filter, so the order of the two factors in its square requires care.
+=necessary42 \|D^{1/2}X\xi\|^2=\|X^*\xi_\sigma\|^2=\sigma(XX^*) :: Use relative reversal in @reltomita and its polar decomposition.
+> [DEFINED] \mu_X(S)=\|\mathbf1_S(D)X\xi\|^2 :: Use the full pair's spectral measure.
+> \|D^{r/2}X\xi\|^2=\int \lambda^r\,d\mu_X(\lambda)\quad(0<r<1) :: The integrand is at most $1+\lambda$, integrable by the first line.
+> \le\left(\int d\mu_X\right)^{1-r}\left(\int\lambda\,d\mu_X\right)^r :: Hölder with exponents $1/(1-r)$ and $1/r$.
+> \le\|X\|^{2(1-r)}\sigma(XX^*)^r :: Bound $\|X\xi\|$ by $\|X\|$.
+If the positive exponential moment $M_r$ is finite, the opposite power can act on the unfiltered vector. The spectral theorem pairs these powers with no extra factor because the support is full.
+=pairmoment42 [ASSUMED] M_r=\mathbb E e^{rJ}=\|D^{-r/2}\xi\|^2<\infty :: Try a finite moment at $0<r<1$.
+> |\rho(X)|=|\langle D^{-r/2}\xi,D^{r/2}X\xi\rangle| :: On spectral intervals $[1/n,n]$ the powers cancel. Remove the cutoffs in norm.
+> \le \sqrt{M_r}\,\|X\|^{1-r}\sigma(XX^*)^{r/2} :: Cauchy–Schwarz and @necessary42.
+We can test this bound with an observable belonging to a chiral subnet. The relative operator remains that of the full pair. All we need from the subnet are the two state readings and an operator norm bound.
+### Even tests on two arcs
+Use the real-line realization of the chiral Ising net by a Majorana field $\psi$. An odd field is a tool for computing matrix elements. The even products of fields smeared strictly inside an interval belong to its observable algebra.[^3] Use linear smearing, so that the adjoint conjugates the test function. To obtain the normalization in [^3], divide the field of Section 37.1 by $\sqrt2$. This removes the factor two in its anticommutator.
+Let $\omega$ be the vacuum in this realization. Only the annihilator on the left and the creator on the right contribute to a two-point function. In the mode formula their phases cancel and the two amplitude factors give $e^\beta$ at equal mode parameter $\beta$.[^3] Insert positive damping $\epsilon$ and write $h$ for the first position minus the second.
+=kernel42 W_\epsilon(h)=\frac1{2\pi}\int_{\mathbb R}e^\beta e^{-(\epsilon+\mathrm ih)e^\beta}\,d\beta :: Weight the mode of momentum $e^\beta$ by $e^{-\epsilon e^\beta}$.
+> =\frac1{2\pi}\int_0^\infty e^{-(\epsilon+\mathrm ih)p}\,dp :: Substitute $p=e^\beta$.
+> =\frac1{2\pi\mathrm i}\frac1{h-\mathrm i\epsilon} :: Evaluate the exponential at the endpoints.
+> \frac1{h-\mathrm i\epsilon}=\frac{h}{h^2+\epsilon^2}+\mathrm i\frac{\epsilon}{h^2+\epsilon^2} :: Multiply by the conjugate denominator.
+For a smooth compactly supported test $f$ choose a smooth even cutoff $\chi$ equal to one near zero. In the real part of the last line the constant times this cutoff integrates to zero by oddness. The imaginary part concentrates at the origin.
+=boundary42 \int\frac{h f(h)}{h^2+\epsilon^2}\,dh=\int\frac{h[f(h)-f(0)\chi(h)]}{h^2+\epsilon^2}\,dh :: Take $\chi$ compactly supported.
+> \longrightarrow\operatorname{pv}\int f(h)\,\frac{dh}h :: The bracket is $O(|h|)$ at zero. Its quotient by $h$ is absolutely integrable and the removed term has zero symmetric principal value.
+> \int\frac{\epsilon f(h)}{h^2+\epsilon^2}\,dh=\int\frac{f(\epsilon v)}{1+v^2}\,dv\longrightarrow\pi f(0) :: Rescale by $\epsilon$ and dominate by $\|f\|_\infty/(1+v^2)$.
+> W(h)=\frac1{2\pi\mathrm i(h-\mathrm i0)}=\frac1{2\pi\mathrm i}\operatorname{pv}\frac1h+\frac12\delta_0(h) :: Combine the limits using @kernel42.
+The anticommutator adds the kernel with the two positions exchanged. The odd terms cancel and the two half masses add to one. Consequently
+=boundfield42 \psi(f)^*\psi(f)+\psi(f)\psi(f)^*=\|f\|_2^2\mathbf1 :: Apply the canonical anticommutation relations of A4203 in this normalization.
+> \|\psi(f)\|^2\le\|f\|_2^2 :: Drop the positive second term.
+Take the arcs $A=(-1,0)$ and $C=(1,\infty)$. With the fourth endpoint at infinity the cross ratio is the first arc length divided by the distance between the two left ends, hence one half. On each arc use an increasing coordinate from the whole real line. A wave with frequency $k$ in this coordinate samples a range of physical wavelengths.
+=smear42 [DEFINED] a(t)=-\frac1{1+\sqrt2 e^t},\qquad d(t)=1+\sqrt2 e^t :: These coordinates sweep out $A,C$ respectively.
+> [DEFINED] f_k(t)=e^{-t^2/2-\mathrm i kt},\qquad g_k(b(t))=f_k(t)/\sqrt{b'(t)} :: Here $b=a$ or $d$. Extend $g_k$ by zero off the arc.
+> \int|g_k(x)|^2\,dx=\int |f_k(t)|^2\,dt=\sqrt\pi :: Change variables to the arc coordinate.
+> [DEFINED] h_j=\psi(g_k)=\int f_k(t)\sqrt{b'(t)}\,\psi(b(t))\,dt,\qquad l_j=h_j\big|_{k=0} :: Use $j=A$ or $C$ and its corresponding $b$.
+> [DEFINED] X_k=(h_A l_A)(h_C l_C),\qquad \|X_k\|\le\pi :: Apply @boundfield42 to the four factors.
+Truncating the $t$ coordinate with smooth cutoffs approximates every smear in second norm. By @boundfield42 this suffices for operator norm convergence of each factor. The two even products therefore belong to their respective interval algebras, including the unbounded arc by exhaustion. The vacuum restriction to these even tests is the one in A4203.
+### The signal on one arc
+In the independent state the cost of this filter is a product of two single-arc readings. To estimate them first pull back the two-point kernel to either arc. Put $r_t=\sqrt2 e^t$ and $r_s=\sqrt2 e^s$.
+=pullback42 d'(t)=r_t,\qquad d(t)-d(s)=r_t-r_s :: Differentiate and subtract in @smear42.
+> a'(t)=r_t/(1+r_t)^2,\qquad a(t)-a(s)=\frac{r_t-r_s}{(1+r_t)(1+r_s)} :: Use $a=-1/d$.
+> \frac{\sqrt{b'(t)b'(s)}}{b(t)-b(s)}=\frac{\sqrt{r_t r_s}}{r_t-r_s} :: Cancel the endpoint factors on either arc away from coincidence.
+> =\frac1{2\sinh((t-s)/2)} :: Divide by $\sqrt{r_t r_s}$.
+What happens at coincidence? Work on a fixed compact interval of $s$ and use a smooth test amplitude $f$ of compact support. On a slightly larger interval the positive derivative $b'$ has positive minimum and finite maximum. The inverse has bounded second derivative on the image of that interval. For sufficiently small $\epsilon>0$, omitting a symmetric physical interval of radius $\epsilon$ about $b(s)$ removes two coordinate lengths $d_+$ and $d_-$.
+=deletion42 [DEFINED] d_\pm=\pm[b^{-1}(b(s)\pm\epsilon)-s] :: Measure the right and left distances from $s$.
+> =\epsilon/b'(s)+O(\epsilon^2) :: Taylor expansion of the inverse has uniform remainder by the second derivative bound.
+> \frac{d_+}{d_-}=\frac{1+O(\epsilon)}{1+O(\epsilon)}\longrightarrow1 :: Divide by $\epsilon/b'(s)$ and use the upper bound on $b'$.
+> \left|\frac1{2\sinh(z/2)}\right|\le\frac1{|z|}\quad(z\ne0) :: Integrate $\cosh v\ge1$ from zero to $|z|/2$.
+> |\mathrm{mismatch}|\le\|f\|_\infty\int_{\min(d_+,d_-)}^{\max(d_+,d_-)}\frac{dz}{z} :: Compare the integral with symmetric deletion at the smaller radius. Only one side differs.
+> =\|f\|_\infty\left|\log(d_+/d_-)\right|\longrightarrow0 :: The ratio tends uniformly to one.
+> \frac{\sqrt{b'(s)b'(s)}}{b'(s)}=1 :: In the delta term the two square roots cancel the inverse Jacobian.
+Thus the pulled-back kernel has the lower boundary value in @boundary42 with the same delta coefficient. These identities pass from compact tests to the Gaussian by smooth truncation. Indeed the two-point form is continuous by @boundfield42, and the principal value after subtracting the value at zero as in @boundary42 converges by rapid decay of the Gaussians and their derivatives.
+=autocorr42 [DEFINED] z=t-s,\qquad w=(t+s)/2 :: Then $dt\,ds=dw\,dz$ since the inverse has determinant of absolute value one.
+> f_k(t)\overline{f_k(s)}=e^{-w^2-z^2/4-\mathrm ikz} :: Insert $t=w+z/2$, $s=w-z/2$.
+> \omega(h_j h_j^*)=\frac{\sqrt\pi}{4\pi\mathrm i}\int_{\mathbb R}\frac{e^{-z^2/4-\mathrm ikz}}{\sinh((z-\mathrm i0)/2)}\,dz :: Use @pullback42 and @deletion42, then integrate the Gaussian in $w$.
+The boundary value places the coincidence pole above the integration path. Equivalently we can use a path just below zero for the analytic integrand, then let its depth decrease to zero. Evaluating the analytic numerator there changes its value by $O(\epsilon)$ on a bounded interval and the absolute integral of the singular factor is $O(1+|\log\epsilon|)$. Their product goes to zero. The tails converge by Gaussian decay.
+For $k>0$ lower the path to depth $d_*=9\pi/4$. The only pole between the two horizontal lines is at $-2\pi\mathrm i$. The vertical integrals on a rectangle of real width $2R$ tend to zero by the Gaussian bound below, with the depth between zero and $d_*$. The clockwise orientation contributes a negative residue factor.
+=pole42 [DEFINED] A_k(z)=e^{-z^2/4-\mathrm ikz}/\sinh(z/2) :: Use the analytic integrand of @autocorr42.
+> |e^{-(x-\mathrm id)^2/4-\mathrm ik(x-\mathrm id)}|=e^{-x^2/4+d^2/4-kd} :: Take the real part of the exponent.
+> |\sinh((x-\mathrm id)/2)|^2=\sinh^2(x/2)+\sin^2(d/2) :: Expand the complex hyperbolic sine.
+> \operatorname{Res}_{z=-2\pi\mathrm i}A_k=-2e^{\pi^2-2\pi k} :: The denominator derivative is $\cosh(-\pi\mathrm i)/2=-1/2$.
+> \omega(h_j h_j^*)=\frac{\sqrt\pi}{4\pi\mathrm i}\left[-2\pi\mathrm i\operatorname{Res}_{-2\pi\mathrm i}A_k+\int_{\mathbb R} A_k(x-\mathrm id_*)\,dx\right] :: Apply the residue theorem.
+> =\sqrt\pi\,e^{\pi^2-2\pi k}+O(e^{-d_* k}) :: On the lower line the denominator has modulus at least $\sin(\pi/8)$.
+In the product state the two even squares factor. Bounding the low-frequency operator first leaves the particular ordering of the high-frequency square just evaluated.
+=independent42 (h_j l_j)(h_j l_j)^*=h_j l_j l_j^*h_j^*\le\|l_j\|^2 h_j h_j^* :: Conjugate the bound for $l_j l_j^*$.
+> \sigma(X_kX_k^*)\le\prod_{j=A,C}\|l_j\|^2\,\omega(h_j h_j^*) :: The two even operations commute and the marginals are vacuum restrictions.
+> =O(e^{-4\pi k}) :: Use @pole42 twice with @smear42.
+### The signal between the two arcs
+The joint reading uses a different contraction. Pair the two high frequencies with each other without taking an adjoint. The oscillation will now be in the midpoint of the coordinates. To keep the Jacobian visible we use half the previous difference.
+=crosskernel42 [DEFINED] u=(t+s)/2,\qquad v=(t-s)/2,\quad t=u+v,\quad s=u-v :: The absolute Jacobian from $(u,v)$ to $(t,s)$ is two.
+> (1+r_t)(d(s)-a(t))=2+r_t+r_s+r_t r_s :: Expand @smear42.
+> =4e^u\cosh u+2\sqrt2 e^u\cosh v :: Use $r_t r_s=2e^{2u}$.
+> (1+r_t)\sqrt{a'(t)d'(s)}=\sqrt{r_t r_s}=\sqrt2 e^u :: Use @pullback42.
+> \frac{2\sqrt{a'(t)d'(s)}}{d(s)-a(t)}=\frac1{\sqrt2\cosh u+\cosh v} :: Include the Jacobian and divide.
+> f_k(t) f_k(s)=e^{-u^2-v^2-2\mathrm iku} :: Multiply the two test functions.
+> \omega(h_A h_C)=\frac{\mathrm i}{2\pi\sqrt2}\int_{\mathbb R^2}\frac{e^{-u^2-v^2-2\mathrm iku}}{\cosh u+\cosh v/\sqrt2}\,du\,dv :: In @boundary42 the argument $a(t)-d(s)$ is strictly negative, so there is no delta term.
+At $k=0$ the integral is strictly positive and finite. Thus the low-frequency contraction $\omega(l_A l_C)$ is nonzero. For $k>0$ locate the first pole in the lower half-plane. At $u=x-\mathrm i d$ with $0<d<\pi$ the imaginary part vanishes only for $x=0$.
+=depth42 \cosh(x-\mathrm i d)+\frac{\cosh v}{\sqrt2}=\cosh x\cos d+\frac{\cosh v}{\sqrt2}-\mathrm i\sinh x\sin d :: Separate the two parts.
+> [DEFINED] v_0=1/2,\qquad \cosh v_0\simeq1.12763<\sqrt2 :: Keep the first pole below depth $\pi$ on the central interval.
+> [DEFINED] \theta(v)=\arccos(-\cosh v/\sqrt2)\quad (|v|\le v_0) :: Solve the real equation at $x=0$.
+> \theta_0=\theta(0)=3\pi/4,\qquad\theta_0\le\theta(v)\le\theta(v_0)<\pi :: The angle increases with $|v|$.
+> [DEFINED] d_1=\frac{\theta(v_0)+\pi}2,\qquad d_2=\frac{\theta_0+\theta(v_0)}2 :: Choose depths on opposite sides of $\theta(v_0)$.
+For $|v|\le v_0$ lower the path in $u$ to depth $d_1$, crossing the pole at $-\mathrm i\theta(v)$. Outside this interval lower it to depth $d_2$. No pole is crossed there, since $\cos d+\cosh v/\sqrt2$ stays positive at all depths from zero to $d_2$.
+We need a bound independent of $v$ to integrate the new paths. At $x=0$ the real parts have uniform margins in opposite directions. At small $x$ the change in the real part is independent of $v$, while farther away the imaginary part suffices.
+=shiftmargin42 \cos d_1+\cosh v/\sqrt2\le\cos d_1-\cos\theta(v_0)<0\quad(|v|\le v_0) :: Use decreasing cosine.
+> \cos d_2+\cosh v/\sqrt2\ge\cos d_2-\cos\theta(v_0)>0\quad(|v|>v_0) :: Use the opposite comparison.
+> [DEFINED] \delta=\min_{j=1,2}|\cos d_j-\cos\theta(v_0)|>0,\qquad \cosh x_0-1<\delta/2 :: Choose $x_0>0$ small since $\cosh x-1$ tends to zero at zero, and both cosine differences are nonzero by the strict ordering of the depths.
+> |\cosh x\cos d_j-\cos d_j|\le\delta/2\quad(|x|\le x_0) :: Use $|\cos d_j|\le1$.
+> |\sinh x\sin d_j|\ge\sinh x_0\sin d_j>0\quad(|x|\ge x_0) :: Use $0<d_j<\pi$.
+> |e^{-(x-\mathrm i d_j)^2-v^2-2\mathrm ik(x-\mathrm i d_j)}|\le e^{\pi^2-x^2-v^2}e^{-2k d_2} :: Take the real part in the exponent and use $d_2\le d_j<\pi$.
+For each fixed $v$ the vertical sides again disappear by Gaussian decay, since the hyperbolic cosine grows in modulus as $|x|$ grows uniformly on the finite range of depths. The last three bounds make the total contribution on the new horizontal lines $O(e^{-2kd_2})$. On the central interval the derivative of the denominator with respect to $u$ is $-\mathrm i\sin\theta(v)$ at the pole. Write $Q_k(u,v)$ for the integrand in @crosskernel42 without its constant prefactor.
+=crosspole42 \operatorname{Res}_{u=-\mathrm i\theta(v)} Q_k=\frac{e^{\theta(v)^2-v^2-2k\theta(v)}}{-\mathrm i\sin\theta(v)} :: Evaluate the numerator and divide by the derivative.
+> [DEFINED] C_k=\frac{\mathrm i}{2\pi\sqrt2}\int_{-v_0}^{v_0}(-2\pi\mathrm i)\operatorname{Res} Q_k\,dv :: Include the clockwise orientation.
+> =\frac{\mathrm i}{\sqrt2}\int_{-v_0}^{v_0}\frac{e^{\theta(v)^2-v^2-2k\theta(v)}}{\sin\theta(v)}\,dv :: Cancel the constants.
+> \omega(h_Ah_C)=C_k+O(e^{-2kd_2}) :: Use @shiftmargin42.
+### Comparing the two decay rates
+Only a neighborhood of $v=0$ of size $1/\sqrt k$ contributes to the leading term. To see the coefficient, first find the curvature of the pole location there.
+=curvature42 -\sin\theta(v)\,\theta'(v)=-\sinh v/\sqrt2 :: Differentiate the cosine equation of @depth42.
+> \theta'(0)=0 :: Use $\sin\theta_0=1/\sqrt2$.
+> -\cos\theta(v)\,\theta'(v)^2-\sin\theta(v)\,\theta''(v)=-\cosh v/\sqrt2 :: Differentiate again.
+> \theta''(0)=1 :: Set $v=0$.
+> \theta(v)=\theta_0+v^2/2+O(v^4) :: The angle is smooth and even on this interval.
+The expansion in @curvature42 shows that the ratio $(\theta(v)-\theta_0)/v^2$ tends to one half at zero. With this value at zero it is continuous on the closed interval. The strict increase with $|v|$ in @depth42 makes the ratio positive away from zero too. It therefore attains a strictly positive minimum $c_1$. Rescale the integral and set its integrand to zero outside the new interval.
+=limitpole42 [DEFINED] A(v)=\frac{\exp[\theta(v)^2-\theta_0^2-v^2]}{\sqrt2\sin\theta(v)} :: The amplitude is bounded and $A(0)=1$.
+> \frac{\sqrt k\, C_k}{\mathrm i\,e^{\theta_0^2-2k\theta_0}}=\int_{|w|\le v_0\sqrt k} A(w/\sqrt k)e^{-2k[\theta(w/\sqrt k)-\theta_0]}\,dw :: Substitute $w=\sqrt k\,v$ into @crosspole42.
+> 2k[\theta(w/\sqrt k)-\theta_0]\longrightarrow w^2 :: Use @curvature42 at fixed $w$.
+> \frac{\sqrt k\, C_k}{\mathrm i\,e^{\theta_0^2-2k\theta_0}}\longrightarrow\int_{\mathbb R}e^{-w^2}\,dw=\sqrt\pi :: Dominate by $\|A\|_\infty e^{-2c_1w^2}$.
+> \omega(h_Ah_C)\sim\mathrm i\sqrt{\pi/k}\,e^{\theta_0^2-3\pi k/2} :: In @crosspole42 the path remainder divided by the leading size is $O(\sqrt k\,e^{-2k(d_2-\theta_0)})$, which tends to zero.
+A numerical check can remove the leading exponential before integrating. This avoids dividing two numbers too small to store. Denote the normalized residue by $c_k$.
+=polenumbers42 [DEFINED] c_k=\sqrt{k/\pi}\int_{-1/2}^{1/2}A(v)e^{-2k[\theta(v)-\theta_0]}\,dv :: Divide the middle expression in @limitpole42 by $\sqrt\pi$.
+> c_8\simeq1.040962,\qquad c_{96}\simeq1.007195,\qquad c_{384}\simeq1.001774 :: Evaluate the integral at the three frequencies.
+It remains to check that this term survives the four-field average. Moving a high-frequency factor left past a low-frequency factor on the other arc contributes a minus sign because the supports are disjoint. Its contraction with a low-frequency factor is then bounded by a single-arc square.
+=wick42 |\omega(h_jl_i)|^2\le\omega(h_jh_j^*)\omega(l_i^*l_i)=O(e^{-2\pi k}) :: Cauchy–Schwarz on the vacuum vectors, @pole42 and @boundfield42.
+> \rho(X_k)=\omega(h_A l_A)\omega(h_C l_C)-\omega(h_A h_C)\omega(l_A l_C)+\omega(h_A l_C)\omega(l_A h_C) :: Pair the first field with the second, third or fourth in order by the Wick rule of A4203.
+> =-\omega(h_A h_C)\omega(l_A l_C)+O(e^{-2\pi k}) :: Each other term contains two high-low contractions. Move $h_C$ across $l_A$ in the last one.
+> |\rho(X_k)|\sim c_2 k^{-1/2}e^{-3\pi k/2},\quad c_2=\sqrt\pi\,e^{\theta_0^2}|\omega(l_A l_C)|>0 :: Use @limitpole42 and the nonzero integral at zero frequency.
+The rival estimate @pairmoment42 would force a faster exponential for $3/4<r<1$.
+=conflict42 |\rho(X_k)|\le\sqrt{M_r}\,\pi^{1-r}\sigma(X_kX_k^*)^{r/2} :: Assume $M_r$ finite with $3/4<r<1$ and use @smear42.
+> =O(e^{-2\pi r k}) :: Apply @independent42.
+> \frac{|\rho(X_k)|}{k^{-1/2}e^{-3\pi k/2}}=O(\sqrt k\,e^{-2\pi(r-3/4)k})\longrightarrow0 :: The assumed exponent is strictly larger.
+This contradicts the strictly positive limit $c_2$ in @wick42.
+### Returning to the address cost
+If $P_N$ of @onesite42 grew too slowly, a threshold just above the address cost could be crossed only rarely. This would make some forbidden moment finite. To spell out the quantifiers, temporarily assume the upper limiting logarithmic growth rate is below one quarter. Take $\alpha$ between that upper limit and one quarter.
+=address42 \mathbb E(J-\log N)_+\le N^{\alpha-1} :: Divide $P_N\le N^\alpha$ by $N$, for all sufficiently large integers.
+> [DEFINED] N(t)=\lfloor e^{t-1}\rfloor,\quad e^{t-1}/2\le N(t)\le e^{t-1} :: Use $t$ large enough that the unrounded value exceeds two.
+> \mathbf1_{\{J>t\}}\le(J-\log N(t))_+ :: On that event the surplus exceeds one.
+> \Pr(J>t)\le N(t)^{\alpha-1}=O(e^{-(1-\alpha)t}) :: Average and use the lower bound for $N(t)$ since the power is negative.
+> e^{rJ}\le e^{rJ_+}=1+\int_0^\infty re^{rt}\mathbf1_{\{J>t\}}\,dt :: Integrate up to the positive part for $r>0$.
+> \mathbb E e^{rJ}\le 1+\int_0^\infty re^{rt}\Pr(J>t)\,dt<\infty\quad(3/4<r<\min(1,1-\alpha)) :: Exchange nonnegative integrals and use the exponential decay.
+Such $r$ exist because $\alpha<1/4$. For any such $r$, the zero limit in @conflict42 contradicts the positive limit in @wick42. The same infinite moment also ensures that the right tail has unbounded support, so $P_N>0$ and the logarithms used in the argument exist.
+=seeddiverges \mathbb E e^{rJ}=\infty\qquad(3/4<r<1) :: The finite moment would contradict @wick42.
+> \limsup_{N\to\infty}\frac{\log P_N}{\log N}\ge\frac14 :: The smaller upper limit would contradict the first line by @address42.
+!LEDGER|R160|The obstruction uses the full seed modular law and even tests on each of two chiral arcs. The argument leaves the endpoint $r=3/4$ undecided.
+!LEDGER|R114|The predicted sum @onesite42 grows without bound on a subsequence although the actual additive information stays bounded. A bounded total error at fixed row length one is impossible.
+The single-copy surplus counts a real spectral tail. The failure occurs when one assigns that entire surplus to the information that a laboratory can extract after averaging over all addresses.
+## 42.5 | The missing coefficient at the tie
+For rows of growing length the additive coefficient is known. The fixed-length test just ruled out a reduction to single copies. Can the complementary comparison alone give the full coefficient?
+At $y=0$ the input divergence and the additive information have the same limit after division by $B$. The experiment on the full pair sees only the part of the input divergence retained in compression.
+=wreathgap D_i(0)=\log g-L(0)=I_O(0)+\log g-NI_0 :: Use @certainty42 and @size42.
+> I_M(0)=I_O(0)+D_i(0)-\Delta(0) :: Eliminate $T$ by @loss42.
+> =2I_O(0)+\log g-NI_0-\Delta(0) :: Insert the first line.
+> I_M(0)/B=2\gamma-\Delta(0)/B+o(1) :: Divide by $B$ and use @critical42 and @wreathtie.
+> 0\le\Delta(0)/B\le\gamma+o(1) :: Apply @wreathodd at zero.
+For the numerical binary control of @binary42, a loss of half the allowance would leave a coefficient halfway between the two bounds.
+=half42 [ASSUMED] \Delta(0)/B\longrightarrow\gamma/2 :: Illustrate this possible fraction.
+> 2\gamma-\gamma/2=3\gamma/2\simeq0.26424 :: Use the control value $0.17616$ for $\gamma$.
+Neither the fraction nor the numerical control is a measurement of the Ising coefficient. Even convergence of the full coefficient would require convergence of the scaled loss, by the third and fourth lines of @wreathgap.
+!LEDGER|R106|The coefficient of the full tie information and existence of its limit are open. Saturating the upper bound requires $\Delta(0)=o(B)$.
+The remaining question can be phrased as an experiment on a single specified channel. We next ask how accurately one would have to undo that channel.
+## 42.6 | Recovering a preparation
+A laboratory receives one of two preparations through a channel. It knows the channel and the reference preparation. Can it restore the missing part of the signal by an operation that would restore the reference exactly? The information bound in @wreathgap does not tell us how much accuracy is needed in such a reconstruction.
+!INPUT|A4204|
+### Choosing the direction of the channel
+Keep the geometry of @middle42 at a fixed displacement $y$. In this section $\rho$ and $\sigma$ refer to the input states of this channel, in place of the one-copy states. The input algebra is $\mathcal A=S$ on $H_O$, the commutant of the two gaps in the invariant theory. The output algebra is $\mathcal B$ of @comparison42 on $H_M$, the joint full pair. A measurement at the output becomes an observable at the input. A state travels the other way.
+=statechannel42 [DEFINED] \Phi:\mathcal B\to\mathcal A,\quad \Phi(x)=V_0^* x V_0,\qquad\mathcal N\zeta=\zeta\circ\Phi :: Use the vacuum isometry $V_0:H_O\to H_M$ of @phiu38.
+> [DEFINED] \rho=\rho_S,\qquad \sigma=\rho K_B,\qquad \eta=\mathcal N\sigma :: Use the intermediate expectation in @certainty42.
+> \mathcal N\rho=\omega_M,\qquad\eta=\omega_M E_M :: Use @comparison42.
+> [DEFINED] D_i=D_{\rm rel}(\rho\Vert\sigma),\qquad D_o=D_{\rm rel}(\mathcal N\rho\Vert\eta)=T(y) :: Apply @certainty42 and @comparison42.
+> \Delta(y)=D_i-D_o :: Use @loss42.
+The isometry preserves norms and sends the invariant vacuum to the full vacuum. Thus compression preserves the identity, is normal by its vector matrix elements and is completely positive by compression at each matrix size. The input and output vacuum states are faithful by cyclicity on complementary open regions. The two expectations are faithful, so the two reference states are faithful too. Finally, @orderindex38 gives a state-order bound from the index.
+=stateorder42 K_B(x)\ge x/g\qquad(x\ge0) :: The index of the upper inclusion in @middle42 is $g$.
+> \sigma(x)\ge\rho(x)/g :: Apply the input state.
+> D_i\le\log g :: Apply @ordercost37 with $s=1/g$.
+> 0\le D_o\le D_i :: Apply @comparison42.
+Take a recovery on states $\mathcal R$ whose action on observables is normal, unital and completely positive. We require $\mathcal R\eta=\sigma$. In particular, the device that discards its input and prepares $\sigma$ always qualifies. To judge any such device, compare $\rho$ with the returned state $\tau=\mathcal R\mathcal N\rho$.
+### The two overlap conventions
+Root fidelity is the largest overlap attainable by representing both states by unit vectors, allowing a supremum if needed. The two vectors can live in any one common representation of the observable algebra.
+=root42 [DEFINED] F(\rho,\tau)=\sup|\langle u,v\rangle| :: Require $\rho(a)=\langle u,\pi(a)u\rangle$ and $\tau(a)=\langle v,\pi(a)v\rangle$ in the same representation $\pi$.
+> 0\le F(\rho,\tau)\le1 :: Use unit lengths and Cauchy–Schwarz.
+This agrees with the version of the overlap used in the recovery theorem below. Write $\xi_\rho,\xi_\tau$ for the standard vectors. A representing vector $u$ gives an isometry on the closure of the orbit of $\xi_\rho$, extended by zero on its orthogonal complement. Use $W_v$ for the other such map.
+=overlap42 [DEFINED] W_u(a\xi_\rho)=\pi(a)u,\qquad \|\pi(a)u\|^2=\rho(a^*a)=\|a\xi_\rho\|^2 :: The norm identity gives the isometry.
+> W_u a(b\xi_\rho)=\pi(ab)u=\pi(a)W_u(b\xi_\rho) :: Apply the definition to $ab$.
+> W_u a=\pi(a) W_u :: The two bounded maps agree on the closed orbit by approximation. Its orthogonal complement is invariant under $a$ because $a^*$ preserves the orbit. Both maps vanish there.
+> W_u^* W_v\in\mathcal A',\qquad\|W_u^*W_v\|\le1 :: Take the adjoint intertwining relation for $a^*$ and compose.
+> \langle u,v\rangle=\langle\xi_\rho,W_u^*W_v\xi_\tau\rangle :: Use the identity observable in the first line.
+Conversely, each contraction $C$ in the commutant gives two representing vectors on the direct sum of two copies of standard space. The observable acts on both copies in the same way.
+=realize42 [DEFINED] u=(\xi_\rho,0),\qquad v=(C\xi_\tau,\sqrt{1-C^*C}\,\xi_\tau) :: Use the positive square root in the commutant.
+> \langle v,(a\oplus a)v\rangle=\langle\xi_\tau,a(C^*C+1-C^*C)\xi_\tau\rangle=\tau(a) :: Commute both factors through $a$.
+> F(\rho,\tau)=\sup_{C\in\mathcal A',\,\|C\|\le1}|\langle\xi_\rho,C\xi_\tau\rangle| :: The resulting overlap and @overlap42 give opposite bounds.
+For matrices, take the standard space of Hilbert–Schmidt operators. Then $C$ acts by right multiplication by a contraction. If one target is the pure state of a unit vector $\chi$, this recovers the square-root convention stated before @rootmatrix39.
+=pure42 \operatorname{Tr}(|\chi\rangle\langle\chi|\,\tau^{1/2}c)=\langle\tau^{1/2}\chi,c\chi\rangle :: Pair the two matrix square roots, with $c$ the right multiplier.
+> F(|\chi\rangle\langle\chi|,\tau)=\|\tau^{1/2}\chi\| :: A contraction can send $\chi$ to any unit vector. Align it with the first argument when nonzero.
+> F(|\chi\rangle\langle\chi|,\tau)^2=\langle\chi,\tau\chi\rangle :: Square the length.
+A four-ion preparation gives a scale for the difference between these two conventions. Monz and collaborators used an equal superposition of all four spins up and all four down as a target. With the phase chosen for the measured coherence, the two diagonal terms of its projection read the total population $P$, and the two off-diagonal terms read the coherence $C$, each sum weighted by one half.[^4]
+=ions42 [CITED] P=0.975,\qquad C=0.939,\qquad (P+C)/2=0.957\pm0.003 :: Four-ion column of the published table.[^4]
+> F=\sqrt{0.957}\simeq0.978264 :: Apply @pure42 to the central estimate.
+> \sqrt{0.954}\simeq0.976729,\qquad\sqrt{0.960}\simeq0.979796 :: Transform the two reported one-standard-deviation endpoints.
+> 1-F\simeq0.021736 :: Subtract the central root from one.
+These are overlap measurements on a finite quantum preparation. Taking one minus the reported 0.957 directly would give 0.043, nearly twice the root error.
+### Passing both preparations through the same device
+A common channel can increase the overlap. We need the direction of this statement even if the vectors in @root42 live in different representations from the one defining the compression. Here is the Hilbert space construction that lets us keep their inner product.
+Let $\Phi:\mathcal B\to\mathcal A$ be any unital completely positive map, with $\mathcal A$ represented by $\pi$ on $H$. On finite sums of formal tensors of observables and vectors use the following inner product, linear in the second entry.
+=dilate42 [DEFINED] \langle x\otimes u,y\otimes v\rangle_\Phi=\langle u,\pi(\Phi(x^*y))v\rangle :: Extend by sesquilinearity.
+> [x_i^*x_j]_{ij}\ge0 :: For the row $X=(x_1,\ldots,x_n)$ the matrix equals $X^*X$.
+> [\pi(\Phi(x_i^*x_j))]_{ij}\ge0 :: Complete positivity and the representation preserve matrix order.
+> \left\|\sum_i x_i\otimes u_i\right\|_\Phi^2\ge0 :: Test this matrix on the column of vectors $u_i$.
+Quotient by the zero-length vectors and complete to a Hilbert space $H_\Phi$. Multiplication on the first factor is well defined there, since the same positivity test gives a uniform bound.
+=firstaction42 [x_i^*b^*b x_j]_{ij}\le\|b\|^2[x_i^*x_j]_{ij} :: Multiply $\|b\|^2-b^*b\ge0$ on both sides by the row and its adjoint.
+> \left\|\sum_i b x_i\otimes u_i\right\|_\Phi\le\|b\|\left\|\sum_i x_i\otimes u_i\right\|_\Phi :: Apply the matrix test of @dilate42 and take square roots.
+> [DEFINED] \pi_\Phi(b)(x\otimes u)=b x\otimes u,\qquad V u=1\otimes u :: The first bound gives a bounded extension to the completion. For the second, @dilate42 at $x=1$ gives the original norm by unitality.
+> \langle V u,\pi_\Phi(b)Vv\rangle_\Phi=\langle u,\pi(\Phi(b))v\rangle :: Substitute in @dilate42.
+The left action respects multiplication and the identity. Taking an adjoint inside @dilate42 shows that it also respects adjoints, so it is a representation. For every pair $u,v$ representing $\rho,\tau$, the two vectors $V u,V v$ now represent the two output states. Their inner product has not changed.
+=channelroot42 F(\rho\Phi,\tau\Phi)\ge|\langle Vu,Vv\rangle_\Phi|=|\langle u,v\rangle| :: This is one candidate in the output supremum.
+> F(\rho\Phi,\tau\Phi)\ge F(\rho,\tau) :: Take the input supremum.
+### The adjoint for the reference states
+We next construct a specific recovery, one that uses only the channel and the reference. Take the faithful reference states $\sigma,\eta=\sigma\Phi$ and use their standard vectors. The KMS inner product places the modular quarter power symmetrically. Write $\nabla_\zeta,\mathsf J_\zeta$ for the modular operator and conjugation at a faithful state $\zeta$.
+=kms42 [DEFINED] (x,y)_\zeta=\langle\nabla_\zeta^{1/4}x\xi_\zeta,\nabla_\zeta^{1/4}y\xi_\zeta\rangle :: Use the first row of @tdpowers for the domains.
+> =\langle x\xi_\zeta,\nabla_\zeta^{1/2}y\xi_\zeta\rangle :: Move the self-adjoint quarter power.
+> =\langle x\xi_\zeta,\mathsf J_\zeta y^*\mathsf J_\zeta\xi_\zeta\rangle :: Use @tdpowers and @tcfix.
+> (1,y)_\zeta=\zeta(y) :: The half power fixes the state vector.
+The inner product is nondegenerate since the positive power has zero kernel and the state vector separates. We seek a normal unital completely positive operation $\Phi^\sharp:\mathcal A\to\mathcal B$ with
+=adjoint42 [DEFINED] (x,\Phi^\sharp(a))_\eta=(\Phi(x),a)_\sigma :: Require this for each $x\in\mathcal B$, $a\in\mathcal A$.
+> \eta(\Phi^\sharp(a))=\sigma(a) :: Use $x=1$ and @kms42.
+The first line specifies at most one operation. To see that it exists as a bounded operation on the algebras, return to @dilate42 with $\pi$ the standard representation of $\mathcal A$. We suppress this representation in the notation. Elements of $\mathcal A'$ act on the second factor. Indeed on a column of $n$ vectors let $D$ be the diagonal repetition of $c\in\mathcal A'$ and let $P$ be the positive matrix with entries $\Phi(x_i^*x_j)$.
+=secondaction42 D^*P D=P^{1/2}D^*D P^{1/2} :: All entries of $P$ commute with $c,c^*$.
+> \le\|c\|^2 P :: Use $D^*D\le\|c\|^2$.
+> [DEFINED] R(c)(x\otimes u)=x\otimes c u,\qquad \|R(c)\|\le\|c\| :: Test the matrix inequality as in @firstaction42.
+> R(c)\pi_\Phi(x)=\pi_\Phi(x)R(c) :: The operations act on different factors.
+This is a unital representation, since products act in order and the commutant property lets an adjoint pass through every matrix entry. It is normal. For an increasing bounded net of positive $c$ the matrix elements on finite sums of tensors converge to the corresponding elements at the supremum by normality of vector functionals. Uniform boundedness then extends convergence to arbitrary vectors.
+Now compare the standard output vector with the vector $V\xi_\sigma$ in the enlarged space. Both give the same state on $\mathcal B$.
+=transfer42 [DEFINED] U(x\xi_\eta)=x\otimes\xi_\sigma :: Use the output orbit.
+> \|x\otimes\xi_\sigma\|_\Phi^2=\sigma(\Phi(x^*x))=\eta(x^*x) :: Use @dilate42.
+> U x=\pi_\Phi(x)U :: The norm equality gives an isometry from the entire output space by cyclicity. Test the intertwining on its dense orbit.
+> [DEFINED] H(c)=U^*R(c)U\in\mathcal B' :: Compress @secondaction42. Intertwining and its adjoint give commutation with $\mathcal B$.
+> [DEFINED] \Phi^\sharp(a)=\mathsf J_\eta H(\mathsf J_\sigma a\mathsf J_\sigma)\mathsf J_\eta\in\mathcal B :: Use @modrules on each algebra.
+The two conjugations make the map linear. Each conjugation preserves positive matrices by the antiunitary acting on every coordinate. The middle operation is a compression of a normal unital representation. The resulting map is therefore normal, unital and completely positive. Its pairing is the desired one.
+=verifyadjoint42 (x,\Phi^\sharp(a))_\eta=\langle x\xi_\eta,H(\mathsf J_\sigma a^*\mathsf J_\sigma)\xi_\eta\rangle :: Apply @kms42 and cancel the outside conjugations of @transfer42.
+> =\langle x\otimes\xi_\sigma,1\otimes\mathsf J_\sigma a^*\mathsf J_\sigma\xi_\sigma\rangle_\Phi :: Use the definition of $H$.
+> =\langle \xi_\sigma,\Phi(x^*)\mathsf J_\sigma a^*\mathsf J_\sigma\xi_\sigma\rangle :: Use @dilate42.
+> =(\Phi(x),a)_\sigma :: The map preserves adjoints, so @kms42 applies.
+### Averaging the rotations
+Write $\gamma_t^\zeta$ for modular time in the reference state $\zeta$. Rotate the input observable by time $t$ in $\sigma$, apply the adjoint and rotate the result by time $-t$ in $\eta$. The two rotations preserve the corresponding reference means.
+=rotated42 [DEFINED] \Phi^\sharp_t=\gamma^\eta_{-t}\circ\Phi^\sharp\circ\gamma^\sigma_t :: Use the two modular groups from @modrules.
+> \eta\Phi^\sharp_t=\eta\Phi^\sharp\gamma^\sigma_t=\sigma\gamma^\sigma_t=\sigma :: Apply @tcfix and @adjoint42.
+> [DEFINED] w(t)=\frac{\pi}{1+\cosh(2\pi t)}=\frac\pi2\operatorname{sech}^2(\pi t) :: Use the double-angle identity.
+> \int_{\mathbb R}w(t)\,dt=\tfrac12[\tanh(\pi t)]_{-\infty}^\infty=1 :: Integrate the derivative.
+> [DEFINED] \Psi(a)=\int_{\mathbb R}w(t)\Phi^\sharp_t(a)\,dt,\qquad \mathcal R_*\zeta=\zeta\circ\Psi :: Average observables weakly. Here the star labels this specific recovery on states.
+> \mathcal R_*\eta=\sigma :: Integrate the second line.
+The weak integral can be taken by pairing with every normal functional. In fact a vector functional varies continuously in norm under modular time since its two vectors vary continuously in Hilbert norm. For each vector the squared change integrates the squared phase difference against its finite spectral measure. This tends to zero by @ninedom with bound four. Changing the two vectors in turn bounds the change of the functional on the unit ball by Cauchy–Schwarz. A normal positive functional has such a vector in standard form. A general normal functional is a linear combination of four positive ones by the Jordan decomposition of its real and imaginary parts as at @reward38. Thus on the state side each modular motion acts continuously in norm. The preadjoint of $\Phi^\sharp$ is bounded, and the modular motions are isometries. Consequently their composed action on each functional is norm continuous and bounded. Integrating it against the probability density gives a normal functional, so the displayed map on observables is normal. Unitality and complete positivity hold at every time and pass to the integral by testing on vectors at each matrix size.
+The recovery theorem of Faulkner and Hollands uses the same KMS adjoint and the opposite sign of $t$ in each rotation.[^5] The density in @rotated42 is even, so changing variables gives exactly their average. The theorem requires a normal unital 2-positive map in the direction of $\Phi$, normal input states and a faithful reference. All these conditions hold by @statechannel42 and the paragraph following it. Its commutant formula for fidelity agrees with @realize42. Requiring norm one there gives the same supremum by scaling nonzero contractions.
+=universal42 [CITED] -2\log F(\rho,\mathcal R_*\mathcal N\rho)\le D_i-D_o :: Apply the general recovery theorem to $\Phi$ and the reference $\sigma$.[^5]
+> F(\rho,\mathcal R_*\mathcal N\rho)\ge\exp[-\Delta(y)/2] :: Divide by minus two and exponentiate.
+This bound is useful when the absolute loss is small. For example, a loss of $\sqrt B$ has ratio $1/\sqrt B$ to $B$ and guarantees only $e^{-\sqrt B/2}$, which tends to zero as $B$ grows. We need an estimate in the reverse direction.
+### Comparing the results of a binary test
+Allow any recovery $\mathcal R$ preserving the reference. Write $F=F(\rho,\tau)$ for the root fidelity with $\tau=\mathcal R\mathcal N\rho$. A binary measurement with effect $X$ produces probabilities $p=\rho(X)$ and $q=\tau(X)$ for yes. Take any two vectors in @root42 and suppress the common representation.
+=binaryroot42 \langle u,v\rangle=\langle\sqrt X u,\sqrt X v\rangle+\langle\sqrt{1-X}u,\sqrt{1-X}v\rangle :: Add both outcomes.
+> |\langle u,v\rangle|\le\sqrt{pq}+\sqrt{(1-p)(1-q)} :: Cauchy–Schwarz on the two terms.
+> F\le\sqrt{pq}+\sqrt{(1-p)(1-q)} :: The right side is independent of the representing vectors.
+> (\sqrt p-\sqrt q)^2+(\sqrt{1-p}-\sqrt{1-q})^2\le2(1-F) :: Expand both squares and subtract twice the last upper bound from two.
+> \sqrt p\le\sqrt q+\sqrt{2(1-F)} :: Drop the other square before taking square roots.
+In particular $F=1$ forces agreement on all effects, hence equality of the states. Indeed any positive observable is a nonnegative multiple of an effect, and each bounded observable is a linear combination of positive ones.
+Choose the binary measurement separately for each penalty. Put $H=\log g$. Both input states of the comparison with the reference, $\rho$ and $\tau$, are bounded by $g\sigma$. The second bound follows by applying the two positive state maps to the first.
+=curves42 \tau=\mathcal R\mathcal N\rho\le g\mathcal R\mathcal N\sigma=g\sigma :: Use @stateorder42 and reference preservation.
+> [DEFINED] C_\zeta(v)=\sup_{0\le X\le1}(\zeta-e^v\sigma)(X)\quad(\zeta=\rho,\tau) :: Use the log penalty as argument.
+> C_\zeta(v)=0\quad(v\ge H) :: The zero effect is optimal by domination.
+> 0\le C_\zeta(v)-C_\zeta(v')\le e^{v'}-e^v\le g(v'-v)\quad(0\le v\le v'\le H) :: For each fixed effect use $0\le\sigma(X)\le1$, then take suprema and apply the mean value theorem.
+Thus each curve is Lipschitz on this interval and hence absolutely continuous. Equivalently we can integrate its almost everywhere derivative, as for the test law of Section 39.4. At a differentiability point of $C_\rho$ select a maximizing effect $X_v$ by @test39. Hold this effect fixed as the penalty changes.
+=tangent42 C_\rho(w)\ge\rho(X_v)-e^w\sigma(X_v),\qquad C_\rho(v)=\rho(X_v)-e^v\sigma(X_v) :: Use optimality at $v$.
+> [DEFINED] z(v)=-C_\rho'(v)=e^v\sigma(X_v) :: The difference in the first inequality has a minimum at $w=v$ and zero derivative there.
+> p=\rho(X_v)=C_\rho(v)+z(v) :: Restore the penalty.
+> q=\tau(X_v)\le C_\tau(v)+z(v) :: The same effect is allowed in the other supremum.
+> \sqrt{C_\rho(v)+z(v)}\le\sqrt{C_\tau(v)+z(v)}+\sqrt{2(1-F)} :: Insert into @binaryroot42.
+The final inequality has no test left in it. It holds almost everywhere without choosing a measurable family of maximizing effects. Set $z=0$ on the exceptional set. Integrate this comparison in second norm over $[0,H]$. The needed area estimate is the normal-state bound of @logarea39 used in @sum42.
+=areas42 [DEFINED] r=\int_0^H z(v)\,dv=C_\rho(0)-C_\rho(H)=C_\rho(0)\in[0,1] :: Absolute continuity and @curves42.
+> (D_i-1)_+\le\int_0^H C_\rho(v)\,dv :: Use the upper entropy bound in @sum42 and nonnegativity.
+> \int_0^H C_\tau(v)\,dv\le D_{\rm rel}(\tau\Vert\sigma) :: Use the lower entropy bound for this pair.
+> D_{\rm rel}(\tau\Vert\sigma)\le D_o :: Apply the recovery to both outputs in @statechannel42.
+For the last step the observable map of the recovery is unital and completely positive. The trial argument of @compresstest37 applies because @firstaction42 realizes it as compression of a representation. In this realization both quadratic comparisons use the projection onto the isometry range. In particular no faithfulness of $\tau$ is needed, by the last supremum in @optrials.
+=integrate42 \|\sqrt{C_\rho+z}\|_2\le\|\sqrt{C_\tau+z}\|_2+\|\sqrt{2(1-F)}\|_2 :: Apply monotonicity of the norm and the triangle inequality to @tangent42.
+> \sqrt{(D_i-1)_++r}\le\sqrt{D_o+r}+\sqrt{2(1-F)H} :: Integrate the squared terms by @areas42. The constant term uses interval length $H$.
+If $D_i\le D_o+1$, the positive part in the next bound is zero. Otherwise increasing $r$ decreases the difference of square roots. Rationalizing makes this monotonicity visible even when the second root vanishes.
+=rational42 \sqrt{D_i-1+r}-\sqrt{D_o+r}=\frac{D_i-1-D_o}{\sqrt{D_i-1+r}+\sqrt{D_o+r}} :: Multiply by the sum of the roots for $D_i>D_o+1$.
+> \ge\frac{D_i-1-D_o}{\sqrt{D_i}+\sqrt{D_o+1}} :: Replace $r$ by one in the increasing denominator.
+> =\sqrt{D_i}-\sqrt{D_o+1} :: Factor the numerator.
+The preceding bounds apply to every reference-preserving recovery. At the critical scaling $B=b\sqrt m$, consider any subsequence on which the output divergence divided by $B$ converges to $t(u)$.
+=wreathrecover (\sqrt{D_i}-\sqrt{D_o+1})_+^2\le2(1-F)\log g :: Use @integrate42 and @rational42, including the zero case.
+> \frac{\log g}{B\sqrt m}\longrightarrow I_0 :: Apply @critical42 and $B\sqrt m=N$.
+> D_i/B\longrightarrow h(u),\qquad 0\le t(u)\le h(u) :: Use @allowance42 and @stateorder42.
+> \sqrt m(1-F)\ge\frac{B\sqrt m}{2\log g}\left(\sqrt{D_i/B}-\sqrt{(D_o+1)/B}\right)_+^2 :: Divide by $2\log g$ and rescale the roots for $g>1$.
+> \liminf\sqrt m(1-F)\ge\frac{(\sqrt{h(u)}-\sqrt{t(u)})^2}{2I_0} :: Pass to the lower limit along this subsequence.
+In particular if the error times $\sqrt m$ goes to zero, every such $t(u)$ equals $h(u)$. The ratios $D_o/B$ are bounded by @stateorder42 and @allowance42. If they failed to converge to $h(u)$, some subsequence a fixed distance away would have a convergent further subsequence, a contradiction.
+=implications42 1-F=o(m^{-1/2})\quad\Longrightarrow\quad\Delta(y)=o(B) :: By @wreathrecover and the preceding argument, $D_i/B$ and $D_o/B$ have the same limit. Subtract as in @statechannel42.
+> \Delta(y)=o(B)\quad\Longrightarrow\quad-2\log F(\rho,\mathcal R_*\mathcal N\rho)=o(B) :: Use @universal42 and nonnegativity.
+!LEDGER|R115|The first sufficient condition applies to any reference-preserving recovery in A4204. The second uses the specified average of rotated adjoints.
+### Two erasure experiments
+How much weaker is the condition that $F$ just tends to one? Keep the values of $g,m,B$ but use a classical bit with probabilities $p$ under the signal and $q$ under the reference for reading one. Erase the entire input, leaving only the scalar observable. Then $D_o=0$. The only map restoring the reference returns that same state for every preparation. The binary upper bound on fidelity is exact because vectors with coordinates equal to the square roots of the probabilities attain it in the diagonal representation.
+=erase42 [DEFINED] h_2(p)=-p\log p-(1-p)\log(1-p) :: Binary entropy in nats.
+> \Delta=p\log(1/q)-h_2(p)-(1-p)\log(1-q) :: Expand the binary relative entropy.
+> F=\sqrt{pq}+\sqrt{(1-p)(1-q)} :: The returned probability is $q$.
+First take a rare signal with a still rarer reference event. Fix $\alpha>0$ and use sufficiently large $m$ so both probabilities are strictly between zero and one.
+=rare42 [DEFINED] p=\alpha/\sqrt m,\qquad q=1/g :: The group order grows exponentially in $N$ by @wreathrecover.
+> p\le gq,\qquad 1-p\le g-1=g(1-q) :: Use $g\ge2$ for domination on both outcomes.
+> \Delta/B=p(\log g)/B+O(1/B)\longrightarrow\alpha I_0 :: Use @erase42 with $h_2(p)\le\log2$ and $-\log(1-q)\le\log2$.
+> \sqrt{pq}=o(p),\qquad \sqrt{1-q}=1+o(p) :: Exponential decay makes $q/p\to0$.
+> F=1-p/2+o(p)\longrightarrow1 :: Taylor expansion of $\sqrt{1-p}$ at zero in @erase42.
+In the other direction a subleading information loss can still distinguish almost disjoint preparations. Exchange the roles of rare and common between the two preparations on a slower exponential scale.
+=opposite42 [DEFINED] q=e^{-\sqrt B},\qquad p=1-q :: Use the same erasure.
+> \log(gq)=\log g-\sqrt B\longrightarrow\infty :: Use @wreathrecover.
+> p\le gq,\qquad 1-p=q\le g(1-q) :: For large $B$ the first right side exceeds one and $q<1/2$.
+> \Delta=(1-q)\sqrt B-h_2(q)-q\log(1-q)\sim\sqrt B=o(B) :: Substitute into @erase42. Both subtracted terms stay bounded.
+> F=2\sqrt{q(1-q)}\longrightarrow0 :: Both square roots in @erase42 coincide.
+For example, using the trial value $I_0=0.10988834\ldots$ from @binary42 to set the block length gives the following contrast at the same row count.
+=eraseexample42 [DEFINED] b=65536,\qquad \alpha=0.35,\quad m=\lceil\log b/I_0\rceil=101 :: Use the rounding in @critical42.
+> (\Delta/B,F)\simeq(0.050960,0.982433) :: Insert @rare42 into @erase42.
+> (\Delta/B,F)\simeq(0.001232,1.18\cdot10^{-176}) :: Use @opposite42 and evaluate $\sqrt q$ as $e^{-\sqrt B/2}$.
+!LEDGER|R152|Neither direction of equivalence between $F\to1$ and $\Delta=o(B)$ follows from the recovery estimates and state domination. The two erasures test those implications alone.
+To evaluate the specified operation on the entire algebras one needs the two reference modular flows. The row calculation determined the limiting information in the additive pair, leaving these flows unevaluated.
+## 42.7 | Equal losses and different thresholds
+Suppose a recovery experiment determined the exact scaled loss at the tie. Would that tell us whether a positive fraction of the response occurs at a single threshold? A loss at one point fixes a height. A mass at one threshold changes a slope. We can separate the two by constructing two candidate profiles obeying the bounds already proved.
+Keep $0<p<1$ fixed. For the first profile mix a sharp corner with the normal curve of @normal42. For the second reduce the width of the normal distribution. Write $h_a(u)$ for the positive-part average with standard deviation $a>0$.
+=profiles42 [DEFINED] h_a(u)=\mathbb E(u+a Z)_+=a\varphi(u/a)+u\Phi_0(u/a) :: Use @normal42 at variance $a^2$.
+> [DEFINED] t_1(u)=(1-p)u_++p h(u),\qquad t_2(u)=h_{p\sqrt V}(u) :: These are proposed values of $T(y)/B$.
+> t_j(u)-t_j(-u)=u\quad(j=1,2) :: The difference in @normal42 is independent of the positive width. The sharp terms satisfy $u_+-(-u)_+=u$.
+> t_1(0)=p\gamma,\qquad t_2(0)=p\sqrt{V/(2\pi)}=p\gamma :: Use the formula at zero.
+> h(0)-t_j(0)=(1-p)\gamma :: Subtract from the limiting input allowance in @allowance42.
+Each profile is convex and nondecreasing because every positive part being averaged has these properties. Jensen's inequality gives $h_a(u)\ge u_+$, and therefore both profiles satisfy the lower bound in @wreathodd. For the upper bound compare the normal curves as the width changes.
+=widthderivative42 \partial_a h_a(u)=\varphi(u/a)-\frac{u}a\varphi'(u/a)-\frac{u^2}{a^2}\varphi(u/a) :: Use the product and chain rules in @profiles42.
+> =\varphi(u/a)>0 :: Differentiating the exponential gives $\varphi'(v)=-v\varphi(v)$, so the last two terms cancel.
+> u_+\le t_2(u)\le h(u) :: Use $0<p\sqrt V<\sqrt V$.
+> u_+\le t_1(u)\le h(u) :: Average the two endpoints of the interval.
+For either choice the full scaled information would be $h(u)+t_j(u)$. To read a threshold law from such a curve, use @threshold42 with the original displacement $s$ of either sign. In the variable $u$ the threshold is $W_N=\lambda_* Z_N/2$.
+=scaleoflaw42 I_M(s/\sqrt m)/B=\lambda_*\,\mathbb E(s-Z_N)_+ :: Apply the positive-part representation with argument $s/\sqrt m$ and $N/B=\sqrt m$.
+> =2\mathbb E(u-W_N)_+ :: Insert $u=\lambda_*s/2$ and pull out the factor two.
+> [DEFINED] G_j(u)=\tfrac12[h(u)+t_j(u)] :: Divide the proposed full answer by two.
+Let $\mathcal N_a$ denote the centered normal probability law with standard deviation $a$ and let $\delta_0$ denote unit mass at zero. The even normal density gives the same average with $u-aZ$ as with $u+aZ$. Thus the two candidate functions come from the following probability laws.
+=laws42 [DEFINED] \nu_1^*=\frac{1+p}{2}\mathcal N_{\sqrt V}+\frac{1-p}{2}\delta_0 :: The component at zero contributes $u_+$.
+> [DEFINED] \nu_2^*=\tfrac12\mathcal N_{\sqrt V}+\tfrac12\mathcal N_{p\sqrt V} :: Mix two smooth distributions.
+> G_j(u)=\int (u-z)_+\,d\nu_j^*(z) :: Substitute @profiles42 and @scaleoflaw42.
+The two candidate laws have finite first absolute moments because their components are normal laws and a point mass at zero. The derivative calculation in @hinge41 therefore applies to @laws42. The right derivative counts $z\le u$ and the left derivative counts $z<u$. Their difference is the mass at $u$. This use of the derivative rule makes no assumption that a field realizes either law.
+=wreathlaw G_1'(0+)-G_1'(0-)=\nu_1^*(\{0\})=(1-p)/2 :: Only the point mass in @laws42 contributes.
+> G_2'(0+)-G_2'(0-)=\nu_2^*(\{0\})=0 :: Both components have densities.
+> G_1'(0-)=3/8,\qquad G_1'(0+)=5/8\quad(p=1/2) :: Half the continuous mass is to the left of zero. Add the atom for the right derivative.
+The change of units from $W_N$ to $Z_N$ preserves the mass at zero. Figure 42.1 uses $p=1/2$. The first plot subtracts half the displacement from each twist reading so that the two sides can be compared directly. The second plots the cumulative probabilities of the full laws in @laws42.
+%threshold42
+!LEDGER|R116|The actual fidelity rate, threshold law and mass at zero are open. The profiles demonstrate the ambiguity of the bounds. Neither is identified with the vacuum.
+An experiment that determines the twist cost at the tie can therefore leave a question about the very center of the transition. To detect a mass there, one needs information on how the response changes on both sides.
+## exercises | Exercises
+### 1. Two rows with a shared alphabet
+In @bits42 compute the information between the two banks after the row shuffle, and again after independent cyclic rotations inside the two rows as well. Use the histogram of row types. Check the bounds in @cosets42.
+### 2. Half a fluctuation above the threshold
+Fix a real number $a$ and take $b=\lceil\exp(m I_0-a\sqrt m)\rceil$. What is the limiting additive information divided by $b\sqrt m$ at the tie? For $a=\sqrt V/2$ compute the answer in units of $\sqrt V$.
+### 3. A competing exponential
+A proposed estimate of the seed moment in Section 42.4 uses $r=4/5$. Compare the predicted exponential upper bound on the vacuum signal with the actual asymptotic scale, keeping the power of $k$. At $k=100$ what is the ratio of the two scales before including their unknown prefactors?
+### 4. A required recovery precision
+Suppose at a fixed $u$ a subsequence satisfies $\Delta(y)/B\ge\epsilon>0$. Use @wreathrecover to lower bound the lower limit of $\sqrt m(1-F)$ on that subsequence by a constant depending only on $\epsilon,I_0,h(u)$.
+### 5. Resolving the central mass
+For $p=1/2$ in @profiles42 take the symmetric second difference of each $G_j$ about zero with step $a>0$. Divide by $a$, then let $a$ tend to zero. Repeat the comparison for the twist profiles $t_j$.
+## solutions | Worked solutions
+<details><summary>1. Two rows with a shared alphabet</summary>
+For either action, two ordered arrays have the same histogram of row types exactly when some group element sends one array to the other. The uniform shuffle with the allowed rotations makes the output uniform within each orbit, since the relabelings to any two outputs are in bijection by left multiplication. Thus the output determines the histogram and reveals nothing further about the input. For two independent row types of law $p$ the order is lost only when the types differ. Conditioned on their unordered pair both orders then have equal probability.
+=histogram42 H(\text{histogram})=2H(p)-\left(1-\sum_i p_i^2\right)\log2 :: Subtract the conditional entropy of the order from that of two independent types.
+> I_H=4\log2-\tfrac34\log2=\tfrac{13}4\log2\simeq2.25273 :: Four equally likely binary strings give four types under the shuffle alone.
+> [DEFINED] p=(1/4,1/2,1/4),\qquad H(p)=\tfrac32\log2 :: With rotations the middle type combines $01$ and $10$.
+> I_O=3\log2-\tfrac58\log2=\tfrac{19}8\log2\simeq1.64622 :: The coincidence probability is $1/16+1/4+1/16=3/8$.
+> I_H-I_O=\tfrac78\log2\le2\log2 :: The allowance for rotation is $b\log m$.
+> 2U-2\log2=\tfrac12\log2\le I_O :: Use $U=\tfrac54\log2$ from @bits42 for the lower bound in @cosets42.
+> I_O\le 2U+2\log2-\log(2!)=\tfrac72\log2 :: Apply @cosets42 to $b=m=2$.
+</details>
+<details><summary>2. Half a fluctuation above the threshold</summary>
+The exponent tends to infinity because $I_0>0$. Put $q=\exp(m I_0-a\sqrt m)$.
+=detune42 0\le\log b-\log q\le\log(1+1/q)\le1/q :: The ceiling adds less than one. Use @logineq.
+> (m I_0-\log b)/\sqrt m=a+O(1/(q\sqrt m)) :: Subtract the exponent and divide by $\sqrt m$.
+> I_O(0)/(b\sqrt m)\longrightarrow h(a) :: Apply the bounded case of @regimes42. The one-Lipschitz bound for $h$ there sends the rounding error to zero.
+> h(\sqrt V/2)/\sqrt V=\varphi(1/2)+\tfrac12\Phi_0(1/2)\simeq0.69780 :: Evaluate @normal42.
+</details>
+<details><summary>3. A competing exponential</summary>
+The reference probability bound has exponent $4\pi k$. Raising to power $r/2$ gives the rate in @conflict42.
+=compete42 2\pi r-3\pi/2=8\pi/5-3\pi/2=\pi/10 :: Subtract the exponent of the measured contraction.
+> \frac{e^{-2\pi r k}}{k^{-1/2} e^{-3\pi k/2}}=\sqrt k\,e^{-\pi k/10}\to0 :: Exponential decay outweighs the square root.
+> 10e^{-10\pi}\simeq2.27\cdot10^{-13} :: Insert $k=100$.
+This last comparison illustrates the rates. An unknown prefactor in the proposed bound could be large, so the contradiction uses the limit.
+</details>
+<details><summary>4. A required recovery precision</summary>
+Take a further subsequence attaining the lower limit of the scaled error. If this limit is infinite the bound already holds. Otherwise pass to a further subsequence where $D_o/B$ converges, which is possible since $D_i/B$ converges.
+=accuracy42 t(u)\le h(u)-\epsilon :: Take limits in $D_o/B\le D_i/B-\epsilon$.
+> \sqrt{h(u)}-\sqrt{t(u)}=\frac{h(u)-t(u)}{\sqrt{h(u)}+\sqrt{t(u)}} :: Rationalize. The normal average $h(u)$ is positive.
+> \ge\frac{\epsilon}{2\sqrt{h(u)}} :: Bound numerator below and denominator above.
+> \liminf\sqrt m(1-F)\ge\frac{\epsilon^2}{8 I_0 h(u)} :: Square and divide by $2 I_0$ in @wreathrecover.
+</details>
+<details><summary>5. Resolving the central mass</summary>
+Write $f$ for either of the displayed full profiles or either twist profile. The symmetric comparison divides by one power of the step.
+=second42 \frac{f(a)-2f(0)+f(-a)}a=\frac{f(a)-f(0)}a-\frac{f(0)-f(-a)}a :: Split the numerator.
+> \longrightarrow f'(0+)-f'(0-) :: Take one-sided derivatives.
+> G_1'(0+)-G_1'(0-)=1/4,\qquad G_2'(0+)-G_2'(0-)=0 :: Use @wreathlaw.
+> t_j'(0+)-t_j'(0-)=2[G_j'(0+)-G_j'(0-)] :: Use @scaleoflaw42. The common term $h$ is differentiable by @normal42.
+The twist readings would give one half and zero. Their normalization differs by a factor of two from that of the threshold law.
+</details>

@@ -1,0 +1,538 @@
+# Reflected entropy, crossings and copies
+Four laboratories sit around a circle. One source contracts a tensor at each laboratory using just the four edges. A second source sends a share of a common four-site state to each laboratory, along with the ends of entangled pairs on the incident edges. On every prescribed cut whose cost grows, §29.8 found agreement at leading order. When both the central and link dimensions grew, the entropies of an adjacent pair still differed by half a nat in the limit. Can a measurement on pairs distinguish the sources at leading order? We reconstruct the densities of the neighboring pairs 12 and 34 and the neighboring pair 23. For the first two pairs we compute a quantity called reflected entropy. Subtracting their average from the ordinary entropy of the third pair gives a signal that separates the sources at leading order when the logarithm of the central leg dimension stays at least a fixed positive fraction of the logarithm of the ring bond dimension. In the matched cutoff limit for a circle in the conformal vacuum this difference is a correction to the crossing cut that depends only on the central charge and the angle at which two geodesics meet. It vanishes at a right angle.
+The experiment begins with ordinary tomography. A laboratory records statistics in many bases on repeated preparations. Two laboratories together can reconstruct their joint density, including coherences that a histogram in one basis misses. We will see the size of such a coherence signal in a four-ion experiment. Even perfect knowledge of both crossing differences will leave an ambiguity about the source. At the end we ask how many copies any test needs to certify a bound on the dimensions carried by the edges.
+## 30.1 | A doubled pair in the two random preparations
+Two qubits are measured along the same axis. Half the time both read zero and half the time both read one. The source might send a Bell pair. It might also choose a common bit by a fair coin toss. To see how the difference enters an entropy, give each qubit a copy register and form the canonical vector of @canon27. This is a prescription for writing a vector from a density matrix. It requires no operation that clones an unknown state.
+!INPUT|A3001|
+For a pair $ij$ group the two remaining laboratories as the purifying party of A2702. Write $a,b$ for the basis labels at the pair, $a',b'$ for their copies. The measured subsystem in the enlarged space consists of site $i$ and its own copy. Denote the realigned positive square root by $C$. We return to the notation of @filtertests, where $S_R$ measures the entropy of the doubled site. In §29.8 the subscript in $S_{\rm R}$ identified the ring preparation.
+=reflected30 [DEFINED] C_{aa',bb'}=(\sqrt{\rho_{ij}})_{ab,a'b'} :: @realign27
+> \Tr CC^*=\Tr\rho_{ij}=1 :: @canon27, entry permutation preserves squared length
+> [DEFINED] S_R(i:j)=S(CC^*) :: A3001, von Neumann entropy of the doubled site
+> S_R(i:j)=S_R(j:i) :: @equal on the pure canonical vector
+We call this quantity the reflected entropy. Chapter 27 used the collision entropy of these same probabilities. Here each probability weights its own negative logarithm, as in @von. For a Bell pair we have a pure state. For the coin the two records are orthogonal on both qubits.
+=bell30 [DEFINED] \ket v=(\ket{00}+\ket{11})/\sqrt2 :: Bell source
+> \operatorname{spec}_+(CC^*)=(1/4,1/4,1/4,1/4) :: @purecopy27 with Schmidt probabilities $1/2,1/2$
+> S_R^{\rm Bell}=\log4 :: @classical on four equal probabilities
+> [DEFINED] \rho_{\rm bit}=(\ket{00}\bra{00}+\ket{11}\bra{11})/2 :: classical source
+> C_{\rm bit}=\operatorname{diag}(1,0,0,1)/\sqrt2 :: two realigned entries from @fairrecord27 in order $00,01,10,11$
+> S_R^{\rm bit}=\log2 :: two squared singular values of $1/2$
+In both cases either qubit alone is maximally mixed. Reconstructing the off-diagonal matrix element between $00$ and $11$ distinguishes the sources. For the two random preparations of Chapter 29 a preferred measurement basis is unavailable. Our calculation will compare the spectra of the doubled sites.
+!INPUT|A3002|
+Use $p,b,m,x$ for the natural logarithms of $P,B,M,X$ in that order. In the ring R isolate a pair of neighbors. They share a bond. Two more bonds connect the pair to the rest. In the preparation I first set aside the encoding unitaries and the edge links. This leaves a single random vector $g$ on four sites of dimension $P$. The letters R and I name the two preparations only when used as arguments or in prose. In a matrix formula $I$ denotes the identity.
+=sizes30 M=4\cdot4=16,\qquad X=4\cdot4^2=64 :: A3002 at $P=B=4$
+> M^2=256,\qquad X^2=4096 :: dimensions on two open bonds and on two physical sites
+> \log M^2=2\log16\simeq5.545177 :: entropy in nats of a flat law on the open bonds
+We will find nearly this flat law on the doubled first site as the dimensions grow. In the central vector a single product direction will instead contain most of the probability. Since both claims concern random sources, use the conventions for errors in probability in @probability28.
+!LEDGER|R185|Under A3001 and A3002 set $u=M/X+X^{-1/2}$ and $r=(8/(3\pi))^2$. On adjacent pairs of R, $S_R=2m+o_{\mathbb P}(m)$, with error $o_{\mathbb P}(1)$ if $x\sqrt u\to0$. On adjacent pairs of $g$, $S_R\le2(1-r)p+o_{\mathbb P}(p)$. The product probability used to bound the largest reflected weight from below tends to $r$.
+### A large product probability in the central vector
+At a doubled site take the normalized vector of the identity matrix. Projecting both doubled sites onto these vectors measures one component of the canonical vector. The squared overlap with any unit product is at most the largest Schmidt probability. This is the identity test of @identitycontact28, applied before imposing any small-rank assumption.
+=identity30 [DEFINED] f=P^{-1/2}\sum_{a=1}^P\ket{a\bar a},\qquad\rho=\rho_{12}(g) :: local identity vector and pair density
+> \lambda_{\max}(CC^*)\ge|\langle f\otimes f,\operatorname{vec}\sqrt\rho\rangle|^2 :: @identitycontact28
+> =(\Tr\sqrt\rho/P)^2 :: the two local dimensions equal $P$
+> \Tr\sqrt\rho/P=P^{-2}\sum_{j=1}^{P^2}\sqrt{P^2\lambda_j} :: eigenvalues $\lambda_j$ of $\rho$ including zeros
+The split of $g$ between the pair and its complement is balanced, with dimension $P^2$ on each side. Let $\mu_P$ be the empirical law of the scaled eigenvalues and $\mu$ its limit in @treebalanced. To apply that result to an unbounded test, check that our function is continuous at zero and grows at most as a polynomial.
+=trunctest30 \int t\,d\mu_P=\sum_j\lambda_j=1 :: normalization
+> \lim_{t\downarrow0}\sqrt t=0 :: the positive square root extends to the endpoint
+> 0\le\sqrt t\le 1+t\quad(t\ge0) :: use one below one and $t$ above
+The square root therefore belongs to the class of tests in @treebalanced. Its empirical mean is the amplitude in @identity30.
+=central30 \Tr\sqrt\rho/P\xrightarrow{\mathbb P}\int\sqrt t\,d\mu :: @treebalanced with @trunctest30 and the split of @ringdistance
+> \int\sqrt t\,d\mu=8/(3\pi) :: square-root integral in @treehalf
+> |\langle f\otimes f,\operatorname{vec}\sqrt\rho\rangle|^2=r+o_{\mathbb P}(1) :: square the converging amplitude
+> r\simeq0.720506 :: evaluate
+The measured probability is a lower bound on the largest probability $w$. Collect all other outcomes into one group. Write $H$ for Shannon entropy and $h_2$ for the binary entropy in @classical, with the endpoint values of @coinentropy. When this group has positive weight its conditional law $v$ has at most $P^2-1$ entries.
+=centralentropy30 S_R(1:2)=h_2(w)+(1-w)H(v) :: @recordcost27 with the singleton and its complement
+> \le\log2+(1-w)\log(P^2-1) :: the binary maximum after @bbalance and the entropy bound @radiationrange24
+> \le\log2+2p(1-w) :: increase the number of allowed entries
+> \le2(1-r)p+o_{\mathbb P}(p) :: @identity30, @central30 and $\log2/p\to0$
+> 2(1-r)\simeq0.558988 :: substitute the product probability limit
+For $w=1$ omit the empty group. The entropy is zero and the upper estimate still holds. The identity probability computed from the pair density thus gives an upper estimate without finding the small reflected probabilities one at a time.
+### The two-site map in the ring
+The ring calculation takes a different route. First approximate the pair density by a matrix made from the two tensors of the pair alone. Then take its square root and realign it. In this order we can see the original shared bond and its copy separately.
+Take independent circular Gaussian tensors $T^{(l)}$ with entry variance $1/(XM)$ at sites $l=1,2,3,4$. Use the independent standard Gaussians of A2402 with the convention of @exp24. To identify the law of the direction write $Y$ for the vector of real and imaginary coordinates of one tensor.
+=scaledtensor30 [DEFINED] T_{iak}=(U_{iak}+\mathrm i V_{iak})/\sqrt{2XM} :: independent real standard normals $U_{iak},V_{iak}$
+> \mathbb E|T_{iak}|^2=(1+1)/(2XM)=1/(XM) :: unit second moments
+> \sqrt{2XM}\,Y\sim N(0,I_{2XM^2}) :: two real coordinates per entry
+> \frac Y{\|Y\|}=\frac{\sqrt{2XM}\,Y}{\|\sqrt{2XM}\,Y\|} :: the positive scale cancels
+By @spheredensity27 the direction is uniform on the real sphere. Under the complex identification this is the Haar unit vector of A3002, since each unitary is orthogonal in the real coordinates. All four radial factors cancel on normalizing the contraction. Its all-first component is a polynomial taking value one when every tensor has just its first entry equal to one. The zero set has probability zero by @polynomialzero28 applied to the real part. Thus final normalization is defined almost surely.
+Let $i,j$ label sites 1 and 2. Call the open bond between 4 and 1 $a$ and the bond between 2 and 3 $b'$. Use the same column order on both pairs. Superscript $T$ means transpose without conjugation. The factor $\sqrt M$ in each map sets the mean squared length of a column to one.
+=map30 [DEFINED] n=M^2,\qquad F_{ij,ab'}=\sqrt M\sum_k T^{(1)}_{iak}T^{(2)}_{jkb'} :: sum the shared bond
+> [DEFINED] H_{hl,ab'}=\sqrt M\sum_s T^{(3)}_{hb's}T^{(4)}_{lsa} :: remaining pair with open labels reversed
+> [DEFINED] G=F^*F,\qquad J=H^*H :: column Gram matrices
+> \widehat X=FH^T/M :: match the open labels and undo both map factors
+> \widehat\rho_{12}=\widehat X\widehat X^* :: trace out sites 3 and 4 before normalization
+> =FJ^TF^*/n :: $H^T\bar H=(H^*H)^T$
+We will use the squared discrepancy from an isometry per column. Norms of matrices are Schatten norms. The second norm is the square root of the sum of squared entries in absolute value. Average the products with @tensorwick. Each match to a conjugate identifies all the indices at that vertex and contributes one variance.
+=gram30 \mathbb E\Tr G=M X^2 M^2 M\,(XM)^{-2} :: prefactor, physical labels, open labels, common inner label and two variances
+> =M^2=n :: cancel powers
+In the second moment write $I_1,I_2$ for composite physical indices and $A_1,A_2$ for composite open indices. A trace around the square interchanges the open indices and keeps the physical ones in place.
+=grampins30 \Tr G^2=\sum_{A_1,A_2}G_{A_1A_2}G_{A_2A_1} :: trace the product
+> =\sum_{I_1,I_2,A_1,A_2}\bar F_{I_1A_1}F_{I_1A_2}\bar F_{I_2A_2}F_{I_2A_1} :: expand each Gram entry
+Each vertex has two matches. Set $s_l=0$ when each unconjugated occurrence matches the conjugate beside it and $s_l=1$ when the matches cross. At vertex $l$ a crossing merges the two physical labels but undoes the interchange of its open labels. Along the inner bond the two ends impose the same identification when the matches agree. When they disagree the two internal labels must coincide.
+=gramerror30 \frac{\mathbb E\Tr G^2}{n}=\sum_{s_1,s_2=0}^1\frac{X^{4-s_1-s_2}M^{2+s_1+s_2}M^{2-|s_1-s_2|}}{(XM)^4} :: free labels in @grampins30, $M^2/n=1$
+> =1+1/X+1/X+M^2/X^2 :: choices $00,01,10,11$
+> \mathbb E\|G-I\|_2^2/n=\mathbb E\Tr G^2/n-2\mathbb E\Tr G/n+1 :: expand the Hermitian square
+> =2/X+(M/X)^2 :: @gram30
+> \le 2u^2 :: $u=M/X+X^{-1/2}$
+> \Pr\{\|G-I\|_2/\sqrt n>Ku\}\le2/K^2 :: the nonnegative square exceeds $K^2u^2$ on this event
+> \|G-I\|_2/\sqrt n=O_{\mathbb P}(u) :: take $K$ large
+The map $H$ uses two fresh tensors of the same law in reversed column order. The column permutation conjugates the Gram matrix and preserves the identity and the second norm. We can thus use the last bound for $J$ as well.
+=gramsizes30 2/64+(16/64)^2=0.09375 :: mean squared discrepancy at @sizes30
+> 2/4096+(256/4096)^2=0.00439453125 :: $P=B=16$ gives $M=256$, $X=4096$
+These are exact expectations for the maps. We still have to estimate the error in the entropy of a normalized state.
+### Replacing the complementary pair by an identity
+In @map30 set $J^T$ to $I$ for a moment. The resulting matrix $\sigma=FF^*/n$ depends on the two observed tensors alone. It can have trace different from one. To justify this replacement in trace norm, test the error against an arbitrary contraction $V$ on the physical pair. Write $K=J^T-I$.
+=tracetest30 |\Tr(VFKF^*)|=|\Tr((F^*VF)K)| :: @tracepair for compatible rectangular products
+> \le\|F^*VF\|_2\|K\|_2 :: Cauchy–Schwarz using @matrixip with first argument $(F^*VF)^*$
+> \le\|F^*\|_4\|VF\|_4\|K\|_2 :: @fourbound
+> \le\|F\|_4^2\|K\|_2 :: @ndideal with exponent four, $V$ a contraction
+> =\|G\|_2\|J-I\|_2 :: @ndfourinputs and transpose preserves the entry sum
+> \|\widehat\rho_{12}-\sigma\|_1\le\|G\|_2\|J-I\|_2/n :: divide by $n$ and take the supremum in @tracepair
+The second norm of the identity supplies one factor of $\sqrt n$. The other comes from the error per open direction. Let $\nu$ be the trace of the unnormalized density.
+=normalize30 \|G\|_2/\sqrt n\le1+\|G-I\|_2/\sqrt n :: @ndtriangle at exponent two
+> =1+O_{\mathbb P}(u) :: @gramerror30
+> \|\widehat\rho_{12}-\sigma\|_1=O_{\mathbb P}(u) :: @tracetest30 and the estimate for $J$, with $u\to0$
+> |\Tr\sigma-1|=|\Tr(G-I)|/n :: cycle $FF^*$ and subtract the identity trace
+> \le\|G-I\|_2/\sqrt n :: @matrixip against the identity
+> |\nu-1|\le\|\widehat\rho_{12}-\sigma\|_1+|\Tr\sigma-1| :: @tracepair using the identity
+> =O_{\mathbb P}(u) :: @gramerror30
+Now the normalized density is $\rho_{12}=\widehat\rho_{12}/\nu$. The normalization changes only the lengths of the eigenvalues, all with the same sign.
+=normalized30 \|\rho_{12}-\widehat\rho_{12}\|_1=|1-\nu|\,\|\rho_{12}\|_1 :: factor out the scalar
+> =|1-\nu| :: positive density of trace one
+> \|\rho_{12}-\sigma\|_1\le|1-\nu|+\|\widehat\rho_{12}-\sigma\|_1 :: @ndtriangle at exponent one
+> =O_{\mathbb P}(u) :: @normalize30
+### Approximating the positive square root
+If $F$ were exactly isometric, $FF^*$ would be a projection and its own positive square root. For the approximate statement it suffices to compare the corresponding eigenvalues. The scalar bound below holds even at a zero eigenvalue.
+=root30 \|\sqrt{\rho_{12}}-\sqrt\sigma\|_2^2\le\|\rho_{12}-\sigma\|_1 :: @test27 allows unequal traces
+> =O_{\mathbb P}(u) :: @normalized30
+> |\sqrt\lambda-\lambda|=\sqrt\lambda\,|1-\sqrt\lambda| :: $\lambda\ge0$
+> \le(1+\sqrt\lambda)|1-\sqrt\lambda|=|1-\lambda| :: increase the first factor
+> \|\sqrt\sigma-FF^*/M\|_2^2=\frac1n\sum_{j=1}^n(\sqrt{\lambda_j(G)}-\lambda_j(G))^2 :: $FF^*$ and $G$ have the same positive spectrum
+> \le\|G-I\|_2^2/n :: square the scalar bound and sum
+> \|\sqrt{\rho_{12}}-FF^*/M\|_2\le O_{\mathbb P}(\sqrt u)+O_{\mathbb P}(u) :: triangle inequality after taking roots, @gramerror30
+> =O_{\mathbb P}(\sqrt u) :: eventually $u\le1$
+The approximation has removed the matrix square root from the random expression. The remaining quadratic expression in $F$ lets us see exactly which labels run from site 1 to site 2.
+### The shared bond and its copy
+In $FF^*$ each external label joins two entries at the same site. Only the inner bond and its copy join the two sites. At site 1 define a matrix $A$ with one row for each pair of physical labels and one column for each pair of inner labels. At site 2 interchange the two virtual positions in $T$, so that again the outer label is summed. Subscripts on $A$ now indicate sites.
+=doublemap30 [DEFINED] A_{ii',kk'}=\sqrt M\sum_a T_{iak}\overline{T_{i'ak'}} :: contract one outer label
+> (FF^*/M)_{ij,i'j'}=\sum_{a,b',k,k'} T^{(1)}_{iak}\bar T^{(1)}_{i'ak'}T^{(2)}_{jkb'}\bar T^{(2)}_{j'k'b'} :: @map30
+> =\frac1M\sum_{k,k'}(A_1)_{ii',kk'}(A_2)_{jj',kk'} :: sum $a,b'$ separately
+> \operatorname{realign}(FF^*/M)=A_1 A_2^T/M :: @reflected30 groups the doubled sites
+We want both column sets to be close to orthonormal. The two copies of an entry in $A$ come from the same tensor. The previous two-vertex estimate therefore cannot be used for the Gram matrix $D=A^*A$.
+For the mean trace, the two matches in @tensorwick have different effects. A match across the absolute square forces the two outer labels to agree but imposes no condition on $i,i',k,k'$. A match inside each factor forces $i=i'$ and $k=k'$ but allows both outer labels to vary.
+=doublemean30 \Tr D=\sum_{i,i',k,k'}|A_{ii',kk'}|^2 :: sum column lengths squared
+> \mathbb E\Tr D/n=\frac{M}{n(XM)^2}(X^2 M^3+XM^3) :: the two counts and two variances
+> =1+1/X :: $n=M^2$
+For the next moment use $I_1=(i,i')$, $I_2=(j,j')$, $K_1=(k,k')$ and $K_2=(l,l')$. In the displayed product there are four unconjugated tensor entries, one per factor, and four conjugated ones.
+=doublepins30 \Tr D^2=\sum_{I_1,I_2,K_1,K_2}A_{I_1 K_1}\bar A_{I_2 K_1}A_{I_2 K_2}\bar A_{I_1 K_2} :: trace $(AA^*)^2$ by @tracepair
+> (i,j',j,i')\ \longleftrightarrow\ (i',j,j',i) :: physical labels in the unbarred and barred entries
+> (k,k',l,l')\ \longleftrightarrow\ (k',k,l',l) :: inner labels in those entries
+> (a_1,a_2,a_3,a_4)\ \longleftrightarrow\ (a_1,a_2,a_3,a_4) :: one outer sum per factor
+The three reorderings are $\alpha=(14)(23)$, $\beta=(12)(34)$ and the identity. A match $\pi$ between the two lists leaves one free label per cycle of the relative permutation, as in @tensorwick. Write $|\tau|$ for four minus the number of cycles of $\tau$. This is the distance to the identity in transpositions by @tensorlength.
+=perms30 [DEFINED] a=|\pi^{-1}\alpha|,\quad b'=|\pi^{-1}\beta|,\quad d=|\pi| :: distances for the three lists
+> \mathbb E\Tr D^2/n=\frac{M^2}{n}\sum_{\pi\in S_4}\frac{X^{4-a}M^{4-b'}M^{4-d}}{(XM)^4} :: @tensorwick, four factors $\sqrt M$ and four variances
+> =\sum_{\pi\in S_4}(M/X)^a M^{4-a-b'-d} :: use $n=M^2$ and collect powers
+A positive exponent on the last factor could let a match grow with $M$. The permutations $\alpha,\beta$ are those of @copyfour27. Their relative product from @threecopies27 is also a double transposition. Each of the three distances between reference permutations is therefore two.
+=permdistance30 a+b'\ge2,\qquad a+d\ge2,\qquad b'+d\ge2 :: triangle inequalities from @tensorlength
+> 2(a+b'+d)\ge6 :: add
+> a+b'+d\ge3 :: divide by two
+Equality in the sum would force equality in all three original inequalities. We can test this possibility using the two intermediate permutations of Chapter 27.
+=middlepins30 a+b'=a+d=b'+d=2 :: conditions for equality
+> b'-d=(a+b')-(a+d)=0 :: subtract the first two sums
+> 2d=b'+d=2 :: $b'=d$ and the third sum
+> b'=d=1 :: divide by two
+> a=2-b'=1 :: first sum
+> \pi\in\{(1234),(1432)\} :: @middletwo27 gives the only permutations one transposition from each of $\alpha,\beta$
+> d=4-1=3 :: each listed permutation has one cycle
+The two requirements on $d$ are incompatible. This rules out the entire borderline contribution.
+=permbound30 a+b'+d\ge4 :: integer distances and exclusion of equality at three
+> \mathbb E\Tr D^2/n\le1+23 M/X :: $\pi=\alpha$ has $(a,b',d)=(0,2,2)$, all 23 others have $a\ge1$ and $M/X<1$
+> \mathbb E\|D-I\|_2^2/n=\mathbb E\Tr D^2/n-2(1+1/X)+1 :: @doublemean30
+> \le23M/X :: discard $-2/X$
+> \|D-I\|_2/\sqrt n=O_{\mathbb P}(\sqrt{M/X}) :: square estimate as in @gramerror30 with constant 23
+### From the column error to an entropy
+For each site take the polar decomposition $A=U\sqrt D$. Extend $U$ isometrically on the kernel by completing orthonormal columns. There are $X^2$ available rows for $M^2$ columns. Write $E=\sqrt D-I$. The terms linear in $E$ need its second norm. The product of two errors needs their fourth norms, since a second-norm estimate on each factor separately could give a factor of $M$ too many.
+=polar30 |\sqrt\lambda-1|=|\lambda-1|/(\sqrt\lambda+1)\le|\lambda-1| :: all $\lambda\ge0$
+> |\sqrt\lambda-1|^2\le|\lambda-1| :: multiply the equality by $|\sqrt\lambda-1|\le\sqrt\lambda+1$
+> \|E\|_2\le\|D-I\|_2,\qquad\|E\|_4^2\le\|D-I\|_2 :: square each inequality, sum over eigenvalues and take roots
+> \|E_1 E_2^T\|_2\le\|E_1\|_4\|E_2\|_4 :: @fourbound, transposition exchanges and conjugates the singular bases
+> \le\sqrt{\|D_1-I\|_2\|D_2-I\|_2} :: take the fourth-norm bound on each factor
+Set $C_0=U_1U_2^T/M$. We can remove the outer isometries when measuring the error. For any middle matrix $Y$ of size $n$ the cancellation works with a transpose on the right.
+=isometric30 U_2^T\bar U_2=\overline{U_2^*U_2}=I :: conjugate the column inner products
+> \|U_1 Y U_2^T\|_2^2=\Tr(\bar U_2 Y^* U_1^*U_1 Y U_2^T) :: @matrixip
+> =\Tr(Y^*Y U_2^T\bar U_2) :: $U_1^*U_1=I$ and @tracepair
+> =\|Y\|_2^2 :: cancel and use @matrixip
+Applying this identity leaves the three terms that contain column errors.
+=flaterror30 A_1 A_2^T/M-C_0=U_1(E_1+E_2^T+E_1E_2^T)U_2^T/M :: expand the two polar factors
+> \|A_1 A_2^T/M-C_0\|_2\le\frac{\|E_1\|_2+\|E_2\|_2+\|E_1E_2^T\|_2}{\sqrt n} :: @isometric30 and @ndtriangle
+> =O_{\mathbb P}(\sqrt{M/X}) :: @polar30 and @permbound30 on both sites
+> \|C-C_0\|_2\le\|\sqrt{\rho_{12}}-FF^*/M\|_2+\|A_1 A_2^T/M-C_0\|_2 :: @doublemap30 and realignment preserves the entry norm
+> =O_{\mathbb P}(\sqrt u) :: @root30 and $M/X\le u$
+Now the comparison is between two unit vectors. This permits the entropy estimate of Chapter 27 even though an intermediate matrix had trace different from one.
+=ringreflection C_0 C_0^*=U_1 U_1^*/M^2 :: @isometric30 cancels the middle pair
+> \operatorname{spec}_+(C_0 C_0^*)=(1/n,\ldots,1/n)\quad(n\text{ entries}) :: rank $n$ projection divided by $n$
+> S(C_0 C_0^*)=\log n=2m :: flat normalized law
+> |S_R(1:2)-2m|\le20\log(X^2)\|C-C_0\|_2 :: @lipentropy27 on measured dimension $X^2\ge3$
+> =40x\|C-C_0\|_2 :: $\log(X^2)=2x$
+> =O_{\mathbb P}(x\sqrt u) :: @flaterror30
+> u=1/B+1/(\sqrt P B) :: substitute A3002
+> |S_R(1:2)-2m|/m=O_{\mathbb P}(1/\sqrt B) :: $x/m=(p+2b)/(p+b)<2$
+Both $P$ and $B$ grow. The relative error tends to zero in probability. If $x\sqrt u$ tends to zero the absolute error does too. Starting at sites 2, 3 or 4 only relabels the four independent tensors in @map30. The central Haar law is also invariant under these rotations. Adding four failure probabilities gives each conclusion on all four edges at once. We now have a reflected entropy estimate for the ring and one for the central vector. The full second source still contains the encoded links.
+## 30.2 | Subtracting the edge contributions separates the sources
+The laboratory receives a whole encoded site of I, while @centralentropy30 tested only the central vector. How can the laboratory remove the entropies of the links without knowing which registers carry them? Consider a Bell pair on edge 12 with sites 3 and 4 in pure states. Sites 2 and 3 together contain one end of that link.
+=edgereading30 S(23)=\log2+0 :: one maximally mixed qubit and an independent pure site
+> S_R(1:2)=2\log2 :: @bell30
+> S_R(3:4)=0 :: @purecopy27 on a product
+> S(23)-\tfrac12[S_R(1:2)+S_R(3:4)]=\log2-\tfrac12(2\log2+0)=0 :: subtract the link contribution
+The cut between 23 and 41 crosses edges 12 and 34. For the other cut start the labeling one site later. Use the following differences, called defects, on any pure four-site input.
+=defects30 [DEFINED] \Delta=S(23)-\tfrac12[S_R(1:2)+S_R(3:4)] :: A3001
+> [DEFINED] \Delta'=S(34)-\tfrac12[S_R(2:3)+S_R(4:1)] :: rotate once
+Each defect uses only pair densities. A second rotation exchanges the reflected terms and takes the ordinary region to its complement. We use this fact in §30.5.
+!LEDGER|R026|Under A3001 and A3002 either defect $\delta$ satisfies $\delta({\rm R})=o_{\mathbb P}(m)$ and $2rp+o_{\mathbb P}(p)\le\delta({\rm I})\le2p$. The separation is of order $m$ for $p=\Omega(m)$. At fixed $1<x/m<2$ the ring defects tend to zero in probability.
+### The encodings preserve the subtraction
+A site isometry acts together with its conjugate on the doubled site by @isometries27. Both the ordinary marginal and the doubled marginal retain their positive spectra. For two independent sources we also need additivity. Denote the pair marginal of each by $\rho,\tau$ and write $C_\rho,C_\tau$ for the respective realignments.
+=addreflection30 \sqrt{\rho\otimes\tau}=\sqrt\rho\otimes\sqrt\tau :: @eigprod, take the positive root of each product eigenvalue
+> C_{\rho\otimes\tau}=C_\rho\otimes C_\tau :: @reflected30 after ordering each site's indices together
+> C_{\rho\otimes\tau}C_{\rho\otimes\tau}^*=(C_\rho C_\rho^*)\otimes(C_\tau C_\tau^*) :: multiply
+> S_R(\rho\otimes\tau)=S_R(\rho)+S_R(\tau) :: @add on the doubled site
+> \delta(\psi\otimes\phi)=\delta(\psi)+\delta(\phi) :: @add on the ordinary cut and @defects30
+It suffices to evaluate one edge at a time. On its own two ends a pure link with Schmidt probabilities $w_i$ has reflected probabilities $w_iw_j$ by @purecopy27. On a tested pair containing at most one end the link gives a product marginal. Its two factors vectorize within their own doubled sites, as in @purelink27.
+=linkvalues30 S_R(\text{both ends})=H(w)+H(w) :: @add on the two probability lists
+> S_R(\text{at most one end})=-1\log1=0 :: a single Schmidt probability
+> S(\text{cut crossing the link})=H(w) :: @twoschmidttrace and @von
+> S(\text{cut missing the link})=0 :: the retained part is pure
+For $\Delta$ the only edges with ends on opposite sides are 12 and 34. For $\Delta'$ they are 23 and 41. Each is tested on its own ends exactly once in the reflected sum. The four links in I have uniform weights of length $B$.
+=cancel30 \Delta({\rm links})=(b+b)-\tfrac12(2b+2b)=0 :: 12 and 34 contribute
+> \Delta'({\rm links})=(b+b)-\tfrac12(2b+2b)=0 :: 23 and 41 contribute
+> \delta({\rm I})=\delta(g) :: @addreflection30 and invariance under the site unitaries
+A diagonal link gives a useful control. The link 13 crosses both ordinary cuts, but no tested pair contains both ends. It adds its full endpoint entropy to both defects.
+### The scale measured by the detectors
+Take $P,B\to\infty$ together throughout this calculation, as in A3002. For the ring, @ringadjacent29 supplies the ordinary entropy on a normalized adjacent pair under A3002. The reflected error of §30.1 is larger than this ordinary error bound. For a function of a pair let $\operatorname{av}$ denote the mean on the two reflected pairs in the chosen crossing.
+=ringseparation \delta({\rm R})=2m+O_{\mathbb P}(B^{-2})-\operatorname{av} S_R :: @ringadjacent29 and @defects30
+> =2m+O_{\mathbb P}(B^{-2})-[2m+O_{\mathbb P}(x/\sqrt B)] :: @ringreflection on both pairs
+> =O_{\mathbb P}(x/\sqrt B) :: cancel and use $B^{-2}\le x/\sqrt B$ for large sizes
+> =o_{\mathbb P}(m) :: $x/m<2$ and $B\to\infty$
+For the central vector each ordinary pair cut has dimensions $P^2$ and $P^2$. Its entropy deficit tends to a half nat. This use of @ringdistance concerns the balanced central law. It needs no condition on the overlap of the two sources.
+=centraldefect30 \delta({\rm I})=2p-\tfrac12+o_{\mathbb P}(1)-\operatorname{av} S_R(g) :: @cancel30 and @treecross29 for the central vector of @ringdistance
+> \ge2p-\tfrac12+o_{\mathbb P}(1)-2(1-r)p-o_{\mathbb P}(p) :: @centralentropy30 on both pairs
+> =2rp+o_{\mathbb P}(p) :: $p\to\infty$
+> \delta({\rm I})\le 2p :: @radiationrange24 on $P^2$ ordinary outcomes and nonnegative reflected entropy
+The size of this signal depends on how much of the site belongs to the central vector. At equal $P$ and $B$ half the logarithm of the bond dimension comes from $P$.
+=equalrates30 p/m=p/(p+p)=1/2 :: take $P=B$
+> \delta({\rm I})/m\ge r+o_{\mathbb P}(1) :: @centraldefect30
+> r\simeq0.720506 :: @central30
+More generally the signal is extensive whenever $p/m$ stays bounded below by a positive constant. When $p/m$ tends to zero even the upper bound divided by $m$ tends to zero. For a fixed ratio $\lambda=x/m$ strictly between one and two the unscaled ring signal also tends to zero.
+=fixedrates30 b=x-m=(\lambda-1)m :: definitions of $x,m$
+> x/\sqrt B=\lambda m\exp[-(\lambda-1)m/2] :: $B=\exp b$
+> \longrightarrow0 :: fixed positive exponential rate dominates $m$
+> \delta({\rm R})=o_{\mathbb P}(1) :: @ringseparation
+At such a ratio either set of three reconstructed pair densities supplies a test separating the typical sources at large sizes. The estimate controls source fluctuations. It makes no allowance yet for statistical errors in reconstructing the densities.
+## 30.3 | One shared excitation gives two negative defects
+The random preparations gave a positive leading difference or a vanishing one. Can the subtraction give a strictly negative answer? We can investigate this with a target used in trapped-ion experiments. Four sites share one excitation. The location histogram is uniform both for a coherent state and for a classical lottery.
+=iontarget30 [DEFINED] \ket{W_4}=(\ket{1000}+\ket{0100}+\ket{0010}+\ket{0001})/2 :: four coherent amplitudes
+> [DEFINED] \rho_{\rm mix}=\tfrac14\sum_{j=1}^4\ket{e_j}\bra{e_j} :: $e_j$ has its one at $j$
+> \langle W_4|\rho_{\rm mix}|W_4\rangle=\tfrac14\sum_{j=1}^4|1/2|^2 :: apply the target projector
+> =1/4 :: four equal contributions
+Häffner and collaborators reconstructed the density matrix and adjusted local phases to maximize its fidelity with the target. Their uncertainty estimate comes from simulated projection noise. [^1] A local phase choice leaves each diagonal element of $\rho_{\rm mix}$ unchanged and cannot create off-diagonal elements in this mixture.
+=ion30 N=3^4\cdot100=8100 :: three measurement bases per ion and one hundred runs per setting [^1]
+> [CITED] F_{\rm exp}=0.846\pm0.011 :: phase-optimized four-ion fidelity [^1], Table 2
+> F_{\rm exp}-F_{\rm mix}=0.846-0.250\ \pm0.011 :: subtract the fixed mixture prediction
+> =0.596\pm0.011 :: excess target probability
+The excess tests coherence relative to the lottery. The fidelity alone leaves the pair spectra undetermined. We calculate the entropies for the ideal pure target. The local phase freedom is harmless by @isometries27.
+!LEDGER|R184|On the ideal four-qubit vector @iontarget30 both defects equal $-d_0$ with $d_0=H(q)-\log2>0$ and $q=(3+2\sqrt2,1,1,3-2\sqrt2)/8$.
+### The realigned matrix of two ions
+When the excitation is on the first pair, the other two ions carry no record of which member is excited. The coherence within the first pair therefore survives the trace. The alternative with no excitation on the first pair has an orthogonal state on the other pair.
+=wfour30 [DEFINED] \ket v=(\ket{01}+\ket{10})/\sqrt2 :: one excitation on a pair
+> \ket{W_4}=(\ket v\ket{00}+\ket{00}\ket v)/\sqrt2 :: group the four terms in @iontarget30
+> \rho_{12}=(\ket{00}\bra{00}+\ket v\bra v)/2 :: trace the orthogonal complementary states
+> S(12)=\log2 :: equal positive eigenvalues
+> \sqrt{\rho_{12}}=(\ket{00}\bra{00}+\ket v\bra v)/\sqrt2 :: positive spectral root
+> C=\frac1{2\sqrt2}\begin{pmatrix}2&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{pmatrix} :: @reflected30 in order $00,01,10,11$
+The matrix is real symmetric. We can square its eigenvalues to obtain the reflected probabilities. Before restoring the scale, use the middle two rows and columns as one block and the two ends as the other.
+=ionblocks30 \det\begin{pmatrix}t&-1\\-1&t\end{pmatrix}=t^2-1 :: middle block characteristic polynomial
+> t=\pm1 :: its roots
+> \det\begin{pmatrix}t-2&-1\\-1&t\end{pmatrix}=t^2-2t-1 :: end block characteristic polynomial
+> (t-1)^2=2 :: complete the square at a root
+> t=1\pm\sqrt2 :: both roots
+The reflected probabilities are the squares of these scaled eigenvalues.
+=negativecrossing q=\tfrac18(3+2\sqrt2,1,1,3-2\sqrt2) :: square all eigenvalues and restore the scale
+> S_R(1:2)=H(q)\simeq0.832991 :: @reflected30 with natural logarithms
+> [DEFINED] d_0=H(q)-\log2\simeq0.139844 :: excess over @wfour30
+> \Delta=\Delta'=\log2-\tfrac12[H(q)+H(q)]=-d_0 :: all permutations preserve the four amplitudes
+### A strict margin for the negative sign
+We will need a strict lower bound on $d_0$ when we combine positive and negative defects in §30.5. Rounding the entropy could lose that margin. First reduce the four probabilities to a binary entropy.
+=binaryion30 [DEFINED] t=(2+\sqrt2)/4,\qquad 1-t=(2-\sqrt2)/4 :: complementary probabilities
+> t(1-t)=1/8,\qquad t^2=(3+2\sqrt2)/8 :: multiply
+> q=(t,1-t)\otimes(t,1-t) :: @negativecrossing
+> H(q)=2h_2(t) :: @add
+> =-2t\log t-2(1-t)\log(1-t) :: @classical
+> =-\log[t(1-t)]-(2t-1)\log[t/(1-t)] :: collect the two logarithms
+> \frac t{1-t}=\frac{(2+\sqrt2)^2}{4-2} :: multiply by the conjugate of the denominator
+> =3+2\sqrt2=(1+\sqrt2)^2 :: expand
+> H(q)=3\log2-2(2t-1)\log(1+\sqrt2) :: substitute the product and ratio
+> =3\log2-\sqrt2\log(1+\sqrt2) :: $2t-1=1/\sqrt2$
+Use the odd logarithm series in @twelvetieslope. Both arguments below lie strictly inside the convergence interval. All terms are positive.
+=ionbound30 \sqrt2\log(1+\sqrt2)=\frac1{\sqrt2}\log\frac{1+1/\sqrt2}{1-1/\sqrt2} :: ratio in @binaryion30
+> =\sum_{j=0}^\infty\frac{2^{-j}}{2j+1} :: @twelvetieslope at $2u=1/\sqrt2$
+> \le 1+\tfrac16+\tfrac1{20}+\tfrac1{56}+\tfrac19\sum_{j=4}^\infty 2^{-j} :: use denominator nine in the tail
+> =1573/1260 :: tail sum $1/8$
+> \log2>2(1/3+1/81)=56/81 :: first two terms at $2u=1/3$
+> 1573/1260<(38/21)(56/81) :: cross multiplication
+> d_0>2\log2-(38/21)\log2 :: @binaryion30 and the two bounds
+> =(4/21)\log2 :: subtract
+The two measured pairs can therefore contribute more reflected entropy than twice the entropy of the ordinary cut. A sign test on arbitrary pure inputs would miss this possibility even for four qubits.
+## 30.4 | In the circle vacuum the two defects measure a crossing angle
+The negative ion example shows that positivity needs a physical explanation. Does the vacuum of a conformal field theory give a sign? Arrange the four laboratories as consecutive arcs of one spatial circle. Its vacuum fixes a very particular canonical vector for each adjacent pair. The two sums being compared now contain divergent endpoint entropies. We need to identify the endpoints before subtracting.
+!INPUT|A3004|
+Let $z_1,z_2,z_3,z_4$ be the successive distinct marks. Laboratory $i$ occupies the arc from $z_i$ to $z_{i+1}$, with subscripts read cyclically. Write $d_{ij}=|z_i-z_j|$. The two geodesics in the hyperbolic disk with ends 13 and 24 meet at an angle $\theta$. Its supplement gives the same sine.
+%angle30
+The two configurations use the cross-ratios in the examples at @symarcs. For a critical Ising vacuum with $c=1/2$ the following are the predicted readings in nats.
+=angleexample30 \Delta_{60^\circ}=-\tfrac1{12}\log[4(1/4)(3/4)] :: first cross-ratio in the formula below
+> =\tfrac1{12}\log(4/3)\simeq0.023974 :: acute angle
+> \Delta_{90^\circ}=-\tfrac1{12}\log[4(1/2)(1/2)] :: second cross-ratio
+> =0 :: right angle
+!LEDGER|R027|Under A3004 take $\eta=d_{12}d_{34}/(d_{13}d_{24})$. In the matched limit each neighboring pair has $S_R-I=(c/3)\log2$, with $I$ the mutual information. Both defects are $-(c/6)\log[4\eta(1-\eta)]=-(c/3)\log\sin\theta$. Their common zero occurs precisely at a right angle.
+### From the ordinary interval to the doubled interval
+Write $S_{ij}$ for the entropy of the entire arc from $z_i$ to $z_j$. This use of endpoint subscripts differs from the laboratory notation $S(ij)$. For example $S(23)=S_{24}$. Put a positive length cutoff $\epsilon_i$ and an additive constant $s_i$ at each mark. The single-interval vacuum formula on a periodic system uses circumference $L$ and interval length $\ell$. [^2] In the following entropy formulas equality means equality up to a term tending to zero as the cutoffs shrink at fixed marks.
+=ordinaryarc30 [ASSUMED] S_{ij}=\frac c3\log\left(\frac L{\pi\sqrt{\epsilon_i\epsilon_j}}\sin\frac{\pi\ell}L\right)+s_i+s_j :: A3004, half the cutoff logarithm at each end
+> =\frac c3\log\left(\frac{2R\sin(\ell/(2R))}{\sqrt{\epsilon_i\epsilon_j}}\right)+s_i+s_j :: circumference $L=2\pi R$
+> =\frac c3\log\frac{d_{ij}}{\sqrt{\epsilon_i\epsilon_j}}+s_i+s_j :: @fivechord on radius $R$
+Now take three successive marks $i,j,k$. Map their combined arc $ik$ to the positive ray. The common endpoint $j$ maps to an interior point $w_j>0$. In the angular preparation the density on the ray propagates around a full turn. Its square root propagates around half a turn.
+To state this precisely, use the dimensionless angular generator $K$. The vacuum boost normalization gives imaginary period $2\pi$. [^3] For the cylinder net of §10.1 on a separable space, @intervalmotion10d shows that the corresponding real modular parameter carries a factor $-2\pi$. That action on algebras alone leaves the preparation at a regulated seam unspecified. A3004 specifies the positive half evolution and the sewing.
+=halfturn30 [DEFINED] Z=\Tr\exp(-2\pi K),\qquad 0<Z<\infty :: regulated angular prescription
+> [ASSUMED] \rho_{ik}=\exp(-2\pi K)/Z :: density on the whole ray
+> \sqrt{\rho_{ik}}=\exp(-\pi K)/\sqrt Z :: take the positive root on the spectrum of $K$
+> [0,w_j]\cup[-w_j,0]=[-w_j,w_j] :: A3004 joins the first region to its conjugate on the opposite ray
+Thus the doubled first region is an ordinary vacuum interval on the line. Its two endpoints are the images of the shared mark $j$. Zero is interior to the interval and infinity is interior to its complement. Both seams lie away from the cuts. This determines which two copies of the constant and the length cutoff to use.
+### The length unit at the common endpoint
+Choose angular coordinates $a<\phi<b$ for $i,j,k$ with $b-a<2\pi$. Use the positive ray coordinate $w=Y_J$ of @logit, with $J=(a,b)$. A constant positive rescaling of $w$ cancels in the ratio below. Write $s$ for spatial distance on the circle and $u=(\phi-a)/2$, $v=(b-\phi)/2$.
+=ray30 \frac{w_j}{|dw/ds|_j}=\frac1{(d\log w/ds)_j} :: positive slope by @fivelogdiff
+> =R\,\frac1{(d\log w/d\phi)_j} :: $ds=R\,d\phi$
+> =R\,\frac{2\sin u\sin v}{\sin(u+v)} :: @intervalvel
+> =\frac{d_{ij}d_{jk}}{d_{ik}} :: @fivechord for the three half-angles
+At $j$ both sines in the ray coordinate are strictly positive. On a closed neighborhood inside the arc its denominator stays away from zero. The derivative there is finite and at $j$ it is nonzero. The cutoff on either ray therefore has the following asymptotic form for a displacement of magnitude $\epsilon_j$.
+=raycut30 |\Delta w|=|dw/ds|_j\,\epsilon_j+o(\epsilon_j) :: differentiability at the interior mark
+> \frac{|\Delta w|}{|dw/ds|_j\,\epsilon_j}=1+o(1) :: divide by a fixed positive multiple of $\epsilon_j$
+> \log|\Delta w|=\log(|dw/ds|_j\,\epsilon_j)+o(1) :: the logarithm of the ratio tends to $\log1$
+There is no limiting derivative to evaluate at zero or infinity. Write $S_R(ij:jk)$ here with arc endpoints on either side of the colon.
+=reflectedarc30 S_R(ij:jk)=\frac c3\log\frac{2w_j}{|dw/ds|_j\,\epsilon_j}+2s_j :: single-interval line formula [^2] on @halfturn30 with @raycut30
+> =\frac c3\log\frac{2d_{ij}d_{jk}}{\epsilon_j d_{ik}}+2s_j :: @ray30
+> I(ij:jk)=S_{ij}+S_{jk}-S_{ik} :: adjacent arcs have union $ik$
+> =\frac c3\log\frac{d_{ij}d_{jk}\sqrt{\epsilon_i\epsilon_k}}{d_{ik}\sqrt{\epsilon_i\epsilon_j}\sqrt{\epsilon_j\epsilon_k}}+2s_j :: @ordinaryarc30, cancel $s_i,s_k$
+> =\frac c3\log\frac{d_{ij}d_{jk}}{\epsilon_jd_{ik}}+2s_j :: cancel the two outside cutoffs
+> S_R(ij:jk)-I(ij:jk)=\frac c3\log2 :: the doubled interval has length $2w_j$
+Zou and collaborators extrapolated this adjacent difference from finite critical chains. They give no error bar for the Ising entry. [^4] The comparison tests the constant that survives the common endpoint subtraction.
+=ising30 [CITED] (S_R-I)_{\rm Ising,\ extrapolated}=0.1155 :: [^4], Table I
+> \tfrac c3\log2=(1/6)\log2\simeq0.115525 :: $c=1/2$ in @reflectedarc30
+### The four endpoint factors cancel
+For the first crossing the ordinary cut ends at 2 and 4. The reflected pair 12 has shared mark 2 and the reflected pair 34 has shared mark 4. Compute twice the defect to avoid square roots in the product of their arguments.
+=crossratio30 2S(23)=\frac c3\log\frac{d_{24}^2}{\epsilon_2\epsilon_4}+2(s_2+s_4) :: double @ordinaryarc30
+> S_R(1:2)+S_R(3:4)=\frac c3\log\frac{4d_{12}d_{23}d_{34}d_{41}}{\epsilon_2\epsilon_4 d_{13}^2}+2(s_2+s_4) :: @reflectedarc30 twice, laboratory labels
+> 2\Delta=\frac c3\log\frac{d_{13}^2d_{24}^2}{4d_{12}d_{23}d_{34}d_{41}} :: subtract, cancel both cutoffs and both constants
+> 2\Delta'=2\Delta :: rotating interchanges the two diagonals and cycles the four side factors
+The two complementary chord products are exactly the quotients of Chapter 5. Every distance used as a divisor is positive because the marks are distinct.
+=vacuumangle [DEFINED] \eta=\frac{d_{12}d_{34}}{d_{13}d_{24}},\qquad 1-\eta=\frac{d_{23}d_{41}}{d_{13}d_{24}} :: @chordx and @complement
+> \Delta=\Delta'=-\frac c6\log[4\eta(1-\eta)] :: factor the reciprocal in @crossratio30 and divide by two
+The disk automorphism constructed just after @symarcs sends the marks to angles $-\alpha,\alpha,\pi-\alpha,\pi+\alpha$ with $0<\alpha<\pi/2$. It preserves hyperbolic lengths by @diskcurve and @eightmap, and hence sends geodesics to geodesics. Its derivative at the interior crossing is nonzero and preserves angles by @fiveangle. To identify either diagonal, rotate its antipodal ends to $1,-1$. Such a rotation keeps both moduli in the length element of @diskcurve unchanged. On the resulting real diameter the map to the upper half-plane has a particularly simple form.
+=diameter30 w(t)=\mathrm i(1-t)/(1+t),\qquad -1<t<1 :: @diskcurve on the real axis
+> \operatorname{Re}w(t)=0,\qquad\operatorname{Im}w(t)>0 :: numerator and denominator of the ratio are positive
+> \lim_{t\downarrow-1}\operatorname{Im}w(t)=+\infty :: denominator decreases to zero, numerator tends to two
+> \lim_{t\uparrow1}\operatorname{Im}w(t)=0 :: numerator decreases to zero, denominator tends to two
+> \frac{d}{dt}\operatorname{Im}w(t)=-2/(1+t)^2<0 :: derivative in @diskcurve
+This is the whole positive vertical axis with monotone depth, the geodesic in @vertical. Undo the rotation for each diagonal. In the centered disk the two diameters point along the rays of angles $-\alpha$ and $\alpha$, so the crossing angle is $2\alpha$ or its supplement.
+=geodesic30 4\eta(1-\eta)=4\sin^2\alpha\cos^2\alpha :: @symarcs
+> =\sin^2(2\alpha)=\sin^2\theta :: double-angle identity and the two possible angles
+> \Delta=\Delta'=-\tfrac c3\log\sin\theta :: @vacuumangle with $0<\theta<\pi$
+> \Delta\ge0 :: $c>0$ and $\sin\theta\le1$
+> \Delta=0\quad\Longleftrightarrow\quad\theta=\pi/2 :: only interior angle with sine one
+Thus the matched measurements distinguish a right angle from an oblique crossing, even though they cannot distinguish an angle from its supplement. The conclusion depends on copying the endpoint prescription. If one changes only the additive constant on each canonical endpoint, the right-angle reading changes as well.
+## 30.5 | Both defects can vanish far from every ring of a given size
+The vacuum gave a geometric interpretation to two zero readings. Outside that model can they at least certify a ring of small bonds? The edge cancellation in @cancel30 might suggest so. The negative ion example permits a different explanation. A source can superpose preparations with opposite signs and leave each laboratory a record of which preparation it received.
+!INPUT|A3003|
+In this section $M$ is a freely prescribed cap on each bond, independent of the convention in A3002. We will first see exact cancellation on a small state. We then keep a fixed fraction of the state in sectors that no single ring of the prescribed size can approximate.
+### A finite example with a readable record
+Take $P=4$. On a four-level site write each symbol as two bits and use $\oplus$ between symbols for bitwise addition modulo two. Make a table of sixteen rows from two independently chosen symbols $a,b$. A row supplies the basis labels of the four sites. Put equal positive amplitudes on the rows.
+=table30 [DEFINED] (\phi(0),\phi(1),\phi(2),\phi(3))=(0,2,3,1) :: a permutation of the symbols
+> (b\oplus\phi(b))_{b=0}^3=(0,3,1,2) :: also a permutation
+> [DEFINED] \ket h=\tfrac14\sum_{a,b=0}^3\ket{a,b,a\oplus b,a\oplus\phi(b)} :: sixteen orthogonal rows
+Any two columns determine the row. Columns 1 and 2 give it immediately. With column 2 and either of the last two we can undo the addition to recover $a$. With column 1 and either last column we can recover $b$ directly or through $\phi^{-1}$. Adding the last two columns modulo two cancels both copies of $a$ and gives the second permutation in @table30. That recovers $b$, then $a$. There are exactly sixteen ordered pairs of symbols. Both observed and discarded pairs therefore list each ordered pair once.
+=tablepair30 \rho_{ij}(h)=I_{16}/16 :: distinct complementary labels remove the cross terms
+> =(I_4/4)\otimes(I_4/4) :: independent uniform registers
+> S(ij)=\log16,\qquad S_R(i:j)=0 :: flat ordinary spectrum and product in @linkvalues30
+> \Delta(h)=\Delta'(h)=4\log2 :: @defects30
+Compare this source and its one-site rotation with four identical copies of $W_4$. Their two defects are positive on the first two choices and negative on the last. Put the three alternatives in mutually orthogonal subspaces at every site. Call the subspace label a flag. Set the probabilities to $w=(\alpha_0/2,\alpha_0/2,1-\alpha_0)$, using positive square roots for amplitudes.
+=finiteflags30 [DEFINED] \alpha_0=\frac{d_0}{d_0+\log2}\simeq0.167882 :: fraction chosen to cancel the two signs
+> \delta(W_4^{\otimes4})=-4d_0 :: @negativecrossing and @addreflection30
+> \alpha_0(4\log2)-(1-\alpha_0)4d_0=0 :: substitute $\alpha_0$
+> \dim\mathcal H_i=4+4+2^4=24 :: two table registers and four qubits as alternatives
+> S(ij)=H(w)+\log16\simeq3.341467 :: three orthogonal blocks each of entropy $\log16$, @labelentropy27
+> S_R(i:j)=H(w)+(1-\alpha_0)4H(q) :: the block rule derived below and @negativecrossing
+> =H(w)+4\log2 :: $H(q)=\log2+d_0$ and the cancellation above
+This gives exactly zero on both crossings. To tell whether such a reading even permits a good approximation by a ring we need more than this finite calculation.
+!LEDGER|R028|Let even $n$ tend to infinity, $P=2^{n/2}$ and prescribe integer caps $1\le M=o(P^{3/2})$. Under A3001 and A3003 there exist pure states with site dimension $P^2+2P$, all pair ranks $3P^2$, all pair entropies $2\log P+O(1)$ and both defects exactly zero. For large $n$ their vector distance from every such ring exceeds $0.40$. Single and pair ranks obey the two-edge bounds at cap $\lceil\sqrt3 P\rceil$.
+### A defect averages over the readable record
+Suppose each of the four sites has a separate orthogonal subspace for each label $a$. A single projective measurement at that site reads the label with certainty in each branch. From now on $\oplus$ between state vectors means that the summands occupy different local sectors. Take unit branch vectors $\psi_a$ with probabilities $w_a>0$ summing to one. Their pure superposition is $\psi=\sum_a\sqrt{w_a}\psi_a$. Call the pair marginal in branch $a$ $\rho^a$ and the realignment of its root $C_a$. The direct sums below act on matching-label subspaces. Extend each sum by zero on all remaining blocks. In particular a doubled site has no component in which the physical label and its copied label disagree.
+=flagblocks30 \Tr_{\overline{ij}}\ket{\psi_a}\bra{\psi_b}=0\quad(a\ne b) :: at least one discarded site has orthogonal label spaces
+> \rho_{ij}=\bigoplus_a w_a\rho^a :: the retained pair also separates the labels
+> S(ij)=H(w)+\sum_a w_a S(\rho^a) :: @labelentropy27
+> CC^*=\bigoplus_a w_a C_a C_a^* :: @labelpurity27 before taking the purity, both doubled sites have separate blocks
+> S_R(i:j)=H(w)+\sum_a w_a S(C_a C_a^*) :: @labelentropy27 on this doubled density
+The label adds the same entropy to each reading in the defect.
+=flagcancellation \delta(\psi)=\left(1-\tfrac12-\tfrac12\right)H(w)+\sum_a w_a\delta(\psi_a) :: @defects30 with @flagblocks30
+> =\sum_a w_a\delta(\psi_a) :: the three occurrences of the same Shannon entropy cancel
+Reading the label on the discarded pair explains loss of interference. Reading it on each retained site separately is what gives the doubled block rule. A measurement available only jointly on the pair would leave that second step unjustified.
+### Choosing a large state with exactly zero readings
+Replace $h$ in the example by a Haar vector $g$ on four $P$-dimensional sites. Write $Ug$ for its one-step rotation, with old site 2 becoming new site 1. These two branches need not have the same first defect. We use both branches because rotation exchanges the two readings.
+=rotated30 \Delta(Ug)=\Delta'(g) :: shift every label in @defects30
+> \Delta'(Ug)=S_g(41)-\tfrac12[S_R^g(3:4)+S_R^g(1:2)] :: shift once more
+> =\Delta(g) :: purity gives $S_g(41)=S_g(23)$
+> [DEFINED] D=\tfrac12[\Delta(g)+\Delta'(g)] :: common reading averaged over the two orientations
+> 2rp+o_{\mathbb P}(p)\le D\le2p :: @centraldefect30 with $p=\log P$ and no edge links
+The central estimate is a statement about $g$ alone. To apply the joint limit in A3002 one can introduce an auxiliary $B=P$, then remove the links by @cancel30. The cap being tested here has no relation to that auxiliary value.
+Choose a realization with positive $D$. We will impose a few more high-probability conditions below. The amplitude choice depends on the actual measured values for this realization. The integer $n$ is now the number of copies of the negative example.
+=flags30 [DEFINED] \alpha=\frac{nd_0}{nd_0+D},\qquad w=(\alpha/2,\alpha/2,1-\alpha) :: $D>0$ makes all three weights positive
+> [DEFINED] \psi=\sqrt{\alpha/2}\,g\ \oplus\ \sqrt{\alpha/2}\,Ug\ \oplus\ \sqrt{1-\alpha}\,W_4^{\otimes n} :: local orthogonal sectors on every site
+> \delta(\psi)=\alpha D-(1-\alpha)nd_0 :: @flagcancellation, @rotated30 and additivity on the $n$ copies
+> =\alpha(D+nd_0)-nd_0 :: collect the two terms in $\alpha$
+> =0 :: substitute the chosen weight
+A cancellation that used vanishingly little of $g$ could leave the state close to its last branch. The upper bound on $D$ prevents this.
+=massflags30 2p=2\log(2^{n/2})=n\log2 :: definition of $P$
+> \alpha\ge nd_0/(nd_0+n\log2) :: $D\le2p$
+> =\alpha_0 :: @finiteflags30
+> \alpha_0=\frac{d_0/\log2}{1+d_0/\log2} :: divide both parts by $\log2$
+> >\frac{4/21}{1+4/21}=\frac4{25} :: @ionbound30, $t/(1+t)=1-1/(1+t)$ increases on positive $t$
+### Rank and entropy on every pair
+For each two-against-two split the coefficient matrix of the unnormalized Gaussian vector for $g$ is square. Its determinant is a nonzero polynomial since the entries can be chosen to give the identity. By @polynomialzero28 it is nonzero almost surely. Normalization multiplies the whole matrix by a nonzero scalar. The six pair reductions therefore all have full rank. The rotation merely permutes this finite list.
+=flagranks30 \operatorname{rank}\rho_{ij}(W_4^{\otimes n})=2^n=P^2 :: two positive probabilities in @wfour30, product law @eigprod
+> \operatorname{rank}\rho_{ij}(\psi)=P^2+P^2+P^2=3P^2 :: @flagblocks30 with positive weights
+> \operatorname{rank}\rho_i(\psi)\le P+P+2^n=P^2+2P :: local direct-sum dimension
+> P^2+2P\le3P^2\le\lceil\sqrt3 P\rceil^2 :: $P\ge1$ and round the cap upward
+The two-edge constraint says that cutting two bonds of size at most the cap permits at most its square in rank. The two bond indices label product terms across that cut. Even imposing that constraint on every pair would therefore leave this state in contention at the displayed cap.
+For every pair of $g$ the balanced entropy deficit tends to a half nat in probability by @treecross29 on the split of @ringdistance. Require all deficits to lie within one nat of that value. A finite union of failure events still has probability tending to zero. Write $E_{ij}$ and $E'_{ij}$ for those deficits for $g$ and $Ug$.
+=flagentropy30 S_{W_4^{\otimes n}}(ij)=n\log2=2p :: @wfour30, @add and @massflags30
+> S_\psi(ij)=H(w)+2p-\tfrac\alpha2(E_{ij}+E'_{ij}) :: @flagblocks30 and total mass one
+> |S_\psi(ij)-2p|\le\log3+3/2 :: @radiationrange24 for the flag, both deficits between zero and $3/2$
+### Pulling any attempted approximation into the two Haar sectors
+We now use the uniform overlap bound of @haarcap29. It applies on four $P$-level sites with arbitrary integer cap $M$, before specializing the cap in @ringoverlap. With probability tending to one over $g$, it bounds the overlap with every normalized competing ring. The permitted orders already include rotations, so the same event controls $Ug$.
+=flagoverlap30 [DEFINED] \gamma=\sqrt{40\mathrm e M^2/P^3} :: @haarcap29 with $4PM^2$ tensor entries
+> \gamma=\sqrt{40\mathrm e}\,M/P^{3/2}\longrightarrow0 :: prescribed cap growth
+> |\langle g,v\rangle|\le\gamma,\qquad|\langle Ug,v\rangle|\le\gamma :: every unit ring $v$ on the four central spaces on this event
+Suppose the source and a competing unit ring have been embedded into common local spaces. Call the product of source isometries $V$ and write $y$ for the embedded candidate, including any global phase. Apply $V^*$ and project separately onto the first two sectors of @flags30. Each sector projector $\Pi_a$ is a product of four local projections. All these local maps can act on the output indices of the candidate tensors without changing any bond size.
+=pullback30 \|V\psi-y\|\ge\|\psi-V^*y\| :: $V^*V=I$ and $V^*$ is contractive
+> \|\psi-V^*y\|^2\ge\sum_{a=1}^2\|\sqrt{\alpha/2}\,g_a-v_a\|^2 :: discard orthogonal components, $g_1=g$, $g_2=Ug$, $v_a=\Pi_a V^*y$
+> |\langle g_a,v_a\rangle|\le\gamma\|v_a\| :: @flagoverlap30 on $v_a/\|v_a\|$ for a nonzero projection
+At zero projection the last inequality reads $0\le0$ and no direction is needed. The inequality also passes to limits of candidates. The fixed projections and adjoints are contractions, so convergence in vector norm implies convergence of both projected norms and inner products by the triangle inequality and Cauchy–Schwarz. This avoids dividing by a norm that may tend to zero.
+For either branch put $t=\|v_a\|$. A candidate may reduce its length on this branch to avoid a poor direction. Completing a square gives a bound uniform in that choice.
+=flagerror30 \|\sqrt{\alpha/2}\,g_a-v_a\|^2=\alpha/2+t^2-2\sqrt{\alpha/2}\operatorname{Re}\langle g_a,v_a\rangle :: expand
+> \ge\alpha/2+t^2-2t\gamma\sqrt{\alpha/2} :: @pullback30
+> =(t-\gamma\sqrt{\alpha/2})^2+\tfrac\alpha2(1-\gamma^2) :: complete the square
+> \ge\tfrac\alpha2(1-\gamma^2) :: drop the square
+The two flags occupy orthogonal subspaces, so their squared losses add.
+=zerodefects \|V\psi-y\|^2\ge\alpha(1-\gamma^2) :: sum both errors in @pullback30
+> \ge\alpha_0(1-\gamma^2) :: @massflags30 for sufficiently large $n$ with $\gamma<1$
+> \alpha_0(1-\gamma^2)\longrightarrow\alpha_0>4/25 :: @flagoverlap30 and the strict bound in @massflags30
+> \|V\psi-y\|>0.40 :: eventually the squared lower bound exceeds $4/25$
+For each sufficiently large even $n$, full rank, positive $D$, the six entropy bounds and the uniform overlap bound have a common realization. The sum of their failure probabilities tends to zero, so eventually it is less than one. Choosing any such realization gives exact cancellation with the stated distance, even after optimizing embeddings and phase.
+!LEDGER|R186|Two zero defects do not guarantee approximation by one ring with $M=o(P^{3/2})$. The inference that every contributing branch then has zero defects already fails in @finiteflags30 by the averaging rule @flagcancellation. The states @flags30 pass both tests and obey @zerodefects.
+A detector reading the flag first can recover the positive and negative contributions separately. The two numbers computed without conditioning on that record lose this information.
+## 30.6 | Testing a bond bound can require many copies
+Two zero readings failed to certify one ring. A laboratory might instead use a joint measurement of many copies, chosen expressly to test a bond bound. How many identical preparations must it request? We will restrict the input to states with two known spectators. Even on this subset the test must distinguish a bound on Schmidt rank from a small amount of probability just beyond the bound.
+!INPUT|A3005|
+Use the trace distance of @tracedistance27. For pure inputs it depends only on the modulus of the overlap, by @puredistance27. The vector distance of §30.5 has a different dependence. To see the size of the difference, take a unit input $w$ on two active sites with five equal Schmidt probabilities and put $M=2$. A cut at either site can carry at most four Schmidt labels. Normalize the first four terms and call the result $v$.
+=tailexample30 |\langle w,v\rangle|=4/\sqrt{5\cdot4} :: four original amplitudes $1/\sqrt5$ paired with $1/2$
+> |\langle w,v\rangle|^2=4/5 :: square
+> T(w,v)=\sqrt{1-4/5}\simeq0.447214 :: @puredistance27
+> \min_{|\zeta|=1}\|w-\zeta v\|=\sqrt{2-2\sqrt{4/5}}\simeq0.459506 :: align the phase in the squared norm
+The next calculation proves that this truncation attains the best ring approximation with the spectators attached. The copy lower bound itself applies at large $M$.
+!LEDGER|R029|In A3003 and A3005 fix one order, allow all orders or take limits. For sufficiently large $M$ take dimensions at sites 1 and 2 at least $2M^2+1$ each, and $0<\varepsilon\le\varepsilon_0$ for an absolute small constant. Even joint measurements require $\Omega(M^4/[\varepsilon^2\log^2M\max(1,\varepsilon^2\log^2M)])$ copies. The two-sided bound uses a preprint. With perfect completeness the worst case over dimensions requires $\Omega(M^4/\varepsilon^2)$ copies.
+### The two paths realize the optimal Schmidt truncation
+Take any unit state $w$ of sites 1 and 2 and fixed pure spectators on 3 and 4. Write their product as $\ket{00}_{34}$. Use $r=M^2$ in this section for the rank cap. Let $p_j$ be the decreasing Schmidt probabilities of $w$, padded by zeros. Adding the spectators leaves this list unchanged across the cut isolating site 1.
+The rank argument following @phasecommon29 applies here with site 1 alone on one side of the cut. For every order, two bonds meet site 1. Fixing their labels gives one product term across that cut. Hence a nonzero contraction is a sum of at most $M^2$ such terms and has Schmidt rank at most $r$. Local embeddings preserve the positive Schmidt probabilities. The rank bound persists for limits since every minor of order $r+1$ vanishes and determinants are polynomials in the entries.
+=tailcap30 [DEFINED] L=\sum_{j\le r}p_j,\qquad \ket u=\ket w\otimes\ket{00}_{34} :: retained weight and test input
+> |\langle u,y\rangle|^2\le L :: @treecap29 for any unit candidate $y$ of rank at most $r$ at site 1
+> T(u,y)\ge\sqrt{1-L} :: @puredistance27
+For the reverse bound take Schmidt vectors $e_j,f_j$ on the active sites. Since $p_1>0$ and $r\ge1$, we can normalize the retained terms. Omit indices of zero probability throughout.
+=tailattain30 [DEFINED] \ket{w_r}=L^{-1/2}\sum_{j\le r}\sqrt{p_j}\ket{e_j}\ket{f_j} :: normalized Schmidt truncation
+> \langle w,w_r\rangle=L^{-1/2}\sum_{j\le r}p_j :: orthonormal bases
+> =\sqrt L :: definition of $L$
+There are two disjoint paths along the cycle from site 1 to site 2, meeting only at their endpoints. They can transmit separate labels $a,b$ even if the two sites are opposite. Use one label per path, each from 1 to $M$. At each spectator the two incident bonds lie on a single path. Give its tensor the output vector $\mathbf1_{s=t}\ket0$ when those labels are $s,t$. This imposes equality along that path.
+=paths30 [DEFINED] j=(a-1)M+b :: enumerate the $M^2$ ordered pairs
+> A_{ab}=\sqrt{p_j/L}\ket{e_j},\qquad B_{ab}=\ket{f_j} :: endpoint tensors on occupied pairs, zero elsewhere
+> \sum_{a,b} A_{ab}\otimes B_{ab}\otimes\ket{00}_{34}=\ket{w_r}\otimes\ket{00}_{34} :: contraction after the spectator equalities
+> \inf_y T(u,y)=\sqrt{1-L} :: @tailcap30 and @tailattain30
+> =\left(\sum_{j>M^2}p_j\right)^{1/2} :: total probability one
+This construction works in each order. Consequently the same infimum holds with an order prescribed in advance, with all orders allowed, and after including limits. An empty discarded tail gives distance zero and an exact ring.
+### Transferring a lower bound on the number of copies
+We can prepare two known pure spectators independently of the input. Suppose a test uses $N$ copies of a four-site state. Given $N$ copies of a bipartite pure state, append the spectators to every copy and run the test unchanged. With $\mathcal R_M$ the chosen family of rings, the two promises transfer exactly.
+=copyinput30 \operatorname{rank}\rho_1(w)\le r\quad\Longrightarrow\quad u\in\mathcal R_M :: @paths30 with $L=1$
+> \sum_{j>r}p_j\ge\varepsilon^2\quad\Longrightarrow\quad \inf_{y\in\mathcal R_M}T(u,y)\ge\varepsilon :: @paths30 and $\varepsilon>0$
+Thus the four-site measurement would also test Schmidt rank on bipartite pure states with the same success probabilities. The pure-state rank theorem in Wang’s preprint requires sufficiently large $r$ and sufficiently small positive trace separation $\varepsilon$. [^5] Its mixed-state rank input uses the squared threshold in @copyinput30. In particular the square appears inside the maximum as well as outside it.
+We must check that the hard inputs in that theorem fit inside the two sites. In the proof of the density rank bound the construction takes an integer $q$ nearest to $(r-1)/(3+\pi_*)$ with $0\le\pi_*\le1$, and uses dimension $4q+1$. [^5] The purification fits in the same dimension on the second side. [^6]
+=copydimension30 q\le (r-1)/(3+\pi_*)+1/2 :: nearest integer, either choice at a tie
+> \le (r-1)/3+1/2 :: use $\pi_*\ge0$
+> 4q+1\le 4(r-1)/3+3 :: multiply and add one
+> =(4r+5)/3 :: common denominator
+> \le2r+1 :: $4r+5\le6r+3$ for $r\ge1$
+The stated lower bound on both active dimensions therefore suffices. Padding by known isometries preserves the Schmidt list with extra zeros, so it has no effect on @copyinput30. We can now apply the rank theorem. Here $\Omega$ denotes a lower bound by a fixed positive multiple throughout the stated regime.
+=ringcopies [CITED] N=\Omega\left(\frac{r^2}{\varepsilon^2\log^2r\max(1,\varepsilon^2\log^2r)}\right) :: Theorem 5.23 of [^5], success at least $2/3$ in both cases
+> =\Omega\left(\frac{M^4}{4\varepsilon^2\log^2M\max(1,4\varepsilon^2\log^2M)}\right) :: $r=M^2$
+> =\Omega\left(\frac{M^4}{\varepsilon^2\log^2M\max(1,\varepsilon^2\log^2M)}\right) :: $\max(1,4t)\le4\max(1,t)$ for $t\ge0$, absorb the constant
+At fixed positive separation the second entry of the maximum eventually exceeds one. If the separation decreases, the change of regime matters.
+=copyregimes30 N=\Omega\left(\frac{M^4}{\varepsilon^4\log^4 M}\right)\quad(\varepsilon\log M\ge1) :: choose the second entry
+> N=\Omega\left(\frac{M^4}{\varepsilon^2\log^2 M}\right)\quad(\varepsilon\log M\le1) :: choose the first entry
+If every member has to be accepted with certainty, @copyinput30 preserves that condition as well. Chen, Wang and Zhang give a stronger bound for that promise at rank at least two, with success at least two thirds on the separated states. [^6] Here the worst case is taken over input dimensions.
+=perfectcopies30 [CITED] N_{\rm worst}=\Omega(r^2/\varepsilon^2) :: perfect completeness, Corollary 4.1 of [^6]
+> =\Omega(M^4/\varepsilon^2) :: substitute the two-edge rank
+The detectors face this difficulty even when told that two sites are spectators. It concerns a test over the whole family. For the random comparison at the start of the chapter the physical dimension at each site is smaller than the required active size.
+=copycontrast30 X=PB^2=(PB)^2/P :: A3002
+> =M^2/P<M^2 :: $P>1$
+The copy bound therefore leaves open how efficiently one could distinguish those two particular sources. Their typical entropy difference and the worst-case cost of certifying a bond cap answer different experimental questions.
+## exercises | Exercises
+### 1. The identity projector on two qubits
+Compute the probability in @identity30 for the Bell and classical sources of @bell30 and for the product of two maximally mixed qubits. Which state gives a certain outcome?
+### 2. A link across the diagonal
+Take a pure state with four sites. Attach an independent Bell link of rank two to sites 1 and 3. Determine the increments of both defects. What happens if the same link goes to sites 1 and 4?
+### 3. A mismatch of endpoint constants
+Use the same cutoffs in both prescriptions and take the limit of §30.4 at fixed marks. Increase the constant on each endpoint of the canonical interval in @halfturn30 by $s$. Leave ordinary entropies unchanged. Determine both defects at a right angle. Can the angle still force their sign?
+### 4. The finite flag experiment
+For @finiteflags30 determine the ordinary pair rank and the rank on a single doubled site. Why can the two entropies agree even if the ranks differ?
+### 5. Opposite active sites
+Each active site has twelve levels. They share a flat state of Schmidt rank twelve. Fix the cyclic order $1,3,2,4$ and cap each bond at three. What are the trace and vector distances to the best ring? Give the two spectator tensors.
+## solutions | Worked solutions
+<details><summary>1. The identity projector on two qubits</summary>
+Here $P=2$ in @identity30. Each ordinary pair density has equal eigenvalues on its support. Write $k$ for that rank.
+=identityanswer30 \Tr\sqrt\rho=k/\sqrt k=\sqrt k :: $k$ eigenvalues each $1/k$
+> |\langle f\otimes f,\operatorname{vec}\sqrt\rho\rangle|^2=k/4 :: @identity30
+> (k_{\rm Bell},k_{\rm bit},k_{\rm product})=(1,2,4) :: @bell30 and the full product support
+> (P_{\rm Bell},P_{\rm bit},P_{\rm product})=(1/4,1/2,1) :: substitute the three ranks
+The product state passes with certainty. Its canonical vector is precisely the two local identity vectors.
+</details>
+<details><summary>2. A link across the diagonal</summary>
+We can work with the added factor alone by @addreflection30. Sites 1 and 3 lie on different sides of both ordinary cuts and never form one of the tested neighboring pairs.
+=diagonalanswer30 \Delta(13)=\log2-\tfrac12(0+0)=\log2 :: @linkvalues30 for cut $23:41$
+> \Delta'(13)=\log2-\tfrac12(0+0)=\log2 :: cut $34:12$
+> \Delta(14)=0-\tfrac12(0+0)=0 :: the entire link lies on side 41
+> \Delta'(14)=\log2-\tfrac12(0+2\log2)=0 :: reflected pair 41 contains the link
+Only the neighboring placement cancels in both measurements.
+</details>
+<details><summary>3. A mismatch of endpoint constants</summary>
+Each reflected interval has two endpoints. Each crossing averages two such entropies.
+=constantanswer30 S_R^{\rm new}-S_R=2s :: increase both endpoint terms in @reflectedarc30
+> \delta^{\rm new}-\delta=-\tfrac12(2s+2s) :: unchanged ordinary term in @defects30
+> =-2s :: add
+> \Delta^{\rm new}=(\Delta')^{\rm new}=-2s :: @geodesic30 gives zero for the matched right angle
+Either sign is possible when $s$ is unrestricted.
+</details>
+<details><summary>4. The finite flag experiment</summary>
+The two table branches give full ordinary pair support and a pure doubled-site marginal. In the last branch the four probabilities in @negativecrossing are strictly positive.
+=flaganswer30 \operatorname{rank}\rho_{ij}=16+16+2^4=48 :: @tablepair30, @wfour30 and orthogonal blocks
+> \operatorname{rank}(CC^*)=1+1+4^4=258 :: @flagblocks30 with four independent copies in the last branch
+Rank counts positive outcomes without regard to size. The entropy in @finiteflags30 weights the log cost of each outcome by its probability. The two table sectors reduce the reflected entropy just enough to compensate for the last sector.
+</details>
+<details><summary>5. Opposite active sites</summary>
+Use a three-valued label $a$ on path $1,3,2$ and a three-valued label $b$ on path $1,4,2$. Take a fixed local ket $\ket0$ at each spectator.
+=oppositeanswer30 T^{(3)}_{aa'}=\mathbf1_{a=a'}\ket0,\qquad T^{(4)}_{bb'}=\mathbf1_{b=b'}\ket0 :: @paths30
+> L=3^2/12=3/4 :: nine equal terms retained
+> \inf T=\sqrt{1-3/4}=1/2 :: @paths30
+> \inf\|u-y\|=\sqrt{2-2\sqrt{3/4}}\simeq0.517638 :: align phases and use the optimal overlap in @tailattain30
+The nine retained terms can be any nine Schmidt labels because the full list is flat.
+</details>

@@ -1,0 +1,624 @@
+# Unbounded operators and spectral theory
+In §9.1 a preparation could have a finite mean cost and yet give no vector when we tried to multiply its amplitudes by their costs. Entropy poses just this problem because taking the negative logarithm of a probability turns even the well behaved calibration $2^{-n}$ into readings $n\log2$ nats that grow without bound. A finite list of amplitudes always gives another finite list under this multiplication, whereas on an infinite list even the squared length of the output can diverge. A description that covers both sorts of preparation must specify the domain of the observable and supply probabilities even for states on which its action fails.
+## 9.2 | Operator domains
+Take complex Hilbert spaces $\mathcal H,\mathcal K$ as in A907–A908. Thus inner products are linear in the second slot, and Cauchy sequences converge in the norm coming from that inner product. A linear operator $A$ from $\mathcal H$ to $\mathcal K$ consists of a linear subspace $\operatorname{Dom} A$ of allowed inputs and a linear rule on it with values in $\mathcal K$. This subspace is its domain. The set of values attained is its range, written $\operatorname{ran}A$. The inputs mapped to zero form the kernel $\ker A$. An operator is bounded on its domain if some finite $C\ge0$ satisfies $\|Ax\|\le C\|x\|$ there. Its operator norm is the least such $C$.
+!INPUT|A920|[^1]
+For example, put $L=\log2$ and $Be_n=nL e_n$ for the counter basis of A901. Each basis vector has length one. The ratio $\|Be_n\|/\|e_n\|=nL$ has no finite bound. For comparison, stop at the second level with the state of @ninetwo. The ratio there is $\sqrt{8/5}\,L\simeq0.877$ nats by @ninetwo.
+### Convergence of an operation
+If the gain can be arbitrarily large, two preparations a small distance apart can give outputs that are far apart. We therefore keep the input together with its output, so that a single distance tests both parts of an approximation. Such pairs lie in the direct sum $\mathcal H\oplus\mathcal K$, where the inner product is obtained by adding the two inner products of the components. This space is complete because each component of a Cauchy sequence is Cauchy and the pair of limits is a limit in the sum norm.
+=nbgraph [DEFINED] \mathcal G(A)=\{(x,Ax):x\in\operatorname{Dom}A\} :: graph
+> [DEFINED] \|x\|_A=\|(x,Ax)\| :: graph norm on the domain
+> =\sqrt{\|x\|^2+\|Ax\|^2} :: sum inner product
+!Definition|Closed operator and core|A closed operator has a closed graph. Thus $x_j\to x$ and $Ax_j\to y$ together imply that $x$ belongs to its domain and $Ax=y$. A core is a linear subdomain dense in the full domain in graph norm. Approximation on a core therefore approximates the input and the output at the same time.
+A violation of the counter rule of A902 by a limit pair would show up on some single level $n$, where the gain $nL$ is fixed. Since @hilbertcs with $e_n$ makes each coordinate continuous, the two norm limits $x_j\to x$ and $Bx_j\to y$ determine what this level must contribute to the domain test.
+=nbcountergraph y_n=\lim_j (Bx_j)_n :: coordinate convergence
+> =\lim_j nL(x_j)_n :: counter readings in @ninecal
+> =nLx_n :: constant coefficient
+> \sum_{n\ge1}n^2L^2|x_n|^2=\sum_{n\ge1}|y_n|^2 :: substitute
+> <\infty :: $y\in\ell^2$
+This is the domain test of A902, so the full counter is closed. Taking finite truncations of any allowed input also truncates its output. The tails of both squared sums vanish, so finite lists are a core. Restricting the operator to those lists removes limit pairs from its graph. For instance the list $x_n=1/n^2$ passes the full domain test because $\sum_n n^{-2}$ converges by @pseries. Its infinitely many entries exclude it from the finite lists.
+### What the adjoint tests
+A detector in an output direction $y\in\mathcal K$ reads the linear functional $x\mapsto\langle y,Ax\rangle$ on the allowed inputs. We would like to make the same reading by measuring a single direction on the input side, which by A910 and @ninerep requires a bound in the norm of $x$ alone. A bound in graph norm would let the measurement depend on the very output we are trying to avoid, since @hilbertcs and @nbgraph give that bound for every $y$.
+=nbadjoint [DEFINED] \operatorname{Dom}A^*=\{y:\exists C_y<\infty,\ |\langle y,Ax\rangle|\le C_y\|x\|\ \forall x\in\operatorname{Dom}A\} :: adjoint domain
+> |\langle y,Ax_j\rangle-\langle y,Ax_k\rangle|\le C_y\|x_j-x_k\| :: apply the bound to a difference
+The estimate on differences lets us extend the reading even to inputs on which $Ax$ has no meaning. For any $x\in\mathcal H$ choose domain vectors $x_j\to x$ by A920. The scalar readings are Cauchy by @nbadjoint, and applying the same inequality to two approximating sequences shows that the limit is independent of the choice. Linearity and the bound of A910 pass to that limit, so the Riesz representation in §9.1 supplies a unique representing vector $A^*y$. Although the first slot conjugates scalars, this assignment is linear because conjugation occurs on both sides.
+=nbadjrule [DEFINED] \langle A^*y,x\rangle=\langle y,Ax\rangle :: adjoint identity for $y\in\operatorname{Dom}A^*$
+> \langle cA^*y+A^*z,x\rangle=\bar c\langle A^*y,x\rangle+\langle A^*z,x\rangle :: A907
+> =\bar c\langle y,Ax\rangle+\langle z,Ax\rangle :: apply the identity
+> =\langle cy+z,Ax\rangle :: A907
+The displayed representing vector gives a bound by @hilbertcs, so $cy+z$ belongs to the adjoint domain and uniqueness gives linearity. The closedness test for the graph of $A^*$ involves a limit $y_j\to y$ and $A^*y_j\to u$. Any original input $x$ can be held fixed during this limit because its image $Ax$ then stays fixed too.
+=nbadjclosed \langle y,Ax\rangle=\lim_j\langle y_j,Ax\rangle :: @hilbertcs with $Ax$ fixed
+> =\lim_j\langle A^*y_j,x\rangle :: @nbadjrule
+> =\langle u,x\rangle :: @hilbertcs with $x$ fixed
+> |\langle y,Ax\rangle|\le\|u\|\|x\| :: @hilbertcs
+The limit reading thus comes from $u$ in the original input norm, which puts $y$ in the domain of $A^*$ with $A^*y=u$. Closedness of the adjoint will let us check closedness of an observable by comparing its domain with the adjoint domain.
+!INPUT|A921|
+On a single space a densely defined operator $B$ is a symmetric operator when $\langle y,Bx\rangle=\langle By,x\rangle$ for all $x,y$ in its domain. This supplies the bound in @nbadjoint with $C_y=\|By\|$. Thus $B^*$ extends $B$, meaning that it agrees on the original domain but can have more inputs.
+!INPUT|A922|
+A self-adjoint operator equals its adjoint in both domain and action. It is closed by @nbadjclosed. The counter restricted to finite lists is symmetric because each multiplier is real. Testing its adjoint identity on $e_n$ forces the $n$th output to be $nLy_n$. Every $y$ for which this output is square summable gives the bound in @nbadjoint by @hilbertcs. Thus the adjoint of the restriction is the full counter. Testing the full counter on $e_n$ gives the same necessity. Its symmetry follows by summing the coordinate identities, with convergence in both orders of the pairing by @hilbertcs. Hence the full counter is self-adjoint.
+### A test by solving two equations
+For the counter we could identify every possible adjoint input by testing one level at a time. When no preferred basis of levels is known, it is useful to test whether an arbitrary desired output can instead be produced by a shifted operator. We write $B-z$ for $B-z\mathbf1$ on $\operatorname{Dom}B$ and say it is onto if its range is all of $\mathcal H$. Where $B-z$ has an everywhere defined bounded inverse, that inverse is called the resolvent at $z$.
+!Result|Self-adjointness test|Under A920–A921 let $B$ act on one Hilbert space. For a fixed $\beta>0$, self-adjointness is equivalent to both $B+\mathrm i\beta$ and $B-\mathrm i\beta$ being onto. For self-adjoint $B$ the resolvent exists at every nonreal $z$ and has norm at most $1/\lvert\operatorname{Im}z\rvert$. This gives bounded operations on arbitrary input vectors even when $B$ is unbounded.
+Take a two-state detector with readings zero and one. Use the dimensionless units of this detector for the imaginary shifts. The normalized symmetric and antisymmetric vectors are $e_+=(1,1)/\sqrt2$ and $e_-=(1,-1)/\sqrt2$. Assign the reading one to $e_-$ and zero to $e_+$. The observable is the projection onto $e_-$.
+=nbtwometer [DEFINED] B=e_- e_-^* :: projection
+> =\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix} :: outer product
+> (B-\mathrm i)^{-1}=(-\mathrm i)^{-1}e_+e_+^*+(1-\mathrm i)^{-1}e_-e_-^* :: invert on each eigenspace
+> =\mathrm i e_+e_+^*+\tfrac{1+\mathrm i}2e_-e_-^* :: rationalize
+> =\tfrac14\begin{pmatrix}1+3\mathrm i&-1+\mathrm i\\-1+\mathrm i&1+3\mathrm i\end{pmatrix} :: insert projections
+The two inverse moduli are $1$ and $1/\sqrt2$. Their maximum is one. Multiplying the displayed matrix by $B-\mathrm i$ gives the identity, so the inverse reaches the bound at this shift. The other shift is its complex conjugate because $B$ is real. For a counter restricted to finite lists both shifted outputs would still be finite lists. Neither shift could supply an arbitrary infinite output.
+A shift by a real number could annihilate the level with that reading. A shift with an imaginary part, $z=a+\mathrm i b$ with $a,b$ real and $b\ne0$, gives the output $(B-a)x-\mathrm i b x$ on each domain vector $x$. In computing its squared length we shall need the inner product of $u=(B-a)x$ with $x$. Since subtracting the real $a$ preserves symmetry, we can move $B-a$ from one slot of this inner product to the other.
+=nbreal \langle u,x\rangle=\langle x,u\rangle :: A921 for the real shift
+> =\overline{\langle u,x\rangle} :: A907
+Thus $\langle u,x\rangle$ equals its conjugate and is real. In the squared length of the shifted output the two cross terms multiply this same real number by $-\mathrm i b$ and $+\mathrm i b$. They cancel, leaving the sum of the two squared lengths.
+=resestimate \|(B-z)x\|^2=\langle u-\mathrm i b x,u-\mathrm i b x\rangle :: squared norm
+> =\langle u,u-\mathrm i b x\rangle+\mathrm i b\langle x,u-\mathrm i b x\rangle :: conjugate linear first slot
+> =\|u\|^2-\mathrm i b\langle u,x\rangle+\mathrm i b\langle x,u\rangle+b^2\|x\|^2 :: linear second slot
+> =\|(B-a)x\|^2+b^2\|x\|^2 :: @nbreal
+> \ge b^2\|x\|^2 :: squared norm nonnegative
+> \|(B-z)x\|\ge |b|\|x\| :: nonnegative root
+> \|x\|\le\|(B-z)x\|/|b| :: divide by positive number
+A zero output forces $x=0$, and the last line bounds the inverse wherever it exists. If $B$ is closed and $y_j=(B-z)x_j\to y$, the question is whether the limiting output still lies in the range. The inverse estimate controls the inputs, which in turn give the convergence of the unshifted outputs needed for the graph.
+=nbrange \|x_j-x_k\|\le\|y_j-y_k\|/|b| :: @resestimate on the difference
+> x_j\longrightarrow x\in\mathcal H :: Cauchy criterion and A908
+> Bx_j=y_j+zx_j :: solve for $Bx_j$
+> \longrightarrow y+zx :: pass to limits
+> Bx=y+zx :: closed graph, in particular $x\in\operatorname{Dom}B$
+> (B-z)x=y :: subtract
+Since the range is closed, A909 lets us project onto it. If the projection misses any part of an output, that part must be perpendicular to the entire range. Such a vector $v$ would satisfy the following adjoint equation, obtained by testing every $x\in\operatorname{Dom}B$.
+=nbperp 0=\langle v,(B-z)x\rangle :: perpendicularity
+> =\langle v,Bx\rangle-z\langle v,x\rangle :: linear second slot
+> \langle v,Bx\rangle=\langle\bar z v,x\rangle :: A907
+> B^*v=\bar z v :: @nbadjrule, the functional has a representing vector
+The steps reverse for a vector with this adjoint equation. If $B$ is self-adjoint, the last line gives $(B-\bar z)v=0$. By @resestimate at the conjugate point $v=0$. The orthogonal projection theorem in §9.1 gives the whole Hilbert space as range since the range is closed and has zero perpendicular subspace.
+In the reverse direction suppose that both shifts are onto. For an adjoint input $y\in\operatorname{Dom}B^*$, the plus shift lets us reproduce its shifted output on the original domain, while the minus shift tests whether that reproduction could have used a different input.
+=nbonto (B+\mathrm i\beta)x=(B^*+\mathrm i\beta)y :: onto, choose $x\in\operatorname{Dom}B$
+> (B^*+\mathrm i\beta)x=(B^*+\mathrm i\beta)y :: symmetry, A921
+> (B^*+\mathrm i\beta)(y-x)=0 :: subtract
+> y-x\perp\operatorname{ran}(B-\mathrm i\beta) :: @nbperp with $z=\mathrm i\beta$
+> y-x=0 :: second range is the whole space
+Thus every adjoint input is an original input, and since symmetry already identifies the actions there, the two solvability tests suffice for self-adjointness. The two shifts also give us a pair of outputs of exactly equal length for every common input.
+### Putting the readings on a circle
+!Result|Cayley transform|For a self-adjoint $B$ under A920 and A922 the transform $U$ of @cayop is unitary. The operator $\mathbf1-U$ is injective with range $\operatorname{Dom}B$. A finite real reading $\lambda$ corresponds to the circle point $u=(\lambda-\mathrm i)/(\lambda+\mathrm i)$. The inverse coordinate is $\lambda=\mathrm i(1+u)/(1-u)$ away from one. This puts arbitrarily large readings on a bounded circle. [^1]
+In the two-state detector @nbtwometer the readings $0,1$ correspond to $-1,-\mathrm i$. At $\lambda=-1$ the numerator is $-1-\mathrm i$ and the denominator $-1+\mathrm i$, giving $\mathrm i$. No finite real number maps to one because the numerator and denominator differ by $-2\mathrm i$.
+%ninecay
+To compare the two shifted outputs without applying an unbounded operator to an arbitrary vector, take one output $y$ as given and solve $y=(B+\mathrm i)x$. For self-adjoint $B$ the range is closed by @nbrange and has zero perpendicular subspace by the argument following @nbperp, so every $y$ occurs. The bound @resestimate makes its preimage unique. Passing from this output to the other one preserves length because the squared norm is unchanged by reversing the sign of the imaginary shift.
+=cayop [DEFINED] U=(B-\mathrm i)(B+\mathrm i)^{-1} :: Cayley transform
+> =[(B+\mathrm i)-2\mathrm i](B+\mathrm i)^{-1} :: change the sign by subtraction
+> =\mathbf1-2\mathrm i(B+\mathrm i)^{-1} :: inverse on the full space
+> \|Uy\|^2=\|(B-\mathrm i)x\|^2 :: insert the solution
+> =\|Bx\|^2+\|x\|^2 :: @resestimate
+> =\|(B+\mathrm i)x\|^2 :: @resestimate at the opposite shift
+> =\|y\|^2 :: definition of $y$
+As $y$ varies, $x$ covers the domain. The minus shift is onto as well, so $U$ is onto. A linear isometry preserves inner products, as the following recovery formulas show. For vectors $v,w$ put $z=\langle v,w\rangle$. Use the norm expansion of @ninetriangle and A907.
+=nbpolarize \|v+w\|^2-\|v-w\|^2=2\operatorname{Re}z-2\operatorname{Re}(-z) :: subtract the two expansions
+> =4\operatorname{Re}z :: collect
+> \|v+\mathrm i w\|^2-\|v-\mathrm i w\|^2=4\operatorname{Re}(\mathrm i z) :: replace $w$ by $\mathrm i w$
+> =-4\operatorname{Im}z :: real part after rotation
+Both differences are unchanged by $U$. Thus $U$ preserves inner products and, being onto, is unitary. By @cayop the difference $\mathbf1-U=2\mathrm i(B+\mathrm i)^{-1}$ is injective with range the full domain of $B$. Hence no nonzero vector is fixed by $U$. Off that point the inverse scalar coordinate turns angle measurements back into readings on the line.
+=nbinverse u(\lambda+\mathrm i)=\lambda-\mathrm i :: scalar form of @cayop
+> (1-u)\lambda=\mathrm i(1+u) :: collect terms in $\lambda$
+> \lambda=\mathrm i\frac{1+u}{1-u} :: divide since $u\ne1$
+> 1+u=1+e^{\mathrm i\theta} :: put $u=e^{\mathrm i\theta}$, $0<\theta<2\pi$
+> =e^{\mathrm i\theta/2}(e^{-\mathrm i\theta/2}+e^{\mathrm i\theta/2}) :: factor midpoint phase
+> =2e^{\mathrm i\theta/2}\cos(\theta/2) :: Euler formula
+> 1-u=e^{\mathrm i\theta/2}(e^{-\mathrm i\theta/2}-e^{\mathrm i\theta/2}) :: factor the same phase
+> =-2\mathrm i e^{\mathrm i\theta/2}\sin(\theta/2) :: Euler formula
+> \lambda=\mathrm i\frac{2e^{\mathrm i\theta/2}\cos(\theta/2)}{-2\mathrm i e^{\mathrm i\theta/2}\sin(\theta/2)} :: substitute
+> =-\cot(\theta/2) :: cancel common factors
+The modulus of $u$ is one because the two original factors are conjugates. The angle increases with $\lambda$ since the derivative of $-\cot(\theta/2)$ is $1/[2\sin^2(\theta/2)]>0$. The two ends of the real axis approach the missing point along different sides of the circle.
+### A probability law from a single vector
+!INPUT|A923|[^2]
+For a unitary operator $U$, positive powers mean repeated applications. A negative power uses $U^{-1}=U^*$ in place of $U$. The zeroth power is the identity. With a unit vector $\psi$ the complex numbers $\langle\psi,U^k\psi\rangle$, $k\in\mathbb Z$, are called circle moments. They are the overlaps of the original preparation with its translates. The cyclic subspace of $\psi$ is the closed span of these integer translates.
+!Result|The probability law of a unitary|Under A923 there is exactly one probability measure $\mu_\psi$ on the unit circle for which $\int u^k\,d\mu_\psi(u)=\langle\psi,U^k\psi\rangle$ for every integer $k$. On the cyclic subspace the operation $U$ is unitarily equivalent to multiplication by the circle variable $u$ on $L^2(\mu_\psi)$. This realizes an operation on vectors as multiplication by readings, including for a continuous distribution.
+For the Cayley transform of @nbtwometer, a direct calculation of the moments is possible because each eigenvector only acquires a phase. The components of the unit input $\psi=(3,1)/\sqrt{10}$ in that basis determine how often each phase occurs.
+=nbphase \langle e_+,\psi\rangle=(3+1)/\sqrt{20} :: dot product
+> =2/\sqrt5 :: simplify
+> \langle e_-,\psi\rangle=(3-1)/\sqrt{20} :: change the second sign
+> =1/\sqrt5 :: simplify
+> \langle\psi,U^k\psi\rangle=\tfrac45(-1)^k+\tfrac15(-\mathrm i)^k :: square the coefficients at the two phases
+> \langle\psi,U\psi\rangle=-4/5-\mathrm i/5 :: first moment
+> \langle\psi,U^2\psi\rangle=3/5 :: second moment
+The two phases occur with probabilities $4/5$ and $1/5$. The real and imaginary parts of the first moment are accessible from the squared norms of $\psi\pm U\psi$ and $\psi\pm\mathrm i U\psi$ by @nbpolarize. Solving $(B+\mathrm i)x=\psi$ by two simultaneous equations gives a check of the first moment independent of those eigenvectors. For this calculation use $v=\sqrt{10}x$ to remove the normalization denominator.
+=nbphasecheck (1+2\mathrm i)v_1-v_2=6 :: first component of twice the equation
+> -v_1+(1+2\mathrm i)v_2=2 :: second component
+> (1+2\mathrm i)^2v_1-(1+2\mathrm i)v_2=6(1+2\mathrm i) :: multiply the first equation by $1+2\mathrm i$
+> [(1+2\mathrm i)^2-1]v_1=6(1+2\mathrm i)+2 :: add the second equation
+> (-4+4\mathrm i)v_1=8+12\mathrm i :: expand
+> v_1=(1-5\mathrm i)/2 :: divide
+> v_2=(1+2\mathrm i)v_1-6 :: first equation
+> =(-1-3\mathrm i)/2 :: substitute
+> \sqrt{10}U\psi=(3,1)-2\mathrm i(v_1,v_2) :: @cayop
+> =(-2-\mathrm i,-2+\mathrm i) :: insert the solution
+> \langle\psi,U\psi\rangle=[3(-2-\mathrm i)+(-2+\mathrm i)]/10 :: original coordinates
+> =-4/5-\mathrm i/5 :: collect
+The sign of the imaginary part checks which shift was inverted. Replacing $U$ by its inverse conjugates the first moment but leaves the second moment of this example unchanged.
+### Finite densities
+For an arbitrary unitary we have the overlaps, but there may be no list of eigenvectors from which to read off probabilities. A squared length is nonnegative and contains overlaps between the terms of a sum. This suggests adding the first $N$ translates with phases that vary with the trial angle $\theta$, then squaring the length so that the overlaps enter its Fourier coefficients. The square produces pairs of translates, whose separation will supply the index of the moment. This gives the Fejér densities, the vector version of @fejer, for any positive integer $N$. We use $u=e^{\mathrm i\theta}$ and $0\le\theta\le2\pi$, with the factor $1/(2\pi)$ because the angle is in radians.
+=fejerop [DEFINED] s_N(\theta)=\sum_{j=0}^{N-1}e^{-\mathrm i j\theta}U^j\psi :: finite vector sum
+> [DEFINED] d\mu_N(\theta)=\frac{\|s_N(\theta)\|^2}{2\pi N}\,d\theta :: squared length on the angle interval
+> \|s_N(\theta)\|^2=\sum_{a=0}^{N-1}e^{\mathrm i a\theta}\langle U^a\psi,s_N(\theta)\rangle :: expand the first slot, A907
+> =\sum_{a,j=0}^{N-1}e^{\mathrm i a\theta}e^{-\mathrm i j\theta}\langle U^a\psi,U^j\psi\rangle :: expand the second slot
+> =\sum_{a,j=0}^{N-1}e^{\mathrm i(a-j)\theta}\langle\psi,U^{j-a}\psi\rangle :: move $U^a$ across by unitarity
+The cross terms distinguish the separations of the translates because integration over an entire turn cancels every nonconstant integer frequency. With $\mathrm i$ the imaginary unit, a nonzero integer $l$ gives
+=nbfourint \frac1{2\pi}\int_0^{2\pi}e^{\mathrm i l\theta}d\theta=\frac{e^{2\pi\mathrm i l}-1}{2\pi\mathrm i l} :: exponential primitive
+> =0 :: $l$ is an integer
+At $l=0$ the integrand is one and the normalized integral is one. Multiplication by $e^{\mathrm i k\theta}$ thus selects just those pairs whose phase cancels this factor, giving the $k$th moment $M_{N,k}$ for any integer $k$.
+=nbtriangular [DEFINED] M_{N,k}=\int_0^{2\pi}e^{\mathrm i k\theta}d\mu_N(\theta) :: angle moment
+> =\frac1N\sum_{a,j=0}^{N-1}\langle\psi,U^{j-a}\psi\rangle\frac1{2\pi}\int_0^{2\pi}e^{\mathrm i(k+a-j)\theta}d\theta :: @fejerop, finite sum
+> =\frac1N\sum_{\substack{0\le a,j<N\\j-a=k}}\langle\psi,U^{j-a}\psi\rangle :: @nbfourint
+> =\frac{\#\{(a,j):0\le a,j<N,\ j-a=k\}}N\langle\psi,U^k\psi\rangle :: same term for every retained pair
+Only pairs with the prescribed separation remain, and the sign of the separation decides which index reaches the end of the available list first. If $0\le k<N$, the first index runs from zero to $N-1-k$, giving $N-k$ pairs. If $-N<k<0$, exchange the two indices to obtain $N+k$ pairs. For $|k|\ge N$ the largest possible distance $N-1$ falls short. With $r_+=\max(r,0)$ this gives
+=nbmomlim M_{N,k}=(1-|k|/N)_+\langle\psi,U^k\psi\rangle :: pair count
+> M_{N,0}=\langle\psi,\psi\rangle :: zero frequency
+> =1 :: A923
+> \lim_{N\to\infty}M_{N,k}=\langle\psi,U^k\psi\rangle :: fixed $k$
+The zero frequency verifies that $\mu_N$ is a probability. At $N=4$ the first moment in @nbphase is reduced to $-0.6-0.15\mathrm i$ and the second to $0.3$. The factors $3/4$ and $1/2$ measure the loss of pairs near the ends of a finite list. Higher moments with $|k|\ge4$ disappear entirely. Even perfect knowledge of this density leaves those frequencies unresolved.
+### Constructing a limit on the angle interval
+The limiting moments cannot yet be used as probabilities of events, because no measure has been constructed. It suffices to find a measure along one subsequence, since the moments already converge along the entire sequence and will keep their values on that subsequence. The heights of narrow peaks may diverge while their total probability remains finite. Following cumulative probabilities retains possible point masses. View each $\mu_N$ as a measure on the real line supported in $[0,2\pi]$. Its cumulative probability is $F_N(t)=\mu_N((-\infty,t])$. List the rational numbers. The values at the first rational lie in $[0,1]$, so a subsequence converges there by the nested-interval argument of §9.1. Take a subsequence of that subsequence for the second rational, and continue. Taking the $j$th index of the $j$th subsequence gives increasing indices $N_j$. For each fixed rational the tail lies in the subsequence selected for that rational. Hence the following limits exist.
+=nbcumulative [DEFINED] G(q)=\lim_{j\to\infty}F_{N_j}(q)\qquad(q\in\mathbb Q) :: diagonal selection
+> G(p)\le G(q)\quad(p<q) :: pass to limits in the cumulative order
+> [DEFINED] F(t)=\inf_{\substack{q\in\mathbb Q\\q>t}}G(q) :: extend from the right
+> F(t)\le F(t')\quad(t<t') :: the admissible set shrinks
+For $t<0$ a rational $q$ strictly between $t$ and zero has $G(q)=0$. Every rational $q>2\pi$ has $G(q)=1$. Thus $F$ is zero below zero and one at and above $2\pi$. The bin construction of A903 requires right continuity even where the infimum might be unattained. For given $\epsilon>0$ choose $q>t$ with $G(q)<F(t)+\epsilon$. Whenever $t<t'<q$,
+=nbright F(t)\le F(t') :: monotonicity
+> \le G(q) :: that rational is still admissible
+> <F(t)+\epsilon :: choice of $q$
+This proves right continuity. By A903 and @nineinterval the function $F$ gives a measure $\mu$ with bin weights $F(b)-F(a)$. Taking the left endpoint to minus infinity gives cumulative values $F(b)$ by @nineevents. This measure has total mass one, entirely in $[0,2\pi]$.
+The bin weights of this candidate measure can be compared with those of the approximants wherever neither endpoint is a jump. Since convergence was obtained only at rational cuts, we approach a continuity point $t$ of $F$ using real $s<t$ and rationals $p,q$ with $s<p<t<q$.
+=nbcontinuity F(s)\le G(p) :: admissible in @nbcumulative
+> \le\liminf_j F_{N_j}(t) :: $p<t$, pass to lower limits
+> \limsup_j F_{N_j}(t)\le G(q) :: $t<q$, pass to upper limits
+> \limsup_j F_{N_j}(t)\le F(t) :: infimum over admissible $q$
+> F(t)\le\liminf_j F_{N_j}(t) :: let $s$ increase to $t$, continuity
+> \lim_j F_{N_j}(t)=F(t) :: lower limit cannot exceed upper limit
+Subtracting at two continuity points gives convergence of the corresponding bin weights. Approximating continuous tests by narrow bins requires enough such points to place all the cuts.
+A nondecreasing bounded function has left limit $\sup_{r<t}F(r)$, since all values after an almost maximizing $r$ lie between that value and the supremum. Right continuity makes every discontinuity a positive jump from the left limit. The sum of jumps at finitely many ordered points is at most one because each preceding value is at most the following left limit. For each positive integer $m$ at most $m$ jumps can have size at least $1/m$. Taking the countable union over $m$ shows the exceptional points are countable.
+Any open interval contains room for a nested sequence avoiding every exception. List the exceptional points and choose a closed subinterval of positive length avoiding the first point. Inside it choose one of at most half the length avoiding the second, and continue. The nested intervals have a common point, by convergence of their left endpoints. It misses every listed exception. For a finite list one can stop after removing the last point.
+### Integrating a continuous test
+There may be mass at either end of the angle interval, so we place the outside cuts beyond both endpoints and extend a continuous test $g$ constantly at each end to $[-1,2\pi+1]$. It is uniformly continuous there. Otherwise some pairs at distances decreasing to zero would have value differences bounded away from zero. A subsequence of the first points converges by boundedness and the nested-interval argument. The second points in that subsequence have the same limit, contradicting continuity. The same subsequence argument rules out unbounded values on the closed interval.
+Partition the larger interval into bins $I_l=(t_{l-1},t_l]$ with endpoints at continuity points of $F$. The outside endpoints already qualify. Start with equal pieces and move each internal cut by less than a quarter of a piece to a continuity point, which exists by the preceding argument. Thus the largest width can be made arbitrarily small. Choose it small enough that $g$ changes by at most $\epsilon$ inside each closed piece. Put $g_0=g(t_l)$ on $I_l$. The leftmost excluded point has zero mass. For any of the probability measures $\eta=\mu$ or $\mu_{N_j}$,
+=nbstepapprox \left|\int g\,d\eta-\int g_0\,d\eta\right|\le\int|g-g_0|\,d\eta :: @nineabsolute
+> \le\epsilon :: unit mass
+> \int g_0\,d\mu_{N_j}=\sum_l g(t_l)\mu_{N_j}(I_l) :: constant on each bin
+> \longrightarrow\sum_l g(t_l)\mu(I_l) :: finite sum and @nbcontinuity
+> =\int g_0\,d\mu :: same partition
+Because the finite list of bin weights converges, only the error of replacing $g$ by $g_0$ remains. It occurs once in the approximating measure and once in the limiting measure, with the same bound independent of the chosen subsequence index.
+=nbtestlim \left|\int g\,d\mu_{N_j}-\int g\,d\mu\right|\le2\epsilon+\left|\int g_0\,d\mu_{N_j}-\int g_0\,d\mu\right| :: insert both step integrals, triangle inequality
+> \limsup_j\left|\int g\,d\mu_{N_j}-\int g\,d\mu\right|\le2\epsilon :: @nbstepapprox
+> \int g\,d\mu_{N_j}\longrightarrow\int g\,d\mu :: arbitrary $\epsilon>0$
+Transport $\mu$ to the circle by assigning to each Borel set $E$ the weight of all angles in $[0,2\pi]$ whose exponentials belong to $E$. Angle exponentiation is continuous, so open sets have open inverse images relative to this interval. Inverse images preserve complements and countable unions, which gives measurability for all Borel sets. Call this law $\mu_\psi$. If both endpoints carry weight, they contribute together to the point $u=1$. For example $U=\operatorname{diag}(1,-1)$ with equal amplitudes has the two phases $1,-1$ with weights $1/2,1/2$. A split of the first mass between zero and $2\pi$ gives the same values of every integer exponential. The circle convention counts their sum.
+For an indicator the integral after transport equals the integral of the composed function by this definition. Finite sums give the rule for simple functions. Increasing approximations and @monotone give nonnegative functions. The integrable real and imaginary components follow by @ninesigned. This lets us test the transported measure on the continuous powers of the circle coordinate, precisely the functions whose limiting values are already known.
+=nbmomeq \int u^k\,d\mu_\psi=\int e^{\mathrm i k\theta}d\mu(\theta) :: transport
+> =\lim_j M_{N_j,k} :: @nbtestlim on a continuous exponential
+> =\langle\psi,U^k\psi\rangle :: @nbmomlim
+The measure obtained by following cumulative weights thus realizes every required moment. A different choice of subsequence could still have given another distribution, unless the moment data distinguish all Borel events.
+### Why the moments determine the law
+A trigonometric polynomial is a finite sum of integer powers of $u$ with complex coefficients. Two probability measures with the same moments integrate every such polynomial equally by linearity. A continuous function on the circle gives a continuous periodic function $g$ of angle. In @fejer and @threeconv take circumference $2\pi$. Write $M$ for the maximum of $|g|$ and $\omega(\delta)$ for the largest change between values at circular distance at most $\delta$. Then $\omega(\delta)$ tends to zero by uniform continuity. The trigonometric averages $A_n$ in that calculation satisfy, for $0<\delta<\pi$,
+=nbuniform |A_n(\theta)-g(\theta)|\le\int_0^{2\pi} K_n(t)|g(\theta-t)-g(\theta)|\,dt :: @threeconv and @nineabsolute
+> \le\omega(\delta)+2M\int_{\rm far}K_n(t)\,dt :: split at distance $\delta$, unit mass
+> \le\omega(\delta)+\frac{2M}{n\sin^2(\delta/2)} :: @threefar
+Taking $\delta$ small and then $n$ large proves uniform approximation with no derivative assumption on $g$. For either probability the error in the integral is at most this same uniform bound by @nineabsolute. The measures therefore integrate all continuous functions equally.
+An event indicator can jump, so agreement on continuous tests must be transferred to events by a limit. A proper open subset $O$ of the circle admits a useful continuous test. The distance from $u$ to the complement is the infimum of $|u-w|$ over $w\in O^c$. Denote it by $d(u)$. For every such $w$,
+=nbdist d(u)\le |u-w| :: infimum
+> \le|u-v|+|v-w| :: triangle inequality in the plane
+> d(u)\le|u-v|+d(v) :: take the infimum over $w$
+> |d(u)-d(v)|\le |u-v| :: exchange $u,v$ for the other bound
+Hence $d$ is continuous. It vanishes on $O^c$ and is positive at an interior point of $O$ because a small disk there misses $O^c$. The continuous functions $\min(1,nd(u))$ increase to $\mathbf1_O$. For the entire circle use the constant one. By @monotone the measures agree on every open set. These sets contain the whole space, are closed under finite intersections and generate the Borel sets. By the conclusion after @nineagree the two probabilities agree everywhere on that sigma algebra.
+### Reading the operation in these coordinates
+The scalar law can represent the action of $U$ if the identification preserves distances between states and carries the action to the corresponding multiplication. The translates are the vectors whose mutual inner products are known, so we compare their finite linear combinations with the same combinations of the circle powers. Write $p(u)=\sum_i a_i u^i$ and $q(u)=\sum_j b_j u^j$ for two such trigonometric polynomials.
+=cyclicmodel \langle p(U)\psi,q(U)\psi\rangle=\sum_i\bar a_i\langle U^i\psi,q(U)\psi\rangle :: expand the conjugated slot
+> =\sum_{i,j}\bar a_i b_j\langle U^i\psi,U^j\psi\rangle :: expand the linear slot
+> =\sum_{i,j}\bar a_i b_j\langle\psi,U^{j-i}\psi\rangle :: unitarity
+> =\sum_{i,j}\bar a_i b_j\int u^{j-i}\,d\mu_\psi :: @nbmomeq
+> =\int\sum_{i,j}\bar a_i b_j\bar u^i u^j\,d\mu_\psi :: finite sum and $\bar u=u^{-1}$
+> =\int\overline{p(u)}q(u)\,d\mu_\psi :: collect terms
+If two polynomials represent the same function almost everywhere, the squared norm of their difference is zero. Applying @cyclicmodel to that difference in both slots gives identical images. The map from polynomial classes to $p(U)\psi$ therefore preserves lengths and is well defined.
+The density question concerns the closure $\mathcal V$ of the trigonometric polynomials in $L^2(\mu_\psi)$. Uniform approximation by @nbuniform implies square-mean approximation because the measure has mass one. All continuous functions thus belong to $\mathcal V$. For an open set the continuous approximants after @nbdist differ from its indicator by at most one, with squared difference tending pointwise to zero. Use @ninedom with envelope one to put every open-set indicator in $\mathcal V$.
+The passage from open sets to arbitrary events uses the Dynkin system formed by sets whose indicators belong to $\mathcal V$. The constant one is available. Subtracting from it gives complements. The issue for a countable disjoint family is convergence in square mean, since finite linear combinations alone give only finite unions. For disjoint $E_j$ with such indicators put $E=\bigcup_j E_j$ and measure the error left by the omitted tail.
+=nbindicate \left\|\mathbf1_E-\sum_{j=1}^N\mathbf1_{E_j}\right\|_2^2=\int\mathbf1_{\cup_{j>N}E_j}\,d\mu_\psi :: disjointness
+> =\sum_{j>N}\mu_\psi(E_j) :: countable additivity
+> \longrightarrow0 :: tail of a series of sum at most one
+By the argument following @ninedynkin with the open sets, $\mathcal V$ contains every Borel indicator and therefore every simple function. For any $g\in L^2(\mu_\psi)$ apply @nineapprox to the positive and negative parts of its real and imaginary components separately. The resulting simple functions converge to $g$ almost everywhere. For each component the error has magnitude at most the magnitude of that component since only one sign is present at each point. The squared complex error is at most $|g|^2$. This is integrable, so @ninedom gives convergence in square mean. Hence $\mathcal V=L^2(\mu_\psi)$.
+By completeness the isometry in @cyclicmodel extends to all of this space. A Cauchy sequence of images gives a Cauchy sequence of inputs by equality of distances, so the extended range is closed. It contains exactly the closed span of the integer translates because the polynomial images are their finite linear combinations. Writing $W$ for this unitary onto the cyclic subspace, we check the action on polynomials first because multiplication by $u$ simply shifts every exponent.
+=nbcyclic U Wp=U p(U)\psi :: definition on polynomials
+> =\sum_i a_i U^{i+1}\psi :: multiply powers
+> =W(up) :: product polynomial
+Both operators preserve norms, so the identity extends by density. Multiplication by $u$ thus describes $U$ there. The cyclic subspace is invariant under $U$ and $U^*$ since they move the translates one step in either direction. Its perpendicular subspace is invariant too. For $x$ in that subspace and $y$ in the cyclic subspace, $\langle y,Ux\rangle=\langle U^*y,x\rangle=0$. Exchanging $U,U^*$ gives the other direction.
+### Combining the readings
+For the detector $B$ of @nbtwometer, selecting the event that the reading is one amounts to projecting the input onto the direction $e_-$. More generally we write $\mathsf P_B(E)$ for the orthogonal projection that keeps the readings in $E$ and $\mu_x(E)$ for the squared length retained from $x$. Applying the original detector matrix directly to that same state now checks the probability obtained from the phase weights in @nbphase.
+=nbfirstevent \mathsf P_B(\{1\})=e_-e_-^* :: only the second eigenvector passes
+> =B :: @nbtwometer
+> \mu_\psi(\{1\})=\|B\psi\|^2 :: retained length squared
+> =\|(1,-1)/\sqrt{10}\|^2 :: matrix multiplication in the detector basis
+> =(1+1)/10 :: squared component lengths
+> =1/5 :: reduce the fraction
+The reading one corresponds to the phase $-\mathrm i$ by @cayop, and the retained probability agrees exactly with its weight in @nbphase. If we keep zero alone we retain probability $4/5$, whereas selecting $E=\{0,1\}$ returns the entire vector. All these readings are dimensionless. A comparison of two rules on the same two levels can check the weights, although it cannot tell us which inputs would be allowed for a detector with infinitely many levels.
+!Definition|Projection-valued measure|To each Borel set of readings assign an orthogonal projection. The entire set of readings gets the identity. For disjoint sets the projections have perpendicular ranges and add to the projection of the union, with convergence in norm on each vector for countably many sets. The scalar spectral measure in $x$ records the retained squared length.
+A function of the reading acts by multiplying the component at each reading by the value of the function there. For instance the square root of the two-level detector acts by the numbers $\sqrt0=0$ and $\sqrt1=1$, hence agrees with the detector. Any set whose projection vanishes may be ignored when specifying functions.
+!INPUT|A924|
+!Result|Spectral measure|Under A920 and A922 each self-adjoint $B$ has a projection-valued measure $\mathsf P_B$ on the real line. For $g$ as in A924, $g(B)$ acts by multiplication in the real reading coordinate on the domain in @funcdom. The squared output norm is the integral there against $\mu_x(E)=\|\mathsf P_B(E)x\|^2$. If $B$ is positive, its unique positive square root has domain given by finiteness of the first moment. This makes the distinction in @ninethreshold available beyond a discrete detector. [^1]
+The translates of a single input need not span the detector space. A new cyclic vector accounts for missing directions without assigning any weight twice if it has no component seen by the previous choices. Consider first a unitary $U$ on a separable Hilbert space, where we have a countable dense list $v_1,v_2,\ldots$ to guide those choices. Starting with the zero subspace, suppose the first $j-1$ entries have been included in a finite orthogonal sum of cyclic subspaces. Since convergence in this sum implies convergence in each of its finitely many closed components, the sum is closed and has an orthogonal projection $P$ by §9.1. The part of the next entry still missing is its residual after this projection.
+=nbsplit [DEFINED] w_j=v_j-Pv_j :: residual vector
+> w_j\perp\operatorname{ran}P :: projection property
+> v_j=Pv_j+w_j :: restore the projected part
+When $w_j=0$ the entry is already accounted for. Otherwise we take $w_j/\|w_j\|$ as the next cyclic vector, since the invariance after @nbcyclic keeps all its translates in the unused perpendicular subspace. In either case the sum now contains $v_j$. Its growth therefore brings in the entire dense list, so the closure of all the finite sums fills the space. For any $x$, the distance to the growing sum tends to zero because each approximating finite sum eventually belongs to it. This makes the projections onto the growing sums converge to $x$ on that input.
+An infinite collection of components poses a convergence problem even when each separate detector is understood. The same bound on the response in every component controls them all at once. Write $x_r$ for the function representing the $r$th component of $x$ by @nbcyclic and $\nu_r$ for its circle law, using the normalized cyclic vector for that component. By perpendicularity,
+=nbcomponent \|x\|^2=\lim_{m\to\infty}\sum_{r\le m}\|x_r\|_2^2 :: finite sum identity and convergence of projections
+> =\sum_r\int|x_r|^2\,d\nu_r :: definition of square mean
+> \sum_r\int|f x_r|^2\,d\nu_r\le\sum_r\int M^2|x_r|^2\,d\nu_r :: bounded Borel $f$ with $|f|\le M$
+> =M^2\|x\|^2 :: take out the bound
+Conversely, any list of functions whose squared norms have finite sum gives a vector by completeness, since the squared lengths of differences of partial sums are bounded by tails of that series. We may therefore multiply by the same bounded function $f$ on all components. In particular, multiplication by $\mathbf1_E$ gives an orthogonal projection $P(E)$ because this multiplier is real and squares to itself. Projections of disjoint sets have zero product, which leaves us to check that a countable disjoint union $E=\bigcup_j E_j$ retains exactly the sum of the separate components. With $Q_m=\sum_{j=1}^m P(E_j)$, the squared length missing from $Q_mx$ measures the error of stopping after the first $m$ sets.
+=nbprojadd \|P(E)x\|^2=\sum_r\int\mathbf1_E|x_r|^2\,d\nu_r :: @nbcomponent
+> =\sum_r\sum_j\int\mathbf1_{E_j}|x_r|^2\,d\nu_r :: @monotone, A904
+> =\sum_j\sum_r\int\mathbf1_{E_j}|x_r|^2\,d\nu_r :: nonnegative series, §9.1, A906
+> =\sum_j\|P(E_j)x\|^2 :: @nbcomponent
+> \|P(E)x-Q_mx\|^2=\sum_{j>m}\|P(E_j)x\|^2 :: apply the same formula to the omitted union
+> \longrightarrow0 :: finite sum of weights in the limit, bounded by $\|x\|^2$
+Now $\nu_x(E)=\|P(E)x\|^2$ defines a measure on the circle. Its integral against a bounded Borel function $f$ is $\sum_r\int f|x_r|^2d\nu_r$. This follows for indicators by @nbprojadd and for finite linear combinations by linearity. For a general bounded $f$, partition its bounded real and imaginary ranges into intervals of width at most $\delta$ and replace both coordinates by left endpoints. The simple function thus obtained differs uniformly by at most $\sqrt2\delta$, so on either side the integral changes by at most $\sqrt2\delta\|x\|^2$. Let $\delta$ decrease to zero. The resulting scalar law might at first appear to depend on the cyclic vectors. Its moments can be written in terms of the original operation alone, which lets us use uniqueness before reconstructing the projections from scalar readings.
+=nbmomproj \int u^k\,d\nu_x=\sum_r\int u^k|x_r|^2\,d\nu_r :: bounded circle powers
+> =\sum_r\langle x_r,u^k x_r\rangle :: integral inner product
+> =\langle x,U^k x\rangle :: @nbcyclic on every component
+For $x\ne0$, dividing by $\|x\|^2$ gives precisely the moments of the unit vector $x/\|x\|$. Uniqueness of the circle law fixes $\nu_x$ independently of the dense list. For $x=0$ the law vanishes. For each fixed $E$, @nbpolarize with $v=P(E)x$ and $w=P(E)y$ recovers $\langle P(E)x,P(E)y\rangle$ from the weights for $x+y,x-y,x+\mathrm i y,x-\mathrm i y$. This inner product is $\langle x,P(E)y\rangle$ since $P(E)^*P(E)=P(E)$. All matrix elements are fixed, so the projections are fixed. Uniform approximation by simple functions as above fixes every bounded multiplier by @nbcomponent.
+Even if the full space has no countable dense list, any countable collection of inputs generates a smaller or equal space, the closed span of all their integer translates. This span is invariant under both $U$ and $U^*$ and has a countable dense list, given by finite combinations with rational real and imaginary coefficients. For two nested spans of this kind, the larger splits into the smaller and its orthogonal complement within the larger. Projecting a dense list onto the complement shows that it too is separable, while the argument after @nbcyclic gives invariance in both directions. We may therefore carry out the construction on each part separately, and uniqueness in the larger space ensures that the answers on the smaller space remain unchanged. Since two collections lie inside the subspace generated by their union, this gives consistent values on every input and lets us check linear identities involving finitely many inputs in their common subspace.
+### From the circle back to the real line
+The point at which the inverse coordinate is singular must be dealt with before transporting any probability to the line, since a weight placed there would disappear from the real distribution. Take the Cayley transform of $B$. The range of $P(\{1\})$ consists of vectors fixed by $U$ because multiplication there is by one. By @cayop the only such vector is zero. On the rest of the circle @nbinverse gives a continuous real spectral variable $\lambda(u)$. Its inverse is continuous too. Transport the projections by taking inverse images.
+=nbrealmeasure [DEFINED] \mathsf P_B(E)=P(\{u\ne1:\lambda(u)\in E\}) :: real Borel sets
+> [DEFINED] \mu_x(E)=\|\mathsf P_B(E)x\|^2 :: scalar spectral measure
+> \mu_x(\mathbb R)=\|x\|^2 :: the omitted point has zero projection
+Inverse images preserve disjoint unions, so @nbprojadd applies. A bounded function of $\lambda$ acts by the corresponding bounded circle multiplier. The coordinate change still has to reproduce the domain of the original observable. Its inverse shift is bounded and has exactly that domain as range, so it gives a test that avoids applying the original observable in advance.
+=nbback (B+\mathrm i)^{-1}=(\mathbf1-U)/(2\mathrm i) :: @cayop
+> (1-u)/(2\mathrm i)=\frac{1-(\lambda-\mathrm i)/(\lambda+\mathrm i)}{2\mathrm i} :: substitute the Cayley coordinate
+> =\frac{2\mathrm i}{2\mathrm i(\lambda+\mathrm i)} :: common denominator
+> =1/(\lambda+\mathrm i) :: cancel
+If $x=(B+\mathrm i)^{-1}y$, in each component $x_r=y_r/(\lambda+\mathrm i)$, using $\lambda$ for $\lambda(u)$. In the next integral, passing from bounded nonnegative functions to unbounded ones is justified by cutting their values at successive integers and applying @monotone. The squared norm of this preimage will tell us which vectors belong to the range.
+=nbfullrange \int(1+\lambda^2)\,d\mu_x=\sum_r\int(1+\lambda^2)|x_r|^2d\nu_r :: @nbrealmeasure
+> =\sum_r\int|\lambda+\mathrm i|^2|x_r|^2d\nu_r :: $\lambda$ real
+> =\sum_r\int|y_r|^2d\nu_r :: substitute
+> =\|y\|^2 :: @nbcomponent
+Conversely, if the first integral is finite, $y_r=(\lambda+\mathrm i)x_r$ defines a vector by the same norm identity. Then @nbback returns $x$ from $y$. This describes exactly the range of the inverse, hence the domain of $B$. On it the components of $Bx$ are $y_r-\mathrm i x_r=\lambda x_r$.
+### Functions of an observable
+The functional calculus assigns $g(B)$ to a function $g$ of the readings. For a bounded response its construction was given above. When the response can grow without bound, retaining only readings for which its magnitude stays at or below a chosen level gives a bounded approximation. The question is whether the discarded part goes to zero in square norm. Under A905 and A924 set $F_n=\{\lambda:|g(\lambda)|\le n\}$ and $g_n=g\mathbf1_{F_n}$, assigning zero on any exceptional set where a finite value was unspecified. Then
+=nbtruncate \|g_n(B)x\|^2=\sum_r\int |g_n|^2|x_r|^2\,d\nu_r :: bounded multiplication
+> =\int |g_n|^2\,d\mu_x :: @nbrealmeasure
+> \longrightarrow\int|g|^2\,d\mu_x :: @monotone, allowing infinity
+> \|g_m(B)x-g_n(B)x\|^2=\int_{F_m\setminus F_n}|g|^2\,d\mu_x :: $m\ge n$, disjoint pieces
+If the limit is finite the differences tend to zero as both cutoffs grow. Completeness gives a limit vector with components $gx_r$, since on each $F_n$ all later cutoffs give the same component and the sets exhaust the coordinates up to null sets. If the limit is infinite there is no such vector by @nbcomponent. Thus the output norm determines the domain, just as it did for the counter.
+=funcdom [DEFINED] \operatorname{Dom}g(B)=\{x:\int|g(\lambda)|^2d\mu_x(\lambda)<\infty\} :: test for the limit
+> [DEFINED] g(B)x=\lim_n g_n(B)x :: on this domain
+> \|g(B)x\|^2=\int|g(\lambda)|^2d\mu_x(\lambda) :: @nbtruncate and continuity of length
+The same sets give approximating inputs on which both the preparation and the output can be tested. Put $P_n=\mathsf P_B(F_n)$. For each vector $x$, $\|x-P_nx\|^2=\mu_x(F_n^c)$ tends to zero by finiteness of $\mu_x$ and A924. Each $P_nx$ is in the domain, proving density. For a domain vector the squared error of the output is $\int_{F_n^c}|g|^2d\mu_x$, which also tends to zero by @nbtruncate. Thus the increasing union of the projection ranges is a core.
+For closedness suppose $x_j\to x$ and $g(B)x_j\to y$. We cannot pass an unbounded multiplier through the first limit. Instead fix $n$ so that the restricted response is bounded, postponing removal of the cutoff until the integral test has been checked. Then
+=nbfuncclosed P_ny=\lim_jP_ng(B)x_j :: bounded projection
+> =\lim_jg_n(B)x_j :: truncate the multiplier
+> =g_n(B)x :: bounded multiplication
+> \|g_n(B)x\|^2=\|P_ny\|^2 :: substitute
+> \le\|y\|^2 :: orthogonal projection
+By @nbtruncate this puts $x$ in the domain. Letting $n$ increase gives $g(B)x=y$. The only possible extra inputs for the adjoint would admit all the truncated readings without a square integrable conjugate response. Take $y$ in its domain and set $z=g(B)^*y$. For arbitrary $x$,
+=nbfuncadj \langle P_nz,x\rangle=\langle z,P_nx\rangle :: self-adjoint projection
+> =\langle y,g(B)P_nx\rangle :: @nbadjrule
+> =\langle y,g_n(B)x\rangle :: truncate
+> =\langle\overline{g_n}(B)y,x\rangle :: conjugate the multiplier in the integral
+> P_nz=\overline{g_n}(B)y :: equality for every $x$
+> \int_{F_n}|g|^2d\mu_y=\|P_n z\|^2 :: @funcdom
+> \le\|z\|^2 :: contraction
+Monotone convergence puts $y$ in the domain of $\bar g(B)$. Taking limits gives $z=\bar g(B)y$. Conversely for such $y$ and $x$ in the domain of $g(B)$, let $n$ tend to infinity in the bounded pairing $\langle y,g_n(B)x\rangle=\langle\overline{g_n}(B)y,x\rangle$. Both sides converge by @funcdom and continuity of the inner product. The right side is bounded in absolute value by $\|\bar g(B)y\|\|x\|$ by @hilbertcs. This gives the adjoint identity on the full domain. In particular a real multiplier gives a self-adjoint operator.
+### The square root domain
+A positive operator here means a self-adjoint $B$ with $\langle x,Bx\rangle\ge0$ on its domain. The counter with $L=\log2$ gives a concrete first case. The diagonal rule $H e_n=\sqrt{nL}\,e_n$ squares to the original readings. Take $x_n=n^{-5/4}/\sqrt Z$ with $Z=\sum_{n\ge1}n^{-5/2}$ from @nineanswer. The two domain tests differ by one power of the reading, so a comparison of their series can separate a finite mean from a vector on which the full counter acts.
+=nbrootcounter \sum_n|\sqrt{nL}x_n|^2=\sum_n nL\,n^{-5/2}/Z :: substitute
+> =(L/Z)\sum_n n^{-3/2} :: combine powers
+> <\infty :: @pseries
+> \sum_n|nLx_n|^2=\sum_n n^2L^2 n^{-5/2}/Z :: substitute
+> =(L^2/Z)\sum_n n^{-1/2} :: combine powers
+> =\infty :: @pseries
+Thus $Hx$ exists and $Bx$ does not. The first sum is a mean in nats, the second a second moment in squared nats. The finite means of truncated lists alone cannot distinguish the two domains.
+A positive square root requires the absence of spectral weight below zero. Positivity of $B$ constrains expectations only on domain vectors, so a test for negative readings should isolate a bounded negative interval. Suppose they do occur. Then one of the increasing sets $[-n,-1/n]$ has a nonzero projection by countable additivity. A unit vector $v$ in its range has second moment at most $n^2$, so $Bv$ exists and we can test its expectation against the upper endpoint of the interval.
+=nbnegative \langle v,Bv\rangle=\int\lambda\,d\mu_v :: multiplication by the reading
+> \le-\mu_v(\mathbb R)/n :: upper end of the selected interval
+> =-1/n :: normalization
+This contradicts positivity. We may therefore use $g(\lambda)=\sqrt\lambda$ on nonnegative readings. The resulting $H=g(B)$ is self-adjoint and positive by the integral pairing. Its domain, called the form domain of $B$, depends on only one power of the reading. Comparing that power with the second moment also checks that the root acts on every domain vector of the original operator.
+=nbform \|Hx\|^2=\int|\sqrt\lambda|^2d\mu_x :: @funcdom
+> =\int\lambda\,d\mu_x :: nonnegative readings
+> \lambda\le1+\lambda^2 :: $\lambda\le1$ or $\lambda>1$
+> \int\lambda\,d\mu_x\le\|x\|^2+\int\lambda^2d\mu_x :: integrate
+Every vector in the domain of $B$ thus belongs to the form domain. Applying $H$ a second time requires $\int\lambda|\sqrt\lambda|^2d\mu_x<\infty$, exactly the second moment condition. The product multiplier is $\lambda$, so $H^2=B$ with equality of domains.
+Uniqueness depends on the behavior of the spectral projections under a real multiplier $g$. The Cayley transform of $g(B)$ multiplies by $(g-\mathrm i)/(g+\mathrm i)$, since division by $g+\mathrm i$ is bounded and maps onto the domain by the argument of @nbfullrange. The projections $\mathsf P_B(g^{-1}(E))$ assign to each $x$ the distribution of $g$ under $\mu_x$. Integrating the integer powers of this Cayley coordinate gives exactly its operator moments on $x$ by @nbmomproj. Uniqueness of the circle law and @nbrealmeasure identify those projections with the spectral projections of $g(B)$. Consequently
+=nbcompose \mathsf P_{g(B)}(E)=\mathsf P_B(g^{-1}(E)) :: inverse image rule
+> h(g(B))=(h\circ g)(B) :: indicators, simple functions and the truncations in @funcdom
+The domain is precisely the square integrability domain of the composite multiplier, provided $h$ is finite off a set of zero projection for $g(B)$. If $K$ is another positive self-adjoint square root of $B$, its square determines it because the nonnegative support removes the ambiguity of sign. Apply this rule to $K$ with $g(t)=t^2$.
+=nbrootunique \sqrt B=\sqrt{K^2} :: assumed square
+> =(\lambda\mapsto\sqrt{\lambda^2})(K) :: @nbcompose
+> =(\lambda\mapsto\lambda)(K) :: nonnegative readings of $K$
+> =K :: coordinate action after @nbfullrange
+The domain of $K^2$ here is the domain of multiplication by $\lambda^2$ since $\lambda^2\le1+\lambda^4$ gives the first application of $K$ whenever the product is defined by multiplication. For a positive density with no kernel, the projection at zero vanishes by the reading rule, so the logarithm may be given any finite value there. Its absolute mean needs one power of $|\log\lambda|$. Its vector requires two powers by @funcdom. For a density with kernel, restrict first to the support as in Chapter 2.
+### Passing a calibration to the limit
+Increasing the number of detector levels should restore any fixed preparation, although it need never restore all preparations to the same accuracy at once. The distinction matters when a discarded event of small probability carries a cost that is large enough to affect the mean. For the counter let $P_N$ retain the first $N$ coordinates, putting zero elsewhere. The truncated operation $B_N=BP_N$ multiplies the first $N$ coordinates by their readings and gives all other levels reading zero. This is bounded by @funcdom and self-adjoint by the real multiplier rule after @nbfuncadj. For a square summable input $x$,
+=nbcut \|x-P_Nx\|^2=\sum_{n>N}|x_n|^2 :: omitted coordinates
+> \longrightarrow0 :: tail of a convergent series
+> \|(\mathbf1-P_N)e_{N+1}\|=\|e_{N+1}\| :: all of this vector is omitted
+> =1 :: normalization
+!Definition|Strong convergence|A sequence of bounded operators converges strongly if the images of every fixed input converge in norm to its image under the limit operator. Convergence in operator norm requires a single error bound tending to zero for all inputs of norm one.
+Thus $P_N$ converges strongly to the identity. The operator norm of the difference is at most one by @nbcut and at least one by the test on $e_{N+1}$. That test changes with $N$. Under the calibration probabilities of A901, the discarded levels have weight
+=nbcuttail \sum_{n>10}2^{-n}=1-\sum_{n=1}^{10}2^{-n} :: normalization
+> =1-(1-2^{-10}) :: @ninecal
+> =2^{-10} :: cancel
+> =0.0009765625 :: divide
+> =0.09765625\% :: convert to percent
+A preparation at level eleven alone loses its entire weight under $P_{10}$, even though the calibration loses less than one part in a thousand. Its probability of loss exceeds the calibration value by $1-2^{-10}=0.9990234375$. A small tail probability by itself cannot control an unbounded cost on a different source, as @nbrootcounter illustrates.
+!INPUT|A925|
+!Result|Resolvent limits|Assume A920, A922 and A925 for $B_N$ and $B$. For each nonreal $z$, the resolvents $(B_N-z)^{-1}$ converge strongly to $(B-z)^{-1}$. For every bounded continuous $g$ on the real line, $g(B_N)$ converges strongly to $g(B)$. This controls bounded continuous detector responses even if the calibrated readings are unbounded. [^1]
+Two operators with different domains can be compared directly only on their common inputs. A925 applies directly when the resolvent input is chosen so that the limiting inverse returns a vector from the specified core. Write $R_N=(B_N-z)^{-1}$, $R=(B-z)^{-1}$ and $b=|\operatorname{Im}z|>0$. For $x$ in the shared test domain of A925 take $y=(B-z)x$. Then
+=reslimit (R_N-R)y=R_N(B-z)x-R(B-z)x :: substitute
+> =R_N(B-z)x-x :: inverse
+> =R_N(B-z)x-R_N(B_N-z)x :: $x\in\operatorname{Dom}B_N$
+> =R_N[(B-z)x-(B_N-z)x] :: linearity
+> =R_N(B-B_N)x :: cancel
+> \|(R_N-R)y\|\le\|R_N\|\|(B-B_N)x\| :: operator norm
+> \le b^{-1}\|(B-B_N)x\| :: @resestimate and the onto property
+> \longrightarrow0 :: A925
+The bound so far concerns only outputs of the shifted core. Other inputs admit approximation by these outputs because the core approximates both sides of the limiting operation. Any vector $v$ is $(B-z)w$ for some domain vector $w$ by the self-adjointness test. Choose core vectors $x_j$ converging to $w$ in graph norm.
+=nbdenseinput \|(B-z)x_j-v\|=\|B(x_j-w)-z(x_j-w)\| :: substitute $v$
+> \le\|B(x_j-w)\|+|z|\|x_j-w\| :: triangle inequality
+> \longrightarrow0 :: @nbgraph
+The approximation must remain useful for every member of the sequence, which is where the uniform bound on the inverse enters. For $\eta>0$ choose $y=(B-z)x_j$ with $\|v-y\|<\eta$. Keep this $j$ fixed while increasing $N$.
+=nbextendinput \|(R_N-R)v\|\le\|(R_N-R)y\|+\|(R_N-R)(v-y)\| :: triangle inequality
+> \le\|(R_N-R)y\|+(\|R_N\|+\|R\|)\|v-y\| :: norm estimate
+> \le\|(R_N-R)y\|+2\eta/b :: uniform resolvent bounds
+> \limsup_N\|(R_N-R)v\|\le2\eta/b :: @reslimit
+Let $\eta$ decrease to zero. This is strong resolvent convergence. The circle approximation of continuous functions involves positive and negative powers, so both signs of the imaginary shift are required. For the transforms $U_N$ of $B_N$ we have
+=nbadjcay U_N=\mathbf1-2\mathrm i(B_N+\mathrm i)^{-1} :: @cayop
+> U_N^*=U_N^{-1} :: unitarity
+> =(B_N+\mathrm i)(B_N-\mathrm i)^{-1} :: invert the two bijections
+> =[(B_N-\mathrm i)+2\mathrm i](B_N-\mathrm i)^{-1} :: add the shift
+> =\mathbf1+2\mathrm i(B_N-\mathrm i)^{-1} :: distribute
+The limits at $z=-\mathrm i$ and $z=\mathrm i$ therefore give strong convergence to $U$ and $U^*$ respectively. Strong convergence by itself controls fixed inputs, whereas taking products makes the input to one factor vary. This variation can be separated from the change in that factor. Consider uniformly bounded operators $A_N,C_N$ converging strongly to $A,C$ and take $K$ bounding all $\|A_N\|$. Then
+=nbproduct A_N C_Nx-ACx=A_N C_Nx-A_NCx+A_NCx-ACx :: insert an intermediate term
+> =A_N(C_N-C)x+(A_N-A)Cx :: factor
+> \|A_N C_Nx-ACx\|\le\|A_N(C_N-C)x\|+\|(A_N-A)Cx\| :: triangle inequality
+> \le K\|(C_N-C)x\|+\|(A_N-A)Cx\| :: uniform bound
+> \longrightarrow0 :: fixed inputs $x,Cx$
+Induction gives convergence on all positive powers of $U_N$ and all positive powers of $U_N^*$. The constant power is the identity. By linearity each trigonometric polynomial $p$ therefore has $p(U_N)x\to p(U)x$. For a continuous circle function $f$ use @nbuniform to choose $p$ with $\sup|f-p|<\eta$.
+=nbcontcircle \|(f(U_N)-f(U))x\|\le\|(f-p)(U_N)x\|+\|(p(U_N)-f(U))x\| :: insert $p(U_N)x$
+> \le\|(f-p)(U_N)x\|+\|(p(U_N)-p(U))x\|+\|(p-f)(U)x\| :: insert $p(U)x$
+> \le2\eta\|x\|+\|(p(U_N)-p(U))x\| :: @nbcomponent
+> \limsup_N\|(f(U_N)-f(U))x\|\le2\eta\|x\| :: polynomial convergence
+Taking $\eta$ to zero proves convergence for $f$. If $g$ on the line is continuous and vanishes outside a bounded interval, take $f(u)=g(\lambda(u))$ for $u\ne1$ and $f(1)=0$. The denominator in @nbinverse tends to zero there while the numerator has magnitude tending to two. Thus $|\lambda(u)|$ tends to infinity and $f$ is zero near one. This proves convergence for continuous $g$ of compact support.
+A bounded response can continue oscillating at large positive or negative readings and therefore need not have a continuous value at the missing point. Cutting off the tails avoids prescribing that value. The convergence argument for the retained part comes first, followed by an estimate of the weight removed from a fixed vector. For general continuous $g$ bounded in magnitude by $M$, let $h_R(\lambda)$ be one on $[-R,R]$, zero where $|\lambda|\ge R+1$, and $R+1-|\lambda|$ in between. Both $g h_R$ and $h_R$ have compact support. Use $D_N=\|x-h_R(B_N)x\|$ and $D=\|x-h_R(B)x\|$, with $R$ fixed.
+=nbtailbound \|(g-gh_R)(B_N)x\|=\|g(B_N)(x-h_R(B_N)x)\| :: product of multipliers
+> \le M D_N :: @funcdom
+> |D_N-D|\le\|(h_R(B_N)-h_R(B))x\| :: reverse triangle inequality
+> \longrightarrow0 :: compact support
+The same estimate for the limiting detector bounds its omitted part by $MD$. Since no estimate uniform in $R$ has been obtained, the cutoff must stay fixed while the retained readings and their errors converge. Write the error for the retained part as $d_N=\|((gh_R)(B_N)-(gh_R)(B))x\|$.
+=nbtailend \|(g(B_N)-g(B))x\|\le M D_N+d_N+M D :: split off both omitted parts
+> \limsup_N\|(g(B_N)-g(B))x\|\le2M D :: $D_N\to D$ and $d_N\to0$
+> D^2=\int|1-h_R|^2d\mu_x :: @funcdom for $B$
+> \longrightarrow0 :: @ninedom with bound one as $R\to\infty$
+Once the limiting detector alone controls the missing weight, we may widen the retained interval until that weight tends to zero. Thus every bounded continuous response converges on each input, even though the estimate gives no uniform rate in the detector level or the input.
+### A clock without a largest frequency
+!INPUT|A926|
+A clock can be read by comparing the phases of two modes of fixed angular frequencies. Assign $e_+$ in @nbtwometer frequency zero and $e_-$ frequency $\pi$ radians per second. Call the resulting frequency operator $B_c=\pi B$. For a time shift $t$ in seconds let $U(t)$ multiply each mode of frequency $\lambda$ by $e^{\mathrm i t\lambda}$. At half a second the change is
+=nbtwoclock U(1/2)e_+=e^{\mathrm i0}e_+ :: fixed reference
+> =e_+ :: phase one
+> U(1/2)e_-=e^{\mathrm i\pi/2}e_- :: frequency $\pi$
+> =\mathrm i e_- :: quarter turn
+Starting with $e_1=(e_++e_-)/\sqrt2$ gives equal squared amplitudes in the two detector channels after this evolution.
+=nbclockchannels U(1/2)e_1=(e_++\mathrm i e_-)/\sqrt2 :: @nbtwoclock
+> =((1,1)+\mathrm i(1,-1))/2 :: convert basis
+> =((1+\mathrm i)/2,(1-\mathrm i)/2) :: components
+> |(1\pm\mathrm i)/2|^2=(1+1)/4 :: real and imaginary parts
+> =1/2 :: each channel
+A short-time estimate of the second frequency comes from subtracting the phases of that mode at times $h$ and $-h$ and dividing by $2\mathrm i h$.
+=nbshortclock \frac{e^{\mathrm i\pi h}-e^{-\mathrm i\pi h}}{2\mathrm i h}=\frac{\sin(\pi h)}h :: sine identity
+> \frac{\sin(0.01\pi)}{0.01}\simeq3.141076\ \mathrm{rad/s} :: $h=0.01$ seconds
+> \pi-\frac{\sin(0.01\pi)}{0.01}\simeq0.000517\ \mathrm{rad/s} :: subtract the estimate from the frequency
+The discrepancy is due to finite sampling time. The sine divided by its argument tends to one as the sample spacing shrinks. Agreement on two modes cannot establish that the orbit of an infinite list of modes has a norm derivative.
+!INPUT|A927|
+For the one-parameter unitary group in A927 the group law means $U(t+s)=U(t)U(s)$ with $U(0)=\mathbf1$. Strong continuity means $\|U(t)x-U(t_0)x\|\to0$ as $t\to t_0$ for each fixed input. Continuity alone gives no estimate on a difference quotient, so the domain must record which preparations have a well-defined instantaneous rate of change. Write $A$ for the group derivative, on the vectors where the following limit exists in norm.
+=nbderiv [DEFINED] Ax=\lim_{h\to0}\frac{U(h)x-x}{h} :: derivative at zero
+This domain is a linear space and $A$ is linear because the quotients are linear and norm limits preserve linear combinations. With the choice A926 the candidate for the frequency operator, also called the generator, is $B=-\mathrm i A$.
+!Result|Stone’s theorem|Under A926–A927 the group is $U(t)=e^{\mathrm i tB}$ for a self-adjoint generator $B$. Its domain is exactly the derivative domain, and $Bx=-\mathrm i Ax$ there. Conversely every self-adjoint $B$ under A920 and A922 generates such a group. This identifies frequencies from the time evolution without requiring a largest frequency. [^3]
+### Time averages in the derivative domain
+An individual orbit might have no derivative. Averaging over a short interval allows us to turn a time shift into two changes of endpoints, which only require continuity. Since the values are vectors we first need to know that taking these averages gives a vector in the same Hilbert space. A vector integral of a continuous function $f$ on $[a,b]$ is obtained from the sums of interval lengths times sampled vectors. Each sum is a vector. The mesh is the largest subinterval length. Two sums of mesh at most $\delta$ can be compared on a common subdivision using all their endpoints, retaining the original sample values on each smaller piece. On such a piece both samples are at distance at most $2\delta$ from one another. With $\omega(r)=\sup_{|t-s|\le r}\|f(t)-f(s)\|$ on the interval,
+=nbvectorsum \|S_1-S_2\|\le\sum_j \Delta t_j\|f(t_j)-f(s_j)\| :: triangle inequality on the subdivision
+> \le\sum_j\Delta t_j\,\omega(2\delta) :: sample distances
+> =(b-a)\omega(2\delta) :: add lengths
+> \longrightarrow0 :: uniform continuity on the compact interval
+Completeness gives a common limit. Passing the triangle inequality to the limit bounds its norm by the integral of $\|f(t)\|$. Bounded linear maps pass through the integral since they pass through sums and preserve norm limits. Shifting all endpoints and sample points by a constant preserves lengths. We use the signed integral when endpoints are reversed.
+As the interval shrinks, a continuous orbit should be recovered at either endpoint. Because a derivative must work from both sides, we retain the sign of the interval in taking the average. For a time average over a short interval starting at $a$, this bound gives for $s\ne0$
+=nbshortavg \left\|\frac1s\int_a^{a+s}f(t)dt-f(a)\right\|=\left\|\frac1s\int_a^{a+s}(f(t)-f(a))dt\right\| :: integrate the constant
+> \le\frac1{|s|}\int_{\min(a,a+s)}^{\max(a,a+s)}\|f(t)-f(a)\|dt :: integral bound
+> \le\sup_{|t-a|\le|s|}\|f(t)-f(a)\| :: cancel the length
+> \longrightarrow0 :: continuity at $a$
+Use $f(t)=U(t)x$ and $h>0$ to define a time average $x_h$. It tends to $x$ by @nbshortavg at zero. The group law translates the entire averaging interval by $s$, leaving only differences at the ends after the original interval is subtracted. For $s\ne0$,
+=clockaverage [DEFINED] x_h=h^{-1}\int_0^hU(t)x\,dt :: time average
+> U(s)x_h=h^{-1}\int_0^hU(s)U(t)x\,dt :: bounded operator
+> =h^{-1}\int_0^hU(t+s)x\,dt :: group law
+> =h^{-1}\int_s^{h+s}U(r)x\,dr :: shift $r=t+s$
+> U(s)x_h-x_h=h^{-1}\left(\int_s^{h+s}-\int_0^h\right)U(r)x\,dr :: subtract
+> =h^{-1}\left(\int_h^{h+s}-\int_0^s\right)U(r)x\,dr :: additivity of signed integrals
+> \frac{U(s)x_h-x_h}{s}=\frac1h\left(\frac1s\int_h^{h+s}-\frac1s\int_0^s\right)U(r)x\,dr :: divide
+> \longrightarrow\frac{U(h)x-x}h :: @nbshortavg at $h$ and zero for either sign of $s$
+Thus each $x_h$ belongs to the derivative domain. Their convergence to $x$ proves density. The next obstacle is symmetry of the proposed frequency operator. Since evolution preserves every inner product, the changes in its two slots must cancel to first order. For domain vectors $x,y$ and real $h\ne0$ differentiate the constant inner product in two parts.
+=nbclocksym 0=\frac{\langle U(h)x,U(h)y\rangle-\langle x,y\rangle}{h} :: unitarity
+> =\left\langle\frac{U(h)x-x}h,U(h)y\right\rangle+\left\langle x,\frac{U(h)y-y}h\right\rangle :: insert $\langle x,U(h)y\rangle$
+> 0=\langle Ax,y\rangle+\langle x,Ay\rangle :: norm limits and continuity of the inner product
+> \langle Bx,y\rangle=\mathrm i\langle Ax,y\rangle :: conjugate the scalar in the first slot
+> =-\mathrm i\langle x,Ay\rangle :: preceding zero sum
+> =\langle x,By\rangle :: $B=-\mathrm i A$
+This proves symmetry. The next averages produce inputs for the two shifted equations of the self-adjointness test.
+### Solving the two shifted equations
+Both shifted equations call for an average whose derivative combines with the average itself to return the original input. An exponential weight supplies a copy of itself on differentiation and the endpoint supplies the input, while decay makes arbitrarily late times harmless. Running the orbit in opposite directions will supply the two signs. We now measure time in the fixed unit of A926. For the zero frequency the scalar exponential average is $\int_0^\infty e^{-t}dt=1$. For frequency $\pi$ it is
+=nbscalaravg \int_0^T e^{-t}e^{\pm\mathrm i\pi t}dt=\int_0^T e^{-(1\mp\mathrm i\pi)t}dt :: combine exponents
+> =\frac{1-e^{-(1\mp\mathrm i\pi)T}}{1\mp\mathrm i\pi} :: primitive
+> \longrightarrow\frac1{1\mp\mathrm i\pi} :: numerator correction has modulus $e^{-T}$
+The same damping can be used even if individual frequencies have yet to be identified, since the norm of a unitary orbit stays fixed and controls the tail. For a general group, unitarity gives for $0\le T<S$
+=nbexptail \left\|\int_T^S e^{-t}U(\pm t)y\,dt\right\|\le\int_T^S e^{-t}\|U(\pm t)y\|\,dt :: integral bound
+> =\|y\|\int_T^S e^{-t}dt :: unitary norms
+> =\|y\|(e^{-T}-e^{-S}) :: primitive
+> \le\|y\|e^{-T} :: drop a nonnegative term
+The integrals starting at zero therefore have norm limits. Define exponential averages by these limits and shift first the forward orbit, then the backward orbit.
+=clockinverse [DEFINED] R_\pm y=\int_0^\infty e^{-t}U(\pm t)y\,dt :: limit of finite integrals
+> U(s)R_+y=\int_0^\infty e^{-t}U(s)U(+t)y\,dt :: bounded operator
+> =\int_0^\infty e^{-t}U(s+t)y\,dt :: group law
+> =\int_s^\infty e^{-(r-s)}U(r)y\,dr :: $r=t+s$
+> =e^s\int_s^\infty e^{-r}U(r)y\,dr :: factor
+> =e^s\left(R_+y-\int_0^s e^{-r}U(r)y\,dr\right) :: split at zero
+> U(s)R_-y=\int_0^\infty e^{-t}U(s)U(-t)y\,dt :: bounded operator
+> =\int_0^\infty e^{-t}U(s-t)y\,dt :: group law
+> =\int_{-s}^\infty e^{-(r+s)}U(-r)y\,dr :: $r=t-s$
+> =e^{-s}\int_{-s}^\infty e^{-r}U(-r)y\,dr :: factor
+> =e^{-s}\left(R_-y-\int_0^{-s}e^{-r}U(-r)y\,dr\right) :: split at zero
+Apply @nbshortavg to the two continuous integrands. The backward integral runs to $-s$, producing an extra minus sign when divided by $s$.
+=nbexpderiv \frac{U(s)R_+y-R_+y}{s}=\frac{e^s-1}{s}R_+y-\frac{e^s}{s}\int_0^s e^{-r}U(r)y\,dr :: take the difference quotient
+> \longrightarrow R_+y-y :: derivative of $e^s$ at zero and @nbshortavg
+> \frac{U(s)R_-y-R_-y}{s}=\frac{e^{-s}-1}{s}R_-y+\frac{e^{-s}}{-s}\int_0^{-s} e^{-r}U(-r)y\,dr :: take the difference quotient
+> \longrightarrow -R_-y+y :: derivative of $e^{-s}$ at zero and @nbshortavg
+Both averages lie in the derivative domain. The endpoint terms now give the desired arbitrary outputs, up to known scalar factors from the definition of the generator.
+=nbclockrange AR_+y=R_+y-y :: forward derivative
+> (\mathbf1-A)R_+y=y :: rearrange
+> AR_-y=-R_-y+y :: backward derivative
+> (\mathbf1+A)R_-y=y :: rearrange
+> (B+\mathrm i)R_+y=\mathrm i(\mathbf1-A)R_+y :: factor $\mathrm i$
+> =\mathrm i y :: forward equation
+> (B-\mathrm i)R_-y=-\mathrm i(\mathbf1+A)R_-y :: factor $-\mathrm i$
+> =-\mathrm i y :: backward equation
+For a desired output $v$ take $y=-\mathrm i v$ in the forward equation and $y=\mathrm i v$ in the backward one. Both shifts are onto. The test proved in @nbonto makes $B$ self-adjoint.
+### Going from frequencies to evolution
+For any self-adjoint $B$ define $V(t)=e^{\mathrm i tB}$ by @funcdom. The multiplier has modulus one and inverse given by $-t$. Thus $V(t)$ is unitary. Addition of exponents gives the group law, and $V(0)$ is the identity. Continuity for each phase will imply continuity for a state with arbitrarily large frequencies if the bound used for passage to the limit is independent of the frequency. For every vector $x$,
+=nbphasegroup \|(V(t)-V(s))x\|^2=\int |e^{\mathrm i t\lambda}-e^{\mathrm i s\lambda}|^2d\mu_x :: @funcdom
+> |e^{\mathrm i t\lambda}-e^{\mathrm i s\lambda}|^2\le(1+1)^2 :: triangle inequality
+> \lim_{t\to s}\|(V(t)-V(s))x\|^2=0 :: @ninedom with integrable constant four
+The constant bound suffices for continuity but would diverge after division by the time step. Integrating the scalar derivative gives a bound that depends on the frequency instead, so that square integrability of the readings will control the derivative. Set $q_h(\lambda)=(e^{\mathrm i h\lambda}-1)/h$ for nonzero real $h$. We have pointwise convergence to $\mathrm i\lambda$ and
+=nbphasebound q_h(\lambda)=h^{-1}\int_0^h\mathrm i\lambda e^{\mathrm i t\lambda}dt :: scalar derivative
+> |q_h(\lambda)|\le|h|^{-1}\int_{\min(0,h)}^{\max(0,h)}|\lambda|dt :: integral bound
+> =|\lambda| :: interval length
+> |q_h(\lambda)-\mathrm i\lambda|^2\le(|q_h(\lambda)|+|\lambda|)^2 :: triangle inequality
+> \le4\lambda^2 :: preceding bound
+For $x\in\operatorname{Dom}B$ the second moment of the frequency is finite under $\mu_x$, so the last bound is integrable. It lets us turn the pointwise derivative of the phase into a norm derivative of the whole state by integrating the squared error.
+=nbgenlimit \left\|\frac{V(h)x-x}{h}-\mathrm iBx\right\|^2=\int |q_h(\lambda)-\mathrm i\lambda|^2d\mu_x :: @funcdom
+> \longrightarrow0 :: @ninedom
+The converse requires a bound on the second moment without assuming it finite in advance. Fatou’s inequality applies directly to the nonnegative squared quotients. If the norm derivative is $z$, take $h_n=1/n$. Then
+=nbgenfatou \int\lambda^2d\mu_x=\int\liminf_n|q_{h_n}|^2d\mu_x :: scalar derivative
+> \le\liminf_n\int|q_{h_n}|^2d\mu_x :: @fatou
+> =\liminf_n\|(V(h_n)x-x)/h_n\|^2 :: @funcdom
+> =\|z\|^2 :: norm convergence
+This puts $x$ in the domain of $B$ and fixes the derivative there by @nbgenlimit.
+### Comparing the two motions
+The group $U$ we started with and the evolution $V$ defined just before @nbphasegroup using that group’s generator $B$ have the same derivative at zero on the derivative domain. A comparison at later times is possible if we evolve a vector $x$ in that domain forward with $U$ and back with $V$, provided that the intermediate vector stays in the domain where we know the derivatives agree. The group law lets us check this by moving the time shift past the small increment in a difference quotient.
+=nbclockinv \frac{U(h)U(t)x-U(t)x}h=\frac{U(t)U(h)x-U(t)x}h :: commutativity of time addition
+> =U(t)\frac{U(h)x-x}h :: linearity
+> \longrightarrow U(t)Ax :: bounded multiplier on the vector
+Thus $U(t)x$ lies in the derivative domain with $AU(t)x=U(t)Ax$, and the same quotient gives the derivative of the orbit at time $t$. In the return motion $w(t)=V(-t)U(t)x$ both factors vary with time. Inserting $V(-t-h)U(t)x$ between the two vectors in the difference lets us differentiate separately, first changing the forward time and then the return time.
+=nbclockprod \frac{w(t+h)-w(t)}h=V(-t-h)\frac{U(t+h)x-U(t)x}h+\frac{V(-t-h)-V(-t)}hU(t)x :: change one factor at a time
+> \frac{V(-t-h)-V(-t)}hU(t)x=V(-t)\frac{V(-h)-\mathbf1}hU(t)x :: group law
+> \longrightarrow-\mathrm i V(-t)BU(t)x :: @nbgenlimit and domain invariance
+The second term is now controlled, but the first applies a moving operator to a moving vector. Unitarity bounds the change in the vector, leaving strong continuity to handle the change of operator at a fixed input. For the first term put $z_h=(U(t+h)x-U(t)x)/h$ and $z=AU(t)x$.
+=nbclockfirst \|V(-t-h)z_h-V(-t)z\|\le\|V(-t-h)(z_h-z)\|+\|(V(-t-h)-V(-t))z\| :: insert $V(-t-h)z$
+> =\|z_h-z\|+\|(V(-t-h)-V(-t))z\| :: unitarity
+> \longrightarrow0 :: @nbclockinv and strong continuity
+> w'(t)=V(-t)AU(t)x-\mathrm i V(-t)BU(t)x :: @nbclockprod
+> =0 :: $A=\mathrm i B$
+For every fixed $y$, the scalar function $\langle y,w(t)\rangle$ has derivative zero, so its real and imaginary parts remain constant by ordinary calculus. Since this holds for every test vector, $w(t)=w(0)=x$, and multiplication by $V(t)$ gives $U(t)x=V(t)x$ on the derivative domain. By density every input $x$ admits a sequence of domain vectors $x_n\to x$. The two bounded maps agree at every $x_n$ and therefore have equal limits at $x$, which extends the formula for the motion to the full space.
+=clocklaw U(t)=e^{\mathrm i tB} :: equality on every vector
+> Bx=-\mathrm i\lim_{h\to0}\frac{U(h)x-x}{h} :: definition on the derivative domain
+The domain and action are recovered from the group, so the self-adjoint generator is unique. Even when the derivative fails on a state, every factor in the time evolution still has modulus one and acts on every input.
+### The modulus of a closed map
+The linear gain $Az=3\mathrm i z$ on a complex amplitude illustrates how a single map can change both length and direction. The graph is the line spanned by $(1,3\mathrm i)$ in $\mathbb C^2$. Project $(x,0)$ onto this line, retaining the first component $Cx$ of the projection. The best coefficient $w$ is fixed by perpendicularity of the residual to the line.
+=nbgain 0=\langle(1,3\mathrm i),(x,0)-w(1,3\mathrm i)\rangle :: conjugate the last line of @ninevary
+> =x-w\langle(1,3\mathrm i),(1,3\mathrm i)\rangle :: linearity
+> =x-w(1+9) :: squared length
+> w=x/10 :: solve
+> Cx=x/10 :: first component
+The positive gain can thus be read from $C$ by taking the reciprocal, subtracting one and taking the positive square root. This gives $\sqrt{10-1}=3$. A direct check with $z=1+2\mathrm i$ gives $Az=-6+3\mathrm i$.
+=nbgaincheck |Az|^2=(-6)^2+3^2 :: measured in squared amplitude units
+> =45 :: add
+> |z|^2=1+4 :: input components
+> =5 :: add
+> |Az|/|z|=\sqrt{45/5} :: divide lengths
+> =3 :: positive root
+This agrees exactly with the projection calculation. A zero map would give $Cx=x$, so the same rule gives zero gain. In that case there is no output direction to read.
+!INPUT|A928|
+For a linear map $A$ the product $A^*A$ is defined on the inputs $x\in\operatorname{Dom}A$ with $Ax\in\operatorname{Dom}A^*$. A partial isometry is a bounded map that vanishes on its kernel and preserves lengths on the perpendicular subspace. The latter is its initial space, and the range is its final space. For a conjugate-linear map, $A(\alpha x+\beta y)=\bar\alpha Ax+\bar\beta Ay$. Passing to the conjugate output space of §2.1 makes it linear while retaining its lengths.
+!Result|Polar decomposition|Assume A920 and A928. For a closed densely defined linear $A$, the operator modulus $\lvert A\rvert=(A^*A)^{1/2}$ has domain $\operatorname{Dom}A$ and satisfies $\|\lvert A\rvert x\|=\|Ax\|$. There is a partial isometry $V$ from $(\ker A)^\perp$ onto $\overline{\operatorname{ran}A}$, zero on $\ker A$, with $A=V\lvert A\rvert$. For a conjugate-linear map apply this statement after conjugating the output space and undo that conjugation on $V$. This separates amplification from direction even for an unbounded operation. [^4]
+### Recovering the product from the graph
+The finite gain was recovered by a projection in the space of input and output pairs. For an unbounded map we cannot assume the product $A^*A$ even has a dense domain yet. Testing a bounded functional on the graph gives its inverse shift first. The graph of $A$ is a Hilbert space under the direct sum inner product because it is closed by A928. For fixed input $x$ consider the linear functional $(v,Av)\mapsto\langle x,v\rangle$ there. It satisfies
+=nbgraphbound |\langle x,v\rangle|\le\|x\|\|v\| :: @hilbertcs
+> \le\|x\|\|(v,Av)\| :: @nbgraph
+Hence A910 and @ninerep give a unique representing graph vector, denoted $(Cx,ACx)$. Taking the conjugate of the representing identity gives
+=graphinverse \langle v,Cx\rangle+\langle Av,ACx\rangle=\langle v,x\rangle :: graph inner product for $v\in\operatorname{Dom}A$
+> \langle(v,Av),(x,0)-(Cx,ACx)\rangle=0 :: collect as a perpendicular residual
+Let $P$ project onto the graph and $Jx=(x,0)$. By uniqueness of the projection $PJx=(Cx,ACx)$. The adjoint $J^*$ takes the first component because $\langle Jx,(v,w)\rangle=\langle x,v\rangle$. The operation $C=J^*PJ$ is called the compression of the graph projection. Whether inverting this compression recovers a positive gain depends on the size and sign of its readings. Both follow from the length and pairing properties of a projection.
+=nbcompression \|Cx\|\le\|PJx\| :: first component
+> \le\|Jx\| :: @nineprojection
+> =\|x\| :: isometric inclusion
+> \langle y,Cx\rangle=\langle Jy,PJx\rangle :: first component
+> =\langle PJy,Jx\rangle :: orthogonal projection
+> =\langle Cy,x\rangle :: first component
+Since $C$ is bounded on the whole space the pairing gives self-adjointness. Taking $y=x$ and using perpendicularity gives
+=nbcompresspos \langle x,Cx\rangle=\langle Jx,PJx\rangle :: @nbcompression
+> =\langle PJx,PJx\rangle :: discard the perpendicular component
+> =\|PJx\|^2 :: squared length
+> \le\|x\|^2 :: projection bound
+If $Cx=0$, then $ACx=0$ by linearity. Equation @graphinverse gives $\langle v,x\rangle=0$ on a dense domain, so $x=0$. Thus $C$ is injective. Its readings lie in $[0,1]$ up to zero projection by positivity of $C$ and $\mathbf1-C$, using @nbnegative and @nbcompose. The projection at zero is zero because its image belongs to the kernel.
+The product domain is still unknown. Moving $A$ across the graph pairing identifies it, provided that the functional obtained by varying $v$ is bounded in its input norm alone. For $v$ in the original domain the projection supplies exactly this bound.
+=nbproductdomain \langle Av,ACx\rangle=\langle v,x-Cx\rangle :: rearrange @graphinverse
+> |\langle Av,ACx\rangle|\le\|v\|\|x-Cx\| :: @hilbertcs
+> ACx\in\operatorname{Dom}A^* :: @nbadjoint, conjugate the pairing
+> A^*ACx=x-Cx :: @nbadjrule
+This gives $\operatorname{ran}C\subseteq\operatorname{Dom}(A^*A)$. Reversing the projection test shows that every product input occurs, since the test characterizes its solution uniquely. Take $w$ in the product domain and let $x=w+A^*Aw$. Then
+=nbproductreverse \langle v,x\rangle=\langle v,w\rangle+\langle v,A^*Aw\rangle :: substitute
+> =\langle v,w\rangle+\langle Av,Aw\rangle :: @nbadjrule
+> w=Cx :: uniqueness in @graphinverse
+The range is exactly the product domain. This permits us to evaluate the product on every one of its inputs by inverting $C$ on its range.
+=nbproductinv A^*Aw=x-w :: @nbproductdomain with $w=Cx$
+> =C^{-1}w-w :: injectivity
+> =(C^{-1}-\mathbf1)w :: factor
+Use $\lambda$ for the reading of $C$, with $0<\lambda\le1$ outside a set of zero projection. An input $w$ is in the range exactly if $w/\lambda$ is square integrable in the multiplication model. Indeed the required preimage is precisely $w/\lambda$. Although zero has no weight, the reciprocal can still be unbounded near zero, so the domain after subtracting one must be checked. Write $b(\lambda)=1/\lambda-1$.
+=nbproductmult b(\lambda)w=w/\lambda-w :: distribute
+> w/\lambda=b(\lambda)w+w :: add $w$
+Since $w$ is square integrable, the two equations show equivalence of the two domain tests. Thus $A^*A=b(C)$ is self-adjoint by the real multiplier rule and positive because $b\ge0$. By @nbrootunique its unique positive square root is the multiplier $\sqrt b$. Denote this operator by $H=|A|$. For $w=Cx$,
+=modulusop \|Hw\|^2=\langle w,H^2w\rangle :: self-adjointness on the square domain
+> =\langle w,(C^{-1}-\mathbf1)w\rangle :: square of the multiplier
+> =\langle w,A^*Aw\rangle :: @nbproductinv
+> =\langle Aw,Aw\rangle :: @nbadjrule
+> =\|Aw\|^2 :: squared length
+The product domain is therefore large enough to compare the lengths there, yet a vector on which $A$ acts need not admit the further action of $A^*$. Extending the comparison requires approximating both operations on the same set of test vectors.
+### Extending from the common test domain
+The range of $C$ is a core for $A$. Indeed, suppose $(v,Av)$ in the graph is perpendicular to every $(Cx,ACx)$. By @graphinverse this gives $\langle v,x\rangle=0$ for every input $x$. Choosing $x=v$ gives $v=0$. If the closed span of these graph vectors were smaller than the graph, projecting a missing vector onto the span would give a nonzero perpendicular residual. Thus they span densely.
+For the modulus the difficulty comes from the small readings of the compression, where the reciprocal can grow without bound. Discarding those readings puts a vector in the range of the compression, and its error can be measured in the graph norm of the modulus. For the modulus take any $w\in\operatorname{Dom}H$ and write $\mu_w$ for its scalar spectral measure for $C$. Cut off at $\lambda\ge1/n$ by $w_n=\mathsf P_C([1/n,1])w$. The following computations take place in the multiplication model of $C$.
+=nbmodcore \|w_n/\lambda\|^2=\int_{[1/n,1]}\lambda^{-2}d\mu_w :: @funcdom
+> \le n^2\|w\|^2 :: lower cutoff
+> \|w-w_n\|^2+\|H(w-w_n)\|^2=\int_{(0,1/n)}(1+b(\lambda))d\mu_w :: omitted coordinates
+> \longrightarrow0 :: @ninedom since $w\in\operatorname{Dom}H$
+The first bound puts every $w_n$ in the range of $C$. The last limit makes this range a core for $H$. For $v\in\operatorname{Dom}A$ choose $v_n$ in the common core converging to $v$ in the graph norm of $A$.
+=nbcommongraph \|Hv_n-Hv_m\|=\|H(v_n-v_m)\| :: linearity
+> =\|A(v_n-v_m)\| :: @modulusop on the core
+> \longrightarrow0 :: graph convergence for $A$
+Completeness gives a limit of $Hv_n$ and closedness of $H$ places $v$ in its domain. In reverse, for $v$ in the domain of $H$ use the cutoffs in @nbmodcore. The same equality of norms makes $Av_n$ Cauchy since $Hv_n$ converges. Closedness of $A$ now puts $v$ in its domain. Passing to the limit in @modulusop gives equality of lengths throughout the common domain.
+### Recovering the direction
+The equality of lengths suggests assigning each output of $H$ the direction of the corresponding output of $A$. Such a rule on outputs must be independent of the choice of input. For $x$ in that domain define $V(Hx)=Ax$. If $Hx=Hy$, then
+=nbwelldef \|Ax-Ay\|=\|A(x-y)\| :: linearity
+> =\|H(x-y)\| :: extended @modulusop
+> =0 :: equal representatives
+This gives a well-defined linear isometry on the range of $H$. Apply @chsixextend to this isometry on the range of $H$. Convergent sequences of $Hx_j$ give Cauchy sequences of $Ax_j$, with the same limit of images whenever the limits on the modulus side agree. This extends the isometry to the closure $M$ of that range. The image of the extension is closed since distances are preserved and $M$ is complete. This image contains the range of $A$ and lies in its closure by the construction from limits, so it equals $N=\overline{\operatorname{ran}A}$. Extend $V$ by zero on $M^\perp$. The adjoint test on a vector $v$ perpendicular to every modulus output identifies the directions sent to zero by this extension.
+=nbkernel v\in M^\perp\ \Longleftrightarrow\ \langle v,Hx\rangle=0\text{ for every }x\in\operatorname{Dom}H :: definition of perpendicularity
+> \Longleftrightarrow\ v\in\operatorname{Dom}H^*,\quad H^*v=0 :: @nbadjoint and @nbadjrule
+> \Longleftrightarrow\ v\in\ker H :: self-adjointness
+> \Longleftrightarrow\ v\in\ker A :: equal domains and lengths
+Thus $M=(\ker A)^\perp$. Denote the projections onto $M,N$ by $P_M,P_N$. The operation of passing through the isometry and back should retain precisely the initial space because the other directions are sent to zero. For arbitrary inputs $x,y$,
+=nbinitial \langle y,V^*Vx\rangle=\langle Vy,Vx\rangle :: adjoint
+> =\langle VP_My,VP_Mx\rangle :: zero on $M^\perp$
+> =\langle P_My,P_Mx\rangle :: isometry and @nbpolarize
+> =\langle y,P_Mx\rangle :: projection
+> V^*V=P_M :: every $x,y$
+This is the initial projection. Reversing the order gives the corresponding test on the output side. It suffices to separate the actual range of the extended isometry from its perpendicular space. For a vector $v=Vx\in N$,
+=nbfinal VV^*v=VV^*Vx :: substitute
+> =VP_Mx :: @nbinitial
+> =Vx :: zero on $M^\perp$
+> =v :: chosen preimage
+If $v\perp N$ then $\langle V^*v,x\rangle=\langle v,Vx\rangle=0$ for all $x$, giving $V^*v=0$. Hence $VV^*=P_N$ is the final projection. By construction $A=VH$ on its domain. The isometry is fixed on a dense part of $M$ by this identity, and the prescribed zero action fixes it on the remaining subspace.
+For the conjugate-linear gain $Az=3\mathrm i\bar z$, writing the output in the conjugate basis gives $\overline{Az}=-3\mathrm i z$. The squared gain is again nine, so $C=1/10$ by @nbgain and $H=3$ by the square root calculation just after it. Undoing the conjugation gives $Vz=\mathrm i\bar z$. Since conjugation leaves lengths unchanged, an example with a nonreal input is needed to check the direction. For example $z=1+2\mathrm i$ gives
+=nbantigain Az=3\mathrm i(1-2\mathrm i) :: conjugate the input
+> =6+3\mathrm i :: multiply
+> VHz=\mathrm i\overline{3+6\mathrm i} :: multiply by three before applying the isometry
+> =6+3\mathrm i :: evaluate
+The gain alone cannot distinguish the two signs of the real output component in this comparison with @nbgaincheck. For zero gain $M$ and $N$ both vanish, so both projections are zero.

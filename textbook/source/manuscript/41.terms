@@ -1,0 +1,5 @@
+41-threshold|threshold law|\mu|41.1|Probability distribution of the shifts of the sharp information curve whose average is the actual normalized information curve. The change of its right slope on an interval gives the mass there, excluding the first endpoint and including the last.||threshold laws
+41-tripartite|tripartite information|\mathrm{TI}|41.2|Information between the outside arcs minus their conditional information given the intervening arc. For adjacent intervals the two separated measurements use a matched gap.|TI|
+41-visibility|visibility|\mathcal V|41.5|Depth of a coincidence dip divided by the coincidence rate far from the dip. In the balanced pure-packet model this gives the squared modulus of an overlap.||
+41-fredholm|Fredholm determinant|-|41.6|For the positive trace class operator here, the determinant of the identity minus the operator is the product of one minus each eigenvalue counted with multiplicity.||
+41-profile|one-sided profile|f_{ij}|41.7|Velocity of interval modular motion per unit logit translation inside a marked interval, extended by zero outside it.||one-sided profiles

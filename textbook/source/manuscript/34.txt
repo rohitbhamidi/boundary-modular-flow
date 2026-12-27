@@ -1,0 +1,640 @@
+# Mutual information at the tie
+Chapter 33 compared the two candidate costs for a union of separated arcs with the entropy sum for two overlapping arcs. We now take all readings at one time. Place two detectors on opposite quarters of a ring in its vacuum state. At this separation the two ways of joining their endpoints in Chapter 8 have equal cost. The sharp minimum predicts zero mutual information. We want the number of nats the detectors actually share at this tie. Under the field assumptions and a uniform count of light states, §21.3 showed that the information at the tie grows as the square root of the central charge. Under the vacuum assumptions below we can obtain a lower bound of this order without that count. Controlling the fourth norm of Chapter 13 can turn that bound into a leading term.
+Independent copies of a single ring show why an upper estimate needs a further condition. If the ring has positive mutual information and every copy keeps its own detector label, the total information grows in proportion to the number of rings. The final section traces this departure from square-root growth to a necessary lower bound on the fourth norm.
+## 34.1 | Both bounds on the residual at equal cost
+We first need to distinguish the information in a pair of records from a comparison made on one statistic of the pair. The choice of reference determines which difference of logarithms we can use.
+### A comparison on one bit
+Hensen and colleagues recorded electron spin outcomes at stations separated by 1.3 kilometers. A signal announced a trial before the two settings were chosen. Write $a,b$ for the two setting bits and $x_{\rm s},y_{\rm s}$ for the recorded signs. Count a win when the signs agree, except at settings $(1,1)$ where they must disagree. Figure 4 of their report gives counts of equal and opposite signs in the setting order $00,01,10,11$. [^1]
+=tiecounts [CITED] [(n_{=},n_{\ne})]_{ab}=[(46,7),(63,16),(46,16),(10,41)] :: counts by setting, [^1], Fig. 4a
+> n_{\rm win}=46+63+46+41 :: the first three equal counts and the last opposite count
+> =196 :: add
+> n_{\rm loss}=7+16+16+10 :: the other count at each setting
+> =49 :: add
+> n=196+49 :: both possible outcomes
+> =245 :: total trials
+> p=196/245 :: empirical win frequency
+> =4/5 :: divide by 49
+The win rule counts 196 wins in 245 trials, well over half. The published correlation statistic weights the four settings equally even though the numbers of trials differ. Write $C_{ab}$ for the sample mean of the sign product at a fixed setting and $S_{\rm B}$ for the signed sum used here.
+=tiecorrelation C_{ab}=\frac{n_{=} - n_{\ne}}{n_{=} + n_{\ne}} :: sign product is plus one for equal signs and minus one otherwise
+> [CITED] S_{\rm B}=C_{00}+C_{01}+C_{10}-C_{11} :: [^1], Eq. (1), sample correlations
+> =\frac{46-7}{46+7}+\frac{63-16}{63+16}+\frac{46-16}{46+16}-\frac{10-41}{10+41} :: @tiecounts
+> =39/53+47/79+30/62-(-31/51) :: evaluate the integer sums and differences
+> \simeq2.42 :: evaluate the signed sum
+Giving equal weight to each setting gives a signed sum of about 2.42. The authors quote a standard deviation of 0.20 on this statistic under their conventional analysis with independent identically distributed trials, unpredictable settings, no memory and Gaussian statistics. For this check let $n_{ab}$ be the number of trials at settings $a,b$ and $\delta_{ab}$ the size of the corresponding error bar. Using the rule of Figure 4a and treating the four subsamples as independent gives
+=tieuncertainty [CITED] \delta_{ab}=\sqrt{(1-C_{ab}^2)/n_{ab}} :: [^1], Fig. 4a
+> \delta_S^2=\sum_{a,b}\delta_{ab}^2 :: independent errors with coefficients of magnitude one
+> =\sum_{a,b}\frac{1-C_{ab}^2}{n_{ab}} :: square the bar formula
+> =\frac{1-(39/53)^2}{53}+\frac{1-(47/79)^2}{79}+\frac{1-(30/62)^2}{62}+\frac{1-(-31/51)^2}{51} :: @tiecorrelation
+> \simeq0.041545 :: evaluate
+> \delta_S\simeq0.204 :: positive square root
+This reproduces the quoted uncertainty to its reported precision. The authors also analyze trials with memory. The quoted standard deviation belongs to the conventional model alone.
+For a different calculation choose a fair bit as a reference for the win bit. This is our choice of comparison, separate from the calculation of the correlation statistic. With natural logarithms the classical relative entropy in @twocommon for this diagonal table is
+=tiecomparison D_{\rm bit}=p\log\frac{p}{1/2}+(1-p)\log\frac{1-p}{1/2} :: actual frequencies against the fair bit, A202
+> =\tfrac45\log\frac{4/5}{1/2}+\tfrac15\log\frac{1/5}{1/2} :: @tiecounts and the complementary frequency
+> =\tfrac45\log(8/5)+\tfrac15\log(2/5) :: divide by one half
+> \simeq0.192745\ \mathrm{nat} :: evaluate
+The comparison with the fair bit gives a positive relative entropy of about 0.193 nats. It gives neither a Bell bound nor an estimate of the error on the measured correlations. To obtain mutual information we would need the joint state and the product of its own marginals. The win counts supply no measurement of the field information below.
+### Opposite pairs of arcs
+Label four points in order around the spatial circle by $1,2,3,4$, and the open arcs between successive points by $A,B,C,D_0$, starting at point one. Write $\ell_{ij}$ for chord length. In the vacuum $\Omega$ the restriction to a set of arcs $J$ is $\omega_J$. The algebras of the two observed arcs generate $R$. We write $R'$ for its commutant. At first we retain the hypotheses that give both strips in Chapter 14.
+!INPUT|A3401|
+The two-interval duality A1107 identifies the entire commutant with the algebra of the other two arcs. The split property identifies the two commuting algebras on each side with the factors of a tensor product. It lets us use product references as normal states. Denote the expectation in the vacuum by brackets and the spatial derivative by $\partial$ as in @fourteenvars.
+=tiedetectors [DEFINED] x=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}} :: cross-ratio @chordx
+> [DEFINED] P=\omega_A\otimes\omega_C,\qquad Q=\omega_B\otimes\omega_{D_0} :: products on $R,R'$ respectively
+> [DEFINED] I(x)=D_{\rm rel}(\omega_{AC}\Vert P) :: mutual information in nats
+> [DEFINED] D=-\log\partial(P\mid Q),\qquad X=-D :: @fourteenvars
+> [DEFINED] w=(1+e^D)^{-1} :: weight from the same display
+> [DEFINED] E=I(x)-\langle\log(1+e^D)\rangle :: residual @residdef
+> [DEFINED] T=\|H\|_4^4 :: @fourtrace using the unit vacuum in @averagedleg
+The cross-ratio is one half at the tie. For equal arcs on the unit circle the side and diagonal lengths are those of an inscribed square. Equal arcs suffice because a Möbius transformation preserves the vacuum and can carry any ordered configuration at this cross-ratio to the square, as in §15.1.
+=tiesquare x=\frac{\sqrt2\sqrt2}{2\cdot2} :: @tiedetectors on the square
+> =2/4 :: multiply
+> =1/2 :: cancel two
+> \langle D\rangle=\tfrac c3\log\frac{1/2}{1-1/2} :: @calibrated for chiral charge $c$ under A3401
+> =\tfrac c3\log1 :: equal numerator and denominator
+> =0 :: logarithm of one
+Vanishing mean does not force a vanishing mean positive reading. Define $D_+$ by keeping the positive spectral readings and replacing the rest by zero. The sharp cost prediction uses the positive part of the mean, whereas the following bound uses the mean after this replacement.
+!Result|The residual and the mean positive reading|Under A3401 both sides of @entropybound apply at the tie. In particular $-\log2\le E\le\log T+6\log2$. Retaining the binary entropy gives $I(1/2)\le\langle D_+\rangle+\log T+6\log2$. This compares detectors that retain the positive readings with all the mutual information in the two arcs.
+Write $w_u$ for the value of the weight at a scalar reading $u$. For example take $u=\log3$. The binary entropy is $h(z)=-z\log z-(1-z)\log(1-z)$.
+=tiescalar w_u=1/(1+3) :: @tiedetectors at this reading
+> =1/4 :: add
+> \log(1+e^u)-h(w_u)=u(1-w_u) :: @fourteenbinary with $X=-u$ and @residdef
+> =(\log3)(1-1/4) :: substitute
+> =\tfrac34\log3 :: subtract
+> \simeq0.824\ \mathrm{nat} :: evaluate
+> u_+=\log3\simeq1.099 :: original positive reading
+In general the binary entropy removes part of the soft logarithm. On negative readings the difference is nonpositive. These two signs are why retaining the entropy saves a full constant in the upper bound.
+=tiepointwise u(1-w_u)\le u\quad(u\ge0) :: the factor lies in the unit interval
+> u(1-w_u)\le0\quad(u<0) :: nonnegative factor
+> u(1-w_u)\le u_+ :: join the two cases
+> \langle D(1-w)\rangle\le\langle D_+\rangle :: integrate, first moments under A3401
+A3401 supplies A1402, including the strip domains and finite logarithmic moments. Neither the norm estimates in @weightlegs nor the two slopes in @refinederr require a nonzero mean of $D$. In particular the lower slope still gives the lower bound on the residual. Inserting the upper slope before dropping its entropy term gives the following comparison.
+=tieresidual -\log2\le E\le\log T+6\log2 :: @entropybound at @tiesquare
+> I(1/2)=\langle\log(1+e^D)\rangle+E :: @tiedetectors
+> \le\langle\log(1+e^D)\rangle+\log T+6\log2-\langle h(w)\rangle :: @refinederr
+> =\langle\log(1+e^D)-h(w)\rangle+\log T+6\log2 :: linearity
+> =\langle D(1-w)\rangle+\log T+6\log2 :: @fourteenbinary at $X=-D$
+> \le\langle D_+\rangle+\log T+6\log2 :: @tiepointwise
+!LEDGER|R065|Both slopes hold at the tie under A3401. The stronger upper comparison uses the binary entropy in the slope.
+We have bounded the residual at fixed charge. A prediction at growing charge needs to compare both this uncertainty and the fluctuations of the signed reading with the size of the proposed leading term.
+## 34.2 | A fourth norm small enough for the leading term
+The preceding bounds depend on a single state. To determine when their uncertainty is small on the scale of the fluctuations, consider a sequence with chiral charge $c$ tending to infinity. We allow the detector endpoints to move as well. This will distinguish what a calculation at the tie can give from what it would take to follow the entire transition.
+### The size of a normal reading
+Throughout this section impose A3401 in each theory. Thus A1501 holds for the four distinct endpoints. Recall the mean $m$, standard deviation $\sigma>0$, standard normal density $\phi$ and cumulative distribution $\Phi$. A detector that discards the negative part of a normal signal has the following prediction in nats.
+=tienormal m=\frac c3\log\frac{x}{1-x} :: @calibrated
+> \sigma^2=-\frac{2c}3\left(\frac{\log x}{1-x}+\frac{\log(1-x)}x\right) :: @variance
+> \mathcal G(m,\sigma)=\sigma\phi(m/\sigma)+m\Phi(m/\sigma) :: @gausspositive with @normalfunctions
+> [DEFINED] \kappa=\frac{8\log2}{3} :: variance per unit chiral charge at the tie
+> [DEFINED] G(c)=\sqrt{\frac{\kappa c}{2\pi}} :: proposed leading value at the tie
+For example, substitute a charge of 64 per chirality and equal arcs. This illustrates the scale without assuming that any particular theory has a small enough fourth norm.
+=tieexample \sigma^2=2\cdot64\cdot\tfrac43\log2 :: @fifteentie and the factor $2c$ in @variance
+> =512\log2/3 :: combine the integers
+> \sigma=\sqrt{512\log2/3} :: positive square root
+> \simeq10.8764\ \mathrm{nat} :: evaluate
+> \mathcal G(0,\sigma)=\sqrt{512\log2/3}\,\phi(0) :: @tienormal with @tiesquare
+> =\sqrt{512\log2/3}/\sqrt{2\pi} :: @normalfunctions
+> \simeq4.3391\ \mathrm{nat} :: evaluate
+The normal prediction gives about four nats from positive readings with a spread of nearly eleven nats. The next estimate tests whether the remaining uncertainty is small compared with the square root of the charge.
+!Result|The leading term|Use A3401 at each member of a sequence with $c\to\infty$ and $0<x<1$. If $\log T=o(\sqrt c)$ at those cross-ratios, then $I(x)=\mathcal G(m,\sigma)+o(\sqrt c)$. At $x=1/2$ this is $G(c)+o(\sqrt c)$. For a uniform conclusion on sets of placements use a uniform hypothesis there. The error is additive in nats.
+### Three contributions to the uncertainty
+For one placement let $a$ be the error of the normal approximation to the positive readings and $b$ the mean difference between the soft logarithm and the positive part. To avoid confusing a bound with the arc $C$, write $C_*$ for a uniform finite error constant. Chapter 15 supplies one such constant because its central estimate and both outer estimates are uniform. The residual is the only part here that still depends on the fourth norm.
+=tiepieces [DEFINED] a=\langle D_+\rangle-\mathcal G(m,\sigma) :: error on the clipped signal
+> [DEFINED] b=\langle\log(1+e^D)-D_+\rangle :: error from smoothing
+> -C_*\le a\le C_* :: @beforesewing under A1501
+> 0\le b\le\log2 :: average @softcompare
+> I(x)=\mathcal G(m,\sigma)+a+b+E :: the decomposition in @beforesewing
+The lower estimate uses only the lower slope, and the upper estimate uses the residual after allowing its entire uncertainty. In particular we keep the upper bound on the smoothing error separate.
+=tiebracket I(x)-\mathcal G(m,\sigma)=a+b+E :: subtract the normal prediction
+> \ge -C_*+b+E :: lower estimate for a
+> \ge -C_*+E :: nonnegative smoothing error
+> \ge -C_*-\log2 :: @entropybound
+> I(x)-\mathcal G(m,\sigma)\le C_*+b+E :: upper estimate for a
+> \le C_*+\log2+E :: @tiepieces
+> \le C_*+\log2+\log T+6\log2 :: @entropybound
+> =C_*+\log T+7\log2 :: add the constants
+Here the extra logarithm of two comes from smoothing. The sharper comparison of §34.1 avoids that loss in the necessary condition of §34.5.
+### A bound along a sequence or across a window
+The small-order hypothesis says that the logarithm of the fourth power divided by the square root of charge tends to zero. Divide the two outer bounds by this same positive scale.
+=tieapprox \frac{I(x)-\mathcal G(m,\sigma)}{\sqrt c}\ge\frac{-C_*-\log2}{\sqrt c} :: lower side of @tiebracket
+> \frac{-C_*-\log2}{\sqrt c}\longrightarrow0 :: fixed numerator
+> \frac{I(x)-\mathcal G(m,\sigma)}{\sqrt c}\le\frac{C_*+\log T+7\log2}{\sqrt c} :: upper side of @tiebracket
+> \frac{C_*+\log T+7\log2}{\sqrt c}=\frac{C_*+7\log2}{\sqrt c}+\frac{\log T}{\sqrt c} :: separate the variable term
+> \longrightarrow0 :: fixed constants and the assumed limit
+> \frac{I(x)-\mathcal G(m,\sigma)}{\sqrt c}\longrightarrow0 :: squeeze
+> I(x)=\mathcal G(m,\sigma)+o(\sqrt c) :: definition of little o
+For a window $W_c$ of cross-ratios, bound the absolute error at every placement using the larger magnitude of the two bounds. The same constant works throughout every nonempty window.
+=tiewindow |I(x)-\mathcal G(m,\sigma)|\le C_*+7\log2+|\log T(x)| :: both sides of @tiebracket
+> \sup_{x\in W_c}|I(x)-\mathcal G(m,\sigma)|\le C_*+7\log2+\sup_{x\in W_c}|\log T(x)| :: supremum
+> \frac{\sup_{x\in W_c}|I(x)-\mathcal G(m,\sigma)|}{\sqrt c}\le\frac{C_*+7\log2+\sup_{x\in W_c}|\log T(x)|}{\sqrt c} :: divide by the positive scale
+> \frac{\sup_{x\in W_c}|I(x)-\mathcal G(m,\sigma)|}{\sqrt c}\longrightarrow0 :: uniform small order and squeeze
+At the tie only the density at the center of the normal distribution contributes.
+=tieheight \sigma^2=2c\cdot\tfrac43\log2 :: @fifteentie with @variance
+> =\kappa c :: @tienormal
+> \mathcal G(0,\sigma)=\sigma\phi(0) :: @tiesquare in @tienormal
+> =\sqrt{\kappa c}/\sqrt{2\pi} :: positive root and @normalfunctions
+> =G(c) :: @tienormal
+> I(1/2)=G(c)+o(\sqrt c) :: @tieapprox at the tie
+!LEDGER|R060|Under A3401 the hypothesis on $\log T$ suffices at the placements where it holds. A bound at one placement gives no uniform estimate for a moving detector.
+This determines the leading height when the norm is controlled. The proof supplies no such control for a family. If the norm is large or unavailable, the lower side remains useful because it never needed an upper slope.
+## 34.3 | The two losses in the lower bound
+We now ask how much information must remain when the fourth norm cannot be controlled. The normal approximation of Chapter 15 gives a bounded error for the positive part. At the tie we want a smaller one-sided error so that we can distinguish it from the fixed loss of one binary choice in the lower strip.
+### A charge split with an even number of summands
+!INPUT|A3402|
+Here the full Hilbert space need not have a discrete energy spectrum. The much smaller stress sector is the closed span of the vacuum and the vectors obtained from it by applying finitely many stress modes. Within that sector we can use the auxiliary vacuum modules constructed in §15.3. We will need the law of just one quantity there, the alternating stress reading on four equal arcs.
+For an auxiliary pair of chiral vacuum modules of charge $d$ each, let $Y_d$ be the two-ray reading of @pairfour at the tie, with the second spatial profile reflected. A module here consists of stress excitations of a vacuum with the inner products fixed by the commutators. The probability of a set of readings is the squared length of the corresponding spectral projection of that vacuum. This uses no assumption of a separate field theory at charge $d$. With A1503 take
+=tieconstants [DEFINED] k=2\lfloor c/2\rfloor,\qquad d=c/k\quad(c\ge2) :: choose an even split
+> [DEFINED] M=\sup_{1\le d'\le2}\frac{\mathbb E Y_{d'}^4}{(\kappa d')^2} :: standardized fourth moment
+> [DEFINED] C_{\rm e}=1/12+\pi^2/3 :: constant for the frequency estimates below
+$M$ is the supremum of the standardized fourth moments of the real readings over the auxiliary charges in @tieconstants. The fourth power $T$ in §34.1 instead involved a weighted state vector and its two references. We will not use $T$ in the lower bound.
+!Result|Two explicit losses at the tie|Under A3402 at $x=1/2$ and $c\ge2$, $M$ is finite and $I(1/2)\ge G(c)-\log2-C_{\rm e} M\sqrt{\kappa c}/(\sqrt\pi\,k)$. For $0<c<2$ retain $I(1/2)\ge0$. A detector calibrated to the normal prediction therefore has a bound on how far the information can fall below its prediction.
+At charge 64 the coefficient of $M$ in the loss can be found without knowing its numerical supremum. Write $L_4(c)$ for this coefficient.
+=tiecoefficient k=2\lfloor64/2\rfloor=64 :: the even charge is already integral
+> d=64/64=1 :: charge per pair
+> [DEFINED] L_4(c)=\frac{C_{\rm e}\sqrt{\kappa c}}{\sqrt\pi\,k} :: loss per unit of M
+> L_4(64)=\frac{(1/12+\pi^2/3)\sqrt{512\log2/3}}{64\sqrt\pi} :: @tieexample and this split
+> \simeq0.3234\ \mathrm{nat} :: evaluate
+The coefficient in the positive-part comparison rounds to 0.3234 nat per unit of the uniform bound on standardized fourth moments. The strip contributes a fixed loss of about 0.6931 nat. A large bound on the moment can make the estimate uninformative at a given charge.
+We separate the proof into two parts. First we estimate a sum of independent readings using the auxiliary modules only. Then §34.4 will identify that sum in the field and prove the lower strip estimate under the reduced assumptions A3402. The actual detector algebras need not be products of independent copies of a smaller theory.
+### Uniform control on an auxiliary pair
+The split must avoid charges below one, where the construction of §15.3 is unavailable in general. We first bound the charge per pair.
+=tieeven k\le c<k+2 :: definition in @tieconstants
+> k\ge2 :: $c\ge2$
+> 1\le d<1+2/k :: divide by k
+> 1+2/k\le2 :: $k\ge2$
+> k\le c<2k :: combine the first and second lines
+Every such pair lies in the range of @pairfour, including the oscillator realization at charge one. On four equal arcs the profile reverses on a quarter turn. The rotation of the stress modes in @twelverotatemodes acts within each vacuum module and fixes its vacuum. Thus @quarterturn for this stress alone sends the measured operator to its negative. The two signs have the same spectral probabilities.
+=tiemoments Y_{d'}\stackrel{\rm law}{=}-Y_{d'}\quad(1\le d'\le2) :: rotation just described
+> \mathbb E Y_{d'}=0 :: @pairfour
+> \mathbb E Y_{d'}^2=2d'\,\kappa_2(1/2) :: @pairfour
+> =\kappa d' :: @fifteentie and @tienormal
+> \mathbb E Y_{d'}^4\le C_4<\infty :: uniform bound @pairfour under A1503
+> \mathbb E Y_{d'}^4/(\kappa d')^2\le C_4/(\kappa d')^2 :: divide
+> \le C_4/\kappa^2 :: $d'\ge1$
+> 1\le M\le C_4/\kappa^2 :: @fifteenfourlower for the lower side and take the supremum
+The normalized reading has unit variance. Write $Y_1',\dots,Y_k'$ for independent copies of the following variable $Y$ and $S_k$ for their sum. For the scalar calculation we use $\mathbb E$ for expectation and the convention $\psi(t)=\mathbb E e^{\mathrm i tY}$ for the characteristic function.
+=tienormalize [DEFINED] Y=Y_d/\sqrt{\kappa d} :: positive rescaling
+> \mathbb E Y=0,\qquad\mathbb E Y^2=1 :: @tiemoments
+> \mathbb E Y^4\le M :: @tieconstants
+> [DEFINED] S_k=\sum_{j=1}^kY_j' :: k independent inputs
+> \psi(t)=\mathbb E\cos(tY) :: sine is odd and the law symmetric
+> [DEFINED] \varphi(t)=\mathbb E e^{\mathrm i tS_k} :: transform of the sum
+> =\psi(t)^k :: only the scalar product rule for independent readings in @copylaw
+> \ge0 :: even power of a real number
+The characteristic function of the entire even sum is nonnegative at every frequency. This lets us bound the integral over one frequency interval by a larger weighted integral. It is the reason for choosing the even split.
+### The positive part in frequency space
+For a test of the calculation use four independent fair signs in place of the unit-variance inputs. The positive sum can come from four plus signs or from exactly one minus sign. For a real number $u$ write $u_+=\max(u,0)$.
+=tiefourtest \Pr(S_4=4)=1/16,\qquad\Pr(S_4=2)=4/16 :: count equally likely lists of signs
+> \mathbb E(S_4)_+=4/16+2\cdot4/16 :: weight the two positive outcomes
+> =3/4 :: add
+> \mathcal G(0,2)=2/\sqrt{2\pi} :: @gausspositive at variance four
+> \simeq0.797885 :: evaluate
+> \mathcal G(0,2)-\mathbb E(S_4)_+=2/\sqrt{2\pi}-3/4 :: insert the two exact means
+> \simeq0.047885 :: evaluate
+> \psi(2\pi)=\cos(2\pi)=1 :: both signs have this cosine
+The normal value exceeds the observed mean by about 0.048 in these units. A direct approximation of the characteristic function by a Gaussian at all frequencies cannot justify this small difference. In the example the characteristic function returns to one after every full turn. We need to control the total contribution of the returns.
+For any centered integrable real $W$ denote its characteristic function by $\chi_W$. Use the integral for a fixed reading in @fifteencosintegral. The exchange in @fifteenringpositive was a finite sum. Here the nonnegative version of @fubini applies because one minus a cosine is nonnegative. The identity remains valid for a continuous or a mixed distribution.
+=tieabsolute W_+=(W+|W|)/2 :: check nonnegative and negative readings separately
+> \mathbb E W_+=(\mathbb E W+\mathbb E|W|)/2 :: linearity for integrable W
+> =\tfrac12\mathbb E|W| :: centered input
+> =\frac1\pi\mathbb E\int_0^\infty\frac{1-\cos(tW)}{t^2}\,dt :: @fifteencosintegral for each reading
+> =\frac1\pi\int_0^\infty\frac{\mathbb E[1-\cos(tW)]}{t^2}\,dt :: @fubini for the nonnegative integrand
+> =\frac1\pi\int_0^\infty\frac{1-\operatorname{Re}\chi_W(t)}{t^2}\,dt :: real part of the characteristic function
+> [DEFINED] N_k=\sqrt k\,Z_{\rm N} :: standard normal $Z_{\rm N}$ from @normalfunctions
+> \chi_{N_k}(t)=\mathbb E e^{\mathrm i t\sqrt k Z_{\rm N}} :: transform of the rescaled input
+> =\exp\!\left(-\frac{(t\sqrt k)^2}{4\cdot(1/2)}\right) :: normalized Gaussian integral @heatfree with $A=1/2$
+> =e^{-kt^2/2} :: simplify
+> \mathbb E(N_k)_+=\sqrt{k/(2\pi)} :: @gausspositive
+> \sqrt{k/(2\pi)}-\mathbb E(S_k)_+=\frac1\pi\int_0^\infty\frac{\varphi(t)-e^{-kt^2/2}}{t^2}\,dt :: subtract the two finite integrals
+We need an upper bound on this signed difference. Near zero the fourth moment controls the characteristic function. Farther away we can discard the negative Gaussian term but must still estimate the positive peaks.
+### Frequencies close to zero
+The cosine bounds we need hold on the whole real axis. For the lower one use the half-angle identity. For the upper one integrate that lower bound twice in the equation for the second derivative. In the integrations take $z\ge0$.
+=tiecos 1-\cos z=2\sin^2(z/2) :: half-angle identity
+> \le z^2/2 :: sine is bounded in magnitude by its argument's magnitude
+> \cos z\ge1-z^2/2 :: rearrange
+> -\cos z\le-1+z^2/2 :: negate
+> -\sin z\le-z+z^3/6 :: integrate from zero
+> \cos z-1\le-z^2/2+z^4/24 :: integrate again
+> \cos z\le1-z^2/2+z^4/24 :: add one, valid also at negative z by evenness
+In the rest of this estimate $a$ denotes a frequency cutoff. Choose it so that the fourth-order correction cannot cancel the quadratic decay inside the central interval.
+=tielocal [DEFINED] a=\sqrt{2/M} :: positive by @tiemoments
+> 0\le1-t^2/2\quad(|t|\le a) :: $M\ge1$
+> 1-t^2/2\le\psi(t) :: average the lower bound in @tiecos with @tienormalize
+> \psi(t)\le1-t^2/2+Mt^4/24 :: average the upper bound with the same moments
+> \le e^{-t^2/2+Mt^4/24} :: exponential dominates its tangent
+> Mt^4/24\le2t^2/24 :: $Mt^2\le2$ on this interval
+> \le t^2/4 :: increase the coefficient
+> -t^2/2+Mt^4/24\le-t^2/4 :: subtract half the square
+So the single-input transform is nonnegative and bounded above by a decaying Gaussian on this interval. When we compare with the target Gaussian we keep the fourth-order term as a prefactor.
+=tielocaldifference [DEFINED] u=kMt^4/24 :: nonnegative remainder
+> \varphi(t)\le e^{-kt^2/2+u} :: raise the nonnegative bounds of @tielocal to the kth power
+> \varphi(t)-e^{-kt^2/2}\le e^{-kt^2/2+u}-e^{-kt^2/2} :: subtract the Gaussian
+> =e^{-kt^2/2+u}(1-e^{-u}) :: factor
+> \le u e^{-kt^2/2+u} :: $1-e^{-u}\le u$
+> \le u e^{-kt^2/4} :: last line of @tielocal
+> \frac{\varphi(t)-e^{-kt^2/2}}{t^2}\le\frac{kM}{24}t^2 e^{-kt^2/4} :: divide for $0<t\le a$
+The right side is integrable even at zero. Its integral is a Gaussian second moment. We record the scaling to keep track of the square root of the number of inputs.
+=tielocalint J=\int_0^\infty t^2 e^{-kt^2/4}\,dt :: upper bound integral without the prefactor
+> =\left(\frac2k\right)^{3/2}\int_0^\infty y^2e^{-y^2/2}\,dy :: $t=\sqrt{2/k}\,y$
+> =\left(\frac2k\right)^{3/2}\frac{\sqrt{2\pi}}2 :: @normalfunctions and evenness
+> =\frac{2\sqrt\pi}{k^{3/2}} :: collect the powers
+> \int_0^a\frac{\varphi(t)-e^{-kt^2/2}}{t^2}\,dt\le\frac{kM}{24}\int_0^a t^2e^{-kt^2/4}\,dt :: integrate @tielocaldifference
+> \le\frac{kM}{24}J :: extend the positive majorant
+> =\frac{M\sqrt\pi}{12\sqrt k} :: substitute J
+The central interval contributes at most a constant times the fourth moment bound divided by the square root of the number of summands. We need the same rate on the remaining half-line.
+### The contribution of a distant peak
+To compare a distant peak with the central one, average with a triangle of height one. The average can be largest at the origin because the triangle has a nonnegative Fourier transform. We verify the sign in the angular frequency convention by integrating the two sides of the triangle together. Let $v$ denote the variable conjugate to $t$.
+=tietriangle [DEFINED] q(t)=(1-|t|/a)_+ :: triangular weight of half-width a
+> [DEFINED] Q_a(v)=\int_{\mathbb R}q(t)e^{\mathrm i tv}\,dt :: compact support
+> =2\int_0^a(1-t/a)\cos(tv)\,dt :: even weight
+> =\left[2(1-t/a)\frac{\sin(tv)}v\right]_0^a+\frac2{av}\int_0^a\sin(tv)\,dt :: integrate by parts for $v\ne0$
+> =\frac2{av}\int_0^a\sin(tv)\,dt :: both endpoint terms vanish
+> =\frac{2(1-\cos(av))}{av^2} :: integrate sine
+> =\frac{4\sin^2(av/2)}{av^2} :: half-angle identity
+> =a\left(\frac{\sin(av/2)}{av/2}\right)^2 :: factor out a
+> Q_a(0)=a :: area of the triangle
+Thus the transform never goes below zero. The triangle and any of its translates are integrable. Since a phase has absolute value one, the joint integral of its magnitude with this weight is just the area of the triangle. For a real shift $b$ we may therefore exchange the expectation and integral.
+=tietranslate J_b=\int_{\mathbb R}q(t-b)\varphi(t)\,dt :: weighted integral
+> =\mathbb E\int_{\mathbb R}q(t-b)\cos(tS_k)\,dt :: real part of @tienormalize and the signed extension after @fubini
+> =\mathbb E\int_{\mathbb R}q(u)\cos((u+b)S_k)\,du :: translate by b
+> =\mathbb E\!\int_{\mathbb R}q(u)[\cos(bS_k)\cos(uS_k)-\sin(bS_k)\sin(uS_k)]\,du :: cosine addition
+> =\mathbb E\!\left[\cos(bS_k)\int_{\mathbb R}q(u)\cos(uS_k)\,du\right] :: the odd sine integral vanishes
+> =\mathbb E[\cos(bS_k)Q_a(S_k)] :: @tietriangle
+> \le\mathbb E Q_a(S_k) :: nonnegative transform and cosine at most one
+> =J_0 :: same formula at zero
+The comparison controls a whole interval if we center the triangle at its midpoint. Let $j\ge1$ be an integer, $B_j=[ja,(j+1)a]$ and $b_j=(j+1/2)a$. For a numerical picture take half-width one and center two and a half. From two to three the weight rises from one half to one and returns to one half. A factor of two then suffices to remove the weight on that interval.
+=tiecover |t-b_j|\le a/2\quad(t\in B_j) :: distance to the center
+> q(t-b_j)\ge1/2\quad(t\in B_j) :: @tietriangle
+> \int_{B_j}\varphi(t)\,dt\le2\int_{B_j}q(t-b_j)\varphi(t)\,dt :: nonnegativity in @tienormalize
+> \le2J_{b_j} :: extend the nonnegative integral
+> \le2J_0 :: @tietranslate
+> \le2\int_{-a}^a\varphi(t)\,dt :: central triangle bounded by one on its support
+> \le2\int_{-a}^a e^{-kt^2/4}\,dt :: kth power of @tielocal
+> \le2\int_{\mathbb R} e^{-kt^2/4}\,dt :: extend again
+> =4\sqrt{\pi/k} :: @gaussian
+This is a common bound on the mass under any peak in an interval of length $a$. The inverse square in @tieabsolute now makes the sum over the intervals finite.
+=tietail \int_a^\infty\frac{\varphi(t)-e^{-kt^2/2}}{t^2}\,dt\le\int_a^\infty\frac{\varphi(t)}{t^2}\,dt :: omit the subtracted Gaussian
+> =\sum_{j\ge1}\int_{B_j}\frac{\varphi(t)}{t^2}\,dt :: the shared endpoints have zero length
+> \le\sum_{j\ge1}\frac1{(ja)^2}\int_{B_j}\varphi(t)\,dt :: inverse square decreases
+> \le\frac{4\sqrt{\pi/k}}{a^2}\sum_{j\ge1}\frac1{j^2} :: @tiecover
+> =\frac{4\sqrt{\pi/k}}{a^2}\frac{\pi^2}6 :: @sevenbasel
+> =\frac{\pi^2 M\sqrt\pi}{3\sqrt k} :: @tielocal
+Even if distant peaks persist, their combined contribution to this upper bound decays at the same inverse square root rate in the number of summands as the central contribution.
+### The error in nats
+The integral comparison is for standardized summands. For the two frequency intervals give the common integrand in @tieabsolute a single name. Let $W_c$ be the sum of the actual independent readings of the auxiliary pairs, so that its scale includes the charge per pair.
+=tieshortfall [DEFINED] H_k(t)=\frac{\varphi(t)-e^{-kt^2/2}}{t^2}\quad(t>0) :: integrand in @tieabsolute
+> \sqrt{k/(2\pi)}-\mathbb E(S_k)_+=\frac1\pi\left(\int_0^a H_k(t)\,dt+\int_a^\infty H_k(t)\,dt\right) :: split @tieabsolute at a
+> \le\frac1\pi\left(\frac{M\sqrt\pi}{12\sqrt k}+\int_a^\infty H_k(t)\,dt\right) :: central estimate @tielocalint
+> \le\frac1\pi\left(\frac{M\sqrt\pi}{12\sqrt k}+\frac{\pi^2 M\sqrt\pi}{3\sqrt k}\right) :: tail estimate @tietail
+> =C_{\rm e}M/\sqrt{\pi k} :: collect factors by @tieconstants
+> [DEFINED] W_c=\sqrt{\kappa d}\,S_k :: restore the scale from @tienormalize
+> \mathbb E(W_c)_+=\sqrt{\kappa d}\,\mathbb E(S_k)_+ :: positive scaling
+> \ge\sqrt{\kappa d}\left(\sqrt{k/(2\pi)}-\frac{C_{\rm e}M}{\sqrt{\pi k}}\right) :: isolate the mean in the first estimate
+> =\sqrt{\frac{\kappa dk}{2\pi}}-\frac{C_{\rm e}M\sqrt{\kappa d}}{\sqrt{\pi k}} :: distribute
+> =\sqrt{\frac{\kappa c}{2\pi}}-\frac{C_{\rm e}M\sqrt{\kappa d}}{\sqrt{\pi k}} :: replace $dk$ by $c$
+> =G(c)-\frac{C_{\rm e}M\sqrt{\kappa d}}{\sqrt{\pi k}} :: @tienormal
+> =G(c)-\frac{C_{\rm e}M\sqrt{\kappa c/k}}{\sqrt{\pi k}} :: substitute $d=c/k$
+> =G(c)-\frac{C_{\rm e}M\sqrt{\kappa c}}{\sqrt k\sqrt{\pi k}} :: separate the square root of a quotient
+> =G(c)-\frac{C_{\rm e}M\sqrt{\kappa c}}{\sqrt\pi\,k} :: combine the positive factors of the denominator
+In nats the mean positive response can fall below the Gaussian value by at most the displayed loss. Its bound is proportional to the fourth moment bound and the square root of the charge, and inversely proportional to the number of summands. For the field application two steps remain. The lower strip must apply to the vacuum, and the vacuum reading must have this particular law. We display the consequence now to distinguish exactly which input accounts for each loss.
+=tieerrors I(1/2)\ge\langle D_+\rangle-\log2 :: lower strip, justified in §34.4
+> =\mathbb E(W_c)_+-\log2 :: for $c\ge2$, identification proved in §34.4
+> \ge G(c)-\frac{C_{\rm e}M\sqrt{\kappa c}}{\sqrt\pi\,k}-\log2 :: @tieshortfall
+!LEDGER|R187|At the tie under A3402 the fixed loss is from the lower strip and the other loss bounds the shortfall in the mean positive reading. The field inputs in the first two lines of @tieerrors are verified in the next section.
+The frequency estimate uses the symmetry and fourth moment of an auxiliary reading. We have a bound with explicit losses once the detector has been identified. That identification is the step where the local field hypotheses enter.
+## 34.4 | The lower bound without a spectral count
+The sum in §34.3 gives a prediction for a stress detector. To turn it into a statement about the information in the two regions, we must recover the two field inputs of @tieerrors without assuming an estimate on the weighted state. We first check exactly which parts of the earlier arguments survive when we retain only A3402.
+!Result|A lower limit for vacuum information|At the tie under A3402, $I(1/2)\ge G(c)-O(1)$ with the explicit losses in @tieerrors for $c\ge2$. The constant can be chosen independently of the net. Along any such sequence with $c\to\infty$, the lower limit of $I(1/2)/\sqrt c$ is at least $\sqrt{4\log2/(3\pi)}$. This bounds the information available to detectors with access to the two arc algebras even if no count of low energies is known.
+For example, use the same charge of 64 as in §34.3. The fixed and variable losses have different effects after dividing by the square root of the charge.
+=tieillustration G(64)/\sqrt{64}=\sqrt{\kappa/(2\pi)} :: @tienormal
+> \simeq0.54238 :: evaluate
+> (\log2)/\sqrt{64}=(\log2)/8 :: positive square root
+> \simeq0.08664 :: evaluate
+> L_4(64)/\sqrt{64}=L_4(64)/8 :: same scale
+> \simeq0.04043 :: @tiecoefficient
+Dividing by eight reduces the fixed loss to about 0.08664 and the coefficient of the fourth moment bound to about 0.04043. None of these substitutions gives a measured value for the information.
+### A rotation exchanges the experiments
+Keep $P,Q,R,D$ and $I$ from @tiedetectors. Use equal arcs as in @tiesquare. The change of frame needs only the mapping of ordered triples in @threepoints, invariance of @chordx and vacuum covariance. In the resulting line chart three marks are fixed and the coordinate of the fourth is fixed by the cross-ratio. Transporting a relative reversal with the unitary sends its graph to the graph for the transported pair. Taking the squared modulus therefore preserves the probabilities in the transported vacuum as in @fifteenmovelaw.
+Write $\rho$ and $\nu$ for the vacuum restrictions to $R$ and $R'$. Each algebra contains an interval on which the vacuum is cyclic. Hence the vacuum is cyclic for both algebras and separating for each, by the commutation argument of §10.3. Its restrictions are faithful and normal. The individual arc restrictions are faithful too. The tensor products of the marginal vectors separate the product algebras because the tensor products of the commutant orbits are dense. Thus the split identifications in A3402 give faithful normal products on both sides. Duality is needed on the gap side. Locality alone places the two gap algebras inside the commutant and does not identify their join with it.
+Let $J_{\rm rot}$ denote the unitary implementing the spatial quarter turn. For a unitary $V$ and a state $\eta$, write $V_*\eta$ for the state on the transported algebra obtained by conjugating the test back by $V$.
+=tieexchange (J_{\rm rot})_*\rho=\nu :: vacuum invariance and exchange of the pairs
+> (J_{\rm rot})_*P=Q :: rotate both factors
+> D_{\rm rel}(\nu\Vert Q)=D_{\rm rel}(\rho\Vert P) :: transport of the relative reversal
+> =I(1/2) :: @tiedetectors
+This equality includes an infinite value. If the information is infinite the lower estimate holds immediately. In the remainder of the proof take the common information to be finite.
+### The lower strip uses only two comparisons
+We specify the operator facts needed here because a finite heat trace was among the hypotheses of §14.1. In particular we do not infer separability of the full vacuum space from a count of levels. The faithful normal vacuum states make both algebras $\sigma$-finite. The cyclic separating vacuum gives a standard form, and the reference vectors are the unique representatives in its positive cone by Hiai, section 3.1 and Theorem 3.12. [^2] For a normal state and faithful denominator in this form, Proposition 13.6 there identifies the spatial derivative against the opposite vector state with the relative modular operator. The denominators here come from the vacuum itself.
+=tieoperators [DEFINED] U=\partial_R(P\mid\nu),\qquad B_0=\partial_{R'}(Q\mid\rho) :: two faithful comparisons
+> [CITED] U=\Delta_{P,\rho},\qquad B_0=\Delta_{Q,\nu} :: [^2], Proposition 13.6 on each side
+> \langle U\rangle=\langle B_0\rangle=1 :: @relmoment on the identity input with full supports
+> -\langle\log U\rangle=-\langle\log B_0\rangle=I(1/2) :: convention @araki and @tieexchange
+Both means of positive operators are quadratic forms on the vacuum. The first-moment calculation of @relmoment needs only the relative reversal on the vacuum. At the identity it gives the unit vector representing the reference. Therefore the estimate on the positive part of each logarithm in @araki applies. The common finite information controls the negative parts as well.
+The cancellation we need next compares the change from $\rho$ to $P$ using two different denominators. The comparison of imaginary powers, also called the cocycle of the two states, is independent of the common denominator. We use Theorem 13.17 of Hiai in the faithful case proved by Connes. [^2] It applies to faithful normal semifinite weights on opposite algebras. Here all four functionals are faithful normal states, so they are finite already on the identity. In particular the reversal of the order of the algebras inverts the derivative. Put $\nabla=\partial_R(\rho\mid\nu)$ and $X=-D$. Proposition 13.6 gives $\nabla=\Delta_{\rho,\rho}$, so its imaginary powers fix the vacuum.
+=tiecocycle [CITED] \partial_R(\rho\mid Q)=B_0^{-1} :: [^2], Theorem 13.17(4)
+> [CITED] e^{\mathrm i tX}\partial_R(\rho\mid Q)^{-\mathrm i t}=U^{\mathrm i t}\nabla^{-\mathrm i t} :: [^2], Theorem 13.17(3) for denominators Q and $\nu$
+> e^{\mathrm i tX}B_0^{\mathrm i t}=U^{\mathrm i t}\nabla^{-\mathrm i t} :: inverse power
+> e^{\mathrm i tX}B_0^{\mathrm i t}\Omega=U^{\mathrm i t}\Omega :: vacuum fixed by its modular group
+We now have exactly the cancellation in @spatialcancel with $B_0=V^{-1}$. The norm inequality and integration in @logcontrol use only this vector equality, unitarity and the scalar integral @phaseintegral applied to the spectral measures. Neither argument needs a basis of the full vacuum space.
+=tieloginput \langle |D|\rangle\le2\langle|\log U|\rangle+2\langle|\log B_0|\rangle :: @logcontrol with @tiecocycle
+> <\infty :: finite logarithmic moments above
+> \langle|\log w|\rangle\le\langle|D|\rangle+\log2 :: @logweights
+> <\infty :: preceding estimate
+The cancellation, two unit masses and finite logarithmic moments are exactly the inputs for the lower strip. In the notation of @lowerstrip use $M=\Omega$ there and $V^{-1}=B_0$. Here the letter $M$ outside that citation still denotes the fourth moment bound. To see why the change of hypotheses is allowed, the construction uses only the spectral powers of the two positive operators on the vacuum. At real part one half their squared norms are the two masses in @tieoperators. The weights in the other slot are bounded. On the imaginary edge @tiecocycle supplies the vector equality in @lowernear. The two increments in @fourteenlowinc require the moments in @tieloginput. Thus no upper-strip argument or endpoint fourth norm enters.
+=tielowerinput |F_{\rm low}(\mathrm i t)|\le1 :: @lowernear with @tiecocycle
+> |F_{\rm low}(1/2+\mathrm i t)|\le\sqrt2 :: @lowerfar with @tieoperators
+> I(1/2)\ge\langle\log(1+e^D)\rangle-\log2 :: @lowerslope and @slopeedge as in @heavylower
+> \ge\langle D_+\rangle-\log2 :: pointwise @softcompare
+This proves the first line in @tieerrors. The same scalar integration in @araki gives nonnegativity at every charge and settles the stated case below two.
+### The stress observable with the same law
+For the second line we need the full probability law of one observable. It is not enough to know its variance. Follow the adjoint action of the spatial powers first on $R$ and then on its commutant. For $a\in R$ and $b\in R'$ the signs are
+=tieactions [CITED] e^{\mathrm i tD}a e^{-\mathrm i tD}=\sigma^P_{-t}(a) :: [^2], Theorem 13.17(1) with $D=-X$
+> [CITED] e^{\mathrm i tD}b e^{-\mathrm i tD}=\sigma^Q_t(b) :: [^2], Theorem 13.17(2) for the same faithful weights
+The observed algebra runs backward in the modular time of its reference. Its commutant runs forward in the modular time of the opposite reference. These are the signs of @oppositetimes. The product modular groups act component by component. In the proof just before @twelveproductunit the closure argument uses only bounded strong star approximation from §10.1 and spectral truncation on the factors. On any finite list of input vectors, the bounded approximants converge also on applying the adjoints, which is what the reversal graph needs. On the tensor side spectral truncation and approximation in the two individual graph norms use just the two vectors under consideration. This argument works with directed approximants and does not require a countable dense set of vectors.
+The geometric interval speed is an explicit input in A3402. In the separable net of §10.1 it also follows from @intervalmotion10d. The proof here uses no identification of the modular conjugation with a reflection. Let $s$ be the first ray coordinate, let $v$ be the second, and take $j=0,1,2,3$ for the four arcs.
+=tieprofile [DEFINED] b_j=(2j+1)\pi/4 :: midpoint of arc j
+> f(s)=(-1)^j\frac{\cos(s-b_j)-\cos(\pi/4)}{\sin(\pi/4)} :: @altvelocity inside arc j
+> f(j\pi/2)=0 :: fixed tips
+> (2\pi f(s),2\pi f(-v)) :: the two velocities by @arctimes with A3402
+The two signs agree at a spatial point because the second coordinate is reflected there. The sign alternates from one arc to the next because the two modular times are opposite. We will follow the one-parameter group for this profile without assuming any level count on the original Hilbert space.
+On the vacuum stress sector the common finite-level domain of A602 is available. Indeed the commutator reduction at @chsixreduce in §6.3 gives a spanning set with positive integer creation indices adding to the indicated level. The empty word gives level zero. There are finitely many lists of positive integers with any given sum, and finitely many ways to distribute the level over two rays. The finite levels span a dense subspace by the definition of the sector. This verifies the domain requirement only there. The mode, energy and adjoint hypotheses used on that domain are the vacuum Virasoro relations in A3402. The product of the two modules is justified by the word pairing @wordfactor. No product assumption on the other fields is being made.
+Denote by $K$ the two-ray generator of @tworaygen on this sector, with the scalar chosen for zero vacuum mean. The profile is continuously differentiable and piecewise analytic by @altends and @tieprofile. The approximants $f_r$ in @smooththird agree with it off shrinking neighborhoods of the joins. They converge in the weighted norm @weightflow, so the self-adjointness argument after @corepass and the limit @flowlimit apply on the vacuum stress sector. For the corresponding smooth motions use the stress phases of A3402 and denote their unitaries on the full space by $U_r(t)$. In these phases their restrictions to the sector are generated by the smooth stresses. In fact the mode series on finite vacuum words converges there by @weightedstress. Its closure on the sector is self-adjoint, so the restriction argument of @fifteenrestriction identifies its resolvents with those of the smooth generator on those vectors. Thus the group limit on the vacuum is known.
+=tievaclimit U_r(t)\Omega\longrightarrow e^{\mathrm i tK}\Omega :: @flowlimit on the vacuum stress sector
+> \langle\Omega,K\Omega\rangle=0 :: @tworaygen
+This limit gives us one vector, while the modular action concerns arbitrary measurements. To connect the two, take products of operators supported on compact interior patches of the four arcs. During any bounded time interval their supports on both rays remain a positive distance from the joins because the interval motions fix the tips and are continuous bijections. Thus for sufficiently small smoothing widths their trajectories agree with the true trajectories by uniqueness proved after @flowode. Local implementation and agreement on interiors in A3402 give the same action on each product. This is the premise of @boundaryextend, now with two moving rays.
+The span of these products applied to the vacuum is dense by inner continuity and interval cyclicity. The proof of @boundarystrong transfers convergence from this span to every vector by unitarity. Applying @boundarygroup also at negative times gives a strongly continuous group $W(t)$ on the full space. Its conjugation agrees with that of $e^{\mathrm i tD}$ on every interior test by @twelveadjlimit. Inner continuity extends this agreement to each full arc. By duality the agreement now extends over the whole commutant. Only a central ambiguity remains.
+=tieoffset W(t)^*e^{\mathrm i tD}\in R\cap R' :: @twelveratio from equality of the two actions
+> R\cap R'=\mathbb C\mathbf1 :: split product of two factors by @tbcentral
+> e^{\mathrm i tD}=e^{\mathrm i t m_*}W(t)\quad(m_*\in\mathbb R) :: continuous character @twelvecharacter
+> W(t)\Omega=e^{\mathrm i tK}\Omega :: @tievaclimit
+> \langle e^{\mathrm i tD}\rangle=e^{\mathrm i t m_*}\langle\Omega,e^{\mathrm i tK}\Omega\rangle :: insert the vacuum motion
+> \mathrm i\langle D\rangle=\mathrm i m_*+\mathrm i\langle\Omega,K\Omega\rangle :: product rule at zero by @tdincrements and the generator domain
+> \langle D\rangle=m_*+\langle\Omega,K\Omega\rangle :: divide by the imaginary unit
+> =m_* :: @tievaclimit
+The quarter turn exchanges the product states. In @twelvequarterd we can now use the same inversion rule as in @tiecocycle, this time with denominator $Q$ and numerator $P$. The law of the signed reading is symmetric, which determines its mean because the absolute moment in @tieloginput is finite.
+=tierotatedmean J_{\rm rot}D J_{\rm rot}^*=-D :: @twelvequarterd with reciprocity from [^2]
+> \langle D\rangle=\langle J_{\rm rot}D J_{\rm rot}^*\rangle :: vacuum invariance on the spectral measures
+> =-\langle D\rangle :: integrate the sign change
+> \langle D\rangle=0 :: solve
+This removes the entire scalar ambiguity.
+=tielaw m_*=0 :: @tieoffset and quarter-turn symmetry
+> \langle e^{\mathrm i tD}\rangle=\langle\Omega,e^{\mathrm i tK}\Omega\rangle :: @tieoffset on the vacuum
+> D\ \stackrel{\rm law}{=}\ K :: uniqueness of the transform in §15.3
+> \langle D^2\rangle=\kappa c :: @variance and @fifteentie for the stress sum
+Here @variance is used only for the vacuum fluctuation calculation, which starts with the two mode sums in @fifteenboth. No off-tie formula for the mean was used. The variance fixes the units of the comparison with the independent summands.
+### Independent readings of one operator
+For the even number $k$ in @tieeven take $k$ independent pairs of auxiliary modules at charge $d$. The construction in §15.3 supplies them since $1\le d<2$. The diagonal calculation in @diagvir uses only the sum of the charges. The unitary identification after @fifteenwordunitary is valid because the vacuum inner products are determined by the resulting charge and the null words have been removed. The reduction to the diagonal sector in @fifteendiaggraph needs only a finite number of such pairs and the self-adjoint closures on their finite levels. In particular it works at this even number of pairs instead of the integer part of the charge used in @copycharge.
+=tieidentify K\ \stackrel{\rm law}{=}\ \sum_{j=1}^kY_{d,j} :: independent copies of $Y_d$ by the stress argument of @copylaw
+> \sum_{j=1}^kY_{d,j}\ \stackrel{\rm law}{=}\ W_c :: @tienormalize and @tieshortfall
+> \langle D_+\rangle=\mathbb E(W_c)_+ :: @tielaw and equal laws
+This proves the second line of @tieerrors. The auxiliary measurement reproduces the probabilities of the signed stress. It says nothing about an independent decomposition of the entire pair of arc algebras.
+### Growth of the guaranteed information
+To see which uncertainties remain visible at high charge, use the lower estimate on the even split size in @tieeven.
+=tiedecay k>c/2 :: last inequality of @tieeven
+> \frac1k<\frac2c :: invert positive quantities
+> L_4(c)\le\frac{2C_{\rm e}\sqrt{\kappa c}}{\sqrt\pi\,c} :: @tiecoefficient
+> =\frac{2C_{\rm e}\sqrt\kappa}{\sqrt\pi\,\sqrt c} :: cancel a square root
+The second loss itself tends to zero at least as fast as the reciprocal square root of the charge. The fixed loss remains bounded, so the absolute error on the lower side stays bounded uniformly over the nets.
+=tiefloor I(1/2)\ge G(c)-\log2-L_4(c)M :: @tieerrors and @tieidentify
+> \frac{I(1/2)}{\sqrt c}\ge\sqrt{\frac{\kappa}{2\pi}}-\frac{\log2}{\sqrt c}-\frac{L_4(c)M}{\sqrt c} :: divide the bound by the scale
+> \liminf_{c\to\infty}\frac{I(1/2)}{\sqrt c}\ge\sqrt{\frac{\kappa}{2\pi}} :: @tiedecay with finite M
+> =\sqrt{\frac{4\log2}{3\pi}} :: @tienormal
+The lower limit here means the limit of the infima over successive tails of any sequence of theories whose charges tend to infinity.
+!LEDGER|R066|A3402 suffices at the tie. Infinite information already satisfies the bound. The proof uses no upper strip, heat trace or state count. It gives no upper limit on the information.
+The separate vacuum assumptions thus guarantee information on at least the square-root scale, regardless of the number of low energies.
+## 34.5 | A necessary lower bound on the fourth norm
+If an independent calculation gives much more information, the lower bound cannot tell us how large the weighted fourth norm must be. We reinstate A3401 because the upper strip in @tieresidual contains that norm.
+### An upper estimate for an even sum
+In @tieresidual an upper estimate on the mean positive part would give a lower bound on $\log T$ for a known $I$. The direction of the estimate in @tieshortfall was the reverse. In frequency space the change of direction lets us dispense with the fourth moment. It suffices to know that the characteristic function of each summand is real and to bound it from below close to zero.
+Take independent copies of a real variable $Y$ symmetric about zero with variance $0<v<\infty$. Write $S_k$ for their sum, with $k\ge2$ even. The variables in this section need not be standardized. We will use the gamma function in @gammaeuler on positive real arguments.
+!Result|An even sum|For an even number $k\ge2$ of independent identically distributed inputs symmetric about zero with variance $0<v<\infty$, $\mathbb E(S_k)_+\le\sqrt{v/(2\pi)}\,\Gamma(k+1)/\Gamma(k+1/2)\le\sqrt{(k+1/2)v/(2\pi)}$. Thus the maximum possible positive response above the normal prediction has a bound determined by the variance and the number of inputs.
+Each of the four fair signs in @tiefourtest has variance one. The exact mean positive response was three quarters. For the simpler of the two upper estimates we find
+=tieevencheck \sqrt{\frac{(k+1/2)v}{2\pi}}=\sqrt{\frac{4+1/2}{2\pi}} :: $k=4$ and $v=1$
+> =\sqrt{9/(4\pi)} :: combine the fractions
+> =3/(2\sqrt\pi) :: positive root
+> \simeq0.84628 :: above the observed three quarters
+The estimate gives about 0.846, above the exact three quarters. A single sign warns us against extending the bound to odd counts. For a fair sign the mean of the positive part is one half. The candidate upper bound and the transform at a half turn are
+=tieodd \sqrt{\frac{1+1/2}{2\pi}}=\sqrt{3/(4\pi)} :: use one summand
+> \simeq0.48860 :: below one half
+> \psi(\pi)=\cos\pi :: the two signs have the same cosine
+> =-1 :: half turn
+The first failing step for an odd number of summands is the claim that the transform of the sum is everywhere nonnegative. At a half turn every odd power of the transform in @tieodd is negative.
+For the even sum use $\psi(t)=\mathbb E\cos(tY)$ as in @tienormalize. If the quadratic lower bound is positive, powers preserve the inequality. Elsewhere the even power is nonnegative.
+=tiecoslower \psi(t)\ge1-\tfrac12t^2\mathbb E Y^2 :: @tiecos
+> =1-vt^2/2 :: symmetry gives zero mean
+> \psi(t)^k\ge(1-vt^2/2)_+^k :: the two cases above
+> 1-\psi(t)^k\le1-(1-vt^2/2)_+^k :: subtract from one
+> \mathbb E(S_k)_+\le\frac1\pi\int_0^\infty\frac{1-(1-vt^2/2)_+^k}{t^2}\,dt :: @tieabsolute with the product transform
+The bound now has an elementary integral. Write $\lambda=\sqrt{v/2}$ and $u=\lambda t$. We will integrate by parts, so we first check both endpoints. Put $F(u)=1-(1-u^2)_+^k$ for $u\ge0$.
+=tieendpoints F(u)=u^2\sum_{j=0}^{k-1}(1-u^2)^j\quad(0<u\le1) :: finite geometric identity
+> 0\le F(u)\le ku^2 :: each term lies between zero and one
+> 0\le F(u)/u\le ku :: divide by positive u
+> F(u)/u\longrightarrow0\quad(u\downarrow0) :: squeeze
+> F(u)/u=1/u\quad(u>1) :: positive part vanishes
+> \longrightarrow0\quad(u\to\infty) :: reciprocal
+Since $F$ is continuous across one, the two boundary contributions there cancel. Its derivative is zero above one. Below one differentiation gives
+=tiebyparts F'(u)=-k(1-u^2)^{k-1}(-2u) :: chain rule
+> =2ku(1-u^2)^{k-1} :: multiply
+> \int_0^\infty\frac{F(\lambda t)}{t^2}\,dt=\int_0^\infty\frac{F(u)}{(u/\lambda)^2}\frac{du}{\lambda} :: change variables
+> =\lambda\int_0^\infty F(u)u^{-2}\,du :: collect powers
+> =\lambda\int_0^\infty F'(u)u^{-1}\,du :: integration by parts and @tieendpoints
+> =2k\lambda\int_0^1(1-u^2)^{k-1}\,du :: insert both derivative formulas
+The square of the integration variable has an exponent of minus one half in the transformed measure. That is where the half-integer argument of the gamma function enters.
+=tiebetaratio 2k\int_0^1(1-u^2)^{k-1}\,du=k\int_0^1 s^{-1/2}(1-s)^{k-1}\,ds :: $s=u^2$
+> =k\frac{\Gamma(1/2)\Gamma(k)}{\Gamma(k+1/2)} :: @betaeuler with both arguments positive
+> =\Gamma(1/2)\frac{\Gamma(k+1)}{\Gamma(k+1/2)} :: @thirteengamma
+> \Gamma(1/2)=\int_0^\infty e^{-s}s^{-1/2}\,ds :: @gammaeuler
+> =2\int_0^\infty e^{-y^2}\,dy :: $s=y^2$
+> =\sqrt\pi :: evenness and @gaussian
+The remaining ratio can be bounded with Cauchy–Schwarz. Use the measure $e^{-s}ds$ on the positive half-line. Both factors have finite squared integrals since their squared powers have exponents greater than minus one.
+=tiegammacs \Gamma(k+1)=\int_0^\infty s^k e^{-s}\,ds :: @gammaeuler
+> =\int_0^\infty s^{k/2-1/4}s^{k/2+1/4}e^{-s}\,ds :: split the power
+> \Gamma(k+1)^2\le\left(\int_0^\infty s^{k-1/2}e^{-s}\,ds\right)\left(\int_0^\infty s^{k+1/2}e^{-s}\,ds\right) :: Cauchy–Schwarz
+> =\Gamma(k+1/2)\Gamma(k+3/2) :: @gammaeuler
+> =(k+1/2)\Gamma(k+1/2)^2 :: @thirteengamma
+> \Gamma(k+1)\le\sqrt{k+1/2}\,\Gamma(k+1/2) :: positive square root
+Thus the extra allowance in the variance factor is one half of the variance of a single input.
+=tieevenupper \mathbb E(S_k)_+\le\frac1\pi\int_0^\infty\frac{F(\lambda t)}{t^2}\,dt :: @tiecoslower with the notation at @tieendpoints
+> =\frac{\lambda}{\pi}\,2k\int_0^1(1-u^2)^{k-1}\,du :: @tiebyparts
+> =\frac{\lambda}{\pi}\Gamma(1/2)\frac{\Gamma(k+1)}{\Gamma(k+1/2)} :: first ratio in @tiebetaratio
+> =\frac{\lambda\sqrt\pi}{\pi}\frac{\Gamma(k+1)}{\Gamma(k+1/2)} :: half-integer value in @tiebetaratio
+> =\sqrt{\frac v{2\pi}}\frac{\Gamma(k+1)}{\Gamma(k+1/2)} :: substitute the scale
+> \le\sqrt{\frac v{2\pi}}\sqrt{k+1/2} :: @tiegammacs
+> =\sqrt{\frac{(k+1/2)v}{2\pi}} :: combine positive roots
+### Information requiring a large norm
+We apply this estimate at the tie under A3401. Let $B(c)$ denote the extra allowance above the normal value for the positive part. For charges below two the even split is unavailable. In that range we can still use the variance without splitting.
+=tieallowance [DEFINED] B(c)=\begin{cases}\sqrt{\kappa c}/2-G(c),&0<c<2,\\G(c)(\sqrt{1+1/(2k)}-1),&c\ge2,\end{cases} :: $k$ of @tieconstants only in the second branch
+!Result|A necessary condition|Under A3401 at $x=1/2$ with finite $T$ for the unit vacuum, $\log T\ge I(1/2)-G(c)-6\log2-B(c)$. For $c\ge2$ the allowance lies between zero and $G(c)/(4k)$. In particular the small-order hypothesis of §34.2 requires the corresponding upper limit on the information scaled by the square root of charge.
+For a charge of 64 the upper estimate permits very little excess of the positive-part mean over its Gaussian value. Keep $G(64)$ exact in the computation.
+=tieallowanceexample B(64)=G(64)(\sqrt{1+1/128}-1) :: @tieallowance with $k=64$
+> \simeq0.01692\ \mathrm{nat} :: @tieexample
+> G(64)/(4k)=G(64)/256 :: multiply the denominator
+> \simeq0.01695\ \mathrm{nat} :: @tieexample
+For comparison, the strip loss in this direction is six times the logarithm of two, about 4.159 nats. The small allowance in the example controls the detector response above zero, leaving uncertainty in the full information.
+At charges below two use the symmetry in @tierotatedmean and the second moment in @tielaw. The A3401 hypotheses in this section supply A3402 on the selected arcs, with finite information. At higher charges each summand in @tieidentify has variance $\kappa d$ by @tiemoments.
+=tieupperbranches \langle D_+\rangle=\tfrac12\langle|D|\rangle :: @tieabsolute for the centered law, $0<c<2$
+> \le\tfrac12\sqrt{\langle D^2\rangle} :: Cauchy–Schwarz against one
+> =\tfrac12\sqrt{\kappa c} :: @tielaw
+> =G(c)+B(c) :: first branch of @tieallowance
+> \langle D_+\rangle\le\sqrt{\frac{(k+1/2)\kappa d}{2\pi}} :: @tieevenupper for $c\ge2$
+> =\sqrt{\frac{(k+1/2)\kappa c}{2\pi k}} :: substitute d
+> =G(c)\sqrt{1+1/(2k)} :: factor out @tienormal
+> =G(c)+B(c) :: second branch of @tieallowance
+To read the size of the allowance directly, rationalize the difference for $z=1/(2k)>0$.
+=tieallowancebound \sqrt{1+z}-1=\frac{(1+z)-1}{\sqrt{1+z}+1} :: multiply by the conjugate fraction
+> =\frac z{\sqrt{1+z}+1} :: subtract
+> 0\le\sqrt{1+z}-1\le z/2 :: denominator at least two
+> 0\le B(c)\le G(c)z/2 :: multiply by the nonnegative normal prediction in @tieallowance
+> =G(c)/(4k) :: insert z
+The allowance is at most the Gaussian value divided by four times the number of summands. Since we use the largest even count up to the charge, the bound falls on the scale of the inverse square root of the charge. Now insert the positive-part estimate into the comparison in §34.1 and isolate the logarithm of the norm.
+=tienecessary I(1/2)\le\langle D_+\rangle+\log T+6\log2 :: @tieresidual
+> \le G(c)+B(c)+\log T+6\log2 :: @tieupperbranches
+> I(1/2)-G(c)-B(c)-6\log2\le\log T :: subtract all terms except the logarithmic norm
+This estimate has content even when the information is much larger than the normal value. For an asymptotic test the upper limit is the limit of the suprema over successive tails of the sequence. The normalized allowance vanishes there.
+=tieupperlimit 0\le\frac{B(c)}{\sqrt c}\le\frac{\sqrt{\kappa/(2\pi)}}{4k} :: @tieallowancebound and @tienormal for $c\ge2$
+> \frac{B(c)}{\sqrt c}\longrightarrow0 :: $k>c/2$ by @tiedecay
+> \frac{I(1/2)}{\sqrt c}\le\sqrt{\frac{\kappa}{2\pi}}+\frac{B(c)}{\sqrt c}+\frac{\log T}{\sqrt c}+\frac{6\log2}{\sqrt c} :: divide the second line of @tienecessary
+> \limsup_{c\to\infty}\frac{I(1/2)}{\sqrt c}\le\sqrt{\frac{\kappa}{2\pi}} :: when $\log T=o(\sqrt c)$
+!LEDGER|R063|For A3401 the implication is necessary in the stated direction. An upper bound on information alone gives no upper bound on the fourth norm through @tienecessary.
+We can therefore use a family with known large information to test the norm condition, without computing the norm itself.
+## 34.6 | Ordinary copies force a large logarithmic norm
+The last bound compares information and the fourth norm without computing either one. To exhibit information large enough to exclude the norm hypothesis of §34.2, keep every copy of the apparatus separately accessible. Each copy then carries its own record of the same pair of regions.
+!INPUT|A3403|
+Write $I_0$ for the finite positive information of the original vacuum at the tie and $c_0$ for its charge on each ray. A single original theory is called the seed. Let $I_n$ and $T_n$ be the information and the weighted fourth power formed after grouping corresponding regions of $n$ independent copies. Write $r$ for the remainder on dividing $n$ by two.
+!Result|Information in independent copies|Under A3403 at $x=1/2$, for every positive integer $n$ and $c=nc_0$, $\log T_n\ge n I_0-G(c)\sqrt{1+(r+1/2)/n}-6\log2$. Consequently $\liminf_{n\to\infty}(\log T_n)/n\ge I_0$. Each separate detector label is accessible in the product comparison.
+### A test on four counters
+There is a small example in which we can see why multiplying the individual fourth powers would be unsafe. Give four counters a shared fair bit in a coherent sum as in @fourteenlabels. Two independent preparations give a shared ordered pair of bits. The possible readings on one counter are now the four strings of length two, with equal amplitudes across the four alternatives. Here the notation for the fourth power refers only to these finite tables.
+=tiebitcopies N_1=2,\qquad N_2=2\cdot2=4 :: count available labels
+> I_1^{\rm bit}=\log2,\qquad I_2^{\rm bit}=\log4 :: @fourteenlabels for each label count
+> I_2^{\rm bit}=2 I_1^{\rm bit} :: logarithm of a square
+> T_1^{\rm bit}=2/2=1 :: @fourteenlabelpower
+> T_2^{\rm bit}=4/2=2 :: same formula at four labels
+> T_2^{\rm bit}\ne(T_1^{\rm bit})^2 :: two differs from one
+The information doubles in this table. The fourth power of the combined preparation differs from the square of its original value. The table tests the reference normalization only. For vacuum copies we will transfer the state and the modular comparison to a tensor product and leave the combined fourth power unevaluated.
+### The field hypotheses for a finite product
+Write $\Omega_0$ for the seed vacuum and $R_0$ for the seed algebra of the two observed arcs. For a single interval the corresponding algebra in the product is the spatial tensor product of its $n$ individual algebras. It remains a factor by the product result at @tbcentral applied successively. Locality holds on elementary products by @tbproducts and then on their closures by passing to commutants. The products of the individual vacuum orbits span a dense subspace by cyclicity on each interval. For inner continuity every finite list of interior intervals in a given arc fits inside one larger compact subinterval, so the algebra generated from the interior contains every generating copy.
+Smooth motions act by the tensor product of the implementing unitaries. Thus an interior action is still fixed by the motion there and an implementer supported in one interval still belongs to its algebra. To check the infinitesimal convention, let $V_0(t)$ be a smooth seed motion with derivative $\mathrm i K_0$ at zero on smooth vectors. Put $\xi=\xi_1\otimes\cdots\otimes\xi_n$ with each component smooth. Write $K_0^{(j)}$ for the operator acting on component $j$ alone.
+=tiecopyaction \left.\frac{d}{dt}V_0(t)^{\otimes n}\xi\right|_{t=0}=\sum_{j=1}^n\xi_1\otimes\cdots\otimes V_0'(0)\xi_j\otimes\cdots\otimes\xi_n :: product rule at the identity
+> =\mathrm i\sum_{j=1}^n K_0^{(j)}\xi :: seed derivative
+> c=\sum_{j=1}^n c_0 :: diagonal mode commutator @diagvir on either ray
+> =nc_0 :: identical charges
+The infinitesimal generator on smooth product vectors is the sum of the copy generators. The total chiral charge on each ray is the number of copies times the seed charge. The reflected coordinate of the second ray is unchanged. The common spatial turn is trivial because each factor has trivial turn. The sum of the rotation energies is nonnegative. Its zero eigenspace is the tensor product of the individual zero eigenspaces, as every term on a product eigenvector is nonnegative. The full thermal sum hypothesis inherited through A1402 gives just one seed vector up to scale at energy zero. A Möbius-invariant ray must have energy zero. Indeed, on such a line the rotation generators act by scalars, so the modes of index $1$ and $-1$, which preserve the line but shift the energy, vanish there. Their commutator is twice the corresponding rotation generator by @vir on each ray. Hence the product vacuum spans the only invariant line.
+Write $L^{(j)}$ for the total rotation energy in copy $j$ and $\Delta_j$ for a level with its multiplicity included by repetition. Put $Z_0$ for the seed trace and $Z_n$ for the trace in the product. For $y>0$ the sum over level lists has nonnegative terms.
+=tiecopytrace L^{(n)}_{\rm tot}=\sum_{j=1}^n L^{(j)} :: rotations in the product
+> Z_n(y)=\sum_{\Delta_1,\ldots,\Delta_n} e^{-2\pi y(\sum_j\Delta_j-nc_0/12)} :: @torustrace on the product eigenbasis
+> =\sum_{\Delta_1,\ldots,\Delta_n}\prod_{j=1}^n e^{-2\pi y(\Delta_j-c_0/12)} :: exponential of a sum
+> =\prod_{j=1}^n\left(\sum_{\Delta_j} e^{-2\pi y(\Delta_j-c_0/12)}\right) :: @fubini for nonnegative series
+> =Z_0(y)^n :: seed trace
+> =Z_0(1/y)^n :: thermal symmetry A3401
+> =Z_n(1/y)<\infty :: finite product of finite traces
+This also controls multiplicities below any finite energy since every summand there has a common positive lower bound. The split identification is obtained by applying the individual identifications and regrouping tensor factors. To check duality on the entire product space, we need the modular conjugation of $R_n$, the algebra of the two observed arcs in the product. Write $\mathsf S_0,\Delta_0,\mathsf J_0$ for the seed vacuum reversal, modular operator and conjugation on $R_0$, and $\mathsf S_n,\Delta_n,\mathsf J_n$ for their product counterparts. These reversals compare each actual state with itself. For $a_j\in R_0$ put $\zeta=\bigotimes_{j=1}^n a_j\Omega_0$.
+=tiecopyreverse \mathsf S_n\zeta=\bigotimes_{j=1}^n a_j^*\Omega_0 :: @splitreverse on a product of orbit vectors
+> =\bigotimes_{j=1}^n\mathsf S_0(a_j\Omega_0) :: seed reversal
+> =\bigotimes_{j=1}^n\mathsf J_0\Delta_0^{1/2}(a_j\Omega_0) :: seed polar decomposition @modpolar
+> =\mathsf J_0^{\otimes n}(\Delta_0^{1/2})^{\otimes n}\zeta :: product action
+Each vacuum is cyclic and separating by interval cyclicity and locality in the gaps. The product conjugation is antiunitary as shown just before @splitreverse. The common core argument around @splitgraph, used also before @twelveproductunit, applies successively to the finite list of copies. It gives the equality on the whole graph from the equality on finite sums of these vectors. The positive product here means the closed spectral multiplier.
+=tiecopydual R_n=R_0^{\bar\otimes n} :: the two arc algebras generate the individual joins in every copy
+> \mathsf S_n=\mathsf J_0^{\otimes n}(\Delta_0^{1/2})^{\otimes n} :: @tiecopyreverse on the common core and closure
+> \mathsf J_n=\mathsf J_0^{\otimes n} :: uniqueness of the isometric factor just before @tcinvert
+> R_n'=\mathsf J_n R_n\mathsf J_n :: commutation theorem at @modrules
+> =(\mathsf J_0R_0\mathsf J_0)^{\bar\otimes n} :: conjugate each generating product
+> =(R_0')^{\bar\otimes n} :: seed commutation theorem
+> =(\mathcal A_0(B)\vee\mathcal A_0(D_0))^{\bar\otimes n} :: seed duality
+Here $\mathcal A_0$ denotes the seed net. The last algebra is exactly the join of the two gap algebras with all labels retained. Modular motion and reflection for an interval carry over by the same product polar factors.
+### Information adds before the fourth norm is estimated
+For the observed pair write $\rho_0$ for the actual seed state and $P_0$ for its product reference. Regrouping the factors gives both the actual composite state and its reference as tensor powers. We now use the argument just before @twelveproductunit with the product marginals as reference and the actual state as denominator in each copy. Write $\mu_0$ for the spectral law of $\Delta_{P_0,\rho_0}$ in the actual seed vector. Its positive spectral variable will be called $\lambda$. We need integrability only for the seed law to begin with. Use the positive and negative parts of its logarithm as just after @tieoperators, with $(\log\lambda)_-=(-\log\lambda)_+$.
+=tiecopyseed \int(\log\lambda)_+\,d\mu_0\le\int\lambda\,d\mu_0 :: scalar bound at @araki
+> =1 :: @relmoment for the faithful seed
+> \int(\log\lambda)_-\,d\mu_0=I_0+\int(\log\lambda)_+\,d\mu_0 :: isolate the negative part in @araki
+> <\infty :: A3403 and the finite positive part
+Both parts of the seed logarithm are integrable. This lets us sum the information of the copies before we have any estimates for the fourth norm of the full preparation.
+=tiecopyinfo \rho_n=\rho_0^{\otimes n},\qquad P_n=P_0^{\otimes n} :: independence and the two product marginals
+> \Delta_{P_n,\rho_n}=\Delta_{P_0,\rho_0}^{\otimes n} :: relative reversal closure just before @twelveproductunit
+> I_n=-\int\log(\lambda_1\cdots\lambda_n)\,d\mu_0^{\otimes n} :: @araki and product spectral measure
+> =-\int\sum_{j=1}^n\log\lambda_j\,d\mu_0^{\otimes n} :: product logarithm on positive values
+> =-\sum_{j=1}^n\int\log\lambda_j\,d\mu_0^{\otimes n} :: finite sum of integrable functions
+> =-\sum_{j=1}^n\int\log\lambda\,d\mu_0 :: integrate out the other probability laws
+> =nI_0 :: @araki for each seed
+By @tieexchange the gap information in the seed has the same finite value. Applying @tiecopyinfo on the gap side therefore gives finite information in the product there too. These two finite informations supply the logarithmic integrability used in @tieloginput. With the split identifications, duality and the finite heat trace already checked, @endfactors supplies the finite endpoint norms and @averagedleg gives the averaged leg for this product. Thus the comparisons in @tieresidual apply. The extensive term in our estimate comes from the independent records.
+### The even sum when the number of copies is odd
+Let $Y_j$ now denote the signed measurement in the $j$th seed. Each law is symmetric at the tie by the sign reversal in @tierotatedmean. Unlike the auxiliary splitting of §34.3, this sum is already specified by the physical preparation. With $D_n$ the spatial log ratio for all copies together, the diagonal stress action gives
+=tiecopyreading [DEFINED] S_n=\sum_{j=1}^nY_j :: product vacuum readings
+> D_n\ \stackrel{\rm law}{=}\ S_n :: @tielaw and @tiecopyaction with the same profile on every factor
+> \mathbb E Y_j=0,\qquad v=\mathbb E Y_j^2=\kappa c_0 :: @tierotatedmean and @tielaw in the seed
+The sum law here uses the joint spectral measure of the separate stresses on the product vacuum. On the finite vacuum words the diagonal generator from @tiecopyaction is their sum. The commutator calculation in @diagvir needs only the seed modes on each factor, including at charges below one. The spectral restriction argument at @fifteendiaggraph applies to these copies too, since it uses the finite-level cores of the seed vacuum modules. Their charge need not be at least one because the seed itself supplies the modules.
+For odd $n$ we cannot apply @tieevenupper to this sum directly. Add one independent seed variable for the estimate only. At any fixed reading $s$ of the original sum the added reading $Y$ has mean zero. The positive part is at least its argument and at least zero.
+=tieaddone \mathbb E_Y(s+Y)_+\ge\mathbb E_Y(s+Y) :: positive part dominates the input
+> =s :: centered added reading
+> \mathbb E_Y(s+Y)_+\ge0 :: positive part is nonnegative
+> \mathbb E_Y(s+Y)_+\ge s_+ :: take the larger lower bound
+> \mathbb E(S_{n+1})_+\ge\mathbb E(S_n)_+ :: average over $S_n$ using independence
+> \mathbb E(S_n)_+\le\mathbb E(S_{n+r})_+ :: use this when $r=1$ and equality when $r=0$
+There are now at least two inputs and their number is even. Only the estimate for the positive part uses the enlarged count. The information and the reference norm still refer to the original $n$ copies.
+=tiecopyupper \langle(D_n)_+\rangle=\mathbb E(S_n)_+ :: equality of laws at @tiecopyreading
+> \le\mathbb E(S_{n+r})_+ :: parity adjustment @tieaddone
+> \le\sqrt{\frac{(n+r+1/2)v}{2\pi}} :: final square-root estimate at @tieevenupper
+> =\sqrt{\frac{(n+r+1/2)\kappa c_0}{2\pi}} :: seed variance
+> =\sqrt{\frac{\kappa nc_0}{2\pi}}\sqrt{\frac{n+r+1/2}{n}} :: factor out n
+> =G(c)\sqrt{1+\frac{r+1/2}{n}} :: @tienormal with $c=nc_0$
+Combining the two estimates now compares the sum of the detector informations with the normal scale of the whole preparation.
+=tiecopies nI_0\le\langle(D_n)_+\rangle+\log T_n+6\log2 :: @tieresidual and @tiecopyinfo
+> \le G(c)\sqrt{1+\frac{r+1/2}n}+\log T_n+6\log2 :: @tiecopyupper
+> \log T_n\ge nI_0-G(c)\sqrt{1+\frac{r+1/2}n}-6\log2 :: isolate the logarithm
+For a numerical substitution only, take $c_0=1$, $I_0=\log2$ and 65 copies. We have not identified a theory realizing these values. The actual charge in the formula is 65.
+=tiecopyexample r=1,\qquad n+r=66 :: odd copy count
+> G(65)\sqrt{1+\frac{1+1/2}{65}}=\sqrt{\frac{\kappa\cdot66.5}{2\pi}} :: @tiecopyupper
+> \simeq4.42301 :: evaluate
+> 65\log2-6\log2-\sqrt{\frac{\kappa\cdot66.5}{2\pi}}=59\log2-\sqrt{\frac{\kappa\cdot66.5}{2\pi}} :: right side of @tiecopies
+> \simeq36.47267 :: evaluate without rounding the subtracted term
+Thus for these input values even a logarithmic norm as large as 36 would fall short. For the general limit, the parity correction disappears after scaling by the number of copies.
+=tiecopylimit \frac{G(nc_0)}n=\frac{\sqrt{\kappa nc_0/(2\pi)}}n :: @tienormal
+> =\frac{G(c_0)}{\sqrt n} :: cancel a square root
+> \frac{\log T_n}n\ge I_0-\frac{G(nc_0)}n\sqrt{1+\frac{r+1/2}n}-\frac{6\log2}n :: divide @tiecopies by n
+> = I_0-\frac{G(c_0)}{\sqrt n}\sqrt{1+\frac{r+1/2}n}-\frac{6\log2}n :: substitute the scale
+> 0\le\frac{r+1/2}n\le\frac{3}{2n} :: $r$ is zero or one
+> \sqrt{1+\frac{r+1/2}n}\longrightarrow1 :: squeeze and continuity
+> \liminf_{n\to\infty}\frac{\log T_n}n\ge I_0 :: both subtracted terms tend to zero
+!LEDGER|R062|For ordinary independent copies with positive seed information the logarithm has at least linear growth. The argument uses the product rule for relative modular comparisons and no product rule for $T_n$.
+With the labels retained, the lower bound excludes a logarithmic norm of smaller order than the square root of charge. If a detector can access only operations unchanged by permuting the copies, the product identification in @tiecopyinfo requires a fresh check. That change in the accessible operations is central to Chapter 35.
+## exercises | Exercises
+### 1. Negative readings
+Repeat the scalar test at @tiescalar for $u=-\log3$. Find the binary weight and the signed contribution after subtracting its entropy. Compare the result with the positive part.
+### 2. A nonintegral charge
+For $c=7/2$ find the number of auxiliary pairs and their charge. Divide the final square-root upper estimate at @tieevenupper by the Gaussian value $G(c)$. Explain why dividing the charge among three pairs would invalidate this particular estimate.
+### 3. An added sign
+Take a single fair sign and add one independent fair sign for @tieaddone. Compute the two positive means and the two ratios of the final square-root upper estimate in @tieevenupper to the measured mean. Identify the invalid application.
+## solutions | Worked solutions
+<details><summary>1. Negative readings</summary>
+The opposite weight now receives only a quarter. The entropy subtraction can make the contribution negative.
+=tieanswerone e^u=1/3 :: exponential of the negative logarithm
+> w_u=1/(1+1/3) :: @tiedetectors
+> =3/4 :: reciprocal
+> \log(1+e^u)-h(w_u)=u(1-w_u) :: @fourteenbinary
+> =-(\log3)(1-3/4) :: substitute
+> =-(\log3)/4 :: subtract
+> <0=u_+ :: logarithm of three is positive
+</details>
+<details><summary>2. A nonintegral charge</summary>
+Use the largest even integer at most the charge. The errors of §34.3 and §34.5 both require evenness in their frequency estimates.
+=tieanswertwo k=2\lfloor7/4\rfloor :: @tieconstants
+> =2 :: integer part
+> d=(7/2)/2 :: divide the charge
+> =7/4 :: simplify
+> G(c)+B(c)=G(c)+G(c)(\sqrt{1+1/(2k)}-1) :: second branch of @tieallowance
+> =G(c)+G(c)\sqrt{1+1/(2k)}-G(c) :: distribute
+> =G(c)\sqrt{1+1/(2k)} :: cancel opposite copies of $G(c)$
+> \frac{G(c)+B(c)}{G(c)}=\sqrt{1+1/(2k)} :: divide by the positive $G(c)$
+> =\sqrt{1+1/4} :: $k=2$
+> =\sqrt{5/4} :: combine the fractions
+> =\sqrt5/2 :: square root of the quotient
+The three summands of the general split in §15.3 are allowed for the bounded-error comparison there. A cube of a real characteristic function can be negative. The even-power step in @tiecoslower would no longer be justified.
+</details>
+<details><summary>3. An added sign</summary>
+The added sign changes the distribution without changing the positive mean in this example.
+=tieanswerthree \mathbb E(S_1)_+=1/2 :: one positive outcome of size one
+> \Pr(S_2=2)=1/4 :: both signs positive
+> \mathbb E(S_2)_+=2/4 :: no other positive value
+> =1/2 :: simplify
+> \sqrt{3/(4\pi)}/(1/2)=\sqrt{3/\pi} :: ratio for one input from @tieodd
+> \simeq0.9772 :: below one
+> \sqrt{(2+1/2)/(2\pi)}/(1/2)=\sqrt{5/\pi} :: ratio for two inputs from @tieevenupper
+> \simeq1.2616 :: above one
+Only the two-input ratio is a valid upper estimate. The single-sign transform takes a negative value at a half turn.
+</details>

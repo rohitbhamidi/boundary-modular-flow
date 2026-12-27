@@ -1,0 +1,577 @@
+# Testing the assumptions at fixed charge
+A spectrometer sees a line one quantum above the vacuum. In the spectra studied here, thirty-two orthogonal states have that energy. The error bound for the mutual information in Chapter 21 depends on the number of states in the light part of the spectrum. At charge sixteen in each direction we will find thirty-three, including the vacuum. That count fits the bound of @sevenhyp even with its prefactor set to one. Adding more independent oscillators to raise the charge eventually violates the same bound with any fixed polynomial prefactor.
+An energy reading alone leaves the degeneracy unresolved. Imagine measuring the occupations of all the modes as well as the momentum labels. Each allowed joint reading will specify one basis state. The count concerns the dimension of their span, so changing the basis inside a degenerate level leaves it unchanged. Counting only the readings seen in a thermal sample would miss states prepared too rarely to observe.
+## 22.1 | The lattice test
+The threshold in @sevenlight depends on the central charge. At sixteen it cuts between the first two oscillator steps. A state can also carry momentum, with a cost that need not be an integer. We must locate the cheapest charged state before we can count the light states.
+=twentytwothreshold [DEFINED] t_* = c/12 :: upper end of @sevenlight
+> t_* = 16/12 :: charge per direction
+> =4/3 :: divide through by four
+> 1<t_*<2 :: compare the neighboring integers
+Take one unit of excitation energy to be $h$ times a frequency of one megahertz, with $h$ Planck's constant. The energy zero here is the vacuum energy. The following are settings for an ideal spectrometer. The third setting uses a charged level whose position we will derive.
+=twentytwodial [DEFINED] f(\Delta)=\Delta\,(1\ \mathrm{MHz}) :: report energy above the vacuum divided by $h$
+> f(1)=1\ \mathrm{MHz} :: a single unit
+> f(t_*)=(4/3)\ \mathrm{MHz} :: @twentytwothreshold
+> f(25/18)=(25/18)\ \mathrm{MHz} :: candidate charged line
+> f(25/18)-f(t_*)=(25/18-4/3)\ \mathrm{MHz} :: subtract settings
+> = (1/18)\ \mathrm{MHz} :: use denominator eighteen
+> \simeq55.6\ \mathrm{kHz} :: convert units
+Even with this separation of about 56 kilohertz resolved, a count of lines would be insufficient. We must enumerate the allowed labels. The momentum rule relates the two directions through a lattice, the set of integer combinations of a basis of the real coordinate space. We first determine which short vectors survive that rule.
+### Sixteen positions for a momentum
+!INPUT|A2201|
+Use four switches to name a position. Each switch takes a value in the binary field $\mathbb F_2$, with addition and multiplication modulo two. The position $v$ is a four-bit string. A word assigns a bit to each position. Its weight is the number of ones. For example, the word that reads the first switch is one at the positions starting with one, with all other switches free.
+=twentytwobits [DEFINED] V=\mathbb F_2^4 :: positions, A2201
+> \#V=2^4 :: two choices at each switch
+> =16 :: number of positions
+> [DEFINED] u_v=v_1 :: first switch
+> \operatorname{wt}(u)=2^3 :: the other switches are free
+> =8 :: number of ones
+The binary code $C_{\rm bin}$ is the list of all words obtained by adding selected switches and a constant. Additions are in the binary field. The same word considered as a vector of ordinary integers uses the entries zero and one.
+=twentytwocode [DEFINED] u_v=a+\sum_{j=1}^4 b_jv_j :: A2201, all five coefficients binary
+> u_0=a :: read at the zero string
+> u_{e_j}=a+b_j :: read at the string with only switch $j$ on
+> b_j=u_{e_j}+u_0 :: each bit is its own negative
+> \#C_{\rm bin}=2^5 :: the five readings determine the five free bits
+> =32 :: distinct words
+For $b=0$ the two constants give weights zero and sixteen. For $b\ne0$ choose any $j$ with $b_j=1$. Pair each position with the position obtained by reversing just this switch. This is an involution without fixed points.
+=twentytwoweight u_{v+e_j}=u_v+b_j :: expand @twentytwocode
+> =u_v+1 :: chosen switch
+> \operatorname{wt}(u)=16/2 :: exactly one 1 in each pair
+> =8 :: every nonconstant word
+A momentum has sixteen real coordinates. Start with integers $x_v$. A2201 restricts both their parities and their sum. Write $\mathbf e_v$ for the unit vector in the sixteen-dimensional space at position $v$, distinct from the four-bit string $e_j$.
+=twentytwoprimal [DEFINED] X=\{x\in\mathbb Z^{16}:x\bmod 2\in C_{\rm bin},\ \sum_v x_v\in4\mathbb Z\} :: A2201
+> [DEFINED] \Lambda=X/\sqrt2 :: momentum units
+> 2\mathbf e_v-2\mathbf e_w\in X :: zero parity word and zero sum, $v\ne w$
+> |(2\mathbf e_v-2\mathbf e_w)/\sqrt2|^2=(4+4)/2 :: sum squares
+> =4 :: squared length attained
+Putting a two at one position and a minus two at another gives an allowed momentum of squared length four after rescaling. Each test is preserved by addition and subtraction. The sum condition uses ordinary integers. The parity condition works because sums of the affine functions in @twentytwocode are again affine. The set contains all $4\mathbf e_v$ before rescaling. In particular it spans all sixteen directions.
+Here is a basis argument that also applies to the lattices used below. Work first with an additive subgroup of $\mathbb Z^n$ that contains a positive integer multiple of every coordinate vector. Choose a member $u$ whose first coordinate $h_1$ is the least positive first coordinate in the subgroup. For another member $x$, ordinary division gives
+=twentytwobasis x_1=k h_1+s,\qquad 0\le s<h_1 :: integer quotient and remainder
+> (x-ku)_1=s :: subtract a subgroup member
+> s=0 :: a positive remainder would contradict minimality
+Thus $u$ supplies the first integer coefficient uniquely. The part with first coordinate zero still contains multiples of all remaining coordinate vectors. Repeating the argument in this smaller space gives a triangular basis with nonzero diagonal. An overall scale changes the basis by that scale. This proves that $\Lambda$ is a lattice.
+### The shortest squared length is four
+Each odd integer has square one modulo four and each even integer has square zero modulo four. The weights found above therefore determine the possible remainders of the squared length.
+=twentytwoeven |x|^2\equiv\operatorname{wt}(x\bmod2)\pmod4 :: count odd coordinates
+> |x|^2\equiv0\pmod4 :: @twentytwoweight and the two constants, $x\in X$
+> |x/\sqrt2|^2\in2\mathbb Z :: divide the integer by two
+An even lattice has even squared lengths. It is integral when all pairwise inner products are integers. Here taking a sum inside the lattice gives the second property from the first.
+=twentytwopolar 2u\cdot v=|u+v|^2-|u|^2-|v|^2 :: expand the square, $u,v\in\Lambda$
+> 2u\cdot v\in2\mathbb Z :: @twentytwoeven for all three terms
+> u\cdot v\in\mathbb Z :: cancel two
+Evenness would still permit squared length two. If $x$ has any odd coordinate, at least eight coordinates are odd by @twentytwoweight and the constant case, so their squares contribute at least eight. For an all-even $x$ write $x=2z$. The sum test now excludes the only integer vectors with squared length one, the signed coordinate vectors.
+=twentytwolattice \sum_v z_v=\tfrac12\sum_v x_v :: all-even branch
+> \sum_v z_v\in2\mathbb Z :: @twentytwoprimal
+> |z|^2\ge2\quad(z\ne0) :: a single signed unit would have odd sum
+> |x|^2\ge8 :: multiply by four, still with $z\ne0$
+> |x/\sqrt2|^2\ge4\quad(0\ne x\in X) :: divide by two in both branches
+> \min_{0\ne u\in\Lambda}|u|^2=4 :: @twentytwoprimal attains the bound
+Dropping the sum test would admit $2\mathbf e_v$ before rescaling, with squared length two after rescaling. In the charge pair with one component zero this would put a charged state at dimension one at the unscaled radius.
+### All the momenta with integral pairings
+When both components of a pair are present, each can come from the larger dual lattice $\Lambda^\vee$. A dual vector has integer inner product with every lattice vector. For example the all-ones vector $\mathbf1$ gives a short dual vector by testing precisely the sum just used.
+=twentytwow [DEFINED] w_{\rm lat}=\mathbf1/(2\sqrt2) :: sixteen equal coordinates
+> w_{\rm lat}\cdot(x/\sqrt2)=\tfrac14\sum_v x_v :: multiply the scale factors
+> w_{\rm lat}\in\Lambda^\vee :: sum test of @twentytwoprimal
+> |w_{\rm lat}|^2=16/8 :: sum squares
+> =2 :: shorter than @twentytwolattice
+> 2w_{\rm lat}=\mathbf1/\sqrt2 :: double every entry
+> 2w_{\rm lat}\in\Lambda :: constant word of weight sixteen, sum divisible by four
+We can recover every dual vector by probing it with a few types of allowed $x$. Write a trial dual vector as $\sqrt2\,z$. Then $z\cdot x$ must be an integer for every $x\in X$. Try a single four and a difference of twos. Fix one position $o$.
+=twentytwoquarters 4z_o\in\mathbb Z :: $4\mathbf e_o\in X$
+> 2(z_v-z_o)\in\mathbb Z :: difference in @twentytwoprimal
+> [DEFINED] j=4z_o :: common integer
+> [DEFINED] m_v=2(z_v-z_o) :: integer difference at each position
+> z_v=j/4+m_v/2 :: solve for the entry
+The quarter part contributes an integer against every $x$. The remaining half part does so precisely when its numerator pairs evenly with every allowed parity. Every word of the code itself has an allowed lift, since its weight is a multiple of four.
+=twentytwoorth z\cdot x=\tfrac j4\sum_v x_v+\tfrac12m\cdot x :: @twentytwoquarters
+> z\cdot x\in\mathbb Z\iff m\cdot x\in2\mathbb Z :: remove the integer first term
+> [DEFINED] C_{\rm bin}^{\perp}=\{d\in\mathbb F_2^{16}:d\cdot u=0\text{ for all }u\in C_{\rm bin}\} :: dual code
+> m\bmod2\in C_{\rm bin}^{\perp} :: test all the word lifts
+Conversely, the last condition suffices because only the two parities enter the dot product modulo two. With $d$ the zero-one lift of $m\bmod2$ we have $m=2n+d$ for an integer vector $n$. This proves the exact description
+=twentytwodual z=n+d/2+j\mathbf1/4 :: @twentytwoquarters with the lifted parity
+> \Lambda^\vee=\sqrt2\left(\mathbb Z^{16}+\tfrac12 C_{\rm bin}^{\perp}+\tfrac14\mathbb Z\mathbf1\right) :: @twentytwoorth in both directions
+The dual code has a useful exclusion. The constant word forces even weight, and a single switch rules out each possible support of size two. For a dual word $d$ and a switch word $u^{(i)}_v=v_i$ the tests are in the binary field.
+=twentytwodualweight \operatorname{wt}(d)\equiv d\cdot\mathbf1\pmod2 :: count the ones
+> \equiv0\pmod2 :: constant word in @twentytwocode
+> d\cdot u^{(i)}=v_i+w_i\quad(\operatorname{supp}d=\{v,w\}) :: only two positions contribute
+> =1\quad(v_i\ne w_i) :: choose a switch where the positions differ
+> \operatorname{wt}(d)\ge4\quad(d\ne0) :: weight two would violate @twentytwoorth
+A square of four positions obtained by varying two switches and fixing the others at zero passes every test. Each varying switch is one twice and the constant is one four times. These tests suffice by @twentytwocode.
+For even $j$, the quarter term in @twentytwodual changes the half-integer pattern either by nothing or by the all-ones word. This leaves the pattern in the dual code.
+=twentytwoshift \mathbf1\cdot u=0\quad(u\in C_{\rm bin}) :: every codeword has even weight
+> \mathbf1\in C_{\rm bin}^{\perp} :: @twentytwoorth
+> 2z=2n+d+k\mathbf1\quad(j=2k) :: double @twentytwodual
+> 2z\bmod2\in C_{\rm bin}^{\perp} :: add the two dual words modulo two
+For a nonzero vector there are now two cases. Either the pattern is zero and every coordinate is integral, or the pattern has at least four ones by @twentytwodualweight.
+=twentytwohalf |z|^2\ge1\quad(z\in\mathbb Z^{16},\ z\ne0) :: at least one integer unit
+> |z|^2\ge4(1/2)^2\quad(z\notin\mathbb Z^{16}) :: at least four half-integers for even $j$
+> =1 :: sum the four minimum squares
+If $j$ is odd, every coordinate is an odd multiple of a quarter. No integer translation brings any of them closer to zero than one quarter.
+=twentytwomin |z|^2\ge16(1/4)^2\quad(j\text{ odd}) :: all sixteen entries contribute
+> =1 :: sum the squares
+> |\sqrt2\,z|^2\ge2\quad(z\ne0) :: include @twentytwohalf and rescale
+> \min_{0\ne u\in\Lambda^\vee}|u|^2=2 :: equality in @twentytwow
+We have two different costs. When one momentum vanishes, the constraint on the difference puts the other in $\Lambda$. When both survive, the two squared lengths add.
+### Scaling the sum and the difference
+!INPUT|A2202|
+Write $p,q$ for the momenta before the change of scale and $p_{\rm L},p_{\rm R}$ for the momenta after it. The change is called a boost because it preserves a difference of squares. The dimension uses a sum of squares instead.
+=twentytwopairs [DEFINED] \Gamma^{\rm lat}_1=\{(p,q)\in(\Lambda^\vee)^2:p-q\in\Lambda\} :: A2201
+> [DEFINED] s=p+q,\qquad d=p-q :: two combinations of the momenta
+> [DEFINED] p_{\rm L}+p_{\rm R}=rs :: sum under A2202
+> [DEFINED] p_{\rm L}-p_{\rm R}=r^{-1}d :: difference under A2202
+> 2p_{\rm L}=rs+r^{-1}d :: add
+> 2p_{\rm R}=rs-r^{-1}d :: subtract
+Here $r=r_{\rm lat}$ is rational and between one and six fifths, inclusive. Call the image the boosted lattice $\Gamma^{\rm lat}_r$. Replacing $r$ by its reciprocal recovers $s,d$ from the two combinations. Half their sum and half their difference recover $p,q$. Each pair in the image therefore comes from exactly one initial pair.
+For example, choose the short vector of @twentytwow on the left and its negative on the right. The condition on the difference holds since twice the vector belongs to the lattice. This example has only the combination that shrinks.
+=twentytwosample (s,d)=(0,2w_{\rm lat}) :: take $(p,q)=(w_{\rm lat},-w_{\rm lat})$
+> (p_{\rm L},p_{\rm R})=(w_{\rm lat}/r,-w_{\rm lat}/r) :: @twentytwopairs
+> |p_{\rm L}|^2+|p_{\rm R}|^2=2|w_{\rm lat}|^2/r^2 :: equal lengths
+> =4/r^2 :: @twentytwow
+The signed form also gives a useful consistency test. Its value is an even integer before the boost. Its invariance does not place a positive lower bound on energy, since it vanishes on our example.
+=twentytwosigned |p_{\rm L}|^2-|p_{\rm R}|^2=(p_{\rm L}+p_{\rm R})\cdot(p_{\rm L}-p_{\rm R}) :: difference of squares
+> =(rs)\cdot(r^{-1}d) :: @twentytwopairs
+> =s\cdot d :: cancel the positive scales
+> =|p|^2-|q|^2 :: expand
+> =|q+d|^2-|q|^2 :: $p=q+d$
+> =|d|^2+2q\cdot d :: expand the square
+> \in2\mathbb Z :: @twentytwoeven and $q\in\Lambda^\vee$, $d\in\Lambda$
+For the unsigned form we need the shortest nonzero pair. Throughout this comparison exclude $(p,q)=(0,0)$. Suppose first that just one momentum vanishes. The other equals the difference up to sign. If neither vanishes, use the two dual bounds separately.
+=twentytwobefore |p|^2+|q|^2=|d|^2\quad(\text{exactly one of }p,q\text{ is zero}) :: one nonzero component
+> \ge4 :: @twentytwolattice for nonzero $d$
+> |p|^2+|q|^2\ge2+2\quad(p,q\ne0) :: @twentytwomin
+> =4 :: both components counted
+The sum of the two squared lengths after boosting is easiest to evaluate by adding the squares of the two combinations. The cross terms have opposite signs.
+=twentytwoboost 2(|p_{\rm L}|^2+|p_{\rm R}|^2)=|rs|^2+|r^{-1}d|^2 :: parallelogram identity, @twentytwopairs
+> =r^2|s|^2+r^{-2}|d|^2 :: square the scale factors
+> \ge r^{-2}(|s|^2+|d|^2) :: $r\ge1$ in A2202
+> =2r^{-2}(|p|^2+|q|^2) :: parallelogram identity again
+> \ge8r^{-2} :: @twentytwobefore for $(p,q)\ne(0,0)$
+> |p_{\rm L}|^2+|p_{\rm R}|^2\ge4/r^2 :: divide by two
+The equality example @twentytwosample survives for every allowed $r$. It excludes any improvement from the arithmetic of a particular rational radius.
+### The first charged level lies above the cutoff
+!INPUT|A2203|
+One state label contains one permitted pair and oscillator occupations. A chirality $\chi$ is one of the two propagation directions. Each direction has sixteen species, one for each position $v$. For a species there is one mode at every positive integer frequency in the chosen units. The mode label $k$ starts at zero, so that the frequency number is $k+1$. Write $n_{\chi,v,k}$ for its occupation. These are nonnegative integers, only finitely many nonzero for a given state.
+=twentytwoenergy [DEFINED] N_\chi=\sum_{v,k}(k+1)n_{\chi,v,k} :: oscillator level in one direction, A2203
+> [DEFINED] E_r=\tfrac12(|p_{\rm L}|^2+|p_{\rm R}|^2) :: charge contribution, A2202
+> =\tfrac14(r^2|p+q|^2+r^{-2}|p-q|^2) :: first two lines of @twentytwoboost
+> [DEFINED] \Delta=E_r+N_{\rm L}+N_{\rm R} :: full dimension, A2203
+A single quantum with $k=1$ and two quanta in a mode with $k=0$ both cost two. The first has one occupied label with occupation one, the second a different label with occupation two. Neither fits under @twentytwothreshold. The cost of even the cheapest nonzero charge leaves no room at all.
+=twentytwogap \Delta\ge E_r :: nonnegative oscillator levels by A2203
+> E_r\ge2/r^2\quad((p,q)\ne(0,0)) :: halve @twentytwoboost
+> 2/r^2\ge2(5/6)^2 :: largest radius in A2202
+> =25/18 :: square and reduce
+> >24/18 :: strict integer comparison
+> =4/3 :: @twentytwothreshold
+This gives the separation in @twentytwodial even at the largest radius. It also gives a spectral way to tell two radii apart. A neutral state has integer dimension, and a neutral level at two is available. The cheapest charged state has no oscillator excitations.
+=twentytwonext \min_{(p,q)\ne(0,0)}\Delta=2/r^2 :: @twentytwosample with both levels zero attains @twentytwogap
+> 2/r^2\le2 :: lower radius endpoint in A2202
+> \min_{\Delta>1}\Delta=2/r^2 :: compare with the first neutral level above one
+> r=\sqrt{2/\min_{\Delta>1}\Delta} :: solve using $r>0$
+At $r=1$ the charged and neutral lines coincide. A detector that only counts states below the light threshold will give the same result at every radius. To infer the radius as above requires the model and a search beyond the threshold.
+### The step in the cumulative count
+Write $N(t)$ for the number of independent states through dimension $t$, including both endpoints. The count in @sevenlight includes excitations of the vacuum. Here the constraint on the total level singles out very few occupations.
+=twentytwolevels E_r=0\quad(\Delta\le4/3) :: only the zero pair by @twentytwogap
+> N_{\rm L}+N_{\rm R}\le4/3 :: @twentytwoenergy
+> N_{\rm L}+N_{\rm R}\in\{0,1\} :: integer and nonnegative by A2203
+A sum of nonnegative integers is zero only when all its terms vanish. Since each frequency is positive, this leaves exactly the empty occupation list. A sum equal to one requires one summand equal to one, with every other summand zero. Both factors in the positive summand must equal one. This forces $k=0$ and occupation one.
+=twentytwocount \#\{\Delta=0\}=1 :: zero pair and empty list
+> \#\{\Delta=1\}=2\cdot16 :: choose direction and species in A2203
+> =32 :: distinguish the unit modes
+> N(t)=1\quad(0\le t<1) :: only the vacuum
+> N(t)=1+32\quad(1\le t\le4/3) :: add the vacuum and the unit modes
+> =33 :: finite total through the closed cutoff
+%levels22
+There is a second way to compute the multiplicities. Keep only the neutral states, giving each mode a factor in the oscillator trace of @sevenstringtrace. Use a variable $u$ that marks a unit of excitation. The coefficient of $u^j$ counts states at level $j$. Terms above degree one cannot affect the two coefficients we want, since all exponents are nonnegative. In the next display congruence modulo $u^2$ means equality of constant and linear coefficients.
+=twentytwotrace \sum_{n\ge0}u^{(k+1)n}\equiv1\pmod{u^2}\quad(k\ge1) :: a first excitation costs at least two
+> \sum_{n\ge0}u^n\equiv1+u\pmod{u^2} :: unit mode
+> \prod_{k\ge0}(1-u^{k+1})^{-32}\equiv(1+u)^{32}\pmod{u^2} :: only the unit factors survive
+> \equiv1+32u\pmod{u^2} :: take the linear term from any one factor
+The constant and linear coefficients agree with @twentytwocount. No convergence of a thermal trace is needed for this test. Even the finite product ending at $k=0$ gives both coefficients exactly.
+### The integral allows the step at one
+The count could still be too large if the allowed exponential grew too slowly before the first step. Recall the integral in @lightcount. The lower limit depends on the threshold, so it too changes as we count. For a numerical comparison at the step we use the two endpoint sums of @sevenquad with $100{,}000$ pieces.
+=twentytwoquad \mathcal L_{16}(t)=\tfrac{32}3\int_{\alpha(t)}^1g(s)\,ds :: @lightcount at $c=16$
+> \alpha(1)=\sqrt{1-12/16} :: set $t=1$
+> =1/2 :: nonnegative root
+> h=(1/2)/100{,}000 :: step in @sevenquad
+> D_{100000}\le\mathcal L_{16}(1)\le U_{100000} :: @sevenquad
+> D_{100000}\simeq4.30754002 :: left endpoints, Appendix to Chapter 22
+> U_{100000}\simeq4.30755191 :: right endpoints
+> e^{D_{100000}}\simeq74.25759 :: exponential of lower sum
+> e^{U_{100000}}\simeq74.25847 :: exponential of upper sum
+The exponential is about 74.26 at the first step, suggesting room for more than twice our count. For an analytic comparison it suffices to bound the slope from below. Use $g(s)=\operatorname{asinh}(\sin(\pi s/2))$ as in @lightcount. Its graph lies above the chord between zero and one. Indeed the numerator of its derivative decreases on this interval and the positive denominator increases.
+=twentytwoslope g'(s)=\frac{(\pi/2)\cos(\pi s/2)}{\sqrt{1+\sin^2(\pi s/2)}} :: chain rule with @seventangent
+> g'(u)\ge g'(v)\quad(0\le u\le v\le1) :: cosine nonnegative decreasing, sine nonnegative increasing
+> \frac{g(s)-g(0)}s\ge\frac{g(1)-g(s)}{1-s}\quad(0<s<1) :: mean value theorem on the two intervals
+> (1-s)g(s)\ge s(g(1)-g(s)) :: multiply through and use $g(0)=0$
+> g(s)\ge s\,g(1)\quad(0\le s\le1) :: add $s g(s)$ and include equality at the endpoints
+Chapter 7 differentiated the exponent for positive lower limit. At the upper threshold the quotient there has a removable singularity. Its numerator vanishes to first order.
+=twentytwochord \mathcal L_c'(t)=4g(\alpha)/\alpha\quad(0<t<c/12) :: @sevenpotentialshift
+> \ge4g(1) :: @twentytwoslope with $\alpha>0$
+> \lim_{\alpha\downarrow0}4g(\alpha)/\alpha=4g'(0) :: definition of derivative and $g(0)=0$
+> =2\pi :: first line of @twentytwoslope
+The integral is continuous through the threshold because $g$ is bounded and the lower limit is continuous. The mean value theorem on successively shorter intervals ending at the threshold gives the same limit for the left derivative there. Applied from zero to a positive $t$, the theorem also gives a bound including the threshold.
+=twentytwolower \mathcal L_c(t)-\mathcal L_c(0)\ge4t\,g(1) :: @twentytwochord on the interior
+> \mathcal L_c(t)\ge4t\,\operatorname{asinh}1 :: @lightcount at zero and $g(1)=\operatorname{asinh}1$
+> \mathcal L_c(t)\ge0 :: $t\ge0$, including equality at zero
+For $0\le t<1$ this already allows the vacuum. For the rest of the interval use $t\ge1$. We can compare to thirty-three without a decimal evaluation.
+=twentytwocap e^{\mathcal L_{16}(t)}\ge e^{4\operatorname{asinh}1}\quad(1\le t\le4/3) :: @twentytwolower and monotonicity
+> =(1+\sqrt2)^4 :: @seveninversehyper
+> =(3+2\sqrt2)^2 :: square once
+> =17+12\sqrt2 :: square again
+> >17+12(4/3) :: $\sqrt2>4/3$ since $2>16/9$
+> =33 :: add sixteen to seventeen
+> N(t)\le e^{\mathcal L_{16}(t)}\quad(0\le t\le4/3) :: use @twentytwocount and include the vacuum range by @twentytwolower
+!LEDGER|R143|For A2201–A2203 and every rational radius in the closed interval from one to six fifths, the archived formal proof of RT.S7 covers finiteness, @twentytwocount and the cap @twentytwocap for every real threshold in the indicated range. This verifies the count of A704 with $K=1,d=0$ for the encoded spectra. The declaration concerns the state labels and their energies.
+Finiteness is a separate clause because the natural-number count used in this formal statement also has a value for infinite sets. Here @twentytwolevels gives a finite enumeration before the comparison of numbers. The formal status belongs to the recorded proof of the count. The argument above can be checked directly.
+### A measured occupation and a count of states
+A laboratory measurement illustrates how a mode occupation can be inferred. Rugango and colleagues cooled the axial vibrations of a pair of trapped ions, one calcium ion and one calcium hydride ion. They probed the atomic ion on either side of an optical transition. The two displaced lines, called sidebands, correspond to removing or adding a vibrational quantum. They compared fitted peak heights for each mode. At 563 kilohertz the center of mass had a mean occupation of 0.13 quanta, and at 976 kilohertz the breathing mode had a mean of 0.05. The quoted errors accompany the estimates below. [^1]
+=twentytwoion [CITED] f_{\rm cm}=(563\pm4)\ \mathrm{kHz} :: center of mass frequency, [^1], p. 3
+> [CITED] \bar n_{\rm cm}=0.13\pm0.03 :: mean quanta after cooling, [^1], Fig. 3
+> [CITED] f_{\rm br}=(976\pm1)\ \mathrm{kHz} :: breathing frequency, [^1], p. 3
+> [CITED] \bar n_{\rm br}=0.05\pm0.02 :: mean quanta after cooling, [^1], Fig. 3
+A mean occupation smaller than one is compatible with integer outcomes. Even a single mean puts a lower bound on the probability of the empty mode. Write $p_n$ for the probability of $n$ quanta in that mode.
+=twentytwoempty \bar n=\sum_{n\ge1}n p_n :: the term $0p_0$ contributes zero to the mean
+> \ge\sum_{n\ge1}p_n :: $n\ge1$
+> =1-p_0 :: total probability one
+> p_0\ge1-\bar n :: rearrange
+> 0.13+0.03=0.16 :: quoted center plus its error in @twentytwoion
+> p_{0,\rm cm}\ge1-0.16 :: if the mean is at most that upper value
+> =0.84 :: lower bound for this mode
+If the center of mass mean is at most 0.16, the mode is empty in at least 84 percent of preparations. The experimental uncertainty does not guarantee that upper value. Even the central value alone admits different preparations. Consider one ensemble with some single quanta and another with some pairs.
+=twentytwoensembles \bar n=0(0.87)+1(0.13) :: one quantum in thirteen percent of preparations
+> =0.13 :: first mean
+> \bar n=0(0.935)+2(0.065) :: two quanta in six and a half percent
+> =0.13 :: second mean
+The occupation measurement does not determine the dimension of the allowed subspace. The ions realize two modes of unequal frequency and supply no measurement of the proposed lattice multiplicity.
+### From charge pairs to a proposed field spectrum
+The enumeration starts from labels. An interpretation as the vacuum spectrum of a local conformal theory also requires a rule for observables in each interval. There is a useful intermediate test. The allowed charges must match the possible left and right sectors of the proposed theory. A sector here means a type of representation of the observables, for instance one in which the momenta range over a translate of a fixed lattice. We can determine exactly which translates would be needed.
+First we verify a duality of charge labels. For an ordinary full lattice with basis matrix $B$ (the columns are its basis vectors), testing a vector against all integer combinations reduces to testing it against those columns. This gives a double-dual rule.
+=twentytwobidual u\in(B\mathbb Z^n)^\vee\iff B^{\mathsf T}u\in\mathbb Z^n :: pair with the columns
+> (B\mathbb Z^n)^\vee=(B^{\mathsf T})^{-1}\mathbb Z^n :: solve the invertible system
+> ((B\mathbb Z^n)^\vee)^\vee=((B^{-{\mathsf T}})^{\mathsf T})^{-1}\mathbb Z^n :: use the same rule on the dual basis
+> =B\mathbb Z^n :: invert twice
+On pairs use the signed pairing $[(u,v),(p,q)]=u\cdot p-v\cdot q$. A lattice equal to its dual for this pairing is called unimodular for the signed form. Let $S(a)=[a,a]$. The allowed pairs are closed under addition and subtraction because the dual lattice and the difference test are additive. For two such pairs,
+=twentytwosignedpolar 2[a,b]=S(a+b)-S(a)-S(b) :: expand the signed squares
+> \in2\mathbb Z :: @twentytwosigned for all three
+> [a,b]\in\mathbb Z :: divide by two
+For the converse, suppose $(u,v)$ pairs integrally with every allowed pair before boosting. Test first with momenta on just one side and then with equal momenta.
+=twentytwotests (\ell,0),(0,\ell)\in\Gamma^{\rm lat}_1\quad(\ell\in\Lambda) :: @twentytwopolar puts $\Lambda$ in $\Lambda^\vee$
+> u,v\in\Lambda^\vee :: apply both tests, absorbing a minus sign
+> (z,z)\in\Gamma^{\rm lat}_1\quad(z\in\Lambda^\vee) :: difference zero
+> (u-v)\cdot z\in\mathbb Z\quad(z\in\Lambda^\vee) :: equal-momenta test
+> u-v\in\Lambda :: @twentytwobidual
+> (u,v)\in\Gamma^{\rm lat}_1 :: @twentytwopairs
+Write $F_r$ for the boost. The differences of squares are invariant for all real pairs by the first four lines of @twentytwosigned. Polarization therefore gives invariance of the signed pairing. Denote the signed dual by a superscript $\sharp$.
+=twentytwounimod [F_r a,F_r b]=[a,b] :: @twentytwosignedpolar with $F_r$ linear and $S$ invariant
+> F_r a\in(\Gamma^{\rm lat}_r)^\sharp\iff a\in(\Gamma^{\rm lat}_1)^\sharp :: test every $F_r b$ with $b\in\Gamma^{\rm lat}_1$
+> \iff a\in\Gamma^{\rm lat}_1 :: @twentytwotests and integrality
+> (\Gamma^{\rm lat}_r)^\sharp=\Gamma^{\rm lat}_r :: invertibility of the boost
+The purely left charges form the chiral lattice $J_{\rm lat}$, abbreviated to $J$. Interchanging the two input components preserves the constraint on the difference and changes the sign of $d$. In @twentytwopairs this interchanges the two output components, so the purely right lattice is the same. We also need the set $B_{\rm L}$ of all left momenta when the right momentum is unrestricted.
+=twentytwoleft [DEFINED] J=\{u:(u,0)\in\Gamma^{\rm lat}_r\} :: purely left momenta
+> [DEFINED] B_{\rm L}=\{u:(u,v)\in\Gamma^{\rm lat}_r\text{ for some }v\} :: project to the left
+> J\subseteq B_{\rm L} :: take $v=0$
+> |u|^2\in2\mathbb Z\quad(u\in J) :: @twentytwosigned at zero right momentum
+To apply the double-dual rule we need a lattice after projection. Rationality gives a grid on which to find a basis. Use units of $1/\sqrt2$ in each coordinate. In these units $\Lambda$ contains $4\mathbb Z^{16}$ and the dual lies in $\tfrac12\mathbb Z^{16}$ by @twentytwodual. The boost and its inverse have rational matrices. Choose a common positive integer denominator $b$ for both matrices. For example the two coefficients multiplying $p,q$ to give $p_{\rm L}$ at the largest radius are
+=twentytwomatrix (r\pm r^{-1})/2=(6/5\pm5/6)/2 :: @twentytwopairs
+> =(36\pm25)/60 :: common denominator
+> \in\{61/60,11/60\} :: add or subtract
+The other row of the matrix interchanges the coefficients. Inverting the scale reverses the sign of the second coefficient, so $b=60$ works for both matrices. For general rational $r$ put a tilde over a set for its coordinates in units of one divided by the square root of two. The coarse grid has period four times the common denominator and the fine grid has step one over twice that denominator.
+=twentytwogrid 4\mathbb Z^{32}\subseteq\widetilde\Gamma^{\rm lat}_1\subseteq\tfrac12\mathbb Z^{32} :: @twentytwopairs and the two coordinate bounds
+> F_r^{-1}(4b\mathbb Z^{32})\subseteq4\mathbb Z^{32} :: clear inverse denominators
+> 4b\mathbb Z^{32}\subseteq\widetilde\Gamma^{\rm lat}_r :: apply $F_r$ to the inclusion in the previous line
+> \widetilde\Gamma^{\rm lat}_r\subseteq(2b)^{-1}\mathbb Z^{32} :: forward denominators
+> 4b\mathbb Z^{16}\subseteq\widetilde J\subseteq\widetilde B_{\rm L}\subseteq(2b)^{-1}\mathbb Z^{16} :: restrict or project to the first component
+After multiplying the coordinates by $2b$, the basis argument ending just after @twentytwobasis applies to the boosted lattice, its purely left subgroup in sixteen coordinates and its left projection. Each rescaled group lies in an integer grid and contains $8b^2$ times each coordinate vector. A vector dual to $B_{\rm L}$ pairs integrally with every projected momentum. That test is exactly the signed test on a pair with right component zero.
+=twentytwoproj z\in B_{\rm L}^\vee\iff(z,0)\in(\Gamma^{\rm lat}_r)^\sharp :: signed pairing with zero right component
+> \iff(z,0)\in\Gamma^{\rm lat}_r :: @twentytwounimod
+> \iff z\in J :: @twentytwoleft
+> B_{\rm L}=J^\vee :: @twentytwobidual
+Two momenta represent the same element of the discriminant group $G_{\rm lat}=J^\vee/J$ when their difference lies in $J$. Write $\bar u$ for the class of $u$. Addition of representatives defines addition of classes because changing each representative by a vector in $J$ changes the sum by a vector in $J$. There are only finitely many classes, since @twentytwogrid allows reduction of every coordinate modulo $4b$ on a grid of step $1/(2b)$ in the chosen units.
+=twentytwoclasses \#\{\text{grid points per coordinate}\}=4b/(1/(2b)) :: use a half-open period
+> =8b^2 :: divide
+> \#G_{\rm lat}\le(8b^2)^{16} :: at most these choices in every coordinate
+In each coordinate the number of choices is at most eight times the square of the denominator. Each allowed pair links a left class to a right class. We can check that this link is unique.
+=twentytwograph (u,v),(u',v')\in\Gamma^{\rm lat}_r,\qquad u-u'\in J :: two pairs with the same left class
+> (u-u',v-v')\in\Gamma^{\rm lat}_r :: subtract pairs
+> (0,v-v')\in\Gamma^{\rm lat}_r :: subtract the purely left charge
+> v-v'\in J :: equality of the chiral lattices
+The reverse argument exchanges the components. Each class occurs by @twentytwoproj. Addition of pairs adds their classes, and adding purely left and right charges gives all representatives in the paired classes. The pairs modulo $J\oplus J$ thus form the graph of a group bijection $\theta_{\rm lat}$. Evenness supplies the last constraint.
+=twentytwoform [DEFINED] Q_J(\bar u)=|u|^2/2\bmod1 :: fractional part of the dimension
+> |u+\ell|^2/2-|u|^2/2=u\cdot\ell+|\ell|^2/2 :: expand for $\ell\in J$
+> \in\mathbb Z :: $u\in J^\vee$ and @twentytwoleft
+> [DEFINED] \theta_{\rm lat}(\bar u)=\bar v\quad((u,v)\in\Gamma^{\rm lat}_r) :: @twentytwograph
+> Q_J(\theta_{\rm lat}(\bar u))=Q_J(\bar u) :: @twentytwosigned
+This equality makes the bijection a gluing isometry. For a label $a$, the diagonal pairing of a charge with its opposite and the desired pairing are related by
+=twentytworealization \theta_{\rm lat}(a)+\theta_{\rm lat}(-a)=\theta_{\rm lat}(0) :: add paired classes
+> =0 :: the zero pair is allowed
+> (-\theta_{\rm lat})(-a)=\theta_{\rm lat}(a) :: subtract and change sign
+> (a,-a)\longmapsto(a,\theta_{\rm lat}(a)) :: act on the second label
+This is a test on labels. A construction with local operators would have to justify the following steps.
+The chiral observables built from $J$ would have to give exactly the sectors $G_{\rm lat}$, with charge addition for combining sectors and exchange data corresponding to $Q_J$. The term pointed category means that each elementary sector has an inverse under combination. Even when combined charges agree, two orders of exchange can have different phases. Implementing the map on the second label therefore calls for a unitary braided equivalence, a change of sector descriptions preserving the combination maps and the exchanges of the actual states.
+One would next have to construct a local extension, enlarging the observables by the paired sectors. In this language a Q-system specifies the multiplication and unit for the added fields, together with adjoint relations that make their product compatible with the Hilbert space structure. Locality requires commuting products for spacelike separated fields. The proposed index of this extension is the order of the group, one contribution per paired sector. That index and the resulting two-interval index one both require proof. The latter is what would give A1107.
+Uniqueness of the vacuum must be proved. The vacuum, stress operators and covariance must also meet the hypotheses for @intervalmotion10d. Once those hypotheses are met, single-interval flow and reflection follow there. The spectrum would have to exhaust the vacuum representation with the multiplicities used above. For the ordinary trace at real aspect ratio $y>0$, adopt the vacuum shift of @sevenenergy by convention. Each of the sixteen independent copies of the two directions contributes one sixteenth of the shift. In the following formula the Dedekind eta function on the imaginary axis is the shifted product $H$ of Chapter 7.
+=twentytwoeta [DEFINED] \eta(\mathrm i y)=H(y) :: @sevenoddprod
+> Z_{\rm osc}(y)=Z_{\rm str}(y)^{16} :: independent copies in A2203 with the shift of @sevenenergy
+> =(H(y)^{-2})^{16} :: @sevenstringtrace
+> =H(y)^{-32} :: multiply exponents
+> =|\eta(\mathrm i y)|^{-32} :: positive product for $y>0$
+For the charge sum, a proposed check of A703 uses Poisson summation, relating the Gaussian sum on a lattice to one on the dual with a volume factor. It would have to account for the change from the signed pairing to the Euclidean energy and cancel the change of @twentytwoeta under inversion. Even agreement of complete thermal traces would leave the checks on local observables. The fixed-charge conclusion obtained here is the count.
+## 22.2 | Increasing the rank
+Varying the rational radius gives a fixed-charge family, with distinct spectra by @twentytwonext. The large-charge limit of Chapter 21 requires the charge itself to grow. We can test the proposal of adding independent species without knowing anything more about their charges. The neutral states alone will exceed the allowed count.
+!INPUT|A2204|
+### A subset of the neutral states
+Take two directions with two species in each. Exciting two distinct unit modes gives four choices for the first mode and three for the second. Reversing the order leaves the same occupation list.
+=twentytwosmall 4\cdot3=12 :: ordered selections
+> \binom42=12/2 :: two orders per pair
+> =6 :: distinct occupation lists
+This small example illustrates the counting rule only. At charge two, dimension two lies above the light range. For larger integer charge $c$ take an integer $m$ with $1\le m\le2c$ and select $m$ distinct unit modes from the $2c$ available. Excite each once. All other occupations vanish. Each choice is one basis state by A2204, and the excitation energy in units of the first line equals $m$. A detector would need to distinguish which modes are excited, as in §22.1.
+=twentytwochoose \#\{\text{ordered selections}\}=\prod_{j=0}^{m-1}(2c-j) :: exclude the $j$ previous choices
+> \#\{\text{orders of one set}\}=\prod_{j=0}^{m-1}(m-j) :: order its $m$ members
+> \binom{2c}m=\prod_{j=0}^{m-1}\frac{2c-j}{m-j} :: divide out repetitions
+For $1\le m\le2c$, every factor is at least the first. The comparison follows by cross multiplication with positive denominators.
+=twentytwobin m(2c-j)-2c(m-j)=j(2c-m) :: distribute and cancel
+> \ge0 :: $0\le j<m\le2c$
+> \frac{2c-j}{m-j}\ge\frac{2c}m :: divide by $m(m-j)>0$
+> \binom{2c}m\ge(2c/m)^m :: multiply @twentytwochoose term by term
+### A test inside the light range
+The chosen excitation energy must grow to show that all polynomial allowances fail. It must also stay inside the light range. Use the selection size $m=\lfloor\sqrt c\rfloor$. For example, at a charge of 262,144 one can excite 512 modes and still be well below the cutoff.
+=twentytwonumber m=\sqrt{262{,}144}=512 :: perfect square
+> 12m=6{,}144 :: multiply by twelve
+> 12m<c :: light by @sevenlight
+> 2c/m=1{,}024 :: available modes per selection slot
+> m\log(2c/m)=512\log(1{,}024) :: insert these values
+> \simeq3{,}548.91 :: lower bound on the log count in nats
+> 2\pi m=1{,}024\pi :: linear upper bound on the exponent by @lightloose
+> \simeq3{,}216.99 :: nats
+> m\log(2c/m)-2\pi m\simeq331.92 :: subtract before rounding
+> \log\binom{524{,}288}{512}\simeq4{,}056.63 :: logarithm of the exact integer, Appendix to Chapter 22
+The lower estimate alone exceeds the linear allowance by about 332 nats. The full log count of the selections is about 4,057 nats. The allowance with $K=1,d=0$ already fails. A large enough prefactor could accommodate this one charge. We need a comparison in which the prefactor has been chosen before $c$.
+!Result|Too many unit modes|For A2204, every fixed $K>0$ and $d\ge0$ in A704 fails at the threshold $\lfloor\sqrt c\rfloor$ for all sufficiently large charges $c$ in the sequence. This excludes a sequence with that oscillator content as a source of the uniform bound.
+First check the range for every sufficiently large charge. Then subtract the largest exponent allowed by the elementary estimate of Chapter 7. We use the upper bound on the integral in @lightloose, which requires no assumption on the states.
+=twentytwolight [DEFINED] m=\lfloor\sqrt c\rfloor :: choice of threshold for the family in A2204
+> \sqrt c\ge12\quad(c\ge144) :: positive square root
+> c\ge12\sqrt c :: multiply by $\sqrt c$
+> m\le c/12 :: use the floor and divide by twelve
+> N_{\rm light}(m)\ge\binom{2c}m :: @twentytwochoose and A2204
+> \ge(2c/m)^m :: @twentytwobin
+Compare even this finite subset with the exponential allowance. Write $B_c$ for its log count minus the light exponent. All logarithms below are of positive numbers.
+=twentytwoexcess [DEFINED] B_c=\log\binom{2c}m-\mathcal L_c(m) :: excess in nats
+> \ge m\log(2c/m)-\mathcal L_c(m) :: @twentytwobin
+> \ge m\log(2c/m)-2\pi m :: @lightloose
+> \ge m\log(2\sqrt c)-2\pi m :: $m\le\sqrt c$
+> =m(\tfrac12\log c+\log2-2\pi) :: log product rule
+A fixed polynomial contributes at most a bounded multiple of $\log c$. Take $c$ large enough to have $\log c\ge8\pi$.
+=twentytworank \tfrac14\log c\ge2\pi :: divide by four
+> B_c\ge(m/4)\log c :: @twentytwoexcess and $\log2>0$
+> \frac{B_c}{\log c}\ge m/4 :: $c>1$
+> \lim_{c\to\infty} B_c/\log c=+\infty :: $m\ge\sqrt c-1$ tends to infinity
+> \log(1+c)\le\log(2c) :: $c\ge1$
+> \le2\log c :: $2c\le c^2$ for $c\ge2$
+> \frac{\log(K(1+c)^d)}{\log c}\le\frac{\log K}{\log c}+2d :: $K>0$, $d\ge0$
+The last upper bound tends to $2d$. For all sufficiently large $c$ the two ratios are therefore strictly ordered.
+=twentytwofail B_c>\log(K(1+c)^d) :: multiply the ratio comparison by $\log c>0$
+> \log\binom{2c}m>\log(K(1+c)^d)+\mathcal L_c(m) :: @twentytwoexcess
+> \binom{2c}m>K(1+c)^d e^{\mathcal L_c(m)} :: increasing exponential
+> N_{\rm light}(m)>K(1+c)^d e^{\mathcal L_c(m)} :: @twentytwolight, contradicting @sevenhyp
+This conclusion is unchanged if further charge states are added. Reducing the set of independent oscillator choices would change the lower bound itself. The existence problem for other spectra therefore remains open.
+## 22.3 | The index in a chiral theory †
+Counting energies does not identify the operations that commute with a detector pair. In Chapter 12, A1107 identifies all such operations with the complementary pair. A chiral theory, with one propagation direction, provides a test of what would have to change if the complementary observables formed only part of that commutant.
+### Extending a state to more observations
+Imagine a detector that records a bit. A larger laboratory also records a second bit. A fair first bit leaves the probability that the two bits agree undetermined. For instance an independent fair second bit and a perfect copy of the first give the same first-bit record. One way to extend a reference is to average the extra bit with equal weights at each value of the first. Write $f(i,j)$ for a reading, $\mathcal E$ for this averaging and $\tau$ for the fair law of the first bit.
+=twentytwobitlaw [DEFINED] (\mathcal E f)(i)=\tfrac12[f(i,0)+f(i,1)] :: average over the unobserved bit
+> (\mathcal E\mathbf1_{i=j})(i)=1/2 :: one matching value
+> (\tau\circ\mathcal E)(\mathbf1_{i=j})=1/2 :: average the constant
+> \omega_{\rm copy}(\mathbf1_{i=j})=1 :: the second bit copies the first
+The map fixes every reading of the first bit alone. Applying it before the state defines a probability for each reading of the larger laboratory. The agreement test distinguishes the extended reference from the copy, even though the original single-bit test cannot. The field problem involves the same direction of extension.
+!INPUT|A2205|
+Use four successive open arcs $A,B,C,D_{\rm arc}$ and the complementary pair $Y_{\rm arc}=B\cup D_{\rm arc}$. Call the observed algebra M and the complementary algebra N. As in @oddsfield the ratios are $x$ for the observed pair and $1-x$ for the complementary pair. All intervals have positive length, and $0<x<1$. Their log odds for the observed pair are $y=\log(x/(1-x))$. Write $\omega$ for the vacuum, $\sigma$ for the product of its two marginals on the observed pair and $\tau$ for the product on the complementary pair.
+=twentytwoindex [DEFINED] \mathcal M=\mathcal A(A)\vee\mathcal A(C) :: observed pair, A2205
+> [DEFINED] \mathcal N=\mathcal A(B)\vee\mathcal A(D_{\rm arc}) :: complementary pair
+> \mathcal N\subseteq\mathcal M' :: locality in A2205
+> [DEFINED] \mu=[\mathcal M':\mathcal N] :: index of this inclusion
+> [ASSUMED] \mathbb E_{\rm ind}:\mathcal M'\longrightarrow\mathcal N :: normalized minimal expectation in A2205
+> [DEFINED] \widehat\tau=\tau\circ\mathbb E_{\rm ind} :: a reference on the entire commutant
+The index measures the size of an inclusion of factors. In the convention of A2205, it is the smallest constant in the positive-operator bound $a\le\mu\,\mathbb E_{\rm ind}(a)$ for the minimal expectation of this inclusion of infinite factors. [^2] The map is normal, positive, preserves the identity and fixes the smaller algebra, and factors in that algebra can be pulled out on either side. Finiteness of the two-interval index is the condition of complete rationality used here. We only need the numerical index as data and the equality case below.
+We have two constructions of a reference state on $\mathcal M'$. One first restricts the vacuum to the smaller algebra and then composes with the expectation. The other uses the product on that smaller algebra. The index entropy correction compares the actual vacuum with the first of these. In A2205 the normal states on each algebra meet the standard form requirement of A1063 for @araki.
+=twentytwohref [DEFINED] \nu=\omega|_{\mathcal M'},\qquad \omega_{\mathcal N}=\omega|_{\mathcal N} :: vacuum restrictions
+> [DEFINED] H_{\rm ind}(1-x)=D_{\rm rel}(\nu\Vert\omega_{\mathcal N}\circ\mathbb E_{\rm ind}) :: relative entropy on $\mathcal M'$ as in @araki
+> [DEFINED] I(1-x)=D_{\rm rel}(\omega_{\mathcal N}\Vert\tau) :: information on $\mathcal N$
+> [DEFINED] I(x)=D_{\rm rel}(\omega|_{\mathcal M}\Vert\sigma) :: information on $\mathcal M$
+### The sign of the inclusion term
+The chiral comparison in §12.3 used the case where the inclusion is equality. For example, take its charge-eight lattice example and choose an observed ratio of three quarters. In this case the index is one and both references are defined on the two actual complementary algebras. The single-ray coefficient there predicts the following difference of mutual informations. [^3]
+=twentytwoeight y=\log\frac{3/4}{1/4} :: log odds, @oddsfield
+> =\log3 :: divide
+> \tfrac86 y=\tfrac43\log3 :: charge eight and one propagation direction
+> \simeq1.465\ \mathrm{nats} :: evaluate
+The observed information exceeds its complementary value by about 1.465 nats in this prediction. To locate a possible correction, use Xu's two-interval identity with the complementary pair as the first set. The theorem uses the vacuum of an irreducible local positive-energy conformal net on the circle with diffeomorphism covariance, the split property and finite two-interval index. These are the chiral data of A2205. Both products are on separated arcs and @twentytwoindex uses the prescribed normalized minimal expectation. At the argument $z=1-x$ the inclusion term is therefore the first comparison in @twentytwohref. Xu's Theorem 1.1 gives finiteness of the vacuum mutual informations. [^4]
+=twentytwoxu [CITED] I(1-z)-I(z)-\frac c6\log\frac{1-z}{z}=H_{\rm ind}(z)-\tfrac12\log\mu :: Xu, Theorem 1.2, p. 2, [^4], A2205
+> I(x)-I(1-x)-\frac c6 y=H_{\rm ind}(1-x)-\tfrac12\log\mu :: put $z=1-x$ and use @oddsfield
+> I(x)-I(1-x)-H_{\rm ind}(1-x)=\frac c6 y-\tfrac12\log\mu :: exchange the two subtracted terms
+Thus the observed information is the complementary information plus the log odds term, plus the index entropy correction, minus half the log index. At index one the positive-operator bound has a short consequence. For a positive contraction $a$, both $a$ and $1-a$ are positive.
+=twentytwoequal a\le\mathbb E_{\rm ind}(a) :: positive-operator bound of [^2] at $\mu=1$
+> 1-a\le1-\mathbb E_{\rm ind}(a) :: same bound for the complement, unitality
+> a\ge\mathbb E_{\rm ind}(a) :: subtract one and change sign
+> \mathbb E_{\rm ind}(a)=a :: both orders
+This calculation extends to all operators by linearity. A positive operator $b$ divided by $1+\|b\|$ is a contraction. A self-adjoint operator $h$ has positive and negative parts $h_+$ and $h_-$ by spectral calculus. Every operator $u$ in the commutant splits into real and imaginary parts.
+=twentytwoextend \mathbb E_{\rm ind}(b)=(1+\|b\|)\mathbb E_{\rm ind}(b/(1+\|b\|)) :: linearity
+> =b :: @twentytwoequal
+> \mathbb E_{\rm ind}(h)=\mathbb E_{\rm ind}(h_+)-\mathbb E_{\rm ind}(h_-) :: subtract the two parts
+> =h_+-h_- :: positive case
+> =h :: spectral decomposition
+> \mathbb E_{\rm ind}(u)=\mathbb E_{\rm ind}(\Re u)+\mathrm i\mathbb E_{\rm ind}(\Im u) :: linearity
+> =u :: both parts self-adjoint
+Hence the range is the full commutant. The index entropy correction vanishes and the single-ray result reduces to the charge times the log odds divided by six.
+=twentytwochiral H_{\rm ind}(1-x)=D_{\rm rel}(\nu\Vert\nu) :: @twentytwoextend in @twentytwohref
+> =0 :: for identical states the relative operator is modular, so @tcfix gives reading one in @araki
+> I(x)-I(1-x)=\tfrac c6 y :: @twentytwoxu with $\log1=0$
+For two independent rays each satisfying A2205, both the vacuum and its product reference factor across rays. For either pair of arcs let $P_i$ be the spectral law in the vacuum of the relative operator of ray $i$ with reference first, as in @araki. These laws have positive readings by faithfulness in A2205. Their log readings have integrable positive parts by the logarithm bound in @araki and the first moment in @relmoment and integrable negative parts by finiteness of each mutual information. We can thus integrate the sum of the two negative logarithms as in the paragraph after @twelvesubspace.
+=twentytwoproduct I_{\rm prod}(x)=-\int\log(\lambda_1\lambda_2)\,d(P_1\otimes P_2) :: @araki and the product spectral calculus before @twelveproductunit
+> =-\int(\log\lambda_1+\log\lambda_2)\,d(P_1\otimes P_2) :: positive readings
+> =-\int\log\lambda_1\,dP_1-\int\log\lambda_2\,dP_2 :: each unused probability integrates to one
+> =I_1(x)+I_2(x) :: @araki on the two rays
+Reflection preserves the lengths of the chords joining the marks, hence the log odds in @oddsfield. If both indices equal one and the charges agree, the two differences add to give twice the single-ray coefficient.
+=twentytworays I_{\rm prod}(x)-I_{\rm prod}(1-x)=\sum_{i=1}^2(I_i(x)-I_i(1-x)) :: @twentytwoproduct on both pairs
+> =\tfrac c6 y+\tfrac c6 y :: @twentytwochiral on each ray
+> =\tfrac c3 y :: add the two contributions
+A general theory of two rays need not factor this way. A detector comparing the information in the two pairs can check the sign in @twentytwoeight by exchanging them. At the tie the difference vanishes whatever the common information, so this comparison cannot measure that common value.
+### Separate checks for a chiral endpoint estimate
+A spatial logarithm would let us test the information against the distribution of a single observable. Suppose the data meet the conditions for faithful opposite references. With the sign convention of @spatialvars the extended complementary product goes in the numerator and the observed product in the denominator. The opposite choice would reverse the sign of the vacuum mean.
+=twentytwolog [DEFINED] D_Y=\log\partial_{\mathcal M'}(\widehat\tau\mid\sigma) :: reference on the commutant in the numerator
+> =-\log\partial_{\mathcal M}(\sigma\mid\widehat\tau) :: @reciprocate and the log of an inverse
+> [DEFINED] m_Y=\langle D_Y\rangle :: if the first absolute moment is finite
+Here are the checks required to interpret the last line of @twentytwoxu as that mean. For @spatialmean one must verify separability A1014, the cyclic separating condition A1041, the faithful normal opposite references A1062 and the finite comparisons A1067 for the extended pair. The second check concerns a chain rule for the expectation. The individual terms were defined on different algebras in @twentytwohref. When all the terms are finite, write $R_1,R_2$ for the errors in these two tests.
+=twentytwotestmean [DEFINED] R_1=m_Y-I(x)+D_{\rm rel}(\nu\Vert\widehat\tau) :: error in the spatial mean identity
+> [DEFINED] R_2=D_{\rm rel}(\nu\Vert\widehat\tau)-H_{\rm ind}(1-x)-I(1-x) :: error in the chain rule
+> R_1-R_2=m_Y-I(x)+H_{\rm ind}(1-x)+I(1-x) :: cancel the common comparison
+> =m_Y-\tfrac c6 y+\tfrac12\log\mu :: @twentytwoxu
+> m_Y=\tfrac c6 y-\tfrac12\log\mu\quad\text{if }R_1=R_2=0 :: subtract the two correction terms
+If both checks pass, the mean equals the charge times the log odds divided by six, minus half the log index. Identifying the fluctuations takes more than matching the mean. One has to show that the modular action for the extended state restricts to the product motion on $\mathcal N$. The minimal expectation preserves that state because applying the expectation again fixes elements of its range. One must match the inverse motion on $\mathcal M$ and check the action of the one-ray stress generator on each component. Strong additivity means that cutting an interval at an interior point leaves enough operations on the two pieces to generate its algebra. It would allow removal of the endpoints in the comparison. Irreducibility would then force an operator commuting with all the local algebras to be scalar. Such a comparison must first be made for bounded unitaries so it says something about the generators and their domains.
+### Removing a scale near the endpoint
+At fixed positive charge let the observed ratio tend to one. The remainder after subtracting the log odds term and restoring half the log index tends to zero. To see this directly from Xu's adjoining limit, take two unit intervals meeting at zero and shorten the first from its right end by a gap smaller than one. This leaves $(-1,-\varepsilon)$ and $(0,1)$ with $0<\varepsilon<1$. Their ratio runs through the full range and tends to one as the gap closes. [^4]
+=twentytwojoin x=\frac{(1-\varepsilon)\cdot1}{1\cdot(1+\varepsilon)} :: line cross-ratio as in [^4], p. 9
+> \varepsilon=(1-x)/(1+x) :: solve for the gap
+> 1-x=2\varepsilon/(1+\varepsilon) :: subtract from one
+> y=\log((1-\varepsilon)/(2\varepsilon)) :: divide and take the log
+> =\log(1/(2\varepsilon))+\log(1-\varepsilon) :: product rule
+Xu's leading logarithm thus differs from the log odds by a term tending to zero. By @twentytwoxu the remainder equals the sum of the complementary information and the index entropy correction.
+=twentytworemainder [DEFINED] d=I(1-x)+H_{\rm ind}(1-x) :: complementary terms
+> =I(x)-\tfrac c6 y+\tfrac12\log\mu :: @twentytwoxu
+> [CITED] I(x)=\tfrac c6\log(1/(2\varepsilon))-\tfrac12\log\mu+o(1) :: [^4], Corollary 4.1, Eq. (13), A2205
+> d=-\tfrac c6\log(1-\varepsilon)+o(1) :: substitute both logarithms using @twentytwojoin
+> \lim_{x\uparrow1}d=0 :: continuity at $\varepsilon=0$
+A sharper test compares the information with the mean of the soft logarithm of the spatial reading as in @residdef. The aim is a difference tending to zero. Suppose both checks in @twentytwotestmean hold. The difference then equals the remainder just computed minus a nonnegative mean. Here the scaled correction takes the log of one plus the scale times the exponential of the negative reading. The functions below are integrable under the first absolute moment assumption by @logweights.
+=twentytwotarget [DEFINED] L_t(z)=\log(1+t e^{-z})\quad(0<t\le1) :: scaled correction on a real reading
+> \log(1+e^z)=\log(e^z(1+e^{-z})) :: factor out $e^z$
+> =z+L_1(z) :: product rule
+> I(x)-\langle\log(1+e^{D_Y})\rangle=I(x)-m_Y-\langle L_1(D_Y)\rangle :: take vacuum means
+> =d-\langle L_1(D_Y)\rangle :: @twentytwotestmean and @twentytworemainder
+It suffices to make the last mean small. For a scale $0<t<1$, the proposed lower strip argument of §14.1 with the roles exchanged would use the extended product and the observed product multiplied by the scale. The sum of the two squared boundary norms would have to reproduce one plus the scale. Compare the two normalized masses in @fourteenfieldmass.
+=twentytwomass \widehat\tau(\mathbf1)+(t\sigma)(\mathbf1)=\tau(\mathbb E_{\rm ind}(\mathbf1))+t\sigma(\mathbf1) :: @twentytwoindex and scaling
+> =\tau(\mathbf1)+t\sigma(\mathbf1) :: the expectation fixes the identity
+> =1+t :: the two original product states are normalized
+The extra estimate needed from such an argument would bound the mean of the scaled correction by the remainder plus the logarithm of that mass. This is a condition to test. The normalized strip calculation alone does not establish it.
+=twentytwostrip [DEFINED] R_t^{\rm strip}=\langle L_t(D_Y)\rangle-d-\log(1+t) :: excess over the proposed bound
+> \langle L_t(D_Y)\rangle\le d+\log(1+t)\quad\text{if }R_t^{\rm strip}\le0 :: add back the two subtractions
+Removing the scale can increase the reading by at most the log of the inverse scale. This bound works everywhere, including large negative readings.
+=twentytwocost 1+t e^{-z}\le1+e^{-z} :: $t<1$
+> t(1+e^{-z})\le1+t e^{-z} :: replace the first $t$ by one
+> 1\le\frac{1+e^{-z}}{1+t e^{-z}}\le1/t :: use both inequalities with positive denominators
+> 0\le L_1(z)-L_t(z)\le\log(1/t) :: log quotient
+For readings above half a positive mean $m$, the cost is exponentially small in the mean. Any fixed fraction strictly between zero and one would also let us separate these readings from the lower tail.
+=twentytwosmallcost L_1(z)-L_t(z)\le\log(1+e^{-z}) :: $L_t(z)\ge0$
+> \le e^{-z} :: @logineq
+> \le e^{-m/2}\quad(z>m/2) :: decreasing exponential
+The remaining readings are at least half the mean away from it. This bounds their probability by four times the variance divided by the squared mean. For a real reading $Z$ of mean $m>0$ and finite variance $v$,
+=twentytwocheb (Z-m)^2\ge(m/2)^2\mathbf1_{\{Z\le m/2\}} :: compare on the event and off it
+> v\ge(m/2)^2\Pr(Z\le m/2) :: take expectations
+> \Pr(Z\le m/2)\le4v/m^2 :: divide by the positive square
+We can now average the two costs, charging the larger bound only on the lower tail. Suppose that the spatial reading has mean larger than one and variance at most a fixed multiple of its mean. Denote that multiple by $C_0$. Take the scale to be the reciprocal of the mean and suppose that the excess in @twentytwostrip is nonpositive at this scale.
+=twentytwoaverage m=m_Y,\quad Z=D_Y,\quad t=1/m :: use the vacuum spectral law
+> \langle L_1(Z)-L_t(Z)\rangle\le e^{-m/2}+\Pr(Z\le m/2)\log(1/t) :: @twentytwosmallcost and @twentytwocost
+> \le e^{-m/2}+(4v/m^2)\log m :: @twentytwocheb
+> \le e^{-m/2}+4C_0(\log m)/m :: conditional variance bound
+> 0\le\langle L_1(Z)\rangle\le d+\log(1+1/m)+e^{-m/2}+4C_0(\log m)/m :: add @twentytwostrip
+The mean in @twentytwotestmean tends to infinity at fixed positive charge and fixed index. Each term of this upper bound then tends to zero by @twentytworemainder, continuity, exponential decay and the elementary limit of log divided by its argument. Under the stated conditions the difference in @twentytwotarget would therefore tend to zero. The spatial mean, stress fluctuations, variance bound and scaled strip estimate are separate checks for this chiral argument. The index formula changes neither the fixed-charge enumeration nor the hypotheses of the two-ray transition.
+## exercises | Exercises
+### 1. The missing congruence
+Drop the sum condition in A2201. Show that at $r=1$ at least sixty-four charged states now fit under the cutoff. Include the neutral states and compare at $t=1$ with @twentytwoquad.
+### 2. Varying the radius
+Keep A2201 and A2203. Allow the boost to have radius $5/4$ instead. Test the pair in @twentytwosample. Allowing all real radii from one upward, find the exact radius at which this pair first enters the closed light range and decide whether a least rational radius does the same.
+### 3. Counting with repetitions
+For A2204 excite only unit modes, but allow repeated occupation of a mode. At $c=2$ count states with three quanta. For general $m$ derive the exact count and explain which inequality in §22.2 could be strengthened.
+### 4. At equal arcs
+Use @twentytwoxu to find the index entropy correction at the tie. For a hypothetical $\mu=4$ give its value in nats. Decide whether either mutual information at the tie follows from that identity.
+## solutions | Worked solutions
+<details><summary>1. The missing congruence</summary>
+Use $\Lambda_0$ for the enlarged lattice. Pair a candidate $\sqrt2\,\mathbf e_v$ with an arbitrary momentum from it. No restriction on the sum is needed in the pairing.
+=twentytwounlock (\sqrt2\,\mathbf e_v)\cdot(x/\sqrt2)=x_v :: pick one coordinate
+> \pm\sqrt2\,\mathbf e_v\in\Lambda_0^\vee :: integer coordinate
+> \pm\sqrt2\,\mathbf e_v=(\pm2\mathbf e_v)/\sqrt2 :: change units
+> \pm\sqrt2\,\mathbf e_v\in\Lambda_0 :: zero parity word
+Use any of these as the only nonzero component of a pair. The difference is still in $\Lambda_0$. At radius one this component is unchanged.
+=twentytwoextra \Delta=(\sqrt2)^2/2 :: @twentytwoenergy with no oscillators
+> =1 :: below the cutoff
+> N_{\rm charged}(1)\ge2\cdot2\cdot16 :: choice of side, sign and position
+> =64 :: distinct pairs
+> N(1)\ge64+33 :: neutral states unchanged
+> =97 :: cumulative lower bound
+> >74.26 :: compare with the numerical upper sum of @twentytwoquad
+We can certify the comparison without relying on roundoff. Pair the points equally distant from the midpoint $a=3/4$ of the integration interval. For $0<u\le1/4$ the derivative decreases by @twentytwoslope.
+=twentytwomid \frac{g(a)-g(a-u)}u\ge\frac{g(a+u)-g(a)}u :: mean value theorem on each half
+> g(a-u)+g(a+u)\le2g(a) :: multiply by $u$ and rearrange, equality at zero
+> \mathcal L_{16}(1)=\tfrac{32}3\int_0^{1/4}(g(a-u)+g(a+u))\,du :: split @twentytwoquad at $a$
+> \le\tfrac{32}3(1/4)2g(a) :: integrate the paired bound
+> =\tfrac{16}3 g(a) :: simplify
+The sine at that midpoint admits a small rational upper bound.
+=twentytwoupper \sin^2(3\pi/8)=(2+\sqrt2)/4 :: half-angle formula
+> <7/8 :: $\sqrt2<3/2$ by squaring
+> <(15/16)^2 :: $224<225$ in units of $1/256$
+> \sin(3\pi/8)<15/16 :: positive roots
+> e^{g(a)}<15/16+\sqrt{1+(15/16)^2} :: @seveninversehyper and monotonicity
+> =(15+\sqrt{481})/16 :: common denominator
+> <37/16 :: $481<22^2$
+> e^{3\mathcal L_{16}(1)}<(37/16)^{16} :: @twentytwomid and increasing powers
+> <97^3 :: integer comparison $37^{16}<97^3\,16^{16}$
+> e^{\mathcal L_{16}(1)}<97 :: increasing cube root
+The unit-prefactor cap fails. The example uses only pairs known to survive the change in the dual, which shrinks when the original lattice is enlarged.
+</details>
+<details><summary>2. Varying the radius</summary>
+The test pair exists before the boost. The radius restriction in A2202 entered the final comparison in @twentytwogap. The example itself remains defined for positive radii.
+=twentytwoedge E_{5/4}=2(4/5)^2 :: @twentytwosample and @twentytwoenergy
+> =32/25 :: square
+> <4/3 :: $96<100$
+> 2/r^2\le4/3\iff6\le4r^2 :: multiply by $3r^2>0$
+> \iff r\ge\sqrt{3/2} :: positive root
+The boundary value $s=\sqrt{3/2}$ is included for a real boost. Suppose it is a reduced fraction $a/b$.
+=twentytwoirr 2a^2=3b^2 :: square and clear denominators
+> b=2j\quad(j\in\mathbb Z) :: an odd $b$ would give an odd right side
+> 2a^2=12j^2 :: insert $b$
+> a^2=6j^2 :: divide by two
+> a\in2\mathbb Z :: an odd square is odd
+This contradicts reduction. For any rational $t>s$ choose a positive integer $n>1/(t-s)$.
+=twentytwodense ns<\lfloor ns\rfloor+1\le ns+1 :: floor bounds
+> s<(\lfloor ns\rfloor+1)/n\le s+1/n :: divide by $n$
+> s+1/n<t :: choice of $n$
+This produces a smaller qualifying rational, so there is no least one.
+</details>
+<details><summary>3. Counting with repetitions</summary>
+Put one mark per quantum in a row. Insert dividers to separate successive modes. Neighboring dividers represent an empty mode, and an empty first or last mode is allowed. The ordering of the modes is fixed, so reading off the lengths of the runs recovers every occupation uniquely.
+=twentytwobars \#\{\text{dividers}\}=2c-1 :: gaps between $2c$ modes
+> \#\{\text{places}\}=m+2c-1 :: add the marks
+> N_{\rm unit}(m)=\binom{m+2c-1}m :: choose the places for marks
+> N_{\rm unit}(3)=\binom63\quad(c=2) :: three marks and three dividers
+> =\frac{6\cdot5\cdot4}{3\cdot2\cdot1} :: @twentytwochoose
+> =120/6 :: multiply
+> =20 :: divide
+The states using only different modes in @twentytwolight are included. At two or more quanta, putting them all in the first mode gives an additional state. This replaces its first counting bound by a larger one for $m\ge2$ in the range there.
+</details>
+<details><summary>4. At equal arcs</summary>
+At equal arcs the complementary pair has the same cross-ratio. The two informations therefore cancel.
+=twentytwotie y=\log1 :: @oddsfield at $x=1/2$
+> =0 :: logarithm of one
+> -H_{\rm ind}(1/2)=-\tfrac12\log\mu :: @twentytwoxu after cancellation
+> H_{\rm ind}(1/2)=\tfrac12\log\mu :: reverse signs
+> =\tfrac12\log4 :: hypothetical index four
+> =\log2 :: logarithm of a square
+> \simeq0.693\ \mathrm{nat} :: evaluate
+Any common information gives the same cancellation. The correction is fixed by this identity even though the individual informations are undetermined.
+</details>

@@ -1,0 +1,258 @@
+# What remains open
+One crowded energy level can make a spectrum fail the counting test used to bound the error in the mutual information of two intervals. The allowance in @transition21 is of order $\log(2+c)$ nats around the smooth curve $G(c,x)$. Chapter 21 uses both the field assumptions of A2101 and the uniform count of states at or below each light threshold in A2102. Failure of this test alone leaves the size of the error undecided. We know how to test a list at fixed charge. We lack a verified family of vacuum theories passing the test with the same constants at arbitrarily large charge.
+## 23.1 | A family at growing charge
+The fixed-charge calculation in §22.1 counts states even when their energies coincide. An experiment with two spins illustrates what a list of spectral lines would miss.
+### A single frequency and a triplet
+In a beam of hydrogen atoms the electron and proton each carry spin one half. Restrict attention to the electronic ground state. At zero magnetic field the lower hyperfine level is a singlet and the upper one a triplet. Diermaier and collaborators drove the transition between the two states of magnetic quantum number zero. They measured the frequency at several magnetic fields and extracted its zero-field value [^1].
+=beam23 [CITED] \nu=1\,420\,405\,748.4\ \mathrm{Hz} :: hydrogen, Eq. (1) of [^1]
+> [CITED] u_{\rm stat}=3.4\ \mathrm{Hz},\qquad u_{\rm sys}=1.6\ \mathrm{Hz} :: one standard deviation each [^1]
+> u^2=(3.4^2+1.6^2)\ \mathrm{Hz}^2 :: use the authors' quadrature convention [^1]
+> =14.12\ \mathrm{Hz}^2 :: evaluate
+> u=\sqrt{14.12}\ \mathrm{Hz} :: positive standard uncertainty
+> \simeq3.8\ \mathrm{Hz} :: one decimal place
+Measure excitation energy from the singlet and divide by Planck's constant so the threshold $f$ is in hertz. Use $\nu_*$ for the true zero-field frequency. The three spin projections of the upper level are independent states even though they enter the count at the same frequency.
+=spinlabels23 [CITED] F=0:\ m_F=0,\qquad F=1:\ m_F=-1,0,1 :: Fig. 1 of [^1] and its spin assignments
+> [DEFINED] n(f)=\#\{\text{spin states with excitation frequency at most }f\} :: ground manifold only
+> n(f)=1\quad(0\le f<\nu_*) :: only the singlet
+> n(\nu_*)=1+3 :: include all projections of the triplet
+> =4 :: dimension of the two-spin space
+The measured center locates the jump within experimental uncertainty. Even a perfectly known line position could also describe an isolated pair of nondegenerate states. Its upper level would add just one state. The size of the jump in @spinlabels23 comes from the spin assignments. The count below concerns dimensionless field energies, with no conversion from the hydrogen frequency.
+### A test that fails between the endpoints
+Consider a trial list at $c=24$. It has one state at dimension zero, eighty at dimension one and no other states through dimension two. These entries serve only to test a proposed inequality. No spectrum above two or law of thermal inversion has been specified.
+=list23 [DEFINED] c=24,\qquad K_0=1,\qquad d=0 :: proposed test parameters
+> c/12=2 :: last light dimension
+> N(t)=1\quad(0\le t<1) :: count the state at zero
+> N(t)=1+80\quad(1\le t\le2) :: include the entire second level
+> =81 :: add the multiplicities
+Write $\mathcal L_c(t)$ for the exponent in @lightcount. With these trial constants the allowance is $\exp\mathcal L_c(t)$. Comparing logarithms puts the allowance and the count on the same scale. At zero both logarithms vanish. A quick sketch suggests where to look for a violation.
+%count23
+At dimension one the interval of integration is short. At dimension two even its upper half suffices to put the allowance above the count. We can decide both comparisons with rational bounds. First locate the horizontal step $\log81$. The derivative of a log ratio gives bounds for $\log 3$ on a short interval.
+=ratio23 [DEFINED] h(v)=\log(1+v)-\log(1-v)\quad(0\le v\le1/2) :: positive arguments
+> h(0)=0 :: equal logarithms
+> h(1/2)=\log[(3/2)/(1/2)] :: quotient rule
+> =\log3 :: divide
+> h'(v)=(1+v)^{-1}+(1-v)^{-1} :: chain rule
+> =2/(1-v^2) :: common denominator
+> =2+2v^2/(1-v^2) :: isolate the constant term
+The denominator of the last term stays between three quarters and one. Integrating the resulting quadratic bounds gives more precision than the sketch needs.
+=logstep23 1\le(1-v^2)^{-1}\le4/3 :: invert the positive endpoints
+> 2+2v^2\le h'(v)\le2+8v^2/3 :: @ratio23 and $2v^2\ge0$
+> [2v+2v^3/3]_0^{1/2}\le\log3\le[2v+8v^3/9]_0^{1/2} :: integrate using @ratio23
+> 13/12\le\log3\le10/9 :: evaluate
+> 13/3\le4\log3\le40/9 :: multiply by four
+> 13/3\le\log81\le40/9 :: $81=3^4$
+The integrand $g(s)$ of @lightcount increases on $[0,1]$ because sine increases up to a right angle and the inverse hyperbolic sine increases on the real line. Its maximum is less than nine tenths. A lower bound on the hyperbolic sine itself gives the direction we need after inversion.
+=ceiling23 \sinh(9/10)>9/10+(9/10)^3/6 :: all higher odd terms of the exponential series are positive
+> =2043/2000 :: add
+> >1 :: compare integers
+> \operatorname{asinh}(1)<9/10 :: invert the increasing function
+> g(s)\le\operatorname{asinh}(1) :: sine is at most one
+At the first jump we need an upper bound on the length of the interval. Increasing that length can only increase the integral of this nonnegative function.
+=firstjump23 \alpha(1)=\sqrt{1-12/24} :: @lightcount at the first positive dimension
+> =\sqrt{1/2} :: simplify
+> >7/10 :: square both positive sides and compare $50/100$ with $49/100$
+> \mathcal L_{24}(1)=16\int_{\alpha(1)}^1g(s)\,ds :: @lightcount at $c=24$
+> <16(3/10)(9/10) :: length bound and @ceiling23
+> =108/25 :: multiply
+> <13/3 :: $324<325$ after clearing denominators
+> \le\log81 :: @logstep23
+At the last threshold use a rectangle below the integrand. Its height comes from $s=1/2$. The derivative in @seventangent decreases for positive arguments, so its value at the upper limit gives a lower bound for the whole integral defining the inverse hyperbolic sine.
+=floor23 [DEFINED] a=\sin(\pi/4)=1/\sqrt2 :: midpoint of the interval in @lightcount
+> g(1/2)=\int_0^a(1+v^2)^{-1/2}\,dv :: @seventangent
+> \ge\int_0^a(1+a^2)^{-1/2}\,dv :: $0\le v\le a$
+> =a/\sqrt{1+a^2} :: integrate a constant
+> =1/\sqrt3 :: insert $a$
+The rest of the interval contributes a nonnegative amount, so the last threshold passes even if we ignore it.
+=lastjump23 \mathcal L_{24}(2)=16\int_0^1g(s)\,ds :: zero lower endpoint by @lightcount
+> \ge16\int_{1/2}^1g(s)\,ds :: drop a nonnegative integral
+> \ge16\int_{1/2}^1 ds/\sqrt3 :: monotonicity and @floor23
+> =8/\sqrt3 :: integrate
+> >40/9 :: squared comparison $64/3>1600/81$
+> \ge\log81 :: @logstep23
+The same 81 states are counted at both thresholds. Testing only the highest allowed energy would have missed the failure at one. A different constant could accommodate this finite list. The failure concerns the proposed constants in @list23.
+### The constants shared by a family
+A gap in the primary spectrum locates the first new primary above the vacuum. A primary is a state annihilated by the positive symmetry modes under consideration. Descendants are generated by applying negative modes. Even if the location of the first primary is known, its multiplicity and the independent descendants below a threshold still have to be counted. A linear relation between two such descendants prevents counting them as two independent states.
+!INPUT|A2301|
+!INPUT|A2302|
+For a candidate family write $i$ for a member and $j$ for an orthonormal energy eigenstate of that member. The same charge may occur more than once. The index $i$ keeps those tests separate.
+=twentythreecount [DEFINED] N_i(t)=\#\{j:\Delta_{ij}\le t\} :: A2301, every state including descendants
+> [DEFINED] \alpha_i(t)=\sqrt{1-12t/c_i}\quad(0\le t\le c_i/12) :: nonnegative branch of @lightcount
+> [DEFINED] \mathcal L_{c_i}(t)=\frac{2c_i}{3}\int_{\alpha_i(t)}^1\operatorname{asinh}(\sin(\pi s/2))\,ds :: @lightcount at charge $c_i$
+> [DEFINED] N_i(t)\le K_0(1+c_i)^d\exp\mathcal L_{c_i}(t) :: the proposed test A2302 for every $i,t$ in range
+!LEDGER|R010|It remains open here whether a family satisfying A2301 at unbounded charge meets @twentythreecount with one pair of constants $K_0,d$ for all members and all thresholds in the closed light range.
+The order of choice is part of the test. For a proposed family and a proposed power $d$, the following excess at a jump is the logarithm of the least coefficient needed there. It also gives a way to audit a finite input list without choosing a mesh of thresholds.
+=excess23 [DEFINED] J_i(t)=\log N_i(t)-\mathcal L_{c_i}(t)-d\log(1+c_i) :: the vacuum ensures $N_i(t)\ge1$
+> \log N_i(t)\le\log K_0+d\log(1+c_i)+\mathcal L_{c_i}(t) :: logarithmic form of the test for $K_0>0$
+> J_i(t)\le\log K_0 :: subtract the two known terms
+For one member, finiteness of the thermal trace bounds the number of light labels. Each contributes at least one at thermal parameter one. This is the count at the closed endpoint, including every state at zero shifted energy.
+=finitehead23 \Delta_{ij}-c_i/12\le0 :: restrict to a light state
+> e^{-2\pi(\Delta_{ij}-c_i/12)}\ge1 :: exponent is nonnegative
+> N_i(c_i/12)\le Z_i(1) :: sum and add the other positive terms in @eighteenshift
+> <\infty :: A2301
+Given $t$ in the light range, let $s$ be the greatest occupied dimension at or below $t$. There is such an $s$ by @finitehead23 and the vacuum. Between $s$ and $t$ the cumulative count stays fixed while the allowance can rise.
+=jumptest23 N_i(t)=N_i(s) :: no occupied dimension in $(s,t]$
+> \alpha_i(t)\le\alpha_i(s) :: $s\le t$ in @twentythreecount
+> \mathcal L_{c_i}(t)\ge\mathcal L_{c_i}(s) :: integrate a nonnegative function over a larger interval
+> J_i(t)\le J_i(s) :: @excess23 at fixed charge
+It suffices to test each distinct occupied light dimension with its whole multiplicity included. For a single list the largest of these finitely many excesses is finite. An unbounded set of finite maxima need have no common upper bound. For example, the integers themselves have this property. The candidate family has to admit some fixed $d$ for which all the maxima have a common upper bound.
+The rational boosts in @twentytwopairs give a useful check on the quantifiers. They give different spectra at one charge by @twentytwonext. The two cumulative values in @twentytwocount are one and 33, and @twentytwocap supplies the same coefficient one and power zero at every allowed radius. The separate field realization requirements after @twentytworealization still apply. Increasing the rank in the oscillator example of @twentytworank does increase the charge, but the neutral excitations alone violate the proposed family bound for every fixed choice of constants.
+### Where the proof would lose uniformity
+The first use in a thermal sum is in @sevenbins. Retain all light states in $[j,j+1)$ and denote their number by $M_j$. A count restricted to primaries would bound just a subset of the terms that enter the trace. The following test identifies the first invalid substitution.
+=subset23 [DEFINED] N_{\rm pr}(t)=\#\{\text{primary labels through }t\} :: count an independent basis of primaries
+> N_{\rm pr}(t)\le N_i(t) :: inclusion
+> M_j\le N_i(\min(j+1,c_i/12)) :: @sevenbins, including the light endpoint
+The first inequality points the wrong way to replace the right side of the second by a primary count. The corresponding sum in @lighttrace retains the coefficient $K_0$ outside the sum. A coefficient allowed to grow freely with the member could therefore spoil the polynomial factor of @eighteencoarse.
+There is a second use in @nineteenlightbin. After the light and high estimates are joined, @nineteenbins gives a polynomial times an exponential for each half-open unit bin. The tilt in @twentybins cancels that exponential at the lower end of the bin. The polynomial survives. Thus the same issue reaches the estimate for the fourth power even on a bounded range of rescaled energies. A test of a proposed spectrum needs the multiplicity at the jump and common constants across the entire family.
+## 23.2 | The separate four-dimensional estimate †
+The two-interval count concerns a field on a line and time. A different proposal starts with two nested circles on a spatial plane. It compares areas of surfaces in one more spatial dimension. A normal curve can occur in either calculation. Knowing the shape of that curve leaves the physical input for its width undetermined.
+### The same boundary on both surfaces
+Stretch a film across each circle separately, then imagine a single film joining the circles. The first configuration consists of two disks. The second is an annulus, a surface with a hole and the same two boundary circles. The films illustrate only the connectivity. In the gravity problem the surfaces would lie in a spatial slice of four-dimensional anti-de Sitter space, a curved spacetime with a boundary at infinite proper distance.
+Both areas can grow without bound as the surfaces approach that boundary. A cutoff stops the surfaces at a small common distance in a prescribed boundary coordinate. An elementary pair of numbers illustrates how much depends on the word common. In arbitrary units, take a positive regulator $\epsilon$ and give the disks and annulus the same divergent term.
+=cutexample23 [DEFINED] S_{\rm disks}(\epsilon)=1/\epsilon+5 :: toy regulated cost
+> [DEFINED] S_{\rm ann}(\epsilon)=1/\epsilon+3 :: same regulator
+> S_{\rm disks}(\epsilon)-S_{\rm ann}(\epsilon)=1/\epsilon+5-(1/\epsilon+3) :: substitute
+> =5-3 :: equal divergent terms cancel
+> =2 :: the annulus has lower cost
+For example, with the regulator set to a tenth, the two costs are fifteen and thirteen. If the annulus is stopped twice as far from the boundary in this toy coordinate, the difference changes even though both regulators still tend to zero.
+=twocuts23 S_{\rm disks}(\epsilon)-S_{\rm ann}(2\epsilon)=1/\epsilon+5-(1/(2\epsilon)+3) :: @cutexample23 at different cutoffs
+> =1/\epsilon-1/(2\epsilon)+2 :: separate the finite part
+> =1/(2\epsilon)+2 :: common denominator
+> =7\quad(\epsilon=1/10) :: insert the example
+The term $1/(2\epsilon)$ grows without bound. In a proposed gravity calculation one would have to derive the divergent terms and their cancellation with the same boundary data. The trial costs illustrate why such a calculation needs a cutoff prescription.
+### Data needed for a fluctuation calculation
+A calculation would first specify the Einstein vacuum, meaning the background solution of the gravitational field equations and the vacuum state of its small disturbances. A change of coordinates can move the written location of a surface. A regular boundary-preserving gauge is a choice of coordinates for the disturbances that stays nonsingular on both surfaces and preserves the boundary anchors. It should leave the same physical circles in both area calculations.
+One must identify the competing extremal surfaces, whose areas are stationary under allowed small deformations. The disk and annulus topologies alone give no assurance that these are the candidates of lowest cost. If the entropy is obtained by joining copies of the geometry, a procedure called replication, the action on each copy also needs its boundary terms. A replica boundary completion specifies those terms at the joins and at the cutoff. A contribution depending on topology can distinguish the two choices even at equal area.
+For a perturbed metric, the linearized gap is the first-order change in the disk cost minus the annulus cost. A calculation of its variance needs the propagator, the two-point correlation of the metric disturbances in the chosen state. A claim of gauge independence must account for any flux left on the boundaries by a coordinate change. One would need to show the cancellation with the stated boundary conditions. A small numerical integration error in one gauge cannot settle this issue.
+A Gaussian law for the gap would require justification. Fixed-area averaging is a further prescription. It uses the positive part of the gap at fixed areas and then averages over the fluctuations. Taking a positive part after averaging can give a different answer. A trial gap with equal chances of plus or minus two nats suffices to see the difference.
+=averages23 [DEFINED] \Pr(W=2)=\Pr(W=-2)=1/2 :: two trial readings in nats
+> \mathbb E W=(2-2)/2 :: average the signed readings
+> =0 :: cancel
+> (\mathbb E W)_+=0 :: positive part at zero
+> \mathbb E(W_+)=(2+0)/2 :: take the positive part before averaging
+> =1\ \mathrm{nat} :: equal weights
+This example isolates the prescription even without a continuous probability density. For a Gaussian gap with positive standard deviation the integral would be @gausspositive. At zero variance the gap is constant with probability one, so its mean positive part is the positive part of that constant. The plane calculation supplies neither the distribution of fluctuating areas nor the physical rule for averaging.
+A controlled remainder would have to bound the effects of changes beyond first order, the approximation to the law and any error of the fixed-area prescription on the scale of the proposed signal. A numerical prediction would also require a bound on the quadrature error, including the contribution of any omitted tails. Matching to the Aharony–Bergman–Jafferis–Maldacena theory would require specifying its rank and level and deriving how the boundary observables fix the gravitational normalization. No four-dimensional value follows from this list. None of these gravitational inputs enters @transition21.
+## 23.3 | Final examination
+An experimentalist reports a small positive mutual information when two ways of pairing four endpoints give equal leading costs. A colleague takes the sharp minimum of the costs and predicts zero. The examination asks how to compare the readings with the smooth prediction and which hypotheses would justify the comparison.
+### Precision at the tie
+Suppose an instrument could report the information to within a tenth of a nat. An unknown theoretical error of a full nat would prevent using that precision to identify a tenth-of-a-nat correction. The same problem arises when we try to isolate the residual by subtracting a fitted profile.
+=extract23 [DEFINED] R(x)=I(x)-G(c,x)-E(x) :: bounded comparison error in @beforesewing under A2101
+> [DEFINED] \widehat I=I+\eta :: signed measurement error $\eta$
+> \widehat I-G=I+\eta-G :: substitute
+> =E+R+\eta :: definition of $R$
+> |(\widehat I-G)-E|\le|R|+|\eta| :: triangle inequality
+> \le1+1/10\ \mathrm{nat} :: illustrative bounds of one nat and one tenth of a nat
+> =1.1\ \mathrm{nats} :: add the allowances
+The bound of one nat was chosen for the exercise. The order symbol in @beforesewing gives no such calibration. Direct knowledge of the soft logarithm in @entropybound would allow a different subtraction. In particular, a test of an order-one residual needs errors smaller than the proposed difference in both terms of that subtraction.
+### A value estimate leaves the slope free
+Consider an additive error shaped like a small wave. Fix a positive amplitude $a$ and an integer $n\ge1$. Take the horizontal origin at the tie. The error can vanish there for every $n$.
+=slope23 [DEFINED] r_n(x)=a\sin(n(x-1/2)) :: trial error in nats
+> |r_n(x)|\le a :: sine bound
+> r_n(1/2)=0 :: sine at zero
+> r_n'(x)=an\cos(n(x-1/2)) :: chain rule
+> r_n'(1/2)=an :: cosine at zero
+With $a=1/10$ nat and $n=1000$ this gives a slope of 100 nats per unit cross ratio at the tie. A cusp such as $a|x-1/2|$ would have left slope $-a$ and right slope $a$. Neither example is proposed as an information curve. They show which inferences about derivatives fail from a bound on values alone.
+The following problems can be worked with the formulas covered. Use natural logarithms throughout. The first two problems concern the spectral and geometric inputs. The remaining problems reconstruct the plane result and identify the errors in the comparison at the tie.
+## exercises | Final examination
+### 1. A proposed family
+A list has one state at zero and eighty at dimension one, with no other states through two. Test $c=24$, $K_0=1$, $d=0$ at both endpoints and at the occupied interior dimension. Explain how to reduce an arbitrary fixed-charge test to finitely many comparisons. Give the additional quantifier needed for a family. Locate the first thermal estimate for which a list of primaries alone would be insufficient.
+### 2. Separate area cutoffs
+Use @cutexample23 with $\epsilon=1/20$ for the disks and $1/10$ for the annulus. Compare with a common regulator. Name the physical data that a Gaussian average of a linearized area difference would still need.
+### 3. The hypotheses and the observable
+Reconstruct the conditional statement of §21.2, including its range and the uniformity of the error. Specify the algebras and states, the assumptions on the net and spectrum, the cross ratio, the signed reading $D$, its mean and variance and the smooth profile $G$. Distinguish a consequence of the interval axioms from a separate assumption on two intervals.
+### 4. The two estimates before sewing
+Define the residual and the fourth power from the weighted leg. Give the bounds on the residual, the normal comparison and the information left over if the geometric identification of the trace is withheld. Decide whether a bound on the normal comparison error alone can bound the residual above.
+### 5. The uniform upper bound
+Trace the use of direct and transverse covers and of the spectral count in the estimate for $T$. Include the common tail and the shifted integrals. Given $0<T\le D_0(1+c)^q$ with $D_0\ge1$ and $q\ge0$, recover the order of the absolute error in the transition.
+### 6. Four equal arcs
+At the tie determine the normal prediction for $c=120$ and compare with the sharp prediction. State what happens to relative precision at the tie and at fixed cross ratios on either side as the charge grows. Explain whether a precise measurement of $I$ alone determines $E$ through the smooth approximation.
+## solutions | Worked solutions
+<details><summary>1. A proposed family</summary>
+The ordered thresholds are zero, one and two. The quantity to compare to zero for the proposed constants is @excess23 with $d=0$. The computation below uses the strict bounds already established in §23.1.
+=audittest23 J(0)=\log1-0 :: @list23 and @lightcount
+> =0 :: vacuum passes
+> J(1)=\log81-\mathcal L_{24}(1) :: first jump in @list23
+> >0 :: @firstjump23, so the proposal fails
+> J(2)=\log81-\mathcal L_{24}(2) :: same states at the last threshold
+> <0 :: @lastjump23, so this threshold passes
+For each member the finite thermal trace $Z_i(1)$ gives a finite list of light states by @finitehead23. The maximum excess occurs at some occupied light dimension by @jumptest23. For a family satisfying A2301 the same power $d$ must bound the growth with a single coefficient $K_0$ as in A2302. A primary-only count leaves the light multiplicity estimate in @sevenbins unsupported. Descendant states contribute to the trace with the same positive weight as other states of their energy.
+</details>
+<details><summary>2. Separate area cutoffs</summary>
+Keeping the disk cutoff at one twentieth gives a comparison in which only the annulus changes.
+=regulator23 S_{\rm disks}(1/20)=20+5 :: @cutexample23
+> =25 :: add
+> S_{\rm ann}(1/10)=10+3 :: @cutexample23
+> =13 :: add
+> S_{\rm disks}(1/20)-S_{\rm ann}(1/10)=25-13 :: insert values
+> =12 :: subtract
+> S_{\rm disks}(1/20)-S_{\rm ann}(1/20)=2 :: common term cancels by @cutexample23
+The ten extra units come from the unmatched cutoff term. An area calculation needs the vacuum geometry and perturbation state, the competing surfaces with common boundary data, a regular gauge with the flux terms checked, the replica boundary contributions and the propagator. The gap law and the fixed-area prescription require separate justification and a remainder bound. Numerical integration and the matching to a particular boundary theory would introduce further errors.
+</details>
+<details><summary>3. The hypotheses and the observable</summary>
+Use A2101 on four successive open arcs $A,B,C,D_{\rm arc}$ of a spatial circle at fixed time. The four marks in cyclic order have chord lengths $\ell_{ij}$. The observed arcs $A,C$ have positive separation. Use the plane vacuum, a local unitary bosonic conformal net with factorial local algebras, inner continuity, positive energy and a unique invariant vacuum ray. The vacuum is cyclic globally and on each nonempty interval. The split property gives the normal product state and the relative entropy below must be finite.
+=observed23 [DEFINED] \mathcal M=\mathcal A(A)\vee\mathcal A(C) :: observed operations in @arcs21
+> [ASSUMED] \mathcal M'=\mathcal A(B)\vee\mathcal A(D_{\rm arc}) :: two-interval duality in A2101
+> [DEFINED] P=\omega_A\otimes\omega_C,\qquad Q=\omega_B\otimes\omega_{D_{\rm arc}} :: product references on the two algebras
+> [DEFINED] x=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}}\in(0,1) :: @arcs21
+> [DEFINED] I(x)=S_{\rm rel}(\omega_{AC}\Vert P) :: Araki relative entropy with the actual state first
+> [DEFINED] D=-\log\partial(P\mid Q) :: @spatialvars, with the first reference on $\mathcal M$
+For one interval the geometric modular motion and reflection follow from @intervalmotion10d. The two-interval assertion in @observed23 is a separate premise. Smooth changes of coordinates act by projective unitaries, implemented locally for changes supported in an interval. The action on an interior subarc depends only on the restriction there. The commuting stresses generate the two Virasoro actions with equal positive charge $c$ and the second spatial coordinate reflected. A full spatial turn acts trivially.
+=thermaltest23 [DEFINED] L=L_0+\bar L_0 :: @thermal21, discrete eigenvalues $\Delta_j$ with multiplicities
+> [ASSUMED] Z(y)=\operatorname{Tr}e^{-2\pi y(L-c/12)}<\infty\quad(y>0) :: thermal finiteness in A2101
+> [ASSUMED] Z(y)=Z(1/y)\quad(y>0) :: thermal inversion in A2101
+Require A2102, the bound @twentythreecount with the same constants for the family. Both endpoints and every descendant count. There is no extra hypothesis on the high-energy multiplicities. The mean and variance are for the vacuum spectral law of $D$. With $\phi,\Phi$ the density and cumulative distribution of a standard normal variable, the answer is
+=examprofile23 m=\frac c3\log\frac{x}{1-x} :: @profile21
+> \sigma^2=-\frac{2c}{3}\left(\frac{\log x}{1-x}+\frac{\log(1-x)}x\right) :: @profile21
+> [DEFINED] \sigma=\sqrt{\sigma^2}>0 :: both logarithms are negative
+> [DEFINED] G(c,x)=\sigma\phi(m/\sigma)+m\Phi(m/\sigma) :: @profile21
+> |I(x)-G(c,x)|\le C\log(2+c) :: @transition21 under A2101 and A2102
+The same $C$ works for all sufficiently large charges in the family and every $0<x<1$. This statement conditional on the inputs does not supply a family.
+</details>
+<details><summary>4. The two estimates before sewing</summary>
+Use the fourth-norm leg $Y$ of §13.1. In finite dimensions require every nonzero amplitude to lie on both reference supports. Work on these supports. In the reference eigenbases the weighted amplitude in @thirteenentry is the original amplitude divided by the fourth root of the sum of its reference weights. The integral definition also applies in the vacuum under A2101.
+=examfour23 [DEFINED] k(t)=\frac{|\Gamma(1/8+\mathrm i t)|^2}{2\pi\Gamma(1/4)} :: @betakernel
+> [DEFINED] H=\int_{\mathbb R}k(t)Y(1/8+\mathrm i t)\,dt :: @averagedleg
+> [DEFINED] T=\|H\|_4^4 :: @fourtrace
+> [DEFINED] E=I(x)-\langle\log(1+e^D)\rangle :: @continuumsub, vacuum brackets
+> -\log2\le E\le\log T+6\log2 :: @entropybound, the two strip estimates
+> I(x)=G(c,x)+E+O(1) :: @beforesewing under A2101
+The last line controls the cost of replacing the mean soft logarithm by the normal positive part. The preceding line bounds the additional information missed by the soft logarithm. The fourth power is finite and positive in a single theory. The integral @fourtimes still exists if we withhold the torus interpretation. Neither the normal comparison nor single-theory finiteness provides a common upper bound on $\log T$ as the charge grows. A negative residual of arbitrarily large magnitude is already excluded by the lower strip.
+</details>
+<details><summary>5. The uniform upper bound</summary>
+The integrand of @fourtimes has four independent times, with alternating signs in the tilts. The row identification of Chapter 16 and the torus construction of Chapter 17 are needed to interpret it as a trace with a scalar factor. The cover identities give more information than the trace of a single cell. With $p$ any positive integer, $\operatorname{Re}z>0$ and all four real parts of the tilts strictly between zero and a quarter, they read
+=examcovers23 \operatorname{Tr}(R_{\mathbf r}^p)=\beta^p Z(pz) :: direct repetition in @seventeencovers
+> \operatorname{Tr}((R_{\mathbf r}^{\rm v})^p)=\beta^p Z(p/z) :: transverse repetition in @seventeencovers
+For a nonzero scalar, all powers are used in the spectral identification @twentyspectrum. At a zero the corresponding trace contribution vanishes. Put $y=\operatorname{Re}z$ and use the subscript zero for the common real tilt before the imaginary shifts. The costs below are compared at that same real tilt.
+=examcost23 [DEFINED] a_*=\pi c/6,\qquad e=-\log|\beta|/a_* :: use $e=+\infty$ at a zero
+> e\ge e_0 :: scalar comparison in @twentyreflections
+> e-y\ge e_0-z_0 :: vacuum comparison there
+> e-1/y\ge e_0-1/z_0 :: reciprocal comparison there
+The reciprocal of the real part in the last line is needed for a bound on the absolute sum. The other marking of the torus enters the proof of this comparison. Using only the one-cell identity would leave the bounds on products of eigenvalues in §20.1 unjustified.
+After exchanging the channels if needed, §20.3 treats the range where the direct endpoint suffices by the coarse trace bound. On the remaining compact range, @nineteenbins supplies the count for each unit bin. At a lower endpoint $t$ the trial parameter is $D_s=12t/c-1$. The corresponding $b$ has $4b^2=D_s$, with the nonnegative real root above threshold and the positive imaginary root below. The cost in @twentybins offsets the count exponent $cA(b)$. Its coefficient of the dimension is positive since $y>0$, so it suffices to use the lower endpoint. Only order $c$ bins are displaced separately.
+Group all states from contact onwards in one tail. To bound its heat sum, @twentytail uses the coarse trace for $0<y<1$ and the linear branch of the bin estimate for $y\ge1$. For $y\le z_0$ the reciprocal comparison in @examcost23 controls the growing exponential by @twentytailshort. For $y>z_0$ every term of the heat sum decreases because the shifted energies are positive. The scalar comparison then gives the same bound by @twentytailstrong. The remaining exponent tends to zero at the crossed endpoint.
+Why can each group use its own tilt? For each group @twentytranslate adds one complex increment $h$ to all four tilts and translates the kernel arguments with alternating signs. At fixed $c,x$ the group bounds and @twentydom give an integrable majorant on each compact subset of the strip $|\operatorname{Re}h|<1/8$. The integrand is holomorphic there, so the group integral is holomorphic by Morera's theorem as in §20.4.
+For an imaginary increment $\mathrm i\eta$ we add $\eta$ to the first and third times and subtract it from the second and fourth. These real translations preserve the integration domain and its measure. The integral thus agrees with its value at zero on the imaginary axis. The identity theorem gives @twentyconstant throughout the strip. We may therefore evaluate each of the finitely many group integrals at its own real increment.
+For sufficiently large charge, @twentyclip keeps each chosen tilt at least $c^{-2}$ from both endpoints. The loss in the exponent is at most of order $c^{-1}$ for the bins by @twentyclipping and for the tail by @twentycliptail. Each of the four shifted kernel integrals costs at most one logarithmic factor by @twentykernel. Summing the bounds for the bins and the one tail in @twentycontour gives the polynomial estimate @power21.
+=examupper23 \log T\le\log D_0+q\log(1+c) :: @logpower21 for the stated positive bound
+> E\le\log D_0+q\log(1+c)+6\log2 :: substitute in @examfour23
+> E\ge-\log2 :: lower strip in @examfour23
+> |E|\le\log D_0+q\log(1+c)+6\log2 :: upper end exceeds $\log2$ for $D_0\ge1$ and $q\ge0$
+> I(x)-G(c,x)=O(\log(2+c)) :: @examfour23 absorbs the bounded normal comparison error as in @constant21
+The terms growing with charge entered through the upper strip. Taking a logarithm of the final positive fourth power avoids choosing any logarithm of a complex trace in the integral.
+</details>
+<details><summary>6. Four equal arcs</summary>
+The two chord products for $x$ and $1-x$ are equal by rotation through a quarter turn. The tie prediction is for the mean positive part. A reading with zero signed mean can still have a positive part on half the normal distribution.
+=tiereading23 x=1/2 :: equal complementary fractions
+> m=0 :: @tie21
+> m_+=0 :: sharp prediction
+> G(120,1/2)=\sqrt{\frac{4(120)\log2}{3\pi}} :: @tie21 with a trial charge
+> =\sqrt{\frac{160\log2}{\pi}} :: divide by three
+> \simeq5.942\ \mathrm{nats} :: evaluate the profile
+The example evaluates a function at an argument. It supplies neither a realized theory nor a numerical error bar on its information. Along a family satisfying the hypotheses the ratio of the error bound to the prediction at the tie vanishes by @tie21 and @logscale21.
+For fixed $x>1/2$, @fixed21 and @leading21 give the same strictly positive limiting coefficient for $I/c$ and $G/c$. For fixed $x<1/2$ the sharp prediction is zero. A stronger check on that side comes from the normal tail. Write $a_x=-m/c>0$ and $b_x=\sigma/\sqrt c>0$, fixed by @examprofile23 for this $x$.
+=smallside23 0\le G(c,x) :: expectation of a positive part in @gausspositive
+> G(c,x)\le\sigma\phi(m/\sigma) :: $m\Phi(m/\sigma)\le0$ in @examprofile23
+> =\frac{b_x\sqrt c}{\sqrt{2\pi}}\exp[-a_x^2c/(2b_x^2)] :: standard normal density
+> \longrightarrow0 :: an exponential with a fixed negative rate dominates a square root
+The absolute allowance in @examprofile23 can exceed this entire prediction. There is no uniform relative precision. Finally, @extract23 leaves the normal comparison error even for a perfect instrument. The additional quantity needed to determine the residual is the mean soft logarithm in @examfour23.
+</details>

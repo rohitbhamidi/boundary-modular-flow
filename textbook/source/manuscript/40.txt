@@ -1,0 +1,482 @@
+# Permutation codes and capacity
+Send a message by changing which column receives each partner. A source sends one member of each pair to each of two detector banks. The sender chooses the wiring from rows at the first bank to columns at the second. The receiver knows the vacuum correlations at the tie of Chapter 34 and tries to infer the wiring from both records. Even with no noise in the wiring, two identical rows can hide an exchange.
+In the Ising model let $I_0$ be the ordinary mutual information of a single pair of quarters, in nats. The supremum of the reliable rates using permutations is $I_0$ nats per pair. There is also a consequence for a different experiment. Restrict each detector bank to observables invariant under a group of permutations. At a suitable group size almost all the information between banks disappears. This remains true to leading order even in the full local theory with its extra sectors.
+## 40.1 | The information lost by removing the copy labels
+The cyclic and symmetric comparisons of Sections 38.2–38.4 leave a large range of possible group sizes between them. How much information the symmetry removes depends on the receiver's ability to distinguish the wirings. Even two wirings may be hard to tell apart.
+### An exchange between noisy pairs
+Let $A_1,A_2$ be independent fair bits. Copy each bit with independent probability $q=0.1$ of a flip. Toss another fair coin to decide whether to exchange the two copies before recording $C_1,C_2$. The receiver gets all four bits and guesses the exchange coin. With the wiring known, the uncertainty left by either noisy partner is just the entropy of its flip.
+=noise40 [DEFINED] h_2(q)=-q\log q-(1-q)\log(1-q) :: Use the binary entropy of Section 1.3, with zero terms omitted.
+> I_{\rm bit}=\log2-h_2(q) :: Subtract the conditional entropy from that of a fair bit by @envelope.
+> I_{\rm bit}\simeq0.368064\ {\rm nats} :: Insert $q=0.1$.
+> 2 I_{\rm bit}\simeq0.736128>\log2 :: Add the informations of the independent pairs at a fixed wiring.
+There is more information between the two banks with the wiring known than the entropy of the coin. Yet the probability of a wrong guess about the coin is large. If the two initial bits agree, the output law is independent of the coin. If they differ, compare the observed order with each of the two possible input orders. A single flip makes the recorded copies equal and again erases the distinction.
+=orders40 \Pr(A_1=A_2)=2(1/2)^2=1/2 :: Sum over the two common values.
+> \Pr(\text{order preserved}\mid A_1\ne A_2)=(1-q)^2=0.81 :: Compare with the true wiring. Neither copy flipped.
+> \Pr(\text{order reversed}\mid A_1\ne A_2)=q^2=0.01 :: Both copies flipped.
+> \Pr(C_1=C_2\mid A_1\ne A_2)=2q(1-q)=0.18 :: Either copy alone flipped.
+In a tie the best guess errs half the time. On distinct outputs the order requiring no flips is more likely than the order requiring two. The optimal decision therefore errs on every double flip in the second case.
+=error40 p_{\rm err}=\tfrac12\cdot\tfrac12+\tfrac12\left(q^2+\tfrac12\,2q(1-q)\right) :: Weight the two cases of @orders40.
+> =\tfrac14+\tfrac12 q :: Combine the double and single flips.
+> =0.30 :: Insert the stated noise.
+We can measure the uncertainty reduction about the wiring without making a hard decision. Only when both banks contain distinct bits does the posterior probability differ from one half. Then the posterior probability of the less likely order is the two-flip probability divided by the sum for the two orders.
+=wire40 [DEFINED] M_q=(1-q)^2+q^2=0.82 :: Conditional probability of distinct copies given distinct inputs.
+> \Pr(\text{both banks distinct})=M_q/2 :: Use @orders40.
+> \Pr(\text{less likely wiring}\mid\text{given distinct records})=q^2/M_q :: The prior weights of the two orders cancel in Bayes' rule.
+> H_{\rm rem}=(1-M_q/2)\log2+(M_q/2)h_2(q^2/M_q) :: Take the mean posterior entropy as in @cond.
+> I_{\rm wire}=\tfrac12 M_q\big(\log2-h_2(q^2/M_q)\big) :: Subtract from the fair prior by @envelope.
+> I_{\rm wire}\simeq0.257187\ {\rm nats} :: Evaluate with the unrounded probabilities.
+This is the information about the hidden order in a classical record. In the vacuum problem a joint test must first turn a quantum output into a record. A bound on the information available before that test can still be calculated from the vacuum itself.
+A laboratory comparison shows the scale of this distinction between error and information. Barreiro, Wei and Kwiat sent one of four messages by changing the state of an entangled photon pair. With equal prior probabilities their receiver identified the message in $94.8\pm0.2$ percent of the trials used in the reported channel. The measured distribution of outputs gave $1.629\pm0.006$ bits. The errors come from Monte Carlo simulations.[^1] Convert the scale before comparing with logarithms in nats.
+=photons40 [CITED] p_{\rm err}=1-(0.948\pm0.002)=0.052\pm0.002 :: Use the average correct probability in the uniform experiment.[^1]
+> I_{\rm record}=(1.629\pm0.006)\log2\ {\rm nats} :: Multiply by the number of nats per bit.
+> I_{\rm record}\simeq(1.129\pm0.004)\ {\rm nats} :: Round at the precision of the translated uncertainty.
+The reported optimum over priors was $1.630\pm0.006$ bits.[^1] In Section 40.2 we compare the uniform value with the information guaranteed by the error alone. The photon experiment used a particular receiver. The capacity problem for permuted vacuum pairs allows a choice of joint receiver.
+### The algebras on a pair of diamonds
+Use the two diamonds of Section 38.1. An observable in a single diamond can include all $N$ copy labels. A permutation group $G$ may act on these labels. Write $g$ for its order. Take $F_1$ to be the full diagonal Ising seed and $V$ its chiral net of charge $1/2$.
+!INPUT|A4001|
+The following three algebras have different roles. The first describes the physical copies with all labels intact. The second describes measurements insensitive to relabeling within a diamond. The third contains the additional local fields from diagonal pairing of the fixed chiral sectors.
+=nets40 [DEFINED] F=F_1^{\otimes N},\qquad W=V^{\otimes N} :: Full and chiral tensor products.
+> [DEFINED] O_G=F^G,\qquad D=W^G :: Use the respective invariant vacuum spaces.
+> [DEFINED] M_G=\operatorname{LR}(D,D^{\rm opp}) :: Take the full diagonal extension of the two reflected rays as in Section 35.1.
+> [DEFINED] B(E)=B(A)\vee B(C),\qquad E=A\cup C :: For any of these full nets $B$, form the additive pair.
+> I_B=D_{\rm rel}(\omega_B\Vert P_B),\qquad P_B=\omega_{B,A}\otimes\omega_{B,C} :: Use @information38 on this pair.
+We abbreviate the three informations by $NI_0$, $I_O(G)$ and $I_M(G)$. Additivity for the independent copies is the tensor calculation of Section 38.1. Section 38.2 supplies strict positivity of $I_0$, and the finite seed heat trace gives finiteness. For two copies the joint product of two observables that are odd under exchange is invariant if both exchanges are performed together. Exchanging on the first diamond alone changes the sign. This explains why simultaneous invariants include more operations than the additive pair.
+To apply the comparison of Sections 38.1 and 38.3 we need its local hypotheses for every subgroup of $S_N$. First the group acts properly. Its unitaries fix the vacuum, respect each interval and commute with the common conformal motion, since all factors are identical. An element moving a factor moves a nonscalar observable supported on that factor. The action is faithful. The same fixed-point theorem as in @global35 applies to this group.[^2]
+=index40 \mu_W=4^N :: Use the tensor product index of @global35.
+> [CITED] \mu_D=g^2\mu_W=g^2 4^N :: The chiral tensor net is completely rational and the action is proper and faithful.[^2]
+> [DEFINED] A_0=D\otimes D^{\rm opp} :: The common chiral base on one diamond.
+> [CITED] [M_G(J):A_0(J)]=\mu_D :: Count each pair of a sector and its conjugate once, as in @single35.[^4]
+For $g=1$ this construction gives $M_G=F$. For $g>1$ use a diamond $J$ strictly containing both test diamonds. In the reflected-interval description of @embed38 write $S$ for the union of the two chiral intervals. The identification of $F(J)$ with $W(S')'$ uses identical reflections and interval identifications on every copy. It therefore intertwines the entire permutation action.[^3] Write $p$ for the projection onto the invariant chiral space. The restriction of the reflection and the faithful compression of @faithful38 use only this equivariance and vacuum cyclicity in a complementary interval. They apply to $G$.
+=embed40 O_G(J)\simeq p\, W(S')'{}^G p\subset D(S')' :: Compress over the two separate fixed interval algebras by @faithful38.
+> D(S')'\simeq M_G(J) :: Use the reflected diagonal description @embed38 for the completely rational fixed net.[^3][^4]
+The strong additivity of $D$, its rotation generator and uniqueness of the vacuum give irreducibility over $A_0(J)$ as in Section 38.1. In particular a unitary implementing a group element inside the full diamond would commute with the fixed base and would be scalar. Thus all nonidentity elements act by outer automorphisms, the hypothesis for the two fixed-point indices of @indices38.
+=local40 [F(J):O_G(J)]=[W(I):D(I)]=g :: Apply @indices38 on a diamond and on a chiral interval $I$.
+> [O_G(J):A_0(J)]=g4^N :: The same calculation of @indices38 uses two chiral indices and the tensor index in @index40.
+> [M_G(J):O_G(J)]=g :: Use @embed40 and the last index ratio of @indices38.
+The physical vacua agree on the common base. As in Section 38.1, geometric modular covariance gives the vacuum expectations there, and irreducibility gives uniqueness. The two restrictions to the intermediate algebra therefore agree. The calculation with a basis in a smaller diamond and a disjoint spectator interval in that section requires the same index throughout the nesting. Equation @local40 gives this constant for every diamond. It follows that the inclusions on $A,C$ are compatible inside $J$ and split on their join.
+### The diagonal sectors in the invariant subspace
+A last point in Section 38.3 is sensitive to the group. There a contraction from the product vacuum space of $M_G$ to the one of $F$ intertwines the global chiral actions on each leg. Identification with the product expectation requires ruling out an intertwiner from the orthogonal complement of the common space into $F$ on even one leg. We can do this by finding every diagonal pair common to the two theories inside $O_G$.
+A tuple $\lambda$ of Ising sectors labels a chiral summand in the tensor product. On restriction to $D$, several copies of a sector $j$ can occur. Their coefficient space $V_{\lambda j}$ is called the multiplicity space. The restriction theorem for the finite action gives finite multiplicities.[^2] Here the tensor sectors are irreducible, of finite dimension in the sense of sector theory, and the inclusion has finite index. Restriction can first be taken on a punctured circle. Strong additivity recovers intervals crossing the missing point.
+=sectors40 H_F=\bigoplus_\lambda H_\lambda\otimes\overline{H_\lambda} :: Use the tensor product of the diagonal seed pairings.
+> [CITED] H_\lambda\!\restriction_D=\bigoplus_j H_j\otimes V_{\lambda j} :: Separate the inequivalent chiral sectors and their finite multiplicities.[^2]
+> H_F\!\restriction_{A_0}=\bigoplus_{\lambda,j,k}(H_j\otimes\overline{H_k})\otimes(V_{\lambda j}\otimes\overline{V_{\lambda k}}) :: Insert both decompositions and regroup the tensor factors.
+Take $k=j$ with $d=\dim V_{\lambda j}>0$. The stabilizer $G_\lambda$ consists of the permutations preserving the ordered tuple. On this chiral summand each such permutation commutes with $D$. By irreducibility its matrix entries between multiplicity labels act as scalars on $H_j$. Thus it acts by a unitary matrix $U$ on the multiplicity space. The opposite copy carries the conjugate matrix. This pairing cancels even an arbitrary scalar phase in $U$.
+=identity40 [DEFINED] v=\sum_{a=1}^d e_a\otimes\bar e_a :: Use an orthonormal basis of $V_{\lambda j}$.
+> (U\otimes\bar U)v=\sum_{b,c}\big(\sum_a U_{ba}\overline{U_{ca}}\big)e_b\otimes\bar e_c :: Expand both factors.
+> =\sum_{b,c}(UU^*)_{bc}e_b\otimes\bar e_c=v :: Use unitarity.
+> \|v\|^2=d :: Sum the squared coefficients of the orthonormal tensors.
+For example, if the stabilizer exchanges two basis vectors then the sum of their two matching tensors is fixed, even though each matching tensor moves. To make an invariant for the whole group, repeat this vector once per distinct image of the tuple.
+=orbit40 [DEFINED] J_\lambda w=\sum_{tG_\lambda\in G/G_\lambda}t(w\otimes v),\qquad w\in H_j\otimes\overline{H_j} :: By @identity40 the term is independent of the representative $t$.
+> hJ_\lambda w=J_\lambda w\quad(h\in G) :: Left multiplication permutes the cosets.
+> \|J_\lambda w\|^2=[G:G_\lambda]d\,\|w\|^2 :: Distinct tuples in @sectors40 are orthogonal.
+> J_\lambda a w=aJ_\lambda w\quad(a\in A_0) :: Every translate commutes with the common chiral action.
+This gives an injective copy of the diagonal pair in the invariant vacuum space. The diagonal extension $M_G$ contains each such pair once and contains no off-diagonal pair. The common embedding of the invariant space into $H_{M_G}$ intertwines the same two chiral actions by Section 38.3. Thus the complement of this embedded space in $H_{M_G}$ shares no irreducible pair with $H_F$. Any intertwiner between them vanishes, by applying Schur's lemma to each pair of summands.
+### The loss and the twist contribution
+On the pair in $F$ let $E_G$ average the two copy permutations independently. On the pair in $M_G$ let $E_M$ be the product of the local vacuum expectations onto $O_G$. Each expectation preserves the product of the marginals. The chain rule of Section 38.1 expresses the difference in ordinary informations as a relative entropy.
+=split40 L_G=D_{\rm rel}(\omega_F\Vert\omega_F E_G),\qquad T_{\rm tw}=D_{\rm rel}(\omega_M\Vert\omega_M E_M) :: Costs of @split38 for this group, with $E_M$ the full-net expectation and $\omega_M$ the vacuum of $M_G$.
+> NI_0=I_O(G)+L_G :: Apply the chain rule to the independent average.
+> I_M(G)=I_O(G)+T_{\rm tw} :: Apply it to the product expectation under @local40.
+Both differences are nonnegative. An intermediate algebra of simultaneous invariants gives an upper bound on their sum. In the invariant vacuum representation write $O=O_G$ and use the additive complement $O(E^c)$. The indices in Section 38.3 use just the single-diamond indices and the index of the chiral net. The full index on the base pair is the square of $\mu_D$.
+=pairindex40 [DEFINED] B_F=F(E)^{G_{\rm diag}}\!\restriction_{H_O},\qquad \widehat O=O(E^c)' :: Take the simultaneous fixed points in the invariant representation.
+> O(E)\subset B_F\subset\widehat O :: Independent invariance implies simultaneous invariance. The complementary observables commute by locality.
+> [\widehat O:O(E)]=\frac{\mu_D^2}{[O(J):A_0(J)]^2}=g^2 :: Use the finite-union formula of @chain35 with @index40 and @local40.
+> [B_F:O(E)]=g^2/g=g :: Compare independent and simultaneous fixed points on the split tensor pair.
+> [\widehat O:B_F]=g :: Divide the two indices.
+The full inclusion is irreducible by the strong additivity argument of Section 38.3. It applies here because the fixed chiral base is strongly additive and the single-diamond inclusions have constant finite index. Write $K$ for the intermediate expectation onto $B_F$. The two normalized dual expectations have total vacuum divergence $2\log g$ by that section. Rotation by one quarter exchanges them. The two contributions are equal. In the chain rule for the intervening algebra the lower contribution is $L_G$, since both tensor states in @split40 are invariant under simultaneous averaging.
+=dual40 [DEFINED] H(E)=D_{\widehat O}(\omega_O\Vert\omega_O E_{\widehat O\to O(E)}) :: The expectation onto the additive pair is the composition through $K$.
+> H(E)=H(E^c)=\tfrac12\log(g^2)=\log g :: Use rotation and the full index in @pairindex40.
+> D_{\widehat O}(\omega_O\Vert\omega_O K)=\log g-L_G :: Subtract the lower contribution.
+Vacuum compression $\Phi$ from $M_G(E)$ into $\widehat O$ is available by the locality argument of Section 38.3. Its hypotheses are the compatible inclusions on the containing diamond, the common vacuum expectation there and strong additivity at the cuts. The map preserves the vacuum. Follow it by $K$ and identify $B_F$ with the simultaneous fixed algebra in $F(E)$. This identification is faithful by separation of the tensor vacuum. Call the resulting map $\mathcal R$.
+The product contraction in Section 38.3 now has the disjointness just proved after @orbit40. On each product leg an intertwiner between inequivalent sectors vanishes even with spectator spaces, since taking matrix entries in the spectator variables gives ordinary intertwiners. Thus the contraction vanishes on every summand with a leg in the complement of $H_O$. On $H_O\otimes H_O$ the map fixes the common algebra and its vacuum. This is the contraction of the product expectation $E_M$. To spell out the identification let $i_F,i_M$ denote the embeddings of $O(E)$ and regard the range of $E_M$ as $O(E)$. Write $\Omega_B^P$ for the product vacuum vector.
+=identify40 \mathcal R(X)\Omega_F^P=i_F(E_M(X))\Omega_F^P :: The two contractions agree on the common subspace and vanish on its orthogonal complement.
+> \mathcal R(X)=i_F(E_M(X)) :: The product vacuum is separating by split and faithfulness.
+> \omega_O K\Phi(X)=\omega_F \mathcal R(X) :: Decompression preserves the vector state.
+> =\omega_O E_M(X)=\omega_M i_M E_M(X) :: Use the common vacuum restriction and the preceding identification.
+In the divergence defining $T_{\rm tw}$ the expectation includes this last embedding. Pulling the two states in @dual40 back along $\Phi$ gives just the two states in that divergence. The bound follows from data processing for this compression as in Section 38.3.
+=twist40 T_{\rm tw}=D_{M_G(E)}(\omega_O\Phi\Vert\omega_O K\Phi) :: Substitute @identify40 for the second state and vacuum preservation for the first.
+> \le D_{\widehat O}(\omega_O\Vert\omega_O K) :: Apply the same channel to both states.
+> =\log g-L_G :: Insert @dual40.
+This estimate holds even for the trivial subgroup, when both divergences vanish. It uses the action on the invariant vacuum space throughout the complementary comparison. It remains to identify $L_G$ with an information about the wiring.
+### A uniform choice of permutation
+!INPUT|A4002|
+Denote by $\rho_h$ the state of the entire tensor pair when only the $C$ outputs are permuted by $h$. Here we move the states to new positions. If the two banks use $s,t$, the old pair $i$ goes to positions $s(i),t(i)$. Thus the wiring joins each new position in the first bank to the following position in the second.
+=wiring40 x=s(i),\qquad y=t(i)=t(s^{-1}(x)) :: Express the second position in terms of the first.
+> [DEFINED] h=ts^{-1},\qquad \rho_h=\omega_F\circ(1\otimes\alpha_{h^{-1}}) :: Move a state by $h$ by pulling observables back along $h^{-1}$.
+The independent average of @relative38 now has the following form. The inverse in @wiring40 only reorders a uniform sum.
+=average40 [DEFINED] \bar\rho=\omega_F E_G=\frac1g\sum_{h\in G}\rho_h :: Relabeling both banks together preserves the vacuum.
+> D_{\rm rel}(\rho_h\Vert\bar\rho)=D_{\rm rel}(\omega_F\Vert\bar\rho)=L_G :: Relabeling the second bank preserves the average. Restriction in both directions by the inverse isomorphisms preserves divergence.
+> L_G\le\log g :: The mean dominates $\rho_h/g$. Use the domination bound in Section 37.4.
+For a choice of inputs with probabilities $\pi_h$, the Holevo information is the average divergence from their own mean. It is the mutual information between a classical label and the quantum output before a measurement. To see the latter interpretation, put the label in an orthogonal register. In its direct sum of output algebras the joint state and the product reference have matching weights. The relative modular operator acts separately on each block, with the weights canceling in the ratio by @tdscaling. Omit labels of zero probability.
+=holevo40 [DEFINED] \rho_\pi=\sum_h\pi_h\rho_h,\qquad \chi_\pi=\sum_h\pi_h D_{\rm rel}(\rho_h\Vert\rho_\pi) :: Use the entire output allowed in A4002.
+> \chi_\pi=D_{\rm rel}\left(\bigoplus_h\pi_h\rho_h\ \middle\Vert\ \bigoplus_h\pi_h\rho_\pi\right) :: Average the logarithmic means over the label blocks.
+> \chi_{\rm unif}=L_G :: Each term for the uniform choice has the same divergence by @average40.
+To compare with a common reference apply the expectation chain rule of @split38. The diagonal expectation on the finite direct sum takes the weighted average and repeats it in each block. It is normal and faithful since the retained weights are positive. Each output state is faithful by vacuum separation and relabeling. Their two mixtures are therefore faithful. The restriction of the joint state to the diagonal is $\rho_\pi$. Pulling $\bar\rho$ back from this same diagonal puts it on each label with that label’s prior weight.
+=prior40 L_G=\sum_h\pi_hD_{\rm rel}(\rho_h\Vert\bar\rho) :: Use @average40 for every input with positive weight.
+> =\chi_\pi+D_{\rm rel}(\rho_\pi\Vert\bar\rho) :: Use @split38 with @holevo40 for the cost against the averaged state.
+> \chi_\pi\le L_G :: The last divergence is nonnegative.
+> \max_\pi\chi_\pi=L_G :: The uniform law attains the bound by @holevo40.
+The upper bound $NI_0$ follows by dropping the nonnegative $I_O(G)$ in @split40. For the remaining comparison, each observable invariant under all permutations is invariant under the subgroup. The vacuum and product reference both restrict to their counterparts on this smaller pair. Combining these observations gives the promised bounds at the tie.
+=subgroupbounds I_O(S_N)\le I_O(G)\le NI_0 :: Apply @restrictrel to the nested additive pairs on the tensor space.
+> I_O(G)=NI_0-L_G\ge NI_0-\log g :: Use @split40 and @average40.
+> 0\le T_{\rm tw}\le\log g-NI_0+I_O(G) :: Use @twist40 and replace $L_G$.
+> I_M(G)\le2 I_O(G)+\log g-NI_0 :: Add $I_O(G)$ by @split40.
+> \max_\pi\chi_\pi=L_G\le\min(\log g,NI_0) :: Collect @prior40 and the bounds on $L_G$.
+!LEDGER|R095|The uniform wiring reaches the maximum Holevo information. An actual measurement can extract less. The extension inequality uses the common local embeddings and the full diagonal pairing under A4001.
+Thus the information lost on removing the copy labels equals the Holevo information about the wiring. In the commuting example @wire40 the raw readings already give the entire classical output. The value there is strictly below the log of the number of wirings.
+## 40.2 | Reliable rate per pair
+The Holevo bound in Section 40.1 permits a large wiring alphabet. Reliability requires a receiver that makes the probability of misidentifying an entire input small. For instance, imagine appending independent pairs with known wiring to the noisy experiment @error40. The available information between the two banks grows with every addition, while the same exchange remains hard to recognize. Choosing the permitted permutations is therefore part of specifying a communication experiment.
+A codebook $\mathcal C_N$ is a set of distinct permutations of $N$ positions. Each message chooses one permutation with equal probability. A decoder consists of positive effects on the entire output with sum the identity and one guess assigned to each outcome. It can combine effects leading to the same guess. Its average probability of error is $p_N$. A rate $R$ in nats per pair is reliable if there is a sequence of such codes with the following properties.
+=rate40 [DEFINED] M_N=\#\mathcal C_N,\qquad r_N=\frac{\log M_N}{N} :: The uniform message entropy is $\log M_N$.
+> [DEFINED] p_N\to0,\qquad\liminf_{N\to\infty}r_N\ge R :: Require reliability for the whole message.
+> [DEFINED] C_{\rm perm}=\sup\{R:R\text{ is reliable}\} :: Define the permutation capacity for the channel of A4002.
+We prove $C_{\rm perm}=I_0$ under A4001 and A4002. The upper bound holds for every codebook. The lower bound uses permutations within fixed blocks followed by joint measurements across many independent blocks.
+### From the decision error to a rate bound
+Call the input label $X$ and the reported guess $\widehat X$. Take $M_N>1$. The probability table of $X,\widehat X$ comes from measuring the label and quantum output in @holevo40. The label has the same law in both states compared there. The output measurement acts separately in each label block, with the same effects in every block. On the product reference it therefore gives the product of the two measured marginals.
+For general decoder effects $D_j$, the measurement is a compression of a diagonal algebra. Apply the construction of Section 37.2 with one summand per outcome. On the output Hilbert space put
+=readout40 [DEFINED] V\xi=(D_j^{1/2}\xi)_j :: Stack the positive square roots.
+> V^*V=\sum_jD_j=1 :: Completeness makes $V$ an isometry.
+> V^*\operatorname{diag}(z_j1)V=\sum_j z_jD_j :: Multiply one diagonal entry at a time.
+Thus measuring a diagonal observable in the compressed law gives exactly the probabilities of the decoder. The direct sum of these isometries over the input labels is again an isometry.
+=decision40 I(X{:}\widehat X)\le\chi_\pi :: Apply compression data processing of Section 37.2 to @readout40 in each label block of @holevo40.
+> I(X{:}\widehat X)=\log M_N-H(X\mid\widehat X) :: Use @envelope with uniform prior on $\mathcal C_N$.
+> H(X\mid\widehat X)\le h_2(p_N)+p_N\log(M_N-1) :: Use Fano's inequality of Section 38.2. Given an error and the guess there are at most $M_N-1$ possible inputs.
+For the four equally likely messages in @photons40, the decoder error alone thus gives a lower estimate on the information in its record. Use the central error first, keeping the same prior in the measured value.
+=compare40 I(X{:}\widehat X)\ge\log4-h_2(0.052)-0.052\log3 :: Insert the reported central probability in @decision40.
+> I(X{:}\widehat X)\gtrsim1.124804\ {\rm nats} :: Evaluate the right side at that probability.
+> 1.124804/\log2\simeq1.62275 :: Convert that lower estimate back to bits.
+The measured central information, $1.629$ bits, exceeds this estimate by about $0.006$ bit. The two quoted measurement errors describe data from the same experiment. Varying the error probability over its quoted range gives a sense of the accuracy with which this comparison can be made.
+=fanoscale40 [DEFINED] f(p)=\big(\log4-h_2(p)-p\log3\big)/\log2 :: Express the lower bound in bits.
+> f(0.050)\simeq1.63435,\qquad f(0.054)\simeq1.61126 :: Substitute the two ends from @photons40.
+This range describes the sensitivity of the bound to the observed error. The relation for the permutation channel is exact with its actual error. Even if the permutations in the codebook fail to form a group, the uniform prior on the codebook is a prior on $S_N$ with zeros elsewhere. We can use @subgroupbounds for $S_N$.
+=converse40 \log M_N\le NI_0+h_2(p_N)+p_N\log(M_N-1) :: Combine @decision40 and @subgroupbounds.
+> \log M_N\le NI_0+\log2+p_N\log M_N :: Use the binary entropy bound after @bbalance and increase the last logarithm.
+> (1-p_N)r_N\le I_0+(\log2)/N :: Subtract the last term and divide by $N$.
+> \limsup_{N\to\infty}r_N\le I_0 :: Divide by $1-p_N$ for large $N$ and use $p_N\to0$.
+A singleton code has rate zero, so those ranks satisfy the bound directly. A rate close to $I_0$ requires a large family of inputs that lose little of this information to the invariant pair.
+### Fixed blocks and a common finite receiver
+Take $0<R<I_0$. For a block of $r$ pairs give every permutation in $S_r$ equal probability. The bound of Section 38.4 on the separately invariant Ising information is independent of $r$. Dividing that bounded remainder by a large enough block length gives the margin needed for coding.
+=block40 [DEFINED] \chi_r=r I_0-I_O(S_r) :: Combine @split40 and @holevo40 at rank $r$.
+> \chi_r\ge r I_0-1.108 :: Use the symmetric Ising heat estimate at the tie in Section 38.4.
+> \chi_r-rR\ge r(I_0-R)-1.108 :: Subtract the desired information per block.
+> \chi_r>rR\quad\text{if}\quad r>1.108/(I_0-R) :: Choose one such integer $r$.
+If the desired gap is $0.01$ nat per pair and the resulting rate is positive, $111$ pairs suffice for the strict inequality. This example requires no numerical identification of the seed information.
+=margin40 111\cdot0.01-1.108=0.002 :: Evaluate the lower bound on the excess in @block40 in nats per block.
+There is a technical restriction on a coding theorem for density matrices. The full field receiver has an infinite-dimensional output algebra. We can preserve the strict inequality by choosing a finite list of receiver operations first. Use the nested type I factors in @exhaust35 for each of the two arcs and each of the fixed $r$ copies. On each factor the unital finite matrix approximations described just before @strong35 include a scalar on the remaining space. Finite products of these tests generate the corresponding product factors by split. For normal states, relative entropy converges from below on such increasing algebras by @twelveresolvetrial and the preceding argument.[^5]
+Denote by $D_{n,k}(h)$ the divergence between $\rho_h$ and the uniform mean after restricting first to the factors of index $n$, then to their finite tests of index $k$. The reference in this restriction is the mean of the restricted states by linearity.
+=finite40 \lim_{n\to\infty}\lim_{k\to\infty}D_{n,k}(h)=D_{\rm rel}(\rho_h\Vert\bar\rho) :: Use both exhaustion limits in @increase35 on this pair of normal states.
+> \lim_{n\to\infty}\lim_{k\to\infty}\frac1{r!}\sum_{h\in S_r}D_{n,k}(h)=\chi_r :: The alphabet is finite and fixed.
+> [DEFINED] \chi_{\rm fin}=\frac1{r!}\sum_{h\in S_r}D_{n,k}(h)>rR :: Choose $n$ so the inner limit exceeds $rR$, then $k$ so the finite sum does too.
+Represent this finite direct sum of matrices by block diagonal matrices on one finite Hilbert space. A receiver from the full matrix algebra can be used there by removing matrix entries between different summands. Write $P_a$ for the projections onto the summands. For all output densities $\rho$ in that representation this removal preserves probabilities.
+=pinchtest40 [DEFINED] \mathcal P(T)=\sum_aP_aTP_a :: Use the orthogonal block projections with sum one.
+> 0\le\mathcal P(T)\le1\quad(0\le T\le1) :: Each positive compression is at most $P_a$.
+> \operatorname{Tr}\rho\mathcal P(T)=\operatorname{Tr}\left[\left(\sum_aP_a\rho P_a\right)T\right] :: Cycle the factors in the matrix trace.
+> =\operatorname{Tr}\rho T :: The density is block diagonal.
+The same linear map sends a complete measurement to a complete measurement since it fixes the identity. On several uses take the products of the projections. This realizes the finite receiver as a measurement of the actual output.
+For a finite alphabet of density matrices $\rho_h^{\rm fin}$ and probabilities $\pi_h$ the classical–quantum coding theorem of Holevo gives reliable transmission at every rate per use strictly below their Holevo information.[^6] Here a use means choosing an entire block permutation. Conditional outputs on successive uses are independent tensor products. The receiver may measure them jointly. The entropy difference in that theorem agrees with our average divergence. Put $\sigma=\sum_h\pi_h\rho_h^{\rm fin}$.
+=matrixchi40 \sum_h\pi_hD_{\rm rel}(\rho_h^{\rm fin}\Vert\sigma)=\sum_h\pi_h\operatorname{Tr}\rho_h^{\rm fin}\log\rho_h^{\rm fin}-\sum_h\pi_h\operatorname{Tr}\rho_h^{\rm fin}\log\sigma :: Expand on the support of the mean, which contains every positive-weight state.
+> =-\sum_h\pi_h S(\rho_h^{\rm fin})-\operatorname{Tr}\sigma\log\sigma :: Use the mean in the second trace.
+> =S(\sigma)-\sum_h\pi_h S(\rho_h^{\rm fin}) :: Use @von with natural logarithms.
+Choose a rate $R_b$ per block strictly between $rR$ and $\chi_{\rm fin}$ in nats. To apply the theorem in bits divide both quantities by $\log2$. For $\ell$ blocks denote the number of messages by $M_\ell'$ and their mean error by $e_\ell$. Each word acts on disjoint blocks as one permutation of $r\ell$ positions.
+=word40 [CITED] \liminf_{\ell\to\infty}\ell^{-1}\log M_\ell'\ge R_b,\qquad e_\ell\longrightarrow0 :: Use the coding theorem with the fixed mixed outputs of @finite40 and joint receiver.[^6]
+> (S_r)^\ell\ \subset S_{r\ell} :: Each letter permutes only its own block of $r$ positions.
+For a codebook the permutations must be distinct. Even if an encoding assigns a word twice, two guesses for that word have effects whose sum is at most the identity. On their common density the two success probabilities sum to at most one. We can therefore retain only messages with success above one half and obtain distinct words. Write $M_\ell''$ for the retained number and $p_\ell''$ for the average error after this deletion.
+=delete40 (M_\ell'-M_\ell'')/2\le M_\ell'e_\ell :: Every deleted message has error at least one half.
+> M_\ell''\ge(1-2e_\ell)M_\ell' :: Rearrange.
+> p_\ell''\le M_\ell'e_\ell/M_\ell''\le e_\ell/(1-2e_\ell) :: The retained total error cannot increase. Assign all deleted effects to any remaining guess for large $\ell$.
+> \liminf_{\ell\to\infty}\ell^{-1}\log M_\ell''\ge R_b :: The extra term $\ell^{-1}\log(1-2e_\ell)$ tends to zero.
+For a prescribed number $N$ of pairs, keep any remaining positions fixed and measure only the coded blocks. The vanishing error bound still applies and the unused fraction tends to zero.
+=permcapacity [DEFINED] \ell=\lfloor N/r\rfloor,\qquad 0\le N-r\ell<r :: Keep the same $r$ as in @block40.
+> \ell/N\longrightarrow 1/r :: Divide the remainder bound by $N$.
+> \liminf_{N\to\infty}N^{-1}\log M_\ell''\ge R_b/r>R :: Use @delete40 and the choice of rate.
+> C_{\rm perm}\ge I_0 :: Let the arbitrary lower rate $R$ increase to $I_0$.
+> C_{\rm perm}=I_0 :: Apply @converse40.
+!LEDGER|R096|The receiver uses the unrestricted tensor pair and may measure many blocks jointly. For each target rate the block size and finite tests are fixed before taking the coding limit.
+### Reading a whole group
+Suppose the permitted messages are all $g>1$ elements of a group and the error is $p$. In this case we can sharpen @converse40 by using the group's own Holevo bound. The difference also bounds the two corrections to the formula for $I_M$.
+=whole40 [DEFINED] d_G=\log g-L_G\ge0 :: Use @average40.
+> d_G\le h_2(p)+p\log(g-1) :: Substitute $\chi_{\rm unif}=L_G$ in @decision40.
+> I_O(G)=NI_0-\log g+d_G :: Insert $L_G=\log g-d_G$ in @split40.
+> 0\le I_M(G)-(NI_0-\log g)=d_G+T_{\rm tw}\le2d_G :: Apply @twist40 and nonnegativity.
+> I_M(G)=NI_0-\log g+o(1)\quad(p\to0,\ p\log g\to0) :: The binary entropy is continuous at zero and the second error term tends to zero.
+If $g$ grows and $p$ merely tends to zero, this argument controls the remainder divided by $\log g$. Section 38.2 obtained the stronger error for cyclic shifts. There are also groups with $\log g<NI_0$ for which the decoder error stays bounded away from zero.
+Take the group exchanging the first two positions and fixing every other one. The two possible states on the first two pairs are faithful by vacuum separation on the split pair and by relabeling. Every additional pair is an independent spectator in the same state $\tau$ for either message. Taking the spectator mean of a measurement effect $B$ produces an effect on the first two pairs alone.
+=spectator40 [DEFINED] B_0=(\operatorname{id}\otimes\tau)(B) :: Average over the unused pairs.
+> 0\le B_0\le1 :: The slice map is positive and unital.
+> (\rho_h\otimes\tau)(B)=\rho_h(B_0) :: The two-pair state is $\rho_h$ for either permutation.
+The best success probability is therefore unchanged by all the spectators. Suppose a sequence of effects $T_n$ on the first two pairs, used to guess the identity wiring $e$ against the exchange $s$, had error tending to zero. In the standard representation of Section 10.4 let $\xi_e,\xi_s$ be the respective unit vectors. A near-certain positive outcome on $\xi_e$ leaves little room for the other outcome even on vectors reached from it by the commutant.
+=nearperfect40 p_n=\tfrac12\big(\rho_e(1-T_n)+\rho_s(T_n)\big) :: Average the two errors with equal prior.
+> \|(1-T_n)\xi_e\|^2=\rho_e((1-T_n)^2)\le\rho_e(1-T_n)\le2p_n :: The positive contraction $1-T_n$ dominates its square.
+> \|(1-T_n)B'\xi_e\|\le\|B'\|\sqrt{2p_n} :: Commute any fixed bounded $B'$ from the commutant past the effect.
+Since $\xi_e$ separates the algebra, its commutant orbit is dense by Section 10.1. Given $\epsilon>0$, approximate $\xi_s$ within $\epsilon$ by such a $B'\xi_e$. Keep this choice fixed as the error decreases.
+=swapfloor40 \|(1-T_n)\xi_s\|\le\epsilon+\|B'\|\sqrt{2p_n} :: Use contraction on the difference and @nearperfect40 on the approximant.
+> \limsup_n\|(1-T_n)\xi_s\|\le\epsilon :: Take $p_n\to0$.
+> \rho_s(1-T_n)\longrightarrow0 :: Let $\epsilon$ tend to zero and use Cauchy–Schwarz against the unit vector.
+> \rho_s(T_n)\longrightarrow1 :: Use normalization.
+> \rho_s(T_n)\le2p_n\longrightarrow0 :: The second error in @nearperfect40 requires the opposite limit.
+No such sequence exists. Thus the error has a positive lower bound independent of the number of spectators. Yet for a large bank the order condition holds.
+=ordercheck40 \log g=\log2 :: The only nonidentity element is the one exchange.
+> \log g<NI_0\quad(N>\log2/I_0) :: Multiply the condition by the positive seed information.
+### What was tried and failed
+A second obstruction comes from trying to assemble a decoder out of separate row measurements. Consider a model for two row labels $a,b$, independent and uniform on $\{-1,1\}$. Encode them into a single qubit using the horizontal and vertical spin matrices $X,Z$ of Section 1.2 normalized to eigenvalues $\pm1$. Each label separately has a good measurement.
+=qubit40 [DEFINED] \rho_{ab}=\tfrac12\big(1+(aX+bZ)/\sqrt2\big) :: Take the Bloch direction halfway between the two specified spin directions.
+> (aX+bZ)^2=X^2+Z^2+ab(XZ+ZX)=2\mathbf1 :: The two matrices anticommute.
+> \rho_{ab}^2=\rho_{ab},\qquad\operatorname{Tr}\rho_{ab}=1 :: Expand the square and use tracelessness of the spin matrices.
+> \operatorname{Tr}(\rho_{ab}X)=a/\sqrt2,\qquad\operatorname{Tr}(\rho_{ab}Z)=b/\sqrt2 :: Use the same spin traces and $\operatorname{Tr}(XZ)=0$.
+The probability that the $X$ measurement gives $a$ uses the projector $(1+aX)/2$. The $Z$ measurement for $b$ has the same success. Multiplying those probabilities predicts a joint success that exceeds the maximum of any single measurement.
+=joint40 p_a=p_b=\tfrac12(1+1/\sqrt2) :: Take the means of the two projectors with @qubit40.
+> p_a p_b=\tfrac14(1+1/\sqrt2)^2\simeq0.72855 :: Multiply the separate success probabilities.
+> \tfrac14\sum_{a,b}\operatorname{Tr}(\rho_{ab}E_{ab})\le\tfrac14\sum_{a,b}\operatorname{Tr}E_{ab} :: For joint effects $E_{ab}$ use $\rho_{ab}\le1$.
+> =\tfrac14\operatorname{Tr}\mathbf1=\tfrac12 :: Sum the effects on the two-dimensional space.
+This upper bound is attained by sharing the weight of the four rank-one projections equally.
+=attain40 \sum_{a,b}\rho_{ab}=2\mathbf1 :: In @qubit40 both signed terms sum to zero.
+> [DEFINED] E_{ab}=\rho_{ab}/2 :: These positive effects now sum to the identity.
+> \tfrac14\sum_{a,b}\operatorname{Tr}(\rho_{ab}E_{ab})=\tfrac18\sum_{a,b}\operatorname{Tr}\rho_{ab}^2=\tfrac12 :: Each input is a rank-one projection.
+!LEDGER|R097|The first failed step was to multiply successes of separate row measurements on the same output. Equation @joint40 rules out the resulting guarantee even for a qubit.
+The capacity theorem supplies a single joint measurement for the chosen code. For a prescribed permutation group we still need a way to use the separate row tests without performing incompatible measurements together.
+## 40.3 | A transitive group with sublinear information
+The code of Section 40.2 can use an arbitrary subset of permutations. The symmetry of the fixed theory requires a whole group. A suitable group should contain enough choices to remove almost all the information between the banks, and should be small enough that the twist contribution in @subgroupbounds stays small as well. The construction below uses groups acting transitively, so every copy can move to every position. At each rank the model uses A4001. We use A4002 to bound information before imposing the symmetry.
+### Finding the column of one row
+Partition the $N=bm$ pairs into $b$ blocks of $m$ identical experiments. Begin with the subgroup $H=S_b$ that permutes whole blocks. Let $X=(X_1,\ldots,X_b)$ be a uniform random permutation of the column blocks, with row block $i$ paired to column block $X_i$. The alphabet has size $b!$. We take both $m$ and $b$ to infinity so that $(\log b)/m\to I_0$. The aim is to recover almost all of $\log(b!)$ as Holevo information, with an error of smaller order than $bm$.
+Take first $b=7$ and $m=5$, with each row a uniform string of five bits copied perfectly in its partner column. Group the columns into bins of sizes three, three and one. Suppose a helper reveals only the bin of the true column for the selected row.
+%rowbins40
+In a bin of size three, the true column always matches. Each other column matches the given row with probability $1/32$, independently of the other false column. Guess uniformly among all matches. With one false match the error is one half, and with two it is two thirds.
+=bitbin40 [DEFINED] p=2^{-5}=1/32 :: Each false column is a separate uniform string.
+> \Pr(\text{one false match})=2p(1-p) :: Either candidate alone matches.
+> \Pr(\text{two false matches})=p^2 :: Multiply independent probabilities.
+> p_{\rm err}=\tfrac12\,2p(1-p)+\tfrac23p^2 :: Condition on the number of false matches.
+> =p-p^2/3=95/3072\simeq0.03092 :: Substitute $p=1/32$.
+Revealing the bin can make decoding easier even if the whole permutation is hard to reconstruct. We measure how much assistance the helper would provide and include that amount in the final uncertainty. For quantum records we need a test of a proposed partnership and a way to use several such tests on the same row.
+Choose fixed rates $0<R<R'<I_0$. Restrict the single Ising pair to finite tests on its two diamonds as in @increase35. Write $\rho$ for the resulting joint density and $\sigma$ for the product of its marginals. The strict margin permits fixing the same finite tests before choosing $m$. Separation on the joint algebra makes the restricted joint state faithful. The product is faithful by the same property on each factor.
+=pairtest40 D_{\rm rel}(\rho\Vert\sigma)>R' :: Take the two increasing limits in @increase35 up to this strict threshold, using @twelveresolvetrial as in @finite40.
+> [DEFINED] R''=\tfrac12(R'+D_{\rm rel}(\rho\Vert\sigma)) :: Choose a rate strictly between the threshold and the tested divergence.
+> R'<R''<D_{\rm rel}(\rho\Vert\sigma) :: The arithmetic mean lies inside the interval.
+The direct part of the quantum Stein lemma gives a binary test of independent repetitions of two fixed density matrices. It permits a false acceptance exponent strictly below their relative entropy while the probability of rejecting a true match tends to zero.[^7] Take $T_m$ as the effect for accepting a proposed partnership. If necessary pinch into the finite blocks by @pinchtest40.
+=stein40 [CITED] 0\le T_m\le1,\qquad\alpha_m=\operatorname{Tr}\rho^{\otimes m}(1-T_m)\longrightarrow0 :: Use the true joint state as the first hypothesis.[^7]
+> [DEFINED] q_m=\operatorname{Tr}\sigma^{\otimes m}T_m :: False acceptance on independent blocks.
+> [CITED] \limsup_m m^{-1}\log q_m\le-R'' :: The direct assertion applies by @pairtest40.[^7]
+> q_m\le e^{-mR'}\quad\text{for all sufficiently large }m :: Use the strict gap $R''-R'$.
+If the correct column is $j$, each test comparing row $i$ to another column uses the second member of an independent source block. This is true for every complete assignment with $X_i=j$. It remains true after averaging over the assignments in that event.
+=marginal40 [DEFINED] Y=\bigotimes_{\ell=1}^b(A_\ell^{(m)}\otimes C_\ell^{(m)}) :: Denote the whole finite output register by $Y$, with $m$ copies of each finite test in a block.
+> \rho_{A_i^{(m)} C_j^{(m)}\mid X_i=j}=\rho^{\otimes m} :: All $m$ positions have their assigned partners.
+> \rho_{A_i^{(m)} C_k^{(m)}\mid X_i=j}=\sigma^{\otimes m}\quad(k\ne j) :: Distinct source blocks have product marginals.
+These marginal identities are enough for the position decoder of Qi, Wang and Wilde.[^9] We use it for one row at a time. Partition the $b$ columns into successive bins of size at most $K=\lfloor e^{mR}\rfloor$. Fill each bin to that size before starting another. Let $J_i$ be the bin containing $X_i$. Given $J_i$, embed $T_m$ on row $i$ and each candidate column $k$ in the bin, with identities on unused registers. Call the resulting effect $T_k^{(i)}$.
+The individual effects can add up to more than the identity. To normalize the sum $S$, invert its square root on the support and define the inverse as zero on the kernel. This prescription gives equal shares to matches in the commuting example of @bitbin40.
+=decoder40 [DEFINED] S=\sum_{k\in J_i}T_k^{(i)},\qquad\Lambda_k=S^{-1/2}T_k^{(i)}S^{-1/2} :: Identify a bin with its set of column positions.
+> \Lambda_k\ge0 :: Positivity under conjugation.
+> \sum_{k\in J_i}\Lambda_k=S^{-1/2}SS^{-1/2}=\operatorname{supp}S :: Sum on the nonzero eigenspaces of $S$.
+> [DEFINED] \Lambda_{\rm fail}=1-\operatorname{supp}S :: Complete the measurement by a failure outcome.
+Assign failure to any guess in the bin. For true column $j$ the error is then bounded by the mean of $1-\Lambda_j$. The Hayashi–Nagaoka inequality bounds this error operator by a sum involving just the separate binary tests. Its two inputs are a positive contraction $T$ and an arbitrary positive $B$, with the same support convention for the inverse.[^8]
+=hn40 [CITED] 1-(T+B)^{-1/2}T(T+B)^{-1/2}\le2(1-T)+4B :: Set the free positive parameter in the operator inequality to one.[^8]
+> 1-\Lambda_j\le2(1-T_j^{(i)})+4\sum_{k\in J_i,\ k\ne j}T_k^{(i)} :: The true effect is a contraction by @stein40 and the remaining sum is positive.
+Take the conditional expectation of this bound. Each term involves only one pair of blocks, so @marginal40 suffices even though the effects share the same row.
+=rowerror40 \Pr(\widehat X_i\ne j\mid X_i=j)\le2\alpha_m+4(\#J_i-1)q_m :: Apply @hn40 to @marginal40 with the bin given.
+> \le2\alpha_m+4e^{mR}e^{-mR'} :: Use $\#J_i\le K$ and @stein40 for large $m$.
+> [DEFINED] e_m=2\alpha_m+4e^{-m(R'-R)}\longrightarrow0 :: Both terms tend to zero since $R<R'$.
+The estimate is uniform in the row, true column and size of the last bin. In the finite string example the equal-string test has no false rejection. The operator estimate applies there too, with a looser answer than the exact decision calculation.
+=loose40 2\alpha_5+4(3-1)q_5=0+8/32=1/4 :: Use the first line of @rowerror40 for a full bin in @bitbin40.
+> 95/3072<1/4 :: The exact value used the distribution of the number of matches.
+### Removing the bin information
+For a classical variable $U$ and a finite quantum register $Y$ define $H(U\mid Y)=S(UY)-S(Y)$ in their joint state.
+The occupied values of the classical label give orthogonal blocks of weights $p_u$ and normalized conditional densities $\rho_u$, even when the output densities alone have overlapping supports.
+=label40 S(UY)=H(U)+\sum_u p_u S(\rho_u) :: Apply the entropy of orthogonal blocks in Section 27.2.
+> H(U\mid Y)=H(U)-I(U{:}Y) :: Subtract $S(Y)$ and use @info.
+> I(U{:}Y)=S\left(\sum_u p_u\rho_u\right)-\sum_u p_u S(\rho_u) :: Insert the first entropy identity.
+> =\sum_u p_u D_{\rm rel}\left(\rho_u\ \middle\Vert\ \sum_v p_v\rho_v\right) :: Use @matrixchi40.
+In particular, the mutual information with a classical label is the finite version of @holevo40. It is at most $H(U)$ since the mean dominates $p_u\rho_u$ for each occupied label. Conditioning also on a classical bin means taking a weighted average over that bin. This follows by subtracting the two entropies that carry the same bin label.
+=given40 H(X_i\mid Y,J_i)=S(X_iYJ_i)-S(YJ_i) :: Definition with both registers present.
+> =\sum_j\Pr(J_i=j)\big[S(X_iY\mid J_i=j)-S(Y\mid J_i=j)\big] :: Use @label40 twice and cancel the entropy of the bin probabilities.
+> =\sum_j\Pr(J_i=j)H(X_i\mid Y,J_i=j) :: Use the conditional state in each bin of positive probability.
+The position is uniform within each occupied bin because $X_i$ is uniform over columns. The measurement of @decoder40 depends only on the revealed bin and the prescribed row. Data processing bounds the uncertainty before measurement by that left after the guess. Apply the conditional error bound within this bin. A singleton bin has zero remaining uncertainty.
+=conditional40 H(X_i\mid Y,J_i=j)\le H(X_i\mid\widehat X_i,J_i=j) :: Subtract the measured information inequality in @decision40 from the common input entropy using @label40.
+> \le\log2+e_m\log K :: Bound the entropy of the error bit by $\log2$. On error there are at most $K$ choices, and @rowerror40 bounds the conditional error after averaging.
+> H(X_i\mid Y,J_i)\le\log2+e_m\log K :: Average by @given40.
+Since $J_i$ is a function of the position, appending it to $X_i$ just relabels the occupied blocks. There is no change to the nonzero spectrum. Put $t=\lceil b/K\rceil$, the number of bins. The uncertainty without assistance has the following bound.
+=unassisted40 H(X_i\mid Y)=S(X_iJ_iY)-S(Y) :: Append the deterministic label.
+> =H(J_i\mid Y)+H(X_i\mid Y,J_i) :: Insert and subtract $S(J_iY)$.
+> \le H(J_i)+\log2+e_m\log K :: Apply @conditional40 and nonnegativity of the relative entropies in @label40.
+> \le\log t+\log2+e_m\log K :: Comparing the bin law to the uniform law gives $\log t-H(J_i)\ge0$.
+To add the bounds, keep every conditional entropy on the same unmeasured output $Y$. The result we need is the strong subadditivity inequality with one classical label. It follows directly by restricting a comparison on the register and the earlier labels. Write $X_{<i}$ for the preceding entries of the permutation.
+=rows40 I(X_i{:}Y X_{<i})\ge I(X_i{:}Y) :: Restrict the joint state and its product reference to $X_iY$ by @restrictrel, using @holevo40 and @label40.
+> H(X_i\mid Y X_{<i})\le H(X_i\mid Y) :: Subtract both sides from $H(X_i)$.
+> H(X\mid Y)=\sum_{i=1}^b H(X_i\mid Y X_{<i}) :: Telescope the successive differences $S(X_1\ldots X_iY)-S(X_{<i}Y)$.
+> H(X\mid Y)\le\sum_{i=1}^b H(X_i\mid Y) :: Apply the second line to each term.
+In particular, no product of the row measurements enters the sum. We now estimate the uncertainty about the entire permutation. The register $Y$ retains only finite tests, so the corresponding mutual information is at most the loss $L_H$ of the uniform block group by restriction. The prior entropy of the permutation is $\log(b!)$.
+=permerror40 0\le\log(b!)-L_H\le\log(b!)-I(X{:}Y) :: Use @subgroupbounds and restrict the states in @holevo40.
+> \log(b!)-I(X{:}Y)=H(X\mid Y) :: Use @label40 on the permutation label.
+> \log(b!)-L_H\le b(\log t+\log2+e_m\log K) :: Apply @rows40 and @unassisted40.
+The reveal of one bin accounts for the term $\log t$ per row. With the rate $R$ fixed below $I_0$, eventually $b$ exceeds $e^{mR}$, since $(\log b)/m\to I_0$. The rounding of the bin sizes then affects the logarithm by at most a constant.
+=binrate40 e^{mR}/2\le K\le e^{mR}\le b :: For large $m$ the number rounded down is at least two.
+> t\le b/K+1\le 2b/K :: Round up and use $b/K\ge1$.
+> \log t\le\log b-mR+\log4 :: Substitute the lower bound on $K$.
+> 0\le\frac{\log(b!)-L_H}{bm}\le\frac{\log b}{m}-R+\frac{\log8}{m}+e_mR :: Divide @permerror40 by $bm$ and insert both estimates.
+> \limsup\frac{\log(b!)-L_H}{bm}\le I_0-R :: Use @rowerror40 at fixed rates and fixed finite tests.
+For every $R<I_0$ with $R>0$ the construction permits a fresh choice of $R'$ and the finite tests. We decrease the gap only after the large-block limit. This proves $L_H=\log(b!)-o(bm)$ without giving the receiver the bins.
+### The size of the group
+Permuting whole blocks leaves every within-block position in its own orbit. To allow a detector label to move to any other position, give every block an independent cyclic shift and allow the blocks to change places. More generally take $K_0\le S_m$ acting inside a block. The group of these combined operations is the wreath product of $K_0$ with $S_b$. After a block exchange the internal operations follow the blocks. This action of $S_b$ on the $b$ factors is the meaning of the semidirect product below.
+=wreath40 [DEFINED] G=K_0\wr S_b=(K_0)^b\rtimes S_b :: Write an element as $(k_1,\ldots,k_b,\pi)$.
+> (i,a)\longmapsto(\pi(i),k_i(a)) :: For input block $i$, first move position $a$ by its own permutation.
+> (i,a)\longmapsto(\sigma(\pi(i)),l_{\pi(i)}(k_i(a))) :: Apply $(l_1,\ldots,l_b,\sigma)$ next. This again has the stated form.
+> g=\#G=(\#K_0)^b b! :: The block image determines $\pi$, and every internal action is then determined by its source block.
+For cyclic shifts of triples, each internal permutation has three choices. The two blocks below can exchange places or remain in their original positions.
+%wreath40
+=triple40 \#(C_3\wr S_2)=3^2\cdot2!=18 :: Count independent choices in @wreath40.
+> \# S_6=6!=720 :: All permutations would also allow breaking a triple into different blocks.
+For fixed block size we can already estimate the information by the thermal method of Section 38.4. Let $Z(t)=\operatorname{Tr}\exp(-tL)$ be the unshifted heat trace of one full Ising seed, and $Z_{m,K_0}(t)$ the corresponding trace on the invariant space of one block. The invariant projection on that space averages over $K_0$. After applying it independently in each block, the remaining projection symmetrizes the blocks.
+=blockheat40 Z_{m,K_0}(t)=\frac1{\#K_0}\sum_{h\in K_0}\prod_{C\text{ cycle of }h} Z((\#C)t) :: As in @fixed35 a permutation trace identifies energy labels around each cycle. No vacuum shift is included.
+> H_{O_G}=\operatorname{Sym}^b\big((H_{F_1}^{\otimes m})^{K_0}\big) :: The second projection preserves the range of the first by @wreath40.
+> [DEFINED] \beta=4\operatorname{arsinh}1 :: The heat parameter $2s$ of @frame35 at $x=1/2$ since $\cosh(\operatorname{arsinh}1)=\sqrt2$.
+> I_O(G)\le\sum_{j\ge1}\frac{Z_{m,K_0}(j\beta)-1}{j} :: Use the symmetric power estimate of Sections 38.4–5 on the projected block space.
+The compression there takes place on the original tensor vacuum. The projection here commutes with the geometric motion since all permutations commute with total energy and interval motions. The block space has a unique vacuum and finite heat trace at every positive time by the finite sum in @blockheat40. Thus the series converges for fixed $m,K_0$ independently of $b$. The space used here consists solely of the invariant part of a tensor power.
+A small example separates the two projections. Let the seed heat operator have eigenvalues $1,1/2$, and take $m=b=2$ with the exchange allowed inside each block. Its symmetric square has eigenvalues $1,1/2,1/4$. In the next symmetric square there is one state per unordered pair of these values.
+=heatexample40 Z_{2,C_2}(t)=1+1/2+1/4=7/4 :: Use the symmetric two-copy calculation of @swap35.
+> Z_{2,C_2}(2t)=1+1/4+1/16=21/16 :: Square each block eigenvalue.
+> \operatorname{Tr}_{\rm inv} e^{-t L_{\rm total}}=\tfrac12[(7/4)^2+21/16]=35/16 :: Apply @swap35 to the two blocks.
+The bounded series at fixed $m$ gives little control of $I_M(G)$. The term $\log g$ in @subgroupbounds grows too fast. We can see the required scale without an asymptotic formula for factorials. Since $\log x$ is increasing, its integral from one to $b$ lies between the left and right sums at unit mesh.
+=factorial40 \log(b!)-\log b\le\int_1^b\log x\,dx\le\log(b!) :: Compare the heights on each unit interval.
+> \int_1^b\log x\,dx=b\log b-b+1 :: Use the primitive $x\log x-x$.
+> \log(b!)=b\log b-b+O(\log b) :: The two sums differ by $\log b$.
+> \frac{\log g}{bm}=\frac{\log(\#K_0)+\log b-1+O((\log b)/b)}m :: Insert the order from @wreath40.
+For fixed $m$ this ratio diverges. Let $K_0=C_m$ and choose a growing length. Its cyclic shifts and the block permutations act transitively since we can choose the target block and then the desired position in it.
+=length40 [DEFINED] m=\left\lceil\frac{\log b}{I_0}\right\rceil,\qquad N=bm,\qquad c=N/2 :: Take $b$ tending to infinity and use $I_0>0$.
+> (m-1)I_0<\log b\le mI_0 :: Use the ceiling inequality.
+> 0\le I_0-(\log b)/m<I_0/m :: Divide by the positive length.
+> \frac{\log(b!)}N\longrightarrow I_0 :: Insert this ratio in @factorial40 with $\#K_0=1$.
+> \frac{\log g}N=\frac{\log(b!)}N+\frac{\log m}{m}\longrightarrow I_0 :: Each block now has $m$ possible shifts.
+For scale, take an illustrative rate $0.4$ in place of $I_0$ in the block-length prescription. It makes the approach to this limit quite slow. The entries below use $\log\Gamma(b+1)$ for $\log(b!)$, so even the last entry requires no large integer factorial.
+=sizes40 \begin{array}{r|r|r}b&m&\log g/(bm)\\\hline10&6&0.55037\\100&12&0.51019\\10^4&24&0.47454\\10^8&47&0.45257\\10^{16}&93&0.43413\end{array} :: Evaluate $(b\log m+\log(b!))/(bm)$ with the indicated illustrative rate.
+The thermal estimate has a difficulty precisely when $m$ grows. Even its first summand includes the contribution of the identity of $C_m$. For the next numerical comparison alone, take the single-seed square assumptions of Section 36.3 and the double-cover period of Section 36.7.
+!INPUT|A4003|
+At the square period the theta constants in @sevenisingtheta have a fixed ratio. Use the notation of Section 7.2 with the argument $y=1$ suppressed.
+=seedtrace40 \vartheta_2/\vartheta_3=2^{-1/4} :: The fourth power is the cross-ratio $1/2$ by Section 36.7. Take the positive root.
+> \vartheta_4=\vartheta_2 :: Set $y=1$ in @sevenpoisson.
+> H(1)^3=\vartheta_3^3\,2^{-1/2}/2 :: Use @sevenoddprod with the two ratios.
+> H(1)=2^{-1/2}\vartheta_3 :: Take the positive cube root.
+> Z_1(1)=\frac{1+2\cdot2^{-1/4}}{2\cdot2^{-1/2}}=2^{1/4}+2^{-1/2} :: Use the shifted seed trace of @sevenisingtheta.
+The direct estimate on $I_0$ uses this shifted trace. The identity term of @blockheat40 uses the unshifted trace at a different temperature. Already the vacuum and spin primary supply enough weight there.
+=heatgap40 I_0\le\log Z_1(1)-\frac{2G_{\rm Cat}}{3\pi} :: Use Section 36.3 with charge $1/2$ and its square normalization under A4003.
+> \log(2^{1/4}+2^{-1/2})-\frac{2G_{\rm Cat}}{3\pi}<0.46 :: Use @seedtrace40 and $G_{\rm Cat}>1-1/9$ by the alternating series of Section 36.1.
+> Z(\beta)\ge1+e^{-\beta/8}>1.64 :: The spin primary has dimension $1/8$ in @lightweights35. Use $\beta=4\operatorname{arsinh}1$.
+> \log Z(\beta)>\log(1.64)>0.49 :: Take natural logarithms.
+The identity contribution now gives a growing lower bound on the right side of the thermal estimate. Every term in the series is nonnegative by the vacuum.
+=heatloss40 Z_{m,C_m}(\beta)-1\ge Z(\beta)^m/m-1 :: Keep the identity permutation in @blockheat40.
+> \log\frac{Z(\beta)^m}{mN}=m\log Z(\beta)-\log b-2\log m :: Use $N=bm$.
+> \ge m(\log Z(\beta)-I_0)-2\log m :: Insert @length40.
+> \longrightarrow+\infty :: Use @heatgap40 and $\log m=o(m)$.
+Thus this particular upper estimate eventually exceeds $N$. We can dispense with A4003 for the information limit. The position tests give the needed control without evaluating any thermal weight.
+### From the block tests to the full theory
+Keep the lengths @length40. For the subgroup $H$ of block permutations the entropy bound @binrate40 has the required growth of $b$. The full wreath group contains $H$, so its separately invariant detector algebras are smaller. By restriction the ordinary information there can only decrease.
+=criticalgroup \log g=NI_0+o(N) :: Use @length40.
+> L_H=\log(b!)-o(N)=NI_0+o(N) :: Let $R$ increase to $I_0$ after @binrate40 and use @length40.
+> 0\le I_O(G)\le I_O(H)=NI_0-L_H=o(N) :: Apply @restrictrel to the nested detector algebras and then @split40.
+> 0\le T_{\rm tw}(G)\le\log g-NI_0+I_O(G)=o(N) :: Apply @subgroupbounds to $G$ itself.
+> I_M(G)=I_O(G)+T_{\rm tw}(G)=o(c) :: Add the terms and use $N=2c$.
+This is a bound on the ordinary information of the full diagonal extension of the fixed chiral net. We still need to check the torus trace and decide whether the construction has simply divided the system into independent conformal factors.
+### A torus trace in two stages
+The compression of @blockheat40 includes only the invariant vacuum space. The trace of the full theory in @criticalgroup must include all projected cycle sectors. We can construct it in two stages. A normal subgroup is preserved by conjugation. The internal shifts form such a subgroup since a block permutation just reorders the shifts. Fixing the shifts first leaves a symmetric group acting on identical chiral fixed nets.
+=stages40 [DEFINED] U_m=(V^{\otimes m})^{C_m} :: Use one chiral fixed net per block.
+> (V^{\otimes bm})^{(C_m)^b}=U_m^{\otimes b} :: Average independently over the internal shifts.
+> D=(U_m^{\otimes b})^{S_b} :: An element fixed by the two sets of generators is fixed by their products.
+> [CITED] \mu_{U_m}=m^2 4^m :: Use the finite fixed-point theorem as in @index40.[^2]
+> [CITED] \mu_D=(b!)^2(m^2 4^m)^b=g^2 4^N :: The first fixed net is completely rational, so the theorem applies again to the proper permutation action.[^2]
+Each stage has a nontrivial seed and faithful action, with a trivial action allowed for a group of order one. Positivity of energy and modular reflection pass to the invariant subspace as in Section 40.1. The first seed has the full diagonal Ising trace $f(\tau)$ on the upper half plane. The second seed has the full diagonal trace constructed from $U_m$. To distinguish the two projections, write $K$ for the group in a stage, either $C_m$ or $S_b$, and $c_s$ for the chiral charge of its seed.
+The permutation sector theorem gives one decomposition for each orbit of decorated spatial permutations. In the cyclic case the spatial permutation runs through every power of the generating cycle. The cycle lengths can be smaller than $m$. In the symmetric case permutations of equal decorated cycles also belong to the stabilizer.[^2] Pairing each chiral piece with its conjugate and using @pair35 gives the paired stabilizer invariants. Summing the orbits of decorations gives the full centralizer projection as in @class35, with $K$ in place of $S_N$. The weight for temporal and spatial permutations that commute is therefore $1/\#K$.
+For example, let $m=6$ and take $s$ to be the square of the six-cycle $t=(1\,2\,3\,4\,5\,6)$. The two spatial cycles of $s$ are joined by the temporal step $t$. A label in the first cycle returns there after two steps, one place ahead.
+=shortcycle40 s=t^2=(1\,3\,5)(2\,4\,6) :: Apply the generating permutation twice.
+> d=3,\qquad a=2,\qquad t^a=s^1 :: There are two cycles of length three and a residual shift of one.
+> \tau_{\rm cover}=(2\tau+1)/3 :: Divide the two-step return period by the spatial period in Section 35.2.
+In general take a joint orbit $B$ of a commuting pair $s,t$. Commutation sends a spatial cycle bijectively onto another of the same length and preserves its order. On the orbit $t$ must permute these spatial cycles transitively, since $s$ never changes cycles. Let $d_B$ be their length and $a_B$ their number. After $a_B$ steps the temporal permutation commutes with a single cyclic action on the chosen cycle, hence is a rotation. Its shift $r_B$ is determined by the image of a single site and is the same on all cycles after transport by $t$.
+=perioddata40 \#B=a_Bd_B,\qquad t^{a_B}=s^{r_B}\ \text{on }B,\qquad 0\le r_B<d_B :: Use the temporal insertion convention of the trace.
+> [CITED] h^{(d)}=h/d+\tfrac{c_s}{24}(d-1/d) :: The chiral lift of a positive-energy seed sector on a cycle of length $d=d_B$.[^10]
+> h^{(d)}-dc_s/24=(h-c_s/24)/d :: Subtract the vacuum shift for $d$ copies on this ray.
+> h^{(d)}-\bar h^{(d)}=(h-\bar h)/d :: The opposite ray has the same shift.
+The chiral phase of a choice of implementer cancels against its conjugate in the diagonal pairing, as in @cyclephase35. Thus the residual rotation gives the spin phase, and the temporal exchange identifies all $a_B$ basis labels in the trace. For this orbit abbreviate $a=a_B,r=r_B$ and write $\tau=u+iv$ with $v>0$.
+=weight40 \exp\big(2\pi i r(h-\bar h)/d\big) :: Phase for the residual rotation.
+> \exp\big(2\pi i (au+r)(h-\bar h)/d\big) :: Multiply by the phase of the $a$ identified labels using @perioddata40.
+> \exp\big(-2\pi av(h+\bar h-c_s/12)/d\big) :: Thermal weight from both shifted exponents.
+> \tau_B=(a\tau+r)/d :: These phases and weights evaluate the seed trace at this modulus.
+Distinct joint orbits impose independent equalities on the seed labels. Multiplying the seed traces and summing the commuting pairs therefore gives the new full trace. Denote the operation on a seed trace by $\mathcal Z_K$.
+=tracestage40 \mathcal Z_K[f](\tau)=\frac1{\#K}\sum_{\substack{s,t\in K\\st=ts}}\prod_{B\in{\rm Orb}\langle s,t\rangle}f\left(\frac{a_B\tau+r_B}{d_B}\right) :: Use @weight40 on each orbit and the centralizer average.
+> Z_{M_G}(\tau)=\mathcal Z_{S_b}\big[\mathcal Z_{C_m}[f]\big](\tau) :: Apply the two sector descriptions to @stages40.
+Each imaginary part is positive and the sums are finite for fixed $m,b$. Thus convergence at all positive heights passes to the next stage. Modular invariance also requires a check of changes of basis on the underlying torus. This check depends only on the seed trace and the group of each stage.
+The periods $1,\tau$ label the two generators of the base lattice. On $B$ the action of $1$ is $s$ and the action of $\tau$ is $t^{-1}$. The inverse reflects the convention for a temporal insertion in the trace. A period of the connected cover returns a specified site to itself. In the following test $p,q$ are integers.
+=lattice40 s^p t^{-q}x=x\quad(x\in B)\ \Longrightarrow\ q=ka_B :: The temporal action on the spatial cycles is a cycle of length $a_B$.
+> s^p t^{-ka_B}x=s^{p-kr_B}x :: Use @perioddata40.
+> s^{p-kr_B}x=x\quad\Longleftrightarrow\quad p-kr_B=l d_B\quad(l\in\mathbb Z) :: A full spatial cycle is the least positive return.
+> p+q\tau=l d_B+k(r_B+a_B\tau) :: This exhibits an oriented basis of all return periods.
+Change the base lattice first by a translation of the period ratio and then, separately, by signed inversion. Each replaces the pair by another commuting pair in the same group. The new spatial generator and the inverse of the new temporal generator are the actions of the two new periods.
+=basis40 (1,\tau+1)\quad\Longrightarrow\quad(s',t')=(s,ts^{-1}) :: The second new action is $st^{-1}$.
+> (\tau,-1)\quad\Longrightarrow\quad(s',t')=(t^{-1},s) :: The actions of the new periods are $t^{-1}$ and $s^{-1}$.
+> (s,t)=(s',t's')\quad\text{or}\quad(s,t)=(t',(s')^{-1}) :: Invert the two replacements, respectively.
+Consequently each replacement is bijective on commuting pairs and preserves their joint orbits. The return lattice in @lattice40 is intrinsic to the action on each orbit. Its two oriented bases are related by an integer matrix with integer inverse and positive determinant, hence determinant one. Rescaling the new base periods to give the first length one leaves the ratio unchanged. The seed modular invariance after @modbasis35 gives equality of the two seed values on that orbit. Translation and signed inversion generate all oriented changes of basis by the Euclidean algorithm in and after @periods35.
+=modular40 \mathcal Z_K[f](\tau+1)=\mathcal Z_K[f](\tau) :: Relabel the summands in @tracestage40 by the first replacement in @basis40.
+> \mathcal Z_K[f](-1/\tau)=\mathcal Z_K[f](\tau) :: Use the second replacement and normalize by the first period $\tau$.
+> Z_{M_G}(\tau+1)=Z_{M_G}(\tau)=Z_{M_G}(-1/\tau) :: First apply both identities to the Ising trace with $C_m$, then to the resulting trace with $S_b$.
+### A stress test for a tensor product
+The group acts transitively on the underlying copies. To check whether the full model could nevertheless split, consider a tensor product of conformal vacuum theories preserving the two stresses. This means that the vacuum is a product and each chiral generator is the sum of the corresponding factor generators. We use unitary positive-energy factors with local stress implementation, separating vacuum on each diamond and unique vacuum, as in A4001. The number of independent states created by a stress at level two bounds the number of nontrivial factors.
+First suppose the right weight is zero. A spatial cycle longer than one in either stage would have strictly positive right vacuum shift, by @perioddata40. At the identity permutation the only seed state with weight zero on that ray is the vacuum. Its tensor power transforms trivially under the stabilizer. Thus at each stage only the vacuum chiral sector contains a zero-weight vector. The diagonal pairing forces the left state into the vacuum module of $D$.
+This module is the $G$-invariant part of the chiral tensor vacuum module by @stages40. In the chiral Ising vacuum of Sections 7.2 and 35.1 all positive levels are integers. The first raising mode kills the vacuum, and the level-two subspace is generated by the second raising mode. Therefore a level-two vector of the tensor vacuum has one copy excited. Write $\Omega$ for the tensor vacuum and $L_{-2}^{(i)}$ for that generator in copy $i$.
+=stress40 [DEFINED] v_i=L_{-2}^{(i)}\Omega,\qquad \|v_i\|^2=1/4 :: Use @vacmode with seed charge $1/2$.
+> \langle v_i,v_j\rangle=0\quad(i\ne j) :: Distinct copies carry the nonzero level.
+> h\sum_i a_i v_i=\sum_i a_{h^{-1}i}v_i\quad(h\in G) :: A permutation moves the excited copy.
+> a_i=a_j\quad\text{for every invariant vector and all }i,j :: By transitivity some $h$ carries $j$ to $i$. Compare the coefficient at $i$.
+> \dim H_{(2,0)}=1,\qquad \dim H_{(0,2)}=1 :: The sum of all $v_i$ spans the invariant line. Exchange the chiralities for the second dimension.
+Each factor with positive left charge would contribute its own orthogonal vector at weights $(2,0)$ by @vacmode on its vacuum. The right chiral statement uses $(0,2)$. A factor of charge zero in a chirality has vanishing stress in that chirality. To verify this, write $c_f$ for that factor's charge. For $n>0$ and a real smooth profile $f$ supported inside an arc, take the phase convention of Section 6.3.
+=zerocharge40 \|L_{-n}\Omega_f\|^2=c_f(n^3-n)/12=0\quad(c_f=0) :: Use @vacmode in that factor.
+> \mathsf T(f)\Omega_f=0 :: All other modes already annihilate the vacuum. The smeared expansion on the vacuum converges by Section 6.3.
+> e^{it\mathsf T(f)}\Omega_f=\Omega_f :: The spectral law on the vacuum is concentrated at zero.
+> e^{it\mathsf T(f)}=1 :: Local implementation puts the unitary in a local algebra and the vacuum separates that algebra.
+> \mathsf T(f)=0 :: Uniqueness of the generator.
+A smooth partition of unity on the circle writes a constant profile as a finite sum of these local profiles. By linearity the rotation generator vanishes too. A factor with zero charge in both chiralities therefore has only zero energies and is trivial by uniqueness of the vacuum. The only possible nontrivial tensor decomposition would put all left stress in one factor and all right stress in another.
+A single paired Ising spin primary, summed over its possible positions, is invariant. Write $\sigma_i$ for its unit vector on copy $i$ with all other copies in the vacuum. These states enter the common space of Section 40.1 and hence the full theory.
+=spin40 \left\|\sum_i\sigma_i\right\|^2=N :: Each pair of distinct positions has orthogonal excitations.
+> H_{(1/16,1/16)}\ne\{0\} :: Use the weights of @lightweights35, preserved by the common chiral action.
+> H_{(1/16,0)}=\{0\} :: Right weight zero forces the left vacuum module, with integral left levels.
+In a product separating the two chiralities the first nonzero subspace in @spin40 would require a left weight $1/16$ in the left factor. Tensoring such a state with the vacuum of the right factor would violate the last line. Thus no nontrivial conformal vacuum product preserving the stresses exists for the transitive sequence.
+### A group at every rank
+The special ranks in @length40 suffice for the transitive example. To give an information bound at every sufficiently large integer $N$, allow a short list of fixed positions. Choose the block length using $N$ and keep all complete blocks.
+=padding40 [DEFINED] m=\lceil\log N/I_0\rceil,\qquad b=\lfloor N/m\rfloor,\qquad r=N-bm :: The $r$ remaining copies stay fixed.
+> 0\le r<m,\qquad m=O(\log N) :: Use integer division and the ceiling bound.
+> r/N\longrightarrow0,\qquad bm/N\longrightarrow1 :: Divide by $N$.
+> \log b=\log N-\log m+\log(1-r/N) :: Use $b=(N-r)/m$.
+> (\log b)/m\longrightarrow I_0 :: The first term divided by $m$ tends to $I_0$. Both other terms divided by $m$ vanish.
+The estimate of @binrate40 required only this limit and the divergence of both sizes. The order calculation and the conclusion of @criticalgroup therefore hold on the $bm$ active positions. The group fixes each of the remaining positions. Its average acts on the active tensor factor alone, so on each diamond the range consists of the active invariant algebra tensored with the untouched seed algebras. Indeed the average has this range on elementary tensors and extends normally. Thus we can use additivity for the independent measurements in $O$ and the comparison at the entire rank $N$ for the full extension.
+=allranks40 \log g=bmI_0+o(bm)=NI_0+o(N) :: Fixed positions add no group elements and $r=o(N)$.
+> I_{O,N}=I_{O,bm}+rI_0=o(N) :: Add the independent seed informations by @tensor38.
+> 0\le T_{{\rm tw},N}\le \log g-NI_0+I_{O,N}=o(N) :: Apply @subgroupbounds to the subgroup of $S_N$ fixing the last $r$ positions.
+> I_{M,N}=I_{O,N}+T_{{\rm tw},N}=o(N) :: Add the two bounds by @split40.
+!LEDGER|R098|The transitive sequence has sublinear ordinary information, modular invariant full trace and no nontrivial stress-preserving vacuum product. The construction with fixed positions retains the information estimates.
+The detector banks in the transitive family can therefore have ordinary mutual information growing more slowly than their charge even though the full theory does not split into independent conformal systems. The argument estimates the uncertainty per copy. The absolute uncertainty of the entire permutation and the leading behavior of the full symmetric theory remain separate questions.
+## exercises | Exercises
+### 1. Perfectly copied bits
+Set $q=0$ in Section 40.1. Calculate the information about the exchange and the information between the two banks after averaging the order. Which data retain the latter information?
+### 2. Completing a code
+At some block length a code has $10^4$ messages and average error $0.03$. Estimate the number of distinct words that remain after the deletion in @delete40 and bound their new error. What conclusion follows for a sequence at this same error?
+### 3. A larger bin
+In the noiseless experiment with $m$ independent fair bits per row, let $K$ be the size of the revealed bin. Calculate the success probability when the receiver guesses uniformly among all matches. Evaluate it at $K=3,m=5$.
+### 4. A second period calculation
+In the cyclic stage on six sheets take $s=t^3$ for the same six-cycle $t$ as in @shortcycle40. Compute the connected modulus and the dimension of the invariant chiral stress space for two triples with independent rotations but no block exchange.
+## solutions | Worked solutions
+### 1. Keeping the number of ones
+At zero noise the relative order is known whenever the input bits differ. With a uniform exchange the column order given the two input bits depends only on their count of ones, and this count is read without error from either bank.
+=answerwire40 I_{\rm wire}=\tfrac12\log2 :: Set $M_q=1$ in @wire40.
+> \Pr(\#\text{ones}=0,1,2)=(1/4,1/2,1/4) :: List the three counts among the four equiprobable input pairs.
+> I(A_1A_2{:}C_1C_2)=-2\cdot\tfrac14\log(1/4)-\tfrac12\log(1/2) :: Take the entropy of the shared count. Within any count the output order is independent of the input.
+> =\tfrac32\log2 :: Simplify, giving the original two-bit information less the wiring information.
+### 2. Removing poor messages
+The mean error controls how many messages can have error at least one half. A fixed initial bound alone gives no vanishing-error limit.
+=answerdelete40 M_\ell''\ge(1-2\cdot0.03)10^4=9400 :: Apply @delete40.
+> p_\ell''\le0.03/0.94\simeq0.03192 :: Divide the total error by the lower bound on the number retained and round upward.
+### 3. Multiple matches
+Let $j$ count false matches. Conditional on a row the false columns are independent uniform strings, and the true column always matches. Use the identity that replaces a binomial coefficient divided by $j+1$ by one of order $K$.
+=answermatches40 [DEFINED] p=2^{-m},\qquad\Pr(j)=\binom{K-1}{j}p^j(1-p)^{K-1-j} :: Match exactly $j$ of the $K-1$ false columns.
+> \frac1{j+1}\binom{K-1}{j}=\frac{(K-1)!}{(j+1)!(K-1-j)!}=\frac1K\binom K{j+1} :: Write the factorials.
+> p_{\rm succ}=\sum_{j=0}^{K-1}\frac{\Pr(j)}{j+1} :: Share the success among the true and false matches.
+> =\frac1{Kp}\sum_{l=1}^K\binom Kl p^l(1-p)^{K-l} :: Put $l=j+1$ and supply the missing power of $p$.
+> =\frac{1-(1-p)^K}{Kp} :: Subtract the $l=0$ term $(1-p)^K$ from the binomial expansion of one.
+> p_{\rm succ}\big|_{K=3,m=5}=1-95/3072 :: Use $p=1/32$ and compare with @bitbin40.
+### 4. Orbits of the time step and of the group
+The time step still acts transitively in the first example. In the separate question about stress vectors the group without exchanges has two orbits on the six copies.
+=answerperiod40 t^3=(1\,4)(2\,5)(3\,6) :: Advance each position by three.
+> d=2,\quad a=3,\quad r=1 :: The three spatial cycles close after three time steps with shift $t^3=s$.
+> \tau_B=(3\tau+1)/2 :: Apply @weight40.
+> \dim\operatorname{span}\{v_i\}_{i=1}^6{}^{\,C_3\times C_3}=2 :: The invariant coefficients in @stress40 are constant on each triple, independently.

@@ -1,0 +1,61 @@
+7-torus|torus|-|7.1|Surface formed by identifying each pair of opposite edges of a parallelogram by translation. A rectangle gives the untwisted case.||tori
+7-cycle|cycle|-|7.1|Closed path on the torus. The two basic cycles of a rectangle run once around its spatial and Euclidean time directions.||cycles,fundamental cycles
+7-marking|marking|-|7.1|Ordered choice of two oriented cycles generating the period lattice. Their order and directions determine the modulus.||marked cycles
+7-modulus|torus modulus|\tau=\mathrm i z|7.1|Ratio of the second marked period to the first, with the orientation chosen to give a positive imaginary part. On an untwisted rectangle this ratio is purely imaginary.|τ|marked modulus
+7-circumference|circumference|L|7.1|Length of the spatial cycle of the rectangle, measured in the same units as the distance traveled during the thermal duration. See A701.|L|spatial circumference
+7-speed|wave speed|v|7.1|Speed converting the Euclidean time interval into a length along the second edge of the rectangle. See A701.|v|propagation speed
+7-temperature|inverse temperature|\beta|7.1|Reciprocal thermal energy. Multiplying by the reduced Planck constant gives the period in Euclidean time. See A701.|β|
+7-boltzmann|Boltzmann constant|k_{\rm B}|7.1|Conversion factor between absolute temperature and thermal energy. In SI units it is measured in joules per kelvin. See A701.|k|
+7-self-temperature|self-dual temperature|\Theta_*=\frac{v\hbar}{Lk_{\rm B}}|7.1|Absolute temperature at which the thermal edge has the same length as the spatial edge for the given ring and wave speed.|Θ|
+7-planck|reduced Planck constant|\hbar|7.1|Planck constant divided by two pi. It converts inverse energy to duration by multiplication.|ℏ|
+7-duration|thermal duration|\hbar\beta|7.1|Euclidean time interval over which evolution gives the unnormalized thermal operator. The corresponding edge has length equal to the wave speed times this duration. See A701.||Euclidean time period
+7-trace-parameter|trace parameter|z=\beta\hbar v/L|7.1|Dimensionless ratio of the Euclidean time edge to the spatial edge for a rectangle. The trace also admits complex arguments with positive real part.|z|
+7-real|real trace parameter|y>0|7.1|Positive real argument of the shifted trace. The exchange of cycles takes this parameter to its reciprocal.|y|real parameter
+7-charge|central charge|c|7.1|Common positive central charge of each of the two chiralities. The two cylinder shifts together subtract one twelfth of this charge. See A605.|c|charge
+7-rotation|total rotation energy|\mathsf L=L_0+\bar L_0|7.1|Sum of the two unshifted chiral rotation generators. Its spectrum is nonnegative.|𝖫 ℒ|unshifted rotation energy
+7-dimension|scaling dimension|\Delta|7.1|Eigenvalue of the total rotation energy. The vacuum has dimension zero and a raising mode increases the dimension by the size of its index.|Δ|scaling dimensions,unshifted dimension
+7-shift|shifted energy|\epsilon=\Delta-c/12|7.1|Dimensionless energy in the cylinder trace. Its minimum is minus one twelfth of the common central charge. See A607.|ϵ ε|shifted energies
+7-hamiltonian|cylinder Hamiltonian|\widehat H=\frac{2\pi\hbar v}{L}(\mathsf L-c/12)|7.1|Energy operator on the spatial ring. Multiplication of the shifted energy by the prefactor gives the energy in physical units. See A607.|H|Hamiltonian
+7-physical|physical energy|E_{\rm physical}=2\pi\hbar v\epsilon/L|7.1|Energy eigenvalue of a state in the cylinder normalization. Its product with inverse temperature is dimensionless. See A607.|E|
+7-weight|thermal weight|e^{-2\pi z\epsilon}|7.1|Contribution of one state to the trace. It is positive at every real positive trace parameter.||thermal weights,Boltzmann weight
+7-discrete|discrete spectrum|-|7.1|Isolated energy levels of finite multiplicity with no finite accumulation point. Only finitely many states occur below any finite cutoff in the positive-energy theory. See A702.||
+7-multiplicity|multiplicity|-|7.1|Dimension of a level’s eigenspace. Independent descendants contribute to this number along with primary states. See A702.||multiplicities
+7-trace|shifted trace|Z(z)=\sum_{\rm states}e^{-2\pi z\epsilon}|7.1|Full thermal trace, with a separate term for every basis state at each level. Convergence at every positive real argument is assumed. See A702.|Z|partition function,full trace,torus partition function
+7-inversion|modular inversion|\tau\mapsto-1/\tau,\quad z\mapsto1/z|7.1|Exchange of the two marked cycles with one direction reversed to preserve orientation. Invariance of the trace on positive real arguments is a spectral hypothesis. See A703.||cycle exchange,inversion identity
+7-half-plane|right half-plane|\operatorname{Re}z>0|7.1|Domain of absolute convergence of the complex trace used here. The series converges uniformly on every compact subset of this domain.||
+7-real-bound|lower bound on damping|\operatorname{Re}z\ge\delta>0|7.1|Fixed positive lower bound for the real part of the trace parameter on a compact subset of the right half-plane.|δ|
+7-light|light state|0\le\Delta\le c/12|7.2|State whose shifted energy is nonpositive. This class includes the vacuum and every state at shifted energy zero.||light states,light spectrum
+7-cutoff|counting threshold|0\le t\le c/12|7.2|Upper cutoff on the unshifted dimension in the light-state count. States exactly at the cutoff are included. See A704.|t|light threshold
+7-count|cumulative count|N_{\rm light}(t)=\#\{\Delta\le t\}|7.2|Number of states through the light threshold, counting multiplicity and descendants. The vacuum contributes one. See A704.|N|light count,light-state count
+7-asinh|inverse hyperbolic sine|\operatorname{asinh} u=\log(u+\sqrt{1+u^2})|7.2|Unique real number whose hyperbolic sine is u. Its derivative is the reciprocal of the square root of one plus the square of the argument.|asinh|
+7-light-parameter|light parameter|\alpha=\sqrt{1-12t/c}|7.2|Nonnegative coordinate for the counting threshold. It decreases from one to zero as the threshold runs from the vacuum to the last light dimension.|α|
+7-exponent|light exponent|\mathcal L_c(t)=\frac{2c}{3}\int_\alpha^1\operatorname{asinh}(\sin(\pi s/2))\,ds|7.2|Integral controlling the exponential part of the cumulative light-state bound. It vanishes at the vacuum threshold and is at most two pi times the threshold.|𝓛|
+7-constants|light-bound constants|K,d|7.2|A positive prefactor and a nonnegative polynomial exponent. A single pair must work for every charge and every allowed threshold in the family. See A704.|K d|
+7-hypothesis|light-state bound|N_{\rm light}(t)\le K(1+c)^d e^{\mathcal L_c(t)}|7.2|Assumed upper bound for the full cumulative count, including the closed upper endpoint. The constants must hold uniformly as the charge varies. See A704.||light bound,light-state hypothesis
+7-uniform|uniformity|-|7.2|Requirement that a single choice of constants controls all values of the parameters in the stated range.||uniform bound
+7-asymptotic|asymptotic notation|O(\cdot),\ o(\cdot)|7.2|Big O means that the absolute ratio to the comparison scale stays bounded in the stated limit. Little o means that the ratio tends to zero.|O o|big O,little o
+7-polynomial|polynomial allowance|\mathcal P(c)=C(1+c)^p|7.2|An upper bound with positive coefficient C and nonnegative power p. The constant and power can increase between estimates but remain uniform in the indicated variables.|𝒫 C p|polynomial loss,polynomial factor
+7-self-dual|self-dual point|y=1|7.1|The unique positive trace parameter equal to its reciprocal. The corresponding Euclidean rectangle is a square. See A703.||fixed point
+7-scale|spectral scale|R_c=\sqrt{c/12}|7.1|Positive square root of the magnitude of the vacuum’s shifted energy. Its square is the upper endpoint of the light interval in unshifted dimension.|R|
+7-vacuum|vacuum exponent|a_c=2\pi R_c^2|7.1|Logarithm of the vacuum contribution to the trace at the self-dual point. At parameter y the logarithm is y times this value.|a|
+7-derivative|self-dual derivative|Z'(1)=0|7.3|Vanishing first derivative at the fixed point of inversion. It balances the weighted first moments of the positive and negative shifted energies. See A703.||derivative at the fixed point
+7-bin|unit energy bin|j\le\Delta<j+1|7.3|Half-open interval of length one in dimension, equivalently in shifted energy after translating both endpoints. The light count retains the upper threshold even if it starts a new bin.|j|unit energy bins,unit bins
+7-bin-cut|bin cutoff|t_j=\min(j+1,R_c^2)|7.3|Threshold used for a cumulative upper bound on the number of light states in bin j. This upper bound may count states outside the bin.||
+7-ladder|raising operator|B=L_{-1}+\bar L_{-1}|7.3|Sum of the two first raising modes. It shifts the total energy up by one and acts injectively on each level of strictly positive scaling dimension. See A604.|B|ladder operator,raising map
+7-band|positive energy band|0<\epsilon<1|7.3|Open interval just above shifted energy zero. The raising operator carries its states into the open interval between one and two.||narrow positive band
+7-envelope|trace bound|Z(y)\le\mathcal P(c)\exp\!\left[a_c\max(y,1/y)\right]|7.3|Uniform estimate on the positive real axis obtained from the self-dual trace, nonnegative dimensions and inversion.||trace estimate
+7-shifted-cutoff|shifted threshold|u|7.3|Upper cutoff on shifted energy. Adding the square of the spectral scale gives the corresponding cutoff on dimension.|u|shifted cutoff
+7-shifted-count|shifted count|N_{\rm sh}(u)=\#\{\epsilon\le u\}|7.3|Total number of states of shifted energy at most u. The optimized estimate for large thresholds includes all lower levels as well.||heavy count,shifted cumulative count
+7-min|minimum|\min(a,b)|7.3|The smaller of two real numbers, or their common value when equal.|min|
+7-heat-capacity|heat capacity|C_L=\partial_\Theta U_L|7.1|Change in mean energy per degree of temperature at fixed ring size. Thermal inversion is one way to find its long-ring limit per length.||heat capacity per length
+7-heat-slope|molar heat slope|\gamma|7.1|Leading magnetic heat capacity per mole divided by absolute temperature in the low-temperature limit. The figure comparison uses energy per mole per kelvin squared.|γ|Sommerfeld coefficient
+7-exchange|exchange energy|J|7.1|Coefficient of the neighboring spin dot product in the isotropic Heisenberg chain with dimensionless spins. Positive exchange favors opposite alignment. See A705.|J|
+7-ising-char|character|\chi_h|7.2|Thermal sum in one chiral sector of weight h including the cylinder shift. The diagonal model pairs equal left and right sectors.||characters
+7-mode-fermion|fermion occupation|-|7.2|A count restricted to zero or one for each independent mode. In the Ising example the parity of the number of occupations distinguishes two sectors. See A706.||fermion occupations,fermions
+7-jacobi|Jacobi triple product|-|7.2|The product identity in A707 that converts the oscillator products into Gaussian sums.||
+7-periodize|periodization|G_y(u)|7.2|Adding translates by all integers to produce a function with period one. Uniform convergence allows the Gaussian example to be integrated term by term.||periodizing,periodized Gaussian
+7-poisson|Poisson summation|-|7.2|Fourier reconstruction of a periodized function using the Fourier transform on the full line. The chapter checks the convergence for the Gaussian.||
+7-btz|BTZ black hole|-|7.2|A member of the family of three-dimensional black holes of Bañados, Teitelboim and Zanelli. In the energy convention used for the comparison the massless limit has both shifted chiral energies zero.||BTZ,black hole branch
+7-planck-law|Planck's law|u_n=\hbar\omega_n/(e^{\beta\hbar\omega_n}-1)|7.1|Thermal mean excitation energy for one oscillator. The vacuum contribution is subtracted.||oscillator energy
+7-heat-ratio|dimensionless heat ratio|R(y)=\hbar v C_L/(L k_{\rm B}^2\Theta)|7.1|Heat capacity per length divided by its natural thermal scale for a wave of speed v.||wave heat
+7-string-trace|string trace|Z_{\rm str}(y)=H(y)^{-2}|7.2|Thermal trace of the two families of oscillators after removing the uniform mode and retaining the vacuum energy. The cycle exchange introduces a factor of the aspect ratio.||oscillator trace

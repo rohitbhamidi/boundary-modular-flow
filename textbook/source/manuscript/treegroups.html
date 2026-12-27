@@ -1,0 +1,54 @@
+<figure id="treegroups" aria-label="The twenty-five purification tests">
+<figcaption><b>Figure 29.1 &nbsp; The twenty-five purification tests</b>Each group of letters stands for one laboratory after grouping. Discard the letters missing from a test. The two tests in bold locate the bond when ranked among the twelve tests in the middle group.</figcaption>
+<style>
+#treegroups{padding:10px 6px}
+#treegroups svg{width:100%;display:block;max-height:86px;margin:10px auto 6px}
+#treegroups table{width:100%;border-collapse:collapse;font:clamp(13px,2vw,15px)/1.35 Georgia,serif;table-layout:fixed;text-align:left}
+#treegroups td,#treegroups th{padding:3px 2px;border-bottom:1px solid var(--fine);text-align:right;font-weight:400}
+#treegroups tr>:first-child{text-align:left}
+#treegroups thead th{font:600 13px/1.35 var(--sans)}
+#treegroups .g29part{font:600 13px/1.4 var(--sans);background:var(--paper);color:var(--muted);padding-top:6px}
+#treegroups .g29signal>*{color:var(--sea);font-weight:700}
+#treegroups .g29key{font:13px/1.5 var(--sans);color:var(--muted);margin:12px 0 0}
+#treegroups .g29test{display:inline-block;margin-right:7px;white-space:nowrap}
+</style>
+<svg viewBox="0 0 550 102" role="img" aria-label="Two three-legged tensors. The first has small terminal u and large terminal B. The second has small terminal v and large terminal C. The hidden bond has dimension m.">
+<g fill="none" stroke="var(--ink)" stroke-width="2"><path d="M90 19H135L192 51L135 83H90M460 19H415L358 51L415 83H460"/></g>
+<path d="M192 51H358" stroke="var(--sea)" stroke-width="4"/>
+<g fill="var(--ink)"><circle cx="192" cy="51" r="9"/><circle cx="358" cy="51" r="9"/></g>
+<g fill="var(--ink)" font-family="Georgia,serif" font-size="20">
+<g text-anchor="end"><text x="78" y="25">u · m²</text><text x="78" y="89">B · m<tspan dy="-7" font-size="14">5/2</tspan></text></g>
+<text x="472" y="25">v · m²</text><text x="472" y="89">C · m<tspan dy="-7" font-size="14">5/2</tspan></text>
+<text x="275" y="38" fill="var(--sea)" text-anchor="middle" font-style="italic">m</text>
+</g>
+</svg>
+<table aria-label="Limiting purification costs, reflected entropies and gap bounds">
+<colgroup><col style="width:30%"><col style="width:28%"><col style="width:18%"><col style="width:24%"></colgroup>
+<thead><tr><th scope="col">Test</th><th scope="col">Cost E</th><th scope="col">R</th><th scope="col">Gap G</th></tr></thead>
+<tbody>
+<tr><th class="g29part" colspan="4" scope="rowgroup">Complementary groups · 7 tests</th></tr>
+<tr><th scope="row"><span class="g29test">u:vBC</span> <span class="g29test">v:uBC</span></th><td>2L</td><td>4L</td><td>0</td></tr>
+<tr><th scope="row"><span class="g29test">B:uvC</span> <span class="g29test">C:uvB</span></th><td>5L/2</td><td>5L</td><td>0</td></tr>
+<tr><th scope="row">uv:BC</th><td>4L</td><td>8L</td><td>0</td></tr>
+<tr><th scope="row">uB:vC</th><td>L</td><td>2L</td><td>0</td></tr>
+<tr><th scope="row">uC:vB</th><td>9L/2 − 1/2</td><td>9L − 2c</td><td>2c − 1</td></tr>
+</tbody>
+<tbody>
+<tr><th class="g29part" colspan="4" scope="rowgroup">Doubleton against singleton · 12 tests</th></tr>
+<tr class="g29signal"><th scope="row"><span class="g29test">uB:v</span> <span class="g29test">vC:u</span></th><td>L</td><td>L</td><td>L</td></tr>
+<tr><th scope="row"><span class="g29test">uB:C</span> <span class="g29test">vC:B</span></th><td>L</td><td>2L</td><td>0</td></tr>
+<tr><th scope="row"><span class="g29test">uv:B</span> <span class="g29test">uv:C</span></th><td>[5L/2 − c/2, 5L/2]</td><td>5L − c</td><td>[0, c]</td></tr>
+<tr><th scope="row"><span class="g29test">BC:u</span> <span class="g29test">BC:v</span></th><td>2L</td><td>4L</td><td>0</td></tr>
+<tr><th scope="row"><span class="g29test">uC:v</span> <span class="g29test">vB:u</span></th><td>2L</td><td>4L</td><td>0</td></tr>
+<tr><th scope="row"><span class="g29test">uC:B</span> <span class="g29test">vB:C</span></th><td>5L/2</td><td>5L</td><td>0</td></tr>
+</tbody>
+<tbody>
+<tr><th class="g29part" colspan="4" scope="rowgroup">Two singletons · 6 tests</th></tr>
+<tr><th scope="row"><span class="g29test">u:B</span> <span class="g29test">v:C</span></th><td>2L</td><td>4L</td><td>0</td></tr>
+<tr><th scope="row">u:v</th><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">B:C</th><td>[L − c/2, L]</td><td>2L − c</td><td>[0, c]</td></tr>
+<tr><th scope="row"><span class="g29test">u:C</span> <span class="g29test">v:B</span></th><td>[L/8 − δL, L]</td><td>r<sub>∗</sub></td><td>[L/4 − δL, 2L − r<sub>∗</sub>]</td></tr>
+</tbody>
+</table>
+<p class="g29key">L = log m, c = log 2 and r<sub>∗</sub> = 4 log(3π/8). Intervals bound the minimum or the resulting gap. In the last row δ denotes a nonnegative error tending to zero in probability, which can differ between the two bounds. Every value and endpoint also admits a vanishing additive error in probability. A zero denotes a vanishing value. Every gap is nonnegative at every size.</p>
+</figure>

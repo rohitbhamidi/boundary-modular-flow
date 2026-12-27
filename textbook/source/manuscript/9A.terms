@@ -1,0 +1,58 @@
+9-counter|counter basis|e_n|9.1|Orthonormal states corresponding to the possible readings of the counter. Each positive integer labels one state.|e|counter states
+9-calibration|calibration density|2^{-n}|9.1|Diagonal density with the displayed probability at level n. Its eigenvalues sum to one and tend to zero.||calibration table
+9-surprise|surprise operator|Be_n=n(\log 2)e_n|9.1|Negative logarithm of the calibration density. A reading contributes the negative logarithm of its calibration probability to the mean surprise.||mean surprise
+9-test|truncated state|\psi_N|9.1|Normalized state formed by retaining the first N counter amplitudes. A norm limit requires the original amplitudes to be square summable.|ψ|test state
+9-sigma|sigma algebra|-|9.1|Collection of allowed sets containing the whole space and closed under complements and countable unions.||sigma algebras,σ-algebra
+9-borel|Borel sigma algebra|-|9.1|Smallest sigma algebra containing all open sets. Its members are the Borel sets.||Borel set,Borel sets
+9-measure|measure|\mu|9.1|Nonnegative weight on measurable sets, zero on the empty set and additive over disjoint countable unions. It may take the value infinity.|μ|measures
+9-probability|probability measure|-|9.1|Measure assigning total weight one to all possible outcomes.||probability law
+9-count|counting measure|-|9.1|Measure assigning unit weight to each point of a countable list. Integrating over the list amounts to summing its entries.||
+9-measurable|measurable function|-|9.1|Function whose inverse image of every open set belongs to the specified sigma algebra.||measurable functions
+9-stieltjes|Lebesgue–Stieltjes measure|\mu((a,b])=F(b)-F(a)|9.1|Measure on the line obtained from a nondecreasing right-continuous function finite at finite points. A jump assigns its size to the point where it occurs.|F|interval weight,Stieltjes measure
+9-length|Lebesgue measure|-|9.1|Measure on the line that gives each interval its length. The interval construction uses the identity function for F.||length measure,ordinary length
+9-outer|outer measure|\mu^*(E)|9.1|Infimum of the total weights of countable covers of E by bounded intervals open on the left and closed on the right. Defined even before testing measurability.||
+9-subadd|countable subadditivity|\mu^*(\bigcup_j E_j)\le\sum_j\mu^*(E_j)|9.1|The outer measure of a countable union is at most the sum of the individual outer measures. The sets may overlap.||subadditivity
+9-carath|Carathéodory criterion|\mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E)|9.1|A set E is measurable for the outer measure if it splits every test set A into two parts whose outer measures add to the original weight.||measurable set,measurable sets
+9-indicator|indicator|\mathbf1_E|9.1|Function taking the value one on a set E and zero elsewhere.|E|indicator function,indicators
+9-simple|simple function|\sum_j a_j\mathbf1_{E_j}|9.1|Measurable function taking only finitely many values, all finite. A disjoint partition into constant pieces gives its integral as a weighted sum.||simple functions
+9-integral|Lebesgue integral|\int f\,d\mu|9.1|For a nonnegative measurable function, the supremum of the integrals of nonnegative simple functions below it. Absolutely integrable complex functions are treated by their components.||integral of a function
+9-ae|almost everywhere|-|9.1|Except on a set of measure zero for the measure in use.||almost every
+9-monotone|monotone convergence|0\le g_n\uparrow g|9.1|For a nondecreasing sequence of nonnegative measurable functions, the integrals increase to the integral of the limit, possibly infinite.||monotone convergence theorem
+9-absolute|absolute convergence|\sum_n\lvert a_n\rvert<\infty|9.1|Finiteness of the sum of absolute values. Terms can then be regrouped without changing the sum.||absolutely convergent
+9-integrable|absolute integrability|\int\lvert f\rvert\,d\mu<\infty|9.1|Finiteness of the integral of the absolute value. For counting measure this is absolute convergence.||absolutely integrable
+9-fatou|Fatou’s inequality|\int\liminf_n g_n\,d\mu\le\liminf_n\int g_n\,d\mu|9.1|For nonnegative measurable functions the integral of the lower limit is bounded above by the lower limit of the integrals.||Fatou’s lemma
+9-dominated|dominated convergence|\lvert f_n\rvert\le G|9.1|If measurable functions converge almost everywhere and one integrable function bounds all their absolute values, the integral of the absolute error tends to zero.|G|dominated convergence theorem
+9-family|generating family|-|9.1|Collection of sets from which the specified sigma algebra is generated. Agreement on a family closed under finite intersections and containing the whole space determines a finite measure.||generating-family argument
+9-dynkin|Dynkin system|\mathcal D|9.1|Collection containing the whole space and closed under complements and disjoint countable unions. The proof of the product rule uses the smallest such collection containing the rectangles.|𝒟|
+9-sigma-finite|sigma finite|-|9.1|A measure space is sigma finite when countably many sets of finite measure cover it.||sigma-finite,σ-finite
+9-product|product measure|\mu\times\nu|9.1|Measure on the sigma algebra generated by measurable rectangles. The weight of a rectangle is the product of its side measures.|ν|
+9-tonelli|Tonelli’s theorem|-|9.1|For a nonnegative measurable integrand on the sigma-finite product spaces here, either order of integration gives the product integral, even when infinite.||Tonelli
+9-fubini|Fubini’s theorem|-|9.1|For an absolutely integrable function on the product spaces here, the inner integrals exist almost everywhere and both iterated integrals equal the product integral.||Fubini,order-of-integration rule
+9-square|square-integrable functions|L^2(\mu)|9.1|Space of measurable functions with finite integral of squared absolute value, identifying functions that agree almost everywhere.|L|square integrable functions,square-integrable function
+9-sequence|sequence space|\ell^2|9.1|Hilbert space of sequences whose squared absolute values have finite sum. It is the square-integrable space for counting measure.||square-summable sequences
+9-inner|inner product|\langle f,g\rangle=\int\bar f g\,d\mu|9.1|Pairing that is conjugate linear in the first variable and linear in the second. The inner product of a vector with itself gives its squared norm.||inner products
+9-hilbert-norm|Hilbert norm|\lVert x\rVert_{\mathcal H}=\sqrt{\langle x,x\rangle}|9.1|Length induced by the inner product. Distance is the norm of the difference between vectors.||induced norm
+9-cauchy|Cauchy sequence|-|9.1|Sequence for which the distance between any two sufficiently late terms becomes arbitrarily small.||Cauchy sequences
+9-complete|completeness|-|9.1|Property that every Cauchy sequence converges in norm to an element of the same space.||
+9-completion|completion|-|9.1|Complete space formed from Cauchy sequences, identifying two sequences when the norm of their difference tends to zero. The original space embeds densely.||
+9-space|Hilbert space|\mathcal H|9.1|Inner product space complete in its induced norm. Both the state sequences and the spaces of square-integrable functions in this chapter are examples.|ℋ|Hilbert spaces
+9-subspace|closed subspace|\mathcal K|9.1|Linear subspace containing the limits of all its norm-convergent sequences. Every vector has a unique nearest point in it.|𝒦|closed linear subspace
+9-project|orthogonal projection|-|9.1|Self-adjoint idempotent that sends each vector to the closest vector in a specified closed subspace. The error is perpendicular to the subspace.||orthogonal projections
+9-functional|bounded linear functional|\ell|9.1|Linear scalar-valued map whose absolute value is bounded by a constant times the input norm.|ℓ|bounded linear functionals,continuous linear functional
+9-riesz|Riesz representation|\ell(x)=\langle y,x\rangle|9.1|Every bounded linear functional on a Hilbert space is the inner product with one uniquely determined vector in the first slot.||Riesz representation theorem
+9-weak|weak convergence|x_n\rightharpoonup x|9.1|Convergence of the scalar values obtained by applying each bounded linear functional. It suffices in a Hilbert space to test inner products against fixed vectors.||weak limit,weakly convergent
+9-diagonal|diagonal subsequence|-|9.1|Subsequence obtained by taking the jth term of the jth nested subsequence. It retains convergence for each coordinate treated at a finite stage.||diagonal subsequences
+9-bounds|infimum and supremum|\inf,\ \sup|9.1|The greatest lower bound and the least upper bound, whether or not the corresponding endpoints are attained.|inf sup|infimum,supremum
+9-event|event|E|9.1|Set of possible readings to which the measuring rule assigns a weight.||events
+9-mspace|measure space|(\Omega,\mathcal F,\mu)|9.1|The outcome set, the sigma algebra of allowed events and their measure.||measure spaces
+9-cumulative|cumulative probability|F(x)|9.1|Total probability of all readings at most x. An atom at the endpoint is included.||cumulative probability function
+9-nullset|null set|-|9.1|Measurable set of weight zero. Whether a given point has zero weight depends on the measure.||null sets
+9-lowerlimit|lower limit|\liminf_n g_n|9.1|Limit of the infima of successive tails, formed pointwise for functions.||lower limits
+9-upperlimit|upper limit|\limsup_n b_n|9.1|Limit of the suprema of successive tails.||upper limits
+9-rectangle|measurable rectangle|E\times F_0|9.1|Set of pairs whose entries separately belong to two specified measurable sets.||measurable rectangles
+9-psigma|product sigma algebra|-|9.1|Sigma algebra generated by the measurable rectangles in the two spaces.||
+9-section|section|A_x|9.1|Set of readings of the second instrument compatible with the joint event A and a fixed first reading x. Fixing the second coordinate defines a section in the other space.||sections
+9-densevectors|dense|-|9.1|Every vector can be approximated in norm to arbitrary accuracy by members of the specified set.||dense subspace
+9-iso|isometry|\iota|9.1|Map preserving distance. In the completion construction the map takes a vector to its constant sequence class.||isometries
+9-closedspan|closed span|\mathcal K|9.1|Closure of the space of finite linear combinations, including their norm limits.||
+9-gs|Gram–Schmidt procedure|-|9.1|Build an orthonormal list by subtracting the previously retained components of each input and normalizing each nonzero remainder.||Gram–Schmidt

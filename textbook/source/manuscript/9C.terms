@@ -1,0 +1,26 @@
+9-lp|integrable powers|L^p(\mathbb R)|9.3|Measurable functions with finite integral of the pth power of the absolute value, identified when they agree almost everywhere. The cases one and two give absolute and square integrability.||
+9-frequency|frequency|\xi|9.3|Number of cycles per second when the time variable is measured in seconds. The Fourier exponential includes a factor of two pi.|ξ|frequencies
+9-fourier|Fourier transformation|(\mathscr Ff)(\xi)=\int_{\mathbb R}e^{-2\pi\mathrm i t\xi}f(t)\,dt|9.3|Map from a time signal to its frequency amplitudes. The integral defines it on absolutely integrable signals and a square-norm limit extends it to all square-integrable signals.|ℱ 𝓕|Fourier transform
+9-inverse|Fourier inversion|\mathscr G=\mathscr F^*|9.3|Recovery of a signal by the transform with positive sign in the exponential. When both signal and transform are absolutely integrable the formula holds at continuity points. In square norm the inverse acts on all of the space.|𝒢 𝓖|inverse Fourier transformation,inverse Fourier transform
+9-gauss|Gaussian regularization|m_\epsilon(\xi)=e^{-\pi\epsilon^2\xi^2}|9.3|Attenuation of high frequencies by a Gaussian multiplier. As the positive time scale decreases to zero the multiplier tends to one.|m ϵ ε|Gaussian multiplier
+9-kernel-gauss|Gaussian kernel|g_\epsilon(t)=\epsilon^{-1}e^{-\pi t^2/\epsilon^2}|9.3|Inverse transform of the Gaussian multiplier. This nonnegative kernel has integral one and concentrates around zero as the time scale shrinks.|g|
+9-convolution|convolution|(g*f)(t)=\int g(t-s)f(s)\,ds|9.3|Integral of a signal against a translated and reflected kernel. The Gaussian kernel gives a local weighted average.||
+9-plancherel|Plancherel identity|\lVert\mathscr F f\rVert_2^2=\lVert f\rVert_2^2|9.3|Equality of the integrated squared signal in the time and frequency descriptions under this Fourier convention.||Plancherel theorem
+9-vector|vector transform|f_j(t)=\langle e_j,f(t)\rangle|9.3|Fourier transform of a Hilbert-space-valued signal, obtained by transforming each scalar coordinate. The integrated square norm and the resulting vector are independent of the orthonormal basis.||vector inverse
+9-signal|signal|f(t)|9.3|A reading as a function of time. For the one-second pulse it is one between minus and plus half a second, zero elsewhere.|f|
+9c-gate|gate|p|9.3|Signal equal to one during the chosen time interval and zero outside it. Here the interval lasts one second.||gated pulse
+9c-filter|frequency filter|R|9.3|Transform a signal, keep only frequencies in a chosen measurable set, then transform back. Each retained frequency keeps its original phase and amplitude.||filter
+9c-signal|squared signal|\lVert f\rVert_2^2|9.3|Integrated squared magnitude of a reading. For a vector reading use the squared length. The dimensionless unit gate has squared signal one second.||
+9c-band|frequency band|E|9.3|A range of frequencies. Selecting a band retains its contributions to the integrated squared signal.||band
+9c-cutoff|frequency cutoff|K|9.3|Largest magnitude of the frequency retained for a symmetric band. The width of that band is twice the cutoff.||cutoff
+9c-freqmeasure|hertz|\mathrm{Hz}|9.3|One cycle per second. Angular frequency in radians per second is two pi times the numerical frequency in hertz.||
+9c-rep|representative|f|9.3|A choice of actual values, including on null sets, in a class of functions equal almost everywhere.||
+9c-unitary|unitary map|U|9.3|Surjective linear map preserving the inner product. It takes one Hilbert space onto the other.||unitary
+9c-adj|adjoint|U^*|9.3|A map that can act on the first argument in place of the original map acting on the second. Here both maps are bounded and defined on their entire input spaces.||
+9c-translate|translation|\tau_h|9.3|Operation taking the value at time t minus h to the value at t. Exercise 3 writes the same shift with parameter s equal to minus h.||translations
+9c-diff|symmetric difference|D\triangle E|9.3|Points belonging to exactly one of the two sets. Its measure is the squared norm of the difference between their indicators.||
+9c-step|step function|b|9.3|A finite linear combination of indicators of bounded intervals on the time axis.||step functions
+9c-midpoint|midpoint sum|Q_N|9.3|Sum of the value at the center of each integration cell times its width.||
+9c-vsimple|simple vector function|-|9.3|A function taking only finitely many vector values on measurable sets.||simple vector functions
+9c-vintegral|vector integral|v|9.3|For a signal of integrable length with simple approximations almost everywhere, the norm limit of integrals of its finite coordinate projections.||
+9c-mult|frequency multiplier|q_s|solutions|A function of frequency multiplying each Fourier amplitude. The generator acts where the multiplied amplitude remains square integrable.||multiplier

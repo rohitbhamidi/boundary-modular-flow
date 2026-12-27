@@ -1,0 +1,62 @@
+5-plane|plane coordinate|\zeta=X+\mathrm iY|5.1|Complex position on the plane. The cylinder map takes each spatial ring to a circle centered at the origin.|ζ|complex coordinate
+5-cartesian|Cartesian coordinates|X,Y|5.1|Real and imaginary parts of a point on the complex plane, measured along the horizontal and vertical axes.|X Y|horizontal coordinate,vertical coordinate
+5-function|complex function|F(\zeta)=U(X,Y)+\mathrm i V(X,Y)|5.1|A rule assigning a complex value to each point of its domain.|F|complex functions
+5-parts|real and imaginary parts|U,V|5.1|The two real functions giving the horizontal and vertical coordinates of the image of a point under F.|U V|
+5-increment|complex increment|h|5.1|Displacement from the point at which a difference quotient is taken. It may approach zero from any direction.||increment
+5-cr|Cauchy–Riemann equations|U_X=V_Y,\quad U_Y=-V_X|5.1|Relations between the first partial derivatives of the two components of a complex function. With continuous first partial derivatives they imply complex differentiability.||Cauchy–Riemann conditions
+5-derivative|holomorphic derivative|\partial_\zeta=(\partial_X-\mathrm i\partial_Y)/2|5.1|Differential operator that gives the ordinary complex derivative when applied to a holomorphic function.||complex derivative
+5-antiderivative-coordinate|antiholomorphic derivative|\partial_{\bar\zeta}=(\partial_X+\mathrm i\partial_Y)/2|5.1|Differential operator that vanishes on holomorphic functions. Its vanishing expresses both Cauchy–Riemann equations.||conjugate coordinate derivative
+5-holomorphic|holomorphic function|-|5.1|Function complex differentiable at every point of an open set. Near each point it has a convergent power series.||holomorphic,holomorphic functions
+5-conformal|conformal map|F'(\zeta)\ne0|5.1|Here a holomorphic map with nonzero derivative. At each point it rotates and scales all tangent vectors by the same angle and factor.||conformal maps,conformal mapping
+5-contour|contour integral|\int F(\zeta)\,d\zeta|5.1|Integral along a piecewise smooth path of the function value times the complex velocity. Reversing the path reverses the sign.||boundary integral,contour integrals
+5-green|Green’s theorem|-|5.1|Expresses a boundary integral in terms of derivatives integrated over the enclosed region. A positive traversal keeps the region on the left.||boundary cancellation
+5-primitive|primitive|P'=F|5.1|A function whose derivative is the given integrand. Along a path in its domain the integral equals its final value minus its initial value.||primitives
+5-cauchy|Cauchy formula|F(a)=\frac{1}{2\pi\mathrm i}\oint\frac{F(\zeta)}{\zeta-a}\,d\zeta|5.1|For a function holomorphic on a neighborhood of a closed disk, the counterclockwise boundary integral recovers its value at any interior point.||Cauchy integral formula,contour formula
+5-taylor|Taylor series|F(a+h)=\sum_{n\ge0}c_n h^n|5.1|Expansion in nonnegative powers of the displacement from a center. The nth coefficient is the nth derivative at the center divided by n factorial.||power series
+5-circle|contour radius|R|5.1|Radius of the circle used to bound the coefficients of the power series at its center.|R|
+5-coefficient|series coefficient|c_n|5.1|Multiplier of the nth power of the displacement from the expansion center. In a Laurent series the index can also be negative.|c|series coefficients
+5-identity|identity theorem|-|5.1|Two holomorphic functions on a connected open set agree everywhere there if they agree on a set with an accumulation point inside it.||uniqueness theorem
+5-continuation|analytic continuation|-|5.1|Extension of a holomorphic function across overlapping open sets by agreement on each overlap. The extension is unique along a given chain of disks.||
+5-maximum|maximum principle|-|5.1|A holomorphic function attaining its largest modulus inside a connected domain is constant. For continuous values on the closure of a bounded domain the boundary controls the modulus.||maximum modulus principle
+5-annulus|annulus|r<\lvert\zeta\rvert<R|5.1|Open region between concentric circles of inner radius r and outer radius R. The cylinder over a finite open time interval maps to such a region.|r|annuli
+5-laurent|Laurent expansion|F(h)=\sum_{n\in\mathbb Z}c_n h^n|5.1|Expansion of a holomorphic function in integer powers about the center of an annulus. Both tails converge uniformly on closed smaller annuli.||Laurent series
+5-residue|residue|c_{-1}|5.1|Coefficient of the inverse first power in the Laurent expansion about an isolated singularity. A small counterclockwise contour integral gives this coefficient times two pi i.||residues
+5-reflection|Schwarz reflection|F(\zeta)=\overline{F(\bar\zeta)}|5.1|Extension through a real boundary segment by conjugating the reflected values. The holomorphic function must extend continuously to the segment with real values.||reflection across the line,reflection principle
+5-cylinder|cylinder coordinate|W=vt_{\rm E}+\mathrm i s|5.1|Complex coordinate with real part given by Euclidean time times wave speed. The imaginary part measures distance around a ring.|W|cylinder coordinates
+5-speed|wave speed|v|5.1|Positive speed converting a Euclidean duration to a length along the cylinder axis.||propagation speed
+5-time|Euclidean time|t_{\rm E}|5.1|Real time coordinate along the cylinder. Increasing it moves the image circle outward in the plane.|t|imaginary time
+5-position|spatial coordinate|s|5.1|Distance along the ring from a chosen origin, taken modulo the circumference.|s|arc length
+5-circumference|circumference|L|5.1|Spatial distance around the ring once. Adding this length to the spatial coordinate leaves the plane coordinate unchanged.|L|spatial circumference
+5-exponential|exponential map|\zeta=\exp(2\pi W/L)|5.1|Map from the infinite cylinder to the punctured plane. Equal times give equal radii and equal positions give equal angles.||exponential coordinate
+5-argument|argument|\arg\zeta|5.1|Angle of a nonzero complex number measured from the positive real axis, defined modulo a full turn.||phase angle
+5-cayley|Cayley map|w=\mathrm i(1-\zeta)/(1+\zeta)|5.2|Map from the disk to the upper half-plane. On the circle it gives the projected height on the real line, with the point opposite 1 sent to infinity.|w|Cayley transformation,screen coordinate,projected height
+5-mobius|Möbius transformation|F(w)=\frac{Aw+B}{Cw+D}|5.2|Fractional linear map of the extended complex plane with nonzero determinant. The images of three distinct points determine the map.||Möbius transformations,Möbius map,fractional linear map,fractional map
+5-determinant|fractional linear determinant|AD-BC|5.2|Determinant of the coefficient matrix of a fractional linear map. For real coefficients a positive sign preserves the upper half-plane.|A B C D|coefficient matrix
+5-schwarz|Schwarz lemma|\lvert F(\zeta)\rvert\le\lvert\zeta\rvert|5.2|A holomorphic map of the unit disk into itself that fixes zero cannot increase the distance from zero. Equality at any other interior point forces the map to be a rotation.||
+5-disk|disk automorphism|B_a(\zeta)=\frac{\zeta-a}{1-\bar a\zeta}|5.2|Holomorphic bijection of the open unit disk with holomorphic inverse. The displayed map sends an interior point a to zero. Composing with rotations gives all such bijections.||disk automorphisms
+5-angle|endpoint angle|\theta_i|5.2|Angular coordinate of the ith marked point on the unit circle. The four labels follow the positive direction around the circle.|θ|endpoint angles
+5-chord|chord length|\ell_{ij}=\lvert\zeta_i-\zeta_j\rvert|5.2|Straight-line distance between the ith and jth marked points on the unit circle.|ℓ|chord lengths,chords
+5-ratio|cross-ratio|x=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}}|5.2|Dimensionless quotient of chord products that determines the configuration of four cyclically ordered points up to a disk automorphism. It lies strictly between zero and one.|x|cross ratio,chord quotient
+5-complement|complementary cross-ratio|1-x=\frac{\ell_{23}\ell_{41}}{\ell_{13}\ell_{24}}|5.2|Cross-ratio for the two intervening gaps. The denominator still uses the two diagonals.||complementary separation
+5-crossing|crossing|x\mapsto1-x|5.2|Exchange of the observed pair of arcs with the two intervening gaps. It reverses the sign of the log odds.||arc exchange
+5-odds|log odds of separation|y_x=\log\!\frac{x}{1-x}|5.2|Natural logarithm of the cross-ratio divided by its complement, with the division performed before taking the logarithm.|y|log odds
+5-symmetric|symmetric angle|\alpha=\alpha_{\rm arc}|5.2|Half the angular width of either of the two equal, opposite observed arcs. It lies between zero and a right angle and its squared sine equals the cross-ratio.|α|
+5-interval|test interval|J=(a,b)|5.3|Connected open arc with angles chosen so that its length is positive and less than one full turn.|J|test intervals
+5-stops|interval endpoints|a,b|5.3|Left and right stops of the interval in an increasing angular coordinate. The motion fixes both points.|a b|stops,shared stop
+5-ray|ray coordinate|Y_J(\theta)=\frac{\sin((\theta-a)/2)}{\sin((b-\theta)/2)}|5.3|Positive coordinate increasing from zero to infinity across the interval. Multiplication by a positive constant gives a dilation.||
+5-logit|interval logit|v_J(\theta)=\log Y_J(\theta)|5.3|Natural logarithm of the ray coordinate. In a line chart this is the log ratio of the distances to the two endpoints up to an additive constant.|v|logit
+5-translation|logit translation|\lambda|5.3|Amount added to the interval logit. On the ray the same motion multiplies the coordinate by the exponential of this amount.|λ|logit translations
+5-field|interval field|f_J(\theta)=1/v'_J(\theta)|5.3|Angular velocity per unit logit translation. It is positive in the open interval and extends to zero at both endpoints.|f|interval fields
+5-centre|interval midpoint|\theta_0=(a+b)/2|5.3|Angle halfway between the two stops. The interval field reaches its greatest value here.||midpoint
+5-width|half-width|h=(b-a)/2|5.3|Angular distance from the midpoint to either stop, measured in radians along the interval.|h|angular half-width
+5-diffeomorphism|diffeomorphism|-|5.3|Smooth bijection with a smooth inverse. For the interval motion the inverse translates the logit by the opposite amount.||diffeomorphisms
+5-tan|tangent and cotangent|\tan,\cot,\arctan|5.2|The ratios of sine to cosine and cosine to sine. The inverse tangent returns the angle between minus and plus a right angle.|tan cot arctan|
+5-mod|periodic identification|\pmod L|5.1|Coordinates differing by an integer multiple of the circumference describe the same point.|mod|
+5-open|open set|-|5.1|Every point has a disk of positive radius around it lying inside the set.||open sets
+5-cluster|accumulation point|-|5.1|A point approached by distinct members of the set. The point itself need not belong to it.||accumulation
+5-relopen|relatively open|-|5.1|Open when neighborhoods are restricted to the specified domain.||
+5-relclosed|relatively closed|-|5.1|Having relatively open complement in the specified domain.||
+5-midpoint|explicit midpoint method|-|5.1|Approximate the state half a step ahead with the initial slope. Use the slope at this trial point for the entire step from the initial state.||trial midpoint,midpoint method
+5-extended|extended real line|\mathbb R\cup\{\infty\}|5.2|The real line with one extra point reached in both unbounded directions.||extended line
+5-pin|pinhole camera|-|5.2|Here every image point is obtained by joining the object point to a fixed center and intersecting that line with the image plane.||ideal central projection
+5-jump|jump in the second derivative|-|5.3|Second derivative on the departing side of a stop minus that on the arriving side, in the direction of increasing angle.||jump

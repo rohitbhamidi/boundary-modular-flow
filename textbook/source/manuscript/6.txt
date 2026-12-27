@@ -1,0 +1,766 @@
+# Stress and the central charge
+Imagine advancing the time on a ring a little farther at one mark and a little less at the opposite mark, with a cosine profile in between. If we advanced it equally everywhere, the vacuum could change only by a phase. With the unequal advances we might expect a change of the ray, the line spanned by the vacuum vector, that an experiment could detect. Yet for the vibrating string below even this first harmonic leaves the vacuum ray fixed. The first change there comes with two oscillations in a turn.
+The stress tensor in Chapter 3 gave the densities and fluxes of energy and momentum. Its quantum counterpart will let us ask both how large the first change of the state is and how much energy the new component carries. The length of a vector and its energy are different measurements, so finding one will still leave us to determine the other.
+## 6.1 | Rotations and radial evolution
+A change of the time at one mark can affect the two waves of @movers passing through that mark. The direction of each wave is apparent from the motion of a crest starting at zero, since its argument is fixed. Let $s$ be distance along the ring of circumference $L$, $v$ the propagation speed and $t$ real time.
+=chsixwaves s-vt=0 :: right-moving profile in @movers
+> s=vt :: add $vt$
+> s+vt=0 :: left-moving profile in @movers
+> s=-vt :: subtract $vt$
+In a quarter of a second at $v=2$ meters per second the first crest moves half a meter forward and the second half a meter back. On a four-meter ring their coordinates are therefore $0.5$ and $3.5$ meters. Each direction of propagation is called a chirality. A bar on an operator label distinguishes the other chirality, while a bar on a number means complex conjugation.
+The cylinder of Chapter 5 relates motion on the ring to a calculation on the plane. In Euclidean time $t_{\rm E}$ an energy $E$ gives the propagation factor $\exp(-t_{\rm E}E/\hbar)$ by @fourimag. In the cylinder coordinate $W=vt_{\rm E}+\mathrm i s$ a whole turn changes the imaginary component by $L$. Measuring both components in units of $L/(2\pi)$ gives an angle $\theta=2\pi s/L$ modulo $2\pi$ and a dimensionless time $\tau=2\pi vt_{\rm E}/L$. Exponentiation identifies points a whole turn apart while still distinguishing different times.
+=chsixradial [DEFINED] u=2\pi W/L :: choose dimensionless coordinate
+> u=2\pi(vt_{\rm E}+\mathrm i s)/L :: substitute $W$
+> u=\tau+\mathrm i\theta :: identify coordinates
+> [DEFINED] \zeta=e^u :: plane coordinate in @cylexp
+> \zeta=e^\tau e^{\mathrm i\theta} :: exponential of a sum
+> \zeta(\tau+a,\theta)=e^a\zeta(\tau,\theta) :: increase Euclidean time $\tau$ by $a$
+> \zeta(\tau,\theta+a)=e^{\mathrm i a}\zeta(\tau,\theta) :: add angle $a$
+A time advance thus multiplies the radius by a positive factor, while a shift in position rotates the point. Doubling the radius advances $\tau$ by $\log2$, and a quarter turn multiplies the point by $\mathrm i$. In radial quantization we describe the states on successive circular cuts using logarithmic radius as Euclidean time. If the advance depends on angle, each part of the cut is displaced by a different amount. The operator specifying the response to a small displacement there is the local generator. [^1]
+### Infinitesimal motions
+A nonuniform advance calls for a description of how points move and how that motion acts on the quantum state. A quantum field assigns observables to regions of space and time. We specify them by their matrix elements, allowing averages over regions because a value at a point need not exist as an operator. In a conformal field theory the fields have transformation rules under local changes of coordinates preserving angles. Belavin, Polyakov and Zamolodchikov used this freedom to classify fields by their transformation properties. Determining the response of the stress itself requires physical inputs beyond the classical wave equations.
+Even the position of a mark can lose information about a motion. A rotation through a whole turn returns it to its starting point, but the resulting phase on states need not be the same in every sector. The turn is recorded if the motion is described on the real line before angles are reduced modulo $2\pi$. A smooth map has derivatives of all orders, and a diffeomorphism is an invertible smooth map with smooth inverse. A lifted circle motion is an increasing diffeomorphism $g$ of the line with $g(\theta+2\pi)=g(\theta)+2\pi$. For example $g_t(\theta)=\theta+t$ distinguishes $g_{2\pi}(0)=2\pi$ from $g_0(0)=0$, though both give the point $1$ upon exponentiation by $\exp(\mathrm i\theta)$.
+A second choice arises on passing from points to states. A unitary representation assigns each motion an invertible linear operator preserving inner products, and composition becomes operator multiplication. If we know only what happens to rays, the multiplication rule may hold only up to an overall phase, giving a projective representation. Choosing actual operators gives a lift of that representation. This choice can affect the generator even when the motion of points is fully specified.
+A vector $\psi$ is called a smooth vector if the transformed vector depends smoothly on the motion parameters. With $U(0)=\mathbf1$, the identity operator, define the infinitesimal generator $G$ on such vectors by $U'(0)\psi=\mathrm iG\psi$. A phase varying linearly in the exponent leaves probabilities unchanged, yet contributes its own derivative at zero.
+=chsixphase [DEFINED] V(t)=e^{\mathrm i at}U(t) :: change operator phase, real $a$
+> V'(t)\psi=\mathrm i ae^{\mathrm i at}U(t)\psi+e^{\mathrm i at}U'(t)\psi :: product rule
+> V'(0)\psi=\mathrm i a\psi+U'(0)\psi :: use $U(0)=\mathbf1$
+> =\mathrm i a\psi+\mathrm iG\psi :: generator definition
+> =\mathrm i(G+a\mathbf1)\psi :: factor
+The generator thus changes by a multiple of the identity. With $a=2$ every eigenvalue increases by two dimensionless units even though the multiplier has modulus one and all probabilities remain unchanged.
+The freedom to add a scalar will arise again when we compare two motions applied in opposite orders. A vector field assigns a velocity to every point and acts on a test function by differentiating along that velocity. Its bracket with a second field is the commutator $[A,B]=AB-BA$. On states the analogous comparison involves the bracket of the generators, where the choice of phase leaves room for a scalar term, a number times the identity.
+!INPUT|A601|[^2]
+Even a bracket of two operators requires that each can act on the other's output. For motions with a single Fourier frequency, whose generators we call modes, we therefore specify a space on which we can apply them successively. The two rotation energies label states in this space by their separate responses to rotations in the two chiralities.
+!INPUT|A602|
+Density means that vectors in $\mathcal D$ approximate any state in norm, and invariance means that each mode takes $\mathcal D$ into itself. We can thus use any finite product of modes on those vectors, although an infinite sum may still fail to act on them. The response of the vacuum depends also on the zero of rotation energy and on which motions leave the vacuum itself fixed.
+!INPUT|A603|
+### The three global directions
+!Result|Witt algebra|On holomorphic test functions away from zero, the vector-field modes $\ell_n=-\zeta^{n+1}\partial_\zeta$ for integer $n$ obey $[\ell_m,\ell_n]=(m-n)\ell_{m+n}$. This fixes the nonscalar part of the stress bracket by A601.
+The angular frequency of each plane vector field connects the bracket of generators with the clock profiles. Take $\zeta=e^{\mathrm i\theta}$ on the unit circle, with a prime denoting differentiation in the indicated variable. Acting on a holomorphic test function $F$ lets us compare the two derivatives by the chain rule.
+=chsixfields d\zeta/d\theta=\mathrm i\zeta :: differentiate the plane coordinate
+> \partial_\theta F=\mathrm i\zeta F' :: chain rule
+> F'=(\mathrm i\zeta)^{-1}\partial_\theta F :: $\zeta\ne0$
+> \ell_n F=-\zeta^{n+1}(\mathrm i\zeta)^{-1}\partial_\theta F :: substitute
+> =\mathrm i\zeta^n\partial_\theta F :: $-1/\mathrm i=\mathrm i$
+> =\mathrm i e^{\mathrm i n\theta}\partial_\theta F :: unit circle
+Each mode gives an angular derivative multiplied by a single Fourier wave and the common factor $\mathrm i$. Applying two modes in succession differentiates both the test function and the other wave. The order can affect the latter term, so we keep it separate from the second derivative of the test function.
+=witt \ell_m\ell_n F=\zeta^{m+1}\partial_\zeta(\zeta^{n+1}F') :: apply the definitions
+> =\zeta^{m+1}((n+1)\zeta^nF'+\zeta^{n+1}F'') :: product rule
+> =(n+1)\zeta^{m+n+1}F'+\zeta^{m+n+2}F'' :: combine powers
+> \ell_n\ell_m F=\zeta^{n+1}\partial_\zeta(\zeta^{m+1}F') :: reverse order
+> =\zeta^{n+1}((m+1)\zeta^mF'+\zeta^{m+1}F'') :: product rule
+> =(m+1)\zeta^{m+n+1}F'+\zeta^{m+n+2}F'' :: combine powers
+> [\ell_m,\ell_n]F=((n+1)-(m+1))\zeta^{m+n+1}F' :: subtract, cancel $F''$
+> =(n-m)\zeta^{m+n+1}F' :: cancel ones
+> =(m-n)\ell_{m+n}F :: identify signed mode
+The second derivatives cancel. The new index is the sum of the original indices and its coefficient is the first index minus the second. For $m=1,n=-1,F(\zeta)=\zeta$ at $\zeta=1$ the two ordered products give zero and two respectively. Their difference is $-2$, agreeing with $2\ell_0 F$ at that point.
+The vacuum invariance in A603 concerns global motions, the Möbius transformations preserving the disk. The linear changes near the identity determine the modes they generate. Besides rotations we can use $B_a(\zeta)=(\zeta-a)/(1-\bar a\zeta)$ with $|a|<1$ from @diskmap. Taking $a$ first real and then imaginary separates two independent velocities. With $|\zeta|\le R<1$ and $w=\bar a\zeta$ the neglected terms have a uniform bound.
+=chsixdisk (1-w)^{-1}=1+w+\sum_{j\ge2}w^j :: geometric series, $|w|<1$
+> \left|\sum_{j\ge2}w^j\right|\le |w|^2/(1-|w|) :: sum absolute values
+> \le 2|a|^2R^2 :: $|a|\le1/2$
+> B_a(\zeta)=(\zeta-a)(1+\bar a\zeta)+O(|a|^2) :: $|\zeta-a|\le R+1/2$
+> =\zeta-a+\bar a\zeta^2+O(|a|^2) :: absorb $-|a|^2\zeta$ using $|\zeta|\le R$
+> X=-1+\zeta^2 :: coefficient for $a=t$ real
+> Y=-\mathrm i(1+\zeta^2) :: coefficient for $a=\mathrm i t$ real $t$
+> X+\mathrm iY=2\zeta^2 :: add
+> X-\mathrm iY=-2 :: subtract
+> \partial_t(e^{\mathrm i t}\zeta)|_{t=0}=\mathrm i\zeta :: rotation
+The error $O(|a|^2)$ is bounded by a constant times $|a|^2$ throughout the chosen disk. Complex linear combinations of the two velocities give the constant and quadratic coefficients, and rotation supplies the linear one. Thus the global fields span precisely the modes with indices minus one, zero and one. In plane coordinates translation and dilation give the first two powers, and $\zeta/(1-a\zeta)$ gives the third to first order by the same geometric estimate.
+### Reading the stress on a cut
+The bracket becomes a statement about the stress when each Fourier component of the motion is identified with a coefficient of the plane stress. We can read the stress on a circle that excludes the origin, so negative powers as well as positive powers of the complex coordinate are allowed. The coefficients in such an expansion are called Laurent coefficients. We want them to give generators with adjoints that reverse the frequency, while preserving the vacuum convention for the three global directions.
+!INPUT|A604|Here the bracket is @witt up to a scalar on $\mathcal D$.
+A mode carrying a single frequency should change the rotation energy by a definite amount. An extra multiple of the identity in its commutator with the rotation generator would obstruct that interpretation. Write $M_n$ for a tentative mode with $M_0=L_0$ and $B_{0n}$ for the scalar in its bracket with $L_0$. Since scalars commute, we may try absorbing this one in the definition of the mode itself. We must preserve the adjoint rule, using A602 and A604 to reverse products in matrix elements on $\mathcal D$.
+=chsixnormalize [ASSUMED] [L_0,M_n]=-nM_n+B_{0n}\mathbf1 :: @witt and A601, A604
+> [M_{-n},L_0]=-nM_{-n}+\overline{B_{0n}}\mathbf1 :: take adjoints, A604
+> [L_0,M_{-n}]=nM_{-n}-\overline{B_{0n}}\mathbf1 :: negate
+> B_{0,-n}=-\overline{B_{0n}} :: compare index $-n$
+> [DEFINED] L_n=M_n-B_{0n}\mathbf1/n :: choose lift, $n\ne0$, A601
+> L_n^*=M_{-n}-\overline{B_{0n}}\mathbf1/n :: take adjoint, A604
+> =L_{-n} :: use scalar relation
+> [L_0,L_n]=[L_0,M_n] :: scalars commute
+> =-nL_n :: insert new mode
+The adjustment removes the scalar for every nonzero mode and keeps the adjoint relation. At index zero the commutator already vanishes because it is that of an operator with itself. The original commutator at $n=\pm1$ acting on the vacuum tests whether this adjustment would alter either global phase.
+=chsixglobal B_{0n}\Omega=[L_0,M_n]\Omega+nM_n\Omega :: rearrange @chsixnormalize
+> =[L_0,M_n]\Omega :: $M_n\Omega=0$, A604
+> =L_0M_n\Omega-M_nL_0\Omega :: commutator
+> =0 :: A603, A604
+> B_{0n}=0 :: $\|\Omega\|=1$, A603
+Since the scalar vanishes at both indices, $L_{\pm1}=M_{\pm1}$ and $L_{\pm1}\Omega=0$ by A604. We use the normalized modes $L_n$, called Virasoro modes, as Laurent coefficients of the plane stress from here on.
+!Result|Energy selection|Under A601–A604, $L_n$ lowers the first rotation energy by $n$ when its output is nonzero. This makes the contour calculation finite between finite-energy vectors.
+We can now read the energy change from the commutator alone. For an input $\psi$ in $\mathcal D$ satisfying $L_0\psi=d\psi$, we want to move the rotation generator past the mode so that it acts on the known input.
+=chsixlevel L_0L_n\psi=(L_nL_0+[L_0,L_n])\psi :: commutator
+> =L_nL_0\psi-nL_n\psi :: @chsixnormalize
+> =dL_n\psi-nL_n\psi :: eigenvector
+> =(d-n)L_n\psi :: factor
+> \bar L_0L_n\psi=L_n\bar L_0\psi :: A604
+The output, if present, has its rotation energy reduced by the mode index. Thus $L_2\Omega$ would have energy $-2$ unless it vanished. A603 excludes a negative energy for any positive index. The mean of each negative mode in the same state follows by transferring it to the other side of the inner product as its positive adjoint.
+=chsixonepoint \langle\Omega|L_n|\Omega\rangle=0\quad(n>0) :: positive modes kill $\Omega$, @chsixlevel and A603
+> \langle\Omega|L_0|\Omega\rangle=0 :: A603
+> \langle\Omega|L_{-n}|\Omega\rangle=\langle L_n\Omega|\Omega\rangle\quad(n>0) :: A604
+> =0 :: positive modes kill $\Omega$
+Every vacuum mean is therefore zero, including those of modes that need not kill the vacuum. Between other states the same energy test selects individual coefficients. Since eigenvectors of the self-adjoint $L_0$ with different eigenvalues are orthogonal, a transition from energy $d$ to test energy $e$ can contribute only at $n=d-e$. A nonintegral difference gives no term, and two finite sums of eigenvectors give only finitely many differences.
+!Result|Contour extraction|With A601–A604, a counterclockwise circle about zero extracts one stress mode between any two vectors of $\mathcal D$. The Ward identity in §6.2 uses this coefficient convention.
+This finiteness lets us isolate a mode by contour integration even when there is no operator at a point. A local coordinate is a complex coordinate on a patch with holomorphic inverse and nonzero derivative. In the plane coordinate choose a counterclockwise circle of radius $\rho>0$ about zero away from other field insertions. In matrix elements on $\mathcal D$ we can multiply the stress by a power chosen to leave a simple pole for just the desired term.
+=contourmode [ASSUMED] T(\zeta)=\sum_{n\in\mathbb Z}L_n\zeta^{-n-2} :: stress convention, A604
+> \zeta^{m+1}T(\zeta)=\sum_n L_n\zeta^{m-n-1} :: multiply powers
+> \frac1{2\pi\mathrm i}\oint\zeta^{m+1}T(\zeta)d\zeta=\sum_nL_n\delta_{m-n,0} :: @laurentc, finite by @chsixlevel
+> =L_m :: only exponent $-1$ has residue one
+Integrating gives exactly the requested mode. For instance when $m=n=2$, setting $\zeta=\rho e^{\mathrm i\theta}$ gives $d\zeta/\zeta=\mathrm i\,d\theta$, whose integral over one turn is $2\pi\mathrm i$. For the same requested mode the term $n=1$ has exponent zero and the integral of $d\zeta$ vanishes. Finiteness of each matrix element alone gives no convergence of the vector series in norm.
+### The scalar term
+!Result|Virasoro algebra|Under A601–A604 the only scalar term in $[L_m,L_n]$ is $c(m^3-m)\delta_{m+n,0}\mathbf1/12$, where $c$ is a real nonnegative number. We use it for the vacuum norm and the cylinder energy. Equality of charges in the two directions is a further input, A605.
+We fixed the brackets with rotations by choosing phases, yet the brackets between two other modes may still contain a multiple of the identity. This addition commutes with all modes and is called a central extension. Its scalar coefficients $B_{mn}$ must satisfy a consistency relation called the cocycle condition. Associativity on $\mathcal D$ by A602 permits two expansions of a commutator with a bracket, and their agreement supplies that relation.
+=chsixjacobi [A,[B,C]]=A(BC-CB)-(BC-CB)A :: expand commutators
+> =ABC-ACB-BCA+CBA :: distribute
+> [B,[C,A]]=BCA-BAC-CAB+ACB :: cyclic substitution
+> [C,[A,B]]=CAB-CBA-ABC+BAC :: cyclic substitution
+> [A,[B,C]]+[B,[C,A]]+[C,[A,B]]=0 :: cancel opposite products
+> [A,[B,C]]=[[A,B],C]+[B,[A,C]] :: move terms using antisymmetry
+This cancellation is the Jacobi identity. Its last form lets us apply a rotation either to a bracket as a whole or to the two entries separately. A scalar commutes with rotations in the first calculation, whereas the second assigns the sum of the two frequency indices to the whole bracket.
+=cocycle [L_0,[L_m,L_n]]=[[L_0,L_m],L_n]+[L_m,[L_0,L_n]] :: @chsixjacobi
+> =[-mL_m,L_n]+[L_m,[L_0,L_n]] :: @chsixnormalize
+> =[-mL_m,L_n]+[L_m,-nL_n] :: @chsixnormalize
+> =-(m+n)[L_m,L_n] :: bilinearity
+> =-(m+n)((m-n)L_{m+n}+B_{mn}\mathbf1) :: @witt with A601, A604
+> [L_0,[L_m,L_n]]=(m-n)[L_0,L_{m+n}] :: bracket first, scalar commutes
+> =-(m-n)(m+n)L_{m+n} :: @chsixnormalize
+> (m+n)B_{mn}\mathbf1=0 :: compare
+> B_{mn}=0\quad(m+n\ne0) :: divide and use nonzero vacuum, A603
+A scalar can therefore survive only for opposite indices. Writing $C_m$ for its value there, we can use reversal of order to relate positive and negative indices, and the known action of the global modes on the vacuum to fix the first values.
+=chsixodd [DEFINED] C_m=B_{m,-m} :: define opposite-index scalar
+> [L_m,L_{-m}]=2mL_0+C_m\mathbf1 :: A601 and @cocycle
+> [L_{-m},L_m]=-2mL_0-C_m\mathbf1 :: antisymmetry
+> C_{-m}=-C_m :: compare reversed bracket
+> C_0=0 :: oddness at zero
+> C_1\Omega=[L_1,L_{-1}]\Omega-2L_0\Omega :: second line at $m=1$, applied to $\Omega$
+> =0 :: A603, A604
+> C_1=0 :: $\Omega$ has unit norm, A603
+> C_{-1}=0 :: oddness
+The scalar is odd in the index and vanishes for the three global modes. A triple with total index zero and one index equal to one connects neighboring coefficients if the other two indices are $n,-n-1$. An inner scalar drops out of the outer bracket, so only the opposite-index brackets in the last step can contribute a scalar. Abbreviate $Q_j=2jL_0+C_j\mathbf1$.
+=chsixtriple [L_1,[L_n,L_{-n-1}]]=(2n+1)[L_1,L_{-1}] :: inner bracket, @cocycle
+> =(2n+1)Q_1 :: @chsixodd
+> [L_n,[L_{-n-1},L_1]]=(-n-2)[L_n,L_{-n}] :: inner bracket, @cocycle
+> =(-n-2)Q_n :: @chsixodd
+> [L_{-n-1},[L_1,L_n]]=(1-n)[L_{-n-1},L_{n+1}] :: inner bracket, @cocycle
+> =(1-n)Q_{-n-1} :: @chsixodd
+Each term is now a multiple of a rotation generator plus a scalar. Since the generator kills the vacuum, taking the vacuum expectation of their vanishing cyclic sum isolates a relation among the scalars alone.
+=centralrec 0=(2n+1)C_1+(-n-2)C_n+(1-n)C_{-n-1} :: @chsixjacobi and @chsixtriple
+> =(-n-2)C_n+(1-n)C_{-n-1} :: $C_1=0$
+> =-(n+2)C_n+(n-1)C_{n+1} :: oddness, @chsixodd
+> (n-1)C_{n+1}=(n+2)C_n :: add $(n+2)C_n$
+> C_{n+1}=\frac{n+2}{n-1}C_n\quad(n\ge2) :: solve with $n-1>0$
+The multiplier taking one coefficient to the next is fixed from index two onwards, even if all coefficients vanish, but at index one the factor multiplying the next value is zero. We therefore choose $c=2C_2$ as the normalization of the central charge. A product of three consecutive integers has just the required ratio because increasing the index by one replaces the smallest factor by the next largest. For the product centered at $n$ write $P(n)=n^3-n$.
+=chsixpolynomial [DEFINED] c=2C_2 :: normalize central charge
+> [DEFINED] P(n)=n^3-n :: name the polynomial
+> P(n)=n(n-1)(n+1) :: difference of squares
+> P(n+1)=(n+1)n(n+2) :: advance index
+> \frac{P(n+1)}{P(n)}=\frac{(n+1)n(n+2)}{n(n-1)(n+1)} :: $n\ge2$
+> =\frac{n+2}{n-1} :: cancel nonzero $n(n+1)$
+> cP(2)/12=6c/12 :: evaluate cubic
+> =C_2 :: definition of $c$
+> C_{n+1}=\frac{n+2}{n-1}\frac{cP(n)}{12} :: induction hypothesis in @centralrec
+> =cP(n+1)/12 :: polynomial ratio
+The scalar for every index from two onwards is thus the central charge times that cubic divided by twelve. The polynomial is odd and vanishes at minus one, zero and one, so @chsixodd extends the formula to all indices. We can now put this coefficient back into the bracket.
+=vir [L_m,L_n]=(m-n)L_{m+n}+\frac{c}{12}(m^3-m)\delta_{m+n,0}\mathbf1 :: @cocycle and @chsixpolynomial
+The Virasoro bracket has a single undetermined constant. Its sign depends on the Hilbert space inner product, since the consistency of brackets alone gave us no inequality.
+!Result|Vacuum mode norm|For integer $n>0$ with A601–A604, the squared length of $L_{-n}\Omega$ is $C_n$. This fixes the sign of $c$ and gives the calibration for a harmonic clock profile in §6.3.
+For a positive index we can form the squared length of the vector created by the opposite mode. Reversing the order of the two operators in this inner product would put the positive mode next to the vacuum and give zero. Thus the commutator supplies the whole answer.
+=vacmode \|L_{-n}\Omega\|^2=\langle\Omega|L_nL_{-n}|\Omega\rangle :: adjoint on $\mathcal D$, A604
+> =\langle\Omega|[L_n,L_{-n}]+L_{-n}L_n|\Omega\rangle :: commutator
+> =\langle\Omega|[L_n,L_{-n}]|\Omega\rangle :: @chsixlevel and A603
+> =\langle\Omega|2nL_0+C_n\mathbf1|\Omega\rangle :: @vir
+> =C_n\langle\Omega|\Omega\rangle :: A603
+> =C_n :: vacuum normalization, A603
+> =c(n^3-n)/12 :: @chsixpolynomial
+> C_1=c(1-1)/12 :: substitute one
+> =0 :: subtract
+> C_2=c(8-2)/12 :: substitute two
+> =c/2 :: simplify
+> c=2\|L_{-2}\Omega\|^2\ge0 :: squared norm real and nonnegative
+The scalar is itself a squared length. In particular the central charge is twice the squared length created at index minus two, so it is real and nonnegative. For $c=1$ the squared lengths at harmonics two and three are one half and two respectively, the latter also given by $4(0.5)=2$ in @centralrec. The first harmonic has zero response at every charge, so only the second of the first two harmonics can calibrate the stress when the scale of the applied motion is known.
+At $c=1$ take $\chi=L_{-2}\Omega$. Its energy is two by @chsixlevel, so only $n=-2$ contributes to $\langle\chi|T(\zeta)|\Omega\rangle$ in @contourmode. The corresponding power is zero and the matrix element is the constant $\|\chi\|^2=1/2$. If we tried to form the vector $T(1)\Omega$ itself, we would have a term of squared length $(n^3-n)/12$ for every positive $n$. Those terms do not even tend to zero in norm. We must average the field before trying to measure a vector norm.
+We have treated one direction of travel, and nothing in its bracket fixes the charge for the other. A common coefficient for both contributions to the energy of the ring requires a model in which the charges agree.
+!INPUT|A605|Algebraic checks at $c=0$ refer to the more general norm calculation above. [^2]
+### What the central charge counts
+!Result|One vibrating string|Use the periodic free string of Chapter 3 with its uniform motion removed. Its two traveling currents each give stress modes with $c=1$. For $N$ independent such strings the charge in each direction is $N$. We use one string to calibrate the vacuum energy in §6.2 and the stress fluctuation in §6.3.
+A vibrating string gives an independent way to measure this constant because we can construct the stress out of oscillators whose strengths were already fixed in Chapter 3. The operators there describe standing waves, whereas we need the stress in each direction of travel separately. At wave number $k_n=2\pi n/L$ with $n>0$, the cosine and sine waves in @realmodes have the same continuum angular frequency $\omega_n=vk_n$ by @threefreqerr. Denote their two lowering operators by $A_n$ and $B_n$ respectively. These are the $a_n$ and $a_{-n}$ of @raising. Both lower, and we reserve the symbol $a_{-n}$ below for a different purpose.
+The equal frequencies allow the two standing waves to combine into waves traveling without changing shape. For signs $\sigma,\tau=\pm1$ we can check that the two complex combinations give independent oscillators by taking their commutators. The standing oscillators commute with one another by @threecanonical and @raising, and @ladder gives one for the bracket of each lowering operator with its own adjoint.
+=chsixtravel [DEFINED] b_{\sigma n}=(A_n+\mathrm i\sigma B_n)/\sqrt2 :: $n>0$, choose traveling basis
+> b_{\sigma n}^*=(A_n^*-\mathrm i\sigma B_n^*)/\sqrt2 :: adjoint
+> [b_{\sigma n},b_{\tau m}^*]=[A_n+\mathrm i\sigma B_n,A_m^*-\mathrm i\tau B_m^*]/2 :: substitute
+> =([A_n,A_m^*]+\sigma\tau[B_n,B_m^*])/2 :: mixed commutators vanish
+> =(1+\sigma\tau)\delta_{nm}\mathbf1/2 :: @ladder
+> =\delta_{\sigma\tau}\delta_{nm}\mathbf1 :: equal or opposite signs
+> [b_{\sigma n},b_{\tau m}]=0 :: all lowering operators commute
+> b_{\sigma n}\Omega=0 :: both standing modes kill the vacuum, @occup
+> b_{+n}+b_{-n}=\sqrt2 A_n :: add
+> b_{+n}-b_{-n}=\mathrm i\sqrt2 B_n :: subtract
+Opposite signs give commuting oscillators, each with the original vacuum. Adding and subtracting recovers the two standing operators, so products of the new raising operators span the same finite-excitation space as before.
+Each sign can be identified with a wave by following the coefficient of its lowering operator in the displacement. At frequency $\omega_n$ these terms have the common factor $e^{-\mathrm i\omega_n t}$ by @timefield. In their remaining spatial coefficient, with $r$ the mass per unit length as in Chapter 3, the cosine and sine will give two exponentials with opposite wave numbers.
+=chsixwavecoef F_n(s)=\sqrt{\frac{\hbar}{2r\omega_n}}\sqrt{\frac2L}\,(A_n\cos k_ns+B_n\sin k_ns) :: @realmodes and @timefield
+> =\sqrt{\frac{\hbar}{r\omega_n L}}\,(A_n\cos k_ns+B_n\sin k_ns) :: combine roots
+> =\sqrt{\frac{\hbar}{r\omega_n L}}\sum_{\sigma=\pm1}\frac{A_n+\mathrm i\sigma B_n}{2}e^{-\mathrm i\sigma k_ns} :: Euler formulas
+> =\sqrt{\frac{\hbar}{2r\omega_n L}}\sum_{\sigma=\pm1}b_{\sigma n}e^{-\mathrm i\sigma k_ns} :: @chsixtravel
+The two lowering operators thus multiply waves with opposite spatial phases. The current $j_\sigma=\dot\varphi+\sigma v\varphi'$ of Chapter 3 combines a time derivative with a space derivative. For one wave the contributions reinforce each other and for the other they cancel. Here we use $\tau$ temporarily as the wave sign to compare with the current sign $\sigma$.
+=chsixwavesign [DEFINED] W_{\tau n}=e^{-\mathrm i(\omega_n t+\tau k_ns)} :: one traveling wave
+> \partial_t W_{\tau n}=-\mathrm i\omega_n W_{\tau n} :: time derivative
+> \sigma v\partial_s W_{\tau n}=-\mathrm i\sigma\tau vk_nW_{\tau n} :: spatial derivative
+> (\partial_t+\sigma v\partial_s)W_{\tau n}=-\mathrm i(\omega_n+\sigma\tau vk_n)W_{\tau n} :: add
+> =-\mathrm i\omega_n(1+\sigma\tau)W_{\tau n} :: dispersion
+> =-2\mathrm i\omega_n\delta_{\sigma\tau}W_{\tau n} :: compare signs
+> -2\mathrm i\omega_n\sqrt{\frac{\hbar}{2r\omega_n L}}=-\mathrm i\sqrt{\frac{2\hbar\omega_n}{rL}} :: coefficient in @chsixwavecoef
+> =\sqrt{\frac{4\pi\hbar v}{rL^2}}\,(-\mathrm i\sqrt n) :: substitute $\omega_n=2\pi vn/L$
+Only a matching sign survives, with a coefficient proportional to the square root of the frequency index. Fixing one sign and omitting it from the current labels, we absorb that square root and the phase into a new mode. A positive index now lowers, and its negative labels the adjoint that raises. We removed the uniform drift, so there is no current at index zero.
+=chsixstringmode [DEFINED] a_n=-\mathrm i\sqrt n\,b_{\sigma n}\quad(n>0) :: absorb the coefficient in @chsixwavesign
+> [DEFINED] a_{-n}=a_n^*\quad(n>0) :: raising part of the real current
+> [DEFINED] a_0=0 :: no drift
+> j_\sigma(0,s)=\sqrt{\frac{4\pi\hbar v}{rL^2}}\sum_{n\in\mathbb Z}a_ne^{-\mathrm i\sigma n\theta} :: combine @chsixwavesign and its adjoint at $t=0$
+> [a_n,a_{-m}]=\sqrt{nm}\,[b_{\sigma n},b_{\sigma m}^*]\quad(n,m>0) :: scalar phases cancel
+> =n\delta_{nm}\mathbf1 :: @chsixtravel
+> [a_p,a_q]=p\delta_{p+q,0}\mathbf1\quad(p,q\in\mathbb Z) :: antisymmetry and zero brackets of like signs
+Only opposite indices have a nonzero bracket, with coefficient equal to the first index. The other chirality uses the other sign and commutes with this one by @chsixtravel. We interpret all the field formulas here between finite occupation lists. Successive applications of $a_{-n}/\sqrt n$ fix the phases of the new number states. In the occupation list $\mathbf k=(k_1,k_2,\ldots)$ the entries now count quanta, distinct from the wave numbers in @chsixwavecoef. Adding $\mathbf e_n$ increments the occupation at $n$ by one. The square roots in the two mode actions determine the weight of this occupation when we lower and then restore it.
+=chsixstringlist a_n|\mathbf k\rangle=\sqrt{nk_n}\,|\mathbf k-\mathbf e_n\rangle :: @occup with factor $\sqrt n$, zero if $k_n=0$
+> a_{-n}|\mathbf k\rangle=\sqrt{n(k_n+1)}\,|\mathbf k+\mathbf e_n\rangle :: raising rule
+> a_{-n}a_n|\mathbf k\rangle=nk_n|\mathbf k\rangle :: two matching factors
+The pair of actions returns the original list multiplied by the frequency index times its occupation. This is the contribution we expect from one oscillator to the energy in units of the fundamental quantum.
+### Stress modes on the string
+An advance that varies around the ring acts on the energy density at each point, so the integrated energy alone is insufficient. For the classical waves $F(vt-s)$ and $G(vt+s)$ of @movers each of the two currents introduced before @commcurr selects just one derivative, with primes taken in the wave's own argument. We can therefore recover the two terms of @splitenergy from the squares of the two currents.
+=chsixcurrdensity j_+=2vG' :: add the two derivatives in $j_+$
+> j_-=2vF' :: subtract the spatial contribution in $j_-$
+> r(j_+^2+j_-^2)/4=r((2vG')^2+(2vF')^2)/4 :: insert currents
+> =rv^2((G')^2+(F')^2) :: cancel four
+> =\mathcal E :: @splitenergy
+Each direction contributes one quarter of the mass per length times its current squared. In forming the quantum square we must decide which of two operators acts first, since an opposite pair of modes does not commute. Placing all raising operators to the left of all lowering operators gives zero vacuum expectation for the ordered square. This prescription, called normal ordering and indicated by colons, measures energy relative to the oscillator vacuum. The change of energy zero on the cylinder will require a separate calculation.
+We want the Fourier coefficient of this ordered density integrated around the ring in units $2\pi\hbar v/L$. With only finitely many current modes present the integral selects pairs of frequencies of a given sum. It remains to see whether continually increasing the number of modes changes the result on a fixed input list.
+=chsixstringstress [DEFINED] S_n=\frac{L}{2\pi\hbar v}\int_0^L e^{\mathrm i\sigma n\theta}\frac r4{:}j_\sigma(0,s)^2{:}\,ds :: dimensionless coefficient
+> =\frac{L}{2\pi\hbar v}\frac r4\frac{4\pi\hbar v}{rL^2}\int_0^L\sum_{p,j}{:}a_pa_j{:}e^{\mathrm i\sigma(n-p-j)\theta}\,ds :: insert @chsixstringmode
+> =\frac1{2L}\sum_{p,j}{:}a_pa_j{:}\int_0^L e^{\mathrm i\sigma(n-p-j)\theta}\,ds :: collect constants and integrate finite sum
+> =\frac1{2L}\sum_{p,j}{:}a_pa_j{:}L\delta_{p+j,n} :: Fourier orthogonality on a period
+> =\frac12\sum_{j\in\mathbb Z}{:}a_{n-j}a_j{:} :: select $p=n-j$
+Each stress mode is half the sum of ordered pairs whose indices add to the chosen index. There are only finitely many ways for two negative integers to have this fixed sum. In every other nonzero term a lowering operator acts first, so it must meet one of the finitely many occupied labels. Its partner index is then fixed. Increasing the truncation therefore eventually leaves $S_n|\mathbf k\rangle$ unchanged, and the result is another finite combination of lists as required for invariance in A602.
+We can now test the adjoint rule on this finite span. Taking the adjoint reverses the indices as well as the order of the pair, keeping every creator on the left. For the zero mode both orders of an opposite pair then give the same contribution to the rotation energy.
+=chsixstringadj S_n^*=\frac12\sum_j{:}a_{-j}a_{j-n}{:} :: adjoint reverses the ordered pair, @chsixstringmode
+> =\frac12\sum_k{:}a_{-n-k}a_k{:} :: set $k=j-n$
+> =S_{-n} :: @chsixstringstress
+> S_0=\frac12\sum_j{:}a_{-j}a_j{:} :: set $n=0$
+> =\frac12\sum_{j>0}(a_{-j}a_j+a_{-j}a_j) :: order terms of both signs
+> =\sum_{j>0}a_{-j}a_j :: combine
+> S_0|\mathbf k\rangle=\left(\sum_{j>0}j k_j\right)|\mathbf k\rangle :: @chsixstringlist
+Thus the adjoint on the finite span reverses the index as in A604. Each chirality has nonnegative integer levels, the sum of the occupations weighted by their indices. Both $S_0$ and its barred partner give zero on the vacuum. At total level $d$ no index $j>d$ can occur, and for $1\le j\le d$ the occupation in either direction is at most $d/j$. Only finitely many lists are possible at that level. Their finite span over all levels is dense because the norm of the tail of a square-summable sequence tends to zero. This verifies the rest of A602.
+Self-adjointness of the rotation generator in A603 requires specifying its domain beyond the finite lists. For the joint list basis $e_q$ and levels $d_q$ in one chosen direction, multiplication by $d_q$ gives a vector precisely when $\sum_q d_q^2|\psi_q|^2<\infty$. Take all such sequences as the domain of this diagonal operator $D$. A vector $\chi$ belongs to the adjoint domain if some vector $u$ satisfies $\langle D\psi|\chi\rangle=\langle\psi|u\rangle$ for every $\psi$ in the domain. Testing one list at a time tells us what the entries of that vector must be.
+=chsixstringdiag u_q=\langle e_q|u\rangle :: component
+> =\langle D e_q|\chi\rangle :: test adjoint on one list
+> =d_q\chi_q :: real eigenvalue
+> \sum_q d_q^2|\chi_q|^2=\sum_q|u_q|^2 :: substitute
+> <\infty :: $u$ is a vector
+The adjoint domain is thus contained in our chosen domain. Conversely, when the sum is finite we can take $u=D\chi$, since both inner products converge absolutely by Cauchy–Schwarz and agree term by term. The two domains and actions coincide, and the expectation is a sum of nonnegative terms $d_q|\psi_q|^2$.
+The first stress mode to change the vacuum is determined by the pairs allowed in the ordered sum. Both operators must raise because a lowering operator would act first and kill the vacuum. Two negative integers add to at most minus two, and only one pair attains that sum.
+=chsixstringvac S_n\Omega=0\quad(n\ge-1) :: no such pair in @chsixstringstress
+> S_{-2}\Omega=\tfrac12 a_{-1}a_{-1}\Omega :: only pair $(-1,-1)$
+> =\tfrac12 a_{-1}|\mathbf e_1\rangle :: first raising, @chsixstringlist
+> =\tfrac{\sqrt2}{2}|2\mathbf e_1\rangle :: second raising
+> \|S_{-2}\Omega\|^2=2/4 :: normalized list
+> =1/2 :: divide
+The three global modes therefore kill the vacuum as required in A604, while index minus two puts two quanta in the first oscillator and gives squared length one half. Going from this calculation on a domain to a finite Möbius transformation requires a group action. For that part of A601 and A603 we use the cited integration on the vacuum stress representation. [^2] With that action a global one-parameter motion generated by $G$ fixes the vacuum because the derivative $\mathrm iU(t)G\Omega$ vanishes for every $t$. For the passage from the three generators to the global group see section 5.2 of the paper by Fewster and Hollands [^2].
+### The bracket in the example
+We can infer the central charge from the squared length in @chsixstringvac only after verifying the bracket in A601. A commutator with a single current mode detects the nonscalar part of a stress mode without seeing an additive constant. Any scalar introduced by reversing a pair in @chsixstringstress drops out by @chsixstringmode, so we may omit the ordering colons within each such bracket. With the finite truncation of @chsixstringstress both orders eventually stabilize because the input and its image under one mode have finite support.
+=chsixstringact [S_n,a_k]=\tfrac12\sum_j[a_{n-j}a_j,a_k] :: scalar ordering change
+> =\tfrac12\sum_j(a_{n-j}[a_j,a_k]+[a_{n-j},a_k]a_j) :: product commutator
+> =\tfrac12\sum_j(j\delta_{j,-k}a_{n-j}+(n-j)\delta_{n-j,-k}a_j) :: @chsixstringmode
+> =\tfrac12(-ka_{n+k}-ka_{n+k}) :: select $j=-k$ and $j=n+k$, counting both terms
+> =-ka_{n+k} :: add
+The current index shifts by the stress index and the multiplier is the negative of the original current index. Applying this rule twice lets us compare the two orders of a pair of stress modes without expanding a product of four oscillators. Their difference should have the same action on a current as the mode prescribed by @witt.
+=chsixstringjac [[S_m,S_n],a_k]=[S_m,[S_n,a_k]]-[S_n,[S_m,a_k]] :: Jacobi
+> =-k[S_m,a_{n+k}]+k[S_n,a_{m+k}] :: inner brackets, @chsixstringact
+> =k(n+k)a_{m+n+k}-k(m+k)a_{m+n+k} :: outer brackets
+> =k(n-m)a_{m+n+k} :: subtract
+> =(m-n)[S_{m+n},a_k] :: @chsixstringact
+> [DEFINED] D_{mn}=[S_m,S_n]-(m-n)S_{m+n} :: possible extra term
+> [D_{mn},a_k]=0 :: subtract the two brackets
+The discrepancy $D_{mn}$ commutes with every current. Working first in this chirality alone, we have $a_kD_{mn}\Omega=D_{mn}a_k\Omega=0$ for each $k>0$. Every nonempty list contains an occupied $k$ and is the unique predecessor of its lowered list for that $k$. Its coefficient in a vector killed by all lowering operators must therefore vanish. Only the empty list remains, so the discrepancy acts by a scalar on the vacuum. Since it also commutes with every creator, this one value suffices to test its action on all the lists.
+=chsixstringscalar D_{mn}\Omega=B_{mn}\Omega :: vacuum line, some scalar $B_{mn}$
+> D_{mn}a_{-j_1}\cdots a_{-j_p}\Omega=a_{-j_1}\cdots a_{-j_p}D_{mn}\Omega :: commute past each creator, @chsixstringjac
+> =B_{mn}a_{-j_1}\cdots a_{-j_p}\Omega :: insert vacuum action
+> D_{mn}=B_{mn}\mathbf1 :: these products span $\mathcal D$ in this chirality
+The discrepancy is thus scalar on the finite span. Every term of $S_n$ changes the level by $-(n-j)-j=-n$ by @chsixstringlist, so $D_{mn}$ changes it by $-m-n$. A nonzero scalar preserves the level and can occur only for opposite indices. The other chirality acts on a separate list by @chsixtravel. Reversing $\sigma$ in both the current and the selecting exponential leaves the index condition of @chsixstringstress unchanged. On that list @chsixstringact and @chsixstringjac therefore give the same vanishing current brackets for the discrepancy, and @chsixstringscalar applies to its own vacuum. Products across directions commute. This verifies the bracket required in A601. For $M_n=S_n$ the scalar $B_{0n}$ of @chsixnormalize vanishes by the level test for $n\ne0$ and by antisymmetry for $n=0$. We may take these coefficients for the plane stress in @contourmode since a pair of fixed lists selects at most one index by its level change.
+With the bracket and normalization fixed, the response at index minus two can now be compared with @vacmode in exactly the same units.
+=chsixstringcharge c=2\|S_{-2}\Omega\|^2 :: @vacmode, now verified mode hypotheses
+> =2(1/2) :: @chsixstringvac
+> =1 :: multiply
+One vibrating string therefore has unit central charge in each direction.
+### Independent strings
+If we increase the number of strings, an advance applied to all of them probes the sum of their stress densities. For $N$ independent copies on a tensor product the superscript $i$ indicates which string each mode acts on. In the bracket of two sums we must count the contributions from different strings as well as those from one string.
+=chsixstringadd [DEFINED] L_n^{\rm tot}=\sum_{i=1}^N S_n^{(i)} :: sum of stress densities
+> [L_m^{\rm tot},L_n^{\rm tot}]=\sum_{i,j}[S_m^{(i)},S_n^{(j)}] :: bilinearity
+> =\sum_i[S_m^{(i)},S_n^{(i)}] :: distinct factors commute
+> =\sum_i\left((m-n)S_{m+n}^{(i)}+\tfrac{m^3-m}{12}\delta_{m+n,0}\mathbf1\right) :: @vir and @chsixstringcharge
+> =(m-n)L_{m+n}^{\rm tot}+N\tfrac{m^3-m}{12}\delta_{m+n,0}\mathbf1 :: collect
+> c_{\rm tot}=N :: coefficient in @vir
+The different-string brackets vanish, so each string adds one unit of central charge in each direction. Three strings give $c=3$ and a squared second-mode response of $3/2$ per direction. We count one per string because $c$ denotes the charge of one chirality. In a general theory this response in units of one string need not be an integer. The Ising model in Chapter 7 has $c=1/2$.
+Raising the occupation of a fixed string changes its state while leaving its central charge fixed. Large $c$ means considering a family in which the dimensionless stress response grows without bound. Chapter 7 shows how the charge can be measured.
+## 6.2 | Mapping the plane to the cylinder
+The vacuum mean of every plane mode vanishes. Yet a clock on the ring measures time on the cylinder, where a change of time corresponds to multiplication by a scale factor on the plane. Because the bracket of the modes contains a scalar, the stress itself may acquire a nonzero vacuum mean in this change of coordinates.
+### The local transformation
+A Ward identity expresses the infinitesimal change of a field under a coordinate motion by inserting the generator, here through a commutator. Its sign depends on what is moved. A pullback reads the field at the image point and expresses the answer in the old coordinate. For example, at $z=2$ the pullback of $H(z)=z^2$ by the translation $F(z)=z+1$ gives $H(3)=9$. Moving the profile itself one unit to the right instead would bring $H(1)=1$ to that point. The two operations shift the argument in opposite directions. Our pullback uses the plus sign in $F(z)=z+\epsilon f(z)$, while @witt used the coefficient $-f$ on functions.
+!Result|Stress Ward identity|Under A601–A604 the mode $L_m$ acts on the plane stress by $fT'+2f'T+(c/12)f'''\mathbf1$ with $f(\zeta)=\zeta^{m+1}$. We use these coefficients in the coordinate law. [^3]
+In a matrix element of $L_mT$ the adjoint rule A604 moves $L_m$ onto the test vector. In $TL_m$ it acts on the input. Both resulting vectors still belong to $\mathcal D$ by A602, so @chsixlevel leaves only finitely many terms for each matrix element between finite-energy vectors. This permits a direct comparison of coefficients in the commutator, with $\gamma=c/12$.
+=wardstress [L_m,T]=\sum_n[L_m,L_n]\zeta^{-n-2} :: @contourmode, finite as above
+> =\sum_n((m-n)L_{m+n}+C_m\delta_{m+n,0}\mathbf1)\zeta^{-n-2} :: @vir
+> =\sum_n(m-n)L_{m+n}\zeta^{-n-2}+C_m\zeta^{m-2}\mathbf1 :: retain $n=-m$ in scalar
+> =\sum_k(2m-k)L_k\zeta^{m-k-2}+C_m\zeta^{m-2}\mathbf1 :: $k=m+n$
+The new index on the stress is the sum of the two original indices, whereas the scalar comes from just one opposite pair. Since the stress coefficient is linear in the new index and the mode of the motion, differentiating the stress and the velocity once should account for it. The scalar contains three consecutive factors of the mode index, the pattern produced by a third derivative.
+=chsixwardparts T'=\sum_k(-k-2)L_k\zeta^{-k-3} :: differentiate finite matrix elements
+> fT'=\sum_k(-k-2)L_k\zeta^{m-k-2} :: multiply by $f$
+> f'=(m+1)\zeta^m :: power rule
+> 2f'T=\sum_k2(m+1)L_k\zeta^{m-k-2} :: @contourmode
+> (-k-2)+2(m+1)=2m-k :: add coefficients
+> f''=(m+1)m\zeta^{m-1} :: differentiate $f'$
+> f'''=(m+1)m(m-1)\zeta^{m-2} :: differentiate again
+> \gamma f'''=C_m\zeta^{m-2} :: @chsixpolynomial
+> [L_m,T]=fT'+2f'T+\gamma f'''\mathbf1 :: regroup @wardstress
+The stress thus changes for three reasons. Its argument moves, the local rescaling contributes twice the velocity derivative times the original stress, and a multiple of the third derivative adds a scalar independent of the field value. For $c=1,m=2$ that last contribution is $6/12=1/2$. At $m=1$ the third derivative vanishes, so a measurement of this term cannot distinguish different central charges.
+This argument fixes the coefficients for monomial velocities. The exponential map of the cylinder is a finite change of coordinates, so applying this calculation to it requires a rule for the successive infinitesimal changes along a path of local maps.
+!INPUT|A606|The rule used below is @chsixwardparts.
+For instance $F(z)=e^z$ maps the strip $-\pi<\operatorname{Im}z<\pi$ onto the plane cut along the nonpositive real axis, with inverse $\log|\zeta|+\mathrm i\arg\zeta$ using an angle in $(-\pi,\pi)$. The pairs $0\leftrightarrow1$, $\log2\leftrightarrow2$ and $\mathrm i\pi/2\leftrightarrow\mathrm i$ all lie in this patch. At its edges the arguments $\pi$ and $-\pi$ would label the same negative real point, so we work locally with invertible maps of nonzero derivative.
+### The coordinate correction
+!Result|Schwarzian chain rule|Let $G$ and $F$ be holomorphic local coordinates with the image of $G$ in the domain of $F$. The Schwarzian derivative obeys $\mathfrak S(F\circ G)=((\mathfrak S F)\circ G)G'^2+\mathfrak S G$. This is the composition rule for the added scalar in the stress.
+The scalar correction must reproduce a third derivative near the identity and compose consistently through a change of scale. The local scale factor is the derivative $F'$, and its relative change $p_F$ is the derivative of any local branch of $\log F'$. This is defined since $F'$ has no zero on the patch. The derivative of $p_F$ supplies the third derivative we want, while a multiple of its square can modify the finite rule without changing the first variation at the identity.
+=schwarz [DEFINED] p_F=F''/F' :: chain rule for $\log F'$
+> p'_F=(F'''F'-F''F'')/(F')^2 :: quotient rule
+> =F'''/F'-(F''/F')^2 :: divide terms
+> [DEFINED] \mathfrak S F=p'_F-p_F^2/2 :: definition
+> =F'''/F'-(F''/F')^2-(F''/F')^2/2 :: substitute
+> =F'''/F'-3(F''/F')^2/2 :: collect
+The combination called the Schwarzian subtracts half the square. The reason for that coefficient appears on composing two maps, since both the derivative and the square then contain a term mixing the two changes of scale. Let $H=F\circ G$, $P=p_F(G)$ and $Q=p_G$. In a term such as $p'_F(G)$ differentiation precedes evaluation at $G$.
+=chsixcomposite H'=F'(G)G' :: chain rule
+> H''=F''(G)(G')^2+F'(G)G'' :: product rule
+> p_H=\frac{F''(G)(G')^2+F'(G)G''}{F'(G)G'} :: @schwarz
+> =PG'+Q :: cancel nonzero factors
+> P'=p'_F(G)G' :: chain rule
+> p'_H=P'G'+PG''+Q' :: product rule
+> =p'_F(G)(G')^2+PG''+Q' :: insert $P'$
+> p_H^2=P^2(G')^2+2PG'Q+Q^2 :: square binomial
+> G'Q=G'' :: definition of $Q$
+The mixed term from the derivative is the outer logarithmic derivative times the second derivative of the inner map. The mixed term in the square is twice as large because the logarithmic derivative of the inner map restores its second derivative when multiplied by its first. Subtracting half the square therefore removes the mixed term.
+=schwarzchain \mathfrak S H=p'_H-\tfrac12 p_H^2 :: @schwarz
+> =p'_F(G)(G')^2+PG''+Q'-\tfrac12p_H^2 :: @chsixcomposite
+> =p'_F(G)(G')^2+PG''+Q'-\tfrac12P^2(G')^2-PG'Q-\tfrac12Q^2 :: insert square
+> =p'_F(G)(G')^2+Q'-\tfrac12P^2(G')^2-\tfrac12Q^2 :: cancel by $G'Q=G''$
+> =(p'_F(G)-P^2/2)(G')^2+(Q'-Q^2/2) :: group
+> =(\mathfrak S F)(G)(G')^2+\mathfrak S G :: @schwarz
+The two corrections add with the outer one multiplied by the square of the inner derivative. For $F(z)=e^z$ the first three derivatives all equal $e^z$, giving $p_F=1$ and $\mathfrak S F=-1/2$. If $G(z)=2z$ then $G'=2$ and $p_G=0$, so the chain rule gives $(-1/2)4=-2$. Directly the composite $e^{2z}$ has $p_H=2$ and $p'_H=0$, giving the same value.
+### Integrating the local rule
+!Result|Stress transformation|Under A601–A604 and A606, on a regular patch along the coordinate path, the transformed stress is the weight-two pullback plus $\gamma$ times the Schwarzian. This determines the vacuum energy in cylinder coordinates.
+The term containing twice the velocity derivative in @chsixwardparts suggests multiplying the pulled-back stress by the square of the coordinate derivative. The Schwarzian chain rule supplies exactly the same square for the added scalar. Write $R_F$ for the candidate action obtained by combining them, suppressing the identity when computing scalar terms.
+=stressmap [DEFINED] R_F T=T_F=F'^2T(F)+\gamma\mathfrak S F\,\mathbf1 :: candidate rule
+> R_G(R_F T)=G'^2(R_F T)(G)+\gamma\mathfrak S G :: apply candidate twice
+> =G'^2(F'(G)^2T(F(G))+\gamma(\mathfrak S F)(G))+\gamma\mathfrak S G :: insert first action
+> =H'^2T(H)+\gamma(G'^2(\mathfrak S F)(G)+\mathfrak S G) :: @chsixcomposite
+> =H'^2T(H)+\gamma\mathfrak S H :: @schwarzchain
+> =R_H T :: definition
+Two successive actions therefore agree with the action of the composite, and the identity acts trivially since its derivative is one and its higher derivatives vanish. The remaining test is whether a small change $F(z)=z+\epsilon f(z)$ gives the prescribed infinitesimal action. On a smaller closed disk inside the patch, $f$ and its first three derivatives are bounded. Choosing $|\epsilon|\max|f'|\le1/2$ while keeping the image in the patch controls reciprocals of the new derivative. Write $w=\epsilon f'$.
+=chsixfirst (1+w)^{-1}=1-w+w^2/(1+w) :: multiply both sides by $1+w$
+> |1+w|\ge1-|w| :: triangle inequality
+> \ge1/2 :: choice of $\epsilon$
+> |w^2/(1+w)|\le2|w|^2 :: reciprocal bound
+> (F')^{-1}=1-\epsilon f'+O(\epsilon^2) :: bounded $f'$
+> p_F=\epsilon f''(F')^{-1} :: differentiate $F'$ in @schwarz
+> =\epsilon f''+O(\epsilon^2) :: insert reciprocal, bounded $f''$
+> p_F^2=O(\epsilon^2) :: square
+> F'''/F'=\epsilon f'''+O(\epsilon^2) :: reciprocal bound, bounded $f'''$
+> \mathfrak S F=\epsilon f'''+O(\epsilon^2) :: @schwarz
+> F'^2=1+2\epsilon f'+\epsilon^2(f')^2 :: square
+> T(F)=T+\epsilon fT'+O(\epsilon^2) :: Taylor on compact subpatch, A606
+> F'^2T(F)=T+\epsilon(2f'T+fT')+O(\epsilon^2) :: multiply, bounded factors
+> R_FT=T+\epsilon(2f'T+fT'+\gamma f''')+O(\epsilon^2) :: @stressmap
+The first variation has precisely the three terms of the Ward identity. The Taylor estimate applies to a regular matrix element, with remainder bounded along the segment from $z$ to $F(z)$ by $|\epsilon f(z)|^2\max |T''|/2$ on a compact neighborhood inside the patch. It requires no bound on an operator norm.
+Agreement near the identity to first order will determine the finite transformation if it propagates along any regular path $F_t$ starting there. At a fixed time $t$ the local change from one coordinate to the next is $G_h=F_t^{-1}\circ F_{t+h}$, which begins at the identity in the current coordinates. Its velocity involves converting the change of the image point back through the derivative of $F_t$. Dots denote derivatives in $t$, and we write $f_t=\dot F_t/F_t'$ for that velocity.
+=chsixvelocity F_t(G_h(z))=F_{t+h}(z) :: inverse definition
+> F_t'(z)\partial_hG_h(z)|_{h=0}=\dot F_t(z) :: chain rule, $G_0(z)=z$
+> \partial_hG_h(z)|_{h=0}=f_t(z) :: divide by nonzero derivative
+Thus the relevant displacement per unit parameter is the rate of change of the map divided by its spatial derivative. By A606 and the variation @chsixfirst of @stressmap the actual and candidate transformations in the current coordinates both have the same additive term, which disappears on taking the difference $D_t$ of their matrix elements. This still leaves a spatial derivative of the difference. Following $z_t=F_t^{-1}(w)$ at fixed image point $w$ will cancel that derivative, leaving an ordinary differential equation.
+To follow a moving point we need the chain rule jointly in position and time. It suffices to work on some open disk for a short closed time interval about the chosen time, one-sided at a path end. Start with a closed disk inside a common regular patch. At each fixed point $z$ the path derivative from A606 makes $D_t(z)$ continuous in time, hence bounded there. We first find a smaller disk with a common bound.
+For each positive integer $m$ take the set of points where $|D_t(z)|\le m$ throughout this time interval. Each set is closed because every fixed-time function is holomorphic. They cover the disk. If none contained an open disk, we could choose successive smaller closed disks of positive radius, each inside the preceding one and avoiding the next set, with radii at most $2^{-m}$ at step $m$. Their centers would converge to a point of every disk, missing all the sets. Thus some open disk has a common bound $m$.
+Inside a smaller concentric disk leave room for a circle of fixed radius $r>0$ around each point. We can control movement in space uniformly in time.
+=chsixpatch |D_t'(z)|\le m/r :: first coefficient at $z$ in @taylorc
+> |D_t(z)-D_t(y)|\le(m/r)|z-y| :: integrate along the segment inside the smaller disk
+> |D_t(z)-D_s(y)|\le(m/r)|z-y|+|D_t(y)-D_s(y)| :: insert the value at the fixed point $y$
+As $(t,z)$ tends to $(s,y)$ the last bound tends to zero. On a still smaller disk @taylorc for the first coefficient integrates these jointly continuous values around a circle with fixed radius. Uniform continuity on the compact family of circles gives joint continuity of $D_t'$ there as well. The first line below now gives a continuous time derivative, so the ordinary chain rule applies. Choose $w$ near the image of the center at the chosen time. The real map $(t,z)\mapsto(t,F_t(z))$ has first row $(1,0,0)$ in its derivative and spatial determinant $|F_t'(z)|^2$ by @cr. This is positive, so the inverse function theorem of multivariable calculus gives a common open disk of such $w$ and a shorter time interval on which the inverses stay in that last spatial disk.
+=chsixunique \partial_tD_t=f_tD_t'+2f_t'D_t :: subtract variations, A606 and @chsixfirst
+> F_t(z_t)=w :: local inverse
+> \dot F_t(z_t)+F_t'(z_t)\dot z_t=0 :: differentiate
+> \dot z_t=-f_t(z_t) :: @chsixvelocity
+> \frac d{dt}D_t(z_t)=(\partial_tD_t)(z_t)+D'_t(z_t)\dot z_t :: chain rule
+> =f_t(z_t)D'_t(z_t)+2f'_t(z_t)D_t(z_t)+D'_t(z_t)\dot z_t :: insert partial derivative
+> =f_t(z_t)D'_t(z_t)+2f'_t(z_t)D_t(z_t)-D'_t(z_t)f_t(z_t) :: substitute inverse velocity
+> =2f'_t(z_t)D_t(z_t) :: cancel transport terms
+> [DEFINED] J_t=\int_{t_0}^t2f'_r(z_r)\,dr :: continuous integrand on local path, A606
+> \frac d{dt}e^{-J_t}=-\dot J_t e^{-J_t} :: chain rule
+> \frac d{dt}(e^{-J_t}D_t(z_t))=-\dot J_t e^{-J_t}D_t(z_t)+e^{-J_t}\frac d{dt}D_t(z_t) :: product rule
+> =-\dot J_t e^{-J_t}D_t(z_t)+e^{-J_t}2f'_t(z_t)D_t(z_t) :: substitute total derivative
+> =e^{-J_t}(2f'_t(z_t)-\dot J_t)D_t(z_t) :: factor
+> =0 :: fundamental theorem of calculus
+The difference times the integrating factor is constant, and the exponential never vanishes. Initial agreement on a patch therefore implies agreement for short times on a smaller patch. Equality of holomorphic functions on an open subpatch extends to the connected patch by the identity theorem. The times of equality are open by this argument. If such times tend to $t_*$, hold any $z$ in a common regular disk fixed. The time derivative in @chsixunique gives continuity there, so $D_{t_*}(z)$ is the limit of zeros. Applying the identity theorem proved just after @fiveidentity on the connected patch at $t_*$ makes the set of times closed too. Since they contain the initial time, agreement persists along the regular path.
+The path requirement would be of limited use without a way of connecting coordinates locally. On a disk of injectivity about $a$ with $F'$ nonzero, the restriction of $F$ to smaller concentric disks approaches its linear approximation after rescaling about the image of the center. The scale parameter $0<t\le1$ gives a path from that affine map to $F$.
+=chsixinterpolate [DEFINED] F_t(z)=F(a)+\frac{F(a+t(z-a))-F(a)}t :: define interpolation
+> F'_t(z)=F'(a+t(z-a)) :: chain rule
+> F_0(z)=F(a)+F'(a)(z-a) :: Taylor limit at zero
+> F_1(z)=F(z) :: insert one
+The argument stays in the disk and the two affine maps before and after $F$ are invertible at positive $t$. After the constant is removed, division by $t$ lowers every remaining power in the convergent Taylor series at $a$ by one. This gives smooth continuation to the affine map at zero on a smaller disk. The affine starting map itself is reached from the identity by moving the center linearly from $a$ to $F(a)$ while varying the slope as $\exp(t\lambda)$ with $e^\lambda=F'(a)\ne0$. The field interpretation still presumes A606 throughout the path.
+A check on the finite rule comes from the global motions that preserve the vacuum. For a fractional linear coordinate $F(z)=(Az+B)/(Cz+D)$ with $AD-BC\ne0$ away from its pole, the determinant belongs to the coordinate map. It occurs in both derivatives entering $p_F$, so only the variation of the denominator can affect the Schwarzian.
+=chsixfraction F'=(AD-BC)/(Cz+D)^2 :: difference quotient in @mobdiff
+> F''=-2C(AD-BC)/(Cz+D)^3 :: differentiate
+> p_F=-2C/(Cz+D) :: divide
+> p'_F=2C^2/(Cz+D)^2 :: differentiate
+> p_F^2/2=2C^2/(Cz+D)^2 :: square and halve
+> \mathfrak S F=0 :: subtract, @schwarz
+The two denominator terms cancel. A global fractional linear map thus adds no scalar stress, leaving open the effect of the exponential chart used for the ring.
+### Vacuum energy and an insertion
+!Result|Cylinder shift|Assume A601–A607. Each chiral cylinder stress has spatial average $L_0-c/24$ or $\bar L_0-c/24$. The total shift is $-c/12$ in dimensionless energy units. Chapter 7 uses this constant in the thermal weight. [^4]
+For $F(u)=e^u$ the logarithmic derivative is constant and nonzero. Its derivative vanishes but its square survives, so a scalar term can remain even in a state whose plane expectation is zero. We leave the identity operator implicit in additive scalar shifts.
+=cylstress F'=e^u :: derivative of exponential
+> F''=e^u :: differentiate again
+> p_F=1 :: divide, @schwarz
+> p_F'=0 :: derivative of constant
+> \mathfrak S F=-1/2 :: @schwarz
+> \gamma\mathfrak S F=-c/24 :: multiply by $c/12$
+> (F')^2=e^{2u} :: square
+> T_{\rm cyl}(u)=e^{2u}T(e^u)-c/24 :: @stressmap
+> =e^{2u}\sum_n L_n e^{(-n-2)u}-c/24 :: @contourmode
+> =\sum_n L_ne^{-nu}-c/24 :: combine exponents
+> \langle\Omega|T_{\rm cyl}(u)|\Omega\rangle=-c/24 :: @chsixonepoint
+In the vacuum the plane term drops out. The remaining constant subtracts one twenty-fourth of the chiral charge, so the shift is negative for positive charge and vanishes for zero charge. For other states the stress can still vary with position. We want the contribution of a uniform advance around the ring, so write $\operatorname{av}$ for the spatial average, integration in $\theta$ over $[0,2\pi]$ divided by $2\pi$. The opposite chirality has coordinate $\tau-\mathrm i\theta$, which reverses the signs of its angular exponents.
+=chsixangular \operatorname{av}e^{\pm\mathrm i n\theta}=\frac{e^{\pm2\pi\mathrm i n}-1}{\pm2\pi\mathrm i n}\quad(n\ne0) :: integrate exponential
+> =0 :: integer $n$
+> \operatorname{av}1=1 :: normalized measure
+> \operatorname{av}T_{\rm cyl}(\mathrm i\theta)=\sum_nL_n\delta_{n0}-c/24 :: @cylstress, finite by @chsixlevel
+> =L_0-c/24 :: select zero
+> \bar T_{\rm cyl}(-\mathrm i\theta)=\sum_n\bar L_ne^{\mathrm i n\theta}-c/24 :: reverse angle in @cylstress, A605
+> \operatorname{av}\bar T_{\rm cyl}(-\mathrm i\theta)=\bar L_0-c/24 :: project positive sign series
+In both directions every nonconstant Fourier wave integrates to zero, leaving the rotation generator and the same constant shift. An energy prediction for an actual ring now requires specifying the relation between these dimensionless averages and the Hamiltonian measured in physical units.
+!INPUT|A607|
+Let $\mathsf L=L_0+\bar L_0$ be the total rotation energy and call its eigenvalue $\Delta$ the scaling dimension. The dimensionless generator $K$ of Euclidean propagation and the physical Hamiltonian describe the same decay or growth of each energy eigenstate under A607. Their real exponents must therefore agree at positive Euclidean time $t_{\rm E}$.
+=cylham [ASSUMED] K=(L_0-c/24)+(\bar L_0-c/24) :: A607 and @chsixangular
+> =\mathsf L-c/12 :: add shifts
+> [ASSUMED] e^{-t_{\rm E}E/\hbar}=e^{-\tau(\Delta-c/12)} :: A607
+> -t_{\rm E}E/\hbar=-\tau(\Delta-c/12) :: real logarithm, positive factors
+> =-(2\pi vt_{\rm E}/L)(\Delta-c/12) :: @chsixradial
+> E=(2\pi\hbar v/L)(\Delta-c/12) :: multiply by $-\hbar/t_{\rm E}$
+> \widehat H=(2\pi\hbar v/L)(\mathsf L-c/12) :: on the eigenbasis, A602
+> E_{\rm vac}=-(2\pi\hbar v/L)c/12 :: $\Delta=0$, A603
+> =-\pi\hbar vc/(6L) :: reduce fraction
+The two shifts together subtract one twelfth of the charge from the dimensionless energy. For positive charge the physical vacuum energy is negative relative to the inherited plane zero, while positivity in A603 concerns the unshifted generators. At fixed $c,v$ the vacuum energy tends to zero inversely with circumference. Spectroscopy at a single circumference measures energy differences, so isolating the shift requires comparing sizes with a common subtraction of the bulk energy. Even then its coefficient gives the product $vc$ unless the speed is independently calibrated.
+The four-meter string at two meters per second supplies both that calibration and a unit charge from @chsixstringcharge. One turn takes two seconds on this ring. The corresponding energy spacing is half the Planck constant per second, and the vacuum lies one twelfth of that spacing below the plane zero.
+=chsixjoules 2\pi v/L=\pi\ {\rm s}^{-1} :: $v=2$ m/s, $L=4$ m
+> E_{\rm vac}=-\pi\hbar/(12\,{\rm s}) :: @cylham at $c=1$
+> =-h_{\rm P}/(24\,{\rm s}) :: Planck constant $h_{\rm P}=2\pi\hbar$
+> \simeq-2.76\times10^{-35}\ {\rm J} :: $h_{\rm P}=6.62607015\times10^{-34}$ J s
+The vacuum term for this string is therefore about minus 2.76 times ten to the power minus thirty-five joules. In the convention of [^4], dividing by $\hbar v$ gives $-\pi c/(6L)$, or $-\pi/24$ per meter for the same parameters. An excitation energy measured from the ground state, such as the one in §6.3, would cancel this constant.
+### A second determination of the vacuum energy
+!Result|Zero-point energy of a periodic chain|For $N$ identical equally spaced beads with the harmonic nearest-neighbor dynamics of Chapter 3 and no uniform drift, subtract the bulk term at the same spacing. The remaining ground energy tends to $-\pi\hbar v/(6L)$ at fixed $L,v$ as $N$ grows. This independent check tests the vacuum coefficient for one string in @cylham. [^4]
+The finite periodic chain gives a second route to the same energy, since every oscillator in @ladder has a ground energy even before normal ordering. With spacing $h=L/N$, replace the signed indices used for odd $N$ in @finfour by residues $j=0,\ldots,N-1$ because the phase $e^{2\pi\mathrm i j l/N}$ on bead $l$ is unchanged under $j\mapsto j+N$. For either parity, @discrete gives unit norm and zero overlap for distinct labels since their difference cannot be a multiple of $N$. These $N$ orthogonal patterns span the site space, and @threeshift gives @disp on each. Apart from the removed uniform mode and any index paired with itself, the indices pair as $j,N-j$ of equal frequency, supplying two real oscillators per pair. For even $N$ the exceptional index $N/2$ gives the real alternating vector $(-1)^l/\sqrt L$ with zero sine part and counts just once.
+=chsixbeads \omega_j=(2v/h)|\sin(\pi j/N)| :: @disp
+> =(2vN/L)\sin(\pi j/N)\quad(1\le j<N) :: positive sine and $h=L/N$
+> E_0(N)=(\hbar/2)\sum_{j=1}^{N-1}\omega_j :: sum oscillator ground energies, @ladder
+> =(\hbar vN/L)\sum_{j=1}^{N-1}\sin(\pi j/N) :: insert frequencies
+The ground energy is thus proportional to a finite sum of sines. With $x=\pi/(2N)$, so $2Nx=\pi$, multiplying the sum by twice the sine of $x$ turns each term into a difference of cosines whose intermediate terms will cancel.
+=chsixbeadsum 2\sin x\sin(2jx)=\cos((2j-1)x)-\cos((2j+1)x) :: product to sum
+> 2\sin x\sum_{j=1}^{N-1}\sin(2jx)=\cos x-\cos((2N-1)x) :: telescope
+> =\cos x-\cos(\pi-x) :: insert $2Nx$
+> =2\cos x :: reflection
+> \sum_{j=1}^{N-1}\sin(2jx)=\cot x :: divide by $2\sin x>0$
+> E_0(N)=(\hbar vN/L)\cot x :: @chsixbeads
+Only the two end cosines remain, giving a cotangent in the exact energy. The part proportional to the total length at fixed spacing is the bulk energy, defined as the energy density of a very long chain multiplied by the length. Since $x\cot x\to1$, the limit at fixed $h$ determines this density before any change of spacing.
+=chsixbulk \frac{E_0(N)}{L}=\frac{\hbar v N}{L^2}\frac{x\cot x}{x} :: @chsixbeadsum
+> =\frac{2\hbar v N^2}{\pi L^2}\,x\cot x :: insert $1/x$
+> =\frac{2\hbar v}{\pi h^2}\,x\cot x :: substitute spacing
+> \lim_{N\to\infty,\ L=Nh}E_0(N)/L=\frac{2\hbar v}{\pi h^2} :: fixed spacing limit
+> [DEFINED] E_{\rm bulk}=2\hbar vL/(\pi h^2) :: use this density at the actual spacing
+> =2\hbar vN^2/(\pi L) :: $h=L/N$
+At fixed spacing the energy per length approaches a constant proportional to the inverse square of that spacing. Multiplying this density by the circumference fixes the subtraction for the actual ring. We now hold $L$ fixed and refine the chain. The bulk contribution grows quadratically in the number of beads, and we want both the limiting energy left after subtraction and its leading correction of order $N^{-2}$. The prefactor in @chsixbeadsum contains $N$ and $x=\pi/(2N)$, so this accuracy requires the cubic term of $\cot x$ with an $O(x^5)$ remainder. Expanding $\sin x/x$ and $\cos x$ through $x^4$ before dividing their series and then dividing by $x$ retains just those terms. Here $O(x^p)$ is bounded in magnitude by a constant times $x^p$ for sufficiently small positive $x$. The bounds for the trigonometric remainders follow from bounded derivatives.
+=chsixbeadtaylor \sin x/x=1-x^2/6+x^4/120+O(x^6) :: Taylor through degree six for sine
+> \cos x=1-x^2/2+x^4/24+O(x^6) :: Taylor through degree five
+> [DEFINED] u=1-\sin x/x :: denominator deficit
+> u=x^2/6-x^4/120+O(x^6) :: subtract series
+> (1-u)^{-1}=1+u+u^2+u^3/(1-u) :: finite geometric identity
+> =1+x^2/6-x^4/120+x^4/36+O(x^6) :: insert $u$, $1-u$ bounded away from zero
+> =1+x^2/6+7x^4/360+O(x^6) :: add quartic terms
+> x\cot x=\cos x/(1-u) :: definition of $u$
+> =(1-x^2/2+x^4/24)(1+x^2/6+7x^4/360)+O(x^6) :: insert expansions
+> =1+(1/6-1/2)x^2+(7/360-1/12+1/24)x^4+O(x^6) :: multiply
+> =1-x^2/3-x^4/45+O(x^6) :: sum coefficients
+> \cot x=1/x-x/3-x^3/45+O(x^5) :: divide by $x$
+The cotangent starts with the reciprocal of its argument, followed by a negative linear term and a negative cubic term. After multiplication by the prefactor the reciprocal reproduces the bulk contribution. The other two terms give the finite energy and its leading error.
+=chsixbeadres E_0(N)=\frac{\hbar vN}L\left(\frac1x-\frac x3-\frac{x^3}{45}+O(x^5)\right) :: @chsixbeadtaylor in @chsixbeadsum
+> =\frac{\hbar vN}L\left(\frac{2N}\pi-\frac\pi{6N}-\frac{\pi^3}{360N^3}+O(N^{-5})\right) :: $x=\pi/(2N)$
+> =\frac{\hbar v}L\left(\frac{2N^2}\pi-\frac\pi6-\frac{\pi^3}{360N^2}+O(N^{-4})\right) :: distribute $N$
+> E_0(N)-E_{\rm bulk}=\frac{\hbar v}L\left(-\frac\pi6-\frac{\pi^3}{360N^2}+O(N^{-4})\right) :: subtract @chsixbulk
+> =-\frac{\pi\hbar v}{6L}\left(1+\frac{\pi^2}{60N^2}+O(N^{-4})\right) :: factor leading residual
+The finite term agrees with the negative cylinder shift for one string. The short wavelengths of a finite chain have nonlinear dispersion, leaving a correction that increases the magnitude of the shift. The ratio $c_N$ of the residual to the continuum prediction tests this correction numerically. It is an estimate obtained with finitely many beads, while the continuum charge stays one.
+=chsixbeadtable [DEFINED] c_N=-\frac{6L}{\pi\hbar v}(E_0(N)-E_{\rm bulk}) :: compare with @cylham
+> =\frac6\pi\left(\frac{2N^2}\pi-N\sum_{j=1}^{N-1}\sin(\pi j/N)\right) :: @chsixbeads and @chsixbulk
+> \begin{array}{r|rr}N&c_N&\pi^2/(60N^2)\\\hline9&1.0020&0.002031\\18&1.0005&0.000508\\36&1.0001&0.000127\\144&1.0000&0.000008\end{array} :: direct sums and leading relative correction, Appendix to Chapter 6
+At nine beads the excess is about one fifth of one percent, or $0.204$ percent before rounding to a single significant figure. Doubling the number of beads divides the leading error by four, so in the last row a positive excess remains below the precision shown for $c_N$. This check of the sign and size of the finite term used only the oscillator ground energies and a bulk subtraction fixed before taking the continuum limit. No constant was fitted to match the transformed stress.
+### A field at the center
+The added scalar in the stress transformation arose from a third derivative of the velocity. For another field placed at the center of a disk closing the cylinder, the quantity of interest is often the multiplier of the field itself. A pure multiplicative rule requires a transformation law without that added term.
+!INPUT|A608|[^3]
+!Result|Primary coordinate factor|With A606 and A608 along a regular path, $\Phi_F=F'^h\Phi(F)$ with a logarithm continued from the identity. This determines the multiplier for a field placed at the center of a disk closing the end of the cylinder, called a cap.
+A nonintegral weight makes a power of the derivative depend on the choice of logarithm. On a simply connected disk where $F'$ has no zero, a choice $\lambda$ of its logarithm at $a$ extends to the disk by integrating $p_F$, which has a primitive there by holomorphicity. We continue the choice along the path starting with zero at the identity.
+=chsixbranch [DEFINED] B(z)=\lambda+\int_a^z p_F(w)\,dw :: define branch candidate
+> B'=F''/F' :: primitive and @schwarz
+> (F'e^{-B})'=(F''-F'B')e^{-B} :: product rule
+> =0 :: insert $B'$
+> F'e^{-B}=F'(a)e^{-\lambda} :: constant on disk
+> =1 :: choice of $\lambda$
+> [DEFINED] F'^h=e^{hB} :: use this continuous logarithm
+The exponential of the resulting function is the required derivative. For successive maps the continued logarithms add, since their sum exponentiates to $(F\circ G)'$ by @chsixcomposite and starts at zero. A difference would be a continuous multiple of $2\pi\mathrm i$ with integer coefficient, hence constant. The remaining test of the multiplier is its first variation for $F=z+\epsilon f$, choosing $|\epsilon f'|\le1/2$ on the compact patch.
+=chsixprimary B=\epsilon f'+O(\epsilon^2) :: log series tail at most $2|\epsilon f'|^2$
+> e^{hB}=1+h\epsilon f'+O(\epsilon^2) :: Taylor, bounded exponential near zero
+> \Phi(F)=\Phi+\epsilon f\Phi'+O(\epsilon^2) :: bounded second derivative on subpatch, A608
+> F'^h\Phi(F)=\Phi+\epsilon(f\Phi'+hf'\Phi)+O(\epsilon^2) :: multiply
+Raising the coordinate derivative to the chiral weight supplies precisely the rescaling in A608, while evaluating the field at the new point supplies its displacement. The difference from the given transformation thus obeys @chsixunique with $h$ in place of $2$. The integrating factor uses $h f'_r(z_r)$ in its exponent integral, keeping the difference zero. If $F(0)=0$ and $F'(0)=2$ along a positive real scaling to this final derivative, a cap insertion of weight two is multiplied by $e^{2\log2}=4$. Two scalings by $\sqrt2$ instead give $2\cdot2=4$, while the identity field of weight zero receives factor one. The coordinate law specifies this change of the insertion alone and gives no independent normalization for an empty cap.
+## 6.3 | Energy levels
+For the thermal sum in Chapter 7 we need to know how many states carry each energy on the ring. Begin in one chirality at a state in $\mathcal D$ of definite rotation energy $h$ from which no positive mode can lower the energy. Such an eigenvector killed by all the positive modes is called a highest weight state, and $h$ is its chiral weight. When this condition holds in both chiralities we call the state primary. The negative modes $L_{-n}$ with $n>0$ raise the energy by $n$ by @chsixlevel whenever they give a nonzero vector. A descendant obtained by successive raisings has level above the starting energy equal to the sum of the increments. For example, starting at weight $1/2$, two steps of size two reach $9/2$ if the output survives. But there is also a single step of size four, so the energy alone cannot tell us whether the two paths yield independent states. [^5]
+### Norms before counting
+The vacuum and its descendants span a space whose closure is called the vacuum module. Work first with the unbarred modes. We call a finite ordered product of modes a word, with the rightmost factor acting first. The Gram matrix $G$ lists the inner products between the vectors produced by the different words reaching a given level. Its rank counts their independent directions because a combination with coefficient column $x$ has squared length $x^*Gx$ by distribution of the inner product. In a basis diagonalizing the nonnegative matrix $G$, this length vanishes precisely when all components along positive eigenvalues vanish.
+!Result|The first vacuum levels|Under A601–A604, level one vanishes. Levels two and three each contain one independent chiral vacuum descendant when $c>0$. Level four then contains two. This illustrates how to count states for the thermal trace in Chapter 7.
+Write $R_n=L_{-n}$ for $n>0$, denoting each step by its digit in the short lists below. At level two the possibilities are $2$ and $11$, at three they are $3$, $12$, $21$ and $111$, and at four they are $4$, $13$, $31$, $22$, $112$, $121$, $211$ and $1111$. A604 eliminates any word ending in $R_1$ because this mode kills the vacuum, accounting also for the absence of level one. A unit step farther left might still contribute. Moving it to the right by the bracket $[R_1,R_j]=(j-1)R_{j+1}$ from @vir will show whether its contribution requires a new direction.
+=chsixwords R_1R_j\Omega=R_jR_1\Omega+(j-1)R_{j+1}\Omega :: commute by @vir
+> =(j-1)R_{j+1}\Omega :: A604
+> R_1R_2\Omega=R_3\Omega :: $j=2$
+> R_1R_3\Omega=2R_4\Omega :: $j=3$
+> R_1^2R_2\Omega=R_1R_3\Omega :: use $j=2$ on right
+> =2R_4\Omega :: use $j=3$
+Thus a surviving unit step in these lists reduces to a multiple of an existing word. At levels two and three the single remaining vectors $R_2\Omega$ and $R_3\Omega$ have squared lengths $c/2$ and $2c$ by @vacmode, so both survive for positive $c$. At four the candidates are $u_4=R_4\Omega$ and $v_4=R_2^2\Omega$. Taking the adjoint of the raising modes in a bra brings lowering modes against the two factors in $v_4$. Their action follows from a rule for commuting through products on the common domain.
+=chsixcommute [A,BC]=ABC-BCA :: commutator on $\mathcal D$, A602
+> =ABC-BAC+BAC-BCA :: add zero
+> =[A,B]C+B[A,C] :: factor
+> [L_4,R_2]=6L_2 :: @vir, sum of indices two
+> [L_2,R_2]=4L_0+c\mathbf1/2 :: @vir, sum zero
+> L_2R_2\Omega=R_2L_2\Omega+(4L_0+c\mathbf1/2)\Omega :: commute
+> =(4L_0+c\mathbf1/2)\Omega :: @chsixlevel, A603
+> =(c/2)\Omega :: A603
+> L_0R_2\Omega=2R_2\Omega :: @chsixlevel, A603
+A lowering by two thus brings the single level-two vector back to the vacuum, whereas the rotation generator reads off its energy. The overlap of the two different routes to level four involves lowering the double step by four at once. Its commutator with either raising factor leaves just the lowering by two evaluated above.
+=gramcross L_4v_4=R_2^2L_4\Omega+[L_4,R_2^2]\Omega :: commute
+> =[L_4,R_2^2]\Omega :: @chsixlevel, A603
+> =[L_4,R_2]R_2\Omega+R_2[L_4,R_2]\Omega :: @chsixcommute
+> =6L_2R_2\Omega+6R_2L_2\Omega :: insert bracket
+> =6L_2R_2\Omega :: @chsixlevel, A603
+> =6(c/2)\Omega :: @chsixcommute
+> =3c\Omega :: multiply
+The four-unit lowering returns three times the charge multiplying the vacuum. For the squared length of the double step the bra instead supplies two successive lowerings by two. Their commutators contain the rotation generator, which reads different energies according to whether a raising factor still stands on its right.
+=chsixdouble L_2v_4=R_2^2L_2\Omega+[L_2,R_2^2]\Omega :: commute
+> =[L_2,R_2^2]\Omega :: @chsixlevel, A603
+> =[L_2,R_2]R_2\Omega+R_2[L_2,R_2]\Omega :: @chsixcommute
+> =(4L_0+c/2)R_2\Omega+R_2(4L_0+c/2)\Omega :: insert bracket, omit identities
+> =(8+c/2)R_2\Omega+R_2(4L_0+c/2)\Omega :: level two, @chsixcommute
+> =(8+c/2)R_2\Omega+(c/2)R_2\Omega :: vacuum level zero, A603
+> =(8+c)R_2\Omega :: add coefficients
+> L_2^2v_4=(8+c)L_2R_2\Omega :: apply $L_2$
+> =(8+c)(c/2)\Omega :: @chsixcommute
+The first lowering leaves a single step multiplied by eight plus the charge, where the eight comes from the level-two energy. The second brings that step back to the vacuum with an additional factor of half the charge. Since the vacuum has unit length, the two return coefficients give the inner products with the double step. The remaining entry is the squared length of the single step, already available from the vacuum mode formula.
+=chsixentries \langle u_4|u_4\rangle=c(64-4)/12 :: @vacmode
+> =5c :: arithmetic
+> \langle u_4|v_4\rangle=\langle\Omega|L_4v_4\rangle :: A604
+> =3c :: @gramcross and unit norm, A603
+> \langle v_4|u_4\rangle=3c :: conjugate, real $c$ by @vacmode
+> \langle v_4|v_4\rangle=\langle R_2\Omega|L_2v_4\rangle :: first adjoint, A604
+> =\langle\Omega|L_2^2v_4\rangle :: second adjoint, A604
+> =(8+c)c/2 :: @chsixdouble and A603
+The two candidates therefore overlap for positive charge. Orthogonality would have settled independence at once, but a nonzero overlap can occur even for proportional vectors. The determinant distinguishes these possibilities by testing whether the Gram matrix has full rank.
+=gramfour [DEFINED] G_4=\begin{pmatrix}5c&3c\\3c&(8+c)c/2\end{pmatrix} :: assemble @chsixentries
+> \det G_4=(5c)(8+c)c/2-(3c)^2 :: two by two determinant
+> =c^2(5(8+c)/2-9) :: factor
+> =c^2(20+5c/2-9) :: distribute
+> =c^2(11+5c/2) :: subtract
+For positive charge this determinant is positive, so level four has two independent directions in this chiral vacuum module. At $c=1$ the diagonal entries are $5$ and $4.5$ and the off-diagonal entries are $3$, giving the dimensionless determinant $22.5-9=13.5$. Removing the projection of $v_4$ along $u_4$ leaves squared length $4.5-3^2/5=2.7$. If these preparations were available, norms of sums and differences could test the cross term. Other primary states can contribute at the same energies, so this count alone does not determine the full thermal sum.
+### Words with zero norm
+!Result|Uniqueness on the vacuum module|Given two unitary vacuum representations satisfying A601–A604 with the same charges in corresponding chiralities, the correspondence between equal words extends to an isometry onto their vacuum modules. This permits vacuum stress calculations in a representation with the same charges. It presupposes existence and gives no such equivalence on unrelated primary sectors.
+The calculation at level four used the commutators and vacuum conditions without specifying a particular model. Whether those data still suffice for longer words depends on whether commuting the factors ever leaves an unknown inner product. By A604 taking the adjoint of the first word reverses its order and changes the signs of its indices, making the inner product a vacuum expectation of one longer word. For $n,j>0$ consider moving a lowering mode one place to the right through a raising mode.
+=chsixreduce L_nR_j=R_jL_n+[L_n,R_j] :: commutator
+> =R_jL_n+(n+j)L_{n-j}+C_n\delta_{n,j}\mathbf1 :: @vir
+Each term from the commutator has fewer factors than the original word, while the term with exchanged factors has one fewer crossing of a positive index with a negative one. Thus induction on length, and at fixed length on crossings, reduces the whole expression. A zero mode can be removed at any stage since @chsixlevel determines the energy of the part of the word to its right. Once all crossings have been removed, a positive mode at the right kills the vacuum. A nonempty word of raising modes either vanishes or gives a vector of positive energy orthogonal to the vacuum by A603, leaving only the empty word with expectation one. Barred factors commute past unbarred ones by A604 and obey the same reduction with their own charge. All the Gram entries are therefore fixed by the words and the two charges.
+Even identical Gram matrices can have zero eigenvalues. Before matching formal combinations of words between the representations, we must know which combinations describe the same vector. Use the nonnegative form supplied by either representation and call a combination $\psi$ null if its squared length is zero. If it had a nonzero inner product $b=\langle\psi|\chi\rangle$ with some test vector $\chi$, choosing $t=-r\bar b/|b|$ for small positive $r$ would make the interference term in the squared length of their sum negative and linear in $r$.
+=chsixnull \|\psi+t\chi\|^2=\|\psi\|^2+2\operatorname{Re}(tb)+|t|^2\|\chi\|^2 :: distribute inner product
+> =2\operatorname{Re}(tb)+|t|^2\|\chi\|^2 :: null hypothesis
+> =-2r|b|+r^2\|\chi\|^2 :: substitute $t$
+> =r(r\|\chi\|^2-2|b|) :: factor
+For $0<r<2|b|/(1+\|\chi\|^2)$ the squared length would be negative, so $b=0$ for every $\chi$. Adding a null combination therefore changes no inner product. In the quotient, two combinations represent the same vector when their difference is null. A mode can act on these identified vectors only if it takes a null difference to another null difference, a condition we can test by passing the mode to the other side of the inner product.
+=chsixquotient \langle\chi|L_n\psi\rangle=\langle L_{-n}\chi|\psi\rangle :: A604
+> =0 :: null vector orthogonal to all words
+Taking $\chi=L_n\psi$ proves the image null, so either representative gives the same result in the quotient. At $c=1$ the formal words $R_1R_2\Omega$ and $R_3\Omega$ each have squared length $2$ and mutual inner product $2$ by @chsixwords and @vacmode. The difference has squared length $2+2-2(2)=0$, leaving just one state to count. At $c=0$ both diagonal entries in @gramfour vanish and neither level-four candidate survives.
+Matching equal words now defines a linear map $U$ between the two quotients. The same differences are null on both sides, and the Gram matrices give the same norms. An arbitrary vector $x$ in the first closed module is a limit of finite combinations $x_j$, so its image will be determined by the images of these approximants if those images converge. The Cauchy condition tests whether distances between them tend to zero as both indices grow.
+=chsixextend \|Ux_j-Ux_k\|=\|U(x_j-x_k)\| :: linearity
+> =\|x_j-x_k\| :: equality of norms
+> \le\|x_j-x\|+\|x-x_k\| :: triangle inequality
+> \longrightarrow0 :: convergence to $x$
+The images form a Cauchy sequence, so completeness of the receiving Hilbert space gives a limit in the closed module. A second sequence $y_j$ approaching $x$ gives the same limit because $\|Ux_j-Uy_j\|=\|x_j-y_j\|\to0$ by the triangle bound through $x$. Defining the extension by this common limit preserves sums, scalar multiples and norms by continuity. Reversing the matching returns every approximating sequence on either side and hence its limit, so the isometry is onto. The argument assumed two unitary representations throughout. The positive determinant at level four alone gives no assurance of nonnegativity at all higher levels.
+### From a mode to a clock profile
+A raising mode carries a definite change of rotation energy. An actual adjustment of clocks around the circle can contain many modes, because a clock profile is a real periodic function $f$ of the angle prescribing how fast each point advances. The Fourier coefficients multiply exponentials with a negative sign in the exponent. Extracting one coefficient therefore calls for averaging against the exponential with a positive sign, so only the desired term has zero net frequency.
+=smearstress [DEFINED] b_n=\frac1{2\pi}\int_0^{2\pi}f(\theta)e^{\mathrm i n\theta}\,d\theta :: definition, integer $n$
+> \overline{b_n}=\operatorname{av} f(\theta)e^{-\mathrm i n\theta} :: conjugate, $f$ real
+> =b_{-n} :: coefficient definition
+!Result|Finite clock motions to first order|For a real finite Fourier sum, the smeared chiral stress with its constant cylinder shift removed is $\mathsf T(f)=\sum_n b_nL_{-n}$ on $\mathcal D$ by A601–A604, A606 and A609. This sign fixes which part of a profile excites the vacuum.
+Because the profile is real, reversing the index conjugates the coefficient. For the finite sum $f(\theta)=\sum_n b_ne^{-\mathrm i n\theta}$, multiplication by $e^{\mathrm i k\theta}$ and averaging recover $b_k$ by @chsixangular. The uniform profile must give the rotation generator in our phase convention. The cylinder stress contains an additional constant even on the vacuum, so this choice calls for removing the constant before weighting the stress by the local displacement.
+!INPUT|A609|
+=chsixsmear [ASSUMED] \mathsf T(f)=\operatorname{av}\big[f(\theta)(T_{\rm cyl}(\mathrm i\theta)+c/24)\big] :: profile generator, A609
+> =\operatorname{av}\big[f(\theta)\sum_mL_me^{-\mathrm i m\theta}\big] :: @cylstress
+> =\sum_{n,m}b_nL_m\operatorname{av}e^{-\mathrm i(n+m)\theta} :: finite matrix elements, @chsixlevel
+> =\sum_{n,m}b_nL_m\delta_{n+m,0} :: @chsixangular
+> =\sum_n b_n L_{-n} :: $m=-n$
+> \mathsf T(f)^*=\sum_n\overline{b_n}L_n :: matrix elements, A604
+> =\sum_n b_{-n}L_n :: @smearstress
+> =\mathsf T(f) :: reverse index
+The averaging thus pairs a profile coefficient with the stress mode of opposite index. Since the coefficients at opposite indices are complex conjugates, the resulting operator is symmetric on the common domain. In the chosen lift A601, A604 and A609 give the vacuum variation $\mathrm i\mathsf T(f)\Omega$, which would change by a multiple of $\mathrm i\Omega$ if we added a scalar to the generator as in @chsixphase. For the uniform profile $f=1$ only $b_0=1$ survives, so the response $\mathrm iL_0\Omega$ vanishes by A603.
+### A bound at fixed energy
+A profile confined to a small arc generally contains arbitrarily high frequencies. Its coefficients may decrease rapidly, but the high modes can produce increasingly long vectors even on the vacuum by @vacmode. A bound on this growth for each input energy will tell us how much decay to ask of the coefficients.
+!Result|Energy bound|Under A601–A604, for an input $\psi$ of total rotation energy $d$ and integer $n>0$, either sign satisfies $\|L_{\pm n}\psi\|^2\le (1+d)^2(2+c/12)n^3\|\psi\|^2$. We use it to define the average for an infinite Fourier series. [^6]
+Fix a positive integer $n$. By @chsixlevel the lowering mode $L_n$ takes total energy $d$ to $d-n$ when the result survives. Write $\Pi^{\rm lev}_d$ for the orthogonal projection onto the eigenspace at $d$, zero if absent, and $A_d$ for the squared norm of this lowering map between the two levels. It vanishes when either level is missing and otherwise equals the maximum of $\|L_n\psi\|^2$ on unit inputs at $d$, attained because A602 gives finite multiplicity. The commutator that compares raising with lowering contains the energy of just one chirality, so the first task is to bound its expectation by the total energy.
+=chsixchiral \langle\psi|L_0|\psi\rangle=\langle\psi|\mathsf L-\bar L_0|\psi\rangle :: total energy definition
+> =d\|\psi\|^2-\langle\psi|\bar L_0|\psi\rangle :: energy eigenvector
+> \le d\|\psi\|^2 :: A603
+The opposite chirality contributes nonnegative energy, leaving at most the specified total for the first one. Passing a raising mode across the inner product now lets us estimate its squared length by the squared length after lowering plus a term controlled by this total and the scalar part of the bracket.
+=levelbound \|L_{-n}\psi\|^2=\langle\psi|L_nL_{-n}|\psi\rangle :: A604
+> =\langle\psi|L_{-n}L_n+[L_n,L_{-n}]|\psi\rangle :: commute
+> =\|L_n\psi\|^2+\langle\psi|[L_n,L_{-n}]|\psi\rangle :: A604
+> =\|L_n\psi\|^2+2n\langle\psi|L_0|\psi\rangle+C_n\|\psi\|^2 :: @vir
+> \le A_d\|\psi\|^2+2n\langle\psi|L_0|\psi\rangle+C_n\|\psi\|^2 :: block norm
+> \le(A_d+2nd+C_n)\|\psi\|^2 :: @chsixchiral
+This controls raising once the size of the lowering map is known. But lowering from the current level is adjoint to raising from the level below, so the same estimate can be used one level lower. For $d\ge n$ put $B=\Pi^{\rm lev}_{d-n}L_n\Pi^{\rm lev}_d$. Its adjoint includes the entire reverse action since @chsixlevel fixes the destination and the other chirality commutes.
+=chsixrecur B^*=\Pi^{\rm lev}_d L_{-n}\Pi^{\rm lev}_{d-n} :: A604, orthogonal projections
+> A_d=\|B\|^2 :: block definition
+> =\|B^*\|^2 :: zero for a zero block, otherwise apply @svd after dividing by the square root of the sum of squared entry magnitudes and rescale the largest singular values
+> \le A_{d-n}+2n(d-n)+C_n :: @levelbound on unit inputs at $d-n$ when present, otherwise zero is bounded by $C_n$ by @vacmode
+The bound on the squared norm now involves the corresponding quantity one step down. A missing level gives a zero block and a nonnegative right side by @vacmode, so it causes no obstruction to iteration. Once $0\le d<n$ the destination would be negative and $A_d=0$ by A603. Thus the iteration ends after $q=\lfloor d/n\rfloor$ steps, the greatest integer at most $d/n$, with residual energy in $[0,n)$. Bounding each contribution by the one at the starting energy gives a single estimate valid for both signs.
+=levelext A_d\le A_{d-qn}+\sum_{j=1}^q(2n(d-jn)+C_n) :: iterate @chsixrecur, including empty sum
+> =\sum_{j=1}^q(2n(d-jn)+C_n) :: stopping level
+> \le q(2nd+C_n) :: $d-jn\le d$
+> \le(d/n)(2nd+C_n) :: $q\le d/n$, nonnegative factor
+> \|L_n\psi\|^2\le(d/n)(2nd+C_n)\|\psi\|^2 :: block definition
+> \|L_{-n}\psi\|^2\le(1+d/n)(2nd+C_n)\|\psi\|^2 :: insert $A_d$ in @levelbound
+> \|L_{\pm n}\psi\|^2\le(1+d)(2nd+C_n)\|\psi\|^2 :: $n\ge1$, enlarge both bounds
+> \le(1+d)(2nd+cn^3/12)\|\psi\|^2 :: drop $-cn/12\le0$, @vacmode
+> \le(1+d)(2d+c/12)n^3\|\psi\|^2 :: $n\le n^3$
+> \le(1+d)^2(2+c/12)n^3\|\psi\|^2 :: $2d+c/12\le(1+d)(2+c/12)$
+At fixed energy both squared lengths therefore grow at most cubically in the mode index. Interchanging the two commuting chiralities gives the barred estimate with its own charge by A604. The zero mode, excluded from that estimate, is diagonal on a joint eigenbasis with eigenvalues between zero and $d$ by A602 and A603, so its norm on that level is at most $d$.
+This uniform estimate can considerably overstate a particular response. At $d=0,n=2,c=1$ it gives $8(2+1/12)=50/3$ on a unit input, whereas the exact vacuum squared length is $1/2$ by @vacmode. The excess of $97/6$ in dimensionless units disappears if we stop at @levelbound and use $A_0=0$, which gives $1/2$.
+### Infinite profiles
+!Result|Convergence on finite levels|Under A601–A604, if $\sum_n(1+|n|^3)|b_n|^2$ is finite, symmetric sums of $\sum_n b_nL_{-n}$ converge in norm on $\mathcal D$. Smooth periodic profiles satisfy this test. This allows us to use smooth local motions in later stress calculations. It does not assert a unique self-adjoint generator for a nonsmooth profile.
+Suppose first that the input has just one energy $d$. Every mode reaches a different output energy, so the errors made by truncating the profile have perpendicular components. For integers $M>N\ge0$ the difference of the two truncated sums involves precisely the finite set $E$ of indices $N<|n|\le M$. Write $K_d=(1+d)^2(2+c/12)$ for the energy factor in @levelext.
+=chsixsum \left\|\sum_{n\in E}b_nL_{-n}\psi\right\|^2=\sum_{n\in E}\|b_nL_{-n}\psi\|^2 :: distinct output energies $d+n$, @chsixlevel and A603
+> =\sum_{n\in E}|b_n|^2\|L_{-n}\psi\|^2 :: scalar norm
+> \le K_d\|\psi\|^2\sum_{n\in E}|b_n|^2|n|^3 :: @levelext
+> \le K_d\|\psi\|^2\sum_{|n|>N}(1+|n|^3)|b_n|^2 :: enlarge nonnegative sum
+Convergence of the weighted coefficient series makes the bound tend to zero independently of the larger cutoff, so the sequence is Cauchy and completeness gives a norm limit. For a sum $\psi=\sum_{j=1}^r\psi_j$ of vectors from different input levels, distinct modes can reach the same output energy. The number $r$ of inputs is fixed, however, allowing separate norm estimates before adding.
+=chsixfinitetail [DEFINED] Q_E=\sum_{n\in E}b_nL_{-n} :: finite tail operator
+> \|Q_E\psi\|=\left\|\sum_{j=1}^r Q_E\psi_j\right\| :: linearity
+> \le\sum_{j=1}^r\|Q_E\psi_j\| :: triangle inequality
+> \longrightarrow0 :: finitely many limits from @chsixsum
+The finite sum of errors still tends to zero, which proves convergence on the whole domain of finite energy vectors.
+A smooth profile should suppress the large mode indices responsible for the cubic growth. Each integration by parts gains one inverse power of the index. Three integrations will leave a summable bound after we square the coefficient and include the cubic weight. For smooth $2\pi$-periodic $f$ write $b_n(g)=\operatorname{av}(g e^{\mathrm i n\theta})$ and take $n\ne0$. Periodicity of the derivatives controls the boundary terms.
+=chsixparts [f^{(j)}e^{\mathrm i n\theta}]_0^{2\pi}=f^{(j)}(2\pi)-f^{(j)}(0) :: integer frequency
+> =0 :: periodic derivatives
+> b_n(f)=-b_n(f')/(\mathrm i n) :: integrate by parts, $j=0$
+> b_n(f')=-b_n(f'')/(\mathrm i n) :: integrate by parts, $j=1$
+> b_n(f'')=-b_n(f''')/(\mathrm i n) :: integrate by parts, $j=2$
+> b_n(f)=b_n(f'')/(\mathrm i n)^2 :: second line of integrations in first
+> =-b_n(f''')/(\mathrm i n)^3 :: insert third
+> |b_n(f)|\le \max |f'''|/|n|^3 :: integral triangle bound on compact circle
+> (1+|n|^3)|b_n(f)|^2\le 2(\max|f'''|)^2/|n|^3 :: $1+|n|^3\le2|n|^3$
+The weighted squares are bounded by a fixed multiple of $|n|^{-3}$, whose sum over positive indices is bounded by $1+\int_1^\infty x^{-3}dx=3/2$. Negative indices give the same bound and the zero coefficient is the average of $f$, bounded in modulus by the maximum of $|f|$ on the compact circle. The estimate on the coefficients themselves also gives absolute uniform convergence of the Fourier series since every exponential has modulus one. Its sum must recover the original profile by the argument after @threeuniform with the kernel @fejer at period $2\pi$. Reversing the index in each symmetric sum accounts for the opposite Fourier sign. Indeed, continuity and periodicity give $f$ as the limit of the averages of symmetric partial sums. Those averages must approach the same limit as the partial sums because finitely many initial errors contribute their fixed sum divided by the number of terms, while all later errors can be bounded by any chosen positive tolerance. The two limits now identify both the profile and its action.
+=chsixreconstruct f(\theta)=\sum_{n\in\mathbb Z}b_ne^{-\mathrm i n\theta} :: uniform inversion by @threeuniform and @chsixparts
+> [DEFINED] \mathsf T(f)\psi=\lim_{N\to\infty}\sum_{|n|\le N}b_nL_{-n}\psi :: @chsixsmear, @chsixsum and @chsixfinitetail
+The first series recovers a function uniformly in angle, whereas the second converges on each finite energy input in Hilbert space norm. A finite Fourier profile already illustrates how the choice of angular frequency selects a particular output level.
+### What the pulse measures
+!Result|Second harmonic|With A601–A604, A606, A609 and the phase convention of @chsixsmear, the profile $f(\theta)=\cos 2\theta$ produces a first-order vacuum variation of squared norm $c/8$. For $c>0$ this is the simplest nonzero example of the mode sum for the vacuum variance.
+A cosine with two oscillations per turn contains equal waves at opposite mode indices. Only the raising wave can contribute on the vacuum, so the vacuum mode norm and the amplitude of that one wave determine the size of the first variation.
+=chsixcos f(\theta)=(e^{2\mathrm i\theta}+e^{-2\mathrm i\theta})/2 :: Euler formula
+> b_n=(\delta_{n,-2}+\delta_{n,2})/2 :: @smearstress and @chsixangular
+> \mathsf T(f)\Omega=(L_2\Omega+L_{-2}\Omega)/2 :: @chsixsmear
+> =L_{-2}\Omega/2 :: @chsixlevel, A603
+> \|\mathrm i\mathsf T(f)\Omega\|^2=\|L_{-2}\Omega\|^2/4 :: squared scalar modulus
+> =(c/2)/4 :: @vacmode
+> =c/8 :: divide
+The squared length is one eighth of the chiral charge, or $0.125$ in dimensionless units for a single string with $c=1$. By @chsixlevel the derivative lies at level two, whereas the first harmonic $\cos\theta$ gives $(L_1+L_{-1})\Omega/2=0$ by A604.
+This coefficient measures the squared length of the derivative per unit displacement parameter. A test could use repeated vacuum preparations and vary a small displacement while resolving the component orthogonal to the vacuum. The derivative gives neither a finite-strength transition curve nor the mean energy transferred. It does locate the excited component in an energy measurement, since A605 and A607 convert a level difference on the ring into a physical gap. Use the speed and circumference of @chsixjoules for comparison with the chain.
+=chsixgap E_2-E_{\rm vac}=(2\pi\hbar v/L)(2-c/12+c/12) :: @cylham
+> =2(2\pi\hbar v/L) :: cancel common shift
+> =2(\hbar\pi/{\rm s}) :: @chsixjoules
+> =2\pi\hbar/{\rm s} :: regroup
+> \simeq6.63\times10^{-34}\ {\rm J} :: convert Planck constant
+The level-two component lies two fundamental spacings above the vacuum because the common cylinder shift cancels from the gap. With $v=2$ m/s and $L=4$ m, the nine-site comparison in @twoquanta gives $18\hbar\sin(\pi/9)$ per second for two excitations, about $6.49\times10^{-34}$ J. Its relative shortfall $1-9\sin(\pi/9)/\pi\simeq0.0202$ tests the conversion from continuum levels to frequencies. Different occupations there give the same energy, so the gap alone cannot distinguish them or measure $c$. The Appendix to Chapter 6 checks the arithmetic, including a direct sum over angular samples for the profile coefficients. No independent measurement of the local vacuum response or the Gram entries is used here.
+## exercises | Exercises
+### 1. The third harmonic
+Using the recurrence, find $C_3$ from $C_2$. Calculate the squared norm of $\mathsf T(\sin3\theta)\Omega$ for $c=2$.
+### 2. A power coordinate
+For $F(\zeta)=\zeta^p$, $p$ a positive integer, calculate the Schwarzian away from zero. Check the composition law for a second power $q$.
+### 3. A mixed level
+A normalized highest weight vector has chiral weight $h$. Find the squared norms of its first and second single-mode descendants $L_{-1}\psi$ and $L_{-2}\psi$. Evaluate at $c=1$, $h=1/2$.
+### 4. A detector with a slow Fourier tail
+Let $b_0=0$ and $b_n=1/|n|^2$ for $n\ne0$. At $c>0$ do the symmetric partial sums of @chsixsmear converge on the vacuum? Repeat with $1/|n|^3$.
+## solutions | Worked solutions
+<details><summary>1. The third harmonic</summary>
+Use the sine formula with the sign of the exponent fixed by @smearstress.
+=chsixsine C_3=\frac{2+2}{2-1}C_2 :: @centralrec at two
+> =4C_2 :: arithmetic
+> =2c :: definition of $c$
+> \sin3\theta=(e^{3\mathrm i\theta}-e^{-3\mathrm i\theta})/(2\mathrm i) :: Euler formula
+> b_3=-1/(2\mathrm i) :: coefficient of negative exponent
+> b_{-3}=1/(2\mathrm i) :: coefficient of positive exponent
+> \mathsf T(f)\Omega=(L_3\Omega-L_{-3}\Omega)/(2\mathrm i) :: @chsixsmear for this sine
+> =-L_{-3}\Omega/(2\mathrm i) :: @chsixlevel, A603
+> \|\mathsf T(f)\Omega\|^2=\|L_{-3}\Omega\|^2/4 :: squared scalar modulus
+> =C_3/4 :: @vacmode
+> =c/2 :: first three lines
+> =1 :: $c=2$
+</details>
+<details><summary>2. A power coordinate</summary>
+Take a disk about a nonzero point small enough that both powers and their composition are injective on the patches used. This is possible since their derivatives there are nonzero. Denote the positive integers by $p,q$ and put $G(\zeta)=\zeta^q$.
+=powerschwarz F'=p\zeta^{p-1} :: power rule
+> F''=p(p-1)\zeta^{p-2} :: differentiate again
+> p_F=(p-1)/\zeta :: divide by $F'$
+> p'_F=-(p-1)/\zeta^2 :: reciprocal derivative
+> \mathfrak S F=-\frac{p-1}{\zeta^2}-\frac{(p-1)^2}{2\zeta^2} :: @schwarz
+> =\frac{-2(p-1)-(p-1)^2}{2\zeta^2} :: common denominator
+> =\frac{-(p-1)(p+1)}{2\zeta^2} :: factor
+> =\frac{1-p^2}{2\zeta^2} :: difference of squares
+> \mathfrak S G=\frac{1-q^2}{2\zeta^2} :: replace $p$ by $q$
+> G'=q\zeta^{q-1} :: power rule
+> \mathfrak S(F\circ G)=\frac{1-p^2}{2\zeta^{2q}}q^2\zeta^{2q-2}+\frac{1-q^2}{2\zeta^2} :: @schwarzchain
+> =\frac{q^2(1-p^2)+1-q^2}{2\zeta^2} :: combine powers
+> =\frac{q^2-p^2q^2+1-q^2}{2\zeta^2} :: distribute
+> =\frac{1-(pq)^2}{2\zeta^2} :: cancel $q^2$
+The composite has exponent $pq$. At $\zeta=1$, $p=q=2$, the two terms are $-6$ and $-1.5$, giving $-7.5$ as does $(1-16)/2$.
+</details>
+<details><summary>3. A mixed level</summary>
+Let $\psi\in\mathcal D$ have unit norm, with $L_0\psi=h\psi$ and $L_n\psi=0$ for $n>0$. Apply the equality in @levelbound before the block estimate.
+=chsixhighest \|L_{-n}\psi\|^2=0+2n\langle\psi|L_0|\psi\rangle+C_n :: annihilation and unit norm
+> =2nh+C_n :: eigenvalue
+> \|L_{-1}\psi\|^2=2h+C_1 :: set $n=1$
+> =2h :: @chsixodd
+> =1 :: $h=1/2$
+> \|L_{-2}\psi\|^2=4h+C_2 :: set $n=2$
+> =4h+c/2 :: charge definition
+> =2+c/2 :: $h=1/2$
+> =5/2 :: $c=1$
+At $h=0$ the general expression gives $C_n$, in agreement with @vacmode.
+</details>
+<details><summary>4. A detector with a slow Fourier tail</summary>
+Let $V_N=\sum_{|n|\le N} b_n L_{-n}\Omega$, with $b_0=0$. Negative $n$ give zero by @chsixlevel and A603. For $b_n=1/|n|^2$ and $n\ne0$,
+=slowtail \|V_N\|^2=\sum_{n=1}^N|b_n|^2\|L_{-n}\Omega\|^2 :: orthogonal levels, @chsixsum
+> =\sum_{n=1}^N n^{-4}\|L_{-n}\Omega\|^2 :: square coefficients
+> =\frac c{12}\sum_{n=1}^N\frac{n^3-n}{n^4} :: @vacmode
+> =\frac c{12}\sum_{n=1}^N(1/n-1/n^3) :: divide powers
+> \sum_{n=2^k}^{2^{k+1}-1}\frac1n\ge\frac{2^k}{2^{k+1}} :: $2^k$ terms, $n<2^{k+1}$
+> =1/2 :: cancel powers
+The harmonic sum grows without bound as the number of complete blocks grows. The cubic reciprocal sum is bounded by $3/2$ as shown after @chsixparts. With $c>0$ the squared norm diverges, so the vectors cannot converge in norm. For the second profile $b_n=1/|n|^3$ and $M>N\ge1$,
+=chsixfast \|V_M-V_N\|^2=\sum_{n=N+1}^M |b_n|^2\|L_{-n}\Omega\|^2 :: @chsixsum, positive indices survive
+> =\sum_{n=N+1}^M n^{-6}\|L_{-n}\Omega\|^2 :: square coefficients
+> =\frac c{12}\sum_{n=N+1}^M\frac{n^3-n}{n^6} :: @vacmode
+> =\frac c{12}\sum_{n=N+1}^M(n^{-3}-n^{-5}) :: divide
+> \le\frac c{12}\sum_{n=N+1}^M n^{-3} :: omit negative terms
+> \le\frac c{12}\sum_{n>N}n^{-3} :: extend positive sum
+> \le\frac c{12}\int_N^\infty x^{-3}dx :: decreasing integrand
+> =c/(24N^2) :: integrate
+At $c=1,N=2$ the squared tail is at most $1/96$. Since the bound tends to zero independently of $M$, the sequence is Cauchy. Completeness gives the limit.
+</details>

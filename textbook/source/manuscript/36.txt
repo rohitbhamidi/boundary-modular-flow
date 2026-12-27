@@ -1,0 +1,609 @@
+# Ising and Monster fourth moments
+For $N$ copies of either Ising or moonshine the weighted fourth moment $T_N$ at equal spacing has a logarithm growing as $0.134851c$ nats to six decimal places. Here $c$ counts the charge on one light ray. At the tie of Chapter 34, vacuum fluctuations guarantee at least a term of order $\sqrt c$ in the ordinary mutual information. That lower bound leaves room for a signal proportional to $c$.
+The estimate in Chapter 14 lets this entire logarithm enter the uncertainty in the prediction. A direct entropy estimate gives a tighter bound. Even with that improvement, a measurement of the two-copy purity leaves the size of the ordinary information undetermined.
+## 36.1 | The weighted Ising fourth moment grows exponentially
+We need the size of the fourth moment because Chapter 35 bounded the ordinary information only in order of magnitude. Take the Ising model at $x=1/2$, using four equal arcs as in @tiesquare. A quarter turn interchanges the pair of observed arcs and the complementary pair. We keep the excitations that can travel through several copies before returning to their starting point. Chapter 35 explains why these cycles belong in the trace.
+For twelve Ising copies the charge is six. In units of the charge on one ray the conversion is
+=charges36 c=Nc_0 :: Add the seed charges before the permutation projection of Chapter 35.
+> =12\cdot\tfrac12=6 :: Twelve copies of the Ising seed.
+At zero modular time the calculation below gives a logarithm of about $4.985$ for the balanced square in Chapter 20. The weighted moment averages over four times, so even a large value at zero may contribute very little.
+!INPUT|A3601|
+!INPUT|A3602|
+For the normalized vacuum $M$ let $P$ and $Q$ denote the products of its two marginal states on the chosen and complementary pairs. Write $U=Y(1/8)$ for the leg of Chapter 13. At the tie the four equal real tilts give a square with no imaginary displacement. Its fourth trace is positive.
+=square36 [DEFINED] F_0=\|U\|_4^4 :: The balanced square uses this single leg.
+> [DEFINED] U_t=P^{-it}UQ^{it} :: Move along the imaginary line of the strip.
+> \|U_t\|_4=F_0^{1/4} :: Use the fourth-norm isometry in Section 13.1, @fourorbit, at time $-t$.
+The time average uses the nonnegative kernel $k$ of Chapter 13. Its total mass is the value of its Fourier transform at zero.
+=mass36 [DEFINED] H=\int_{\mathbb R} k(t)U_t\,dt :: The same weighted leg enters the entropy error.
+> \widehat k(v)=(2\cosh(v/2))^{-1/4} :: Use @betakernel and A3602 with the Fourier convention $\widehat k(v)=\int e^{itv}k(t)\,dt$.
+> \int_{\mathbb R} k(t)\,dt=2^{-1/4} :: Use the mass in @betakernel.
+> \|H\|_4\le 2^{-1/4} F_0^{1/4} :: Integrate the norm using @square36.
+> T_N=\|H\|_4^4\le F_0/2 :: Take fourth powers.
+The triangle inequality for the integral halves the square as an upper bound on the fourth moment.
+=firstbound36 \log T_{12}\le\log F_0-\log 2 :: Take logs in @mass36 using positivity proved after @fourtrace.
+> \log T_{12}\le4.2915 :: Substitute the square value before rounding, obtained below, and round up.
+A single value under a four-dimensional integral has zero volume. Even a neighborhood of that value may be canceled by the rest of the integral. A lower bound requires a band of frequencies which carry a fixed part of the square and pass through the kernel.
+### The full thermal sum
+Use $\Delta=h+\bar h$ for a seed dimension and $c_0$ for the seed charge per ray. The thermal parameter $y$ is positive. We begin with the shifted energies of the seed and of the full theory.
+=thermal36 [DEFINED] u=L_0+\bar L_0-c/12,\qquad c=Nc_0 :: The vacuum shift includes both chiralities.
+> [DEFINED] Z_N(y)=\operatorname{Tr}e^{-2\pi yu},\qquad y>0 :: Trace in the full projected model A3601.
+> [DEFINED] f(\tau)=\sum_{\rm seed}e^{2\pi i(\Re\tau)(h-\bar h)}e^{-2\pi(\Im\tau)(\Delta-c_0/12)} :: Count each seed level with multiplicity.
+> [CITED] f_{\rm Ising}=\frac{|\theta_2|+|\theta_3|+|\theta_4|}{2|\eta|} :: The three diagonal characters have weights $0,1/2,1/16$.[^1]
+The shift in Section 35.2, @shift35, was for the Ising charge $1/2$. The moonshine calculation requires the rule at charge $24$. In the general symmetric product each seed state contributes an occupation factor for a cycle of integer length $d\ge1$. At imaginary period $iy$ write $q=e^{-2\pi y}$. The two factors of $q$ below record the two rays.[^2]
+=cycle36 [CITED] n=h-c_0/24,\qquad\bar n=\bar h-c_0/24 :: Read the seed exponents in the torus trace.[^2]
+> [CITED] q^{n/d}q^{\bar n/d},\qquad n-\bar n\in d\mathbb Z :: Take one occupation in the projected product of A3601.[^2]
+> n-\bar n=h-\bar h :: The two shifts cancel from the spin.
+> u_d=(n+\bar n)/d :: Add the two thermal exponents.
+> u_d=(\Delta-c_0/12)/d :: Insert the two shifts.
+> \Delta_d=u_d+dc_0/12 :: Restore the vacuum energy of the $d$ separate copies.
+> \Delta_d=\Delta/d+(c_0/12)(d-1/d) :: Collect terms.
+At $d=2$ a spin-one state disappears under the rotation average, whereas a spin-two state remains with its full multiplicity. Write $H_j(y)$ for the Hecke sum over periods in @series35. The reciprocal degree in the logarithm comes from @occupy35 and @series35.
+=project36 [DEFINED] H_j(y)=\sum_{ad=j}\sum_{r=0}^{d-1} f((r+iay)/d) :: Use $B_j$ of Section 35.5. Both $a,d$ are positive integers.
+> [DEFINED] \mathcal Z(p,y)=\sum_{N\ge0}p^NZ_N(y),\quad Z_0=1 :: A power of $p$ records the number of copies.
+> [CITED] \log\mathcal Z=\sum_{j\ge1}p^j H_j(y)/j :: Apply @series35 to the occupations of @cycle36 under A3601.[^2]
+To compute a coefficient there is no need to list the partitions of $N$. The derivative turns its power of $p$ into a factor $N$. All divisions below take place in formal power series with constant term one.
+=series36 p\,\partial_p\log\mathcal Z=\sum_{j\ge1}p^j H_j(y) :: Differentiate @project36 coefficient by coefficient.
+> p\,\partial_p\mathcal Z=\mathcal Z\sum_{j\ge1}p^jH_j(y) :: Multiply through by the generating function.
+> NZ_N=\sum_{j=1}^N H_j Z_{N-j} :: Compare coefficients of $p^N$.
+For two copies this prescription gives the disconnected product, an exchange in time and the two rotations on a spatial double cycle.
+=twoising36 2Z_2(1)=H_1(1)Z_1(1)+H_2(1) :: Substitute $N=2$ into @series36 with $Z_0=1$.
+> =f(i)^2+f(2i)+f(i/2)+f((1+i)/2) :: Expand the divisors in @project36.
+> Z_2(1)e^{-\pi/6}\simeq2.834668 :: Evaluate the four seed traces by @thermal36. The exponential removes the two vacuum factors.
+### The two leading contributions
+Keep $0.95\le y\le1.05$ while $N$ grows. For $j\ge2$ one term of $H_j$ has height $jy$ and another has height $j/y$ after inversion. For $j=2$ at $y=1$ the summand at $(1+i)/2$ has maximal transformed height one. The other two both reach height two. A fixed loss in height per copy becomes an exponential loss in the trace.
+=height36 [DEFINED] \lambda=\pi c_0/6 :: The vacuum contributes $e^{\lambda Y}$ at height $Y$.
+> [DEFINED] \tau=(r+iay)/d,\qquad ad=j :: Use a summand of @project36.
+> Y=\frac{jy}{(mr+nd)^2+(may)^2} :: Use @image35 under a modular transformation with bottom row $(m,n)$ in coprime integers.
+Exclude $d=1$ and $(a,r)=(1,0)$. To bound every remaining height, keep the larger lower bound on the denominator in each of three cases.
+=smallheight36 [DEFINED] D=(mr+nd)^2+(may)^2 :: The denominator in @height36.
+> D=d^2\ge4\quad(m=0) :: Coprimality gives $|n|=1$ and $d=1$ was excluded.
+> D\ge4y^2\quad(|ma|\ge2) :: Keep the second square.
+> D\ge1+y^2\quad(|ma|=1) :: Now $a=1$, $m=\pm1$ and $0<r<d$. The first square is a nonzero integer.
+> Y/j\le\max\{y/4,1/(4y),y/(1+y^2)\} :: Divide $y$ by each positive lower bound.
+> Y/j\le0.56 :: Use the stated range of $y$ and $1+y^2\ge2y$.
+Use the representative of maximal height translated into the region of @region35. Every such choice still obeys @smallheight36 for the terms kept there. We need an estimate of the error after removing the vacuum. Write $D_0$ for the first positive dimension. In Ising, $D_0=1/8$.
+=gap36 [DEFINED] Y_0=\sqrt3/2 :: The translated representative has $Y\ge Y_0$ by @region35.
+> |e^{-\lambda Y}f(\tau)-1|\le\sum_{\Delta>0}e^{-2\pi Y\Delta} :: A3601 gives inversion. The trivial spatial turn in A3602 at $N=1$ makes the spins in @thermal36 integral, giving translation invariance. Remove the vacuum before dropping the phases as in @phase35.
+> =e^{-2\pi YD_0}\sum_{\Delta>0}e^{-2\pi Y(\Delta-D_0)} :: Factor out the first decay.
+> \le e^{-2\pi YD_0}e^{2\pi Y_0D_0} \sum_{\Delta>0}e^{-2\pi Y_0\Delta} :: Decrease $Y$ to $Y_0$ in the residual sum. A3601 gives convergence.
+The two extreme terms need separate treatment. For $j\ge2$ their heights are already in the fundamental domain after inversion of the second. Let $H_j^{\rm rest}$ omit those terms.
+=poles36 f(\tau)=e^{\lambda Y}(1+O(e^{-2\pi D_0Y})) :: Use @gap36 at a reduced modulus.
+> |H_j^{\rm rest}(y)|\le Cj^2 e^{0.56\lambda j} :: Use the uniform bound of @gap36 and the upper height in @smallheight36 on at most $j^2$ terms, counted as in Section 35.5.
+> |H_j^{\rm rest}(y)|\le C' e^{(\lambda-\epsilon)j} :: Choose $0<\epsilon<0.44\lambda$. The sequence $j^2 e^{-(0.44\lambda-\epsilon)j}$ tends to zero and is bounded.
+> e^{(\lambda-2\pi D_0)Y}\le1 :: At either extreme the error is bounded since $2\pi D_0>\lambda$ in Ising.
+> H_j(y)=e^{\lambda jy}+e^{\lambda j/y}+O(e^{(\lambda-\epsilon)j}) :: Add the two extreme terms. Increase the constant for the single term at $j=1$.
+The thermal numerator is what remains after the two vacuum terms are summed. At $y=1$ the two poles coincide. The coefficient of a double pole supplies the factor $N$ in the trace.
+=numerator36 [DEFINED] r_j(y)=H_j(y)-e^{\lambda jy}-e^{\lambda j/y} :: Retain the error of @poles36 with its sign.
+> [DEFINED] R(p,y)=\exp\sum_{j\ge1}\frac{r_j(y)}{j}p^j :: The bound in @poles36 gives uniform convergence on $|p|\le e^{-\lambda+\epsilon/2}$.
+> \mathcal Z(p,y)=\frac{R(p,y)}{(1-pe^{\lambda y})(1-pe^{\lambda/y})} :: Sum the two logarithmic series in @project36 near zero.
+> [DEFINED] R_*=R(e^{-\lambda},1)>0 :: The exponent there is finite and real.
+Write $R_k(y)$ for the coefficient of $p^k$ in $R(p,y)$. Multiplication by a double pole requires summability even with the extra factor $k+1$.
+=cauchy36 [DEFINED] r_0=e^{-\lambda+\epsilon/2} :: Use the circle of @numerator36.
+> |R_k(y)|\le C r_0^{-k} :: Cauchy's coefficient formula applies with a uniform bound on the circle by @poles36.
+> |R_k(y)|e^{-\lambda k}\le C e^{-\epsilon k/2} :: Substitute the radius.
+> \sum_{k>N}(k+1)|R_k(y)| e^{-\lambda k}\le C'e^{-\epsilon N/4} :: Remove the factor $e^{-\epsilon N/4}$ and sum the convergent series of $(k+1)e^{-\epsilon k/4}$.
+At the tie the two pole factors each supply a geometric series with the same coefficient ratio.
+=tietrace36 Z_N(1)e^{-\lambda N}=\sum_{k=0}^N R_k(1)e^{-\lambda k}(N-k+1) :: Count the $N-k+1$ allocations to the two equal poles.
+> Z_N(1)e^{-\lambda N}=(N+1)R_*-e^{-\lambda}\partial_pR(e^{-\lambda},1)+O(e^{-\epsilon N/4}) :: Extend both sums to infinity. Use @cauchy36 since $|N+1-k|\le k+1$ for $k>N$.
+> \log Z_N(1)=\lambda N+\log N+\log R_*+O(N^{-1}) :: Factor out $NR_*>0$ and use $\log(1+t)=O(t)$ near zero.
+### The distribution of the shifted energy
+Draw an eigenstate with probability proportional to $e^{-2\pi u}$. Define the energy per unit charge with the sign and factor appropriate for changing $y$ in @thermal36. In these units a tilt by the reciprocal charge probes a fixed band in either family.
+=tilts36 [DEFINED] v=-2\pi u/c :: A positive $v$ favors the levels below the shifted zero.
+> \mathbb E e^{tv}=Z_N(1+t/c)/Z_N(1) :: Insert the exponential in the thermal sum for fixed real $t$ and large $N$.
+> [DEFINED] y=1+t/c,\qquad m=N-k :: Fix a numerator degree $k$ in @numerator36.
+> 1/y-1=-t/c+\frac{(t/c)^2}{1+t/c} :: Put the two terms on the right over a common denominator.
+> |1/y-1+t/c|\le 2t^2/c^2 :: For $c>2|t|$ the denominator exceeds $1/2$.
+> \lambda[j(y-1)+(m-j)(1/y-1)]=\frac{\pi t}{6}\frac{2j-m}{N}+O_t(N^{-1}) :: Expand $1/y$ with remainder $O_t(c^{-2})$ and use $0\le j\le m$.
+In the coefficient at degree $m$ of the two pole factors, $j$ copies use the first pole and $m-j$ use the second. At fixed $k$ the normalized sum becomes a Riemann sum over the fraction $j/N$.
+=sumtilts36 [DEFINED] S_{N,k}=\frac1N\sum_{j=0}^m e^{\lambda[j(y-1)+(m-j)(1/y-1)]} :: Set $S_{N,k}=0$ for $k>N$.
+> S_{N,k}\longrightarrow\int_0^1e^{\pi t(2s-1)/6}\,ds :: Use the Riemann sum with the uniform error in @tilts36. At fixed $k$ the ratio $m/N$ tends to one.
+> |S_{N,k}|\le C_t :: Each exponential is bounded by @tilts36 and there are at most $N+1$ terms.
+> |e^{-\lambda k}R_k(y) S_{N,k}|\le C'_t e^{-\epsilon k/2} :: Insert @cauchy36.
+The geometric bound allows us to put back every degree of the thermal numerator before dividing by the partition function.
+=uniform36 \frac{Z_N(y)e^{-\lambda N}}N=\sum_{k\ge0} e^{-\lambda k}R_k(y) S_{N,k} :: Multiply the series in @numerator36 and collect degree $N$.
+> \frac{Z_N(y)e^{-\lambda N}}N\longrightarrow R_*\int_0^1e^{\pi t(2s-1)/6}\,ds :: Dominated convergence uses @sumtilts36. Each fixed coefficient is continuous in $y$ by the finite recursion and the finite heat trace on a neighborhood.
+> \mathbb E e^{tv}\longrightarrow\int_0^1e^{\pi t(2s-1)/6}\,ds :: Divide by the positive limit $R_*$ in @tietrace36 and use @tilts36.
+> \mathbb E e^{tv}\longrightarrow\frac{\sinh(\pi t/6)}{\pi t/6} :: Integrate, taking the continuous value one at zero.
+The last expression is the transform of the uniform law on $[-\pi/6,\pi/6]$. We need convergence of averages of bounded continuous functions of $v$. The two tilts $t=\pm1$ in @uniform36 give control of large energies for all sufficiently large $N$, so that both periods are positive.
+=tight36 \mathbb E e^{|v|}\le\mathbb E e^v+\mathbb E e^{-v}\le C :: At each sign one exponential equals the left integrand.
+> \Pr(|v|>K)\le C e^{-K} :: Average $e^K\mathbf1_{\{|v|>K\}}\le e^{|v|}$ and divide by $e^K$.
+> \mathbb E[e^{tv}\mathbf1_{|v|>K}]\le C e^{-K/2}\quad(|t|\le1/2) :: On that tail $tv\le|v|-K/2$.
+Polynomial approximation on a compact interval requires a bounded variable. The energy has a lowest value by A3601, so exponentiating $v$ will give one. Write $v_*$ for a uniform reading on $[-\pi/6,\pi/6]$.
+=bounded36 u\ge-c/12 :: The unshifted energies in @thermal36 are nonnegative.
+> v\le \pi/6 :: Multiply by $-2\pi/c$, reversing the inequality.
+> [DEFINED] W=e^{v-\pi/6},\qquad W_*=e^{v_*-\pi/6} :: Both variables lie in $(0,1]$.
+> \mathbb E W^j=e^{-j\pi/6}\mathbb E e^{jv} :: Raise to any fixed nonnegative integer power $j$.
+> \mathbb E W^j\longrightarrow\mathbb E W_*^j :: Apply @uniform36 at $t=j$.
+> \mathbb E P(W)\longrightarrow\mathbb E P(W_*) :: Take finite linear combinations for a fixed polynomial $P$.
+Now choose a continuous test $h$ on $[0,1]$ and a positive tolerance $\varepsilon$. The uniform polynomial approximation of Chapter 11 applies on exactly this interval.
+=bernstein36 \|h-P\|_\infty\le\varepsilon :: Choose a Bernstein polynomial using @powererror, treating the real and imaginary parts separately if needed.
+> |\mathbb E h(W)-\mathbb E h(W_*)|\le2\varepsilon+|\mathbb E P(W)-\mathbb E P(W_*)| :: Insert the polynomial at both arguments.
+> \limsup_{N\to\infty}|\mathbb E h(W)-\mathbb E h(W_*)|\le2\varepsilon :: Use @bounded36 with that polynomial fixed.
+> \mathbb E h(W)\longrightarrow\mathbb E h(W_*) :: Decrease $\varepsilon$ to zero.
+A bounded continuous test $g$ on the energy line can oscillate indefinitely when $v$ tends to minus infinity. We make the test constant below $-K$ so that it extends continuously to $W=0$. Choose $K>\pi/6$.
+=energytest36 [DEFINED] h_K(w)=g\big(\max\{-K,\log w+\pi/6\}\big)\quad(0<w\le1) :: Undo the exponential above the cutoff.
+> [DEFINED] h_K(0)=g(-K) :: The function is already constant near zero.
+> h_K(W_*)=g(v_*) :: The limiting interval stays entirely above $-K$.
+> |\mathbb E g(v)-\mathbb E h_K(W)|\le2\|g\|_\infty C e^{-K} :: Only $v<-K$ contributes. Apply @tight36.
+> \limsup_{N\to\infty}|\mathbb E g(v)-\mathbb E g(v_*)|\le2\|g\|_\infty C e^{-K} :: Apply @bernstein36 to $h_K$ at fixed $K$.
+> v\ \Longrightarrow\ {\rm Unif}[-\pi/6,\pi/6] :: Let $K$ tend to infinity. This proves convergence for every bounded continuous test.
+A measurement of the shifted energy in this thermal ensemble would therefore see a finite fraction of the levels by weight near $v=0$.
+### The normalization of a square
+The trace by itself includes the vacuum energy shift. Sewing the four faces also contributes a scalar. Use the same vacuum, stress actions and marked cuts of A3601 and A3602 for the geometry in Chapter 20. The vacuum space is separable since its injective heat operator is trace class and its nonzero eigenspaces span densely. Write $A_*=\pi c/6$ and $e_{\rm d}(r)$ for the cost $-\log|\beta|/A_*$ in @twentydata at four equal real tilts. At $x=1/2$ the middle tilt $r_*=1/8$ maximizes the threshold objective, which has no energy term.
+=subtract36 z(r_*,r_*,r_*,r_*)=1 :: Use @twentybest at $D_s=0$.
+> e_{\rm d}(r_*)=M(0)=\frac4\pi\int_0^1\operatorname{arsinh}(\sin(\pi s/2))\,ds :: Use @twentythreshold at that maximizing tilt.
+> [DEFINED] \alpha=\frac{\pi}6 e_{\rm d}(r_*) :: Measure the subtraction per unit charge.
+> F_0=e^{-\alpha c}Z_N(1) :: Use @seventeencovers at degree one for @square36 with the positive scalar from the argument after @twentydata.
+> \alpha=\frac23\int_0^1\operatorname{arsinh}(\sin(\pi s/2))\,ds :: Multiply the integral by $\pi/6$.
+> \alpha=\frac4{3\pi}\int_0^{\pi/2}\operatorname{arsinh}(\sin u)\,du :: Set $u=\pi s/2$.
+Introduce a parameter $0\le t\le1$ inside the inverse hyperbolic sine. Differentiation leaves an elementary integral.
+=catalan36 [DEFINED] A(t)=\int_0^{\pi/2}\operatorname{arsinh}(t\sin u)\,du :: The value wanted is $A(1)$.
+> A'(t)=\int_0^{\pi/2}\frac{\sin u\,du}{\sqrt{1+t^2\sin^2u}} :: The absolute derivative is bounded by one on this finite interval.
+> A'(t)=\int_0^1\frac{dz}{\sqrt{1+t^2-t^2z^2}} :: Put $z=\cos u$ and reverse the endpoints.
+> A'(t)=t^{-1}\arcsin(t/\sqrt{1+t^2}) :: Use the inverse sine primitive for $t>0$.
+> A'(t)=\arctan(t)/t :: For $t>0$ the acute angle with tangent $t$ has the displayed sine. At zero the integral gives $A^\prime(0)=1$, the continuous limit.
+> A(1)=\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^2}=G_{\rm Cat} :: Integrate the series of $\arctan(t)/t$. Alternating partial sums are bounded by one, and $A(0)=0$.
+This last series defines Catalan's constant. For the ordinary square, every term needed at exponential order is now known.
+=cost36 \alpha=4G_{\rm Cat}/(3\pi)\simeq0.388748 :: Substitute @catalan36 in @subtract36.
+> [DEFINED] a=\pi/6-\alpha\simeq0.134851 :: Use the value of $\alpha$ in the preceding line.
+> \log F_0=ac+\log N+\log R_*+O(N^{-1}) :: Apply @tietrace36 to @subtract36.
+> \log F_0\big|_{N=12}=6a+\log(65.074050\ldots)\simeq4.984631 :: Use the finite recursion @series36 for $Z_{12}(1)e^{-\pi}$ in place of its limit.
+### Four times near zero
+The levels carrying the trace have shifted energies of order $c$. A time of order $1/c$ can already change a phase by order one. We need the response to changing each time separately, since those are the variables integrated in the fourth moment.
+=boost36 [DEFINED] r_j=r_*+i\epsilon_j t_j,\qquad\epsilon_j=(-1)^{j+1} :: The adjoint changes the sign on alternating faces.
+> [DEFINED] F_N(t)=\operatorname{tr}(U_{t_1}U_{t_2}^*U_{t_3}U_{t_4}^*) :: At $t=0$ this is $F_0$.
+> |F_N(t)|\le F_0 :: Apply Hölder with four exponents four and @square36.
+> F_N(t)=\beta(\mathbf r)Z_N(z(\mathbf r)) :: Identify the trace by @sixteenfourleg and @seventeentrace, then take $p=1$ in @seventeencovers under A3601 and A3602.
+Both the period $z$ and the scalar $\beta$ change. Label the top row of the two-by-two grid by $1,2$ and the lower row by $4,3$. Translating the grid by one face reverses a local coordinate. We check that this change preserves the marked period by using the edge factors of Section 16.2. Write $\theta_j=2\pi r_j$. The coordinates $u,v$ below belong to one face.
+=even36 a_j(u)=\sqrt{1-x}(1+u^2)+\cos\theta_j(1-u^2) :: Use @sixteenhorizontal under A3602.
+> b_j(v)=\sqrt x(1+v^2)+\sin\theta_j(1-v^2) :: Use @sixteenvertical for the same tilt.
+> a_j(-u)=a_j(u),\qquad b_j(-v)=b_j(v) :: Each argument enters through its square.
+> G_j=\operatorname{diag}(a_j/b_j,b_j/a_j) :: Use the coefficient matrix of @sixteenenergy.
+> G_j(\pm u,\pm v)=G_j(u,v) :: Both signs may be chosen independently.
+Thus the coefficient field translates with the grid. Write $H$ for the period potential in this paragraph. It has an increment of one horizontally by @sixteenmarked and zero vertically by the real part in @sixteenreflectincrement. If $\tau$ is either grid translation, the translated solution has the same increments. Subtract a constant to recover the normalization of the periodic correction.
+=cell36 [DEFINED] H_\tau=H\circ\tau-C_\tau,\qquad G_\tau=G\circ\tau :: Choose $C_\tau$ to restore the mean-zero correction.
+> \nabla H_\tau=(\nabla H)\circ\tau :: The translation has identity derivative.
+> \operatorname{div}(G_\tau\nabla H_\tau)=0 :: Translate the weak equation, using @even36 at the reflected labels.
+> \int_{\rm cell}\nabla H_\tau\cdot G_\tau\nabla H_\tau=\int_{\rm cell}\nabla H\cdot G\nabla H :: Integrate the same periodic function over a translated cell.
+The last integral is the period parameter by @sixteenperiod. Uniqueness after @sixteenoponto and holomorphic continuation after @sixteenopseries preserve the identities for the complex tilts in the open tube.
+=translate36 z(r_1,r_2,r_3,r_4)=z(r_4,r_3,r_2,r_1) :: Move the origin down one row on the periodic grid.
+> z(r_1,r_2,r_3,r_4)=z(r_2,r_1,r_4,r_3) :: Move the origin right one column.
+> \partial_{r_1}z=\partial_{r_2}z=\partial_{r_3}z=\partial_{r_4}z :: Differentiate at the common center. The two translations and their product send face one to every other face.
+An equal change of the four parameters tests the sum of these derivatives. At $x=1/2$ the two angle arguments in @twentyangles agree. Write $d$ for their common value, absorbing the factor $\sqrt2$.
+=period36 d^2=2(1/2-\sin^2(2\pi r))=\cos(4\pi r) :: Use the double-angle identity.
+> z(r,r,r,r)=\frac{\arcsin d}{\operatorname{arsinh}d} :: Divide the two lengths in @twentysides, with value one by continuity at $d=0$.
+> z=\frac{1+d^2/6+O(d^4)}{1-d^2/6+O(d^4)} :: Divide both Taylor series by $d$. The quotient is analytic in $d^2$.
+> z=1+d^2/3+O(d^4) :: Expand the reciprocal about one.
+> \frac{d}{dr}z(r,r,r,r)\big|_{r_*}=-4\pi/3 :: Differentiate $\cos(4\pi r)$ at $r_*$.
+> \partial_{r_j}z\big|_{\mathbf r_*}=-\pi/3 :: Divide the common derivative sum by four.
+Controlling the scalar takes care. A bound for its modulus on real times would leave its phase undetermined. We need a bound on a complex neighborhood to use Cauchy's formula. The final comparison in Section 20.1 fixes one common real part. To allow four different real parts we return to the first reflection there, before the restriction at @twentycrossed.
+Take $0<\Re r_j<1/4$ and first assume $\beta\ne0$. Put $y=\Re z$ and let $e=-\log|\beta|/A_*$ be the cost of the original tuple. Use the two rows $A_i$ of @twentyrows. By @twentyflipperiod and the positive trace argument following it, each reflected cell $A_iA_i^*$ has real period $z_i>0$ and positive scalar with cost $e_i$. We will need to recover this cost from the singular values alone.
+=spectrum36 [DEFINED] D_j=12\Delta_j/c-1 :: Use @twentyenergy in increasing order with multiplicity.
+> 2\log s_j(A_i)=-A_*(e_i+D_jz_i) :: Apply @twentyrowlogs to each reflected cell.
+The vacuum and any excited level suffice. At positive charge the stress modes provide such levels as in the paragraph after @twentyvac.
+=levels36 2\log s_1(A_i)=-A_*(e_i-z_i) :: Use $D_1=-1$ in @spectrum36.
+> 2\log\frac{s_1(A_i)}{s_j(A_i)}=A_*(D_j+1)z_i :: Subtract the logarithms.
+> =2\pi\Delta_j z_i :: Insert the shifted level and $A_*=\pi c/6$.
+For $\Delta_j>0$ the ratio determines $z_i$ and then the first singular value determines $e_i$. Write $\operatorname{av}$ for the mean over the two reflected cells.
+=reflect36 e-y\ge\operatorname{av}(e_i-z_i) :: Apply @twentyvac to the independent tilts.
+> y\ge\operatorname{av}z_i :: Apply @twentyslope to those rows.
+> e\ge\operatorname{av}e_i :: Add the inequalities.
+One reflection leaves two independent parameters. Exchange the cycles of the first reflected cell, writing $e^\times$ for the cost in this marking. The period becomes $1/z_1$ by @seventeenexchange. The scalar is unchanged by @seventeencovers, so the nonzero condition holds for the next reflection.
+=exchange36 [DEFINED] s_j=1/4-r_j :: Use the opposite marking.
+> e_1=e(r_1,r_2,\bar r_2,\bar r_1) :: Reflect the first row in @twentyrows.
+> e_1=e^\times(s_1,\bar s_1,\bar s_2,s_2) :: Apply the ordering in @seventeennewrows.
+> [DEFINED] q_1=s_1,\qquad q_2=\bar s_2 :: Read the new row inputs as $(q_j,\bar q_j)$ by @twentyrows.
+> e_1\ge\tfrac12\sum_{j=1}^2 e^\times(q_j,\bar q_j,q_j,\bar q_j) :: Apply @reflect36 in the exchanged marking.
+Each new row now has its own real tilt. In this marking the product reference is $Q^{\rm t}$ as explained after @twentyrealign. Apply @twentyorbit separately at $u=q_1,q_2$, with imaginary displacements $\Im s_1$ and $-\Im s_2$. Product modular motion acts on the realigned row by unitary factors on the left and right by @twentyrealign. It preserves the entire singular list.
+=alternating36 e^\times(u,\bar u,u,\bar u)=e^\times_{\rm d}(\Re u) :: Recover the period and then the cost by @levels36 for the two identical rows.
+> e^\times_{\rm d}(\Re u)=e_{\rm d}(1/4-\Re u) :: Exchange the real diagonal back by @seventeencovers.
+> e_1\ge\tfrac12\sum_{j=1}^2 e_{\rm d}(\Re r_j) :: Use $1/4-\Re q_j=\Re r_j$ in @exchange36.
+> e_2\ge\tfrac12\sum_{j=3}^4 e_{\rm d}(\Re r_j) :: Substitute the row $(\bar r_4,\bar r_3)$ for $(r_1,r_2)$ in @exchange36. Their real parts are $\Re r_4,\Re r_3$.
+The four real parts now enter separately.
+=complex36 e\ge\tfrac14\sum_{j=1}^4 e_{\rm d}(\Re r_j) :: Insert the bounds on $e_1,e_2$ from @alternating36 into the original average in @reflect36. At a zero of $\beta$ take $e=+\infty$ directly.
+> e_{\rm d}'(r_*)=2\pi\cdot\tfrac4{\pi^2}(1-1-0)=0 :: In @twentyanomaly both angle products tend to one at the square and $w=0$.
+> e\ge e_{\rm d}(r_*)-C\|\mathbf r-\mathbf r_*\|_\infty^2 :: Apply Taylor's theorem to each real term. The derivative in @twentyanomaly is analytic at the center and independent of charge.
+> |\beta(\mathbf r)/\beta(\mathbf r_*)|\le e^{C'c\|\mathbf r-\mathbf r_*\|_\infty^2} :: Convert back from the logarithmic modulus.
+A Cauchy circle around each intermediate point bounds changes in both the phase and the modulus of the ratio.
+=scalar36 [DEFINED] B(\mathbf r)=\beta(\mathbf r)/\beta(\mathbf r_*),\qquad R=c^{-1/2} :: Normalize to one at the center.
+> \sup_{\|\mathbf r-\mathbf r_*\|_\infty\le R}|B(\mathbf r)|\le e^{C'} :: Apply @complex36 for large enough $c$ that the polydisk lies inside the cover chart.
+> |\partial_{r_j}B|\le2e^{C'}/R :: Inside the concentric half use Cauchy's formula with radius $R/2$ in coordinate $j$.
+> |B(\mathbf r)-1|\le\frac{2 e^{C'}}{Rc}\sum_j |w_j| :: Integrate the derivative along each segment of length $|w_j|/c$, within the half disk for fixed $w$ and large $c$.
+The scalar thus changes by a vanishing amount. The change of period still sees the distribution of thermal energies.
+=near36 \beta(\mathbf r)/\beta(\mathbf r_*)=1+O_w(c^{-1/2}) :: Sum the four derivative bounds for $t_j=w_j/c$ and fixed real $w_j$.
+> c(z-1)=-\frac{i\pi}{3}\sum_j\epsilon_j w_j+O_w(c^{-1}) :: Expand the period with @period36. The second derivatives depend only on the geometry.
+> Z_N(z)/Z_N(1)=\mathbb E e^{v c(z-1)} :: Use the same thermal weights as in @tilts36.
+> [DEFINED] t_c=\Re[c(z-1)]=O_w(c^{-1}) :: The leading change of period is imaginary.
+> |e^{v c(z-1)}|=e^{v t_c} :: Take the real part of the exponent.
+> \mathbb E[|e^{v c(z-1)}|\mathbf1_{|v|>K}]\le C e^{-K/2} :: Use @tight36 at $t=t_c$ when $|t_c|\le1/2$.
+On a bounded interval of $v$ the exponential converges uniformly to the phase in the next line. Apply @energytest36 after multiplying by a continuous cutoff equal to one on $[-K,K]$ and zero outside $[-K-1,K+1]$. The last estimate lets us send $K$ to infinity.
+=localphase36 F_N(w/c)/F_0\longrightarrow\mathbb E_{\rm unif}e^{-i\pi v\sum_j\epsilon_jw_j/3} :: Multiply the trace ratio and the scalar ratio in @near36 using @boost36.
+### Keeping the frequencies near zero
+Choose a weight that passes low frequencies and is zero beyond a chosen band. A smooth edge makes the time kernel integrable. For instance at band fraction $\delta=0.1$ the limiting fraction retained is roughly $4.53$ percent of the square. The logarithm of a fixed fraction divided by $c$ tends to zero.
+Use the angle convention of @mass36. The kernel estimate and the inversion argument of Section 10.5 use only two continuous derivatives and compact support. The restriction to negative frequencies there enters the spectral test after inversion. Here our multiplier has both signs of frequency. We use its third-order zeros to make the two derivatives continuous at the cutoff.
+=filter36 [DEFINED] \chi(v)=(1-v^2)_+^3 :: The positive part restricts the support to $[-1,1]$.
+> [DEFINED] h(t)=\frac1{2\pi}\int_{\mathbb R}\chi(v)e^{-itv}\,dv :: The sine term is odd, so $h$ is real and even.
+> \|h\|_1\le(\|\chi\|_1+\|\chi''\|_1)/\pi :: Apply the two integrations by parts and the split at unit time of Section 10.5.
+> \int_{\mathbb R}h(t)e^{itv}\,dt=\chi(v) :: Invert by Section 10.5 with A941 and A942. The input is continuous and integrable, and its transform is integrable by the preceding estimate.
+The norm of the rescaled time kernel is unchanged. This lets us apply the filter to every leg of the fourth power. With $L=\delta c$ and fixed $\delta>0$ we get
+=scale36 \int L|h(Lt)|\,dt=\|h\|_1 :: Change variables to $Lt$.
+> [DEFINED] U_L=\int Lh(Lt)U_t\,dt :: The isometry in @square36 gives absolute convergence in fourth norm.
+> \|U_L\|_4^4=\int F_N(t)\prod_{j=1}^4 Lh(Lt_j)\,d^4t :: Expand by multilinearity. Hölder bounds the integral of absolute values by $F_0\|h\|_1^4$ from @boost36, so Fubini applies.
+> \|U_L\|_4^4=\int F_N(w/c)\prod_{j=1}^4\delta h(\delta w_j)\,d^4w :: Put $w_j=ct_j$ in each variable.
+Divide by $F_0>0$. By @boost36 the product of the four absolute rescaled kernels dominates the new integrand, independently of $c$. Its integral is $\|h\|_1^4$. At fixed energy $v$ the limiting phase is a product of four phases, each with one time variable.
+=phases36 [DEFINED] D(w)=\prod_{j=1}^4\delta h(\delta w_j),\qquad a_j(v)=-\epsilon_j\pi v/3 :: Use the signs of @boost36.
+> \lim_{N\to\infty}\frac{\|U_L\|_4^4}{F_0}=\int D(w)\mathbb E_{\rm unif}e^{i\sum_j a_j(v)w_j}\,d^4w :: Use dominated convergence with @localphase36 and the stated majorant.
+> =\mathbb E_{\rm unif}\int D(w)e^{i\sum_j a_j(v)w_j}\,d^4w :: Apply Fubini. Integrating the majorant against a probability leaves its integral unchanged.
+> =\mathbb E_{\rm unif}\prod_{j=1}^4\int\delta h(\delta w_j)e^{ia_j(v)w_j}\,dw_j :: Separate the four variables by the same absolute bound.
+> =\mathbb E_{\rm unif}\prod_{j=1}^4\int h(t)e^{ita_j(v)/\delta}\,dt :: Substitute $t=\delta w_j$ in each factor.
+> =\mathbb E_{\rm unif}\prod_{j=1}^4\chi(a_j(v)/\delta) :: Apply @filter36.
+The four factors now agree by evenness. Their product is strictly positive near zero. On a sufficiently narrow band the cutoff falls inside the uniform energy interval.
+=retained36 [DEFINED] J_\delta=\mathbb E_{\rm unif}\chi(\pi v/(3\delta))^4 :: Remove the signs in the limit of @phases36.
+> J_\delta>0 :: A neighborhood of zero has positive uniform probability and $\chi(0)=1$.
+> J_\delta=\frac6\pi\int_0^{\pi/6}\chi(\pi v/(3\delta))^4\,dv :: Fold the uniform density $3/\pi$ about zero.
+> =\frac{18\delta}{\pi^2}\int_0^{\pi^2/(18\delta)}\chi(s)^4\,ds :: Substitute $s=\pi v/(3\delta)$.
+> =\frac{18\delta}{\pi^2}\int_0^1(1-s^2)^{12}\,ds\quad(0<\delta\le\pi^2/18) :: The upper endpoint reaches at least one. Beyond one $\chi$ vanishes.
+> J_{0.1}\simeq0.045261 :: Integrate the polynomial.
+The rectangle in the figure is the limiting density from @energytest36. For any finite $N$ the thermal energies are discrete and unbounded above. Thus $v$ has atoms even below $-\pi/6$. The colored fraction describes the limit at fixed bandwidth fraction.
+%band36
+Within the chosen band the multiplier of $H$ is nonzero. Apply its reciprocal only there. Extending the reciprocal to all frequencies would produce an exponentially growing function with no integrable inverse transform.
+=inverse36 [DEFINED] b(v)=(2\cosh(v/2))^{1/4} :: Take the reciprocal in @mass36.
+> [DEFINED] m_L(v)=\chi(v/L)b(v) :: Restrict it to $[-L,L]$.
+> [DEFINED] g_L(t)=\frac1{2\pi}\int_{\mathbb R}m_L(v)e^{-itv}\,dv :: Use the sign and normalization of @filter36.
+> 2\cosh(v/2)\le2e^{|v|/2} :: Bound each exponential by the larger one.
+> b(v)\le2^{1/4}e^{|v|/8} :: Take a positive fourth root.
+> b'(v)/b(v)=\tfrac18\tanh(v/2) :: Differentiate the logarithm.
+> b''(v)/b(v)-(b'(v)/b(v))^2=\tfrac1{16}\operatorname{sech}^2(v/2) :: Differentiate the logarithmic derivative.
+> b''(v)/b(v)=\tfrac1{16}\operatorname{sech}^2(v/2)+\tfrac1{64}\tanh^2(v/2) :: Add the square of the first logarithmic derivative.
+The two hyperbolic functions on the right have absolute value at most one. Thus $b,b',b''$ are bounded by a constant times $e^{L/8}$ on the band. The compactly supported $\chi$ and its first two derivatives are bounded independently of $L$.
+=multiplier36 m_L'(v)=L^{-1}\chi'(v/L)b(v)+\chi(v/L)b'(v) :: Use the product rule in @inverse36.
+> m_L''(v)=L^{-2}\chi''(v/L)b(v)+2L^{-1}\chi'(v/L)b'(v)+\chi(v/L)b''(v) :: Differentiate both terms.
+> |m_L(v)|+|m_L''(v)|\le C e^{L/8}\mathbf1_{[-L,L]}(v)\quad(L\ge1) :: The two derivative factors $1/L$ and $1/L^2$ are at most one.
+> \|m_L\|_1+\|m_L''\|_1\le 2C L e^{L/8} :: Integrate on the band.
+> \|g_L\|_1\le(\|m_L\|_1+\|m_L''\|_1)/\pi :: Apply the same compact-support estimate as in @filter36.
+> \|g_L\|_1\le C''Le^{L/8} :: Take $C''=2C/\pi$.
+The convolution of $g_L$ with the original time kernel should have multiplier $\chi(v/L)$. The absolute double integral is bounded by $\|k\|_1\|m_L\|_1/(2\pi)$ by @mass36 and @multiplier36.
+=passband36 (g_L*k)(u)=\frac1{2\pi}\int k(t)\left(\int m_L(v)e^{-i(u-t)v}\,dv\right)dt :: Insert @inverse36 in the convolution.
+> =\frac1{2\pi}\int m_L(v)e^{-iuv}\left(\int k(t)e^{itv}\,dt\right)dv :: Exchange the integrals by Fubini with the stated bound.
+> =\frac1{2\pi}\int m_L(v)e^{-iuv}b(v)^{-1}\,dv :: The inner integral is @mass36.
+> =\frac1{2\pi}\int \chi(v/L)e^{-iuv}\,dv :: Cancel the positive multiplier from @inverse36.
+> =Lh(Lu) :: Substitute $v=Ls$ and use @filter36.
+Successive modular actions add their times. Filtering the weighted leg therefore returns the leg used in @scale36.
+=convolution36 [DEFINED] A_s(H)=P^{-is}HQ^{is} :: Use the isometries of @square36.
+> A_s(H)=\int k(t)U_{s+t}\,dt :: Substitute @mass36 and multiply the powers on each side.
+> \int g_L(s)A_s(H)\,ds=\int g_L(s)\left(\int k(t)U_{s+t}\,dt\right)ds :: Apply the second filter to this expression.
+> =\int g_L(s)\left(\int k(u-s)U_u\,du\right)ds :: Translate by $u=s+t$.
+> =\int(g_L*k)(u)U_u\,du :: Fubini applies in fourth norm by the bound $\|g_L\|_1\|k\|_1\|U\|_4$.
+> =U_L :: Insert @passband36 and use @scale36.
+The norm of the filter bounds the factor by which we could have increased the fourth norm of $H$.
+=lower36 \|U_L\|_4\le C''Le^{L/8}\|H\|_4 :: Apply the triangle inequality and @multiplier36.
+> T_N\ge\frac{\|U_L\|_4^4}{(C'')^4 L^4 e^{L/2}} :: Take fourth powers and divide.
+> T_N\ge\frac{J_\delta F_0}{2(C'')^4 L^4 e^{L/2}} :: Use convergence in @phases36 to the positive value in @retained36 for sufficiently large $N$ at fixed $\delta$.
+> \liminf_{N\to\infty}c^{-1}\log T_N\ge a-\delta/2 :: Substitute $L=\delta c$ and use @cost36 for $\log F_0$. The fixed constants and $\log L$ vanish after division by $c$.
+> \limsup_{N\to\infty}c^{-1}\log T_N\le a :: Apply @mass36 and @cost36.
+The two bounds coincide on sending $\delta$ to zero after the large-charge limit. The thermal band has positive weight at every fixed $\delta$.
+### Moving the endpoints
+A bound at the tie leaves open the possibility that a different spacing gives a larger coefficient. The exchange in @twentyexchange preserves the fourth moment because the four kernel factors are even. We can therefore take $x\le1/2$. If the shortest accessible period is at least one, monotonicity of the endpoint heat trace will leave only polynomial growth.
+=endpoint36 z_{\min}=\frac2\pi\operatorname{arcosh}(1/\sqrt x) :: Take the direct endpoint in @twentyaccessible.
+> T_N(x)\le4\|Y(1/4)\|_4^4 :: Keep the direct endpoint in @endpointlegs.
+> \|Y(1/4)\|_4^4=\operatorname{Tr}e^{-2\pi z_{\min}(L_0+\bar L_0)} :: Use the unshifted endpoint trace in @twentydirect.
+> \|Y(1/4)\|_4^4=e^{-\lambda N z_{\min}}Z_N(z_{\min}) :: Restore the shift in @thermal36, with $\lambda N=\pi c/6$.
+> T_N(x)\le4e^{-\lambda N z_{\min}}Z_N(z_{\min}) :: Insert the endpoint value.
+> T_N(x)\le4e^{-\lambda N}Z_N(1)\quad(z_{\min}\ge1) :: The unshifted trace decreases with period because all dimensions are nonnegative.
+> T_N(x)=O(N)\quad(z_{\min}\ge1) :: Apply @tietrace36.
+Suppose $z_{\min}<1$. For fixed $x$, the denominators of the length integrals in @twentywidth are at least $\min(\sqrt x,\sqrt{1-x})>0$ throughout $0\le\theta\le\pi/2$. The positive lengths and their ratio in @twentysides are continuous by dominated convergence. As $x$ increases to $1/2$ both endpoint periods decrease by @twentyaccessible. The lower endpoint stays below one and even the final upper endpoint exceeds one. Thus the strictly decreasing period in @twentyfixed crosses one throughout this path. Here and below we suppress the four repetitions of a common real tilt.
+=accessible36 z_{\max}=\frac{\pi}{2\operatorname{arcosh}(1/\sqrt{1-x})} :: Use the crossed endpoint in @twentyaccessible.
+> z_{\max}\ge\frac{\pi}{2\operatorname{arcosh}\sqrt2}>1 :: Use $x\le1/2$ and $\operatorname{arcosh}\sqrt2=\operatorname{arsinh}1<1$.
+> z(r)=1\qquad(0<r<1/4) :: Choose the unique such tilt by continuity and strict decrease between the endpoint periods.
+> e(r)\ge\frac{6\alpha}{\pi} :: Follow the period-one path to the square. Its cost is minimal there by @twentyfixed and equals $6\alpha/\pi$ by @subtract36.
+A contour through this tilt may run too close to a pole of the kernel. We move it inward. The first three lines of @twentyclip bound the geometric change using the lengths in @twentywidth and the derivative in @twentyanomaly. These lines require only a compact range of geometries, independent of the spectral count.
+=compact36 \operatorname{sech}^2(\pi/2)<x\le1/2 :: Apply @twentycompact since $z_{\min}<1$.
+Keep the tilt inside the strip by a distance of at least $c^{-2}$.
+=clip36 [DEFINED] r_c=\max\{c^{-2},\min\{r,1/4-c^{-2}\}\} :: For large $c$ the allowed interval is nonempty.
+> |r_c-r|\le c^{-2} :: The original tilt lies between zero and $1/4$.
+> |z(r_c)-1|+|e(r_c)-e(r)|\le C'c^{-2} :: Apply @twentyclip with $z_*=1$ on the closure of @compact36.
+> -\tfrac{\pi c}6 e(r_c)\le-\alpha c+\tfrac{\pi C'}{6c} :: Apply @accessible36 and multiply by the negative scale.
+> |\beta(r_c)|\le e^{-\alpha c+O(1/c)} :: Exponentiate.
+Write $y=z(r_c)$. Inversion moves any decrease of period to the side where the unshifted trace is smaller.
+=shift36 [DEFINED] Y=\max\{y,1/y\}=1+O(c^{-2}) :: The clipped period is within $O(c^{-2})$ of one.
+> Z_N(y)=Z_N(Y) :: Invert if $y<1$ by A3601.
+> Z_N(Y)\le e^{\lambda N(Y-1)}Z_N(1) :: Compare the unshifted traces as in @endpoint36.
+> Z_N(y)\le e^{O(1/c)} Z_N(1) :: Here $\lambda N=\pi c/6$.
+### The displaced time integral
+It remains to justify evaluating the four-time integral through the shifted tilt. Section 20.4 moves groups of levels separately using a count of light states. We move the full trace, so we need a bound on the full integrand. First take either sign $\epsilon$ in @twentytranslate and the kernel $k$ of @betakernel with its two Gamma factors continued as in @twentypoles.
+=kernelstrip36 [DEFINED] v=t-i\epsilon h,\qquad s=t+\epsilon\Im h :: Translate the time line for complex $h$.
+> [DEFINED] \eta=1/8-|\Re h|>0 :: Work inside the strip.
+> |k(v)|\le C\begin{cases}(\eta^2+s^2)^{-1/2}& |s|\le1\\ |s|^{-2}& |s|>1\end{cases} :: Apply @twentydom with $\delta=\eta$.
+At the final real increment the same estimate gives an integrated bound uniform in the spacing.
+=kernelcost36 \int_{\mathbb R}|k(t-i\epsilon h)|\,dt\le C(1+\log(1/\eta))\quad(h\in\mathbb R) :: Apply @twentykernel with $s=t$.
+> \int_{\mathbb R}|k(t-i\epsilon h)|\,dt=O(\log c)\quad(\eta\ge c^{-2}) :: Use $\log(1/\eta)\le2\log c$.
+Fix $N,x$ for the deformation. Let $F(\mathbf r)$ be the full trace in @rowproduct. On any compact subset of $|\Re h|<1/8$, the imaginary part of $h$ translates the real times by bounded amounts. The distance $\eta$ stays bounded below. We verify a common integrable majorant before using holomorphy.
+=deflect36 [DEFINED] v_j=t_j-i\epsilon_j h,\qquad r_j=1/8+i\epsilon_j v_j :: Keep the signs from @fourtimes.
+> r_j=1/8+h+i\epsilon_j t_j :: The real shift is the same on all four legs.
+> |F(\mathbf r)|\le\max\{\|Y(0)\|_4,\|Y(1/4)\|_4\}^4 :: Use @rowproduct and @legbound throughout the strip.
+> |k(v_j)|\le C_{\rm compact}/(1+t_j^2) :: Use @kernelstrip36 and the bounded translation estimate following @twentydom.
+> |F(\mathbf r)\prod_j k(v_j)|\le C_{N,x,\rm compact}\prod_j(1+t_j^2)^{-1} :: Multiply the bounds.
+The majorant has finite integral. The trace is holomorphic by Section 13.2 and each Gamma argument has positive real part by @twentypoles. With @deflect36 as the new majorant we can apply the argument of @twentyconstant to the entire trace. Dominated convergence gives continuity. Fubini moves the integral around each triangle inside the time integrals, where it vanishes by Cauchy's theorem. Morera's theorem gives holomorphy.
+=deform36 [DEFINED] I(h)=\int_{\mathbb R^4} F(\mathbf r)\prod_j k(v_j)\,d^4t :: Use @deflect36 at the chosen $h$.
+> I(iu)=T_N(x)\qquad(u\in\mathbb R) :: Translate each real variable to $v_j=t_j+\epsilon_j u$ and apply @fourtimes.
+> I(h)=T_N(x)\qquad(|\Re h|<1/8) :: Apply the identity theorem on the connected strip.
+Now take $h=r_c-1/8$ real. The bound used to deform the contour could depend on the spacing. We replace it by a uniform estimate. Each leg along its new line has the norm at the real tilt $r_c$ because translation in the imaginary direction acts isometrically.
+=clippedtrace36 Y(r_c+it)=P^{-it}Y(r_c)Q^{it} :: Apply @twentyorbit with the two product references at this spacing.
+> \|Y(r_c+it)\|_4=\|Y(r_c)\|_4 :: Apply the isometry in @fourorbit.
+> |F(\mathbf r)|\le\|Y(r_c)\|_4^4 :: Apply @rowproduct with the four isometries. Adjoints preserve the norm.
+> \|Y(r_c)\|_4^4=|\beta(r_c)|Z_N(y) :: Use @seventeencovers at degree one and the diagonal positivity proved after @twentydata with $y=z(r_c)$.
+> \eta=\min(r_c,1/4-r_c)\ge c^{-2} :: Use @clip36.
+> T_N(x)\le C(\log c)^4 |\beta(r_c)|Z_N(y) :: Bound @deform36 by absolute values and integrate the four kernels by @kernelcost36.
+The four kernel constants are independent of $N,x$. So are the derivative bounds for clipping, because the allowed geometries are in one compact interval.
+=sup36 T_N(x)\le C(\log c)^4 e^{-\alpha c+O(1/c)}Z_N(1) :: Use @clippedtrace36 with @clip36 and @shift36.
+> \log T_N(x)\le ac+O(\log c) :: Insert @tietrace36. The bound also covers @endpoint36.
+> \sup_{0<x<1} T_N(x)\ge T_N(1/2) :: The tie belongs to the range.
+This upper estimate holds for every spacing. The filter at the tie attains the same exponential rate, so optimizing the separation cannot improve it.
+=isingrate \log T_N(1/2)=ac+o(c) :: Squeeze in @lower36, then decrease $\delta$ to zero.
+> \log\sup_{0<x<1}T_N(x)=ac+o(c) :: Combine the two lines bounding the supremum in @sup36.
+!LEDGER|R061|The coefficient is per chiral charge, with $c=N/2$ for the full projected Ising spectrum. The argument supplies no logarithmic correction to the weighted moment.
+Our original uncertainty in the information shared by the detectors therefore grows linearly in the charge, already at the equal spacing.
+## 36.2 | The fourth moment leaves a range of ordinary informations
+The ordinary information still has to be bounded in both directions. Section 36.1 found the rate of a quantity that occurs on only one side of an inequality. For the twelve-copy ring the bound takes a useful numerical form.
+=boundinputs36 [DEFINED] G(c)=\sqrt{4c\log2/(3\pi)},\qquad k=2\lfloor c/2\rfloor :: Use @tienormal and @tieconstants at $c\ge2$.
+> [DEFINED] B(c)=G(c)(\sqrt{1+1/(2k)}-1) :: Use the even branch of @tieallowance.
+> I_N\le\log T_N+G(c)+6\log2+B(c) :: Use @tienecessary for the vacuum and the two products in A3602.
+> I_N\le\log F_0+G(c)+5\log2+B(c) :: Use @mass36 and cancel one $\log2$.
+> I_{12}\le9.834\ {\rm nats} :: Substitute $c=k=6$ and the unrounded value in @cost36, rounding the upper bound upward.
+This is a ceiling on what correlations can reveal. If the bound is loose, all measured records could fall far below it. We also have a lower estimate from the fluctuations of the vacuum stress. It uses neither the trace nor the frequency filter.
+In the upper estimate we keep the logarithm of the copy number from the real square, even though it will disappear after division by charge.
+=isingwindow I_N\ge G(c)-O(1) :: Apply @tiefloor under A3602.
+> I_N\le ac+G(c)+\log N+O(1) :: Apply @cost36 to @boundinputs36. The estimate @tieallowancebound gives $B(c)\le G(c)/(4k)$ and @tiedecay gives $k>c/2$.
+> \limsup I_N/c\le a :: Divide the upper estimate by $c=N/2$.
+!LEDGER|R064|These statements use the same vacuum in the trace and in the relative entropy. The ungauged tensor product belongs to a different detector algebra.
+Both a signal near the stress floor and a linear signal with coefficient below $a$ fit this range. We have located an extra square-root term in the upper estimate which entered only when we passed through the weighted moment.
+## 36.3 | The real square gives a tighter ceiling
+The upper estimate in Section 36.2 included an extra $G(c)$ when passing through $T_N$. A quarter turn makes the two side informations equal. Interpolating from the vacuum to the real square with both references present throughout removes the extra term.
+To see the best possible constant for such an argument, let four two-state registers be in the equal superposition of all zeros and all ones. Read the first and third on the left and the rest on the right. Each single register is uniform. The joint reading on either side has two equally likely outcomes.
+=ghz36 P=Q=\tfrac14\,1_4 :: Tensor the two uniform single-register densities on each side.
+> I_L=I_R=2\cdot\tfrac12\log\frac{1/2}{1/4}=\log2 :: Each pair puts probability $1/2$ on each equal-bit outcome.
+> U=P^{-1/8} M Q^{-1/8}=\sqrt2\,M :: Use the constant product densities.
+> F_0=1^4+1^4=2 :: The two nonzero Schmidt amplitudes of $M$ are $1/\sqrt2$.
+The ordinary information equals $\log F_0$. The pair densities have kernels here. To test faithful states, mix the two nonzero Schmidt probabilities with a small fraction $t$ of the uniform table, then form a pure vector with the square roots of the four new probabilities as its diagonal amplitudes. The single-register marginals stay uniform.
+=faithful36 [DEFINED] p=(1-t)/2+t/4,\qquad q=t/4 :: The two equal-bit positions each have mass $p$ and the two unequal ones each have mass $q$.
+> p+q=(1-t)/2+t/2=1/2 :: Sum either row or column to get each single-register probability.
+> I_L=I_R=2p\log(4p)+2q\log(4q) :: Evaluate the relative entropies with the unchanged products.
+> F_0=4(2p^2+2q^2) :: Take fourth powers of the amplitudes multiplied by $\sqrt2$.
+> (I_L,\log F_0)\simeq(0.63715,0.67315) :: Set $t=0.02$. Both entries are in nats.
+As $t$ decreases to zero the ratio of the two numbers tends to one, by continuity of $q\log q$ at zero. A uniform constant smaller than one multiplying $\log F_0$ would fail for sufficiently small positive $t$.
+### Turning both powers at the same speed
+Let $\rho=MM^*$ and $\nu=M^*M$ be the left and right states in standard form. The right algebra acts by multiplication on the right. Write $b=1/8$. A single scalar analytic function, equal to one at zero, can measure both ordinary informations in its derivative.
+First recover the vacuum by putting an eighth power on either side of the leg. These three factors have reciprocal indices $1/8,1/4,1/8$, adding to $1/2$. Along the strip the indices vary continuously. Each pair of factors must satisfy Hölder's inequality at the corresponding indices in the Haagerup spaces of Chapter 11.
+=holder36 [CITED] \|XY\|_r\le\|X\|_p\|Y\|_q,\qquad 1/r=1/p+1/q :: Use the Haagerup product inequality for positive finite indices with $X\in L^p$, $Y\in L^q$.[^8]
+> \|\rho^{1/p}\|_p^p=\operatorname{tr}\rho=1 :: The power is positive and $\rho$ is a normalized state. The same holds for the other three states.
+> \|XW\|_p^p=\operatorname{tr}(W^*|X|^pW)=\|X\|_p^p :: For a unitary $W$ in the original von Neumann algebra use functional calculus and cyclicity. Left multiplication also preserves the norm since it leaves $X^*X$ fixed.
+The leg relation in Section 13.1 puts a quarter power entirely on the right. To split that power in two, use the relative modular generator $X=\log\Delta_{P,Q}$ from that section. The next calculation tests whether the proposed product on the two sides is the image of the one-sided product under $e^{X/8}$. The power rule tests this by multiplying on the right by $Q^{1/8}$.
+=factor36 [DEFINED] \xi=UQ^{1/4}=e^{-X/8}M :: Take the middle leg in @legrelations.
+> [DEFINED] \eta=P^{1/8}UQ^{1/8}\in L^2 :: Apply @holder36 twice with reciprocal sums $1/8+1/4=3/8$ and $3/8+1/8=1/2$.
+> \eta Q^{1/8}=P^{1/8}UQ^{1/4} :: Combine adjacent powers in the algebra of measurable operators.
+> =P^{1/8}\xi :: Substitute the first line.
+> [CITED] \eta=\Delta_{P,Q}^{1/8}\xi :: Both vectors belong to $L^2$, the right support is full and the exponent lies between zero and one half. Apply the power rule.[^3]
+> =e^{X/8}e^{-X/8}M :: Use the formula for $\xi$.
+> P^{1/8}UQ^{1/8}=M :: The exponential and its inverse cancel on their spectral domain.
+For this interpolation the two faithful references can be changed independently, provided the two divergences stay finite and the factorization in @factor36 holds. We use product references of the actual marginals only at the last application.
+=strip36 [DEFINED] L(z)=\rho^{z/2}P^{b-z/2},\qquad R(z)=Q^{b-z/2}\nu^{z/2} :: Use $0\le\Re z\le1/4$. Here $R(z)$ is the right factor, independent of the thermal numerator.
+> [DEFINED] f(z)=\langle M,L(z)U R(z)\rangle :: Pair in $L^2$, with the inner product linear in the second entry.
+> f(0)=\langle M,M\rangle=1 :: Use @factor36 and the unit vacuum.
+On the real segment each outside factor uses powers with exponents adding to $1/8$. For example at $z=1/8$ both left powers have exponent $1/16$. The product then has reciprocal index $1/8$. For $z=s+it$ the imaginary powers combine into unitary cocycles by @imagfixed. Opposite phases cancel under the dual action. Full support from A3602 makes the products unitary. The real powers have strictly positive exponents in the interior. At each endpoint we omit the zero power, which is the identity on full support.
+=normstrip36 L(z)=\rho^{s/2}(\rho^{it/2}P^{-it/2})P^{b-s/2} :: Split powers of each density without changing their order.
+> s/2+(b-s/2)=1/8 :: Use $b=1/8$. In the interior these are the reciprocals of $2/s$ and $1/(b-s/2)$.
+> \|L(z)\|_8\le1 :: Apply @holder36 after absorbing the unitary into a neighboring factor.
+> \|R(z)\|_8\le1 :: Use $Q^{b-s/2}(Q^{-it/2}\nu^{it/2})\nu^{s/2}$ in the same index sum.
+> \|L(z)U\|_{8/3}\le\|U\|_4 :: Use @holder36 with $1/8+1/4=3/8$.
+> \|L(z)U R(z)\|_2\le\|U\|_4 :: Apply it with $3/8+1/8=1/2$.
+> |f(z)|\le\|U\|_4 :: Cauchy–Schwarz applies since $\|M\|_2=1$.
+In a matrix calculation analyticity follows by diagonalizing each density separately. In a field theory there need be no smallest positive eigenvalue. We test the whole left factor on the right against a fixed power of $P$ to avoid applying a negative real power alone.
+=domain36 L(z)P^{3/8}=\rho^{z/2}P^{1/2-z/2} :: Combine the adjacent powers.
+> [CITED] L(z)P^{3/8}=\Delta_{\rho,P}^{z/2}P^{1/2} :: Use the relative power rule for $0\le s/2\le1/8$ and the imaginary power formula.[^3]
+> \|\Delta_{\rho,P}^{1/2}P^{1/2}\|_2=\|\rho^{1/2}\|_2=1 :: Both states are faithful and normalized by A3602.
+Use the spectral argument of Section 14.1, “The upper strip.” In @fourteenstriptest take the positive operator $\Delta_{\rho,P}$ on its full support, the vector $P^{1/2}$ and strip width $1/2$. The argument is $z/2$, where $z=s+it$. The width in that test is distinct from our fixed $b=1/8$.
+=striptest36 0\le\Re(z/2)=s/2\le1/8 :: Use the strip for $L(z)$.
+> |u^{z/2}|^2=u^s\le1+u\quad(u>0) :: Apply @fourteenstriptest.
+> \int(1+u)\,d\mu_{P^{1/2}}(u)=2 :: Add the squared norms of the vector and its image by the half power in @domain36.
+The majorant gives continuity in second norm by dominated convergence. On each smaller interior strip @fourteenderiv bounds the powers multiplied by one or two logarithms by a constant times $\max(1,u^{1/2})$. Squaring gives the same integrable majorant up to a constant. Thus $L(z)P^{3/8}$ is holomorphic inside by the difference quotient argument there.
+The right multiplication in @domain36 lets us test the original $L^8$ element against a dense set of linear functionals.
+=duals36 \langle B,Y P^{3/8}\rangle=\operatorname{tr}(P^{3/8}B^*Y) :: Cycle the trace for $B\in L^2$ and $Y\in L^8$.
+> 1/2+3/8=7/8 :: These reciprocal indices add in Hölder's inequality.
+> BP^{3/8}\in L^{8/7} :: Apply @holder36 at $2$ and $8/3$.
+> P^{3/8}B^*=(BP^{3/8})^*\in L^{8/7} :: This is the coefficient paired with $Y$ in the trace.
+We need every continuous linear test on $L^8$, and also the converse statement about tests on the testing space. In the dual below an element $B$ represents the functional $Y\mapsto\operatorname{tr}(BY)$. The adjoint used in @duals36 simply relabels these elements.
+=dualpair36 [CITED] (L^8)^*=L^{8/7} :: These are Banach spaces of the same von Neumann algebra. Use isometric Haagerup duality with $1/8+7/8=1$.[^8]
+> [CITED] (L^{8/7})^*=L^8 :: Interchange the two exponents, both finite and greater than one.[^8]
+To prove density, suppose a vector $Y$ in this second dual is annihilated by every test of @duals36.
+=total36 \langle B,Y P^{3/8}\rangle=0\quad(B\in L^2) :: Write $Y\in L^8$ for a possible annihilator.
+> YP^{3/8}=0 :: The product is in $L^2$ by Hölder, so take $B$ equal to it.
+> P^{3/8}Y^*=0 :: Take the adjoint of the product.
+> \ker P^{3/8}=\{0\} :: Full support of $P$ by A3602.
+The kernel argument after @quarterann works with the positive power $3/8$ here. On the dense domain of the unclosed product the image by $Y^*$ lies in this kernel. Since $Y^*$ is closed, its graph contains every limit of these pairs.
+=closedtest36 (v_n,0)\in\operatorname{graph}Y^*,\qquad v_n\to v :: Approximate an arbitrary vector by elements of the product domain.
+> (v,0)\in\operatorname{graph}Y^* :: Use closedness.
+> Y^*=0,\qquad Y=0 :: The vector was arbitrary, and $Y$ is closed and densely defined.
+If the closed span of the tests were proper, Hahn–Banach separation would give a nonzero continuous linear functional vanishing there. By @dualpair36 that functional would be a nonzero $Y$ as in @total36, contradicting @closedtest36. Thus the tests span a dense subspace of $L^{8/7}$. Take a sequence of finite linear combinations $\ell_n$ approaching an arbitrary continuous test $\ell$ in dual norm.
+=weaktest36 |\ell_n(L(z))-\ell(L(z))|\le\|\ell_n-\ell\|\,\|L(z)\|_8 :: Use the defining dual norm.
+> \sup_z|\ell_n(L(z))-\ell(L(z))|\le\|\ell_n-\ell\|\longrightarrow0 :: Apply @normstrip36 on the strip.
+Each approximating function is continuous on the strip and holomorphic inside by @duals36 and the argument after @striptest36. Uniform convergence preserves these conclusions. For any functional $\ell$ in the dual unit ball we can now use Cauchy's formula on a circle of radius $d$ around an interior point $z$, entirely inside the strip.
+=upgrade36 [DEFINED] a_j(\ell)=\frac1{2\pi i}\int_{|u-z|=d}\frac{\ell(L(u))}{(u-z)^{j+1}}\,du :: Use the positively oriented circle.
+> |a_j(\ell)|\le d^{-j} :: Bound the numerator by one from @normstrip36 and use the circumference.
+> |\ell(L(z+h)-L(z))-h a_1(\ell)|\le2|h/d|^2 :: Sum the geometric bound for degrees at least two when $|h|<d/2$.
+> \left\|\frac{L(z+h)-L(z)}h-A_1\right\|_8\le2|h|/d^2 :: The bounded linear functional $a_1$ on the dual is represented by $A_1\in L^8$ by @dualpair36. For $h\ne0$ divide by $|h|$ and take the supremum over $\ell$.
+This proves norm analyticity inside. On each boundary $\|L(z)\|_8=1$ because one positive power remains next to a unitary. To prove continuity there take $\|X\|_8,\|Y\|_8\le1$ and expand the two eighth powers as traces of alternating adjoints and ordinary factors.
+=convex36 \|X+Y\|_8^8+\|X-Y\|_8^8\le2\cdot2^7 :: The terms with an odd total number of factors from $Y$ and $Y^*$ cancel. Each surviving word has trace bounded by one by @holder36 applied successively at reciprocal indices $j/8$ for $j=2,\ldots,8$.
+> \|(X+Y)/2\|_8^8\le1-\|(X-Y)/2\|_8^8 :: Divide by $2^8$ and rearrange.
+> \liminf_{X\to Y\ {\rm weakly}}\|(X+Y)/2\|_8\ge1\quad(\|Y\|_8=1) :: Weak lower semicontinuity gives the norm of the limiting midpoint as a lower bound.
+> \|X-Y\|_8\longrightarrow0 :: The previous two lines squeeze the eighth power of half the distance to zero.
+This supplies the midpoint bound for the left factor. Applying the whole test argument to $R(\bar z)^*$ gives the required second factor.
+### The slope at the vacuum
+At the near edge the positive powers reconstruct the vacuum. At the far edge they come entirely from its two actual states. Each product of imaginary powers below is a unitary in the original algebra by @imagfixed and A3602. We use $h=t/2$ for the elapsed modular time.
+=units36 [DEFINED] u(t)=\rho^{ih}P^{-ih},\qquad v(t)=Q^{-ih}\nu^{ih} :: In @strip36 group the imaginary powers of each outside factor as in @normstrip36.
+> L(it)=u(t)P^b,\qquad R(it)=Q^b v(t) :: Separate the real powers at $s=0$.
+> L(1/4+it)=\rho^b u(t),\qquad R(1/4+it)=v(t)\nu^b :: At $s=1/4$ the real exponents of $P,Q$ vanish.
+The remaining factors on the near edge are exactly those of @factor36. The bound there is one. On the far edge the fourth norm of the leg still enters.
+=edges36 f(it)=\langle M,u(t)Mv(t)\rangle :: Insert the two cocycles around $P^bUQ^b$.
+> |f(it)|\le1 :: Both cocycles are unitary.
+> f(1/4+it)=\langle M,\rho^b u(t)U v(t)\nu^b\rangle :: Both product exponents now have real part zero.
+> |f(1/4+it)|\le\|U\|_4 :: Use @normstrip36.
+The separate expectations determine the derivative. The order of factors in $u(t)$ requires care. A single imaginary power can acquire a phase under the dual action of Section 11.1. We therefore keep the unitary intact in the trace and change the order of the factors on vectors using a full modular motion. Set $\zeta=\rho^{1/2}$ and $\omega=\nu^{1/2}$.
+=fixed36 \Delta_{\rho,\rho}^{ih}\zeta=\rho^{ih}\zeta\rho^{-ih} :: Apply @imagresult to the half density.
+> =\zeta :: All powers are powers of one density with full support by A3602.
+> \Delta_{\rho,\rho}^{-ih}(u(t)\zeta)=\rho^{-ih}(u(t)\zeta)\rho^{ih} :: The argument is in $L^2$ by @holder36.
+> =\rho^{-ih}\rho^{ih}P^{-ih}\zeta\rho^{ih} :: Expand the unitary in the crossed product using @units36.
+> =P^{-ih}\zeta\rho^{ih} :: The adjacent powers cancel by full support. The two remaining phases cancel under the dual action, leaving degree $1/2$.
+> =\Delta_{P,\rho}^{-ih}\zeta :: Use @imagresult with the new left density.
+Thus applying the inverse motion to the second vector places the powers in the required order. Its adjoint on the first vector fixes that vector.
+=expect36 \langle M,u(t)M\rangle=\operatorname{tr}(M^*u(t)M) :: Use the inner product on half densities.
+> =\operatorname{tr}(MM^*u(t)) :: Cycle the complete $L^2$ factors $M^*u(t)$ and $M$.
+> =\operatorname{tr}(\rho u(t)) :: Use the definition of $\rho$.
+> =\operatorname{tr}(\zeta u(t)\zeta) :: Cycle one half density past the other multiplied by $u(t)$.
+> =\langle\zeta,u(t)\zeta\rangle :: The half density is self-adjoint.
+> =\langle\zeta,\Delta_{\rho,\rho}^{-ih}(u(t)\zeta)\rangle :: Move the fixing unitary of @fixed36 from the first entry to the second as its adjoint.
+> =\langle\zeta,\Delta_{P,\rho}^{-ih}\zeta\rangle :: Apply the last line of @fixed36.
+For the right action the powers already occur in the required order. Multiplication of the half density by the full unitary preserves $L^2$.
+=rightlaw36 \langle M,Mv(t)\rangle=\operatorname{tr}(\nu v(t)) :: Substitute $\nu=M^*M$.
+> =\operatorname{tr}(\omega v(t)\omega) :: Cycle the $L^2$ factors $\omega$ and $\omega v(t)$.
+> =\langle\omega,v(t)\omega\rangle :: Use the inner product on half densities.
+> v(t)\omega=Q^{-ih}\nu^{ih}\omega :: Expand @units36 in the crossed product.
+> =Q^{-ih}\omega\nu^{ih} :: Commute powers of $\nu$. The two phase factors again cancel.
+> =\Delta_{Q,\nu}^{-ih}\omega :: Apply @imagresult.
+> \langle M,Mv(t)\rangle=\langle\omega,\Delta_{Q,\nu}^{-ih}\omega\rangle :: Substitute into the right expectation.
+We need an integrable logarithm to take the derivative at zero. Let $m$ be the law of the first relative modular operator in $\zeta$. The endpoint in @domain36 controls the positive part of the logarithm.
+=logmoment36 \int u\,dm(u)=\|\Delta_{P,\rho}^{1/2}\rho^{1/2}\|_2^2=1 :: Use @domain36 with the two faithful states interchanged.
+> \int(\log u)_+\,dm(u)\le1 :: The positive part of the logarithm is bounded by $u$ for $u>0$.
+> \int(\log u)_-\,dm(u)=I_L+\int(\log u)_+\,dm(u)<\infty :: Relative entropy is the negative logarithmic mean and is finite by A3602.
+The right law obeys the same estimates with $Q,\nu,I_R$. With both absolute moments finite the calculation in Section 14.2 now gives the two slopes. The factor of one half comes from the speed of each cocycle.
+=slope36 \langle M,u(t)M\rangle=1+itI_L/2+o(|t|) :: Apply @smallinc to @expect36 with generator $-\log\Delta_{P,\rho}$ and time $t/2$.
+> \langle M,Mv(t)\rangle=1+itI_R/2+o(|t|) :: Apply @smallinc to @rightlaw36 with generator $-\log\Delta_{Q,\nu}$ at the same time.
+> \|(u(t)^*-1)M\|_2^2=2-2\Re\langle M,u(t)M\rangle :: Expand using unitarity.
+> \|(u(t)^*-1)M\|_2^2=o(|t|) :: The linear term is imaginary.
+> \|M(v(t)-1)\|_2^2=2-2\Re\langle M,Mv(t)\rangle :: Use the unit norm of $M$ and unitarity on the right.
+> \|M(v(t)-1)\|_2^2=o(|t|) :: The second slope is also imaginary.
+> |\langle (u(t)^*-1)M,M(v(t)-1)\rangle|=o(|t|) :: Use Cauchy–Schwarz.
+To obtain the slope of $f$ itself, expand both unitaries around the identity. The mixed term just bounded occurs because the inner product is conjugate linear in the first entry.
+=mixed36 f(it)=\langle M,u(t)M\rangle+\langle M,u(t)M(v(t)-1)\rangle :: Split $v(t)$ in @edges36.
+> \langle M,u(t)M(v(t)-1)\rangle=\langle M,M(v(t)-1)\rangle+\langle (u(t)^*-1)M,M(v(t)-1)\rangle :: Split $u(t)$ after moving it to the first entry.
+> f(it)=\langle M,u(t)M\rangle+\langle M,Mv(t)\rangle-1+o(|t|) :: Use the mixed estimate in @slope36.
+> f(it)=1+it(I_L+I_R)/2+o(|t|) :: Add the two linear terms of @slope36.
+The boundary derivative estimate of Section 14.1 divides the logarithm of the far-edge bound by the width of the strip. The estimates for $L,R$ give a bounded continuous function, analytic inside by the continuous products of @holder36. The far bound is positive since $U=0$ would contradict @factor36.
+=balancesquare (I_L+I_R)/2\le4\log\|U\|_4 :: Apply @slopeedge to @mixed36 with strip width $1/4$.
+> (I_L+I_R)/2\le\log F_0 :: Substitute @square36.
+> I_N(1/2)\le\log F_0 :: Both relative entropies are ordinary informations for the product references. Rotation gives $I_L=I_R$ by A3602.
+> I_N(1/2)\le\log Z_N(1)-\alpha c :: Use @subtract36.
+> I_N(1/2)\le ac+\log N+\log R_*+O(N^{-1}) :: Insert @tietrace36.
+!LEDGER|R071|The full diagonal Ising realization at the tie uses both product references and the same unit vacuum. The direct upper bound requires the unintegrated square.
+For the twelve-copy ring the ceiling has fallen from $9.834$ to $4.985$ nats. A measured correlation above this second ceiling would conflict with the model and reference assumptions. The additive $G(c)$ in the old upper estimate has disappeared.
+## 36.4 | Halving the logarithmic correction remains a conjecture
+The interpolation in Section 36.3 keeps the entire square, and @tietrace36 counts $N+1$ ways to divide the leading contribution between the poles. Averaging in modular time might suppress most of them. Such an average can change the preparation whose information is being bounded.
+For scale, compare $N=16$ with $N=256$ at fixed seed. The coefficient of $c$ is held fixed in this comparison. We show the change in the proposed logarithmic term alone.
+=comparelog36 \log(256/16)=4\log2 :: The known bound contains one logarithm of $N$.
+> \tfrac12\log(256/16)=2\log2 :: Halve the coefficient. The ratio of charges equals the ratio of copy numbers.
+> \log c=\log N+\log c_0 :: Separate the unchanged seed term using @thermal36.
+The proposed improvement is an upper bound only. It would have the following dependence on charge up to an additive constant.
+=halflog [DEFINED] B_{\rm proposed}(c)=ac+\tfrac12\log c :: The proposed estimate is that $I_N-B_{\rm proposed}(c)$ stays bounded above.
+For such a reduction, keeping only order $\sqrt c$ allocations would give the desired logarithm. We would also have to bound the change in both entropies by a constant. A measurement of the thermal trace supplies no estimate of that change.
+!LEDGER|R155|The proposed ceiling for Ising and moonshine has no verified proof here. We retain the full logarithm in applications.
+## 36.5 | The Monster model gives the same rate per charge
+Reducing the logarithm would tell us little about the role of the low Ising spin dimension in the leading coefficient. Replace the seed by the moonshine net, also called the Monster theory after its symmetry group. There is no level of dimension $1/8$ in this seed. Its first excitation has dimension two.
+The moonshine character counts one chiral vacuum module. It is the modular invariant $j$ with its constant term removed. Write $q=e^{2\pi i\tau}$ and take the opposite copy on the other ray.
+=moon36 [CITED] J(\tau)=j(\tau)-744=q^{-1}+196884q+\cdots :: Use the holomorphic charge-24 net and its vacuum character.[^4]
+> f(\tau)=|J(\tau)|^2 :: Pair the sole chiral sector with its conjugate under A3601.
+> [CITED] f(i)=(1728-744)^2 :: Use the value $j(i)=1728$ of the modular invariant.[^5]
+> \lambda=4\pi :: Set $c_0=24$ in @height36.
+To see the gap, compare a single excitation on a spectator copy with a twist of two vacuum copies. A length-$d$ cycle shifts the ground energy by the difference between its vacuum energy and that of $d$ separate copies.
+=moongap36 \Delta_{\rm cycle}=-\frac{c_0}{12d}+\frac{dc_0}{12} :: Set $\Delta=0$ in the restored energy of @cycle36.
+> \Delta_{\rm cycle}=2(d-1/d) :: Insert $c_0=24$.
+> \Delta_{\rm cycle}\ge3\quad(d\ge2) :: Both $d$ and $-1/d$ increase with $d$, so use $d=2$.
+> \Delta_{\rm gap}=2 :: The sum over positions of a single weight-two state is invariant and nonzero. @moon36 excludes a smaller untwisted excitation.
+Take the projected model of A3601. In the notation of Section 35.2 the decoration on every cycle is the vacuum module. Its chiral weights are integers by @moon36. The rotation phase in the projection of @cycle36 is therefore $e^{2\pi i(h-\bar h)/d}$. The stabilizer is the full centralizer because there is only one decoration. As in the finite-group calculation of Section 35.2, each irreducible stabilizer representation pairs once with its conjugate. Hence the centralizer projection of A3601 has the occupation sum @project36 for this seed too.
+The gap estimate in @poles36 now has $2\pi D_0=\lambda$, so the strict inequality used for Ising deserves a check. At either extreme height the remainder is bounded uniformly.
+=moonpoles36 e^{\lambda Y}O(e^{-2\pi D_0Y})=O(1) :: Here $D_0=2$ and $\lambda=4\pi$.
+> H_j(y)=e^{4\pi jy}+e^{4\pi j/y}+O(e^{(4\pi-\epsilon)j}) :: The remaining heights still satisfy @smallheight36.
+> Z_N(1)=e^{4\pi N}(NR_*+O(1)) :: Apply @tietrace36 with the new thermal numerator.
+> \log F_0=ac+\log N+\log R_*+O(N^{-1}) :: Use the same logarithm estimate as in @tietrace36 and subtract $\alpha c$ by @subtract36.
+> Z_{12}(1)e^{-48\pi}\simeq46.047149 :: Evaluate @series36 with @moon36 for twelve copies.
+> \log F_0\big|_{N=12}\simeq42.666726 :: Add $288a$ to the logarithm of the preceding number by @subtract36.
+The charge $288$ is forty-eight times its Ising value for twelve copies. It is the ratio to charge that should be compared in the large-copy limit.
+The limiting law of $v$ in @energytest36 used the transform in @uniform36 and $\lambda N/c=\pi/6$. This ratio has stayed fixed. The period derivative in @period36 depended on the geometry alone. Hence @localphase36 and @retained36 apply with precisely the same charge-scaled band.
+=monsterrate \liminf c^{-1}\log T_N(1/2)\ge a-\delta/2 :: Use the filter inequality @lower36 and @moonpoles36 at $L=\delta c$.
+> \limsup c^{-1}\log T_N(1/2)\le a :: Use @mass36 with @moonpoles36.
+> \log T_N(1/2)=ac+o(c) :: Let the positive band fraction decrease to zero.
+!LEDGER|R072|This limit uses the full projected moonshine spectrum and the same geometric strip hypotheses. The comparison is at the tie.
+The two seed gaps differ by a factor of sixteen, yet both models give the same leading fourth-moment rate per charge.
+## 36.6 | The Monster information lies below the real square
+The preceding section computed a weighted norm, so the entropy still needs its own comparison. First take twelve copies and compare the two upper estimates.
+=mooncheck36 c=k=288 :: Use $c=Nc_0$ in @thermal36 with $N=12$ and $c_0=24$, then @tieconstants.
+> \log F_0+G(c)+5\log2+B(c)\le55.346\ {\rm nats} :: Insert the unrounded @moonpoles36 into the estimate in @boundinputs36 using @tienecessary and @mass36 at this charge and round upward.
+> \log F_0\le42.667\ {\rm nats} :: Round the square estimate upward on its own.
+At any fixed positive period each $H_j$ is a finite sum of seed heat traces with phases. Only the terms through $j=N$ enter @series36, so $Z_N$ is finite. The heat trace bound on the side informations in Section 35.5 thus applies. The split and dual vacuum in A3602 gives faithful products. A quarter turn still preserves the state. These hypotheses permit inserting the moonshine square into the already proved interpolation.
+=monsterbound G(c)-O(1)\le I_N(1/2) :: Apply @tiefloor to this vacuum under A3602.
+> I_N(1/2)\le\log F_0 :: Apply @balancesquare at $c=24N$.
+> I_N(1/2)\le ac+\log N+\log R_*+O(N^{-1}) :: Substitute @moonpoles36 with the moonshine numerator.
+!LEDGER|R156|The upper estimate excludes a positive correction proportional to $\sqrt c$ above $ac$. It allows leading growth strictly below linear.
+For the ordinary information we have thus retained both the stress floor and the direct ceiling, even though the two families have very different finite thermal sums.
+## 36.7 | The second replica keeps a positive linear term
+A laboratory can sometimes measure a purity more readily than an entropy. The ordinary bounds in Section 36.6 do not evaluate a purity. Section 35.4 describes the swap of two copies and the integer-replica combination for a pair of regions. At replica number two that combination gives the two-sheet ratio.
+!INPUT|A3603|[^6]
+=purity36 [DEFINED] S_2(\rho)=-\log\operatorname{Tr}\rho^2 :: Use natural logarithms so entropies are in nats.
+> e^{I^{(2)}}=\frac{\operatorname{Tr}\rho_{AC}^2}{\operatorname{Tr}\rho_A^2\operatorname{Tr}\rho_C^2} :: Set the replica index to two in @ratio35.
+For an experimental scale, Brydges and colleagues reconstructed the purity of a ten-ion register from randomized local spin measurements during a quench. They report $0.74\pm0.07$ for the full register over the interval from zero to five milliseconds.[^7] The purity is dimensionless. Passing the two ends of the quoted range through the logarithm reverses their order.
+=ions36 S_2=-\log(0.74)\simeq0.301\ {\rm nats} :: Use the reported central purity in @purity36.
+> -\log(0.81)\simeq0.211\ {\rm nats} :: Add the reported error to the purity before conversion.
+> -\log(0.67)\simeq0.400\ {\rm nats} :: Subtract it before conversion.
+This is one register entropy. Estimating @purity36 for a pair also requires both marginal purities. Preparation noise and decoherence during the rotations can reduce the observed purity. This experiment tests the scale of an accessible second moment and does not measure the orbifold vacuum.
+For the vacuum of a field theory the local algebra need not admit a reduced density matrix. A3603 specifies the normalized branched-cover ratio directly. Two sheets joined at the four endpoints give a torus. Its period is $iy$ with $y=1$ when the two pairings are related by rotation. Flattening the sheets contributes a geometric subtraction because the metric has changed.
+Write the positive factor by which the torus partition function must be divided before taking a logarithm. The theta constants use the same convention as in @thermal36.
+=divisor36 [CITED] x=\theta_2(iy)^4/\theta_3(iy)^4\qquad(y>0) :: The cross-ratio determines the period of the double cover.[^6]
+> [CITED] y(1/2)=1 :: The square corresponds to equal spacings in this normalization.[^6]
+> [CITED] B(x)=\left(2^8(1-x)/x^2\right)^{c/12} :: For the ratio in A3603 use the divisor in Headrick’s Eq. (4.24).[^6]
+Taking logarithms makes the metric contribution a subtraction.
+=cover36 I_N^{(2)}(x)=\log Z_N(y)-\frac c{12}\log\frac{2^8(1-x)}{x^2} :: Take the logarithm of $Z_N(y)/B(x)$ from @divisor36.
+> I_N^{(2)}(1/2)=\log Z_N(1)-\frac c{12}\log(2^9) :: At $x=1/2$ the quotient $(1-x)/x^2$ equals two.
+> I_N^{(2)}(1/2)=\log Z_N(1)-\tfrac34 c\log2 :: Bring the ninth power outside the logarithm.
+For twelve copies the two charges are 6 and 288.
+=twelverep36 I_N^{(2)}(1/2)=\log F_0+c(\alpha-\tfrac34\log2) :: Eliminate the thermal trace using @subtract36.
+> I_{12}^{(2)}(1/2)\simeq4.198\ {\rm nats}\quad(\text{Ising}) :: Insert $c=6$ and @cost36.
+> I_{12}^{(2)}(1/2)\simeq4.906\ {\rm nats}\quad(\text{moonshine}) :: Insert $c=288$ and @moonpoles36.
+Both seeds have the same slope per charge. The nearly canceling terms are the trace contribution $\pi/6$ and the geometric subtraction $(3/4)\log 2$. In the difference between the two finite values the thermal numerators change the prediction by more than three tenths of a nat.
+=replicatwo [DEFINED] b_2=\pi/6-\tfrac34\log2 :: Subtract the two coefficients in @cover36 and @tietrace36.
+> b_2>3.14/6-\tfrac34(0.694) :: Use $\pi>3.14$ and $\log2<0.694$.
+> b_2>17/6000>0 :: Put the two rational lower estimates over the same denominator.
+> b_2\simeq0.00373839 :: Evaluate without replacing the two constants by the preceding bounds.
+> I_N^{(2)}(1/2)=b_2 c+\log N+\log R_*+O(N^{-1}) :: Apply @tietrace36 in the full projected model for either fixed seed.
+For fixed $N=12$ write $R_{\rm I},R_{\rm M}$ for the two finite traces after removing $e^{\lambda N}$. The subscript $\rm M$ denotes moonshine. The geometric subtraction is the same per charge, while the numerators differ.
+=finitegap36 [DEFINED] R_{\rm I}=65.074050\ldots,\qquad R_{\rm M}=46.047149\ldots :: Use @cost36 and @moonpoles36.
+> I_{12,\rm M}^{(2)}-I_{12,\rm I}^{(2)}=(288-6)b_2+\log(R_{\rm M}/R_{\rm I}) :: Subtract the two exact values from @cover36 at the tie.
+> 282 b_2\simeq1.054226 :: Use @replicatwo before rounding.
+> \log(R_{\rm M}/R_{\rm I})\simeq-0.345860 :: Divide the finite numerators before taking the logarithm.
+> I_{12,\rm M}^{(2)}-I_{12,\rm I}^{(2)}\simeq0.708366\ {\rm nats} :: Add the two contributions.
+!LEDGER|R077|The cancellation would require $\pi/6=(3/4)\log2$. The strict comparison in @replicatwo rules this out.
+!LEDGER|R076|Both models have the positive slope $b_2$ for the normalized two-sheet observable. A different subtraction enters the balanced square.
+A detector capable of estimating the three purities in @purity36 would test the corresponding finite-system ratio. Relating its limit to @cover36 would require a common regulator and a convergence argument. We have found a positive linear term for the second replica while the leading rate of ordinary information remains unresolved.
+## exercises | Exercises
+### 1. Counting allocations
+Replace the thermal numerator by one and take the two poles to coincide. Find the exact coefficient of $p^N$. What logarithm is lost if only one pole is kept?
+### 2. Changing the width
+At $\delta=0.02$ compute the surviving fraction and the lower rate from @retained36 and @lower36. Explain why a width decreasing with $N$ needs a different argument.
+### 3. Reading two purities
+For a perfectly correlated fair bit on each side, evaluate @purity36 and compare it with the ordinary information. Would equality persist if the shared bit were biased?
+## solutions | Worked solutions
+### 1. The extra logarithm
+=allocation36 [DEFINED] q=pe^\lambda :: Absorb the common vacuum factor at $y=1$.
+> (1-q)^{-2}=\sum_{N\ge0}(N+1)q^N :: Multiply two geometric series and count allocations.
+> [p^N](1-pe^\lambda)^{-2}=(N+1)e^{\lambda N} :: Restore $p$.
+> \log((N+1)e^{\lambda N})-\log(e^{\lambda N})=\log(N+1) :: Divide out the single-pole coefficient.
+### 2. Narrowing the filter
+=width36 J_{0.02}=J_{0.1}/5\simeq0.009052 :: @retained36 is linear in this range.
+> a-0.02/2\simeq0.124851 :: Evaluate the lower rate in @lower36.
+The convergence in @phases36 to the value in @retained36 was proved for fixed $\delta$. Uniform control as the band shrinks has not been shown.
+### 3. Correlated bits
+=bit36 \operatorname{Tr}\rho_A^2=\operatorname{Tr}\rho_C^2=\operatorname{Tr}\rho_{AC}^2=\tfrac12 :: Each has two equal nonzero probabilities.
+> e^{I^{(2)}}=2 :: Divide the joint purity by the product of the marginals as in @purity36.
+> I^{(2)}=\log 2 :: Take the logarithm.
+The first reading determines the second. The ordinary information therefore equals the entropy of one fair bit, also $\log 2$. For unequal positive probabilities the two entropies separate.
+=bias36 [DEFINED] p_1=p,\qquad p_2=1-p,\qquad 0<p<1 :: Let both detectors record the same biased bit.
+> e^{I^{(2)}}=1/\sum_jp_j^2 :: All three purities again agree.
+> I^{(2)}=-\log\sum_jp_j^2 :: Take the logarithm.
+> I^{(2)}<\sum_jp_j(-\log p_j)=I\quad(p\ne1/2) :: Apply strict Jensen to $-\log$ with unequal arguments $p_j$ under weights $p_j$.

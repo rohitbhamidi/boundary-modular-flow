@@ -1,0 +1,12 @@
+A904
+A905
+A906
+A907
+A908
+A940|Measurement model|Continuous time|Use the entire real time axis with length measure. The integrated squared magnitude of a reading measures its squared signal. All readings below are given in units of one detector count.|A gate is open for one second. Its reading is one while open and zero otherwise.|A detector sampled at isolated times does not determine these integrals without a model between samples.
+A941|Convention|Frequency in cycles|Use a negative sign in the time to frequency exponential and a positive sign on the return. One cycle contributes an angle of two pi. Measure frequency by length in cycles per second.|A wave making one full turn each second has frequency one hertz.|Switching to angular frequency without changing the integration weight changes the integrated squared norm by a factor of two pi.
+A942|Mathematical premise|The inversion point|Use a specified representative of an absolutely integrable signal. It is continuous at the requested point and its Fourier transform is absolutely integrable.|A Gaussian of positive width at its center.|Changing the value at one point leaves the integral transform unchanged. The transform cannot recover an arbitrary assignment there.
+A943|Measurement model|Several simultaneous readings|The values lie in one complex Hilbert space. The signal is the limit almost everywhere in its vector norm of simple vector functions. Its integrated squared length is finite.|Two channels give the same one-second pulse with relative gains three and four.|Infinite integrated squared length prevents a finite squared error budget for the whole signal. Without the simple approximation the reduction to countably many coordinates needs separate justification.
+A944|Measurement model|Ideal frequency selection|Keep frequencies in a fixed measurable set without altering their amplitudes or phases. Set all other amplitudes to zero.|A mathematical filter retaining all frequencies from minus one to one hertz.|A device multiplying retained amplitudes by one half applies another factor of one half on a second pass. This device is not a projection.
+A926
+A927

@@ -1,0 +1,11 @@
+18-light|light parameter|\alpha(t)|18.1|Twice the imaginary height representing dimension t through the light threshold. It decreases from one to zero.|α|
+18-slit|slit|-|18.1|A ray removed from the domain of the analytic integral. The two slits begin at opposite contact points.||slits
+18-bank|upper bank|-|18.1|Limit on a slit approached from positive imaginary part. Approach from negative imaginary part gives the lower bank.||upper and lower banks,lower bank
+18-contact|contact point|b_0|18.1|Positive position at which the argument of the inverse sine reaches one and the potential meets the linear expression on the slit.|b|
+18-potential|strip potential|A(b)|18.1|Real part of the analytic integral W. Multiplied by the charge, it is the proposed exponent for a bin at the corresponding energy.|A|
+18-jump|normal derivative jump|-|18.1|Vertical derivative on the upper side minus the vertical derivative on the lower side, with the same upward orientation in both derivatives.||
+18-density|zero density|\mu(s)|18.1|Number of zeros per unit length and unit charge prescribed on each ray before moving them away from the spectrum.|μ|
+18-cell|cell of mass two|c\int_{a_{j-1}}^{a_j}\mu(s)\,ds=2|18.2|One interval in the partition of the positive ray. Its length is chosen so the integrated density times charge equals two.||cells of mass two
+18-midpoint|ordinary midpoint|s_j|18.2|Arithmetic mean of the endpoints of a cell. The two half intervals can have different masses.|s|
+18-product|displaced pair|T_{\zeta_j^+}T_{\zeta_j^-}|18.2|Two factors associated to one midpoint, with parameters moved vertically in opposite directions by the same distance.||displaced factors
+18-clip|clipping|f_\delta=\max(f,\log\delta)|18.2|Replacing values of a log modulus below a specified floor by that floor while estimating the integral. The analytic product itself does not change.||clipped

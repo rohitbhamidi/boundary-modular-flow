@@ -1,0 +1,1288 @@
+# Perturbations, spin chains and finite polygons
+Four marks divide a circle into four arcs. A detector that can measure the entropy of an interval has six readings available, since an interval and its complement have equal entropy in a pure state. The disk test of Chapter 31 compares the product for the two diagonals with the sum of the other two products. Here we calculate the first changes of their logarithmic ratio. A negative value rules out that disk description at those marks. If several quartets share endpoints, their signs may still leave a joint constraint undetected.
+## 32.1 | The second variation at the vacuum
+Write $S_{ij}$ for the entropy between marks $i$ and $j$. Use $D_{ij}$ of Chapter 31 and call the logarithm of the ratio the excess. The vacuum chord identity makes it zero. We want to know which changes of preparation can make it negative. A second derivative, also called a Hessian evaluated on the chosen tangent, is the first test.
+!INPUT|A3201|[^1]
+The preparation cut is where the Euclidean history ends and the state is specified. A source is a function weighting an operator insertion in that history. Its derivative at zero source determines the state change to first order. We allow complex weights with the stated reflection rule, so the state at the cut need not be invariant under time reversal. All cuts used for the test remain simultaneous.
+=polygontest [DEFINED] \kappa=3/c,\qquad D_{ij}=\exp(\kappa S_{ij}) :: charge of one chirality, A3201
+> [DEFINED] \mathcal P=\log\frac{D_{13}D_{24}}{D_{12}D_{34}+D_{14}D_{23}} :: positive denominator
+A counterterm attached to an endpoint multiplies all three products by the same factor, since each product uses that endpoint once. Use @cayley and the choice of pole after @chordx to choose a line chart with its pole in the gap from 4 to 1. Purity gives the long-interval reading when the chosen arc passes through the pole. Write $x_i$ for the increasing positions. The vacuum data are proportional to line distances up to endpoint factors by @chiralidentity in the equal-time case of A3106.
+=polygonweights [DEFINED] d_{ij}=x_j-x_i\quad(i<j) :: oriented line distance
+> [DEFINED] w=\frac{d_{12}d_{34}}{d_{13}d_{24}},\qquad v=\frac{d_{14}d_{23}}{d_{13}d_{24}} :: vacuum side ratios
+> w+v=1 :: @complement
+> \mathcal P(0)=-\log(w+v) :: divide the side products by the diagonal product
+> =0 :: log of one
+> [DEFINED] Lf=f_{13}+f_{24}-w(f_{12}+f_{34})-v(f_{14}+f_{23}) :: linear combination on six entries
+The two light-ray coordinates can respond differently to a stress perturbation. Let $w_+$ and $w_-$ denote the corresponding ratios in the two chiral lists of @chiralidentity. Both begin at $w$. Dots on them mean derivatives in the real preparation parameter $\lambda$ at zero. The scalar contribution will be an energy integral over an auxiliary plane. For this calculation the plane is a way of integrating a vacuum correlation function. There is no assumption of a gravitational description.
+!Result|A threshold at dimension two|Under A3201 with the equal-time vacuum and chiral orbit convention of A3106, the vacuum excess and its first derivative vanish. Its second derivative is @polygonhessian. It is nonnegative for arbitrary allowed stress tangents and scalars of dimensions at least two. For any available scalar of dimension strictly between one and two, suitable sources give either strict sign for the chosen marks. A detector seeing a negative second derivative will see a negative excess at sufficiently small nonzero amplitude. A zero second derivative gives no sign at finite amplitude.
+For example, take marks at $\theta_j=(j-1)\pi/2$, $j=1,\ldots,4$. Move the first chiral angles by $\lambda\cos(2\theta_j)$ and keep the other list fixed. The first and third points move forward, the others backward. The diameters retain opening $\pi$.
+=polygonquarters w_+(\lambda)=\frac{\sin^2((\pi/2-2\lambda)/2)}{\sin^2(\pi/2)} :: two equal side gaps, @fivechord
+> =\sin^2(\pi/4-\lambda) :: simplify
+> =\tfrac12(1-\sin(2\lambda)) :: double angle
+> \dot w_+=-\cos0 :: differentiate at zero
+> =-1 :: cosine at zero
+> \dot w_-=0 :: fixed list
+> \frac{(\dot w_+-\dot w_-)^2}{4wv}=\frac{(-1-0)^2}{4(1/2)^2} :: quarter marks
+> =1 :: divide
+The stress response alone has second derivative one in this example. To separate it from scalar contributions we first remove any dependence on the acceleration of the state.
+### Differentiation of the six readings
+Let $A=S_{12}+S_{34}$ and $B=S_{14}+S_{23}$ vary along the path. Write $Z$ for the denominator and $u$ for its first fractional contribution. Primes below are path derivatives, evaluated at zero only when indicated.
+=polygonfraction Z=e^{\kappa A}+e^{\kappa B} :: @polygontest
+> [DEFINED] u=e^{\kappa A}/Z :: positive side fraction
+> 1-u=e^{\kappa B}/Z :: subtract
+> Z'=\kappa A'e^{\kappa A}+\kappa B'e^{\kappa B} :: chain rule
+> Z'/Z=\kappa(u A'+(1-u)B') :: divide
+> u'=\kappa uA'-uZ'/Z :: quotient rule
+> =\kappa u[A'-uA'-(1-u)B'] :: substitute
+> =\kappa u(1-u)(A'-B') :: factor
+A change common to the two side sums cancels from the derivative of their shares. In the first derivative of the excess we subtract the weighted side changes from the diagonal changes. At the vacuum these will cancel by the interval energy identity below. To find the second derivative we still have to differentiate the weights.
+=polygonderivative \mathcal P=\kappa(S_{13}+S_{24})-\log Z :: logarithm of a quotient
+> \mathcal P'=\kappa(S_{13}'+S_{24}')-Z'/Z :: chain rule
+> =\kappa(S_{13}'+S_{24}'-uA'-(1-u)B') :: @polygonfraction
+> \mathcal P'(0)=\kappa L S'(0) :: $u(0)=w$
+> \mathcal P''=\kappa[S_{13}''+S_{24}''-uA''-(1-u)B''-u'(A'-B')] :: product rule
+> \mathcal P''(0)=\kappa LS''(0)-\kappa u'(0)(A'-B')_0 :: collect second derivatives
+> =\kappa LS''(0)-\kappa^2wv(A'-B')_0^2 :: @polygonfraction
+Changing the shares subtracts a nonnegative term proportional to the squared difference of the first derivatives of the two side sums. The other term involves second derivatives of individual entropies, but their modular energies cancel. The cancellation uses the fact that the six readings come from a common state.
+### The vacuum energy weights
+For a horizontal coordinate $x$ and height $z\ge0$, introduce the polynomial weight $B_{ij}$, distinct from the sum $B$. Its positive part at zero height is the interval weight in the vacuum modular Hamiltonian divided by $2\pi$. For the flat-space conformal vacuum this is the ball formula of Casini, Huerta and Myers, Eq. (2.20), with radius $d_{ij}/2$ and center $(x_i+x_j)/2$. [^2]
+=polygonlapse [DEFINED] B_{ij}=\frac{(x-x_i)(x_j-x)-z^2}{d_{ij}} :: $i<j$
+> B_{ij}(x,0)=\frac{(d_{ij}/2)^2-(x-(x_i+x_j)/2)^2}{d_{ij}} :: difference of squares
+> B_{ij}=x-x_i-\frac{(x-x_i)^2+z^2}{d_{ij}} :: expand at the left endpoint
+> B_{ij}=x_j-x-\frac{(x_j-x)^2+z^2}{d_{ij}} :: expand at the right endpoint
+The weights with a common endpoint can be combined by averaging the reciprocal lengths. Put $a=d_{12},b=d_{23},r=d_{34}$ and $H=d_{13}d_{24}$. Then $w=ar/H$ and $v=b(a+b+r)/H$.
+=polygonreciprocal w/d_{12}+v/d_{14}=(r+b)/H :: cancel common lengths
+> =1/d_{13} :: $r+b=d_{24}$
+> w/d_{34}+v/d_{14}=(a+b)/H :: cancel common lengths
+> =1/d_{24} :: $a+b=d_{13}$
+> B_{13}=w B_{12}+vB_{14} :: left expansion in @polygonlapse and $w+v=1$
+> B_{24}=w B_{34}+vB_{14} :: right expansion at mark four
+The remaining identity uses a difference across the middle gap. Put $X=x-x_2$, $U=X^2+z^2$. We compare $B_{13}$ and $B_{24}$ with the outer and inner weights.
+=polygonmiddle H(B_{13}+B_{24})=(b+r)[(X+a)(b-X)-z^2]+(a+b)[X(b+r-X)-z^2] :: clear the denominators
+> =(b+r)[ab+(b-a)X-U]+(a+b)[(b+r)X-U] :: expand each bracket
+> =ab(b+r)+2b(b+r)X-(a+2b+r)U :: collect
+> Hv(B_{14}+B_{23})=b[(X+a)(b+r-X)-z^2]+(a+b+r)[X(b-X)-z^2] :: cancel the two denominators
+> =b[a(b+r)+(b+r-a)X-U]+(a+b+r)[bX-U] :: expand
+> =ab(b+r)+2b(b+r)X-(a+2b+r)U :: collect
+> B_{13}+B_{24}=v(B_{14}+B_{23}) :: equal numerators and positive H
+At zero height the positive parts pick out intervals. Write $[y]_+=\max(y,0)$. The entries outside the span of the marks all vanish after taking positive parts.
+=polygoncancel L[B]_+=B_{13}-wB_{12}-vB_{14}=0\quad(x_1<x<x_2) :: @polygonreciprocal at zero height
+> L[B]_+=B_{13}+B_{24}-v(B_{14}+B_{23})=0\quad(x_2<x<x_3) :: @polygonmiddle
+> L[B]_+=B_{24}-wB_{34}-vB_{14}=0\quad(x_3<x<x_4) :: @polygonreciprocal
+At a mark each incident weight vanishes. The other weights have the same limits from both adjoining intervals because each polynomial and the positive-part function are continuous there. Thus the cancellation holds on the entire line.
+Write $\Delta K_{ij}$ for the change of mean modular Hamiltonian, $\mathcal D_{ij}$ for the relative entropy against the vacuum and $\Delta\langle T_{00}\rangle$ for the change in energy density. The additive normalization of the modular Hamiltonian drops out.
+=polygonfirst [CITED] \Delta K_{ij}=2\pi\int_{\mathbb R}[B_{ij}(x,0)]_+\Delta\langle T_{00}(x)\rangle\,dx :: [^2] with @polygonlapse
+> L\Delta K=2\pi\int_{\mathbb R}L[B(x,0)]_+\Delta\langle T_{00}(x)\rangle\,dx :: finite linear combination
+> =0 :: @polygoncancel
+> \mathcal D_{ij}=\Delta K_{ij}-\Delta S_{ij} :: expand the relative entropy with the common regulator
+> \mathcal D'_{ij}(0)=0 :: differentiable minimum at zero
+> S'_{ij}(0)=\Delta K'_{ij}(0) :: differentiate the difference
+> LS'(0)=0 :: apply L to the first variation
+> \mathcal P'(0)=0 :: @polygonderivative
+> LS''(0)=-L\mathcal D''(0) :: differentiate the difference twice and use the cancellation
+### The two chiral changes
+The minimum of relative entropy has removed dependence on the second derivative of the preparation. Under A3201 the remaining relative entropy Hessian uses connected vacuum two-point functions along modular motion, as in Faulkner et al., Eq. (3.13). [^1] Connected means that the product of the separate means is subtracted. The interval motion is conformal. It transports a scalar primary into the same family. Its two-point function with stress vanishes, since a stress insertion differentiates the zero vacuum one-point function. Within each scalar dimension diagonalize the positive two-point matrix, discard null directions and rescale its positive eigenvectors to unit coefficient. This eliminates cross terms between the remaining scalar directions. Only stress contributes a first-order energy change. We can compute the two terms of @polygonderivative first for stress alone and then for each scalar alone.
+The stress normalization in [^1], Eq. (1.1), uses the real-coordinate coefficient $C_T$. Along axis one the projection onto symmetric traceless tensors has $11,11$ entry $1-1/2$. In complex coordinates the stress components are $T,\bar T$ with chiral two-point coefficient $c/2$. At distance $r>0$ along axis one we obtain
+=polygonstress T_{11}=-(T+\bar T)/(2\pi) :: stress convention on this axis
+> \frac{C_T}{2r^4}=\frac{\langle(T+\bar T)(r)(T+\bar T)(0)\rangle}{4\pi^2} :: compare the two normalizations
+> =\frac{c/(2r^4)+c/(2r^4)}{4\pi^2} :: separate chiralities with equal charges
+> C_T=\frac c{2\pi^2} :: multiply by $2r^4$
+> [CITED] \widetilde C_T=\pi^2 C_T/6 :: [^1], Eq. (1.1) in two dimensions
+> =c/12 :: insert the coefficient
+> 4\widetilde C_T=c/3 :: interval logarithm coefficient in these units
+The stress tangent is a tangent to a change of chiral coordinates. For the real smearing in @smearstress and @chsixsmear, extended to smooth profiles in @chsixreconstruct, write $d_j=b_{-j}$ for the coefficient of $L_j$. Ignore an overall phase and the change removed by normalization. A single stress insertion gives a linear combination of single-mode states by @contourmode. If their prescribed coefficients are $a_n$, a real smearing realizes them as follows.
+=polygonmodes d_{-n}=-\mathrm i a_n,\qquad d_n=\overline{d_{-n}}\quad(n\ge2) :: choose conjugate coefficients for a real field
+> \mathrm i\sum_{n\ge2}(d_{-n}L_{-n}+d_nL_n)\Omega=\mathrm i\sum_{n\ge2}d_{-n}L_{-n}\Omega :: positive modes annihilate the vacuum
+> =\sum_{n\ge2}a_nL_{-n}\Omega :: substitute
+Smooth sources separated from the cut give rapidly decreasing coefficients on the cylinder. The modes of indices $0,1,-1$ kill the vacuum. For the second ray replace each $L_j$ by $\bar L_j$ and choose the coefficients from its own tangent. Since only the tangent matters, we can calculate on the resulting conformal orbit.
+With $a_\pm=w_\pm$ and $b_\pm=1-w_\pm$ for this paragraph, let $U$ denote the ratio inside the negative logarithm. The two products in @chiralidentity contain the same endpoint factors, including the derivative factors of a change of coordinates.
+=polygonorbit U=\sqrt{a_+a_-}+\sqrt{b_+b_-} :: divide each product by the diagonal one, @chiralidentity
+> \mathcal P=-\log U :: @polygontest
+> [DEFINED] A=\sqrt{a_+}-\sqrt{a_-},\qquad B=\sqrt{b_+}-\sqrt{b_-} :: differences of roots
+> A^2+B^2=a_++a_-+b_++b_- -2U :: expand
+> =2-2U :: complementary ratios
+> U=1-(A^2+B^2)/2 :: isolate
+> U'=-AA'-BB' :: product rule
+> U''=-(A')^2-AA''-(B')^2-BB'' :: product rule again
+At equal chiral ratios both differences of square roots vanish. The ratio inside the logarithm is then one and its first derivative is zero. Its second derivative still detects unequal rates of change.
+=polygonchiral U(0)=1,\qquad U'(0)=0 :: both root differences vanish
+> \mathcal P''=-U''/U+(U'/U)^2 :: second derivative of the negative logarithm
+> \mathcal P''(0)=A'(0)^2+B'(0)^2 :: @polygonorbit
+> A'(0)=\frac{\dot w_+-\dot w_-}{2\sqrt w} :: derivative of the two roots at w
+> B'(0)=-\frac{\dot w_+-\dot w_-}{2\sqrt v} :: complementary ratios have opposite derivatives
+> \mathcal P''(0)=\frac{(\dot w_+-\dot w_-)^2}4(1/w+1/v) :: insert both
+> =\frac{(\dot w_+-\dot w_-)^2}{4wv} :: common denominator and $w+v=1$
+A common change of the two ratios gives zero. In @polygonquarters the changes differ, giving a strictly positive stress term.
+### One scalar field for all six intervals
+For one unit-normalized primary of dimension $\delta>1$, the response formula in [^1], Eqs. (3.17), (3.23)–(3.25), (3.42), represents a two-point integral by the flux of an auxiliary scalar. We need the very same field for six different regions. This requires keeping the flat source $J$ fixed. Equation (3.43) there prints the reciprocal of the weight in (3.14). We check the power in coordinates before using the flux identity.
+Translate the chosen interval to center zero and let its radius be $R$. In Euclidean time $t_E$ the chart of [^1], Eq. (A.5), uses real $u$ and angle $\tau$. The exceptional point at infinity has no effect on the change of variables.
+=polygonchart [CITED] C=\cosh u+\cos\tau,\quad \Omega=C/R,\quad (x,t_E)=(\sinh u,\sin\tau)/\Omega :: [^1], boundary chart
+> x_u=R(1+\cosh u\cos\tau)/C^2 :: quotient rule and hyperbolic identity
+> (t_E)_\tau=R(1+\cosh u\cos\tau)/C^2 :: quotient rule and circular identity
+> x_\tau=R\sinh u\sin\tau/C^2,\quad (t_E)_u=-x_\tau :: off-diagonal derivatives
+> \det\frac{\partial(x,t_E)}{\partial(u,\tau)}=\frac{R^2}{C^4}\big[(1+\cosh u\cos\tau)^2+\sinh^2u\sin^2\tau\big] :: determinant
+> =\frac{R^2}{C^4}(\cosh^2u+2\cosh u\cos\tau+\cos^2\tau) :: expand
+> =\Omega^{-2} :: numerator in parentheses is $C^2$
+Use bulk coordinates $z>0,X,T$ with $T$ Euclidean time. In the wedge chart use $r\ge1$, $\xi$ real, angle $\sigma$, and $b=\sqrt{r^2-1}$. The next two identities combine the squares before we subtract the two cross terms.
+=polygonwedge [DEFINED] H=r\cosh\xi+b\cos\sigma,\quad z=R/H,\quad(X,T)=z(r\sinh\xi,b\sin\sigma) :: wedge coordinates
+> z^2+X^2+T^2=z^2(1+r^2\sinh^2\xi+b^2\sin^2\sigma) :: substitution
+> =z^2(r^2\cosh^2\xi-b^2\cos^2\sigma) :: $r^2-b^2=1$
+> =Rz(r\cosh\xi-b\cos\sigma) :: factor H
+> x^2+t_E^2=(\cosh^2u-\cos^2\tau)/\Omega^2 :: @polygonchart
+> =R(\cosh u-\cos\tau)/\Omega :: factor C
+For a flat kernel with denominator $A=z^2+(X-x)^2+(T-t_E)^2$, the dimensionless combination is
+=polygonprop \Omega A/z=C(r\cosh\xi-b\cos\sigma)+H(\cosh u-\cos\tau)-2\Omega(Xx+Tt_E)/z :: expand by @polygonwedge
+> =2r\cosh\xi\cosh u-2b\cos\sigma\cos\tau-2r\sinh\xi\sinh u-2b\sin\sigma\sin\tau :: substitute
+> =2r\cosh(\xi-u)-2b\cos(\sigma-\tau) :: addition formulas
+> [DEFINED] K=[2r\cosh(\xi-u)-2b\cos(\sigma-\tau)]^{-\delta} :: wedge kernel without normalization
+> (z/A)^\delta=\Omega^\delta K :: raise the reciprocal to power $\delta$
+> J(z/A)^\delta\,dx\,dt_E=J\,\Omega^{\delta-2}K\,du\,d\tau :: Jacobian of @polygonchart
+The weight is the one in (3.14), also obtained by transforming each insertion in Faulkner, (3.5) and (C4). [^3] Only the chart varies with the interval. The flat convolution and its continuation to real times are common. A3201 requires the finite response, including any needed local subtractions. A formula at separated points does not establish convergence at coincident sources.
+The auxiliary field has the ordinary kinetic normalization. Its mass squared in curvature units and its boundary two-point coefficient $C_\delta$ use the branch $\delta>1$ in [^1]. The normalizable term for this branch has coefficient equal to the boundary expectation divided by $2\delta-2$, as in Klebanov and Witten, (2.13). [^4]
+=polygonnormal [CITED] m^2=\delta(\delta-2) :: [^1], Eq. (3.2)
+> [CITED] C_\delta=(2\delta-2)\frac{\Gamma(\delta)}{\pi\Gamma(\delta-1)} :: [^1], Eq. (3.25)
+> =\frac{2(\delta-1)^2}{\pi} :: @thirteengamma with $\delta-1>0$
+> \frac{\sqrt{C_\delta}}{2\delta-2}=\frac{(\delta-1)\sqrt{2/\pi}}{2(\delta-1)} :: positive square root
+> =1/\sqrt{2\pi} :: cancel positive factors
+> \lim_{z\downarrow0}z^{-\delta}\phi=\frac{\partial_\lambda\langle O\rangle|_0}{\sqrt{2\pi}} :: convert the scalar O with unit two-point coefficient to the normalization in [^4]
+Here $\phi$ is the real linearized field and $O$ the unit-normalized scalar primary. The boundary factor fixes the size of the energy in the next calculation.
+### The quadrilateral weight
+On the auxiliary time slice use the metric $h=(dx^2+dz^2)/z^2$ and area element $dA=dx\,dz/z^2$. The lapse of a boost is its displacement along the unit time normal per unit of flow parameter. For interval $ij$ let $a$ be its midpoint and $R$ its half-length. Write $\xi_{ij}$ for the boost vector. In the coordinates of Faulkner et al. [^1], (2.1), the spatial components vanish at $t=t_0=0$.
+=polygonboost [DEFINED] a=(x_i+x_j)/2,\qquad R=d_{ij}/2 :: @polygonweights
+> [CITED] \xi_{ij}=\frac{\pi}{R}\big(R^2-z^2-(x-a)^2\big)\partial_t :: [^1], PDF p. 13, Eq. (2.1) at $t=t_0=0$
+> R^2-(x-a)^2=(x-x_i)(x_j-x) :: factor the difference of squares
+> \xi_{ij}=2\pi B_{ij}\partial_t :: @polygonlapse and $2R=d_{ij}$
+> [CITED] g_{tt}=-1/z^2 :: [^1], Eq. (1.7) in unit curvature radius
+> n=z\partial_t :: future unit normal since $z>0$ and $z^2g_{tt}=-1$
+> \xi_{ij}=(2\pi B_{ij}/z)n :: substitute the normal
+Inside the semicircular cap the lapse is therefore $2\pi F_{ij}$ with $F_{ij}=B_{ij}/z>0$. Denote by $Q$ the region inside cap 14 and outside the interiors of caps 12, 23 and 34. We need the negative of the linear combination of positive lapses with the factor $2\pi$ removed.
+=polygonweight [DEFINED] W=-L[F]_+ :: positive part taken on each entry
+> W=w([F_{12}]_++[F_{34}]_+)+v([F_{14}]_++[F_{23}]_+)-[F_{13}]_+-[F_{24}]_+ :: definition of L
+The weight vanishes outside the outer cap since the others are nested inside it. Inside cap 12, caps 13 and 14 are present and 24 is absent. Inside cap 34, caps 24 and 14 are present and 13 is absent. Both diagonal caps contain cap 23. In those three cases the cancellations of @polygoncancel apply at height $z$ after division by $z$, since @polygonreciprocal and @polygonmiddle hold at all heights. In the interior of $Q$ only the diagonal signs remain to be decided.
+=polygonmin W=vF_{14}-[F_{13}]_+-[F_{24}]_+ :: outer cap alone contributes on the side
+> =vF_{14}-\max(0,F_{13},F_{24},F_{13}+F_{24}) :: choose either diagonal or both or neither
+> =\min(vF_{14},vF_{14}-F_{13},vF_{14}-F_{24},vF_{14}-F_{13}-F_{24}) :: subtract every candidate
+> =\min(vF_{14},-wF_{12},-wF_{34},-vF_{23}) :: the three lapse identities divided by z
+> W=[\min(vF_{14},-wF_{12},-wF_{34},-vF_{23})]_+ :: include the exterior and sides
+This is the symmetric weight of Ma, (18)–(19), with the side-ratio factor included. [^5] The minimum is positive in the interior and zero on a side because one incident factor is zero there. Near each ideal mark the two incident circles squeeze $Q$ into a narrow cusp. To check its width, let $\eta$ be the distance in $x$ from that mark to the nearby point of an incident semicircle of diameter $d$.
+=polygoncusp \eta(d-\eta)=z^2 :: @polygonlapse on that circle
+> \eta=\frac{z^2}{d-\eta} :: divide
+> \le 2z^2/d :: near the mark $\eta\le d/2$
+> |x-x_i|=O(z^2) :: bound both incident sides by their own diameters
+> B_{ij}=O(z^2) :: @polygonlapse for an incident side
+> F_{ij}=O(z) :: divide by z
+> \int_0^\epsilon O(z^2)z^{-2}\,dz=O(\epsilon) :: integrate horizontal widths with the area element
+The remaining part of $Q$ is compact after including its finite sides. Thus $W$ is bounded and $Q$ has finite area, facts needed below when we approximate a source.
+### The sign of the scalar contribution
+Write $q=\phi|_0$ and $p=\nabla_n\phi|_0$ for the field and its derivative along the future unit normal. In the wedge let $N=2\pi F_{ij}$. A dot on $q,p$ here means differentiation by the boost, which has no tangential component on the slice. The scalar symplectic pairing in [^1], (3.42), is the integral pairing a change of the field with a change of its momentum in opposite order. Its flux can be transferred to this slice because both perturbations solve the source-free Lorentzian equation and the boundary flux vanishes. The boundary coefficient in @polygonnormal may vanish. To bound the radial derivative use the kernel in @polygonprop at the cut. Applying $z\partial_z$ multiplies it by $\delta(1-2z^2/A)$, bounded in magnitude by $\delta$ since $A\ge z^2$. Separation from the sources bounds $A$ below by a positive constant on the interval, so $A^{-\delta}$ is bounded by a constant times its value at $z=1$. The absolute source integral at that height thus controls both the field and its scaled derivative after division by $z^\delta$.
+=polygonboundary q=O(z^\delta),\qquad \partial_z q=O(z^{\delta-1}) :: separated kernel bound above
+> \partial_{\rm unit}q=O(z^\delta) :: multiply the normal derivative in coordinates by z
+> N q\,\partial_{\rm unit}q\,dx/z=O(z^{2\delta-2})\,dx :: $N=O(1/z)$ and induced line element $dx/z$
+> z^{2\delta-2}\longrightarrow0 :: $\delta>1$
+On the semicircle the lapse itself vanishes. The Hamiltonian with this lapse is the integral of $N$ times the energy density $e$. In Hamilton's equations variation in $p$ gives the first equation, and integration by parts of the gradient term gives the second.
+=polygonenergy [DEFINED] e=\tfrac12(p^2+|\nabla_h q|^2+m^2q^2) :: scalar kinetic and potential terms
+> \dot q=Np :: derivative in p
+> \dot p=\operatorname{div}_h(N\nabla_h q)-Nm^2q :: negative field derivative
+> [CITED] \mathcal D''_{ij}(0)=\int_{F_{ij}>0}(p\dot q-q\dot p)\,dA :: scalar flux [^1], Eq. (3.42) with A3201
+> =\int_{F_{ij}>0}\left(Np^2-q\operatorname{div}_h(N\nabla_h q)+Nm^2 q^2\right)dA :: insert both velocities
+> =\int_{F_{ij}>0}N(p^2+|\nabla_h q|^2+m^2q^2)\,dA :: integrate by parts using @polygonboundary
+> =4\pi\int [F_{ij}]_+ e\,dA :: lapse and energy definitions
+The factor four here is for a second derivative. The quadratic Taylor coefficient would have half this factor. Let $e_j$ refer to the data of the $j$th independent scalar in the normalized basis. The square term at @polygonderivative came entirely from the stress tangent.
+=polygonhessian \mathcal P''(0)=\frac{(\dot w_+-\dot w_-)^2}{4wv}-\kappa L\mathcal D''_{\rm scalars}(0) :: @polygonchiral and @polygonfirst
+> =\frac{(\dot w_+-\dot w_-)^2}{4wv}-4\pi\kappa\int L[F]_+\sum_j e_j\,dA :: @polygonenergy and finite sums
+> =\frac{(\dot w_+-\dot w_-)^2}{4wv}+\frac{12\pi}c\int_Q W\sum_j e_j\,dA :: @polygonweight and $\kappa=3/c$
+For a scalar of dimension at least two the mass squared is nonnegative. Even an asymmetric preparation adds a nonnegative momentum square. For comparison, at a point with $p=0$, vanishing gradient and $q=1$, the energy is $-0.375,0,1.5$ at dimensions $1.5,2,3$ respectively. A negative density at a point does not yet show that any allowed source gives a negative integral.
+### Real and imaginary sources below dimension two
+Fix a scalar with $1<\delta<2$ and set all other tangents to zero. A nonzero momentum on an open subset of $Q$ with zero field gives a strictly positive integral. For the opposite sign use global polar radius $r$ on the hyperbolic plane, distinct from the wedge radius used above. Choose a smooth function $q_R$ equal to one up to radius $R$ and zero beyond $R+1$, with a fixed transition shape translated by $R$. Set the momentum to zero. Here and below $R$ in a subscript denotes the cutoff radius.
+=polygoncutoff q_R\to1,\qquad \partial_r q_R\to0 :: each point eventually lies on the inner plateau
+> e_R=\tfrac12((\partial_r q_R)^2+m^2q_R^2) :: radial gradient and zero momentum
+> e_R\longrightarrow m^2/2 :: insert the two limits
+> |W e_R|\le\tfrac12 W(C^2+|m^2|) :: choose $0\le q_R\le1$ and $|\partial_rq_R|\le C$
+> \int_Q W e_R\,dA\longrightarrow \tfrac12m^2\int_Q W\,dA :: @ninedom with @polygoncusp
+> \tfrac12m^2\int_Q W\,dA<0 :: mass squared is negative and W is positive in the interior
+Fix $R$ large enough to have a strictly negative integral. The field source still has to approximate that cutoff. The issue is control of its first derivative, since a thin but steep transition could add a large positive energy.
+Use an angularly uniform Euclidean pulse a time $T>0$ from the preparation cut and the reflected conjugate pulse. In polar coordinates the invariant kernel uses the hyperbolic functions of $r$ and $T$ and the cosine of the angular difference $\theta$. Its denominator is positive. Introduce $s=\operatorname{sech}^2 r$ and $y=e^{-T}$. The radial field of the real pair is proportional to the angular integral of the following kernel. A nonzero normalization can be absorbed into the pulse amplitude.
+To pass from @polygonprop to global coordinates, use radial Euclidean time on the plane. Put the cut on the unit circle. The corresponding bulk slice is the unit hemisphere. In the two plane directions let $\mathbf e_\varphi=(\cos\varphi,\sin\varphi)$. Write $\tau$ for the time at the bulk point and $T'$ for the time of a source, measured by logarithmic dilation. The angular separation is $\theta$.
+=polygonglobal [DEFINED] (z,\mathbf X)=e^\tau(\operatorname{sech} r,\tanh r\,\mathbf e_0),\quad \mathbf x=e^{T'}\mathbf e_\theta :: rotate the bulk angle to zero
+> z^2+|\mathbf X|^2=e^{2\tau} :: $\operatorname{sech}^2r+\tanh^2 r=1$
+> A_{\rm flat}=e^{2\tau}+e^{2T'}-2e^{\tau+T'}\tanh r\cos\theta :: expand $z^2+|\mathbf X-\mathbf x|^2$
+> e^{-T'} A_{\rm flat}/z=\cosh r(e^{\tau-T'}+e^{T'-\tau}-2\tanh r\cos\theta) :: divide by the two radial factors
+> =2\cosh r\cosh(\tau-T')-2\sinh r\cos\theta :: hyperbolic identities
+Here $e^{-T'}$ is the plane-to-cylinder conformal factor in the denominator, in the position of $\Omega$ at @polygonprop. Both signs of $T'$ therefore give the same kernel at the cut. With $T'= \pm T$ we obtain
+=polygonpulse A=2\cosh r\cosh T-2\sinh r\cos\theta :: @polygonglobal at the cut
+> =\cosh r(y^{-1}+y)-2\sinh r\cos\theta :: exponential form
+> =\frac{1-2\sqrt{1-s}\cos\theta\,y+y^2}{\sqrt s\,y} :: $\tanh r=\sqrt{1-s}$ for $r\ge0$
+> A^{-\delta}=s^{\delta/2}y^\delta(1-2\sqrt{1-s}\cos\theta\,y+y^2)^{-\delta} :: raise to negative power
+> \partial_T A=2\cosh r\sinh T>0 :: positive separation
+> \partial_T A^{-\delta}=-\delta A^{-\delta-1}\partial_T A<0 :: positive dimension
+At the cut the two kernels agree, and their time derivatives are opposite. A real pair therefore has zero momentum. For an imaginary amplitude the conjugate has the opposite sign. The fields cancel, but the two opposite signs on the derivative cancel one another. In detail, let $K(T)=A^{-\delta}$ at fixed $r,\theta$ and let $\tau$ increase from the earlier pulse toward the later one. Use the continuation $\tau=\mathrm i t$.
+=polygonphases \Phi(\tau)=a K(T+\tau)+\bar a K(T-\tau) :: reflected pulse pair
+> \Phi(0)=(a+\bar a)K(T) :: evaluate
+> \partial_\tau\Phi(0)=(a-\bar a)K'(T) :: chain rule
+> \partial_t\Phi(0)=\mathrm i(a-\bar a)K'(T) :: continue at the cut
+> \Phi(0)=0,\qquad\partial_t\Phi(0)=-2K'(T)>0 :: take $a=\mathrm i$ and use the sign of the derivative in @polygonpulse
+Angular integration preserves the strict sign, as does division by the positive lapse for the normal derivative. A smooth narrow pulse away from the cut also has this sign. For the negative example we need a finite linear combination of real pulses.
+After absorbing $y^\delta$ in the amplitude, write $P_y(s)$ for the angular integral without $s^{\delta/2}$. For small $y$ use the binomial series with rising factorial $(\delta)_m=\delta(\delta+1)\cdots(\delta+m-1)$ and $(\delta)_0=1$. Set $a=2\sqrt{1-s}\cos\theta$. A term of order $2n$ in $y$ can only contain an even power of $a$.
+=polygonseries (1-ay+y^2)^{-\delta}=\sum_{m\ge0}\frac{(\delta)_m}{m!}(ay-y^2)^m :: $2|y|+|y|^2<1$
+> (ay-y^2)^m=\sum_{j=0}^m\binom mj a^j(-1)^{m-j}y^{2m-j} :: expand
+> 2m-j=2n\ \Longrightarrow\ j=2(m-n) :: isolate j
+> n\le m\le2n :: $0\le j\le m$
+> a^{2(m-n)}=4^{m-n}(1-s)^{m-n}\cos^{2(m-n)}\theta :: substitute
+> [ (1-s)^n y^{2n}]P_y=\frac{(\delta)_{2n}4^n}{(2n)!}\int_0^{2\pi}\cos^{2n}\theta\,d\theta :: only $m=2n$
+> [ (1-s)^n y^{2n}]P_y>0 :: positive integrand near zero
+The square brackets in the last two lines extract a coefficient. Odd powers of $y$ have odd $j$ and integrate to zero under $\theta\mapsto\theta+\pi$. The coefficient polynomials of orders $0,2,\ldots,2n$ therefore span all polynomials through degree $n$ by elimination of their highest powers. Differentiation in $s$ after angular averaging multiplies each even power term by at most $m$ in the absolute bound obtained by replacing $1-s$ by one. For $0\le s\le1$ this gives
+=polygonseriesbound \sum_{j=0}^{m}\binom mj 2^j |y|^{2m-j}=(2|y|+|y|^2)^m :: binomial identity
+> \sum_{m\ge0}\frac{(\delta)_m}{m!}(1+m)(2|y|+|y|^2)^m<\infty :: ratio tends to $2|y|+|y|^2<1$
+This controls both the series and its first $s$ derivative uniformly on a small closed $y$ interval. We can recover the coefficient of $y^{2n}$ by forward differences starting at a positive point. In the following formula $h$ denotes a small positive step. Each application of $\Delta_h f(y)=f(y+h)-f(y)$ lowers the degree of a nonconstant monomial by one and multiplies its leading coefficient by its degree times $h$.
+=polygondifference \Delta_h y^m=(y+h)^m-y^m :: forward difference
+> =\sum_{j=0}^{m-1}\binom mj y^j h^{m-j} :: cancel the highest term
+> \Delta_h^{2n}y^m=0\quad(0\le m<2n) :: constants vanish on the next difference
+> \Delta_h^{2n}y^{2n}=(2n)!\,h^{2n} :: multiply the successive leading coefficients
+> \frac{(\Delta_h^{2n}P)_h}{(2n)!\,h^{2n}}=[y^{2n}]P_y+O(h^2) :: next even order at the fixed nodes $h,\ldots,(2n+1)h$
+The remainder estimate holds also after one $s$ derivative by @polygonseriesbound. The times corresponding to the finitely many positive nodes are finite and positive once the largest node is below one.
+Finally let $g(s)=q_R(r)/s^{\delta/2}$, extended by zero at $s=0$. The cutoff is zero near that end and constant near $r=0$, so $g$ has a continuous first derivative up to both ends. Approximate that derivative by a polynomial $p$ with uniform error below $\epsilon$ using @powererror.
+=polygonapprox [DEFINED] P(s)=g(0)+\int_0^s p(u)\,du :: polynomial antiderivative
+> |P(s)-g(s)|\le\int_0^s |p(u)-g'(u)|\,du :: fundamental theorem and triangle inequality
+> \le\epsilon :: interval length at most one
+> \partial_r s=-2s\tanh r :: derivative
+> \partial_r[s^{\delta/2}(P-g)]=-2\tanh r\,s^{\delta/2}[\tfrac\delta2(P-g)+s(p-g')] :: product and chain rules
+> |\partial_r[s^{\delta/2}(P-g)]|\le(\delta+2)\epsilon :: both errors at most $\epsilon$
+Each polynomial can now be approximated with its derivative by pulse combinations. Replacing each ideal pulse by a smooth one of the same sign and integral changes the data arbitrarily little. Indeed on a sufficiently small time neighborhood of each node, @polygonseriesbound gives uniform continuity in $y$ of the averaged kernel and its $s$ derivative, and @polygonapprox transfers these errors to $r$. This argument uses a fixed finite combination before reducing the pulse widths. Uniform convergence of the data and their first radial derivatives gives uniform convergence of their squares since the approximating sequences are bounded. The finite weight integral of @polygoncusp carries this convergence to the energy. Hence the strict negative sign survives.
+!LEDGER|R022|At simultaneous marks and with A3201, @polygonhessian has nonnegative sign when every scalar dimension is at least two. Each available dimension strictly between one and two admits preparations of both signs.
+This argument approximates the data well enough to retain a strict sign. It makes no claim of exact preparation of the compact cutoff. If the second variation vanishes, the test has to look at the next surviving term.
+## 32.2 | A negative cubic term and a change of sign at fixed ratio
+There are two distinct small parameters in this section. In one experiment we keep an excited energy eigenstate fixed and shrink three adjacent intervals. In the other we keep a quartet fixed and reduce the excitation amplitude. The first experiment asks whether removing low-dimension signals guarantees a nonnegative excess at short distances. The second compares two shapes of the same vacuum cross-ratio.
+A compact boson is a scalar whose values are identified modulo a period. The constant field coordinate therefore has discrete momenta. Winding counts how often the field goes around its target circle along the spatial circle. A momentum vertex $V_k$ inserts momentum $k$ with zero winding. Normal ordering omits contractions within that insertion. A trivial mutual cocycle means that multiplying these vertices requires no extra exchange phase.
+!INPUT|A3202|
+### Six momenta of equal length
+Use two independent compact bosons. Their total chiral charge is $c=2$. The unit vectors in the momentum lattice of A3202 form a hexagon $H$. Define the field $V$ and its corresponding normalized state by
+=polygonvertices [DEFINED] H=\{(1,0),(-1,0)\}\cup\{(\pm1/2,\pm\sqrt3/2)\} :: take all four independent signs
+> [DEFINED] V=6^{-1/2}\sum_{k\in H}V_k :: equal amplitudes
+> k\cdot k=1/4+3/4=1 :: oblique vectors, with the same value on the horizontal axis
+> h=\bar h=1/2 :: A3202
+> \delta=h+\bar h=1 :: add weights
+> V^*=6^{-1/2}\sum_{k\in H}V_{-k}=V :: each opposite belongs to H
+All six states have the same energy. Distinct momenta are orthogonal, giving squared norm six before the prefactor is applied. Let $u$ be the opening of a short interval and $S_0(u)$ its vacuum entropy.
+!Result|An eigenstate with a negative short-distance test|With the two-boson preparation and the ordered limits in A3202, $S_V(u)-S_0(u)=K_2u^2+u^3/(54\pi)+o(u^3)$ for a real constant $K_2$. Three adjacent arcs of length $\ell$ and their complement give @polygoncubic. Their excess is strictly negative at sufficiently small positive $\ell$, although no nonidentity local scaling operator of dimension below one has a nonzero mean.
+As numerical checks the coefficient in the entropy is about $0.005895$, while the coefficient in the excess is about $-0.048631$. The opposite signs come from combining six entropies. We first establish which fields can supply the cubic term.
+The Gaussian contraction in Tong, (6.8), gives the product over distinct pairs before integrating their positions. [^6] With $\alpha'=2$ and both chiralities included, each exponent is $2 k_i\cdot k_j$. The compact constant coordinate imposes a further selection rule. For one component of period $2\pi R$ the total momentum is $m/R$ with integer $m$.
+=polygonneutral \frac1{2\pi R}\int_0^{2\pi R} e^{\mathrm i m x/R}\,dx=\frac{e^{2\pi\mathrm i m}-1}{2\pi\mathrm i m}\quad(m\ne0) :: integrate
+> =0 :: integer phase
+> \frac1{2\pi R}\int_0^{2\pi R}1\,dx=1 :: zero momentum
+> [CITED] \left\langle\prod_i V_{k_i}(z_i)\right\rangle=\mathbf1_{\sum_i k_i=0}\prod_{i<j}|z_i-z_j|^{2 k_i\cdot k_j} :: [^6] with the constant-mode rule in each component
+A one-point function in the eigenstate needs a transition between two of the six momenta. It cannot change winding. For momenta $j$ steps apart around the hexagon,
+=polygoncharges |k-k'|^2=|k|^2+|k'|^2-2k\cdot k' :: norm identity
+> =2-2\cos(j\pi/3) :: unit lengths
+> \in\{0,1,3,4\} :: angular distances of zero through three steps
+Oscillators increase dimensions by nonnegative integers. Only the identity occurs at zero dimension. The dimension-one currents of zero momentum have mean proportional to the average momentum, which vanishes by pairing opposites. For each prescribed shell difference there are two ordered transitions. For $(1,0)$ these start at $(-1/2,\pm\sqrt3/2)$ and end at $(1/2,\pm\sqrt3/2)$ with matching vertical signs. Rotation of the six-vector set permutes the transition lists. It need not preserve the full momentum lattice.
+Let $v$ denote the one-point coefficient of $V$ here, and $C_{VVV}$ the coefficient of its three-point function with the coordinate dependence removed. Charge neutrality and the absence of further phases give
+=polygontriple v=C_{VVV}=\frac{6\cdot2}{(\sqrt6)^3} :: one unit coefficient per allowed transition in @polygonneutral
+> =2/\sqrt6 :: cancel six
+> =\sqrt{2/3} :: positive root
+Thus only the equal sum of the shell directions couples at dimension one. There is no active dimension strictly between one and two. To pass from these matrix elements to entropy we need control of the error after three insertions.
+### The regulated entropy difference
+At finite regulator let $\sigma>0$ be the vacuum density matrix, $\rho$ the excited density matrix and $Y=\rho-\sigma$. The state $\rho$ can have a kernel. For $t>0$ introduce
+=polygonresolvents [DEFINED] R_t=(\sigma+t\mathbf1)^{-1},\qquad A_t=R_t^{1/2}Y R_t^{1/2} :: positive square root
+> [DEFINED] Q_n=\int_0^\infty\operatorname{Tr}(A_t^n)\,dt\quad(n=2,3,4) :: finite at zero and integrable at infinity
+At each shift $t$ the self-adjoint matrix $A_t$ puts the change $Y$ between two square roots of the vacuum resolvent. We integrate the sums of its squared and cubed eigenvalues to obtain the two leading terms after weighting. The fourth powers will bound the remainder.
+For example the diagonal reference with probabilities $0.1,0.3,0.6$ and the pure state with vector $(1,\mathrm i,1)/\sqrt3$ do not commute. The script integrates the eigenvalue powers of $A_t$ and obtains a relative entropy of about $1.33913$ and a remainder of about $1.20746$ after the second and third terms. A small remainder in the field application will come from separated correlators.
+!Result|A finite remainder bound|For two finite density matrices with faithful $\sigma$ and $Q_n$ from @polygonresolvents, $D_{\rm rel}(\rho\Vert\sigma)=Q_2/2-Q_3/3+E_4$ with $0\le E_4\le Q_4$. Thus the error can be controlled by a fourth-power measurement without comparing the smallest eigenvalue to the size of the change.
+For $x\ge0$ use $f(x)=x\log x$ with $f(0)=0$. Apply @logres first for $x>0$. The integrand is zero for $x=0$ when written with the factor $x$ before division by $x+t$.
+=polygonlog f(x)=\int_0^\infty\left(\frac{x}{1+t}-\frac{x}{x+t}\right)dt :: multiply @logres by $-x$
+> =\int_0^\infty\left(\frac{x}{1+t}-1+\frac{t}{x+t}\right)dt :: rewrite the second fraction
+> f'(s)=\int_0^\infty\left(\frac1{1+t}-\frac t{(s+t)^2}\right)dt\quad(s>0) :: differentiate on compact positive s intervals
+The derivative integrand is bounded at zero and uniformly of order $t^{-2}$ at infinity on each such interval. In a basis diagonalizing $\sigma$, the tangent term under the trace uses just the diagonal entries of $Y$. Cyclicity transfers one of the two resolvents to the other side of $Y$.
+=polygontangent \operatorname{Tr}Y=0 :: normalized states
+> \operatorname{Tr}(f'(\sigma)Y)=\operatorname{Tr}((\log\sigma)Y) :: derivative of f and zero trace
+> D_{\rm rel}=\operatorname{Tr}\big(f(\rho)-f(\sigma)-f'(\sigma)Y\big) :: expand the finite relative entropy
+> =\int_0^\infty t\operatorname{Tr}\big[(\rho+t\mathbf1)^{-1}-R_t+R_t^2Y\big]dt :: @polygonlog after constant and linear terms cancel
+> =\int_0^\infty t\operatorname{Tr}\big[(\rho+t\mathbf1)^{-1}-R_t+R_t Y R_t\big]dt :: cyclic trace
+Write $A=A_t$, $R=R_t$ for the next calculation. The inverse exists because the excited matrix plus $t\mathbf1$ is strictly positive. Multiplying the proposed expansion by $\mathbf1+A$ verifies it even when the norm of $A$ exceeds one.
+=polygoninverse \mathbf1+A=R^{1/2}(\rho+t\mathbf1)R^{1/2} :: insert Y
+> (\rho+t\mathbf1)^{-1}=R^{1/2}(\mathbf1+A)^{-1}R^{1/2} :: invert
+> (\mathbf1+A)^{-1}-\mathbf1+A=A^2-A^3+A^4(\mathbf1+A)^{-1} :: finite geometric identity
+> [DEFINED] B=(\mathbf1+A)^{-1}-\mathbf1+A :: abbreviate the inverse difference
+> \operatorname{Tr}\big[(\rho+t\mathbf1)^{-1}-R+RYR\big]=\operatorname{Tr}(R^{1/2} B R^{1/2}) :: substitute the inverse and A
+> =\operatorname{Tr}(R B) :: cycle the last half-power
+> =\operatorname{Tr}(RA^2)-\operatorname{Tr}(RA^3)+\operatorname{Tr}(RA^4(\mathbf1+A)^{-1}) :: insert the identity
+The notation $\operatorname{Tr}R[\cdots]$ takes the trace of the entire product. Although $R$ need not commute with $A$, the last term can be bounded in an eigenbasis of $A$. For each unit eigenvector $e$ of eigenvalue $\alpha$ we have
+=polygonremainder \mathbf1+A-tR=R^{1/2}\rho R^{1/2}\ge0 :: @polygoninverse and positivity
+> 0<t\langle e,Re\rangle\le1+\alpha :: take the diagonal element
+> 0\le\frac{t\langle e,Re\rangle\alpha^4}{1+\alpha}\le\alpha^4 :: multiply by the nonnegative quotient
+> 0\le t\operatorname{Tr}(RA^4(\mathbf1+A)^{-1})\le\operatorname{Tr}(A^4) :: sum over the eigenbasis
+> [DEFINED] E_4=\int_0^\infty t\operatorname{Tr}(RA^4(\mathbf1+A)^{-1})\,dt :: last term in @polygoninverse with the weight in @polygontangent
+> 0\le E_4\le Q_4 :: integrate
+The other terms can be integrated by parts. The trace makes each of the $n$ derivatives of a factor in the product equal after cycling.
+=polygonparts \operatorname{Tr}A^n=\operatorname{Tr}(RY)^n :: cycle the outer square roots
+> R'=-R^2 :: derivative in t
+> \frac{d}{dt}\operatorname{Tr}A^n=-n\operatorname{Tr}\big[R(RY)^n\big] :: product rule and cyclicity
+> =-n\operatorname{Tr}(RA^n) :: recombine the outer square roots
+> \int_0^\infty t\operatorname{Tr}(RA^n)\,dt=-\frac1n[t\operatorname{Tr}A^n]_0^\infty+Q_n/n :: integration by parts
+> =Q_n/n :: $A$ bounded at zero and $O(t^{-1})$ at infinity for $n\ge2$
+> D_{\rm rel}=Q_2/2-Q_3/3+E_4 :: apply to the two powers in @polygoninverse
+### Bounds at separated angles
+Put $W=\sigma^{-1/2}Y\sigma^{-1/2}$. This letter here denotes a matrix rather than the quadrilateral weight. For $n=2,4$ define
+=polygonsandwich [DEFINED] X_n=\sigma^{1/(2n)}W\sigma^{1/(2n)} :: equal half-powers
+> [DEFINED] F=\sigma^{(n-1)/(2n)}R_t^{1/2} :: positive commuting factors
+> F X_n F=R_t^{1/2}\sigma^{1/2}W\sigma^{1/2}R_t^{1/2} :: collect powers
+> =A_t :: @polygonresolvents
+The self-adjoint matrix $X_n$ stays fixed as $t$ varies. Multiplying it on both sides by the same positive matrix $F$ recovers $A_t$. We want to integrate out the dependence on $F$ and bound the answer by the $n$th norm of $X_n$ from Chapter 9D. Here $\operatorname{Tr}(B)^n$ in a product calculation means the trace of the matrix power.
+=polygonpower \|FX_n F\|_n^n=\operatorname{Tr}[(FX_nF)^n] :: self-adjoint and even n
+> =\operatorname{Tr}[(F^2X_n)^n] :: cyclicity
+> \le\|F^2X_n\|_n^n :: @diagtrace followed by @ndtwoproduct for two factors or @ndfourtrace for four
+> \|F^2X_2\|_2^2=\operatorname{Tr}(X_2F^4X_2) :: second norm
+> =\operatorname{Tr}(F^4X_2^2) :: cyclicity
+For two factors, cycling gives an upper bound on the squared second norm of $A_t$ by the trace of $X_2^2$ weighted by $F^4$. For four factors put $B=F^4X_4^2$. The trace of $B^2$ is the pairing of $B^*$ with $B$.
+=polygonpowerfour \|F^2X_4\|_4^4=\operatorname{Tr}[(X_4 F^4 X_4)^2] :: fourth norm
+> =\operatorname{Tr}(B^2) :: cyclicity
+> \le \|B^*\|_2\|B\|_2 :: Cauchy–Schwarz
+> =\operatorname{Tr}(X_4^2 F^8 X_4^2) :: equal second norms
+> =\operatorname{Tr}(F^8 X_4^4) :: cyclicity
+Cauchy–Schwarz on this pairing leaves the fixed fourth power of $X_4$ weighted by $F^8$. For each eigenvalue $s>0$ of $\sigma$, the integral of the factor multiplying the fixed power of $X_n$ now has the same value.
+=polygonpowerint \int_0^\infty F(s)^{2n}dt=\int_0^\infty s^{n-1}(s+t)^{-n}\,dt :: @polygonsandwich
+> =s^{n-1}\left[\frac{(s+t)^{1-n}}{1-n}\right]_0^\infty :: antiderivative
+> =1/(n-1) :: $n>1$
+> Q_n\le\operatorname{Tr}(X_n^n)/(n-1) :: @polygonpower and @polygonpowerfour in the eigenbasis of $\sigma$
+In the interval vacuum frame of Sárosi and Ugajin, (2.6)–(2.8), the vacuum is thermal with angular period $2\pi$. The excited preparation inserts a pair at $\pi\pm u/2$ divided by the pair expectation. [^7] A3202 identifies $W$ in the regulated traces with this pair translated to center zero, minus the identity. This is an input about the limit, stronger than convergence of Euclidean products alone.
+=polygonthermal \operatorname{Tr}(X_n^n)=\operatorname{Tr}[(\sigma^{1/n} W)^n] :: cycle the first half-power
+> \frac1n\,2\pi=2\pi/n :: Euclidean angle between adjacent insertions
+Take $u$ small enough that the disks around the pairs are disjoint. The operator product expansion replaces each pair there by a series of single insertions at its center, using radial convergence inside a separating circle as in Pappadopulo et al., §2. [^8] To find the first surviving insertion, let $s$ be the chord between the two vertices on the thermal circle. By @polygonneutral a pair of momenta $p,q$ supplies the factor $s^{2p\cdot q}$. At their common center the factors involving any distant vertex of momentum $r$ combine because $2p\cdot r+2q\cdot r=2(p+q)\cdot r$. The leading field thus carries momentum $p+q$ with unit coefficient before the weights in @polygonvertices.
+=polygonpairleading [DEFINED] s=2\sin(u/2) :: chord at opening $u$ on the unit circle
+> \langle V(-u/2)V(u/2)\rangle=(6/6)s^{-2}=s^{-2} :: six ordered opposite pairs with $p\cdot q=-1$
+> 2p\cdot q=|p+q|^2-|p|^2-|q|^2=1-1-1=-1 :: $p,q,p+q\in H$
+> \frac26s^{-1}\sum_{k\in H}V_k=\frac2{\sqrt6}s^{-1}V :: two ordered decompositions of each $k$ and @polygonvertices
+> =v s^{-1}V :: @polygontriple
+For example $(1,0)$ is the sum of the two oblique vectors with first coordinate $1/2$, in either order. Rotation gives the other five counts. The opposite pairs cancel the currents because reversing both charges reverses the currents. Dividing by the pair expectation and subtracting the identity now leaves the dimension-one contribution.
+=polygonpaircoefficient \frac{v s^{-1}V}{s^{-2}}=v s V :: divide the leading shell term in @polygonpairleading
+> s=u+O(u^3) :: Taylor expansion of the sine
+> W=vuV+O(u^2) :: @polygoncharges and A3202 in separated products
+The leading coefficient is therefore $vu$ in those products. A3202 applies also to products with the centered residual after subtracting specified terms. Every estimate of order in $u$ below applies after the regulator is removed at fixed $u$.
+=polygonorders \operatorname{Tr}(X_n^n)=O(u^n) :: n separated centered pairs, each starting at dimension one
+> Q_2=O(u^2) :: @polygonpowerint at two
+> Q_4=O(u^4) :: @polygonpowerint at four
+> E_4=O(u^4) :: @polygonremainder
+We also need to replace just one insertion at a time. Denote the three resulting resolvent factors at a given $t$ by $A,B,C$. Each is formed as in @polygonresolvents from the selected insertion. For two factors use the second norm on each and Cauchy–Schwarz in $t$. For three the required exponents are two, four and four.
+=polygonmixed |\operatorname{Tr}(ABC)|\le\|A\|_2\|BC\|_2 :: trace pairing
+> \le\|A\|_2\|B\|_4\|C\|_4 :: @fourbound
+> \int|\operatorname{Tr}(ABC)|\,dt\le\left(\int\|A\|_2^2dt\right)^{1/2}\left(\int\|B\|_4^2\|C\|_4^2dt\right)^{1/2} :: Cauchy–Schwarz in time
+> \le\left(\int\|A\|_2^2dt\right)^{1/2}\left(\int\|B\|_4^4dt\right)^{1/4}\left(\int\|C\|_4^4dt\right)^{1/4} :: Cauchy–Schwarz on the two squares
+For a centered residual beginning at order $u^b$, @polygonthermal has $n$ factors of order $u^b$ and the $n$th root of the integrated bound is $O(u^b)$. Thus in $Q_3$ replacing a first-order factor by a second-order residual costs at least four powers of $u$ in the product. In $Q_2$ we keep through dimension two. The term with one derivative in a dimension-one scalar family is odd in the separation about the midpoint. Exchanging the identical insertions leaves their product unchanged, so this term has zero coefficient. The two currents of each boson and their derivatives are odd under simultaneous charge reflection, which fixes the pair. No other dimension between one and two occurs in @polygoncharges. The remaining dimension-two primaries and the stress components with their means removed are orthogonal to $V$ in a vacuum two-point function. We next see how this two-point test enters $Q_2$ and why the three-point function supplies the cubic coefficient.
+### The transform of the resolvent
+Fix $n=2$ or $3$. In an eigenbasis of $\sigma$ write $s_1,\ldots,s_n$ for the eigenvalues encountered in one cyclic trace term, allowing repetitions. Its scalar multiplier contains one $s_j/(s_j+t)$ from each vertex. Substitute $t=e^y$ and distribute the integration factor $e^y$ equally.
+=polygonlogtime [DEFINED] f(v)=e^{v/n}/(1+e^v) :: the scalar profile
+> e^{y/n}\frac{s}{s+e^y}=\frac{e^{y/n}}{1+e^{y-\log s}} :: divide by s
+> =s^{1/n}f(y-\log s) :: separate the shift
+> [DEFINED] \widehat f(\lambda)=\int_{\mathbb R}e^{-\mathrm i\lambda v}f(v)\,dv :: @linefour at frequency $\lambda/(2\pi)$
+> \widehat f(\lambda)=\int_{\mathbb R}\frac{e^{zv}}{1+e^v}\,dv,\qquad z=1/n-\mathrm i\lambda :: combine exponents
+The integral is a beta integral by @thirteenratio and @betaeuler. For its sine form apply the contour argument after @fiveresidue, using @cint on the region with the pole excised, to the rectangle of height $2\pi\mathrm i$ above the real axis with real ends $\pm R$. Write $I(z)$ for the last integral. Throughout $0<\operatorname{Re}z<1$. The factor from the imaginary part of $v$ stays bounded for fixed $z$. On the left edge the absolute integrand is of order $\exp(-R\operatorname{Re}z)$ and on the right it is of order $\exp(-R(1-\operatorname{Re}z))$. The vertical sides therefore give zero in the limit. The horizontal edges have opposite orientations.
+=polygonsine \operatorname{Res}_{v=\mathrm i\pi}\frac{e^{zv}}{1+e^v}=\frac{e^{\mathrm i\pi z}}{e^{\mathrm i\pi}} :: derivative of the denominator at the sole simple pole
+> =-e^{\mathrm i\pi z} :: half turn
+> I(z)-e^{2\pi\mathrm i z}I(z)=-2\pi\mathrm i e^{\mathrm i\pi z} :: integrate around the rectangle
+> (e^{-\mathrm i\pi z}-e^{\mathrm i\pi z})I(z)=-2\pi\mathrm i :: divide by the nonzero middle phase
+> I(z)=\pi/\sin(\pi z) :: exponential form of sine
+In each cyclic product insert Fourier inversion @lineinverse for the first $n-1$ factors. Both $f$ and its transform decay exponentially on the real line. The last factor is left in the time integral, so the complex extension after @fubini applies with the integrable modulus of that factor and $n-1$ integrable transforms. Put $\lambda_n=-\sum_{j<n}\lambda_j$ and $z_j=1/n-\mathrm i\lambda_j$. The last transform has this frequency because the other $n-1$ inverse phases have positive signs.
+=polygonkernel \int e^{-\mathrm i\lambda y}s^{1/n}f(y-\log s)\,dy=s^{1/n}e^{-\mathrm i\lambda\log s}\widehat f(\lambda) :: translate
+> =s^{1/n-\mathrm i\lambda}\widehat f(\lambda) :: combine powers
+> [DEFINED] T(z)=\operatorname{Tr}\prod_{j=1}^n(\sigma^{z_j}W) :: factors in cyclic order
+> Q_n=\frac1{(2\pi)^{n-1}}\int_{\mathbb R^{n-1}} T(z)\prod_{j=1}^n\widehat f(\lambda_j)\,d^{n-1}\lambda :: sum the transformed terms
+> =2\pi\int_{\mathbb R^{n-1}}\frac{T(z)}{\prod_j 2\sin(\pi z_j)}\,d^{n-1}\lambda :: @polygonsine and collect constants
+Before removing the regulator we need a bound on the numerator independent of the real translations. Write $U_j=\sigma^{-\mathrm i\lambda_j}$. These matrices are unitary.
+=polygontwospacing T((1/2,1/2)-\mathrm i\lambda)=\operatorname{Tr}(\sigma^{1/2}U_1W\sigma^{1/2}U_2W) :: @polygonkernel at two
+> =\operatorname{Tr}(U_1X_2U_2X_2) :: commute powers of $\sigma$ and cycle a quarter power as in @polygonsandwich
+> |\operatorname{Tr}(U_1X_2U_2X_2)|\le\|U_1X_2\|_2\|U_2X_2\|_2 :: trace Cauchy–Schwarz
+> =\|X_2\|_2^2 :: unitary invariance
+This gives a bound independent of the two translations. For three factors start with unequal spacings. Let $a=(3/8,3/8,1/4)$ and put $\lambda=(\lambda_1,\lambda_2,\lambda_3)$.
+=polygonspacing \operatorname{Tr}(U_1X_2U_2X_4U_3X_4)=T((1/8+1/4,1/4+1/8,1/8+1/8)-\mathrm i\lambda) :: combine adjacent half-powers cyclically
+> =T(a-\mathrm i\lambda) :: add
+> |T(a-\mathrm i\lambda)|\le\|U_1X_2\|_2\|U_2X_4\|_4\|U_3X_4\|_4 :: @polygonmixed before integration
+> =\|X_2\|_2\|X_4\|_4^2 :: unitary invariance
+Moving $X_2$ to the second or third slot puts the smaller spacing in the first or second position. Cyclicity places that second-norm factor first for the trace estimate. Denote these two cyclic permutations of $a$ by $b,d$. For real triples $r,s$, the scalar function $T((1-z)r+zs-\mathrm i\lambda)$ is entire at finite regulator. On the closed unit strip the real powers of $\sigma$ range over compact sets and all further imaginary powers are unitary. Thus @threelines applies, with bounds uniform under all changes of the imaginary coordinates.
+=polygonthird |T((a+b)/2-\mathrm i\lambda)|\le\|X_2\|_2\|X_4\|_4^2 :: midpoint with equal edge bounds
+> |T(\tfrac23(a+b)/2+\tfrac13d-\mathrm i\lambda)|\le\|X_2\|_2\|X_4\|_4^2 :: move one third toward d
+> |T((1/3,1/3,1/3)-\mathrm i\lambda)|\le\|X_2\|_2\|X_4\|_4^2 :: each coordinate receives each spacing once
+At fixed small opening the second and fourth traces have finite limits by A3202. The denominator in @polygonkernel gives exponential decay in each independent frequency, and the final reciprocal sine is bounded. Thus @ninedom permits the separated thermal limits. This is the step which requires the translated traces of A3202, including those with a residual. We have used scalar interpolation only.
+### The cubic coefficient
+For two insertions the pair of equal-angle gaps has real part $\pi$ on the thermal circle. The dimension-one thermal correlation is the inverse square of the continued chord, $(2\cosh\pi\lambda)^{-2}$. A cross term with a dimension-two family vanishes by two-point orthogonality before translation, and remains zero because the two-point function is identically zero throughout the strip. The absent midpoint derivative therefore leaves only a quadratic term through cubic order in $Q_2$. The modular-energy change of the spatially uniform eigenstate has only even powers at these orders. In fact for half-opening $\alpha=u/2$ and total energy increment $\Delta E$, the angular weight of the vacuum modular Hamiltonian is the interval profile in the calculation of @altvelocity multiplied by $2\pi$.
+=polygonuniform \Delta K=\frac{\Delta E}{2\pi}\int_{-\alpha}^{\alpha}2\pi\frac{\cos t-\cos\alpha}{\sin\alpha}\,dt :: uniform energy density on the circle
+> =2\Delta E\frac{\sin\alpha-\alpha\cos\alpha}{\sin\alpha} :: integrate
+> =2\Delta E(1-\alpha\cot\alpha) :: divide
+> =2\Delta E\left(1-\frac{1-\alpha^2/2+O(\alpha^4)}{1-\alpha^2/6+O(\alpha^4)}\right) :: expand $\cos\alpha$ and $\sin\alpha/\alpha$ at zero
+> =2\Delta E\left[1-(1-\alpha^2/2+O(\alpha^4))(1+\alpha^2/6+O(\alpha^4))\right] :: invert the denominator near one
+> =2\Delta E[1-(1-\alpha^2/3+O(\alpha^4))] :: multiply
+> =2\Delta E(\alpha^2/3+O(\alpha^4)) :: cancel
+For three equal operators of dimension one, the normalized three-point function has one inverse chord per pair by @polygonneutral. Continuing each angular separation to $2\pi z_j$ gives $C_{VVV}/\prod_j 2\sin(\pi z_j)$ in the thermal frame of [^7]. Each leading insertion has coefficient $vu$. The cubic term enters the entropy with positive sign because the relative entropy in @polygonfirst is subtracted.
+=polygonintegral [DEFINED] g(\lambda)=[2\sin\pi(1/3-\mathrm i\lambda)]^{-2} :: one factor from each of the trace and kernel
+> [DEFINED] A_3=\frac{2\pi}3\int_{\mathbb R^2}g(\lambda)g(\mu)g(-\lambda-\mu)\,d\lambda\,d\mu :: @polygonkernel and the third-order divisor in @polygonparts
+> Q_3/3=u^3v^3C_{VVV} A_3+o(u^3) :: three leading insertions with @polygonmixed
+The script integrates this complex integrand on real axes and gives about $0.013263$ for $A_3$. For its exact value shift the transform contour up by $\mathrm i/6$. The real part of $1/3-\mathrm i\lambda$ then increases from $1/3$ to $1/2$, so no sine zero is crossed. The integrand decays exponentially at both ends of the strip for fixed real $y$.
+=polygongtransform [DEFINED] G(y)=\int e^{\mathrm i\lambda y}g(\lambda)\,d\lambda :: positive exponent
+> G(y)=e^{-y/6}\int_{\mathbb R}\frac{e^{\mathrm i x y}}{4\cosh^2(\pi x)}\,dx :: $\lambda=x+\mathrm i/6$ on the shifted line
+> =\frac{e^{-y/6}}{2\pi}\int_0^\infty\frac{b^{\mathrm i y/(2\pi)}}{(1+b)^2}\,db :: $b=e^{2\pi x}$
+> =\frac{e^{-y/6}}{2\pi}\Gamma(1+\mathrm i t)\Gamma(1-\mathrm i t),\quad t=y/(2\pi) :: @betaeuler and @thirteenratio
+On the shifted line the sine becomes a hyperbolic cosine. Exponentiating the integration variable turns the transform of its inverse square into a beta integral with two conjugate gamma factors. For $t\ne0$ the gamma product follows from the same rectangle calculation. Indeed @betaeuler and @thirteenratio identify $I(z)$ in @polygonsine with $\Gamma(z)\Gamma(1-z)$. Let $\operatorname{Re}z$ decrease to zero at fixed nonzero imaginary part $t$. The recurrence in @thirteengamma continues the first gamma factor there, and the second has positive real part. The sine stays nonzero.
+=polygongamma \Gamma(1+\mathrm i t)\Gamma(1-\mathrm i t)=\mathrm i t\,\Gamma(\mathrm i t)\Gamma(1-\mathrm i t) :: @thirteengamma
+> =\frac{\pi\mathrm i t}{\sin(\pi\mathrm i t)} :: limit of @polygonsine
+> =\frac{\pi t}{\sinh(\pi t)} :: imaginary sine
+> G(y)=\frac{e^{-y/6}}{2\pi}\frac{y/2}{\sinh(y/2)} :: substitute t
+> =\frac{y e^{y/3}}{2\pi(e^y-1)} :: expand the hyperbolic sine
+> G(0)=1/(2\pi) :: $\Gamma(1)=1$ in @polygongtransform
+Both tails of $G$ decay exponentially times a linear factor. Insert the inverse transform of the third factor in @polygonintegral. Absolute integrability of $G$ and both remaining $g$ factors permits the complex extension after @fubini.
+=polygoncubes A_3=\frac13\int_{\mathbb R}G(y)\left(\int e^{\mathrm i\lambda y}g(\lambda)\,d\lambda\right)^2dy :: @lineinverse at $-\lambda-\mu$
+> =\frac13\int_{\mathbb R}G(y)^3\,dy :: two identical integrals
+> =\frac13\int_0^\infty(G(y)^3+G(-y)^3)\,dy :: reflect negative y
+> =\frac1{3(2\pi)^3}\int_0^\infty y^3\frac{e^y+e^{2y}}{(e^y-1)^3}\,dy :: @polygongamma
+For $p=e^{-y}$ with $y>0$, differentiate the geometric series twice inside its radius of convergence.
+=polygonzeta \sum_{j\ge1}j p^j=p/(1-p)^2 :: apply $p\,d/dp$ to the geometric series
+> \sum_{j\ge1}j^2p^j=p(1+p)/(1-p)^3 :: apply it again
+> =(e^y+e^{2y})/(e^y-1)^3 :: substitute p
+> \int_0^\infty y^3e^{-jy}\,dy=j^{-4}\Gamma(4) :: $s=jy$ in @gammaeuler
+> =6j^{-4} :: @thirteengamma
+> A_3=\frac6{3(2\pi)^3}\sum_{j\ge1}j^{-2} :: @monotone and @polygoncubes
+> =\frac6{3(2\pi)^3}\frac{\pi^2}6 :: @sevenbasel
+> =1/(24\pi) :: cancel
+The thermal coefficient agrees with the dimension-one specialization of Sárosi and Ugajin, (5.15). [^7] Collect the quadratic terms of the entropy into $K_2u^2$.
+=polygonshell S_V(u)-S_0(u)=K_2u^2+v^3C_{VVV}A_3u^3+o(u^3) :: @polygonparts and @polygonuniform
+> =K_2u^2+(2/3)^2u^3/(24\pi)+o(u^3) :: @polygontriple
+> =K_2u^2+u^3/(54\pi)+o(u^3) :: simplify
+The three consecutive short arcs have length $\ell$ each. The diagonals have length $2\ell$, and the outer arc uses $3\ell$ by purity. Let $w_\ell$ be the vacuum side fraction at that spacing. The variations of all six entropies are of order $\ell^2$, so quadratic terms in these variations first enter at order $\ell^4$. A correction of order $\ell^2$ to the fraction also first enters at order $\ell^4$.
+=polygonshape w_\ell=\sin^2(\ell/2)/\sin^2\ell :: @chordx
+> =1/(4\cos^2(\ell/2)) :: double angle
+> =1/4+O(\ell^2) :: even Taylor series at zero
+> [DEFINED] F_j=2\cdot2^j-\tfrac14(1+1)-\tfrac34(1+3^j) :: @polygonweights on powers of lengths in units of $\ell$
+> F_2=8-1/2-30/4=0 :: quadratic cancellation
+> F_3=16-1/2-84/4=-11/2 :: cubic contribution
+We can therefore use the limiting vacuum shares through cubic order. The common quadratic entropy term cancels between diagonals and weighted sides. The cubic term acquires a strictly negative multiplier.
+=polygoncubic \mathcal P=\frac3c\left(K_2F_2\ell^2+\frac{F_3\ell^3}{54\pi}\right)+o(\ell^3) :: first differential @polygonderivative with @polygonshell
+> =\frac32\frac{-11\ell^3}{108\pi}+o(\ell^3) :: $c=2$ and @polygonshape
+> =-\frac{11\ell^3}{72\pi}+o(\ell^3) :: reduce
+!LEDGER|R178|The two-boson eigenstate has a strictly negative leading cubic excess for these three equal shrinking arcs under A3202. Dimension one is active. The calculation takes the continuum limit first.
+### Two cuts of one real perturbation
+A short-interval test leaves open what happens at large openings. Even fixing the vacuum cross-ratio leaves room to move the cuts in a state with an energy scale. The sign change in this example occurs in Ma's calculation for a fixed volume, Appendix G.11. [^5] We need the real phase in that calculation.
+!Result|Sign change at fixed vacuum cross-ratio|Take the separate one-boson case of A3202, $c=1$, with real normalized vacuum perturbation @polygonrealstate. Every nonidentity scaling operator below dimension one has zero mean. The quartet $(-g,0,g,\pi)$ has vacuum cross-ratio one half for $0<g\le\pi/2$. At sufficiently small nonzero amplitude the same state has negative excess at $g=\pi/2$ and positive excess at $g=\pi/4$.
+A detector varying the perturbation strength near zero finds a coefficient of about $-0.56960$ on the square of the amplitude for the first cut. Moving the two symmetric marks to half their angular distances gives about $0.05297$. To see why the perturbation evades a test of the light fields, write $k$ for the momentum spacing.
+=polygonrealstate [DEFINED] k=\sqrt{3/2},\qquad O=(V_k+V_{-k})/\sqrt2 :: A3202 with two orthogonal vertex states
+> \delta=k^2=3/2 :: add the chiral weights
+> \|\,|0\rangle+\lambda|O\rangle\|^2=1+\lambda^2 :: orthogonality and real $\lambda$
+> [DEFINED] |\psi_\lambda\rangle=(|0\rangle+\lambda|O\rangle)/\sqrt{1+\lambda^2} :: normalize
+> \{0,k,-k\}-\{0,k,-k\}=\{0,\pm k,\pm2k\} :: list the allowed momentum transfers
+> \{k^2,(2k)^2\}=\{3/2,6\} :: square the nonzero transfers
+Any operator contributing to a one-point measurement must also carry zero winding. Neutral oscillator levels are integers starting with the identity at zero. This rules out every nonidentity scaling operator below one, even if winding fields occur there. Charge reflection exchanges the two vertices and reverses the dimension-one currents, so the currents also have zero mean. Spatial translation acts trivially because the two chiral weights agree in every component. Time translation need not act trivially.
+=polygontransition (1+\lambda^2)\langle O\rangle_{\lambda}=\lambda(\langle0|O|O\rangle+\langle O|O|0\rangle) :: at time zero only vacuum transitions transfer $\pm k$
+> =2\lambda :: the two vertex states have unit norms
+> \langle O\rangle_{\lambda}=2\lambda/(1+\lambda^2) :: divide
+> E_\lambda-E_0=\lambda^2\delta/(1+\lambda^2) :: the excited component has energy gap $\delta$
+The mean responds linearly to the amplitude, while the energy first changes quadratically. The stress has zero vacuum transition to this scalar by momentum conservation. The entropy first law therefore gives zero first derivative on each arc. Call the entropy second derivative $H(\alpha)$ for opening $2\alpha$. Purity equates $H(\pi-\alpha)$ with $H(\alpha)$. For the shorter arc use Ma's Eq. (F.16), in the combination of the modular energy and relative entropy in (F.10)–(F.16) for a spinless primary, real vacuum transition of unit amplitude and twice differentiable response. [^5] The minus sign on the last integral goes with the real phase.
+=polygonrealh [DEFINED] s=\sin\alpha,\quad p=\cos\alpha,\quad z=s^2(1-u^2),\quad 0<\alpha\le\pi/2 :: choose the shorter arc
+> [CITED] H(\alpha)=2\delta s^2\int_{-1}^1u^2\frac{1-z^{\delta-1}}{1-z}\,du-s^{2\delta}\int_{-1}^1(1-u^2)^\delta\,du :: A3202, Ma (F.16) [^5]
+> \frac{1-z^{1/2}}{1-z}=\frac1{1+\sqrt z} :: cancel, extending at $z=1$ by the value $1/2$
+> \int_{-1}^1(1-u^2)^{3/2}\,du=\int_{-\pi/2}^{\pi/2}\cos^4t\,dt :: $u=\sin t$
+> =\frac18\int_{-\pi/2}^{\pi/2}(3+4\cos2t+\cos4t)\,dt :: double-angle identities
+> =3\pi/8 :: both cosines integrate to zero
+To evaluate the first integral we rationalize for $p>0$. This separates the plain rational terms from the terms with a semicircle weight. The substitution from the last display removes the square root in that weight.
+=polygonrational 1-z=p^2+s^2u^2 :: expand using $1-s^2=p^2$
+> s^2u^2/(1-z)=1-p^2/(p^2+s^2u^2) :: subtract the constant numerator
+> I=\int_{-1}^1du/(p^2+s^2u^2)=2\arctan(s/p)/(ps) :: integrate the reciprocal quadratic
+> =2\alpha/(ps) :: $0<\alpha<\pi/2$
+> J=\int_{-1}^1\frac{\sqrt{1-u^2}}{p^2+s^2u^2}\,du=\int_{-\pi/2}^{\pi/2}\frac{\cos^2t}{p^2+s^2\sin^2t}\,dt :: $u=\sin t$
+> =\int_{\mathbb R}\frac{dv}{(1+v^2)(p^2+v^2)} :: $v=\tan t$ and $p^2+s^2=1$
+> =s^{-2}\int_{\mathbb R}\left(\frac1{p^2+v^2}-\frac1{1+v^2}\right)dv :: partial fractions
+> =\pi(1/p-1)/s^2 :: arctangent limits
+> =\pi/[p(1+p)] :: cancel $1-p$
+Both integrals reduce to arctangents. The first gives a term proportional to the half-angle, the second a rational function of its cosine times $\pi$. We must recombine them with the semicircle area and the last term of @polygonrealh before taking the semicircle limit.
+=polygononearc H(\alpha)+3\pi s^3/8=3\int_{-1}^1(1-p^2/(p^2+s^2u^2))(1-s\sqrt{1-u^2})\,du :: @polygonrational in @polygonrealh at $\delta=3/2$
+> =3(2-p^2 I-s\pi/2+sp^2 J) :: distribute and use semicircle area
+> =3(2-2\alpha p/s-s\pi/2+\pi sp/(1+p)) :: insert the two integrals
+> H(\alpha)=6(1-\alpha\cot\alpha)-3\pi s(1/2-p/(1+p))-3\pi s^3/8 :: subtract the last term
+At the semicircle $p=0$ the auxiliary integrals can diverge. In @polygonrealh the first integrand including its prefactor is bounded by $3u^2$ even there. Dominated convergence gives the same answer by taking the limit in the last line. The arc formula now supplies the six inputs to the excess.
+=polygoncutangles (2\alpha_{12},2\alpha_{34})=(g,\pi-g) :: subtract the angles
+> (2\alpha_{23},2\alpha_{14})=(g,\pi-g) :: take the complementary arc for $14$
+> (2\alpha_{13},2\alpha_{24})=(2g,\pi) :: both diagonal openings are at most $\pi$
+> w=1/2 :: equal vacuum side products
+> [DEFINED] B(g)=H(g)+H(\pi/2)-H(g/2)-H((\pi-g)/2) :: diagonal sum less the common side sum
+> \mathcal P''(0)=3 B(g) :: @polygonderivative with all slopes zero and $c=1$
+> \mathcal P=\tfrac32 B(g)\lambda^2+o(\lambda^2) :: Taylor expansion at the vacuum
+For the quarter marks the comparison uses just two distinct openings. In the other setting all four half-angles enter. The radicals below give the signs without resolving a small difference by a plot.
+=polygonreversal H(\pi/2)=6-15\pi/8 :: set $p=0$ in @polygononearc
+> H(\pi/4)=6(1-\pi/4)-3\pi(1/2-1/(\sqrt2+1))/\sqrt2-3\pi/(16\sqrt2) :: $p=s=1/\sqrt2$
+> B(\pi/2)/2=H(\pi/2)-H(\pi/4) :: @polygoncutangles
+> =-15\pi/8+3\pi/2+3\pi(1/2-1/(\sqrt2+1))/\sqrt2+3\pi/(16\sqrt2) :: subtract and cancel six
+> =-3\pi/8+3\pi(3/2-\sqrt2)/\sqrt2+3\pi/(16\sqrt2) :: rationalize $1/(\sqrt2+1)=\sqrt2-1$
+> =-27\pi/8+75\pi/(16\sqrt2) :: collect rational and irrational parts
+> =3\pi(25\sqrt2-36)/32 :: rationalize and factor
+> (25\sqrt2)^2=1250<1296=36^2 :: both factors compared are positive
+> 3 B(\pi/2)/2\simeq-0.569605 :: evaluate
+The quarter marks thus give a negative coefficient. For the smaller opening the two sums are close. We can bound them separately using rational endpoints. To check the digits of $\pi$, double the angle $a=\arctan(1/5)$ twice.
+=polygonpibounds \tan(2a)=5/12,\quad 0<2a<\pi/4 :: double the tangent and use $a<\pi/4$
+> \tan(4a)=120/119,\quad \pi/4<4a<\pi/2 :: double again
+> \tan(4a-\pi/4)=1/239 :: tangent subtraction
+> \pi=16a-4\arctan(1/239) :: the difference lies in the first quadrant
+> [DEFINED] T_n(x)=\sum_{j=0}^{n-1}(-1)^j x^{2j+1}/(2j+1) :: integrate the finite geometric sum in $-u^2$ from zero to $x$
+> T_{2m}(x)<\arctan x<T_{2m-1}(x) :: the omitted integrand is $(-u^2)^n/(1+u^2)$ for $x>0$
+> 3.14159265<16T_8(1/5)-4T_3(1/239)<\pi :: lower bound by rational arithmetic
+> \pi<16T_7(1/5)-4T_4(1/239)<3.14159266 :: upper bound
+The angle subtraction gives eight decimal places of control. Squaring positive endpoints also bounds the sine and cosine at the smaller half-angle. In @polygononearc use that $p/(1+p)$ increases with $p$. To bound $H$ from below, use the upper endpoint of each positive factor being subtracted, and reverse the choices for the upper bound.
+=polygonreversalsmall (\cos(\pi/8),\sin(\pi/8))=(\sqrt{2+\sqrt2},\sqrt{2-\sqrt2})/2 :: half angles
+> (\cos(3\pi/8),\sin(3\pi/8))=(\sin(\pi/8),\cos(\pi/8)) :: complementary angles
+> B(\pi/4)=H(\pi/4)+H(\pi/2)-H(\pi/8)-H(3\pi/8) :: @polygoncutangles
+> 1.414213562<\sqrt2<1.414213563 :: square and compare with two
+> 0.38268343<\sin(\pi/8)<0.38268344 :: compare four times the squared endpoints with $2-\sqrt2$
+> 0.92387953<\cos(\pi/8)<0.92387954 :: compare four times the squared endpoints with $2+\sqrt2$
+> 0.4088958<H(\pi/4)+H(\pi/2)<0.4088959 :: @polygonreversal with @polygonpibounds and the root bounds
+> 0.3735843<H(\pi/8)+H(3\pi/8)<0.3735849 :: @polygononearc with the two complementary pairs
+> 0.0353<B(\pi/4)<0.0354 :: subtract opposite endpoints and round outward
+> 3 B(\pi/4)/2\simeq0.052967 :: evaluate
+The remainder divided by the amplitude squared tends to zero. Taking the smaller of the two neighborhoods in which it has magnitude less than half the respective leading coefficient preserves both strict signs. A change from amplitude to the measured mean keeps the signs.
+=polygonrealmean \langle O\rangle_\lambda^2=4\lambda^2/(1+\lambda^2)^2 :: square @polygontransition
+> =4\lambda^2+O(\lambda^4) :: expansion at zero
+> \mathcal P=\tfrac38 B(g)\langle O\rangle_\lambda^2+o(\langle O\rangle_\lambda^2) :: replace $\lambda^2$ in @polygoncutangles
+!LEDGER|R183|The first invalid step extends the absence of nonidentity means below dimension one to a nonnegative excess on every cut. The one-boson quarter marks violate that conclusion even near the vacuum.
+The one-boson comparison moves the cut at fixed preparation. The next test instead holds a finite detector array fixed and changes the spin sectors in the preparation.
+## 32.3 | A spin preparation and its comparison state
+A finite ring gives direct access to all the coefficients of the state in the spin basis. It also introduces a new ambiguity. The half-filled reference can itself have nonzero excess. Comparing two preparations at identical blocks removes that particular reading. There is no general bound here on the remaining lattice error.
+!INPUT|A3203|
+We use dimensionless exchange units. To relate the energy scale to a measurement, recall the spin chain studied by Hammar and collaborators. Their simultaneous heat fit at @sevenheatfit gave the exchange divided by Boltzmann's constant as $10.6\pm0.1$ kelvin. The independent neutron fit at @sevenneutron gave $0.90\pm0.01$ millielectronvolts. [^9] These data indicate the energy scale of exchange in that material. Neither experiment prepared the coherent sector pairs or measured their block entropies.
+### Two lowering operations
+Write $L$ for the number of sites, $N$ for the number of up spins, and $D$ without indices for the longitudinal coupling. Use $j+1$ modulo $L$. The spin Hamiltonian conserves $N$ because each exchange lowers one spin and raises another. The detector must be able to change $N$ by two to see coherence between sectors one above and one below half filling.
+=polygonspin [DEFINED] H=\sum_{j=0}^{L-1}\left[-(S_j^+S_{j+1}^-+S_j^-S_{j+1}^+)/2+D S_j^zS_{j+1}^z\right] :: A3203
+> S^-=|\downarrow\rangle\langle\uparrow| :: unit spin-flip amplitude
+> (S^-)^2=|\downarrow\rangle\langle\uparrow|\downarrow\rangle\langle\uparrow| :: multiply on one site
+On one site the product contains the inner product of opposite spins, which vanishes. On adjacent sites the second lowering operation can act on another up spin.
+=polygonsquare (S^-)^2=0 :: orthogonal spin directions
+> S_j^-S_{j+1}^-|\uparrow\uparrow\rangle=S_{j+1}^-|\downarrow\uparrow\rangle :: commuting operations on distinct sites
+> =|\downarrow\downarrow\rangle :: lower the second spin
+The neighboring product maps an adjacent up pair to a down pair with unit amplitude. The measurable signal here is its real mean. For $A=S_0^-S_1^-$ the Hermitian operator $(A+A^*)/2$ has expectation $\operatorname{Re}\langle A\rangle$, since adjunction conjugates the expectation. In a state with real amplitudes $\psi$, let $u$ label all remaining spins.
+=polygonpair \langle S_0^- S_1^-\rangle=\sum_u\psi_{\downarrow\downarrow u}\psi_{\uparrow\uparrow u} :: only adjacent up pairs contribute
+> \langle S_0^- S_1^-\rangle\simeq0.02203\quad (L=20,\ D=0.9) :: two-sector calculation below
+!LEDGER|R182|The first bad line uses the square of a single lowering operator as a two-spin signal. The on-site square vanishes identically. Two neighboring sites give a different observable.
+### Ground vectors and blocks
+!Result|A finite sign scan|Under A3203 let $L=12,16,20$ and $D$ run over $-0.7,-0.4,-0.2,0,0.2,0.4,0.7,0.9$. The computed excess of the sectors $L/2\pm1$ relative to half filling has the sign of every sampled nonzero $D$ on every ordered four-block division with at least two sites per block. At $L=20$ both signs occur at $D=0$. These are finite numerical observations.
+For example, on the 16-site ring with four equal blocks the raw and half-filled readings at $D=0.9$ are about $0.46174$ and $0.01035$. Keeping more digits before subtraction gives
+=polygonquartercheck \Delta\mathcal P\simeq0.461740449655-0.010354414203 :: both states evaluated on the very same division
+> \simeq0.451386035452 :: subtract the ground reading
+> \simeq0.45139 :: round the difference to five decimal places
+The raw reading exceeds the half-filled reference, so subtraction leaves a positive excess at this positive coupling. To reproduce the calculation, work at fixed $N$. The strings of spin directions form a connected graph under neighboring exchanges. Indeed one can bring the first up spin to the first position by successive exchanges, then move the next to the second, continuing up to the last up spin. Reversing those exchanges reaches any other string. Negative hopping lets us select the ground vector positive. Here is why this also lets us use translations to reduce the matrix.
+=polygonmodulus -\Re(\bar v_x v_y)\ge-|v_x||v_y| :: hopping energy of a link between strings $x,y$
+> \langle v,Hv\rangle\ge\langle |v|,H|v|\rangle :: sum links, diagonal unchanged
+> \||v|\|=\|v\| :: unchanged component lengths
+The modulus of a ground vector thus minimizes the same Rayleigh quotient. If a component were zero, the eigenvalue equation there would force all neighboring components of the modulus to vanish.
+=polygonpropagate 0=-\tfrac12\sum_{y\sim x}|v_y| :: row of @polygonspin at $v_x=0$, counting all allowed bonds
+> |v_y|=0\quad(y\sim x) :: every term has the same sign
+Propagation along the graph would contradict normalization. Two independent ground vectors would have a nonzero linear combination zero at one prescribed string, and the modulus of that combination after normalization would be a nonnegative ground vector with a zero, contradicting @polygonpropagate. A translation permutes the positive entries of the unique normalized positive vector, preserving positivity and norm, so it fixes the vector.
+Use one unit vector per orbit of strings under cyclic translation. For orbit $i$ write $n_i$ for its size and $d_i$ for the number of disagreeing bonds in a representative. Every string in the orbit has that number. For one flip of the representative into orbit $j$, each translated string has a corresponding flip.
+=polygonspinorbit [DEFINED] |i\rangle=n_i^{-1/2}\sum_{x\in i}|x\rangle :: normalize disjoint orbits
+> H^{(z)}_{ii}=D((L-d_i)/4-d_i/4) :: aligned and opposed products of vertical spins
+> =D(L/4-d_i/2) :: combine terms
+> H_{ij}^{\rm flip}=-n_i/(2\sqrt{n_i n_j}) :: sum the equivalent flip in each string
+> =-\tfrac12\sqrt{n_i/n_j} :: cancel
+We add all such flips, including any returning to the same orbit. The appendix starts with equal amplitudes on the original strings. It successively applies the matrix and removes projections on earlier unit vectors, repeating that subtraction to control loss of orthogonality. This is the Lanczos iteration with reorthogonalization. The least eigenvector of its tridiagonal matrix gives a trial vector in the orbit basis. The residual tests how nearly the trial vector solves the full eigenvalue equation. For the example @polygonquartercheck the additional check below uses the original spin strings directly.
+=polygonresidual [DEFINED] E=\langle v,Hv\rangle,\quad r=\|Hv-Ev\| :: full-space check after expanding @polygonspinorbit
+> (r_7,r_8,r_9)<(10^{-10},10^{-10},10^{-10}) :: componentwise, $L=16$, $D=0.9$
+All three residuals are tiny even in the original spin basis. Each of these three vectors has positive amplitudes throughout its sector. To construct the pair elsewhere, spin reversal interchanges up with down, interchanges the two hopping terms and leaves the product of vertical spins fixed. It therefore supplies the other normalized positive vector. Write $v_N$ for the ground vector in sector $N$.
+=polygonpairvector [DEFINED] M=L/2,\quad \psi_{\rm pair}=(v_{M+1}+v_{M-1})/\sqrt2 :: orthogonal sectors
+> [DEFINED] X^{(m)}_{uv}=\psi_{uv} :: split the string after $m$ sites
+> \rho_m=X^{(m)}(X^{(m)})^* :: partial trace as in Chapter 1
+> S(m)=-\sum_j\lambda_j(\rho_m)\log\lambda_j(\rho_m) :: entropy, with zero terms omitted
+> S(L-m)=S(m) :: purity and translation invariance
+Write $(a,b,f,d)$ for the ordered block lengths summing to $L$. The two diagonals span the first two and the middle two blocks respectively. Translation invariance and purity provide the four side readings, including the one across the end of the string.
+=polygonchain U=3(S(a)+S(f)),\quad V=3(S(b)+S(d)) :: log side products at charge one
+> \mathcal P(\psi)=3[S(a+b)+S(b+f)]-\log(e^U+e^V) :: @polygontest with A3203
+> [DEFINED] \Delta\mathcal P=\mathcal P(\psi)-\mathcal P(v_M) :: ground subtraction
+> \mathcal P(\psi)_{\rm equal}=6S(L/2)-\log(2e^{6S(L/4)}) :: specialize the raw formula
+> =6[S(L/2)-S(L/4)]-\log2 :: expand the logarithm
+Subtract two sites from every length before counting. Three dividers separate the remaining sites into four ordered lists, allowing empty lists.
+=polygoncounts n_{\rm cuts}=\binom{(L-8)+3}{3} :: choose divider positions
+> (n_{12},n_{16},n_{20})=(35,165,455) :: evaluate at the three sizes
+At 20 sites, the scan at zero coupling ranges from $-0.02504$ to $0.01969$. Raising the coupling to $0.2$ moves the minimum up to $0.02049$. The data at nonzero coupling refer only to the sampled rings.
+%spin32
+### Larger free rings
+At zero coupling and $4\mid L$ the free-particle description permits a second calculation. Compare the pair with the equal positive sum of the half-filled vector and the vector one spin above half filling. We call the latter preparation the single-charge sum. The two calculations have to handle fermion parity differently.
+Order the spin sites from zero and use the occupied sites as the ordered factors of a fermionic exterior product. A hop inside this order permutes no other occupied site. Across the final bond it passes all the other particles. The boundary multiplier must cancel the permutation sign to recover the spin hopping in @polygonspin.
+=polygonperiodic b_N=(-1)^{N-1} :: one sign per passed particle, its own inverse
+> e^{\mathrm i p L}=b_N :: phase after a circuit
+> p=2\pi(j+\eta_N)/L,\quad \eta_N=\begin{cases}0&N\text{ odd}\\1/2&N\text{ even}\end{cases} :: solve the phase equation for integral $j$
+> \epsilon(p)=-(e^{\mathrm i p}+e^{-\mathrm i p})/2 :: the two hops on a plane wave
+> =-\cos p :: Euler identity
+Filling the lowest levels means taking the $N$ consecutive wave numbers centered at zero. Their orthogonality follows from @ringorth since the common shift cancels in the inner products. A consecutive block starting at the ordering origin has its sites first in the exterior product, so its coefficient array is the ordinary spin array. Translation invariance gives the other blocks.
+The odd fillings $M-1,M+1$ differ by the two waves at the Fermi points $p=\pm\pi/2$. In their sum those waves are both vacant or both occupied with equal amplitudes. This is a paired Gaussian state, since the two creator product $B^*$ squares to zero.
+=polygonpairedexp (B^*)^2=0 :: repetition of an occupied wave
+> e^{B^*}=\mathbf1+B^* :: terminate the power series
+> |\psi_{\rm pair}\rangle=2^{-1/2}e^{B^*}|v_{M-1}\rangle :: choose the wave phases for the positive sector vectors
+Write $C_{ij}=\langle a_j^*a_i\rangle$ and $F_{ij}=\langle a_i a_j\rangle$ with the site convention of @ringcar. A common spin rotation about the vertical axis supplies any needed relative phase, because each sector acquires a phase proportional in angle to its occupation. This rotation factors across the cut. We choose a phase making $F$ real. For $r=i-j\ne0$ set $t=\pi r/L$.
+=polygonoccupied C^{(N)}_{ij}=\sin(Nt)/(L\sin t) :: first four lines of @ringsine with $N$ terms starting at $-(N-1)/2$, ring length $L$
+> [DEFINED] s_r=\sin(\pi r/2)/L,\quad G_r=s_r/\sin t :: $N=M$
+> C^{\rm pair}_{ij}=\tfrac12(C^{(M-1)}_{ij}+C^{(M+1)}_{ij}) :: particle number conservation in the ordinary correlation
+> =\frac{\sin(Mt-t)+\sin(Mt+t)}{2L\sin t} :: insert the sum formula
+> =G_r\cos t :: sine addition
+> |F_{ij}|=\frac1{2L}|e^{\mathrm i\pi r/2}-e^{-\mathrm i\pi r/2}| :: remove the two extra waves in either order, with opposite signs
+> =|s_r| :: sine difference
+The phase choice permits $F_{ij}=s_r$ throughout. Reversing the sign transposes the real matrix below and preserves its singular values. On the diagonal the ordinary correlations are the respective particle fractions averaged over the occupied sectors. Both give one half and $F_{ii}=0$.
+=polygongaussian [DEFINED] Z=2(C-\mathbf1/2+F) :: restrict rows and columns to the block for the entropy
+> Z^0_{ij}=2G_r,\quad Z^{\rm pair}_{ij}=2G_r(\cos t+\sin t) :: insert @polygonoccupied off the diagonal
+> Z^0_{ii}=Z^{\rm pair}_{ii}=0 :: half filling on average
+> [CITED] S(m)=\sum_j h((1+z_j)/2),\quad h(x)=-x\log x-(1-x)\log(1-x) :: Peschel (15)–(16) for a real Gaussian block, singular values $z_j$ of its restricted $Z$ [^10]
+For the numerical check use $m\le L/2$ and columns outside the block. There are then at least as many outside columns as selected rows. The full real matrix of a pure Gaussian state has all singular values one by the full-system version of @polygongaussian and vanishing entropy. Write $Z_{\rm in},Z_{\rm out}$ for the two parts of the selected rows. Their products with their transposes have common eigenvectors.
+=polygonoutside Z_{\rm in}Z_{\rm in}^{T}+Z_{\rm out}Z_{\rm out}^{T}=\mathbf1 :: orthogonal rows
+> z^2+u^2=1 :: read on a common eigenvector, using the outside singular value $u$
+> (1-z)/2=(1-z^2)/(2(1+z)) :: multiply by $(1+z)/(1+z)$
+> =u^2/(2(1+\sqrt{1-u^2})) :: positive root
+> h((1+z)/2)=h((1-z)/2) :: exchange the two probabilities
+The two evaluations give $0.00005073$ for the paired difference at 32 sites. At 128 sites it is about $1.82\times10^{-7}$. At 2048 sites both evaluations are within $10^{-10}$ of zero. These small numbers suggest a vanishing limit.
+### A change of parity
+For the single-charge sum the occupied numbers have opposite parity. Applying one even Gaussian covariance formula to their superposition would discard coherence. Instead we use two separate expansions of the type @ringschmidt, one for each determinant. Spin reversal fixes the half-filled ground vector and lets the code work with one fewer spin in the second state.
+=polygonsingle [DEFINED] |\psi_1\rangle=(|v_M\rangle+|v_{M+1}\rangle)/\sqrt2 :: adjacent sectors in A3203
+> (\otimes_j X_j)|\psi_1\rangle=(|v_M\rangle+|v_{M-1}\rangle)/\sqrt2 :: $X_j$ reverses spin $j$
+> S_{\otimes X\,\psi_1}(m)=S_{\psi_1}(m) :: local unitaries on both sides of the cut
+On each sector use a real basis of occupied waves, taking the constant wave when present and sines and cosines in pairs. Rotate occupied columns by the right singular vectors of their block restriction. Orthogonality on both sides follows from @ringpartners. Write $a_k,b_k$ for the two column lengths and $u_k,v_k$ for their normalized parts, omitting parts of length zero. The product over $k$ is antisymmetric, with the factors in increasing order. Let $I,J$ be the ordered lists of earlier left and right choices and $w$ their amplitude.
+=polygonbranch (u_I\wedge v_J)\wedge(a_ku_k+b_kv_k)=a_k u_I\wedge v_J\wedge u_k+b_k u_I\wedge v_J\wedge v_k :: distribute
+> =(-1)^{|J|}a_k u_{I,k}\wedge v_J+b_k u_I\wedge v_{J,k} :: each interchange contributes a minus sign
+> w_{\rm left}=(-1)^{|J|}wa_k,\quad w_{\rm right}=wb_k :: multiply by the previous amplitude
+The program keeps up to 800 terms of largest magnitude per sector at each split. Later choices supply the same list of possible further factors for each current term. Thus a discarded term cannot overtake all the retained ones when each makes the same further choice. Column signs can change the overall phase of one determinant. As for the pair, a product of vertical rotations adjusts the relative phase.
+The combined left and right lists need not be orthogonal. For example, both sectors can have the same number of particles on the left. Their overlaps are computed in the actual block space. Write $U,V$ for two lists of orthonormal orbitals on that side, with $n,n'$ entries. Use unit overlap for two empty lists.
+=polygonoverlap \langle\wedge U,\wedge V\rangle=0\quad(n\ne n') :: distinct particle numbers
+> \langle\wedge U,\wedge V\rangle=\sum_{\sigma\in S_n}\mathrm{sgn}(\sigma)\prod_{j=1}^n\langle U_j,V_{\sigma(j)}\rangle\quad(n=n') :: antisymmetrize the normalized products
+> =\det(U^T V) :: determinant expansion for the real waves
+Take $G_A,G_B$ to be the two Gram matrices of the combined lists, using the same rule on the right. Each sector list alone is orthonormal. The retained products from different sectors remain orthogonal on the full ring by total particle number. Include the equal-amplitude factors in the signed weights and normalize their Euclidean norm to one. Write $W$ for the diagonal matrix of these weights.
+=polygongram G_A=R_A^T R_A,\quad G_B=R_B^T R_B :: positive square roots give real coordinate columns
+> X=\sum_j W_{jj}R_A(:,j)R_B(:,j)^T :: one coefficient array per product
+> =R_A W R_B^T :: matrix multiplication
+> XX^T=R_AW R_B^T R_B W R_A^T :: take the real Gram matrix
+> =R_A W G_B W R_A^T :: substitute the right overlaps
+The eigenvalues in the last line give the retained entropy by @polygonpairvector. On the small rings the single-charge raw readings at equal quarters and their half-filled baselines are
+=polygonsinglevalues (\mathcal P_{12},\mathcal P_{16},\mathcal P_{20})\simeq(-0.211005,-0.214081,-0.215929) :: single-charge sum in the spin basis
+> (\mathcal P^0_{12},\mathcal P^0_{16},\mathcal P^0_{20})\simeq(0.011118,0.004916,0.002805) :: matching reference
+> (\Delta\mathcal P_{12},\Delta\mathcal P_{16},\Delta\mathcal P_{20})\simeq(-0.222123,-0.218998,-0.218735) :: subtract before rounding
+Each raw reading is negative despite a positive half-filled baseline, so subtraction makes all three readings more negative. The quarter lengths here are odd, even and odd in turn. Adding four sites changes the parity of each quarter. For the fit we use only even quarters. Let $y$ be the vector of ground-subtracted readings and fit a constant and a prescribed inverse power by least squares.
+=polygonfit (L_j)_j=(40,48,64,96,128) :: sampled sizes for the fit
+> y\simeq(-0.217267,-0.217183,-0.217101,-0.217043,-0.217024)^T :: @polygongram and @polygonchain
+> [DEFINED] A_{j1}=1,\qquad A_{j2}=L_j^{-r} :: trial power $r$
+> A^TA\,b=A^T y :: normal equations for the least-squares coefficients
+> (b_1(1),b_1(1.5),b_1(2))\simeq(-0.216900,-0.216965,-0.216997) :: solve with the unrounded readings
+All three fitted intercepts are negative and well away from zero. The paired data, by contrast, approach zero over the sampled sizes. At 128 sites the change from 600 to 1000 retained terms is about $5.1\times10^{-6}$ in the excess. The largest discarded probability in any one sector at either cut, measured before combining the two sectors, falls from about $5.6\times10^{-8}$ to $3.8\times10^{-9}$. This tests sensitivity to truncation at one size. It cannot control a fit beyond the available sizes.
+!LEDGER|R053|The finite signs in @polygonchain depend on the preparation and coupling. The two free equal-quarter sequences support extrapolations to zero and approximately $-0.217$ respectively, with no certified continuum error.
+Different quartets in the scan used the same underlying entropy table. A geometric interpretation would have to reproduce them together. The first finite construction below treats five marks, where there are five quartet tests on ten entries.
+## 32.4 | Five adjustable marks at finite amplitude
+Suppose a length detector reports ten readings, one for each pair of five marks. We can move the marks and change a subtraction at each end. The problem is to realize all ten readings as shortest distances with those five choices of subtraction. Shortening one proposed route can shorten a competing route too. To keep the readings independent we need a lower bound on every competing path.
+!INPUT|A3204|
+We return to the exponential distances and endpoint decorations of §31.4, now with five marks. Call the choice of end factors a decoration. The change is additive in the lengths $\ell_{ij}$ and multiplicative in $D_{ij}=\exp(\ell_{ij}/2)$. Global means that paths can run anywhere in the disk. The marks have fixed cyclic order but no prescribed angular separations.
+!Result|A disk for five marks|Under A3204 the given positive symmetric data have a realization by decorated global distances on a smooth complete disk with $K\ge-1$ and the collar of A3101 exactly when all five inequalities @polygonfive hold. No upper bound on positive curvature is imposed.
+=polygonfive D_{ik}D_{jl}\ge D_{ij}D_{kl}+D_{il}D_{jk}\quad(i<j<k<l) :: one test for each omitted mark
+Necessity is the disk comparison at @diskcomparison with A3101 and A3102. For sufficiency start with a hyperbolic pentagon that has the prescribed diagonals but possibly longer sides. For example, in the scale where every diagonal is one, take the following sides in cyclic order. We give the enlarged values first so one can see the size of the changes required.
+=polygonfiveexample z=(0.3,0.3,0.4,0.5,0.2) :: test data after cyclic relabeling
+> z^{+}\simeq(0.839725,0.471780,0.629040,0.786300,0.339725) :: enlargement by @polygonenlarge below
+> H_i=2\log(z_i^+/z_i) :: invert the length exponential
+> H\simeq(2.05858,0.90546,0.90546,0.90546,1.05964) :: evaluate before rounding
+These are positive reductions in the lengths. A common decoration of both tables cancels out of each reduction. We first explain how to obtain the enlarged table and then how to realize those reductions without losing the prescribed diagonals.
+### Enlarging the sides
+Use indices modulo five. Let $d_i=\log D_{i,i+2}$ and let $u_i$ be the log factor at vertex $i$. The five diagonals themselves make a cycle of odd length. Solving for the new factors along that cycle gives a unique solution.
+=polygonodd u_i+u_{i+2}=-d_i :: set the log diagonal to zero
+> u_i=-d_i-u_{i+2} :: isolate the starting vertex
+> =-d_i+d_{i+2}+u_{i+4} :: insert the next equation
+> =-d_i+d_{i+2}-d_{i+4}-u_{i+6} :: advance by two
+> =-d_i+d_{i+2}-d_{i+4}+d_{i+6}+u_{i+8} :: advance again
+> =-d_i+d_{i+2}-d_{i+4}+d_{i+6}-d_{i+8}-u_i :: return after five steps
+> 2u_i=-d_i+d_{i+2}-d_{i+4}+d_{i+6}-d_{i+8} :: collect, then the formulas at i and $i+2$ sum to $-2d_i$
+Let $z_i$ denote the resulting entry on the side $i,i+1$. In a quartet of four successive marks the middle side pairs with a diagonal. This gives one linear term and one quadratic term under a common enlargement.
+=polygoncommon z_i+z_{i-1}z_{i+1}\le1 :: @polygonfive for $i-1,i,i+1,i+2$ in cyclic order
+> b_i=z_{i-1}z_{i+1}>0 :: all entries are positive
+> b_i t_i^2+z_i t_i=1 :: first equality at scale $t_i>0$
+> t_i=\frac{\sqrt{z_i^2+4b_i}-z_i}{2b_i} :: positive quadratic root
+> =\frac{2}{\sqrt{z_i^2+4b_i}+z_i} :: rationalize
+> t_i\ge1 :: the quadratic increases on the positive axis and its value at one is at most one
+> [DEFINED] t=\min_i t_i,\quad y_i=t z_i :: stop at the first equality
+The multiplier is about $1.57260$ in @polygonfiveexample. Rotate the labels so the third inequality saturates. This also covers $t=1$ and ties among several indices. Raise just sides one and five to saturate the second and fourth inequalities.
+=polygonenlarge y_3=1-y_2y_4 :: equality at index three
+> y_1 y_3\le1-y_2 :: inequality at two
+> y_1\le(1-y_2)/y_3=:z_1^+ :: positive denominator
+> y_3y_5\le1-y_4 :: inequality at four
+> y_5\le(1-y_4)/y_3=:z_5^+ :: positive denominator
+> [DEFINED] (z_2^+,z_3^+,z_4^+)=(y_2,y_3,y_4) :: leave the three middle sides fixed
+> z_1^++z_5^+z_2^+=(1-y_2+y_2(1-y_4))/y_3 :: test index one
+> =(1-y_2y_4)/y_3 :: cancel opposite terms in the numerator
+> =1 :: the third equality gives $1-y_2y_4=y_3>0$
+> z_5^++z_4^+z_1^+=(1-y_4+y_4(1-y_2))/y_3 :: test index five
+> =(1-y_2y_4)/y_3 :: cancel opposite terms in the numerator
+> =1 :: the third equality gives $1-y_2y_4=y_3>0$
+To realize the enlarged equalities in the hyperbolic plane, temporarily call its array $E$ and rescale one more time. We put mark one at infinity on a line chart and arrange that the separation of marks two and three is one.
+=polygonsecond [DEFINED] f_1=\sqrt{E_{23}/(E_{12}E_{13})},\quad f_i=1/(f_1E_{1i})\quad(i>1) :: positive end factors
+> D'_{1i}=f_1f_iE_{1i}=1 :: first row
+> D'_{23}=E_{23}/(f_1^2 E_{12}E_{13}) :: apply the two remaining factors
+> =1 :: substitute $f_1^2$
+> D'_{1i}D'_{2j}=D'_{12}D'_{ij}+D'_{1j}D'_{2i}\quad(2<i<j) :: common factors preserve equality
+> D'_{2j}=D'_{ij}+D'_{2i} :: insert the first row
+> D'_{ij}=D'_{2j}-D'_{2i}>0 :: isolate the difference
+The finite marks thus have increasing coordinates $0,D'_{23},D'_{24},D'_{25}$. Write the angle in the circle chart as $\theta_i$ with $\tan(\theta_i/2)=x_i$ for these coordinates. The half-angle sine of Chapter 31 gives the hyperbolic reading before decoration.
+=polygonproject \sin((\theta_j-\theta_i)/2)=\cos(\theta_j/2)\cos(\theta_i/2)(x_j-x_i) :: sine subtraction
+> =(x_j-x_i)/\sqrt{(1+x_i^2)(1+x_j^2)} :: positive half-angle cosines
+> \sin((\theta_i+\pi)/2)=\cos(\theta_i/2) :: angle $-\pi$ at infinity
+> =1/\sqrt{1+x_i^2} :: express in the line coordinate
+Multiplying at each finite endpoint by its square root in the denominator restores the line distances and gives ones at infinity. This realizes the temporary array by the curvature minus one calculation at @shortseparation. Undo @polygonsecond. We now have the right diagonals and the enlarged sides. Every required reduction @polygonfiveexample is nonnegative, including zero for a side already at its requested value.
+### Changing a route outside one side
+Choose $o$ strictly inside the ideal polygon. Keep the entire closed polygon hyperbolic. The exterior regions are disjoint open half-planes, each bounded by one side. Let $s$ denote arclength along that side from a fixed origin. Let $r$ be outward distance along its perpendicular geodesics. To verify the original metric in these coordinates put the side on the vertical line of the upper half-plane. At fixed $s$ the following points trace the circle perpendicular to the boundary with radius $e^s$.
+=polygonfermi [DEFINED] (x,z)=e^s(\tanh r,\operatorname{sech}r),\qquad r\ge0 :: normal coordinate chart
+> dx=e^s(\tanh r\,ds+\operatorname{sech}^2r\,dr) :: differentiate x
+> dz=e^s\operatorname{sech}r(ds-\tanh r\,dr) :: differentiate z
+> e^{-2s}(dx^2+dz^2)=ds^2+\operatorname{sech}^2r\,dr^2 :: expand using $\tanh^2r+\operatorname{sech}^2r=1$
+> (dx^2+dz^2)/z^2=dr^2+\cosh^2 r\,ds^2 :: divide by the squared height
+We want the horizontal cost to be slightly less than one far outside the side, but to reach this cheaper path one must cross a region where horizontal travel is expensive. The change has to preserve the lower curvature bound. Use a common parameter $R\ge100$ for all the exteriors, large enough for the length comparisons below.
+=polygontrough [DEFINED] T=300R,\qquad r_0=R+\operatorname{arcosh}(\cosh R/0.99) :: exterior scales
+> \cosh R<\cosh R/0.99<\cosh(R+1) :: $\cosh1>1/0.99$ and positive addition terms
+> R<\operatorname{arcosh}(\cosh R/0.99)<R+1 :: increasing inverse on positive radii
+> 2R<r_0<2R+1 :: add R
+> [DEFINED] F_0(r)=\min(\cosh r,\,0.99\cosh(r-r_0))\quad(r\in\mathbb R) :: extend over the whole line before smoothing
+> 0.99\cosh(R-r_0)=\cosh R :: evenness and the choice of $r_0$
+The second branch divided by the first decreases strictly, so this is the only switch. Each branch solves the same differential equation. The change of branch produces a downward jump of the first derivative, giving a negative point mass in the second derivative.
+=polygonjump \frac{0.99\cosh(r-r_0)}{\cosh r}=0.99(\cosh r_0-\tanh r\sinh r_0) :: subtraction formula
+> \partial_r\frac{0.99\cosh(r-r_0)}{\cosh r}=-0.99\operatorname{sech}^2 r\sinh r_0<0 :: differentiate
+> F_0'(R+)-F_0'(R-)=0.99\sinh(R-r_0)-\sinh R<0 :: the two one-sided slopes
+> F_0''=F_0+(F_0'(R+)-F_0'(R-))\delta_R :: integrate twice against a smooth compactly supported test, matching values at R
+> F_0''\le F_0 :: test against nonnegative functions
+Choose a nonnegative, nonzero smooth even bump $\xi$ supported inside $(-1,1)$. In a convolution the averaging weights must keep each hyperbolic cosine branch unchanged away from the switch. Ordinary normalization to mass one would multiply each branch by a constant greater than one.
+=polygonconvolve [DEFINED] J=\int_{\mathbb R}\xi(t)\cosh t\,dt,\quad F(r)=J^{-1}\int_{\mathbb R}\xi(t)F_0(r-t)\,dt :: normalized convolution
+> \int\xi(t)\cosh(r-a-t)\,dt=J\cosh(r-a)-\sinh(r-a)\int\xi(t)\sinh t\,dt :: subtraction formula for any shift a
+> =J\cosh(r-a) :: odd term integrates to zero
+> F(r)=F_0(r)\quad(|r-R|\ge1) :: only one branch sampled
+> F(r)\le\cosh r :: bound by the unshifted branch before averaging
+> F''(r)\le F(r) :: test @polygonjump with the translated positive bump divided by J
+For distance bounds we need lower estimates throughout the transition band. When $|r-R|<1$, every sampled radius lies between $R-2$ and $R+2$. Its distance to the shifted center is at least $R-2$ as well.
+=polygonband J\le\cosh1\int\xi(t)\,dt :: support of the bump
+> F(r)\ge0.99\cosh(R-2)\int\xi(t)\,dt/J\quad(|r-R|<1) :: lower bound both branches
+> \ge0.99\cosh(R-2)/\cosh1 :: bound the normalization
+> >0.99\cosh2 :: $R\ge100$
+> F(r)\ge0.99\quad(r\ge0) :: also true on the two separate branches
+> F(r)\ge1\quad(0\le r\le r_0-3) :: the shifted branch there is at least $0.99\cosh3$
+> F(r)\ge0.99\cosh2\quad(2\le r\le r_0-3) :: the first branch here is at least $\cosh2$
+Let $\chi$ be a smooth function taking values between zero and one, equal to one for $|s|\le T-1$ and zero for $|s|\ge T$. Each exterior gets its own adjustable $\lambda\in[0,1]$. The coefficient $f$ is the cost per unit horizontal coordinate length. The curvature calculation must allow for its dependence on both coordinates.
+=polygonadjust [DEFINED] f(r,s)=(1-\lambda\chi(s))\cosh r+\lambda\chi(s)F(r) :: interpolate
+> [DEFINED] g=dr^2+f^2 ds^2 :: metric in that exterior
+> f_{rr}=(1-\lambda\chi)\cosh r+\lambda\chi F'' :: differentiate twice in r
+> \le f :: @polygonconvolve
+The new horizontal coefficient still depends on the position along the side. We check whether its derivative in that direction affects the curvature.
+=polygoncurvature \Gamma^r_{ss}=-ff_r,\quad \Gamma^s_{rs}=\Gamma^s_{sr}=f_r/f,\quad\Gamma^s_{ss}=f_s/f :: @christoffel, other components zero
+> R^r{}_{srs}=\partial_r\Gamma^r_{ss}-\Gamma^r_{ss}\Gamma^s_{sr} :: @curvature, omit terms with vanishing factors
+> =-\partial_r(ff_r)+ff_r(f_r/f) :: substitute
+> =-f_r^2-ff_{rr}+f_r^2 :: product rule
+> =-ff_{rr} :: cancel
+> K=R^r{}_{srs}/f^2 :: sectional curvature in the two perpendicular directions
+> =-f_{rr}/f :: divide
+> \ge-1 :: @polygonadjust with $f>0$
+No derivative along the side survives in the curvature. Only the second radial derivative appears, so the bound from smoothing keeps the curvature at least minus one. The interpolation vanishes near $r=0$ in the sense that both profiles coincide with the original one there. There is thus a smooth join along the side. For fixed $R$ the new metric cannot shrink an infinite path to finite length.
+=polygoncomplete \lim_{r\to\infty}F(r)/\cosh r=0.99 e^{-r_0} :: @polygonconvolve preserves the outer branch in @polygonjump
+> m_R=\inf_{r\ge0} F(r)/\cosh r>0 :: positive limit and positive continuous ratio on compact intervals
+> m_R\cosh r\le f\le\cosh r :: convex combination
+> m_R^2g_{\rm old}\le g\le g_{\rm old} :: compare both coefficients, $m_R\le1$
+A sequence Cauchy for $g$ is Cauchy in the complete old metric by the lower estimate. The upper estimate gives convergence to the old limit in $g$ too.
+### A common end subtraction
+The modification stays away from each marked end. In @polygonfermi only the bounded range of $s$ contributes, with boundary points in a closed arc away from the two ends of the side. To check the collar on that arc use a function $u$ positive inside, vanishing with nonzero differential on the boundary. It is called a defining function.
+=polygondefining [DEFINED] u=e^{-r} :: near infinity in the exterior
+> (x,z)=e^s((1-u^2)/(1+u^2),2u/(1+u^2)) :: @polygonfermi
+> u\cosh(r-a)=(e^{-a}+e^a u^2)/2 :: exponential form
+> uf=(1-\lambda\chi)(1+u^2)/2+0.99\lambda\chi(e^{-r_0}+e^{r_0}u^2)/2 :: insert the far branch
+> u^2g=du^2+(uf)^2ds^2 :: $du=-u\,dr$
+> |du|_{u^2g}^2=1 :: inverse normal coefficient
+The compactified metric extends smoothly and is positive up to the boundary. The unit norm condition at the boundary is independent of the defining function. Indeed another positive defining function has the form $\tilde u=a u$ with smooth positive $a$ there, by taking the first-order factor in the normal coordinate.
+=polygondefchange d\tilde u=a\,du+u\,da :: product rule
+> d\tilde u|_{u=0}=a\,du|_{u=0} :: evaluate in the ambient cotangent space
+> |d\tilde u|^2_{\tilde u^2g}=a^{-2}|a\,du|^2_{u^2g}=1\quad(u=0) :: inverse metric scales inversely
+We now have a smooth compactification with unit defining differential on the whole boundary, including the unaltered neighborhoods. Choose a smooth representative of the boundary metric agreeing with the original round representative at $o$ in those neighborhoods. Graham's Lemma 2.1 and (2.2)–(2.3) give the locally unique geodesic defining function $v$ for this boundary representative. [^11] This uses the smooth compactification and the unit condition, with no curvature equation for $g$ beyond those conditions. In coordinates along its normal lines write $w$ for the boundary label.
+=polygoncollar [CITED] v^2g=dv^2+h(v,w)^2 dw^2 :: normal form with smooth $h>0$ [^11]
+> g=v^{-2}dv^2+v^{-2}h(v,w)^2dw^2 :: divide by $v^2$
+> [DEFINED] t=-\log v,\qquad dv=-v\,dt :: differentiate the new coordinate
+> g=dt^2+e^{2t}h(e^{-t},w)^2dw^2 :: substitute $v=e^{-t}$ and its differential
+> h(e^{-t},w)\to h(0,w)>0 :: smoothness on a compact collar gives uniform convergence
+> \partial_t\log h(e^{-t},w)=-e^{-t}h_v(e^{-t},w)/h(e^{-t},w) :: chain rule
+> \longrightarrow0 :: bounded quotient on the compact collar
+Local uniqueness keeps the original defining function near the marks. The radial cutoff points from $o$ therefore use the same height and end constants in both metrics. In particular the marked changes can be measured before restoring the original decorations.
+### The reduction on a single side
+A path can enter a modified region and return to the bounding side. We call this portion of the path an excursion. Measure the saving by comparing it to travel along the side between the same endpoints. We have to bound the saving even if the path reverses its horizontal direction many times.
+In one closed exterior take all rectifiable excursions $\gamma$ from $(0,a)$ to $(0,b)$ with $a<b$, including travel along the side. Reversal handles the other order since it leaves the length unchanged. Use arclength as parameter so $r,s$ are absolutely continuous on the path. Write $L_\lambda$ for length with @polygonadjust and $W=[-T,T]$ for the horizontal window. Its indicator $\mathbf1_W$ takes value one on the window and zero elsewhere.
+=polygonsaving [DEFINED] H(\lambda)=\sup_{a<b,\gamma}(b-a-L_\lambda(\gamma)) :: largest possible reduction, allowing a supremum
+> H(\lambda)\ge0 :: the segment on the side gives zero
+> [DEFINED] w(s)=1-0.01\mathbf1_W(s) :: lower weight
+> f(r,s)\ge w(s) :: @polygonband inside and the old metric outside
+> \sqrt{\dot r^2+f^2\dot s^2}\ge f|\dot s| :: drop the radial square
+> \ge w(s)|\dot s| :: lower weight
+The integral of the right side is at least its signed integral. A primitive of the step function is continuous and piecewise linear. Composing with $s$ gives the signed integral by the chain rule away from the two corners. At a time of differentiability when $s$ is at a corner, either its derivative vanishes or this visit to the corner is isolated. The isolated visits are countable, and at zero derivative the Lipschitz primitive also has derivative zero.
+=polygonwindow L_\lambda(\gamma)\ge\int_\gamma w(s)|ds| :: integrate @polygonsaving
+> \ge\int_a^b w(s)\,ds :: compare with the signed integral
+> =b-a-0.01\,\operatorname{length}([a,b]\cap W) :: integrate the two constant parts
+> b-a-L_\lambda(\gamma)\le0.01\,\operatorname{length}([a,b]\cap W) :: rearrange
+> \le0.02 T :: length of W
+> =6R :: @polygontrough
+At zero adjustment the original coefficient is everywhere at least one. The signed integral with weight one gives $L_0\ge b-a$, hence $H(0)=0$. At any adjustment a positive saving requires reaching beyond $r_0-3$, since up to that radius @polygonband gives the same lower bound one. The radial band between 2 and $r_0-3$ must then be crossed in both directions. We need a bound that charges for the radial distance while retaining the horizontal estimate there.
+=polygonbandlength |\dot s|+0.95|\dot r|=(f|\dot s|,|\dot r|)\cdot(1/f,0.95) :: separate the two directions
+> \le\sqrt{f^2\dot s^2+\dot r^2}\sqrt{f^{-2}+0.95^2} :: Cauchy–Schwarz
+> f^{-2}+0.95^2\le(0.99\cosh2)^{-2}+0.95^2 :: @polygonband and @polygonadjust on the band
+> <1 :: $\cosh2>3.7$ by the first four even terms of its power series
+> \sqrt{\dot r^2+f^2\dot s^2}\ge w(s)|\dot s|+0.95|\dot r| :: use both bounds and $w\le1$
+Each traversal contributes radial variation at least the width of the band. Off the band retain the horizontal bound of @polygonsaving. Hence the two traversals require a minimum covered length inside the window if there is to be any saving.
+=polygonreach L_\lambda(\gamma)\ge\int_\gamma w(s)|ds|+2(0.95)(r_0-3-2) :: count both traversals
+> \ge b-a-0.01\,\operatorname{length}([a,b]\cap W)+1.9(r_0-5) :: @polygonwindow
+> 0.01\,\operatorname{length}([a,b]\cap W)>1.9(r_0-5) :: assume strictly positive saving
+> 1.9(r_0-5)>3.8R-9.5 :: @polygontrough
+> >3.7R :: $R\ge100$
+> \operatorname{length}([a,b]\cap W)>370R :: divide by $0.01$
+> T-a>370R,\qquad b+T>370R :: both intervals contain the nonempty intersection
+> a<-70R,\qquad b>70R :: substitute $T=300R$
+A saving therefore requires endpoints far out toward opposite marks of this particular side. This restriction will prevent another pair of marks from benefiting from the change.
+### Choosing the exact amount of shortening
+For a fixed $R$ the profile changes continuously with the parameter $\lambda$. The issue is uniform control of the change in length when the endpoints can be arbitrarily far apart. Outside the window there is no change. For a positive saving the part of the path inside the window has bounded length, regardless of its endpoints. Denote the lengths inside and outside by $L_{\rm in}$ and $L_{\rm out}$.
+=polygoninside L_{\rm out}\ge\int_\gamma(1-\mathbf1_W(s))|ds| :: the old coefficient is at least one outside
+> \ge b-a-\operatorname{length}([a,b]\cap W) :: signed primitive as in @polygonwindow with weight $1-\mathbf1_W$
+> \ge b-a-2T :: bound the intersection
+> L_{\rm in}=L_\lambda-L_{\rm out} :: split the length
+> <b-a-L_{\rm out} :: positive saving
+> \le2T :: outside estimate
+For a second parameter $\lambda'$ write $\eta=|\lambda'-\lambda|$. Estimate the change of the ratio of length elements using the logarithm of the positive coefficient.
+=polygonparameter |\partial_\lambda\log f|=\chi(s)(\cosh r-F(r))/f :: @polygonadjust with $F\le\cosh r$
+> \le\cosh r/f :: $0\le\chi\le1$
+> \le1/m_R=:C_R :: @polygoncomplete
+> |\log f_{\lambda'}-\log f_\lambda|\le C_R\eta :: integrate in the parameter
+> e^{-C_R\eta}\le f_{\lambda'}/f_\lambda\le e^{C_R\eta} :: exponentiate
+> e^{-C_R\eta}L_{\rm in}(\lambda)\le L_{\rm in}(\lambda')\le e^{C_R\eta}L_{\rm in}(\lambda) :: compare each speed, since the unchanged radial factor one is also in the range
+> L_{\lambda'}-L_\lambda\le(e^{C_R\eta}-1)L_{\rm in}(\lambda) :: outside lengths cancel
+> \le2T(e^{C_R\eta}-1) :: @polygoninside for positive saving at $\lambda$
+For any such path the second supremum bounds its saving at the new parameter. The inequality below also holds for paths with zero or negative original saving, since $H(\lambda')\ge0$.
+=polygonsup b-a-L_\lambda\le H(\lambda')+2T(e^{C_R\eta}-1) :: add the possible change of length
+> H(\lambda)\le H(\lambda')+2T(e^{C_R\eta}-1) :: take the supremum
+> H(\lambda')\le H(\lambda)+2T(e^{C_R\eta}-1) :: use @polygoninside at $\lambda'$ and exchange parameters in @polygonparameter
+> |H(\lambda)-H(\lambda')|\le2T(e^{C_R\eta}-1) :: combine
+> 2T(e^{C_R\eta}-1)\to0\quad(\eta\to0) :: $T,C_R$ fixed and the exponential continuous
+This proves continuity even at zero and one using parameters in the closed interval. No maximizing path has been assumed.
+At $\lambda=1$ take the radial path from the side at $s=-(T-1)$ to $r=r_0$. Move along that level to $s=T-1$, then return radially to the side. The coefficient on the horizontal part is exactly $0.99$ because $\chi=1$ there and @polygonconvolve preserves the outer branch at its center.
+=polygontrial L_1=2r_0+0.99\cdot2(T-1) :: two radial legs and one horizontal part
+> H(1)\ge2(T-1)-L_1 :: evaluate the saving
+> =0.02(T-1)-2r_0 :: combine horizontal terms
+> >0.02(300R-1)-2(2R+1) :: @polygontrough
+> =2R-2.02 :: collect terms
+> >2R-3 :: compare constants
+> r_0\simeq200.01005034\quad(R=100) :: @polygontrough
+> 0.02(T-1)-2r_0\simeq199.95989933 :: use the unrounded value
+For instance this trial alone gives more than the largest required reduction in @polygonfiveexample. Choose $R$ large enough that $2R-3$ exceeds every prescribed $H_i$, with one further lower bound on $R$ below. The intermediate value theorem now gives a choice of $\lambda$ in each exterior with $H(\lambda)=H_i$, using zero when the desired reduction is zero. Each choice uses only its own exterior.
+### Comparing the ends of different sides
+An excursion can shorten a distance only if the route to its two endpoints is short enough. We compare those routes first in the original hyperbolic metric. Give a point on a tail of a side the depth $|s|$ and associate it with the ideal mark in that direction. Give a point $p_i(U)$ on the original ray from $o$ to mark $i$ depth $U$, its arclength from $o$. Write $d_0$ for the original hyperbolic distance.
+For a fixed mark move it to infinity in the upper half-plane by @eightmap. The ray and every incident side are now vertical by the geodesic description in Chapter 8. At depth $h$ each is at height $Z e^h$ by @vertical, for a fixed height $Z$ at its own origin. Let the two horizontal positions be $X_1,X_2$ and the original heights $Z_1,Z_2$. We record two ways of matching these points, the first for a uniform bound and the second for taking the ideal limit.
+=polygontail \cosh d_0=1+\frac{(X_1-X_2)^2+(Z_1 e^h-Z_2e^h)^2}{2Z_1Z_2e^{2h}} :: @halfcosh at equal depths
+> =1+\frac{(X_1-X_2)^2e^{-2h}+(Z_1-Z_2)^2}{2Z_1Z_2} :: divide by the common exponential
+> \le1+\frac{(X_1-X_2)^2+(Z_1-Z_2)^2}{2Z_1Z_2} :: $h\ge0$
+> [DEFINED] h'=h+\log(Z_1/Z_2) :: depth on the second line matching the first height for sufficiently large $h$
+> Z_2e^{h'}=Z_1e^h :: exponentiate
+> \cosh d_0=1+\frac{(X_1-X_2)^2}{2Z_1^2e^{2h}} :: @halfcosh at matched heights
+> \longrightarrow1\quad(h\to\infty) :: the numerator is fixed
+> d_0\longrightarrow0 :: continuity of the nonnegative inverse at one
+At equal depths, taking the largest of the finitely many bounds after applying the inverse hyperbolic cosine gives a constant $C_0$ independent of $R$. The origins on the sides were fixed before choosing $R$. At equal heights the distance tends to zero even if the two original depth parameters differ by a constant.
+Between two cutoff rays at distinct marks the angular separation at $o$ has a positive lower bound. Let $\sigma>0$ be the smallest sine of half of any such separation. To bound the length $d$ between points at depths $h,k$ on two rays, expand the hyperbolic cosine law using their angle $\theta$.
+=polygonends \cosh d=\cosh h\cosh k-\cos\theta\,\sinh h\sinh k :: @diskhinge
+> =\sin^2(\theta/2)\cosh(h+k)+\cos^2(\theta/2)\cosh(h-k) :: addition formulas
+> \ge\sigma^2\cosh(h+k) :: drop the nonnegative second term
+> \ge\tfrac12\sigma^2 e^{h+k} :: exponential definition
+> e^d\ge\tfrac12\sigma^2e^{h+k} :: $\cosh d\le e^d$
+> d\ge h+k-\log(2/\sigma^2) :: take logarithms
+For the same end the two points on its ray have distance $|h-k|$. Moving either point to an incident side at equal depth changes the lower bound by at most $C_0$ by the triangle inequality. Thus both estimates hold with a single constant for any of the side or cutoff points.
+=polygondepth [DEFINED] C=2C_0+\log(2/\sigma^2) :: allow two moves
+> d_0\ge h+k-C\quad\text{at distinct ends} :: @polygonends
+> d_0\ge |h-k|-C\quad\text{at the same end} :: the single-ray distance
+Now impose $R>C$ as well as the conditions following @polygontrial. None of these lower bounds on $R$ depends on the eventual choices of the adjustment parameters.
+### Excluding excursions for another pair
+Take two distinct marks and their cutoffs at a common depth $U$. The path through $o$ has length $2U$, since both radial segments stay in the polygon. A minimizing segment in the new metric exists by the complete locally compact length-space argument of §31.1, using @polygoncomplete. Its interior satisfies the smooth geodesic equation by the local minimizing argument following @geodesicorth. There are only finitely many crossings with the sides. Otherwise infinitely many intersections with a single side would accumulate on this compact segment. Neither endpoint is on a side. At the accumulation point the derivative of the normal coordinate would be zero, by difference quotients between intersections. Tangency would force coincidence by the local contraction argument after @geodesicflow, since a side remains geodesic. This contradicts the endpoints being in the interior.
+Replace every excursion by the segment of its bounding side joining its endpoints. The new path stays in the closed polygon, where length agrees with the original metric. Let $L$ denote the actual minimizing length and $L_{\rm rep}$ the length of the replacement. Count only the excursions with strictly positive saving, and denote their number by $m$.
+=polygonreplace L=L_{\rm rep}-\sum_{\text{all excursions}}\text{saving} :: subtract the increases made by replacement
+> \ge L_{\rm rep}-\sum_{\text{positive}}\text{saving} :: omit nonpositive savings
+> \ge L_{\rm rep}-6Rm :: @polygonwindow
+If none saves length, $L$ is at least the original distance. If the only positive saving is on the side joining the two chosen marks, the middle line bounds $L$ below by the original distance minus the prescribed $H_i$. We must exclude every other case.
+In the order traveled, write $h_j,k_j$ for the entering and leaving depths of successful excursion $j$. Both exceed $70R$ by @polygonreach. They are at different ends of that side. The first connector from the cutoff to the start of the first successful segment has original length at least $U-h_1-C$ by either case in @polygondepth. The last one has length at least $U-k_m-C$ by the same two bounds, now with the leaving depth and the other cutoff. Dropping the nonnegative lengths of all intermediate connectors gives the following test for two or more successes.
+=polygonmany L_{\rm rep}\ge (U-h_1-C)+\sum_{j=1}^m(h_j+k_j-C)+(U-k_m-C) :: @polygondepth on each successful replacement
+> =2U+\sum_{j=1}^{m-1}(k_j+h_{j+1})-(m+2)C :: cancel the first and last depths
+> >2U+140R(m-1)-(m+2)C :: @polygonreach for $m\ge2$
+> L>2U+140R(m-1)-(m+2)C-6Rm :: @polygonreplace
+> >2U+140R(m-1)-(m+2)R-6Rm :: $C<R$
+> =2U+(133m-142)R :: collect terms
+> >2U :: $m\ge2$
+This exceeds the route through $o$. If the one successful excursion is on a different side, at least one connector joins different ends. Denote the depth there by $b_*$, either $h_1$ or $k_1$. In that connector the difference bound used above is replaced by a sum.
+=polygonwrong (U+b_*-C)-(U-b_*-C)=2b_* :: improvement for different ends
+> L_{\rm rep}\ge 2U-3C+2b_* :: first line of @polygonmany with $m=1$ and the improved connector
+> L\ge 2U-3C+2b_*-6R :: @polygonreplace
+> >2U-3R+140R-6R :: $C<R$ and $b_*>70R$
+> >2U :: positive remaining coefficient
+Thus only the desired side can shorten its two-end distance. For each diagonal the original hyperbolic minimizing segment is still available inside the convex polygon. Its length is a matching upper bound, so the diagonals are unchanged.
+### Passing from cutoff lengths to side lengths
+For a side between marks $i,j$ let $\ell_0$ and $\ell$ be the original and modified ideal lengths using the same enlarged endpoint decorations and the common cutoff convention after @polygoncollar. Fix a single excursion of saving $S$. On the complete side replace its segment by this excursion. Match each cutoff to its side tail at equal height in the chart sending that particular mark to infinity. At both ends the tail depths tend to infinity by the formula for $h'$ in @polygontail, so eventually the inserted segment is between the chosen tail points.
+Let $B_U$ be the original length along the side between the two tail points and let $\varepsilon_U$ be the sum of their original distances to the respective cutoffs. Each of those distances tends to zero by the matched-height estimate in @polygontail. Write $d_{0,U}$ and $d_U$ for the two cutoff distances. The complete side minimizes in the original plane. In the modified metric the connectors cost at most their old lengths by @polygoncomplete.
+=polygonlimit B_U\le d_{0,U}+\varepsilon_U :: original triangle inequality
+> d_U\le\varepsilon_U+B_U-S :: use the altered path
+> \le d_{0,U}+2\varepsilon_U-S :: insert the first bound
+> d_U-d_{0,U}\le 2\varepsilon_U-S :: subtract the original distance
+> \ell-\ell_0\le-S :: @ideallength and the common cutoffs after @polygoncollar cancel the end terms, with $\varepsilon_U\to0$
+The limit was for each fixed excursion, so it remains valid on taking the supremum of its saving. On the other hand @polygonreplace and the two excluded cases gave a lower bound at every cutoff.
+=polygonmatch \ell\le\ell_0-H_i :: $H_i$ is the supremum of savings
+> d_U-d_{0,U}\ge-H_i :: at most one success, on this side
+> \ell-\ell_0\ge-H_i :: same subtractions as in @polygonlimit
+> \ell=\ell_0-H_i :: combine bounds
+> e^{\ell/2}=e^{\ell_0/2}e^{-H_i/2} :: exponentiate
+> =z_i^+(z_i/z_i^+) :: enlarged decoration and @polygonfiveexample
+> =z_i :: cancel
+All five sides have their requested values in the normalization of @polygonodd. Undoing those endpoint factors restores the full target data. The proof allowed the minimizing route to change. The geometric argument kept the diagonals fixed because of the separation of the endpoints, while the algebraic enlargement used exactly five marks.
+!LEDGER|R024|For A3204 the five inequalities @polygonfive suffice for decorated global distances at freely chosen marks on the stated disk. Necessity follows from @diskcomparison. This construction gives no sufficiency conclusion at six marks.
+### A withdrawn obstruction for a regular pentagon
+Consider instead small changes of all ten lengths at a regular vacuum pentagon. We now work only to first order. The proposed obstruction chose one large excess and four small positive ones. The issue is whether such five readings can arise from any common list of ten variations. Ma, Appendices B.4–B.5, (B.3)–(B.4) [^5], treats the regular weight identity and the crossing construction for source readings. We check the identity directly on common variations before asking where the variation came from.
+Use indices modulo five. Denote the variation of $\log D_{j,j+1}$ by $a_j$ and that of $\log D_{j,j+2}$ by $b_j$. Let $P_k$ be the derivative of the logarithmic excess @polygontest on the quartet omitting $k$. Write $u$ for the ratio of a side chord to a diagonal chord at the regular marks. Symmetry makes every side the same and every diagonal the same before decorations. Thus after dividing all entries by the common diagonal each side is $u$.
+=polygonregular u+u^2=1 :: @chiralidentity with identical chiral ratios in the normalization of @polygoncommon
+> (2u+1)^2=5 :: complete the square
+> u=(\sqrt5-1)/2 :: positive root
+> [DEFINED] \varphi=(1+\sqrt5)/2 :: golden ratio
+> u\varphi=(5-1)/4 :: multiply
+> =1 :: divide
+> \sin(2\pi/5)/\sin(\pi/5)=1/u :: @shortseparation at the two separations
+> 2\cos(\pi/5)=\varphi :: double-angle formula and $1/u=\varphi$
+For the quartet starting just after $k$, the first side product involves two adjacent chords of the pentagon. The other side product has one diagonal and one adjacent chord. Hence the two vacuum shares are $u^2$ and $u$. Applying the linear rule from §32.1 yields
+=polygonregularreading P_k=b_{k+1}+b_{k+2}-u^2(a_{k+1}+a_{k+3})-u(b_{k+4}+a_{k+2}) :: @polygonweights and @polygonderivative in this cyclic order
+> [DEFINED] r=e^{4\pi\mathrm i/5},\qquad Z=\sum_{k=1}^5 r^k P_k :: test the second Fourier harmonic
+> r^5=1 :: integer number of full turns
+> r+r^{-1}=2\cos(4\pi/5) :: add the conjugates
+> =-2\cos(\pi/5) :: supplementary angles
+> =-\varphi :: @polygonregular
+> r^3+r^2=-1-r-r^{-1} :: sum of the five powers is zero because $r\ne1$
+> =\varphi-1 :: substitute
+> =u :: values above
+Each side variation occurs three times in the five readings. Denote by $[a_j]Z$ the coefficient of $a_j$ in the linear expression $Z$, and use the corresponding notation for $b_j$. When extracting a coefficient we may take exponents modulo five because $r^5=1$.
+=polygonzero [a_j]Z=-u^2(r^{j-1}+r^{j-3})-ur^{j-2} :: choose the terms containing $a_j$
+> =-u^2r^{j-2}(r+r^{-1}+\varphi) :: factor using $1/u=\varphi$
+> =0 :: @polygonregularreading
+> [b_j]Z=r^{j-1}+r^{j-2}-ur^{j-4} :: choose the terms containing $b_j$
+> =r^{j-4}(r^3+r^2-u) :: factor
+> =0 :: @polygonregularreading
+> Z=0 :: every coefficient vanishes
+The real part of this vanishing sum, with its phase chosen to put the selected mark at one, expresses its reading in terms of the other four. The nearest two have negative real multiplier and the other two have positive real multiplier.
+=polygonbalance 0=\Re(r^{-k} Z) :: @polygonzero
+> =P_k+\Re(r)(P_{k-1}+P_{k+1})+\Re(r^2)(P_{k-2}+P_{k+2}) :: conjugate pairing of powers with real readings
+> =P_k-\tfrac\varphi2(P_{k-1}+P_{k+1})+\tfrac u2(P_{k-2}+P_{k+2}) :: @polygonregularreading with $r^{-2}=r^3$
+> P_k=\tfrac\varphi2(P_{k-1}+P_{k+1})-\tfrac u2(P_{k-2}+P_{k+2}) :: isolate the selected mark
+This identity gives both proposed restrictions as soon as all five quartet readings are nonnegative.
+=polygonwithdrawn P_k\le\tfrac\varphi2(P_{k-1}+P_{k+1}) :: drop the nonpositive term
+> P_{k-1}+P_{k+1}\ge2uP_k :: divide by $\varphi/2$
+> \sum_i P_i\ge P_k+P_{k-1}+P_{k+1} :: nonnegative remaining entries
+> \ge(1+2u)P_k :: insert the neighbor bound
+> =\sqrt5\,P_k :: @polygonregular
+> P_k\le\frac1{\sqrt5}\sum_iP_i :: divide by the positive coefficient
+To check that neither constant can be reduced in this test, put $a_{k+2}=-\varphi$ and set the other nine variations to zero. The only nonzero contributions in @polygonregularreading are the three involving this side.
+=polygonattain P_k=-u(-\varphi) :: middle side term
+> =1 :: @polygonregular
+> P_{k-1}=P_{k+1}=-u^2(-\varphi) :: third and first side terms respectively
+> =u :: $u\varphi=1$
+> P_{k-2}=P_{k+2}=0 :: no selected side appears
+> P_k/(P_{k-1}+P_{k+1})=1/(2u) :: substitute
+> =\varphi/2 :: reciprocal identity
+> P_k/\sum_iP_i=1/(1+2u) :: sum the three nonzero entries
+> =1/\sqrt5 :: @polygonregular
+The largest reading can thus be about 44.72 percent of the total in the regular case. The assertion that one could choose it larger while obeying all five nonnegative tests failed before imposing any source condition. At other positions the two side ratios change, so the cancellation in @polygonzero requires a separate test.
+!LEDGER|R054|Rejected. The first invalid line chooses five independent nonnegative excesses at the regular pentagon. Common first-order variations obey @polygonbalance even before one requires a nonnegative source. The two sharp constants in @polygonwithdrawn are for regular marks only.
+## 32.5 | One nonnegative source for all the quartets
+Suppose a detector records the change of every interval entropy on a list of fixed marks. A source that works for the first four marks can give the wrong change for the next four. We will test whether one distribution of matter fits all these readings at once. The five quartet tests suffice at five marks. At six marks a detector can pass all fifteen tests and still fail this requirement.
+!INPUT|A3205|First order here means linear in the measure. The measure itself can be of second order in a state parameter as in @polygonhessian.
+### The change seen by a quartet
+Take the marks in order $t_1<\cdots<t_N$ on a line. The common data are the variations $s_{ij}$ of the logarithms of the positive entries $D_{ij}$. For instance, multiplying one entry by $e^\lambda$ gives derivative one at $\lambda=0$. Use an increasing quartet $I=(a,b,k,l)$ and $d_{ij}=t_j-t_i$ for $i<j$. In the next calculation the symbol $\delta$ denotes the change to first order. The two side products have complementary shares of the unperturbed sum.
+=polygonreading [DEFINED] s_{ij}=\delta\log D_{ij} :: use the same pair entry in every quartet
+> s_{ij}=(3/c)\delta S_{ij} :: @polygontest for entropy data
+> [DEFINED] w_I=d_{ab}d_{kl}/(d_{ak}d_{bl}) :: first share by @polygonweights
+> 1-w_I=d_{al}d_{bk}/(d_{ak}d_{bl}) :: second share by @polygonweights
+> \delta\mathcal P_I=s_{ak}+s_{bl}-w_I(s_{ab}+s_{kl})-(1-w_I)(s_{al}+s_{bk}) :: use the first derivative in @polygonderivative on these four marks
+> [DEFINED] L_I s=\delta\mathcal P_I :: name the linear reading
+Our model uses the positive weight of @polygonmin, with the normalization common to the quartets included in the measure. For a point $p=(x,z)$ with $z>0$ the polynomial from @polygonlapse locates it relative to a chord. Write $[u]_-=\min(u,0)$, a nonpositive quantity. We use it to form the entries of one variation before taking the quartet reading.
+=polygonpoint [DEFINED] q=x^2+z^2,\qquad r_{ij}(p)=\frac{[q-x(t_i+t_j)+t_it_j]_-}{d_{ij}} :: signed entries at the point
+> r_{ij}=[-B_{ij}]_- :: expand @polygonlapse
+> r_{ij}/z=-[F_{ij}]_+ :: positive height and $F_{ij}=B_{ij}/z$
+> W_I(p)=L_I r(p)/z :: @polygonweight
+> [ASSUMED] L_I s=\int W_I(p)\,d\mu(p) :: A3205 with a single finite nonnegative measure $\mu$, in the convention of Ma (18)–(19) [^5]
+A point source of unit mass therefore gives a positive reading exactly for the open quadrilaterals containing it. On their sides and outside, the reading is zero. We integrate the bounded quartet weights. Separate integrals of all the individual entries divided by height are unnecessary.
+### The irregular pentagon
+Take $t=(0,1,2,3,11)$. Place a point source where chords 13 and 25 meet. On a chord the argument of the negative part in @polygonpoint is zero. Its two equations are linear in $q$ and $x$.
+=polygonpointfive q=2x,\qquad q=12x-11 :: substitute the two pairs
+> 10x=11 :: equate the expressions for q
+> x=11/10 :: divide by ten
+> q=11/5 :: use chord 13
+> z^2=11/5-(11/10)^2 :: subtract the squared horizontal coordinate
+> =99/100 :: positive height squared
+The same point must be used for all ten chords. In the following lists the pairs are in the order $12,13,14,15,23,24,25,34,35,45$. Multiplication by ten makes the sign decisions integral.
+=polygonpointentries [DEFINED] n_{ij}=10(q-x(t_i+t_j)+t_it_j) :: clear the denominator
+> n_{ij}=22-11(t_i+t_j)+10t_it_j :: substitute @polygonpointfive
+> (n_{ij})=(11,0,-11,-99,9,8,0,27,99,198) :: evaluate on the ten pairs
+> ([n_{ij}]_-)=(0,0,-11,-99,0,0,0,0,0,0) :: keep only negative entries
+> r_{14}=-11/(10\cdot3),\qquad r_{15}=-99/(10\cdot11) :: divide by ten times the corresponding distances
+> r_{14}=-11/30,\qquad r_{15}=-9/10 :: reduce
+No other entry contributes. To keep the common height out of the arithmetic, let $T_j=L_{I_j}r$ with $I_j$ the quartet omitting label $j$. The two surviving entries can enter as diagonals or as the side joining the first and last members of a quartet. List the side fractions first.
+=polygonfiveweights (w_{I_j})_{j=1}^5=\left(\frac{1\cdot8}{2\cdot9},\frac{2\cdot8}{3\cdot9},\frac{1\cdot8}{3\cdot10},\frac{1\cdot9}{2\cdot10},\frac{1\cdot1}{2\cdot2}\right) :: line distances in @polygonreading
+> =(4/9,16/27,4/15,9/20,1/4) :: simplify
+> (1-w_{I_j})_{j=1}^5=(5/9,11/27,11/15,11/20,3/4) :: subtract from one
+The first quartet contains neither surviving entry. The second uses both, with an exact cancellation. Omitting the fourth label gives the largest reading.
+=polygonirregular (T_j)_{j=1}^5=(0,r_{14}-\tfrac{11}{27}r_{15},r_{14}-\tfrac{11}{15}r_{15},-\tfrac{11}{20}r_{15},-\tfrac34 r_{14}) :: insert the side shares in @polygonreading
+> =(0,-\tfrac{11}{30}+\tfrac{11}{27}\tfrac9{10},-\tfrac{11}{30}+\tfrac{11}{15}\tfrac9{10},\tfrac{11}{20}\tfrac9{10},\tfrac34\tfrac{11}{30}) :: @polygonpointentries
+> =(0,0,22/75,99/200,11/40) :: evaluate
+> =\tfrac{11}{600}(0,0,16,27,15) :: extract the common factor
+The measured vector differs only by the common reciprocal height. Ratios thus cancel both this factor and the extracted one. With $\varphi=(1+\sqrt5)/2$ the regular bounds from @polygonwithdrawn can now be tested without rounding.
+=polygonfiveshares T_4/(T_3+T_5)=27/(16+15) :: compare to its neighbors
+> =27/31 :: add
+> T_4/\sum_j T_j=27/(16+27+15) :: compare to the total
+> =27/58 :: add
+> \sqrt5<7/3 :: $45<49$
+> \varphi/2<(1+7/3)/4 :: substitute the upper bound
+> =5/6 :: simplify
+> 5/6<27/31 :: $155<162$
+> 1/\sqrt5<27/58 :: compare positive squares using $3364<3645$
+The same crossing labels give two different distributions. In the irregular case the largest share is about 46.55 percent, above the regular maximum. Thus neither sharp constant for a regular pentagon applies to all shapes.
+%pentagons32
+### A finite test for a continuous distribution
+A cone of vectors is a set closed under addition and multiplication by nonnegative scalars. The possible readings form such a cone by addition and scaling of measures. A valid linear inequality on this cone is a linear functional nonnegative on every allowed vector. The equality set of such a law is a supporting face. A face of dimension one less than the space spanned by the cone is a facet. Dimensions here are measured after removing the variations invisible to every quartet.
+!Result|Crossing test and number of facets|For A3205 the test @polygoncone is necessary and sufficient. For any five marks the only facets are the five quartet inequalities. At six marks there are fifteen quartet facets and nine others, reduced to four others if the three long diagonals meet at one point. For the seven marks $(0,1,3,6,11,19,31)$ there are 35 facets using four labels, 63 using six and 192 using seven. These counts use exact computer-assisted calculations.
+The interpolation of Ma, Appendix B.5, (B.4) [^5], applies to bounded quartet weights on a convex ideal polygon. Here all quartets are drawn on the same polygon, and boundedness follows from @polygoncusp and compactness as explained just after it. We give the reduction since the requirement that all measurements use the same coefficients is essential. Change from the half-plane to Klein disk coordinates $y=(y_1,y_2)$. The disk boundary corresponds to zero height or to infinity.
+=polygonklein [DEFINED] y_1=\frac{2x}{1+q},\qquad y_2=\frac{q-1}{q+1} :: disk coordinates
+> 1-|y|^2=\frac{(q+1)^2-4x^2-(q-1)^2}{(q+1)^2} :: substitute
+> =\frac{4(q-x^2)}{(q+1)^2} :: difference of squares
+> [DEFINED] H(y)=\sqrt{1-|y|^2}=\frac{2z}{q+1} :: positive root at positive height
+> 1-y_2=2/(q+1) :: subtract
+> x=y_1/(1-y_2),\qquad z=H(y)/(1-y_2) :: invert the coordinate formulas
+The inverse exists at every point of the open disk. The factor $H$ removes the common denominator of all the signed weights. This is what makes the same straight-line interpolation work on every chord.
+=polygondiskweight H(y)r_{ij}/z=\frac2{1+q}\frac{[q-x(t_i+t_j)+t_it_j]_-}{d_{ij}} :: @polygonpoint and @polygonklein
+> =\frac{[1+y_2-y_1(t_i+t_j)+(1-y_2)t_it_j]_-}{d_{ij}} :: take the positive multiplier inside the minimum
+Each bracket changes sign on the straight chord joining its two marks, since the old semicircle equation became an affine equation vanishing at those marks. The chords divide the polygon into convex cells. On a cell the bracket is either the indicated affine function or zero. Thus $H W_I$ is affine there for every $I$. At an ideal vertex the product tends to zero since $H$ tends to zero and $W_I$ stays bounded. At finite points of the outer sides all the weights vanish since no open quartet extends that far.
+Join one vertex of each cell to its nonadjacent vertices inside the cell. For $y$ in any resulting triangle take the three nonnegative coefficients $\lambda_v$ expressing it as a weighted average of the vertices, with sum one. These are its barycentric coordinates. They are given by the areas of the three triangles formed by joining $y$ to the sides, divided by the total area. Indeed each signed area fraction is affine in $y$, is one at the opposite vertex and zero at the two others. Their sum and the resulting reconstruction of $y$ therefore agree with the desired affine functions at all three vertices. On a common side use either triangle, since the opposite coefficient vanishes. Write $\mathcal V$ for the finite crossings of the diagonals and put all unused coefficients equal to zero.
+=polygoninterpolate H(y)W_I(y)=\sum_{p\in\mathcal V}\lambda_p H(p)W_I(p) :: interpolate the affine product, dropping the zero values at ideal vertices
+> [DEFINED] b_p(y)=\lambda_pH(p)/H(y) :: $H(y)>0$ in the open disk
+> W_I(y)=\sum_{p\in\mathcal V}b_p(y)W_I(p) :: divide by the common factor
+The new coefficients must be integrable for every finite measure, even close to an ideal vertex. Include all vertices of the triangle in the next sum, with $H=0$ on the ideal ones. The lifted points $(v,H(v))$ have unit length.
+=polygonmass \left|\sum_v\lambda_v(v,H(v))\right|\le\sum_v\lambda_v :: triangle inequality
+> =1 :: barycentric normalization
+> |y|^2+\left(\sum_v\lambda_vH(v)\right)^2\le1 :: square and use the two coordinate blocks
+> \sum_v\lambda_v H(v)\le H(y) :: nonnegative roots
+> \sum_{p\in\mathcal V} b_p(y)\le1 :: divide by $H(y)$
+All coefficients are measurable and between zero and one. Extend them by zero outside the polygon, where every weight is zero. For a crossing $p$ denote its original half-plane height by $z_p$. Integrating the interpolation now replaces the source by finitely many numbers.
+=polygoncone L_I s=\sum_{p\in\mathcal V}\left(\int b_p(y)\,d\mu(y)\right)W_I(p) :: integrate the finite sum in disk coordinates
+> [DEFINED] b_p=z_p^{-1}\int b_p(y)\,d\mu(y)\ge0 :: absorb the fixed positive height
+> L_I s=\sum_{p\in\mathcal V} b_p L_I r(p)\quad\text{for every }I :: @polygonpoint
+The last line and nonnegativity are a linear feasibility test, meaning we ask if the simultaneous linear equations have a solution with these signs. For sufficiency put a mass $z_p b_p$ at each crossing. It gives exactly the required readings by @polygonpoint. If several crossings coincide, their masses add. Repeating the column changes no possible reading.
+The cone is closed. Each nonzero generator has nonnegative coordinates and at least one positive coordinate, namely its crossing quartet. Along a convergent sequence of readings that coordinate bounds the corresponding coefficient after division by the fixed positive component. There are only finitely many coefficients, so a convergent subsequence gives a representation of the limit. Replacing each atom by a smooth nonnegative density of the same mass in a shrinking disk gives convergence of every reading. Indeed the maximum change of its continuous weight on that disk tends to zero, and the masses are fixed. The cone is therefore the closure for arbitrary smooth nonnegative densities. No conclusion about realizing the atoms by a particular family of quantum states is needed.
+### Removing unobservable variations
+The dimension needed for counting facets is smaller than the number of pairs. Multiplying a vacuum entry by one positive factor per endpoint leaves the quartet ratio unchanged because each product contains every endpoint once. Moving the marks on the vacuum line leaves all excesses zero by @polygonweights. Consequently the derivatives of both operations have zero reading in @polygonreading. We show that these operations remove every invisible variation.
+We use a line coordinate in which the first three marks are $\infty,0,1$. For clarity the change of chart from finite marks is $T(u)=k(u-t_2)/(u-t_1)$ with $k=(t_3-t_1)/(t_3-t_2)>0$. This sends the first mark to negative infinity when approached from above. Distances transform by positive endpoint factors on the remaining marks. To verify that point responses transform correctly too, let $\zeta=x+\mathrm i z$ and $K=k(t_2-t_1)$. A bar denotes complex conjugation.
+=polygonchartchange T(u)=k-K/(u-t_1) :: divide the numerator
+> T(u)-T(v)=K(u-v)/[(u-t_1)(v-t_1)] :: subtract
+> \Im T(\zeta)=K z/|\zeta-t_1|^2 :: take the imaginary part
+> [DEFINED] A_{ij}=\Re[(\zeta-t_i)\overline{(\zeta-t_j)}] :: real numerator for the signed weight
+> A_{ij}=q-x(t_i+t_j)+t_it_j :: multiply
+> A'_{ij}=\frac{K^2 A_{ij}}{|\zeta-t_1|^2(t_i-t_1)(t_j-t_1)}\quad(1<i<j) :: substitute the differences in the new chart
+> d'_{ij}\Im T(\zeta)=\frac{K^2 d_{ij}z}{(t_i-t_1)(t_j-t_1)|\zeta-t_1|^2} :: multiply the new distance by the height
+> r'_{ij}/\Im T(\zeta)=r_{ij}/z :: the common multiplier is positive
+For the first mark keep the chart fixed and move that mark toward its original value from just above $t_1$. Its transformed value approaches negative infinity. The old distances and weights converge by their finite formulas since all limiting marks are distinct. In the new chart write the first coordinate as $-R$ and call the other coordinates $t_i$ again. In any quartet involving label 1 the two distances containing that label appear as a quotient.
+=polygoninfinity d_{1i}/d_{1j}=(1+t_i/R)/(1+t_j/R) :: divide by R
+> d_{1i}/d_{1j}\longrightarrow1 :: both finite coordinates are fixed
+> r_{1i}=\frac{[q-xt_i+R(x-t_i)]_-}{R+t_i} :: @polygonpoint at $-R$
+> =\frac{[(q-xt_i)/R+x-t_i]_-}{1+t_i/R} :: divide by positive R
+> r_{1i}\longrightarrow[x-t_i]_- :: take the continuous minimum as $R$ tends to infinity
+Thus in quartet ratios we may use $d_{1i}=1$. The same variation list can be used in both charts because the ratios multiplying it are unchanged. Hold the infinite mark fixed. For every finite mark $i$ subtract the endpoint variation $s_{1i}$. This makes the first row zero. On pairs of finite marks an infinitesimal velocity changes a log distance by a difference divided by the distance. A motion of a finite mark leaves the normalized distances to infinity unchanged.
+=polygoncoordinates [DEFINED] g_{ij}=d_{ij}(s_{ij}-s_{1i}-s_{1j})\quad(1<i<j) :: scale the remaining entries
+> [DEFINED] u_2=0,\qquad u_j=g_{2j}\quad(j>2) :: velocities to be subtracted
+> \delta\log d_{ij}=(u_j-u_i)/d_{ij} :: differentiate the distance
+> g_{2j}-(u_j-u_2)=0 :: remove the second row
+> [DEFINED] Q_{ij}(s)=g_{ij}-(u_j-u_i)\quad(2<i<j) :: retain the other scaled entries
+> Q_{ij}(s)=g_{2i}+g_{ij}-g_{2j} :: substitute both velocities
+This leaves only entries with neither label in the first two rows. In a quartet containing the first two marks only one such entry occurs. Write $s'$ for the list after the two subtractions.
+=polygonbasis L_{12ij}s=L_{12ij}s' :: both subtractions have zero reading
+> =-w_{12ij}s'_{ij} :: the first two rows vanish
+> =-\frac{d_{ij}}{d_{2j}}\,\frac{Q_{ij}(s)}{d_{ij}} :: @polygonweights with normalized first-label distances
+> =-Q_{ij}(s)/d_{2j} :: cancel the positive distance
+These readings vanish together exactly when the remaining list is zero. Conversely the entries of the remaining list are free, since taking it as the original list already gives zero first and second rows. The common variation space after the subtractions thus has dimension $D=\binom{N-2}{2}$. The cone is pointed, meaning it contains no full line through the origin. A vector and its negative could both be feasible only if every quartet gave zero.
+### Shapes of the pentagon and hexagon
+The ordered finite marks after zero and one have positions $A,B$ and, for the hexagon, $C$. Straight chords meeting at a common interior point cannot share a boundary endpoint. Three such chords need six different endpoints. Each must have two of the others' endpoints on each side, so the only possible triple is 14, 25, 36. A change in this incidence will change the number of facets.
+=polygonhexshape [DEFINED] a=A-1,\quad b=(B-A)/a,\quad h=C-B-b :: the last parameter is for six marks only
+> A=1+a,\quad B=A+ab,\quad C=B+b+h :: solve in order, with $a,b>0$ and $h>-b$
+> x=A,\quad q=xB :: the vertical chord 14 and semicircle 25
+> q=AB :: substitute
+> AB=A(1+C)-C :: condition to lie on 36 by @polygonpoint
+> (A-1)C=A(B-1) :: collect terms
+> C=A+A(B-A)/(A-1) :: divide and split $B-1$
+> =A+Ab :: definition of $b$
+> =B+b :: $A=1+a$
+> h=0 :: definition of $h$
+For instance $(A,B,C)=(2,3,4)$ gives a single crossing of the three chords, while $(2,3,5)$ splits it into three crossings. To use a polynomial test we want every free variable positive. If $h<0$, make mark 2 the first mark, cycling the old mark 1 to the last position. The map $T(t)=k(1-1/t)$ with $k=A/(A-1)$ sends marks 2, 3, 4 to infinity, zero and one. We check the weight when the old first mark moves across the pole.
+The ratios in @polygonreading are preserved with the labels attached to the corresponding sides. The distance between two positive finite positions acquires the factor $k/(t_i t_j)$ by @polygonchartchange. The distance from zero to $t_j$ becomes one and that from infinity to $t_j$ becomes $k/t_j$. The normalized distance between zero and infinity stays one. These are endpoint factors $\sqrt k/t_j$ at positive positions, $1/\sqrt k$ at zero and $\sqrt k$ at infinity. A cyclic shift merely permutes the two side products. For pairs not using the old first mark @polygonchartchange and @polygoninfinity give unchanged entries divided by height. For the remaining pairs put $\zeta'=T(\zeta)=x'+\mathrm i z'$.
+=polygonshift \zeta'=k-k(x-\mathrm i z)/q :: rationalize
+> z'=kz/q :: imaginary part
+> \Re[(\zeta'-k)\overline{\zeta'-T(t_j)}]=k^2/q-k^2x/(qt_j)\quad(t_j>0) :: multiply
+> \frac{\Re[(\zeta'-k)\overline{\zeta'-T(t_j)}]}{(k/t_j)z'}=(t_j-x)/z :: divide by transformed distance and height
+> (x'-k)/z'=-x/z :: use the vertical chord for $t_2=0$
+> (r'/z')_{1j}=[t_j-x]_- /z :: take the negative part in both cases, using original labels
+> (r'/z')_{1j}-(r/z)_{1j}=([t_j-x]_--[x-t_j]_-)/z :: @polygoninfinity
+> =(t_j-x)/z :: subtract the two minima
+The difference is affine in the old finite position. For a quartet $(1,i,j,l)$ only three terms of the reading see this difference. Call its weight $w$.
+=polygonshiftzero w=(t_l-t_j)/(t_l-t_i) :: @polygonreading
+> z\Delta W=(t_j-x)-w(t_i-x)-(1-w)(t_l-x) :: apply that reading to @polygonshift
+> =t_j-t_l+w(t_l-t_i) :: collect terms
+> =0 :: substitute the weight
+Thus all point readings are preserved, including those on the transformed vertical edges where the minimum in @polygonshift uses zero. The map has inverse $t=k/(k-T)$ in the open half-plane, so every source can also be moved back. To check the sign in the new chart, denote the remaining three marks by $A',B',C'$.
+=polygonshiftshape A'=k(1-1/B),\quad B'=k(1-1/C),\quad C'=k :: transform $B,C,\infty$
+> A'-1=(B-A)/[(A-1)B] :: subtract using the value of $k$
+> =b/B :: @polygonhexshape
+> B'-A'=k(C-B)/(BC),\quad C'-B'=k/C :: subtract successive positions
+> (A'-1)h'=(A'-1)(C'-B')-(B'-A') :: @polygonhexshape on the new marks
+> =bk/(BC)-k(C-B)/(BC) :: substitute differences
+> =-kh/(BC) :: use $C-B=b+h$
+> h'>0 :: $A'-1>0$ and $h<0$
+It suffices to test the positive parameters $a,b$ at five marks, the three positive parameters $a,b,h$ at six marks, and the separate case $a,b>0$ with $h=0$.
+### The matrix of crossings
+Use lexicographic order, comparing labels at the first position where they differ. The rows are indexed by increasing quartets and the columns by pairs $2<i<j$. To avoid fractions throughout the sign computation we multiply each row by a positive number $m$. Write $u,v,w,y$ for the four positions in one row, where $w$ now denotes a position. A finite crossing of the two diagonals satisfies two linear equations in $x,q$.
+=polygonmatrix q=x(u+w)-uw,\qquad q=x(v+y)-vy :: @polygonpoint for finite $u$
+> x(v+y-u-w)=vy-uw :: subtract
+> [DEFINED] m=(v-u)+(y-w)>0,\qquad X=vy-uw :: positive scale and numerator
+> mx=X :: identify the factors
+> [DEFINED] J=X(v+y)-mvy :: scaled second equation
+> J=mq :: $X=mx$
+When $u$ is infinity the first equation is replaced by the vertical line $x=w$. Set $m=1$ and $X=w$. The second equation still gives $J=mq$. All the scaled coordinates are now polynomials in the shape parameters. For finite indices $1<i<j$ put $G_{ij}=m g_{ij}(r)$.
+=polygoncolumns G_{ij}=m d_{ij}r_{ij}-d_{ij}(mr_{1i}+mr_{1j}) :: @polygoncoordinates
+> m d_{ij}r_{ij}=[J-X(t_i+t_j)+mt_it_j]_- :: @polygonpoint and positive scaling
+> mr_{1i}=[X-mt_i]_- :: @polygoninfinity and positive scaling
+> G_{ij}=[J-X(t_i+t_j)+mt_it_j]_--d_{ij}([X-mt_i]_-+[X-mt_j]_-) :: insert these entries
+> [DEFINED] Y_{p,ij}=G_{2i}+G_{ij}-G_{2j}\quad(2<i<j) :: row $m Q(r)$ at crossing $p$
+Multiplying the generators by positive numbers leaves the cone unchanged, since the corresponding coefficients can be divided by those numbers. For example, consider five marks with $a=b=1$. The first quartet crosses at $(x,q)=(1,2)$ and uses $m=1$. Here the first row can be checked directly.
+=polygonmatrixexample (G_{23},G_{24},G_{25})=(0,2,5) :: @polygoncolumns at positions $0,1,2,3$
+> (G_{34},G_{35},G_{45})=(1,4,3) :: evaluate the three remaining entries
+> Y_{1,\cdot}=(0+1-2,0+4-5,2+3-5) :: form the three differences
+> =(-1,-1,0) :: add
+> Y=\begin{pmatrix}-1&-1&0\\-1&-2&-1\\0&-1&-2\\0&0&-1\\-1&0&0\end{pmatrix} :: @polygonmatrix and @polygoncolumns for the five quartets in order
+The signs in this particular coordinate system do not say whether a quartet reading is negative. In @polygonbasis the factor converting these coordinates back to the corresponding readings is negative.
+### Certifying the signs for every shape
+A facet consists of all nonnegative combinations of the input rows on its supporting plane. In fact if even one row with a positive coefficient gave a strict inequality, the combination would also be strict. For a cone of dimension $D$ there must therefore be $D-1$ independent rows on each facet. Conversely, if $D-1$ independent rows define a plane with every row on one side and some strictly on that side, their span has the required dimension. We can test this by adding each possible last row to a determinant. The sign changes with the orientation of the plane, so both orientations must be allowed.
+The computation retains integer coefficients of each monomial in $a,b,h$. Omit $h$ at five marks and set it to zero before expanding in the concurrent case. For each addition combine coefficients of equal powers. For multiplication add the exponent lists and multiply the coefficients, then combine equal powers. Every monomial in the remaining positive parameters is positive. Thus a list of nonnegative coefficients with at least one strictly positive entry proves strict positivity throughout the case. A list of nonpositive coefficients with at least one strictly negative entry proves strict negativity. An empty list after removing zeros proves identical vanishing. Mixed signs give no conclusion.
+For each argument of a negative part in @polygoncolumns check that the mixed case does not occur. Keep a negative polynomial unchanged and put zero for a positive or zero polynomial. After forming every row, check that every exponent of every individual variable is at most three. To compute larger determinants, let $I=(i_1<\cdots<i_l)$ list row numbers. The minor $B_I$ uses those rows and the first $l$ columns. Removing its last column and any one row leaves a minor from the preceding size.
+=polygonminor [DEFINED] B_\varnothing=1 :: determinant of size zero
+> B_I=\sum_{j=1}^l(-1)^{l+j}Y_{i_j,l}B_{I\setminus\{i_j\}} :: expand the determinant along the last column
+> B_{\{i\}}=Y_{i,1} :: case $l=1$
+> B_{\{i,k\}}=-Y_{i,2}Y_{k,1}+Y_{k,2}Y_{i,1}\quad(i<k) :: case $l=2$
+> B_{\{1,2\}}=-(-1)(-1)+(-2)(-1) :: @polygonmatrixexample
+> =1 :: arithmetic
+Tabulate these polynomials for all row subsets at each size up to $D$. At size $D$, one strictly signed minor already proves full dimension. To test the plane through a list $I$ of size $D-1$, append row $j$ to it for every $j$ outside the list. Moving $j$ from sorted order to last place takes one swap for each larger index in the list.
+=polygonextension [DEFINED] n_j=\#\{i\in I:i>j\} :: count the swaps
+> [DEFINED] E_j=(-1)^{n_j}B_{I\cup\{j\}} :: each swap reverses the sign
+> E_j=\det\begin{pmatrix}Y_I\\Y_j\end{pmatrix} :: the appended row is now last
+A pair of certified opposite signs excludes the plane for every shape in the case. If all extensions are identically zero, the original rows are dependent. Otherwise independence would give a plane containing all rows, contrary to full dimension. In every remaining test the calculation checks that no mixed extension remains. Thus a nonzero extension certifies independence and all strict extensions agree in sign. Record the set of input rows on the plane by including $I$ and every $j$ with zero extension. Discard repeated sets, since the independent rows determine their plane.
+The following table gives the intermediate counts. The first four numeric columns count maximal minors by coefficient sign. The question mark means mixed signs. The next three count lists rejected for opposite signs, discarded for dependence and found supporting before removing repeats. The last column counts distinct facets.
+=polygonsigntable \begin{array}{c|rrrr|rrr|r}&+&-&0&?&\text{opp.}&\text{dep.}&\text{supp.}&\text{facets}\\5&0&10&0&0&5&0&5&5\\6,\ h>0&2033&1381&1561&30&1905&276&822&24\\6,\ h=0&1361&923&2715&6&1434&954&615&19\end{array} :: exact coefficient loops in the chapter script
+> 2033+1381+1561+30=5005 :: total six-row minors for $h>0$
+> 5005=\binom{15}{6} :: all six-row subsets
+> 1905+276+822=3003 :: total five-row tests for $h>0$
+> 3003=\binom{15}{5} :: all five-row subsets
+The thirty mixed minors in the middle row require no sign guess. Any proposed facet involving a mixed extension has already failed because two other extensions have opposite signs. The same check rejects every such proposal involving one of the six mixed minors at concurrence. To recover a law, use $Q(s)$ as the last row in @polygonextension and multiply by the sign of any strict extension for that plane.
+### Which facets are quartet tests
+Each quartet vanishes on exactly those rows whose crossings lie outside its open quadrilateral by @polygonpoint. The membership list stays fixed over each connected parameter range above. A crossing already on either of its own two defining chords stays there. Hitting a third chord would require the triple in @polygonhexshape. It is absent throughout the positive case and persists throughout the concurrent case. Two distinct chords sharing an endpoint cannot meet inside. The crossing points move continuously because @polygonmatrix has a positive denominator and the crossing heights stay positive for distinct alternating endpoints. These facts exclude any change in the membership lists.
+For each case set the free positive parameters to one. Evaluate every quartet on each row with first and second rows of the variation zero, using @polygoncoordinates to divide the remaining entries by their distances. Compare its zero set to the recorded sets in @polygonsigntable. The five tests match five distinct sets at five marks. At six marks the fifteen tests match fifteen distinct sets in both cases. For the extra facets the number of crossing labels on each plane, counting repeated crossings separately, gives a further check.
+=polygonextras 24-15=9 :: extra facets away from concurrence
+> 9=3+6 :: three planes with five crossing labels and six with six, by the row tests
+> 19-15=4 :: extra facets at concurrence
+> 4=3+1 :: three planes with nine crossing labels and one with six, by the row tests
+The additional inequalities need all six labels. To explain why, we describe the set of valid linear inequalities. Represent such a law by a column $u$, so every crossing row $v$ satisfies $vu\ge0$. These columns form the dual cone. An extreme ray consists of the nonnegative multiples of a nonzero law that can only be decomposed as a sum of valid laws proportional to it. A row is active when its evaluation is zero.
+Select $D$ independent input rows as a matrix $M$. For a nonzero valid law, $Mu$ is nonnegative and has at least one positive entry since $M$ is invertible. Scale the law so the entries of $Mu$ sum to one. The resulting section is closed and bounded since $Mu$ lies in the unit simplex and the inverse matrix is fixed. If the active rows have rank less than $D-1$, there is a nonzero direction annihilated by those rows and by the normalization row. Both small signs of a displacement along it remain feasible because every inactive inequality is strict and there are finitely many. Extend the line in each direction until it first meets an additional equality. The endpoints exist by boundedness and closedness. Their active ranks increase because the added row changes along the line. The original point is a weighted average of these endpoints.
+Repeating this decomposition terminates by the rank increase. At rank $D-1$ the common null space has dimension one and normalization fixes the point. Every summand of a valid law there must vanish on its active rows, so lies on its ray. Thus extreme rays correspond exactly to facets, and every valid law is a nonnegative sum of facet laws.
+A law using fewer than six labels must hold for every point source on those labels because the source can be placed at that point with the other labels present as well. Invisible endpoint and position changes on those marks can also be made with the other marks fixed. Such a law therefore belongs to the dual just described on at most five marks. For four marks @polygonbasis gives one coordinate and @polygonpoint a strict source, hence just one facet law. Fewer marks have no quartet, and the two row removals leave no other coordinate. The five-mark result gives only quartet laws. Their extensions to the full list cannot produce any of the other extreme rays.
+### Seven fixed marks
+Take $(0,1,3,6,11,19,31)$ in that order. For this one shape all positions are rational. There are 35 crossings indexed by quartets and ten coordinates after @polygonbasis. Use the ten readings $L_{12ij}$ themselves as coordinates. They remain independent in the original finite chart by @polygonchartchange and the first-mark limit in @polygoninfinity. The positive height can again be absorbed into the coefficient of a crossing.
+=polygonsevenmatrix x=(vy-uw)/(v+y-u-w) :: finite case of @polygonmatrix
+> q=x(v+y)-vy :: second semicircle
+> [DEFINED] v_{p,ij}=L_{12ij}r(p)\quad(2<i<j) :: compute the ten entries by @polygonpoint
+> x=(1\cdot6-0\cdot3)/(1+6-0-3) :: first quartet
+> =3/2 :: simplify
+> q=(3/2)(1+6)-6 :: substitute
+> =9/2 :: simplify
+All 35 rows can be formed in this way without taking a square root. In the rest of the calculation $v$ denotes a whole row. The script clears its denominators and divides by the positive greatest common divisor of the resulting integers. Neither operation reverses an inequality.
+We find every extreme ray of the dual cone by imposing these rows one at a time. Starting in lexicographic order, include a row in $M$ whenever it raises the rank. The check reaches rank ten. For just these ten constraints the column $Mu$ can be any nonnegative vector. Its extreme rays are the coordinate axes in the positive direction since two positive entries could be separated. Thus the columns of $M^{-1}$ give the first ten rays in the original coordinates.
+Insert the remaining rows in lexicographic order. For the new row $v$ retain each old ray $u$ with $vu\ge0$. Such a ray stays extreme because it was already extreme in a larger set. New rays can only occur on $vu=0$. In fact, away from this plane the active rows have not changed, so the rank test gives only old rays. For two old rays $p,n$ with $vp>0>vn$, the following positive combination is on the new plane.
+=polygonnewray [DEFINED] u=(vp)n-(vn)p :: both coefficients are positive
+> vu=(vp)(vn)-(vn)(vp) :: apply the new row
+> =0 :: equal products
+Only some pairs give new extreme rays. To tell which, keep for each old ray the list of old rows where it gives zero. Intersect the two lists. Skip the pair if any third old ray vanishes on every row in the intersection. Otherwise add the combination in @polygonnewray. Clear denominators, divide by the positive greatest common divisor and retain one copy. Recompute the zero lists after every insertion.
+For the justification, use the bounded section defined by $M$ above. At a point with exactly a given set of old active rows, directions preserving their equalities and normalization permit small displacements of both signs. At a new extreme point there must have been exactly one such independent direction. Zero directions would give an old extreme point, and two or more would leave at least one after imposing the one new equality. The old section cut out by those active rows is therefore a segment. Its two endpoints are old extreme points, since in any convex decomposition the same zero evaluations must hold. The new equality cuts strictly between them, giving the two signs used in @polygonnewray.
+Conversely, at an interior point between two old extreme points the active rows are exactly their common ones. The normalized set cut out by these equalities is generated by the old extreme points satisfying them, by the rank argument above. If there is no third such point, the set is a segment and the cut gives a new extreme point. If there is a third one, it cannot be collinear with the first two since a middle point would not be extreme. The resulting two or more independent directions exclude a new extreme point there. This proves the pair test, including the case when other old rays lie on the new plane.
+For each final column check nonnegativity on all 35 rows and rank nine for the active rows. Expand its linear combination of quartets before counting which labels occur. A pair with total coefficient zero contributes neither of its labels.
+=polygonsevencount [DEFINED] V(s)=\sum_{2<i<j}u_{ij}L_{12ij}s :: return to the pair variations
+> \begin{array}{c|rrrr|r}\text{labels used}&4&5&6&7&\text{total}\\\text{extreme rays}&35&0&63&192&290\end{array} :: rational row insertions and expansion by @polygonreading
+> \begin{array}{c|rrrrrrr}\text{active rows}&9&10&11&12&13&14&15\\\text{seven-label rays}&12&40&60&38&27&9&6\end{array} :: count the zero lists for the last group
+> 12+40+60+38+27+9+6=192 :: sum the frequencies
+On four labels an admissible law is a nonnegative multiple of their quartet by the restriction argument after @polygonextras. The count of 35 distinct four-label rays therefore exhausts the 35 possible quartets. A seven-label extreme law cannot be built by adding valid laws on proper subsets with nonnegative coefficients. Every nonzero contribution to such a sum would have to be proportional to the seven-label law, hence use all seven labels. The census concerns only the displayed positions.
+### Passing every quartet but failing the common test
+Choose any facet other than a quartet at six or seven marks and let $v$ be its coefficient vector in the original list of pairs. Add all crossing variations $r(p)$ on that facet to obtain $s_0$. Every quartet is strictly positive on this sum. If a quartet vanished, all the rows in the sum would lie on its plane by nonnegativity. They already span a facet, so the quartet plane would coincide with the chosen plane. The quartet law is nonzero on at least its own crossing.
+We need a displacement that makes the extra reading negative while leaving room in all the strict inequalities. At least one quartet has nonzero evaluation on the vector $v$ itself. Otherwise $v$ would be an invisible variation by @polygonbasis, and the chosen law would vanish on $v$, contradicting its positive squared length.
+=polygonstrict [DEFINED] \delta=\min_I L_I s_0>0,\qquad M_*=\max_I |L_I v|>0 :: finitely many quartets
+> [DEFINED] \lambda=\delta/(2M_*),\qquad s=s_0-\lambda v :: choose a common displacement
+> L_I s=L_I s_0-\lambda L_I v :: linearity
+> \ge\delta-\lambda M_* :: use both bounds
+> =\delta/2 :: substitute the displacement size
+> v\cdot s=v\cdot s_0-\lambda v\cdot v :: expand
+> =-\lambda\|v\|^2 :: the chosen facet vanishes on every term of $s_0$
+> <0 :: positive step and nonzero vector
+These formal variations pass every quartet and fail the common source test. We have not constructed a state producing them.
+!LEDGER|R023|For A3205 the exact computer-assisted facet counts give additional six-label obstructions and, for the fixed seven positions in @polygonsevenmatrix, seven-label obstructions. The tests apply to first-order common variations.
+
+## exercises | Exercises
+### 1. A local energy reading
+At one interior point take the scalar field value to be one and both the spatial gradient and the normal derivative to be zero. With the normalization of §32.1, compute the energy density for dimensions $3/2$, $2$ and $3$. Explain why a negative reading at this point alone cannot establish the sign of the second variation.
+### 2. A check on the cubic coefficient
+For the two-boson state of A3202 use the calculated cubic entropy coefficient $1/(54\pi)$. For three adjacent equal short arcs and their complement, what is the ratio of the cubic coefficient in the excess to that in the entropy? Which of the six intervals supplies the factor of $27$?
+### 3. The baseline on an equal cut
+For the single-charge sum at zero coupling and twelve sites, take the equal-quarter raw excess and ground excess in @polygonsinglevalues. Recover the difference in nats between the half-ring entropy change and the quarter-ring entropy change, using @polygonchain. Does the ground subtraction increase or decrease the magnitude of the negative excess?
+### 4. A shortcut and its minimum span
+With $R=100$ in @polygontrough, suppose an excursion between two points of one side stays in that side’s closed exterior and saves positive length. Find a lower bound on how far each endpoint must be from the chosen origin along the side. Compare with the actual reduction provided by @polygontrial at full adjustment and the largest requested reduction in @polygonfiveexample.
+### 5. Three candidate diagonals
+For A3205 use the marks $(-3,-2,-1,2,3,t)$ at $t=6$ and $t=7$. Find the intersection of the first two long diagonals, test the third one there and give the number of facets in each case.
+## solutions | Worked solutions
+<details><summary>1. A local energy reading</summary>
+Only the mass term contributes to this particular reading.
+=polygonanswerone e=\tfrac12m^2 :: insert $q=1$, $p=0$ and $\nabla_h q=0$ in @polygonenergy
+> =\tfrac12\delta(\delta-2) :: @polygonnormal
+> e_{3/2}=\tfrac12\cdot\tfrac32\cdot(-\tfrac12) :: first dimension
+> =-3/8 :: multiply
+> e_2=\tfrac12\cdot2\cdot0=0 :: second dimension
+> e_3=\tfrac12\cdot3\cdot1=3/2 :: third dimension
+The first reading is negative. The integral in @polygonhessian samples the whole quadrilateral with a position-dependent weight. Positive contributions elsewhere can enter that integral, and the chiral term can contribute separately.
+</details>
+<details><summary>2. A check on the cubic coefficient</summary>
+The long side from the first to the fourth mark spans three short arcs. Its cube enters the side product which contains the middle arc. Use the limiting weights and the power sum already calculated in @polygonshape.
+=polygonanswertwo (3\ell)^3=27\ell^3 :: cube the long length
+> C_{\rm excess}=(3/c)F_3 C_{\rm entropy} :: @polygoncubic for the two coefficients
+> C_{\rm excess}/C_{\rm entropy}=(3/c)F_3 :: the supplied entropy coefficient is nonzero
+> =\tfrac32(-11/2) :: insert $c=2$ and the cubic power sum
+> =-33/4 :: multiply
+> C_{\rm excess}=-(33/4)/(54\pi) :: restore the calculated coefficient
+> =-11/(72\pi) :: cancel three
+The entropy coefficient is positive, but the long side enters the excess with negative weight.
+</details>
+<details><summary>3. The baseline on an equal cut</summary>
+Write $\Delta S(m)$ for the entropy in the single-charge sum less that in the half-filled state on the same $m$ sites. In this example the diameter spans six sites and the quarter spans three.
+=polygonanswerthree \Delta\mathcal P=6[\Delta S(6)-\Delta S(3)]-\log2+\log2 :: subtract the equal-cut formulas in @polygonchain
+> =6[\Delta S(6)-\Delta S(3)] :: cancel the common constant
+> \Delta\mathcal P\simeq-0.211005-0.011118 :: @polygonsinglevalues at twelve sites
+> =-0.222123 :: subtract the rounded readings
+> \Delta S(6)-\Delta S(3)=\Delta\mathcal P/6 :: isolate the difference
+> \simeq-0.03702 :: divide in nats
+The ground excess is positive here. Subtracting it increases the magnitude of the negative reading.
+</details>
+<details><summary>4. A shortcut and its minimum span</summary>
+The excursion has to cross the radial band twice. Use the covered interval bound to test whether a path staying near the origin can help.
+=polygonexfour a<-70\cdot100,\qquad b>70\cdot100 :: @polygonreach
+> a<-7000,\qquad b>7000 :: multiply
+> b-a>14000 :: subtract
+> T-1=300\cdot100-1 :: @polygontrough
+> =29999 :: arithmetic
+The trial route has endpoints at depths 29999. At full adjustment its reduction exceeds the largest target in the five-side example.
+=polygonextrial S=0.02\cdot29999-2r_0 :: @polygontrial
+> \simeq199.95989933 :: unrounded $r_0$ at $R=100$
+> \max_i H_i\simeq2.05858 :: @polygonfiveexample
+The trial proves a lower bound on the supremum of the reduction in one exterior. The exclusion of routes in other exteriors also requires the separate choice $R>C$ after @polygondepth.
+</details>
+<details><summary>5. Three candidate diagonals</summary>
+The long diagonals are 14, 25 and 36. The first two have fixed endpoints, so the crossing can be used for both values of $t$.
+=polygonexfive q=-x+6,\qquad q=x+6 :: @polygonpoint on 14 and 25
+> 2x=0 :: subtract the two equations
+> x=0 :: divide by two
+> q=6 :: substitute
+> z=\sqrt6 :: positive height with $z^2=q-x^2$
+The last diagonal contains the crossing precisely when its semicircle equation holds there.
+=polygonexsix q=x(t-1)+t :: chord 36
+> 6=t :: insert the crossing data
+Thus $t=6$ gives the concurrent case with nineteen facets. At $t=7$ the three chords do not meet at a single point, so there are twenty-four facets by @polygonsigntable.
+</details>

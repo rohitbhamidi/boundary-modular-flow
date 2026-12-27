@@ -1,0 +1,41 @@
+#rtpair .rt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(245px, 1fr);
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 16px;
+  font: 500 15px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+#rtpair svg {
+  display: block;
+  width: min(100%, 380px);
+  margin: auto;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 20px;
+  font-weight: 650;
+}
+#rt-ends circle { stroke: var(--paper); stroke-width: 1.5px }
+#rt-ends text { font-size: 18px; font-weight: 550 }
+#rtpair .rt-key { display: flex; gap: 10px; align-items: center; color: var(--sea) }
+#rtpair .rt-key::before { content: ''; width: 40px; border-top: 3px solid }
+#rtpair .rt-dashed { color: var(--rust); margin-top: 5px }
+#rtpair .rt-dashed::before { border-top-style: dashed }
+#rtpair label { display: flex; justify-content: space-between; margin-top: 16px; font-size: 15px }
+#rt-angle { display: block; width: 100%; height: 40px; margin: 0; padding: 0; accent-color: var(--sea); cursor: pointer }
+#rtpair .switches { margin: 0; gap: 8px }
+#rtpair .switches button { flex: 1; min-height: 40px }
+#rtpair output { display: grid; gap: 2px; font-size: 15px; font-weight: 500 }
+#rtpair output strong { font-size: 17px }
+#rtpair .rt-diff { white-space: nowrap }
+#rtpair sub { line-height: 0 }
+@media (max-width: 630px) {
+  #rtpair .rt-layout { grid-template-columns: minmax(0, 1fr) }
+  #rtpair svg { max-width: 300px }
+  #rtpair .rt-panel { width: min(100%, 350px); margin: auto }
+}
+@media print {
+  #rtpair .switches { display: none }
+}

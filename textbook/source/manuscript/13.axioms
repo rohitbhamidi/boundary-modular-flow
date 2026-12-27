@@ -1,0 +1,28 @@
+A201
+A202
+A203
+A602
+A603
+A702
+A904
+A905
+A906
+A907
+A940
+A941
+A942
+A943
+A944
+A1101
+A1102
+A1103
+A1104
+A1105
+A1106
+A1107
+A1301|Detector model|Reference supports|For the finite illustration use a pure unit amplitude table as in A201 with the right action of A203. The two reference matrices are positive of trace one. Restrict to their supports and require every nonzero amplitude to lie on those supports. Use natural logarithms as in A202.|Two faithful two-level calibrations and a pair of spins. An outcome unused by the preparation may still carry positive reference probability.|A zero column weight with a nonzero amplitude prevents right division by the fourth root.
+A1302|Field hypotheses|Two endpoint factors|Use the common standard representation of A1101 with separated vacuum intervals on the net of A1102 and A1103, factoriality A1106 and two-interval duality A1107. Assume A602, A603 and the finite full thermal trace A702. Chapter 10D supplies the interval motion and reflection. Take the faithful normal products and the vacuum as in §11.3. The endpoint fourth norms there are finite.|Two faithful finite matrix references model the density actions. This example does not verify the field hypotheses. No field realization is needed for the separate matrix calculation.|Without the finite heat traces the endpoint construction in §11.3 does not give the two finite bounds used for interpolation. Without duality the complementary product need not be a state on the full commutant.
+A1303|Convention|Angular frequency|For real time use the measure of A940, here in dimensionless modular units. Keep the signs of A941 with one cycle equal to two pi radians. Thus the forward phase is $e^{-\mathrm i t\xi}$ and the returning integral has measure $d\xi/(2\pi)$.|A phase that advances one radian per unit time has angular frequency one.|Omitting the factor in the returning measure changes the mass of the averaging kernel.
+A1304|Mathematical premise|Signals with bounded spectra|Begin with finite sums of fixed fourth-norm vectors times inverse transforms of smooth, compactly supported scalar spectra. The initial tests may avoid zero. The sharp projections also use bounded restrictions of these spectra. The time integrals use A904–A906, with strong measurability understood as approximation almost everywhere by simple functions.|A smooth frequency band between one and two carried by a fixed two-level transition.|For a general finite fourth-norm signal the spectral integral need not be absolutely convergent. The extension in §13.3 needs approximation.
+A1305|Cutoff convention|Autocorrelation|Use a nonzero smooth real function of compact support as the seed for the frequency cutoff. Its normalized overlap with a translated copy produces the cutoff.|Take $\exp(-1/(1-u^2))$ on $\lvert u\rvert<1$ and zero elsewhere.|The zero function cannot be normalized. An arbitrary frequency cutoff need not produce nonnegative time weights.
+A1306|Example convention|Three frequency lines|Use dimensionless time over a full period of length $2\pi$. Average with uniform weight $dt/(2\pi)$. The angular frequencies in this example are zero, one and two.|The three amplitudes $-1/4,1,1$ with the first line then blocked.|A shorter averaging interval need not cancel the cross terms.

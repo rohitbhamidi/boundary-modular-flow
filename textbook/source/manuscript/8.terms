@@ -1,0 +1,98 @@
+8-frame|local inertial frame|X^a|8.1|Freely falling coordinates in which the metric at the chosen event has its flat form and all its first derivatives vanish.|X|local inertial frames,freely falling frame,freely falling laboratory
+8-light|speed of light|v|8.1|Limiting speed in a local inertial frame. In SI units it is exactly 299792458 meters per second.|v|physical speed of light
+8-coordinates|spacetime coordinates|x^\mu|8.1|Labels of an event in a chosen coordinate patch. Superscripts on these coordinates label directions.||coordinate patch
+8-flat|flat metric|\eta_{ab}=\operatorname{diag}(1,-1,-1,-1)|8.1|Metric in the local frame of the four-dimensional example. Timelike displacements have positive squared interval in this convention.|η|Minkowski metric
+8-metric|metric|g_{\mu\nu}|8.1|Symmetric, nondegenerate bilinear form on tangent vectors at each event. It specifies the squared interval of an infinitesimal displacement.|g|metric components
+8-interval|spacetime interval|d\sigma^2=g_{\mu\nu}dx^\mu dx^\nu|8.1|Signed squared interval between neighboring events. Lightlike displacements give zero in either sign convention.|σ|squared interval,line element
+8-time|proper time|d\tau=\sqrt{d\sigma^2}/v|8.1|Elapsed time measured by a clock along its timelike path. The formula here uses the sign convention of the Schwarzschild example.|τ|
+8-length|proper length|\sqrt{-d\sigma^2}|8.1|Length element on a spacelike curve for the four-dimensional sign convention. The length of a spatial path is its integral.||proper distance,proper length element
+8-transport|parallel transport|dV^\rho=-\Gamma^\rho_{\mu\nu}V^\nu dx^\mu|8.1|Transport of a vector along a path that keeps its local inertial components unchanged to first order at each step.|V|
+8-connection|connection|\Gamma^\rho_{\mu\nu}|8.1|Rule for differentiating vectors along a curve and comparing them by parallel transport. This chapter uses the symmetric connection compatible with the metric.|Γ|connection coefficients,Christoffel symbols
+8-inverse|inverse metric|g^{\mu\nu}|8.1|Inverse matrix of the metric components. Contracting it with a covector raises the index to give a vector.||
+8-affine|affine parameter|\lambda|8.1|Parameter along a geodesic for which the tangent is parallel transported. Constant rescaling and translation preserve this property.|λ|
+8-geodesic|geodesic|\ddot x^\rho+\Gamma^\rho_{\mu\nu}\dot x^\mu\dot x^\nu=0|8.1|Curve carrying its tangent by parallel transport in an affine parameter. For non-null curves this is the condition that proper length or elapsed proper time be stationary with fixed endpoints.||geodesics,geodesic equation
+8-speed|squared tangent norm|B=g_{\mu\nu}\dot x^\mu\dot x^\nu|8.1|Metric evaluated on the tangent twice. It is constant along an affinely parametrized geodesic and may have either sign or vanish.|B|
+8-curvature|curvature|R^\rho{}_{\sigma\mu\nu}|8.1|Tensor measuring the difference between parallel transports taken in opposite orders per unit coordinate area in the small-loop limit.|R|curvature tensor,Riemann tensor
+8-ricci|Ricci tensor|R_{\sigma\nu}=R^\rho{}_{\sigma\rho\nu}|8.1|Contraction of the curvature tensor between its upper index and the first direction of transport. Its vanishing still permits nonzero curvature.||Ricci components
+8-scalar|scalar curvature|R=g^{\mu\nu}R_{\mu\nu}|8.1|Trace of the Ricci tensor formed with the inverse metric. Its sign depends on the conventions for the metric and the curvature tensor.||Ricci scalar
+8-einstein|Einstein equation|R_{\mu\nu}-\frac12g_{\mu\nu}R+\Lambda g_{\mu\nu}=\frac{8\pi G_{\rm N}}{v^4}T_{\mu\nu}|8.1|Classical field equation for the metric in four dimensions. It relates spacetime curvature to the cosmological term and the energy and momentum of matter.||Einstein equations,field equations
+8-newton|Newton constant|G_{\rm N}|8.1|Gravitational coupling in four spacetime dimensions. In SI units it sets the strength of the inverse-square force between masses.|G|Newton’s constant,gravitational constant
+8-lambda|cosmological constant|\Lambda|8.1|Constant multiplying the metric in the field equation. The asymptotically flat Schwarzschild example takes it to be zero.|Λ|cosmological term
+8-stress|stress-energy tensor|T_{\mu\nu}|8.1|Matter source of the gravitational field. Its components describe energy and momentum densities, fluxes and stresses.|T|matter stress
+8-vacuum|vacuum equation|R_{\mu\nu}=0|8.1|Equation for the exterior of the spherical body when both the matter tensor and the cosmological constant vanish.||vacuum equations
+8-schwarzschild|Schwarzschild solution|f(r)=1-r_s/r|8.1|Static, spherically symmetric vacuum metric approaching flat spacetime at large radius. The function f gives the time coefficient in the exterior coordinates.|f|Schwarzschild metric
+8-radius|area radius|r|8.1|Radial coordinate defined so that a sphere of symmetry has area four pi times the squared radius.|r|areal radius,radial coordinate
+8-coordinate-time|static time|x^0=vt|8.1|Exterior time t normalized to the reading of a stationary clock far away. The zeroth coordinate is this time multiplied by the speed of light.|t|coordinate time
+8-angles|spherical angles|\theta,\phi|8.1|Polar angle from a chosen axis and azimuth about that axis on each sphere of symmetry.|θ ϕ φ|polar angle,azimuth
+8-mass|black hole mass|M_{\rm BH}|8.1|Mass determined by matching the far-field acceleration to Newton’s law. The rest energy is the mass times the squared speed of light.|M|mass parameter
+8-schwarzschild-radius|Schwarzschild radius|r_s=2G_{\rm N}M_{\rm BH}/v^2|8.1|Area radius of the horizon for an uncharged, nonrotating black hole. The static time coefficient vanishes there.||horizon radius
+8-ingoing|ingoing coordinate|w=x^0+r+r_s\log\lvert r/r_s-1\rvert|8.1|Coordinate constant along ingoing radial light rays. The metric in the ingoing chart is regular across the future horizon.|w|advanced coordinate
+8-causal|causal curve|-|8.1|Path with timelike or lightlike tangent. Future causal paths describe the possible directions of signal propagation.||causal curves,future causal curves
+8-horizon|horizon|r=r_s|8.1|Boundary of the region from which future signals can escape to the chosen exterior. In the Schwarzschild example outgoing radial light rays on the horizon stay on it.||event horizon
+8-euclidean|Euclidean time|t_{\rm E}|8.2|Real coordinate obtained by continuing the static time to a negative imaginary value. The exterior metric becomes positive after reversing its overall sign.||imaginary time
+8-polar|near-horizon coordinate|\rho=2\sqrt{r_s(r-r_s)}|8.2|Radial variable in the Euclidean geometry. Its ratio to proper radial distance from the horizon tends to one as the horizon is approached.|ρ|
+8-nonextremal|nonextremal horizon|f'(r_s)\ne0|8.2|In this static example a horizon where the time coefficient has a simple zero. The Euclidean radial and time directions form a polar plane near the horizon.||
+8-period|Euclidean period|P_{\rm E}=4\pi r_s/v|8.2|Period of Euclidean time required to make the origin of the radial and time plane smooth. The temperature calculation uses time normalized at infinity.|P|time period,thermal period
+8-temperature|horizon temperature|\Theta_{\rm H}=\hbar v/(4\pi k_{\rm B}r_s)|8.2|Temperature assigned with respect to time at infinity for the Schwarzschild solution under the semiclassical thermal prescription. It decreases as mass increases.|Θ|Hawking temperature
+8-planck|reduced Planck constant|\hbar|8.2|Planck constant divided by two pi. It relates the Euclidean period to the reciprocal thermal energy.|ℏ|
+8-boltzmann|Boltzmann constant|k_{\rm B}|8.2|Constant that converts temperature to energy by multiplication. It also converts entropy in nats to joules per kelvin.|k|
+8-law|first law|v^2\,dM_{\rm BH}=k_{\rm B}\Theta_{\rm H}\,dS_{\rm BH}|8.2|For nearby stationary, neutral, nonrotating black holes the energy change equals temperature times the change in physical entropy.||thermodynamic first law
+8-area|horizon area|\mathcal A_{\rm hor}=4\pi r_s^2|8.2|Area of a spherical cross section of the Schwarzschild horizon. It grows as the square of the mass.|𝒜|area of the horizon
+8-entropy|black hole entropy|S_{\rm BH}=\frac{v^3\mathcal A_{\rm hor}}{4G_{\rm N}\hbar}|8.2|Entropy in nats assigned to the horizon by the semiclassical first law with the zero-area reference value. Multiplication by the Boltzmann constant gives physical entropy.|S|horizon entropy,Bekenstein–Hawking entropy
+8-planck-area|Planck area|G_{\rm N}\hbar/v^3|8.2|Area scale in four-dimensional gravity. Four such units of horizon area contribute one nat of black hole entropy.||
+8-natural|natural units|\hbar=v=1|8.3|Units used for the anti-de Sitter comparison in which time and length have the same units and energy has units of inverse length.||
+8-ads|anti-de Sitter space|\mathrm{AdS}_3|8.3|Spacetime of constant negative curvature. The comparison uses two spatial dimensions and one time dimension.||AdS,AdS₃,three-dimensional anti-de Sitter space
+8-scale|curvature radius|L_{\rm AdS}|8.3|Positive length setting the geometry of anti-de Sitter space. The coefficient in the constant-curvature tensor is minus the reciprocal of its square in the convention of this example.|L|AdS radius
+8-patch|Poincaré patch|d\sigma^2=\frac{L_{\rm AdS}^2}{z^2}(-dt^2+dX^2+dz^2)|8.3|Region of anti-de Sitter space covered by the displayed coordinates with positive depth. On each constant-time slice the metric gives the hyperbolic upper half-plane.||Poincaré coordinates
+8-depth|bulk depth|z>0|8.3|Vertical coordinate of the upper half-plane. The boundary is approached as this coordinate decreases to zero.|z|height
+8-normal|depth covector|n_a=\partial_a z|8.3|Differential of the depth coordinate in the curvature calculation. Its squared norm with the auxiliary flat metric is one.|n|
+8-bulk|bulk|-|8.3|Interior spacetime carrying the gravitational metric in the proposed correspondence. The candidate cuts lie on a spatial slice of the bulk.||bulk spacetime
+8-boundary|boundary|z=0|8.3|Conformal spacetime at infinity obtained here by removing the divergent metric factor and restricting to directions tangent to the boundary.||conformal boundary,ideal boundary
+8-half-plane|upper half-plane coordinate|w=X+\mathrm i z|8.3|Complex position on a constant-time slice. The real part is horizontal position and the positive imaginary part is depth.||upper half-plane
+8-disk-coordinate|disk coordinate|\zeta|8.3|Complex coordinate inside the unit disk related to the upper half-plane by the Cayley map. Its boundary values label points on the rim.|ζ|
+8-disk-element|disk length element|d\mathscr L=\frac{2\lvert d\zeta\rvert}{1-\lvert\zeta\rvert^2}|8.3|Infinitesimal proper length divided by the curvature radius. Its integral to the rim diverges.||hyperbolic length element
+8-semicircle|geodesic semicircle|R=(b-a)/2|8.3|Semicircle with center on the real line joining finite endpoints a and b. Its radius R is half the distance between the endpoints in the coordinate drawing.|a b|semicircle
+8-disk|disk geodesic|g^{\rm disk}_{ij}|8.3|Circle arc orthogonal to the unit rim through points i and j, or the diameter for opposite endpoints. Every finite subsegment minimizes length.||disk geodesics
+8-angle|symmetric angle|\alpha|8.3|Half-width of either observed arc in the symmetric configuration. Its geodesic has Euclidean radius equal to the tangent of this angle.|α|
+8-cutoff|endpoint cutoff|\varepsilon_i|8.3|Small positive height in the upper half-plane or inward coordinate distance from the disk rim at endpoint i. Both pairings use the same regulator at each endpoint.|ε ϵ|endpoint cutoffs,cutoff,cutoffs,regulator
+8-stop|cutoff angle|\sin\delta_i=\varepsilon_i/R|8.3|Small angle from the base of the semicircle to the endpoint of its retained segment. It tends to zero as the cutoff is removed.|δ|endpoint angles,cutoff angles
+8-chord|chord length|\ell_{ij}=\lvert\zeta_i-\zeta_j\rvert|8.3|Straight-line distance between two marked points in the unit disk drawing. It enters the finite part of their regulated geodesic length.|ℓ|chord lengths
+8-single|regulated geodesic length|\mathscr L_{ij}|8.3|Length of the segment retained between the two endpoint cutoffs, in units of the curvature radius. Each end contributes a logarithmic divergence.||single-interval length,regulated length
+8-cut|candidate cuts|\Sigma_P,\Sigma_Q|8.3|The first cut pairs endpoints 1 with 2 and 3 with 4. The second pairs 2 with 3 and 4 with 1. Neither pairing crosses in the disk.|Σ|candidate cut,pairings
+8-homology|homology constraint|-|8.3|Requirement that a candidate cut together with the specified boundary region bound a region of the bulk spatial slice.||
+8-lengths|regulated lengths|\mathscr L_P,\mathscr L_Q|8.3|Sums of regulated lengths of the two geodesics in each candidate cut, in curvature-radius units. Their difference has a finite common-cutoff limit.|ℒ 𝓛|regulated length sums
+8-cross|cross-ratio|x=\frac{\ell_{12}\ell_{34}}{\ell_{13}\ell_{24}}|8.3|Invariant separation of the two observed arcs. At one half the two candidate cuts have equal limiting length after subtracting the same endpoint terms.|x|cross ratio
+8-holography|holography|-|8.3|Proposed correspondence between a gravitational theory in the bulk and a quantum theory on its conformal boundary.||holographic correspondence
+8-three|three-dimensional Newton constant|G_3|8.3|Gravitational coupling in three spacetime dimensions. In the chosen natural units it has units of length.||
+8-central|central charge|c=3L_{\rm AdS}/(2G_3)|8.3|Charge of each chiral Virasoro algebra under the Einstein gravity correspondence. It fixes the conversion from dimensionless geodesic lengths to entropy.|c|Brown–Henneaux relation
+8-rt|Ryu–Takayanagi prescription|-|8.3|Static holographic rule assigning the leading boundary entropy to the smallest allowed bulk area divided by four times the bulk Newton constant. Here the area is a length.||static area prescription,area prescription
+8-positive|positive part|u_+=\max(0,u)|8.3|Operation retaining a positive input and giving zero for every nonpositive input.|u|
+8-sharp|sharp RT comparison|I_{\rm RT}=\frac c3\left(\log\frac{x}{1-x}\right)_+|8.3|Leading mutual information in the static holographic comparison. It vanishes through cross-ratio one half and has a corner where the minimizing cut switches.|I|RT mutual information,sharp mutual information
+8-polar-angle|Euclidean polar angle|\chi|8.2|Angle around the regular origin made by closing the Euclidean time coordinate at the horizon.|χ|
+8-sign|sign function|\operatorname{sign}B|8.1|One for positive input, minus one for negative input and zero at zero.|sign|
+8-limit|limit|\lim|8.1|Value approached as a parameter tends to the indicated endpoint. In the length difference all four endpoint regulators tend to zero.|lim|
+8-event|event|-|8.1|A specified place and time in spacetime. A coordinate chart gives it a list of real labels.||events
+8-chart|coordinate chart|-|8.1|An invertible assignment of coordinates on a neighborhood. Overlapping charts here have smooth changes of coordinates with smooth inverses.||coordinate charts,chart,charts
+8-tangent|tangent vector|dx^\mu/d\lambda|8.1|The derivative of a path at the event under consideration. Under a change of chart the Jacobian carries its components to the new ones.||tangent vectors,tangent
+8-jacobian|Jacobian|J^a_\mu=\partial_\mu X^a|8.1|Matrix of first partial derivatives of the output coordinates with respect to the input coordinates at a given event.|J|Jacobians,inverse Jacobian
+8-signature|signature|(+,-,-,-)|8.1|Signs of the diagonal entries in an orthonormal frame. The four-dimensional calculation takes the time sign positive and the three-dimensional example takes it negative.||
+8-contract|contraction|V^a n_a|8.1|Sum over a paired upper and lower index. In the displayed example a covector reads a vector to give a number.||contractions
+8-repeat|repeated-index convention|-|8.1|An index repeated once above and once below within a product is summed over the coordinate labels. A free index stays fixed.||
+8-timelike|timelike|d\sigma^2>0|8.1|Tangent direction along which a clock can advance. The inequality shown uses the four-dimensional sign choice.||
+8-null|null|d\sigma^2=0|8.1|Nonzero tangent direction with zero spacetime interval, as for a light ray.||lightlike
+8-spacelike|spacelike|d\sigma^2<0|8.1|Direction that is purely spatial in a suitable local inertial frame. The inequality shown uses the four-dimensional sign choice.||
+8-torsion|torsion-free|\Gamma^\rho_{\mu\nu}=\Gamma^\rho_{\nu\mu}|8.1|Symmetric in the two lower indices when the connection coefficients are expressed in a coordinate basis.||torsion-free condition
+8-stationary|stationarity|\delta\int B\,d\lambda=0|8.1|Vanishing first derivative under all smooth variations fixing the endpoints. It does not require a minimum.||
+8-static|supported clock|d\tau/dt=\sqrt f|8.1|A clock held at a fixed position outside the horizon. A force maintains its position against free fall.||supported clocks
+8-newton-potential|Newtonian potential|\Phi=-G_{\rm N}M_{\rm BH}/r|8.1|Potential energy per unit test mass with value zero at infinity in the spherical example. Its negative radial derivative is the Newtonian acceleration.|Φ|Newtonian potentials
+8-weak|weak field|r_s/r\ll1|8.1|Regime far enough from the Schwarzschild radius that the relative rate shift can be approximated to first order in the potential divided by squared light speed.||weak-field
+8-redshift|gravitational redshift|-|8.1|A lower supported clock sends light to a higher one, which sees a reduced frequency in its own proper time.||redshift
+8-fraction|fractional deviation|\alpha_{\rm G}|8.1|The fitted multiplier of the potential contribution to the clock shift minus one. The static prediction gives zero.||departure parameter,fractional departure
+8-uncertainty|standard deviation|-|8.1|Square root of the mean squared deviation from the mean. A quoted one-standard-deviation error gives the scale of uncertainty in a fitted quantity.||one-standard-deviation error,standard deviations
+8-maser|hydrogen maser|-|8.1|Clock using a transition in atomic hydrogen as a frequency reference.||hydrogen masers
+8-defect|conical defect|-|8.2|Missing angle at an origin where the limiting circumference divided by proper radial distance is less than two pi.||angular defect
+8-semiclassical|semiclassical|-|8.2|Using quantum fields on a specified classical gravitational background. The thermal interpretation of the geometric period is an added physical input.||
+8-sec|secant|\sec u=1/\cos u|8.3|Reciprocal cosine, defined where the cosine is nonzero.||
+8-pole|projection pole|\zeta=-1|8.3|Rim point sent to infinity by the Cayley map in this chart. A rotation moves the chosen endpoints away from the pole.||
+8-remainder|vanishing remainder|o(1)|8.3|Term tending to zero in the indicated limit. For a single length the endpoints are held fixed while both regulators vanish.||
+8-leading|one-sided slopes|I_{\rm RT}'(1/2-),\ I_{\rm RT}'(1/2+)|8.3|Rates of change at the tie obtained by approaching along the two branches separately.||one-sided derivatives

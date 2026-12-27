@@ -1,0 +1,539 @@
+# Integration and Hilbert spaces
+A counter reports the number of the energy level it finds. Suppose the first level occurs in half of the calibration trials, the second in a quarter, and each higher one half as often as its predecessor. The calibrated surprise of reading $n$ is then $n\log2$ nats. With this calibration fixed, what mean surprise will the counter give on another source?
+For a source with amplitudes proportional to $1/n$ the answer is finite at every finite cutoff. There is no highest level, however, and normalization alone gives no bound on how much the rare readings add to the mean. Even when the mean is finite, multiplying each amplitude by the corresponding surprise can give a list of infinite squared length. This section separates those tests, then develops the rules for taking limits of averages and of vectors when the possible readings fill a continuous range. Chapter 9B will use both rules to replace a diagonal matrix by a distribution of measured values.
+## 9.1 | Limits of state sums
+### Two different tests
+The first example requires an ideal counter. If every level above some threshold set off the same signal, that signal would have the total probability of the upper tail, and the individual surprises above the threshold would be lost.
+!INPUT|A901|
+The counter basis consists of unit vectors $e_n$, one for each distinct reading. In that basis the calibration density is diagonal with the calibration probabilities on its diagonal. Their partial sum tests whether the calibration assigns probability one in all. Taking the negative logarithm of each diagonal entry gives the action of the surprise operator $B$ on that basis. Write $L=\log2$ nats for the surprise added by halving a probability.
+=ninecal \sum_{n=1}^N2^{-n}=\frac{1}{2}\frac{1-2^{-N}}{1-1/2} :: finite geometric sum, A901
+> =1-2^{-N} :: cancel
+> \longrightarrow1 :: increasing the cutoff
+> B e_n=-\log(2^{-n})e_n :: @surprise under A05 for the positive probabilities of A901
+> =nL e_n :: logarithm of a power
+The omitted probability falls by half whenever another level is included, so the calibration is normalized, and its surprise grows by one unit of $L$ per level. The new source may put more weight on the high levels. Let its amplitudes fall as $n^{-p}$ with $p>0$, and write $Z_N$ for the squared length of the first $N$ amplitudes before normalization. At this cutoff the mean weights the probabilities by the surprises, while the squared length after applying the operator weights them by the squares of the surprises. These sums give the two tests in the limit.
+!INPUT|A902|
+!Result|A mean without an operator vector|Under A901–A902 take amplitudes proportional to $n^{-p}$. For $p>1/2$ they admit a normalized limit. In that range the mean surprise is finite exactly for $p>1$ and the vector obtained by applying $B$ has finite length exactly for $p>3/2$.
+Chapter 14 differentiates a scalar average under a first absolute moment bound. Differentiating a vector instead could require applying the logarithm to a state on which it gives no vector of finite length. The counter shows which sources would be lost by imposing this stronger requirement. First normalize the truncated state, since it is the probability of each retained outcome that weights its contribution to the mean.
+=logtests [DEFINED] u_N=\sum_{n=1}^N n^{-p}e_n :: keep N levels
+> [DEFINED] Z_N=\|u_N\|^2 :: squared length
+> =\sum_{n=1}^N |n^{-p}|^2 :: orthonormality, A901
+> =\sum_{n=1}^N n^{-2p} :: positive real amplitudes
+> [DEFINED] \psi_N=u_N/\sqrt{Z_N} :: positive root, $Z_N\ge1$
+> \Pr_N(n)=|n^{-p}/\sqrt{Z_N}|^2 :: A02 for a retained label
+> =n^{-2p}/Z_N :: square
+Each probability falls as the inverse power with twice the amplitude exponent, apart from the common normalization. Multiplying by a surprise linear in the level removes one power of decay. Squaring the surprise before taking the average removes a second power.
+=ninecost \langle\psi_N,B\psi_N\rangle=\sum_{n=1}^N\Pr_N(n)nL :: diagonal average, @ninecal
+> =\sum_{n=1}^N n^{-2p}nL/Z_N :: @logtests
+> =\frac{L}{Z_N}\sum_{n=1}^N n^{1-2p} :: collect powers
+> B\psi_N=\sum_{n=1}^N(nL)n^{-p}e_n/\sqrt{Z_N} :: act on each coordinate, @ninecal
+> \|B\psi_N\|^2=\sum_{n=1}^N |nL n^{-p}/\sqrt{Z_N}|^2 :: orthonormality
+> =\sum_{n=1}^N n^2L^2 n^{-2p}/Z_N :: square
+> =\frac{L^2}{Z_N}\sum_{n=1}^N n^{2-2p} :: collect powers
+Thus the three sums for normalization, mean and squared length have successive exponents one unit apart. For the original inverse-level amplitudes, already at two levels the operation on amplitudes gives equal components even though the two readings have different probabilities.
+=ninetwo Z_2=1+1/4 :: @logtests
+> =5/4 :: add
+> (\Pr_2(1),\Pr_2(2))=(4/5,1/5) :: divide both weights by $Z_2$
+> \langle B\rangle=(4/5)L+(1/5)2L :: average
+> =6L/5 :: add
+> \simeq0.831777\ \mathrm{nat} :: evaluate
+> B\psi_2=L(2e_1+2e_2)/\sqrt5 :: multiply the second amplitude by twice the first surprise
+> \|B\psi_2\|^2=(4+4)L^2/5 :: squared lengths in perpendicular directions
+> =8L^2/5 :: add
+A count of four first readings and one second reading gives the same mean of six fifths of $L$, about 0.832 nat. The two equal components contribute equally to the squared length, which is eight fifths of $L^2$. This example uses ideal probabilities. The Appendix to Chapter 9A checks this five-reading record and tests the amplitude formulas at several cutoffs. At any one cutoff, raising $p$ without bound suppresses every term except the first and leaves mean $L$. No such finite record tells us whether a fixed source has a finite mean as the cutoff is removed.
+All three sums can be tested against areas. For $q>0$ the function $x^{-q}$ decreases on $x>0$, so a rectangle of unit width and height $n^{-q}$ overestimates the area from the integer $n$ to its right neighbor. For $n\ge2$ it underestimates the area from the left neighbor to $n$.
+=pseries \int_n^{n+1}x^{-q}dx\le n^{-q} :: right interval, width one
+> \int_1^{N+1}x^{-q}dx\le\sum_{n=1}^N n^{-q} :: sum over n
+> n^{-q}\le\int_{n-1}^n x^{-q}dx\quad(n\ge2) :: left interval
+> \sum_{n=2}^N n^{-q}\le\int_1^N x^{-q}dx :: sum
+> \sum_{n=1}^N n^{-q}\le1+\int_1^N x^{-q}dx :: restore the first term
+The partial sum is trapped between the area out to the next integer and one plus the area out to the present integer. Both bounds depend on the behavior of the same primitive at large distance. At exponent one the power rule would require division by zero, and the primitive is logarithmic instead.
+=nineintegral \int_1^N x^{-q}dx=[x^{1-q}/(1-q)]_1^N\quad(q\ne1) :: power rule
+> =(N^{1-q}-1)/(1-q) :: endpoints
+> \int_1^N x^{-1}dx=[\log x]_1^N :: logarithmic primitive
+> =\log N :: $\log1=0$
+The area stays bounded for exponents above one because the power at the upper endpoint tends to zero. In this case the increasing partial sums have a finite limit. At exponent one the logarithm diverges, and for positive exponents below one the lower bound grows as a positive power. For $q\le0$ every summand is at least one. The convergence test is therefore a strict inequality, $q>1$, to be applied first to the normalization and then, when it is finite, to the two numerators in @ninecost.
+=ninethreshold 2p>1\ \Longleftrightarrow\ p>1/2 :: normalization criterion, divide by two in @logtests
+> 2p-1>1\ \Longleftrightarrow\ 2p>2 :: first numerator in @ninecost, add one
+> \Longleftrightarrow\ p>1 :: divide by two
+> 2p-2>1\ \Longleftrightarrow\ 2p>3 :: second numerator, add two
+> \Longleftrightarrow\ p>3/2 :: divide by two
+Normalization requires an exponent above one half, the mean requires one above one, and application of the operator requires one above three halves. In particular the original inverse-level source gives an infinite mean, while throughout $1<p\le3/2$ the mean exists and the operator test fails.
+The first test concerns convergence of vectors as well as convergence of numbers. When $Z_N$ has finite limit $Z$, the omitted squared length before normalization is $Z-Z_N$, tending to zero, and the multiplying factor $1/\sqrt{Z_N}$ tends to $1/\sqrt Z$. If $Z_N$ diverges, every fixed normalized coordinate tends to zero. Any norm limit would then have every coordinate zero and yet have length one by continuity of the norm, ruling out such a limit.
+### From intervals to measurable sets
+A detector that reports a real number may give zero probability to every single value and positive probability to a whole interval. A bin groups readings together. If the possible readings form a set $\Omega$, the allowed subsets are called events. The event that a reading misses $E$ is its complement $E^c$ in $\Omega$, and acceptance in any one of a list of bins gives their union. The list may be countable, meaning finite or indexed by positive integers.
+!Definition|Measurable events|A sigma algebra $\mathcal F$ contains $\Omega$ and is closed under complements and countable unions. Its members are measurable sets. It contains the empty set as the complement of $\Omega$. Taking the complement of a union of complements gives a countable intersection.
+Starting with specified bins, which events are forced by these operations? The intersection of all sigma algebras containing the bins retains every closure property, since the operations are permitted in each member. There is at least one such algebra, the collection of all subsets. Their intersection is called the sigma algebra generated by the bins. On the real line the open sets generate the Borel sigma algebra, whose members are called Borel sets. Giving numerical weights to these events requires that disjoint alternatives can be counted together without changing their total.
+!Definition|Measure|A measure $\mu$ assigns nonnegative weights, possibly infinite, to measurable sets. The empty set has weight zero. On disjoint countable unions the weights add. The set of outcomes, the sigma algebra and the measure together form a measure space. A probability measure has total mass one.
+The weights depend on what is counted. Counting measure gives each point on a countable list weight one, so the two readings $2,3$ together have weight two. In repeated calibration runs they have probability $1/4+1/8=3/8$ by A901. A distribution of mass on the line lets a single rule for intervals handle both concentrated and spread-out weights. Stieltjes discussed such mass distributions in 1894. In a cumulative probability $F(x)$ the weight at $x$ has already been counted, so a bin ending there includes that weight and a bin beginning there omits it.
+!INPUT|A903|[^1]
+!Result|Length measure and interval weights|Under A903 the weights $F(b)-F(a)$ on bounded intervals $(a,b]$ extend to a measure on the Borel sets of the line. For $F(x)=x$ this is ordinary length, or Lebesgue measure, written $dx$. A cumulative probability supplies a Lebesgue–Stieltjes measure. We need both continuous ranges and isolated readings when representing an observable by its measured values.
+Suppose the only masses are three quarters at zero and one quarter at two. The first bin ends at zero and the next starts there, so the jump at zero must enter the first difference alone.
+=ninebins F(0)-F(-1)=3/4-0 :: first jump
+> =3/4 :: weight of $(-1,0]$
+> F(2)-F(0)=1-3/4 :: remaining readings
+> =1/4 :: weight of $(0,2]$
+> 3/4+1/4=1 :: combined weight
+The weights are three quarters and one quarter, adding to one. The same bins have ordinary lengths one and two in the unit of the scale. Once length has been constructed, the point zero alone must have weight zero, since it lies in $(-1/n,0]$ of length $1/n$ for every positive integer $n$. Including an endpoint can therefore change the probability without changing the length.
+An arbitrary event need not be an interval. Every cover of it by countably many bounded intervals $I_j=(a_j,b_j]$ offers an upper estimate of its weight, and such covers exist because the unit bins with integer endpoints cover the line. The sum of the weights of the bins in a cover is its cost. Take the best upper estimate by using the infimum, the greatest lower bound of a nonempty collection of real numbers bounded below. The corresponding least upper bound is called the supremum. We allow $+\infty$ for an unbounded positive supremum and for a covering cost infinite in every case. This procedure defines an outer measure even on sets that have yet to qualify as events.
+=ninecover [DEFINED] w((a,b])=F(b)-F(a) :: A903
+> [DEFINED] \mu^*(E)=\inf_{E\subseteq\cup_j I_j}\sum_j w(I_j) :: all such covers
+> \mu^*(\varnothing)=0 :: the empty cover costs zero and no cost is negative
+> \mu^*(A)\le\mu^*(B)\quad(A\subseteq B) :: each cover of B covers A
+The empty set costs nothing, and a smaller set cannot cost more to cover. For a union of sets $E_j$ a combined cover should cost at most the sum of the separate outer measures. The infima might never be attained, so when this sum is finite choose a cover $I_{jk}$ of each $E_j$ with cost at most $\mu^*(E_j)+\epsilon 2^{-j}$ for fixed $\epsilon>0$. The infimum property permits this choice, and the geometric allowance keeps the total excess arbitrarily small.
+Listing pairs by increasing $j+k$ gives a countable cover of the union. The sum of nonnegative terms is the supremum over finite subsums and so is unchanged by reordering. Each finite selection lies in some finite rectangle, and each finite rectangle is a finite selection. Successive increasing sums over the two indices therefore give this same supremum.
+=outermeasure \mu^*\left(\bigcup_j E_j\right)\le\sum_j\sum_k w(I_{jk}) :: combined cover
+> \le\sum_j[\mu^*(E_j)+\epsilon 2^{-j}] :: individual choices
+> =\sum_j\mu^*(E_j)+\epsilon\sum_j2^{-j} :: distribute on finite sums and take limits
+> \le\sum_j\mu^*(E_j)+\epsilon :: @ninecal, a finite or empty list uses at most the full allowance
+> \mu^*\left(\bigcup_j E_j\right)\le\sum_j\mu^*(E_j) :: let $\epsilon$ decrease to zero
+The weight of a union is at most the sum of the weights, even with overlap. This is countable subadditivity, and it holds also when the sum on the right is infinite because then every possible left side is allowed.
+Could a list of small bins give an interval less weight than its prescribed value? Covering $(a,b]$ by itself gives the upper bound $w((a,b])$. Comparison in the other direction is immediate for a finite cover once all the endpoints are marked. For a countable cover $I_j$ the difficulty is obtaining a finite one without appreciably raising its cost. Fix $0<\delta<b-a$. By right continuity in A903 choose $\delta_j>0$ with $F(b_j+\delta_j)-F(b_j)<\epsilon 2^{-j}$. The enlarged open intervals $(a_j,b_j+\delta_j)$ cover the closed segment $[a+\delta,b]$.
+A finite selection still covers it. Otherwise bisect a segment with no finite subcover. At least one half has no finite subcover, since two finite lists could be joined. Repeating gives nested closed segments of lengths at most $(b-a)2^{-n}$ after $n$ steps. Their left endpoints increase to a limit that lies in every segment. An open member covering the limit contains a neighborhood of it and therefore contains an entire sufficiently short segment. This contradicts the choice of that segment.
+For this finite selection $J$ include each new right endpoint again, and cut the resulting intervals and $(a+\delta,b]$ at all their endpoints. Every elementary bin of the latter lies in at least one covering interval. Because the bins are disjoint and values of $F$ at interior cuts cancel, any overcount can only increase the total. The two allowances can then be removed in turn.
+=nineinterval F(b)-F(a+\delta)=\sum_{k=1}^m [F(t_k)-F(t_{k-1})] :: list the cuts from $t_0=a+\delta$ to $t_m=b$
+> \le\sum_{j\in J}[F(b_j+\delta_j)-F(a_j)] :: count every elementary bin at least once, A903
+> \le\sum_{j\in J}[w(I_j)+\epsilon 2^{-j}] :: choice of enlarged ends
+> \le\sum_j w(I_j)+\epsilon :: include all indices, @ninecal
+> F(b)-F(a)\le\sum_j w(I_j)+\epsilon :: $\delta\downarrow0$, A903
+> F(b)-F(a)\le\sum_j w(I_j) :: $\epsilon\downarrow0$
+> F(b)-F(a)\le\mu^*((a,b]) :: take the infimum over covers
+> \mu^*((a,b])=F(b)-F(a) :: use the one-bin upper bound
+The outer measure on each bin is exactly the prescribed increment of the cumulative function. The remaining question is whether the upper bound on a union becomes an equality for disjoint events.
+### Splitting a test set
+Splitting a cover across a boundary might in principle raise its cost. Call $E$ measurable for this construction when separating the part of any test set $A$ inside $E$ from the part outside leaves the total outer measure unchanged. This is the Carathéodory criterion. [^1]
+=carath [DEFINED] \mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E) :: required for every A
+> \mu^*(A)\le\mu^*(A\cap E)+\mu^*(A\setminus E) :: @outermeasure, valid for every E
+Subadditivity already bounds the whole by the sum of the parts. The reverse inequality follows for a half-line $E=(-\infty,x]$ by cutting every bin of a cover of $A$ at $x$. A bin with $a<x<b$ splits into $(a,x]$ and $(x,b]$. At either endpoint one piece is empty and has weight zero, while a bin wholly on one side needs no cut.
+=ninecut w((a,x])+w((x,b])=F(x)-F(a)+F(b)-F(x) :: A903
+> =F(b)-F(a) :: cancel
+> \mu^*(A\cap E)\le\sum_j w(I_j\cap E) :: left pieces cover
+> \mu^*(A\setminus E)\le\sum_j w(I_j\setminus E) :: right pieces cover
+> \mu^*(A\cap E)+\mu^*(A\setminus E)\le\sum_j w(I_j) :: add using the cut identity
+> \mu^*(A\cap E)+\mu^*(A\setminus E)\le\mu^*(A) :: take the infimum over covers
+Each cut preserves the cost, so all these half-lines pass the test. The whole line passes because the other piece is empty, and taking a complement exchanges the two pieces. Unions and intersections of two measurable sets $E,F_0$ can be tested together by dividing $A$ into four pieces $A_{ij}$. An index one means membership and zero means nonmembership, first for $E$, then for $F_0$. Write $m_{ij}=\mu^*(A_{ij})$. Splitting twice gives a sum of four weights in which three terms can be grouped together on either side of the test.
+=ninefour \mu^*(A)=\mu^*(A\cap E)+\mu^*(A\setminus E) :: @carath
+> =m_{11}+m_{10}+\mu^*(A\setminus E) :: split the first piece by $F_0$
+> =m_{11}+m_{10}+m_{01}+m_{00} :: split the second piece
+> \mu^*(A)\ge\mu^*(A\cap(E\cup F_0))+m_{00} :: @outermeasure on the first three
+> \mu^*(A)\ge m_{11}+\mu^*(A\setminus(E\cap F_0)) :: @outermeasure on the last three
+The union omits only the piece indexed by two zeros, while the intersection keeps only the piece indexed by two ones. Each grouping gives the required lower bound, so unions and intersections pass the test. Intersecting with a complement therefore also permits differences.
+A countable union requires one more argument because the remainder after finitely many cuts might still have positive weight. For disjoint measurable $E_j$ put $S_0=\varnothing$, $S_N=\bigcup_{j=1}^N E_j$ and $E=\bigcup_{j\ge1}E_j$. Splitting $A\setminus S_N$ by $E_{N+1}$ gives exactly $A\cap E_{N+1}$ and $A\setminus S_{N+1}$. At every finite stage this remainder contains the part outside the entire union. Keeping just that part gives a bound independent of the number of cuts.
+=splitouter \mu^*(A)=\sum_{j=1}^N\mu^*(A\cap E_j)+\mu^*(A\setminus S_N) :: induction by @carath
+> \ge\sum_{j=1}^N\mu^*(A\cap E_j)+\mu^*(A\setminus E) :: shrink the remainder
+> \mu^*(A)\ge\sum_{j\ge1}\mu^*(A\cap E_j)+\mu^*(A\setminus E) :: take the supremum in N
+> \ge\mu^*(A\cap E)+\mu^*(A\setminus E) :: @outermeasure
+> \mu^*(E)\ge\sum_{j\ge1}\mu^*(E_j) :: third line with $A=E$
+> \mu^*(E)=\sum_{j\ge1}\mu^*(E_j) :: opposite inequality by @outermeasure
+Thus the union passes the test and the weights add. For arbitrary measurable $E_j$ replace each by $E_j\setminus S_{j-1}$. Each point in the union belongs to the first set containing it, so the new sets are disjoint with the same union. The measurable sets form a sigma algebra.
+Two half-lines give $(a,b]$ by difference. Taking the union of $(a,b-1/n]$ over positive integers with $1/n<b-a$ gives $(a,b)$. Every point of an open set lies between rational endpoints in that set with the whole intervening interval still inside it. There are countably many rational pairs. This puts every open set in the constructed sigma algebra. Its measure therefore restricts to the Borel sets, with the claimed weights by @nineinterval.
+### A sequence of events
+On a counter with a steadily rising cutoff, the events that pass the cutoff test grow while the discarded tails shrink. The same limiting argument works for a detector on any space where countably many disjoint bins have additive weights, so from here on only this property and the rules for events are required of the measure space.
+!INPUT|A904|
+!Result|Increasing and decreasing events|On a measure space A904 the weights of increasing sets tend to the weight of their union. For decreasing sets the weights tend to that of the intersection provided the first set has finite weight. This is the limit needed to integrate a growing list of bins.
+In A901 the first $N$ readings carry $1-2^{-N}$ of the mass. At $N=3$ this is seven eighths, leaving one eighth in the tail. For an increasing sequence of events $E_n$, every new reading is added for the first time at just one stage. Put $E_0=\varnothing$ and $B_n=E_n\setminus E_{n-1}$ to isolate these disjoint additions.
+=nineevents \mu(E_N)=\sum_{n=1}^N\mu(B_n) :: finite disjoint union, A904
+> \lim_N\mu(E_N)=\sum_{n\ge1}\mu(B_n) :: definition of nonnegative sum
+> =\mu\left(\bigcup_n E_n\right) :: same union, A904
+The weights of increasing events thus tend to the weight of their union. For decreasing events $D_n$ the discarded parts $E_n=D_1\setminus D_n$ increase. Subtracting their weights from the initial weight requires $\mu(D_1)<\infty$, since otherwise the subtraction might involve two infinities. Write $D=\bigcap_nD_n$ for what survives every cut.
+=ninedown \mu(D_n)=\mu(D_1)-\mu(E_n) :: disjoint decomposition in a set of finite weight
+> \lim_n\mu(D_n)=\mu(D_1)-\mu(D_1\setminus D) :: @nineevents and complement of intersection
+> =\mu(D) :: A904
+Under that finite initial bound the limiting weight is the weight of the intersection. In counting measure, however, the sets of integers greater than $n$ all have infinite weight although their intersection is empty.
+### Limits inside an average
+The output of a detector can be a function $f$ of the elementary reading. Assigning probabilities to ranges of outputs requires the set of inputs producing each range, called its inverse image, to be an event. A function is measurable if the inverse image of every open set is measurable. For real outputs a detector that can test whether the output exceeds each threshold already supplies enough events, since tests with open upper and lower limits can be assembled from these.
+=ninelevel \{f\ge t\}=\bigcap_{m\ge1}\{f>t-1/m\} :: approach the finite threshold from below
+> \{f<t\}=\{f\ge t\}^c :: complement
+> \{a<f<b\}=\{f>a\}\cap\{f<b\} :: intersect
+The threshold tests give every open interval and hence every open set by countable unions of rational intervals, even with infinite readings allowed at either end by using the corresponding rays. For complex readings the two real components suffice, since every open set in the plane is a countable union of rectangles with rational sides. For a finite tuple use boxes with rational endpoints in every real coordinate. There are only countably many such boxes, and each inverse image is a finite intersection of coordinate tests. Applying a continuous function to such a tuple preserves measurability because the inverse image of an open set under the continuous function is open.
+At finite resolution the detector can assign a fixed number to each of finitely many bins. The indicator $\mathbf1_E$ is one on $E$ and zero elsewhere, so a measurable function taking only finitely many values, all finite, can be written as a sum of constants times indicators of disjoint measurable pieces. Such a function is called simple. Bins of weight zero, called null sets, contribute nothing to a finite average. A statement valid outside a measurable null set holds almost everywhere. Even a bin of infinite weight should contribute nothing when its reading is identically zero.
+!INPUT|A905|
+!Definition|Lebesgue integral|For a nonnegative simple function sum each value times the weight of its piece. For a general nonnegative measurable function take the supremum over all nonnegative simple functions lying below it.
+=ninesimple [DEFINED] \int h\,d\mu=\sum_j a_j\mu(E_j) :: $h=\sum_j a_j\mathbf1_{E_j}$ on disjoint pieces, A905
+> [DEFINED] \int f\,d\mu=\sup_{0\le h\le f,\ h\ {\rm simple}}\int h\,d\mu :: nonnegative f
+The integral is thus a weighted sum for a finite display and the least upper bound of the averages obtainable from below for a nonnegative output. A counter displaying one on levels one and two and four on the remaining levels has two bins. The second has one quarter of the calibration mass, found by subtracting the first two levels from the whole.
+=ninesimplecount \int h\,d\mu=1(1/2+1/4)+4(1/4) :: @ninecal and @ninesimple
+> =3/4+1 :: evaluate the two bins
+> =7/4 :: counts per reading
+The average is seven quarters of a count per reading. Splitting either bin into smaller bins should give the same answer. More generally two instruments giving readings $h,k$ may use different partitions $E_i$ and $D_j$ with respective values $a_i,b_j$. Include a zero piece where necessary to cover the whole space. On the common pieces $C_{ij}=E_i\cap D_j$ both readings are constant, allowing direct comparison and addition.
+=ninerefine \int h\,d\mu=\sum_i a_i\sum_j\mu(C_{ij}) :: split each piece, A904
+> =\sum_{i,j}a_i\mu(C_{ij}) :: distribute
+> \int k\,d\mu=\sum_{i,j}b_j\mu(C_{ij}) :: split each column instead
+> \int(h+k)d\mu=\sum_{i,j}(a_i+b_j)\mu(C_{ij}) :: values on the common pieces
+> =\int h\,d\mu+\int k\,d\mu :: distribute the finite sum
+Addition of simple functions adds their integrals. Agreement on each nonempty common piece gives equal integrals regardless of the partition, and ordered values give ordered integrals. This order extends to general nonnegative functions because every candidate below the smaller function qualifies for the larger. When the function is simple it attains its own supremum.
+A measurable change confined to a null set also preserves the integral. Every measurable part of that set has zero weight, since adding the weight of the difference gives the weight of the entire set. Setting a simple candidate to zero there leaves its integral unchanged and makes it a candidate below both functions. This comparison in both directions requires the modified function itself to remain measurable.
+The definition by a supremum gives no particular sequence of detector settings. For a nonnegative measurable $f$, cap the readings at height $n$ and round down to multiples of $2^{-n}$. Each new grid contains the preceding grid and the cap rises, so the displayed values should increase or stay fixed. Write $\lfloor u\rfloor$ for the greatest integer at most $u$.
+=nineapprox [DEFINED] t_n=\min(f,n) :: cap the reading
+> [DEFINED] f_n=2^{-n}\lfloor 2^nt_n\rfloor :: round down
+> 2^nt_n-1<\lfloor2^nt_n\rfloor\le 2^nt_n :: floor bounds
+> t_n-2^{-n}<f_n\le t_n :: divide by $2^n$
+> 2^{n+1}t_{n+1}\ge 2^{n+1}t_n :: caps increase
+> \ge2\lfloor2^nt_n\rfloor :: round down
+> \lfloor2^{n+1}t_{n+1}\rfloor\ge2\lfloor2^nt_n\rfloor :: integer on the right
+> f_{n+1}\ge f_n :: divide by $2^{n+1}$
+These approximations increase and each has at most $n2^n+1$ values on measurable bins by @ninelevel. At a finite reading the cap eventually leaves it unchanged and the rounding error tends to zero, while at infinity the approximation equals $n$. For seven quarters the first three displays are one, seven quarters and seven quarters. Pointwise convergence alone tells us about individual readings. The claim about their averages will use the fact that no reading decreases.
+!Result|Monotone convergence|On A904–A905 suppose $0\le g_n\le g_{n+1}$ and $g_n$ tends pointwise to $g$. Then the integrals increase to the integral of $g$, including an infinite limit. This passes from detector bins to arbitrary nonnegative readings. [^2]
+The limit is measurable because $\{g>t\}=\bigcup_n\{g_n>t\}$. For the calibrated counter take $g_n$ to be the indicator of the first $n$ labels. Its integral at $n=4$ is $15/16$ by @ninecal. The missing mass $1/16$ also follows by summing directly from level five. The limit indicator is one.
+In general the increasing limit $L_g$ of the integrals is at most $\int g\,d\mu$ by order. A simple function $h$ below $g$ could equal the limit at a point where the sequence always stays strictly below it. A slightly smaller target avoids this obstruction. Fix any such $h$ with $0\le h\le g$ and $0<q<1$. The sets $A_n=\{g_n\ge qh\}$ are measurable by checking fixed thresholds on the pieces $E_j$ of $h$, where its values are $a_j$. They increase and cover the zero piece immediately. Where $h>0$ the limit is at least $h>qh$, so every point eventually enters. The increasing event rule now applies to each piece.
+=monotone g_n\ge qh\mathbf1_{A_n} :: definition on the set and nonnegativity elsewhere
+> \int g_n\,d\mu\ge\sum_j qa_j\mu(E_j\cap A_n) :: order and @ninesimple
+> L_g\ge\sum_j qa_j\mu(E_j) :: @nineevents on each of finitely many pieces
+> =q\int h\,d\mu :: @ninesimple
+> L_g\ge\int h\,d\mu :: $q\uparrow1$, infinite values already force $L_g=\infty$
+> L_g\ge\int g\,d\mu :: take the supremum over h
+> L_g=\int g\,d\mu :: combine the bounds
+The limiting integral reaches every simple lower estimate, hence equals the integral of the limit even if it is infinite. Applying this conclusion to the finite approximations of two nonnegative functions $f,g$ extends addition to their integrals. Applying it again to increasing partial sums allows infinitely many nonnegative readings to be added. In the next displays omitting $d\mu$ means that the same measure is used throughout.
+=nineadd \int(f+g)=\lim_n\int(f_n+g_n) :: @monotone
+> =\lim_n\left(\int f_n+\int g_n\right) :: @ninerefine
+> =\int f+\int g :: @monotone on both increasing lists
+> \int\sum_{j\ge1}u_j=\lim_N\int\sum_{j=1}^N u_j :: @monotone for nonnegative $u_j$
+> =\lim_N\sum_{j=1}^N\int u_j :: finite additivity just proved
+> =\sum_{j\ge1}\int u_j :: definition of the series
+A sum of nonnegative readings can therefore be integrated term by term. Multiplication by a positive constant passes through the same limit because it does so on simple functions, and multiplication by zero uses A905.
+### Signed readings and absolute errors
+If a reading can have either sign, its positive and negative contributions could both be infinite. A finite integral of its absolute value prevents this ambiguity. Such a function is called absolutely integrable, and on a list with counting measure the condition is absolute convergence of the series by @nineadd. For an absolutely integrable real reading $f$, both its positive part $f_+=\max(f,0)$ and its negative part $f_-=\max(-f,0)$ are bounded by $|f|$, so their integrals are finite. The difference gives the signed average, and applying the rule to the two components of a complex reading gives its average.
+=ninesigned [DEFINED] \int f=\int f_+-\int f_- :: real integrable f
+> [DEFINED] \int(u+\mathrm i v)=\int u+\mathrm i\int v :: integrable real components
+In a sum of two readings a positive contribution from one may cancel a negative one from the other. The difference of integrals must therefore give the same value even when the contributions overlap. Suppose $f=a-b$ is any decomposition into integrable nonnegative functions. Moving all subtractions to the other side leaves only nonnegative sums.
+=ninesignedsum a+f_-=b+f_+ :: equate the two differences
+> \int a+\int f_-=\int b+\int f_+ :: @nineadd
+> \int a-\int b=\int f :: rearrange finite terms by @ninesigned
+Thus any such decomposition gives the same integral. For the sum of two real integrable functions, itself integrable by the pointwise triangle inequality and @nineadd, the positive contributions can be added together and the negative contributions added together before taking the difference. Distributing the two integrals proves additivity. A negative scalar interchanges the contributions and scales them by its modulus, and expanding products with real and imaginary parts then gives complex linearity.
+An error in a complex reading may vary in phase from point to point. A bound on the error in the average that uses only magnitudes should remain valid in the absence of cancellation. If $z=\int f\ne0$, rotation by the phase $\gamma=\bar z/|z|$ makes the integral positive real without changing the magnitude of any reading.
+=nineabsolute |z|=\operatorname{Re}(\gamma z) :: $\bar z z=|z|^2$
+> =\int\operatorname{Re}(\gamma f) :: @ninesigned and linearity
+> \le\int|f| :: pointwise bound, integrate the nonnegative difference
+The magnitude of the average is consequently bounded by the average magnitude, also when the integral vanishes because the bound is nonnegative. For a sequence of errors that tend to zero at every point, how much can be said about these average magnitudes without a bound common to the sequence?
+!Result|Fatou’s lemma|For nonnegative measurable $g_n$ on A904 the integral of the pointwise lower limit is at most the lower limit of the integrals. This recovers an inequality when no single integrable envelope is known. [^2]
+The lower limit, written $\liminf$, is the limit of the infima over successive tails. Removing terms cannot decrease these infima, so their integrals are accessible by monotone convergence. Equality in the lemma would be too much to expect. On $(0,1)$ with ordinary length, the pulse $g_n=n\mathbf1_{(0,1/n)}$ has area $n(1/n)=1$ even though it eventually vanishes at every fixed point. At $n=4$ a height of four offsets the width of one quarter. The integral of the pointwise limit is zero because the entire area concentrates near the excluded endpoint. The tail infima give a bound in the direction allowed by this example.
+=fatou [DEFINED] h_n=\inf_{k\ge n}g_k :: pointwise tail infimum
+> \{h_n<t\}=\bigcup_{k\ge n}\{g_k<t\} :: strict threshold, hence measurable
+> h_n\le g_k\quad(k\ge n) :: definition of infimum
+> \int h_n\le\inf_{k\ge n}\int g_k :: integrate and use the greatest lower bound
+> \int\liminf_n g_n=\lim_n\int h_n :: @monotone on the increasing tail infima
+> \le\lim_n\inf_{k\ge n}\int g_k :: preceding inequality
+> =\liminf_n\int g_n :: lower limit of the scalar sequence
+The integral of the lower limit cannot exceed the lower limit of the integrals. Applied directly to absolute errors, this puts zero below a nonnegative number and supplies no upper bound. An integrable function dominating every error would let us reverse the comparison by subtracting each error from that function.
+!Result|Dominated convergence|Under A904–A905 let real or complex $f_n$ tend to measurable $f$ almost everywhere. Suppose $|f_n|\le G$ there for an integrable $G$. Then $\int|f_n-f|\to0$ and $\int f_n\to\int f$. This will justify limits of spectral averages in Chapter 14. [^2]
+Reducing the pulse height to one gives $f_n(t)=\mathbf1_{(0,1/n)}(t)$ on $(0,1)$ and permits the common bound $G=1$. Its integral error from zero is just its width, falling from one quarter at the fourth step to one eighth at the eighth and tending to zero.
+In general an integrable nonnegative function is finite almost everywhere, since a set of positive weight on which it was infinite would support simple lower bounds of arbitrarily large integral. Set all functions to zero on the combined null exception to convergence, finiteness or domination. A countable union of null sets is null by removing earlier sets and using A904. Taking limits gives $|f|\le G$, so twice the common bound dominates the absolute error. Subtraction from this bound will turn a lower limit into an upper limit. For $b_n=\int |f_n-f|$, the upper limit $\limsup b_n$ uses suprema of tails in place of infima.
+=ninedom |f_n-f|\le |f_n|+|f| :: triangle inequality
+> \le 2G :: domination
+> 2G-|f_n-f|\ge0 :: rearrange
+> \int 2G=\int\liminf_n(2G-|f_n-f|) :: pointwise convergence
+> \le\liminf_n\int(2G-|f_n-f|) :: @fatou
+> =\liminf_n(2\int G-b_n) :: linearity of finite integrals
+> =2\int G-\limsup_n b_n :: subtraction reverses the tail order
+> 0\le-\limsup_n b_n :: subtract the same finite constant
+> \limsup_n b_n\le0 :: reverse sign
+> b_n\longrightarrow0 :: nonnegative terms
+> \left|\int f_n-\int f\right|\le b_n :: linearity and @nineabsolute
+> \longrightarrow0 :: squeeze
+The integral of the absolute error tends to zero, so the integrals converge even for complex readings. For real readings there is also a direct check of the direction of both inequalities. Adding the reading to the common bound and subtracting it from the bound give two nonnegative functions, $G+f_n$ and $G-f_n$. In the second case subtraction reverses the order of the integrals.
+=ninedomsigns \int G+\int f\le\liminf_n\int(G+f_n) :: @fatou and pointwise convergence
+> =\int G+\liminf_n\int f_n :: finite constant shift
+> \int f\le\liminf_n\int f_n :: cancel
+> \int G-\int f\le\liminf_n\int(G-f_n) :: @fatou on the second difference
+> =\int G-\limsup_n\int f_n :: reverse tail order
+> \int f\ge\limsup_n\int f_n :: cancel and reverse sign
+The integral of the limit lies below or at the lower limit of the integrals and above or at their upper limit, forcing both to agree with it.
+### Changing the order
+Two instruments may sort their joint readings in either order. Checking agreement on every possible event separately would defeat the purpose of starting with bins. A generating family is a collection of sets from which the specified sigma algebra is generated. If it contains the full range and the intersection of every two members, it is enough to check agreement there for two finite measures.
+!Result|Uniqueness of a measure|Two finite measures on the same sigma algebra in A904 agree everywhere if they agree on a generating family containing the whole space and closed under finite intersections. This lets us compare two orders of measuring a joint event by starting with rectangles.
+For example, consider a counter with three readings, whose cumulative probabilities at $1,2,3$ are $1/2,3/4,1$. Here the nested sets of initial readings form such a family. Differences of successive sets isolate each outcome. In particular the second probability is $3/4-1/2=1/4$ and the third is $1-3/4=1/4$. If we keep only the first and last cumulative values we lose the ability to distinguish the second and third outcomes.
+For two finite measures with equal totals, agreement on an event implies agreement on its complement by subtraction. Agreement on disjoint events extends to their union by addition. A Dynkin system contains the whole space and is closed under complements and countable disjoint unions. What is missing from these operations is an unrestricted union, since overlaps have to be removed first. Denote the generating family by $\mathcal P$ and the intersection of all Dynkin systems containing it by $\mathcal D$. This intersection retains the closure properties and so is the smallest such system. Even before controlling overlaps, a smaller member $A$ can be removed from a larger member $B$ of $\mathcal D$ because $A$ is disjoint from the complement of $B$.
+=ninenested A\cap B^c=\varnothing :: inclusion
+> A\cup B^c\in\mathcal D :: disjoint union
+> (A\cup B^c)^c\in\mathcal D :: complement
+> B\setminus A\in\mathcal D :: De Morgan’s rule
+Closure under nested differences allows us to test intersections one set at a time. For fixed $E\in\mathcal D$ let $\mathcal D_E$ consist of those $F_0\in\mathcal D$ whose intersection with $E$ belongs to $\mathcal D$. Intersecting a complement with $E$ removes the original intersection from $E$, which is just such a nested difference. This gives the only nontrivial step in checking the Dynkin properties of this smaller family.
+=ninedynkin \Omega\cap E=E\in\mathcal D :: whole space qualifies
+> F_0^c\cap E=E\setminus(F_0\cap E) :: set difference
+> \in\mathcal D\quad(F_0\in\mathcal D_E) :: @ninenested
+> (\bigcup_j F_j)\cap E=\bigcup_j(F_j\cap E) :: distribute intersection
+> \in\mathcal D\quad(F_j\in\mathcal D_E\text{ disjoint}) :: the new pieces are disjoint
+The sets that pass this intersection test thus form a Dynkin system. First fix $E\in\mathcal P$. Every member of $\mathcal P$ qualifies since intersections remain in $\mathcal P$, so minimality gives $\mathcal D\subseteq\mathcal D_E$. The reverse inclusion holds by definition. Thus any generator intersects every member of $\mathcal D$ in a member of $\mathcal D$. Now fix arbitrary $E\in\mathcal D$. Exchanging the roles of the sets in the preceding conclusion shows that every generator still qualifies. Minimality again gives $\mathcal D_E=\mathcal D$, this time proving closure under intersections of any two members.
+Complements now give finite unions by De Morgan’s rule. Removing all earlier sets from the next member turns any countable union into a disjoint one, as after @splitouter. Hence $\mathcal D$ is a sigma algebra.
+It remains to put the sets where two finite measures $\mu,\nu$ agree into this framework. They include the whole space by agreement on $\mathcal P$. For an agreement set $A$ and for a disjoint list of agreement sets $A_j$, subtraction and countable additivity give the two closure properties.
+=nineagree \mu(A^c)=\mu(\Omega)-\mu(A) :: finite mass and A904
+> =\nu(\Omega)-\nu(A) :: agreement on both
+> =\nu(A^c) :: A904
+> \mu\left(\bigcup_j A_j\right)=\sum_j\mu(A_j) :: disjoint agreement sets, A904
+> =\sum_j\nu(A_j) :: agree term by term
+> =\nu\left(\bigcup_j A_j\right) :: A904
+Thus the agreement sets form a Dynkin system containing $\mathcal P$. They contain $\mathcal D$ and therefore every generated event. The subtraction of totals explains why we used finite measures.
+### Two instruments
+Write $X,Y$ for the spaces of readings and $\mu,\nu$ for their measures. A test on just the first instrument selects a measurable set $E$ and one on the second selects $F_0$. Passing both selects the measurable rectangle $E\times F_0$ of ordered pairs with first reading in $E$ and second in $F_0$. The product sigma algebra is generated by these rectangles. The full time axis has infinite length, so the subtraction argument for finite totals cannot apply to it at once. The intervals $[-n,n]$ cover it, however, and each has finite length. A space admitting such a countable cover by measurable sets of finite weight is called sigma finite. This lets us compare the two orders first on finite ranges, then increase those ranges. For signed contributions the passage to the limit also requires control of cancellation.
+!INPUT|A906|[^2]
+!Result|Tonelli’s and Fubini’s theorems|On A904–A906 there is a product measure $\mu\times\nu$ with rectangle weights $\mu(E)\nu(F_0)$. For nonnegative measurable $f$ either order of integration gives its product integral, possibly infinite. This is Tonelli’s theorem. For absolutely integrable $f$ both orders give the same finite result and the inner integrals converge absolutely almost everywhere. This is Fubini’s theorem. Taking counting measure for one instrument allows us to integrate a sum.
+Consider channels $n=1,2,\ldots$ with counting measure. Channel $n$ records a dimensionless pulse of height $2^{-n}$ lasting $n$ seconds from time zero. Each channel contributes its height times its duration. In the other order, for each nonnegative integer $k$ the channels active throughout $k<t\le k+1$ have labels at least $k+1$, with $t$ in seconds. Their heights sum to a geometric tail.
+=ninepulse f(n,t)=2^{-n}\mathbf1_{(0,n]}(t) :: channel response
+> \int f(n,t)\,dt=n2^{-n} :: constant over n seconds
+> \sum_{n\ge1} n2^{-n}=\frac{1/2}{(1-1/2)^2} :: divide the first identity of @thermalenergy by $1-z$ at $z=1/2$
+> =2 :: divide
+> \sum_{n\ge1}f(n,t)=\sum_{n\ge k+1}2^{-n} :: active channels
+> =2^{-k} :: geometric tail
+> \int_0^\infty\sum_{n\ge1}f(n,t)\,dt=\sum_{k\ge0}2^{-k} :: unit bins, @nineadd
+> =2 :: geometric sum
+Both orders give two seconds. Keeping just the first two channels gives $1/2+2/4=1$ second, and agreement in this truncated experiment tests only finite additivity.
+First take finite measures on both spaces. Holding $x$ fixed in a joint event $A$ leaves the section $A_x$ of all $y$ with $(x,y)\in A$. Define $A^y$ by fixing $y$ instead. For a rectangle each section is the corresponding side or the empty set. Since fixing one coordinate commutes with complements and countable unions, the events having measurable sections in both directions form a sigma algebra containing the rectangles, hence include every product event.
+The weight of each section must itself be a measurable function of the fixed coordinate if the second integration is to make sense. For $A=E\times F_0$ that function takes only two possible values, zero and the weight of the opposite side.
+=ninerect \nu(A_x)=\mathbf1_E(x)\nu(F_0) :: fixed x
+> \int_X\nu(A_x)d\mu(x)=\mu(E)\nu(F_0) :: @ninesimple
+> \mu(A^y)=\mathbf1_{F_0}(y)\mu(E) :: fixed y
+> \int_Y\mu(A^y)d\nu(y)=\nu(F_0)\mu(E) :: @ninesimple
+Either order gives the product of the side weights, including for the whole space. Consider the collection of events with measurable section weights and equal iterated integrals. For a member $A$ the common value $m(A)$ is finite because both total masses are finite. Taking a complement subtracts each section weight from the weight of its full side, preserving measurability and allowing direct comparison of the new integrals.
+=ninecomprect \nu((A^c)_x)=\nu(Y)-\nu(A_x) :: finite weights, measurable difference
+> \int_X\nu((A^c)_x)d\mu=\mu(X)\nu(Y)-m(A) :: linearity
+> \mu((A^c)^y)=\mu(X)-\mu(A^y) :: subtract in X
+> \int_Y\mu((A^c)^y)d\nu=\nu(Y)\mu(X)-m(A) :: linearity
+Both answers subtract the original value from the product of the totals, so the complement qualifies. For disjoint members $A_j$ with union $A$, disjointness persists at every fixed coordinate. The section weights add, and these sums are measurable as increasing limits of partial sums. Their integrals can therefore be evaluated term by term.
+=nineunionrect \nu(A_x)=\sum_j\nu((A_j)_x) :: disjointness at fixed x, A904
+> \int_X\nu(A_x)d\mu=\sum_jm(A_j) :: @nineadd in X
+> \mu(A^y)=\sum_j\mu((A_j)^y) :: disjointness at fixed y, A904
+> \int_Y\mu(A^y)d\nu=\sum_jm(A_j) :: @nineadd in Y
+The common value on a disjoint union is the sum of the common values on its pieces. This proves the remaining Dynkin property. The intersection of two rectangles is the product of the side intersections, so the argument following @ninedynkin gives all product events. Since $m(\varnothing)=0$, the additivity in @nineunionrect makes $m$ a measure, unique by the conclusion after @nineagree.
+For sigma finite spaces take the unions of the first $n$ members of each cover, giving increasing sets $X_n,Y_n$ of finite measure. Restricting a product event to $X_n\times Y_n$ preserves the construction from rectangles by relative complements and unions. The finite result therefore applies on each box. Extend the restricted section weights by zero outside their respective sides. These functions are measurable and increase to the full weights by @nineevents. Monotone convergence now removes the two cutoffs without ever subtracting infinite quantities.
+=nineexhaust \int_X \nu(A_x)d\mu=\lim_n\int_{X_n}\nu(A_x\cap Y_n)d\mu :: @monotone in X
+> =\lim_n\int_{Y_n}\mu(A^y\cap X_n)d\nu :: finite construction
+> =\int_Y\mu(A^y)d\nu :: @monotone in Y
+The two orders still give the same weight, denoted by $(\mu\times\nu)(A)$. The disjoint section sums of @nineunionrect prove countable additivity again. Rectangle weights follow from @ninerect by increasing limits, with a zero side giving zero by A905. Two product measures must agree on each finite box by the conclusion after @nineagree, hence on their exhaustion by @nineevents.
+The indicator of a joint event already has equal integrals in both orders and on the product. A nonnegative simple function is a finite sum of such indicators with nonnegative coefficients, so the same conclusion follows from @ninesimple. For general nonnegative $f$ take the approximations $f_n$ of @nineapprox. Sections of the functions are measurable by applying the section assertion for sets to inverse images. The inner integrals of the simple functions are measurable, and their increasing limits are measurable too. The first limit to check holds one instrument fixed.
+=nineinner \lim_n\int_Y f_n(x,y)d\nu(y)=\int_Y f(x,y)d\nu(y) :: @monotone at each fixed x
+> \lim_n\int_X f_n(x,y)d\mu(x)=\int_X f(x,y)d\mu(x) :: @monotone at each fixed y
+In either order the inner averages increase to the full inner average. These averages are the functions of the remaining reading to which monotone convergence now applies a second time. The next display treats nonnegative readings. The argument immediately following it extends both equalities to absolutely integrable real and complex readings.
+=fubini \int f\,d(\mu\times\nu)=\lim_n\int f_n\,d(\mu\times\nu) :: @monotone
+> =\lim_n\int_X\left(\int_Y f_n(x,y)d\nu(y)\right)d\mu(x) :: simple functions
+> =\int_X\left(\int_Y f(x,y)d\nu(y)\right)d\mu(x) :: @monotone in X with @nineinner
+> \int f\,d(\mu\times\nu)=\lim_n\int_Y\left(\int_X f_n(x,y)d\mu(x)\right)d\nu(y) :: simple functions in reverse order
+> =\int_Y\left(\int_X f(x,y)d\mu(x)\right)d\nu(y) :: @monotone in Y with @nineinner
+Both orders thus give the product integral for any nonnegative reading. If $f$ is absolutely integrable, applying @fubini to $|f|$ gives finite outer integrals. The inner absolute integrals are consequently finite almost everywhere by the null-set argument before @ninedom. Set the inner integrals to zero on the corresponding exceptional sets. For real $f$ each of the positive and negative parts is bounded by $|f|$, so their finite results can be subtracted. Applying that real identity to each component and combining by @ninesigned proves the rule for complex readings.
+### The space of states
+The rule for amplitudes on a list assigns probabilities by squaring their magnitudes. For a continuous range the squared magnitude plays the role of a probability density when its integral is one. A square-integrable function is a measurable function $f$ with $\int |f|^2d\mu<\infty$. Put $\|f\|_2=(\int|f|^2d\mu)^{1/2}$. Functions agreeing almost everywhere are identified in the resulting space $L^2(\mu)$, abbreviated $L^2$. For counting measure this is the sequence space $\ell^2$ of square-summable lists. The identification needs to remove every nonzero function of zero length. If $\|f\|_2=0$, each set $E_n=\{|f|\ge1/n\}$ carries a fixed positive lower bound on the squared magnitude, which limits the weight it can have.
+=ninenull n^{-2}\mathbf1_{E_n}\le |f|^2 :: threshold on the set and zero elsewhere
+> n^{-2}\mu(E_n)\le\int |f|^2d\mu :: integral order, @ninesimple
+> \mu(E_n)\le0 :: insert zero and multiply by $n^2$
+> \mu(\{f\ne0\})=\mu\left(\bigcup_n E_n\right) :: every positive magnitude exceeds some threshold
+> =0 :: countable union of null sets
+Each such set has weight zero, and together they cover exactly the points where the function is nonzero. Conversely, a function vanishing almost everywhere has zero norm by A905. Applying both implications to a difference identifies exactly the pairs at distance zero. A pulse of height three supported only at time zero has zero squared integral in length measure, while a counter giving weight one to that point registers squared integral nine. With the measure and zero-distance identification fixed, the integral of the product of amplitudes should have the same conjugation and positivity rules as the finite inner product of Chapter 1.
+!INPUT|A907|
+In the pairing $\langle f,g\rangle=\int\bar f g\,d\mu$ the bar denotes complex conjugation. Linearity of the integral and @ninenull give the rules of A907 provided the product has finite absolute integral. For $f,g\in L^2$ the two squared magnitudes are integrable, and nonnegativity of the square of their difference in magnitude bounds the product of the magnitudes by half the sum of their squares.
+=nineproduct 0\le(|f|-|g|)^2 :: square of a real number
+> =|f|^2-2|f||g|+|g|^2 :: expand
+> 2|\bar f g|\le|f|^2+|g|^2 :: move the product
+> 2\int|\bar f g|\le\|f\|_2^2+\|g\|_2^2 :: @nineadd
+> |f+g|^2\le(|f|+|g|)^2 :: scalar triangle inequality
+> =|f|^2+2|f||g|+|g|^2 :: expand
+> \le2|f|^2+2|g|^2 :: product bound
+The absolute product has finite integral, and the squared magnitude of the sum has finite integral as well. Thus $f+g$ belongs to $L^2$. Multiplication by a scalar preserves membership because it scales the squared integral by the squared modulus of the scalar. For a sequence of approximate preparations we also want to estimate how much a small change of one vector can alter its pairing with another, and how far several such changes can move a state.
+!Result|Cauchy–Schwarz and the triangle inequality|In a complex inner product space under A907 the Hilbert norm $\|x\|=\sqrt{\langle x,x\rangle}$ obeys $|\langle f,g\rangle|\le\|f\|\|g\|$ and $\|f+g\|\le\|f\|+\|g\|$. These bounds control the accumulated error in a sequence of state approximations.
+For the first two counter coordinates take $f=(1,0)$ and $g=(1,\mathrm i)$. The pairing is one and the norm product is $\sqrt2$. The sum has length $\sqrt{4+1}=\sqrt5$, less than $1+\sqrt2$. The two inequalities become equalities for $g=f$.
+For $f\ne0$ write $z=\langle f,g\rangle$ and $a=z/\|f\|^2$. Subtracting $af$ from $g$ cancels its pairing with $f$, since the pairing of $f$ with $af$ is $a\|f\|^2=z$. The squared length left after that subtraction must still be nonnegative.
+=hilbertcs 0\le\|g-af\|^2 :: A907
+> =\langle g,g-af\rangle-\bar a\langle f,g-af\rangle :: conjugate linearity
+> =\|g\|^2-a\langle g,f\rangle-\bar a\langle f,g\rangle+|a|^2\|f\|^2 :: linearity
+> =\|g\|^2-a\bar z-\bar a z+|a|^2\|f\|^2 :: conjugate symmetry
+> =\|g\|^2-\frac{|z|^2}{\|f\|^2}-\frac{|z|^2}{\|f\|^2}+\frac{|z|^2}{\|f\|^4}\|f\|^2 :: insert a
+> =\|g\|^2-\frac{|z|^2}{\|f\|^2} :: cancel
+> |z|^2\le\|g\|^2\|f\|^2 :: rearrange using $\|f\|^2>0$
+> |z|\le\|g\|\|f\| :: nonnegative roots
+The magnitude of the pairing is at most the product of the lengths, with both sides zero if $f=0$ by A907. In the squared length of the sum, the two mixed terms are conjugates. Bounding their real part uses exactly this estimate.
+=ninetriangle \|f+g\|^2=\|f\|^2+\langle f,g\rangle+\langle g,f\rangle+\|g\|^2 :: distribute both slots
+> =\|f\|^2+2\operatorname{Re}\langle f,g\rangle+\|g\|^2 :: conjugate symmetry
+> \le\|f\|^2+2\|f\|\|g\|+\|g\|^2 :: @hilbertcs bounds the real part
+> =(\|f\|+\|g\|)^2 :: square identity
+> \|f+g\|\le\|f\|+\|g\| :: nonnegative roots
+The length of the sum cannot exceed the sum of the lengths. Applying @ninetriangle to $f=(f-g)+g$ gives $\|f\|-\|g\|\le\|f-g\|$. Exchanging the two vectors bounds the opposite difference, so $|\|f\|-\|g\||\le\|f-g\|$ and the norm is continuous.
+### Convergence in length
+Successive approximations may be available even when there is no proposed limiting state against which to compare them. A sequence is Cauchy if for every positive tolerance the distances between all sufficiently late terms fall below the tolerance. Completeness means that every Cauchy sequence has a norm limit in the space. A complete inner product space is called a Hilbert space.
+!Result|Completeness of the square-integrable space|Under A904, A905 and A907 the space $L^2$ is a Hilbert space. This includes $\ell^2$. We can take the limit of successive state approximations once the distances pass the Cauchy test. [^3]
+For instance, successively add $2^{-j}e_j$ on the counter. The first three additions have norms $1/2,1/4,1/8$ and contribute $1/4+1/16+1/64=21/64$ to the squared norm by orthogonality. The geometric sum of all the squares is $(1/4)/(1-1/4)=1/3$, leaving squared length $1/3-21/64=1/192$ in the tail. Since the full list has squared length one third, the omitted probability requires dividing the tail by that total.
+=nineomitted \Pr(j>3)=\frac{1/192}{1/3} :: omitted squared length divided by total, A02
+> =1/64 :: divide
+The omitted readings carry one sixty-fourth of the probability. Separate squared lengths after normalization give the probabilities here because the omitted and retained coordinates are perpendicular. An arbitrary sequence of approximations need have no such decomposition.
+For a Cauchy sequence $f_n$ in $L^2$, choose increasing indices $n_j$ so that the distances from index $n_j$ onward are at most $2^{-j}$. Choose measurable representatives and set $u_j=f_{n_{j+1}}-f_{n_j}$. Instead of assuming any pointwise cancellation, sum their absolute values starting at $m\ge1$. The geometric control of the lengths will give a bound independent of the number of terms.
+=ninecauchy [DEFINED] D_{m,N}=\sum_{j=m}^N |u_j| :: finite nonnegative sum
+> \|D_{m,N}\|_2\le\sum_{j=m}^N\||u_j|\|_2 :: @ninetriangle
+> =\sum_{j=m}^N\|u_j\|_2 :: squared magnitude unchanged
+> \le\sum_{j=m}^N2^{-j} :: choice of indices
+> \le2^{1-m} :: infinite geometric tail
+> [DEFINED] D_m=\lim_{N\to\infty}D_{m,N} :: increasing pointwise limit
+> \int D_m^2\,d\mu=\lim_N\int D_{m,N}^2\,d\mu :: @monotone on the squares
+> \le(2^{1-m})^2 :: uniform bound just proved
+The sum of absolute differences from step $m$ onward thus has length bounded by the geometric tail. In particular $D_1$ is finite almost everywhere, so the series of differences converges absolutely there. Outside the null exception let $f=f_{n_1}+\sum_{j\ge1}u_j$ and put zero on the exception. This limit is measurable because a countable supremum passes the threshold test of @ninelevel by a union, and a countable infimum passes the reversed test by a union. Wherever the limits exist, the real and imaginary parts are suprema of tail infima. The same tail estimate now bounds the distance from any selected term to this candidate limit.
+=ninecomplete f_{n_{N+1}}-f_{n_m}=\sum_{j=m}^Nu_j :: telescope
+> |f_{n_{N+1}}-f_{n_m}|\le D_{m,N} :: scalar triangle inequality
+> |f-f_{n_m}|\le D_m\quad\text{almost everywhere} :: take pointwise limits
+> \int|f-f_{n_m}|^2\,d\mu\le\int D_m^2\,d\mu :: square and integrate, A905
+> \|f-f_{n_m}\|_2\le 2^{1-m} :: @ninecauchy and the nonnegative root
+The chosen subsequence approaches the candidate in norm with error at most the geometric tail. At $m=1$ the estimate puts $f-f_{n_1}$ in $L^2$, so adding $f_{n_1}$ puts $f$ in $L^2$ by @nineproduct. A term outside the subsequence could in principle behave differently at individual points. In norm, however, every term from $n_m$ onward stays close to the selected term there by the Cauchy condition.
+=nineall \|f_n-f\|_2\le\|f_n-f_{n_m}\|_2+\|f_{n_m}-f\|_2 :: @ninetriangle
+> \le 2^{-m}+2^{1-m} :: choice and @ninecomplete
+> =3\cdot 2^{-m} :: collect
+For every term beyond that index the distance is at most three times the first allowance $2^{-m}$. Choosing $m$ large enough to make this bound smaller than any given tolerance proves completeness without requiring the entire sequence to converge pointwise.
+### Completing a space
+A laboratory description may start with only finite preparations. Limits of those preparations should retain the distances already assigned to them and should be approximable by the original vectors. A map preserving distances is an isometry, and a set from which every vector can be approximated to arbitrary norm accuracy is dense. These requirements suggest using the approximating sequences themselves to describe the additional vectors.
+!Result|Completion of an inner product space|Under A907 every inner product space embeds linearly and isometrically as a dense subspace of a Hilbert space. The completion is obtained by taking Cauchy sequences modulo differences tending to zero. It lets us pass from finite preparations to a space of limits.
+For example, start with finite counter lists and truncate the sequence $(2^{-j})_{j\ge1}$ after each successive index. No finite list has all its coordinates. After three terms the distance to this sequence in the completed space is $1/\sqrt{192}$ by the preceding example. In general every square-summable list has tails with squared sum tending to zero, so its finite truncations approximate it.
+In an arbitrary inner product space write $[x_n]$ for the class of Cauchy sequences equivalent to $(x_n)$ under $\|x_n-y_n\|\to0$. This is an equivalence relation because a sequence has distance zero from itself, reversing a difference preserves its norm, and the third distance in a triangle is bounded by the sum of the other two by @ninetriangle. The same inequality and $\|a u\|=|a|\|u\|$ show that termwise addition and multiplication by a fixed scalar preserve Cauchy sequences and equivalence.
+The inner product has two arguments that change at once. Inserting a pairing in which just one of them has changed allows @hilbertcs to bound the effect of each change separately. Each Cauchy sequence is bounded because all terms beyond some index are within one of the term at that index, and the finite initial segment is bounded. Let $M$ bound the norms in both lists.
+=nineinnerlimit \langle x_n,y_n\rangle-\langle x_m,y_m\rangle=\langle x_n-x_m,y_n\rangle+\langle x_m,y_n-y_m\rangle :: insert the mixed pairing
+> |\langle x_n,y_n\rangle-\langle x_m,y_m\rangle|\le|\langle x_n-x_m,y_n\rangle|+|\langle x_m,y_n-y_m\rangle| :: triangle inequality
+> \le\|x_n-x_m\|\|y_n\|+\|x_m\|\|y_n-y_m\| :: @hilbertcs
+> \le M(\|x_n-x_m\|+\|y_n-y_m\|) :: norm bound
+> \longrightarrow0 :: Cauchy property as both indices grow
+The scalar pairings form a Cauchy sequence and hence have a complex limit. Replacing $x_m,y_m$ in the same estimate by equivalent representatives $x'_n,y'_n$ also makes the bound tend to zero, after increasing $M$ if necessary. The limit thus depends only on the classes, and taking both arguments equal determines what the length of a class must be.
+=nineclasses [DEFINED] \langle [x_n],[y_n]\rangle=\lim_n\langle x_n,y_n\rangle :: @nineinnerlimit
+> \|[x_n]\|^2=\lim_n\|x_n\|^2 :: equal arguments
+> \|[x_n]\|=\lim_n\|x_n\| :: continuity of the nonnegative root
+The length is the limit of the original lengths and vanishes exactly for the class of the zero sequence. The other inner product rules pass through limits of finite scalar combinations and conjugates. The original vector $x$ gives a constant class $\iota(x)$ of the same norm by @nineclasses. This embedding is linear by the termwise operations and therefore preserves distances. A class should be approximated by constant classes of its own late terms. For $\epsilon>0$ choose $m_0$ so that $\|x_n-x_m\|\le\epsilon$ for $m,n\ge m_0$.
+=ninedense \|[x_n]-\iota(x_m)\|=\lim_n\|x_n-x_m\| :: @nineclasses
+> \le\epsilon\quad(m\ge m_0) :: bound on the tail
+The distance from the class to each of these late constant classes is within the chosen tolerance, proving density. This lets us replace a Cauchy sequence of classes $X_j$ by a single list of original vectors $y_j$ with $\|\iota(y_j)-X_j\|\le2^{-j}$. If the list is Cauchy it defines a class of its own, which can serve as the limit.
+=nineclasslimit \|y_j-y_k\|=\|\iota(y_j)-\iota(y_k)\| :: isometry
+> \le\|\iota(y_j)-X_j\|+\|X_j-\iota(y_k)\| :: @ninetriangle through $X_j$
+> \le\|\iota(y_j)-X_j\|+\|X_j-X_k\|+\|X_k-\iota(y_k)\| :: @ninetriangle through $X_k$
+> \le2^{-j}+\|X_j-X_k\|+2^{-k} :: choices
+> \longrightarrow0 :: Cauchy property
+> [DEFINED] Y=[y_j] :: the list is Cauchy
+> \|X_j-Y\|\le\|X_j-\iota(y_j)\|+\|\iota(y_j)-Y\| :: @ninetriangle
+> \le2^{-j}+\|\iota(y_j)-Y\| :: choice
+> \longrightarrow0 :: @ninedense for the list defining Y
+The replacement errors tend to zero and the original classes draw together, so the list is Cauchy. Its class is indeed the norm limit of the given sequence of classes. The enlarged space is therefore complete.
+### The closest vector
+A restricted set of preparations may approach a target with smaller and smaller errors. Even when the approximants draw together in norm, a closest vector could be missing if the ambient space had no limit for them. The completion just constructed supplies an ambient space in which this cannot happen.
+!INPUT|A908|
+Suppose the allowed vectors form a linear subspace $\mathcal K$ inside the Hilbert space $\mathcal H$. The limit may still lie outside the allowed set, as happens when finite counter lists approximate an infinite list. A subspace is closed if the limit in $\mathcal H$ of any norm-convergent sequence from it belongs to it.
+!INPUT|A909|
+!Result|Projection onto a closed subspace|In A907–A909 each $\psi\in\mathcal H$ has a unique closest vector $v\in\mathcal K$. The error $\psi-v$ is perpendicular to $\mathcal K$, meaning its inner product with every vector there is zero. The assignment $\psi\mapsto v$ is linear and has norm at most one. This orthogonal projection will isolate the part of a reading that a restricted set of vectors can detect. [^3]
+In the first two counter positions take $\psi=(1,\mathrm i)$ and allow only $(a,0)$ with complex $a$. The first component can be reproduced exactly, leaving the second as an unavoidable error.
+=nineprojectnum \|(1,\mathrm i)-(a,0)\|^2=|1-a|^2+|\mathrm i|^2 :: coordinate norm
+> =|1-a|^2+1 :: unit phase
+> \ge1 :: squared modulus
+The minimum squared distance is one, attained at $a=1$. The error $(0,\mathrm i)$ is perpendicular to every allowed vector. Normalizing $\psi$ divides both the projection and the error by $\sqrt2$, so the squared norm of the projected normalized state is one half, the probability of the first reading.
+A fixed test can miss just such an error of length one. For a counter basis vector $e_n$ and a fixed $y$ in $\ell^2$, the reading $\langle y,e_n\rangle=\overline{y_n}$ tends to zero because $\sum_n|y_n|^2$ converges. Yet $\|e_n\|=1$ at every step. We return to this example in @nineweakexample.
+In general put $d=\inf_{w\in\mathcal K}\|\psi-w\|$, finite since zero belongs to the subspace, and choose $v_n\in\mathcal K$ with distance less than $d+1/n$. Two such approximants cannot stay far apart, since their midpoint is allowed and cannot give a distance below the infimum. The relation between midpoint error and separation follows by adding the squared lengths of the sum and difference of the two errors $x=\psi-v_n$ and $y=\psi-v_m$.
+=nineparallelogram \|x+y\|^2=\|x\|^2+2\operatorname{Re}\langle x,y\rangle+\|y\|^2 :: @ninetriangle expansion
+> \|x-y\|^2=\|x\|^2-2\operatorname{Re}\langle x,y\rangle+\|y\|^2 :: replace y by its negative
+> \|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2 :: add to cancel the mixed terms
+> \|x-y\|^2=2\|x\|^2+2\|y\|^2-\|x+y\|^2 :: subtract
+Adding cancels the mixed terms. The resulting parallelogram identity expresses the squared separation as twice the sum of the squared errors less four times the squared error at their midpoint. The lower bound on the midpoint distance thus gives an upper bound on the separation.
+=nearest \|v_n-v_m\|^2=2\|\psi-v_n\|^2+2\|\psi-v_m\|^2-\|2\psi-v_n-v_m\|^2 :: @nineparallelogram
+> =2\|\psi-v_n\|^2+2\|\psi-v_m\|^2-4\|\psi-(v_n+v_m)/2\|^2 :: factor two inside the last norm
+> \le2\|\psi-v_n\|^2+2\|\psi-v_m\|^2-4d^2 :: midpoint in the subspace, A909
+> \longrightarrow0 :: both distances tend to d
+The separation tends to zero as both indices grow, so the approximants are Cauchy. A908 supplies a norm limit $v$ and A909 keeps it in the subspace. By continuity of the norm the distance to $\psi$ is $d$.
+No allowed motion away from $v$ can improve this distance. For a real $t$ and $w\in\mathcal K$ the trial point $v+tw$ is allowed. The derivative of the squared distance there tests one real component of the pairing of $w$ with the error $r=\psi-v$. Replacing $w$ by $\mathrm i w$ tests the other.
+=ninevary \|\psi-(v+tw)\|^2=\|r-tw\|^2 :: substitute
+> =\|r\|^2-2t\operatorname{Re}\langle r,w\rangle+t^2\|w\|^2 :: @nineparallelogram
+> 0=-2\operatorname{Re}\langle r,w\rangle :: derivative at the minimum $t=0$
+> 0=\operatorname{Re}\langle r,\mathrm i w\rangle :: use the same test with $\mathrm i w$
+> =-\operatorname{Im}\langle r,w\rangle :: second slot linear, A907
+> \langle r,w\rangle=0 :: both components vanish
+Both components vanish, making the error perpendicular to the entire allowed subspace. If $\psi=v+r=v'+r'$ are two such decompositions, then $v-v'=r'-r$ lies in the subspace and is perpendicular to it. Its inner product with itself is zero and hence $v=v'$. Let $P\psi=v$. For any $\psi,\chi$ and scalars $a,b$, the vector $aP\psi+bP\chi$ belongs to $\mathcal K$. Subtracting it from $a\psi+b\chi$ leaves a linear combination of the two errors, still perpendicular by A907. Uniqueness therefore gives linearity, and the same perpendicularity separates the squared lengths of the projection and error.
+=nineprojection P(a\psi+b\chi)=aP\psi+bP\chi :: unique decomposition
+> \|\psi\|^2=\|P\psi\|^2+2\operatorname{Re}\langle P\psi,r\rangle+\|r\|^2 :: @nineparallelogram
+> =\|P\psi\|^2+\|r\|^2 :: @ninevary
+> \ge\|P\psi\|^2 :: nonnegative error
+> \|P\psi\|\le\|\psi\| :: nonnegative roots
+Projection cannot increase length. The operator norm is the smallest nonnegative constant multiplying the input length that bounds the output length for every input, so this norm is at most one. A vector already in the subspace has zero error and $P(P\psi)=P\psi$. In a pairing with a projected vector, the other vector's error contributes zero, whichever side is projected first.
+=nineself \langle P\psi,\chi\rangle=\langle P\psi,P\chi\rangle :: omit the error of $\chi$
+> =\langle\psi,P\chi\rangle :: restore the error of $\psi$
+Applying the projection twice thus has the same effect as applying it once, called idempotence, and moving the projection to the other side of the pairing leaves the value unchanged, called self-adjointness.
+### Reading out a scalar
+A linear functional $\ell$ assigns a complex number to each vector and preserves sums and scalar multiples. A small preparation error should give a small error in such a reading. A bound uniform over unit inputs controls all errors by rescaling and makes the functional bounded.
+!INPUT|A910|
+!Result|Riesz representation|On a Hilbert space A907–A908 every bounded linear functional A910 has a unique representing vector $v$ with $\ell(x)=\langle v,x\rangle$ for every input $x$. This turns tests against all bounded linear functionals into inner product tests. [^3]
+For example on two counter coordinates let $\ell(x)=2x_1+\mathrm i x_2$. With the first slot conjugated the representing vector is $(2,-\mathrm i)$. For $x=(1,\mathrm i)$ the reading is $2+\mathrm i^2=1$. Using $(2,\mathrm i)$ in the first slot would give $2+1=3$. Thus this input checks the sign of the imaginary coefficient. The reading is bounded by $\sqrt5\|x\|$ by @hilbertcs.
+For a general $\ell$ the vectors invisible to the instrument form its kernel $\mathcal K=\{x:\ell(x)=0\}$, a subspace by linearity. Projecting onto this kernel would separate off the invisible part of each vector. Projection requires closure, so take $x_n\in\mathcal K$ tending to $x$ and a finite bound $C$ from A910.
+=ninekernel |\ell(x)|=|\ell(x)-\ell(x_n)| :: zero on the kernel
+> =|\ell(x-x_n)| :: linearity
+> \le C\|x-x_n\| :: A910
+> \longrightarrow0 :: norm convergence
+The limiting reading vanishes, proving that the kernel is closed. For the zero functional take $v=0$. Otherwise choose $u$ with $\ell(u)\ne0$, let $P$ be the orthogonal projection onto the kernel and take $e=(u-Pu)/\|u-Pu\|$. The denominator cannot vanish since $u$ lies outside the kernel. The resulting unit vector is perpendicular to the kernel, so it cannot itself be in the kernel or its squared norm would vanish. Since $\ell(e)$ is nonzero, a multiple of this one vector can reproduce the reading on any $x$. Their difference will then be invisible and perpendicular to $e$.
+=ninerep \ell(x-e\ell(x)/\ell(e))=\ell(x)-\ell(e)\ell(x)/\ell(e) :: linearity
+> =0 :: cancel
+> 0=\langle e,x-e\ell(x)/\ell(e)\rangle :: the second vector belongs to the kernel
+> =\langle e,x\rangle-\langle e,e\rangle\ell(x)/\ell(e) :: A907
+> =\langle e,x\rangle-\ell(x)/\ell(e) :: unit length
+> \ell(x)=\ell(e)\langle e,x\rangle :: solve for the reading
+> =\langle\overline{\ell(e)}e,x\rangle :: conjugate linearity
+Every bounded linear reading is therefore a pairing with a vector, obtained here by multiplying the unit direction by the conjugate of its reading. If two vectors represent the same functional, subtract the formulas and test on their difference. Its squared norm is zero, proving uniqueness.
+### Weak limits
+Weak convergence $x_n\rightharpoonup x$ means convergence of $\ell(x_n)$ to $\ell(x)$ for every fixed bounded linear functional $\ell$. By @ninerep and @hilbertcs this is equivalent to convergence of all pairings with fixed test vectors. Norm convergence implies weak convergence by the estimate in @ninekernel applied to a difference.
+A sequence of unit counter vectors can converge weakly to zero while all its terms stay at distance one from zero. Comparing two different basis vectors $e_n,e_m$ tests their separation, while a single fixed vector $y$ tests the amplitude at the moving level.
+=nineweakexample \|e_n-e_m\|^2=1-2\operatorname{Re}\langle e_n,e_m\rangle+1 :: @nineparallelogram
+> =2 :: distinct labels are orthogonal
+> \|e_n-e_m\|=\sqrt2 :: positive distance
+> \langle y,e_n\rangle=\bar y_n :: pick the nth counter coordinate
+> \longrightarrow0 :: terms of the convergent series $\sum_n |y_n|^2$ tend to zero
+For the test with coordinates $y_n=2^{-n}$ the first three readings are $1/2,1/4,1/8$. The unit vectors converge weakly to zero while distinct terms stay a distance of the square root of two apart. Using a new test vector $e_n$ at each step would keep giving one. In Chapter 10A the corresponding tests of an operator keep both the input and the vector paired with its output fixed. Convergence of these readings alone cannot be used as convergence of the output vectors in norm.
+!Result|Weak limits|On a Hilbert space A907–A908 every sequence with $\|x_n\|\le M<\infty$ has a weakly convergent subsequence with limit of norm at most $M$. [^3]
+The counter example rules out a norm-convergent subsequence even under a uniform length bound. For weak convergence the problem is finding a single subsequence that works for every fixed test at once. Begin with the closed span $\mathcal K$ of the list, the closure of all its finite linear combinations. It has a finite or countable orthonormal basis obtained by processing the list in order. Given orthonormal vectors $u_1,\ldots,u_k$ retained so far, remove the corresponding components of the next vector.
+=ninegram [DEFINED] r_n=x_n-\sum_{j=1}^k\langle u_j,x_n\rangle u_j :: subtract the retained components
+> \langle u_i,r_n\rangle=\langle u_i,x_n\rangle-\sum_{j=1}^k\langle u_j,x_n\rangle\langle u_i,u_j\rangle :: A907
+> =\langle u_i,x_n\rangle-\langle u_i,x_n\rangle :: orthonormality selects $j=i$
+> =0 :: cancel
+The remainder is perpendicular to all retained vectors. Discard a zero remainder and otherwise retain $r_n/\|r_n\|$. This Gram–Schmidt procedure makes each processed $x_n$ a finite combination of retained vectors, and each retained vector lies in the original span. Their closed spans thus agree without any countability assumption on the full Hilbert space. If none is retained, all $x_n$ vanish and the claim holds with limit zero.
+For each $j$ the coordinates $a_{n,j}=\langle u_j,x_n\rangle$ lie in the complex disk of radius $M$ by @hilbertcs. A bounded list in the plane has a convergent subsequence because a closed square enclosing the points can be divided into four closed squares, at least one of which contains infinitely many terms. Repeating inside that square gives nested squares of diameters tending to zero. Choosing one term of increasing index from each gives two Cauchy lists of real coordinates and hence a complex limit.
+Select a subsequence on which the first coordinate converges. If there is a second coordinate, choose a further subsequence on which that coordinate converges too. Continue for each remaining coordinate. For a finite basis the last selection works for all coordinates. For a countably infinite basis take the diagonal subsequence, the $j$th term of the $j$th selection. Its indices strictly increase because each selection is a subsequence of its predecessor, and after stage $k$ all later terms belong to the $k$th selection. Write the resulting list as $x_{n_s}$ and let $a_j$ be the limit of $a_{n_s,j}$.
+A list of limiting coordinates represents a vector only if its squared magnitudes have finite sum. For each finite initial segment of the basis, $\sum_{j=1}^k a_{n_s,j}u_j$ is the projection of $x_{n_s}$ onto that span. Indeed, subtracting the sum leaves a vector perpendicular to each of the $k$ basis vectors by the calculation in @ninegram, now applied to $x_{n_s}$ and this fixed list. This holds even if some basis vectors were retained after step $n_s$. Its length is bounded independently of the number of coordinates, and in a finite sum each coordinate can be replaced by its limit.
+=ninecoords \sum_{j=1}^k |a_{n_s,j}|^2=\left\|\sum_{j=1}^k a_{n_s,j}u_j\right\|^2 :: orthonormality
+> \le\|x_{n_s}\|^2 :: perpendicular error, @nineprojection
+> \le M^2 :: hypothesis
+> \sum_{j=1}^k |a_j|^2\le M^2 :: limit in a finite sum
+The partial sums of squared limiting magnitudes increase and stay below the common squared length bound. For an infinite basis their tails therefore tend to zero. Writing $y_k=\sum_{j=1}^k a_j u_j$, orthogonality converts each such tail into a squared distance between two partial vectors for $l>k$.
+=ninelimvector y_l-y_k=\sum_{j=k+1}^l a_j u_j :: cancel the common terms
+> \|y_l-y_k\|^2=\sum_{j=k+1}^l |a_j|^2 :: orthonormality
+> \longrightarrow0 :: tails of a convergent series
+In the infinite case the partial vectors are Cauchy, so A908 gives a norm limit $x$. For a finite list take its last sum. In either case $x\in\mathcal K$ by closure, $\|x\|\le M$ by @ninecoords and continuity, and $\langle u_j,x\rangle=a_j$ by @hilbertcs. Every finite test $w=\sum_{j=1}^k b_j u_j$ reads only coordinates already known to converge.
+=ninefiniteweak \langle w,x_{n_s}-x\rangle=\sum_{j=1}^k\bar b_j(a_{n_s,j}-a_j) :: A907
+> \longrightarrow0 :: each of finitely many coordinates converges
+The difference in the readings thus tends to zero for each finite test. An arbitrary fixed test vector $y$ may have infinitely many components or even lie outside $\mathcal K$. The component perpendicular to $\mathcal K$ cannot detect the difference $d_s=x_{n_s}-x$, which lies in $\mathcal K$. Project $y$ onto that subspace by $P$ and choose a finite $w$ with $\|Py-w\|\le\epsilon$ by density. The uniform length bound controls the resulting change of reading for every member of the chosen subsequence.
+=nineweak |\langle y,d_s\rangle|=|\langle Py,d_s\rangle| :: perpendicular projection error
+> =|\langle w,d_s\rangle+\langle Py-w,d_s\rangle| :: add and subtract w
+> \le|\langle w,d_s\rangle|+|\langle Py-w,d_s\rangle| :: triangle inequality
+> \le|\langle w,d_s\rangle|+\epsilon\|d_s\| :: @hilbertcs
+> \le|\langle w,d_s\rangle|+\epsilon(\|x_{n_s}\|+\|x\|) :: @ninetriangle
+> \le|\langle w,d_s\rangle|+2M\epsilon :: both bounds
+> \limsup_s|\langle y,d_s\rangle|\le2M\epsilon :: @ninefiniteweak
+> \langle y,d_s\rangle\longrightarrow0 :: arbitrary positive tolerance
+The error left after taking the upper limit is at most twice the common length bound times the chosen test tolerance. That tolerance can be arbitrarily small, so every fixed test gives convergence on the same subsequence. By @ninerep this includes every bounded linear functional and proves weak convergence to the vector constructed from the limiting coordinates.
+## exercises | Exercises
+### 1. A second source
+For $p=5/4$ in @logtests determine the domains to which the limiting state belongs. Give an upper bound in nats on the contribution from levels above $10^4$ to the mean of the normalized infinite state.
+### 2. A pulse that slips past the limit
+In time measured in seconds consider $f_n(t)=n\,\mathbf1_{(0,1/n]}(t)$. Find the pointwise limit and the limit of the integrals. Can one integrable function dominate every pulse? Repeat the comparison with the height fixed at one.
+## solutions | Worked solutions
+<details><summary>1. A second source</summary>
+Apply A902 and the three tests in @ninethreshold.
+=nineanswer 2p=2(5/4) :: substitute the source power
+> =5/2>1 :: normalization threshold
+> 2p-1=5/2-1 :: mean exponent
+> =3/2>1 :: finite first moment
+> 2p-2=5/2-2 :: squared image exponent
+> =1/2<1 :: divergent second moment
+The vector belongs to the form domain alone of the two domains for $B$. The normalization denominator is at least one by its first term. Bound the omitted terms by areas on the unit intervals to their left.
+=meantail L\frac{\sum_{n>N}n^{-3/2}}{\sum_{n\ge1}n^{-5/2}}\le L\sum_{n>N}n^{-3/2} :: denominator bound
+> \le L\int_N^\infty x^{-3/2}dx :: @pseries on the omitted intervals
+> =L[-2x^{-1/2}]_N^\infty :: power rule
+> =2L/\sqrt N :: upper endpoint tends to zero
+For a target error $\varepsilon>0$ we can choose a cutoff before summing.
+=ninecutoff 2L/\sqrt N\le\varepsilon :: sufficient condition from @meantail
+> \iff 2L\le\varepsilon\sqrt N :: multiply by the positive square root
+> \iff 2L/\varepsilon\le\sqrt N :: divide by the positive target error
+> \iff (2L/\varepsilon)^2\le N :: squaring preserves order for nonnegative numbers
+For the cutoff in the question the bound becomes
+=nineboundvalue 2L/\sqrt{10^4}=2L/100 :: positive square root
+> \simeq0.01386294\ \mathrm{nat} :: $L=\log2$
+The Appendix to Chapter 9A also sums the next 90,000 terms and bounds the remaining tail. The omitted contribution is less than $0.01387$ nat. This controls the mean even though the image vector has no finite norm.
+</details>
+<details><summary>2. A pulse that slips past the limit</summary>
+For $t\le0$ the pulse is zero. For any fixed $t>0$ choose $n>1/t$. Then $1/n<t$, so every pulse from that index onward is zero at $t$. Thus the pointwise limit is the zero function.
+=ninepulseanswer \int f_n(t)\,dt=n\,\mu((0,1/n]) :: @ninesimple with length measure
+> =n(1/n) :: @nineinterval
+> =1\ \mathrm{s} :: height times duration in seconds
+> \int\lim_n f_n(t)\,dt=0 :: zero function
+An integrable majorant would force agreement of these limits by @ninedom. Hence none exists. For height one the functions are bounded by $\mathbf1_{(0,1]}$, whose integral is one second. Their areas are $1/n$ seconds and tend to zero, in agreement with dominated convergence.
+</details>

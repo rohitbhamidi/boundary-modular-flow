@@ -1,0 +1,13 @@
+28-raw|raw test|G|28.1|The purification gap evaluated directly on a pair of laboratories before a shared label is read.||
+28-core|residual state|\Delta_0|28.1|The pure residual state after the three independent links in a proposed product have been set aside. Its deficit compares the BC test to twice the smaller core entropy.||
+28-budget|gap budget|k|28.1|Common upper allowance on each of the three pair gaps in the input state.||
+28-haar|Haar unitary|U|28.1|Random unitary with distribution invariant under fixed changes of basis on either side.||
+28-filter|filter|F|28.1|Positive operator used to change the amplitudes of two Bell pairs. The example leaves both remote one-site states uniform.||
+28-bond|bond|m|28.2|Internal pair of indices contracted against a Bell bra. Its dimension counts the matched index values.||
+28-success|success norm|\lVert x\rVert|28.2|Length of the unnormalized vector left by a chosen measurement outcome on a unit input. Its square is the outcome probability.||
+28-pairing|Gaussian pairing|\pi|28.3|Bijection matching unconjugated factors to conjugated ones of the same Gaussian coordinate when evaluating a moment.||
+28-rawpower|fourth power|W|28.3|Sum of fourth powers of the singular values after realigning a raw pair reduction, before taking its positive square root.||
+28-prefix|prefix|r_1|28.4|Initial segment of a decreasing probability list, including its last retained entry.||
+28-common|common mass|s|28.4|Sum of the smaller probabilities at corresponding positions of two ordered lists.||
+28-formation|entanglement of formation|E_F|28.5|Infimum of the mean single-site entropy over finite pure decompositions of the pair density.||
+28-cut|cut value|\log k|28.6|For one tensor the logarithm of the smaller product dimension on the two sides of the cut.||

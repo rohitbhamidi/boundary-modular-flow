@@ -1,0 +1,722 @@
+# Waves in a chain of oscillators
+Tie a row of beads to a stretched string and tap one bead. A second bead a meter away carries a light pen. The delay between the tap and the first stroke of the pen might seem a direct measure of the speed of the disturbance.
+Yet a sufficiently sensitive pen on an ideal spring chain responds almost immediately, while a pen on an ideal continuous string must wait. A comparison between the two requires specifying both the width of the tap and the resolution of the pen. In particular, a tap confined to one bead becomes ever narrower as more beads are fitted into a meter.
+## 3.1 | Local propagation
+Reflections from the ends could change what the pen records, so close the string into a ring of circumference $L$ with $N$ beads at spacing $h=L/N$. Write $t,s$ for laboratory time and distance along the ring, abbreviating $t_{\rm lab},s_{\rm lab}$. The height of bead $l$ above equilibrium at $s=lh$ is $q_l(t)$. The indices from zero through $N-1$ repeat with period $N$, putting the last bead next to the first. If finer chains are to describe the same material, the mass per length $r$ and the tension should stay fixed. Their ratio in the order tension divided by mass per length has the dimensions of a speed squared. We write this speed as $v$ and ask how it enters the motion.
+!INPUT|A301|
+### The small springs
+Lifting one bead from a horizontal string while holding its neighbors fixed lengthens each of its two links, so the work done against the tension depends on differences of heights. For the link to the next bead let $d=q_{l+1}-q_l$ and call the stretched length $a$. In the sketch the horizontal separation stays $h$ as the vertical difference changes.
+%beads
+!Result|Spring energy|For a link of the uniform chain A301, the quadratic stretching energy is $rv^2d^2/(2h)$. Its excess over the exact work is at most $rv^2d^4/(8h^3)$. The estimate tells us when to replace the link by a linear spring.
+A horizontal link has length $h$. Subtracting this from the new length leaves a difference of nearly equal numbers for a small rise. Multiplying by the sum of the lengths exposes a factor of the rise squared and permits a direct estimate of the error in retaining just the quadratic term.
+=stretch a^2=h^2+d^2 :: right triangle
+> a=\sqrt{h^2+d^2} :: positive length
+> a-h=(a-h)(a+h)/(a+h) :: multiply by one, $a+h>0$
+> =(a^2-h^2)/(a+h) :: difference of squares
+> =d^2/(a+h) :: substitute
+> a-h-\frac{d^2}{2h}=\frac{2hd^2-(a+h)d^2}{2h(a+h)} :: common denominator
+> =-\frac{d^2(a-h)}{2h(a+h)} :: factor
+> =-\frac{d^4}{2h(a+h)^2} :: insert rationalized difference
+> \left|a-h-\frac{d^2}{2h}\right|\le\frac{d^4}{2h(2h)^2} :: $a\ge h$
+> =\frac{d^4}{8h^3} :: simplify
+The quadratic expression for the increase in length is an overestimate. Its excess is bounded by the fourth power of the rise divided by eight times the cube of the spacing. The work $W$ follows by multiplying by the positive tension. With mass in kilograms, distance in meters and time in seconds, the tension $rv^2$ has units $\mathrm{kg\,m/s^2}$, or newtons, and its work has units of newton meters, or joules. Dividing the error by the leading work will tell us which rises justify a spring approximation.
+=threework W=rv^2(a-h) :: A301
+> =rv^2\left(\frac{d^2}{2h}-\frac{d^4}{2h(a+h)^2}\right) :: @stretch
+> 0\le\frac{rv^2d^2}{2h}-W\le\frac{rv^2d^4}{8h^3} :: multiply the bound by positive tension
+> \frac{rv^2d^2/(2h)-W}{rv^2d^2/(2h)}\le\frac{d^2}{4h^2} :: divide for $d\ne0$
+The coefficient $rv^2/h$ of $d^2/2$ in the work is the spring stiffness, the force per unit rise in the quadratic model. For $d=0$ the exact work and its approximation both vanish. For a nonzero rise the fractional error relative to the quadratic work is bounded by one quarter of the squared slope, at most $0.01^2/4=0.000025$ if $|d|/h\le0.01$. The notation $O(d^4/h^3)$ denotes an absolute length error bounded by a constant times $d^4/h^3$ as $|d|/h$ tends to zero.
+This estimate justifies using the harmonic chain for small slopes. Brun and Hartle use such a chain to study the dynamics of a collection of coupled oscillators. Here the quadratic model will allow each disturbance to be followed one link at a time.
+!INPUT|A302|[^1]
+### Comparing mechanical histories
+The spring energy alone cannot select the motion, since the beads also have inertia. A history specifies every bead position throughout a time interval $[t_0,t_1]$. With a dot denoting a time derivative, each history determines the kinetic energy $K_l$ of bead $l$ and the spring energy $V_l$ of the next link. Their differences, summed over the ring, give the Lagrangian $\mathcal L$. Its time integral is the action $\mathcal S_{\rm act}$, in joule seconds.
+=threesite [DEFINED] d_l=q_{l+1}-q_l :: rise on link $l$
+> K_l=\tfrac12 rh\dot q_l^2 :: mass times squared speed divided by two, A301
+> V_l=\tfrac12(rv^2/h)d_l^2 :: quadratic energy, A302
+> [DEFINED] \mathcal L=\sum_l(K_l-V_l) :: sum all beads and links once
+> =\tfrac{rh}2\sum_l[\dot q_l^2-(v^2/h^2)d_l^2] :: extract common factor
+The link stiffness weights the squared rise and the bead mass weights the squared speed. Thus two histories having the same initial and final positions may still have different actions. Compare a candidate with a neighboring path $q_l+\epsilon\eta_l$, where $\epsilon$ is a dimensionless number and $\eta_l(t)$ is a smooth displacement vanishing at both time endpoints. Such a change of path is a variation. The derivative at $\epsilon=0$, denoted by $\delta$, gives the first variation. The mechanical principle below selects histories by requiring the term linear in that change to vanish for every allowed displacement.
+!INPUT|A303|[^2]
+!Result|Chain equation|Under A301–A303 the acceleration of a bead equals $v^2/h^2$ times the sum of the two neighboring heights less twice the central height. This determines which sites enter each successive time derivative.
+The rise changes by $\epsilon u_l$ with $u_l=\eta_{l+1}-\eta_l$. Since only the squared velocities and rises enter the action, expanding their two squares will isolate the entire first variation.
+=threevar \frac d{dt}(q_l+\epsilon\eta_l)=\dot q_l+\epsilon\dot\eta_l :: constant parameter
+> (\dot q_l+\epsilon\dot\eta_l)^2=\dot q_l^2+2\epsilon\dot q_l\dot\eta_l+\epsilon^2\dot\eta_l^2 :: expand
+> \delta(\dot q_l^2)=2\dot q_l\dot\eta_l :: linear coefficient
+> q_{l+1}+\epsilon\eta_{l+1}-q_l-\epsilon\eta_l=d_l+\epsilon u_l :: group
+> (d_l+\epsilon u_l)^2=d_l^2+2\epsilon d_lu_l+\epsilon^2u_l^2 :: expand
+> \delta(d_l^2)=2d_lu_l :: linear coefficient
+Only the terms mixing the original motion with the displacement survive differentiation at zero. The fixed time integral, written $\int dt$, acts separately on each continuous coefficient of the finite polynomial in $\epsilon$.
+=chain [DEFINED] \mathcal S_{\rm act}=\int dt\,\mathcal L :: definition
+> =\frac{rh}2\int dt\sum_l[\dot q_l^2-(v^2/h^2)d_l^2] :: @threesite
+> \delta\mathcal S_{\rm act}=\frac{rh}2\int dt\sum_l[2\dot q_l\dot\eta_l-2(v^2/h^2)d_lu_l] :: @threevar
+> \frac{\delta\mathcal S_{\rm act}}{rh}=\int dt\sum_l[\dot q_l\dot\eta_l-(v^2/h^2)d_lu_l] :: divide and cancel factors
+The resulting variation contains both a difference of adjacent displacements and a time derivative of a displacement. Neither can be varied independently of the displacement itself. Shifting an index around the ring moves the difference onto the rises, and integration by parts moves the time derivative onto the bead velocity.
+=shiftchain \sum_l d_lu_l=\sum_l d_l\eta_{l+1}-\sum_l d_l\eta_l :: distribute
+> =\sum_l d_{l-1}\eta_l-\sum_l d_l\eta_l :: shift first sum around ring, A301
+> =\sum_l(d_{l-1}-d_l)\eta_l :: collect
+> =\sum_l[(q_l-q_{l-1})-(q_{l+1}-q_l)]\eta_l :: @threesite
+> =-\sum_l(q_{l+1}-2q_l+q_{l-1})\eta_l :: collect heights
+> \int dt\,\dot q_l\dot\eta_l=[\dot q_l\eta_l]_{t_0}^{t_1}-\int dt\,\ddot q_l\eta_l :: integration by parts
+> =-\int dt\,\ddot q_l\eta_l :: fixed endpoints, A303
+Periodicity removed the spatial end terms and the fixed endpoints removed the temporal ones. The neighboring heights now occur in a second difference, denoted by $\mathcal D$ acting on the list of heights. Stationarity sets the integral of the resulting linear combination of displacements to zero.
+=threeequation [DEFINED] (\mathcal Dq)_l=q_{l+1}-2q_l+q_{l-1} :: nearest neighbors
+> 0=\delta\mathcal S_{\rm act}/(rh) :: A303
+> =\int dt\sum_l\eta_l[-\ddot q_l+(v^2/h^2)(\mathcal Dq)_l] :: @chain and @shiftchain
+If the bracket multiplying one displacement were positive at an interior time, continuity would keep it positive on a small interval. A smooth nonnegative variation on just that bead, positive inside that interval and zero outside it, would make the integral positive. A negative bracket gives a negative integral with the same test. Both contradict @threeequation, so each bracket vanishes at every interior time.
+=threeaccel -\ddot q_l+(v^2/h^2)(\mathcal Dq)_l=0 :: arbitrary variation at each site
+> \ddot q_l=(v^2/h^2)(\mathcal Dq)_l :: isolate acceleration
+Each acceleration is therefore the second difference of the heights multiplied by the square of the speed divided by the square of the spacing. For a horizontal string the three heights agree, giving zero acceleration at every bead.
+On a ring with $N=9$, $L=4$ m and $v=2$ m/s, lift only the central bead by $d=1$ mm. The acceleration factor $(2/(4/9))^2=20.25$ per second squared gives the next bead an acceleration of $20.25d$ per second squared, or $20.25$ mm/s². The lifted bead is pulled down by both links and has acceleration $-2(20.25)d$ per second squared, or $-40.5$ mm/s².
+### The first motion
+!Result|Short-time displacement|In the finite harmonic chain A301–A303 lift bead zero by $d$ and release all beads from rest. For a distance of $l$ links with $0<l<N/2$, the first possible displacement term is $d(vt/h)^{2l}/(2l)!$. A nonzero lift gives no positive interval of exact rest at that site.
+Only the adjacent beads respond in acceleration to the lift of bead zero, apart from the lifted bead itself. A more distant bead may respond in a higher time derivative, since each pair of differentiations brings in a new second difference. Set $a_0=v^2/h^2$ here and use $q^{(k)}$ for the list of $k$th derivatives. The finite constant-coefficient equation gives two more continuous derivatives whenever the right side is differentiable to the current order, so this process can be iterated from either initial list.
+=threeiterate q^{(k+2)}=a_0\mathcal D q^{(k)} :: differentiate @threeaccel $k$ times
+> q^{(2j)}(0)=a_0^j\mathcal D^j q(0) :: iterate to order zero
+> q^{(2j+1)}(0)=a_0^j\mathcal D^j\dot q(0) :: iterate to order one
+> =0 :: all beads at rest
+The initial velocities vanish, so all odd derivatives vanish at release. Each application of $\mathcal D$ to the heights allows one step either way with factor one or a stay with factor $-2$. Starting at zero, fewer than $l$ steps cannot reach site $l$. The reverse route requires $N-l>l$ steps. Exactly $l$ steps force the forward move every time. The first nonzero derivative is therefore of order twice the distance in links for a nonzero lift. The nine-bead ring illustrates the pattern and lets us check the second neighbor explicitly.
+=threefirst \begin{array}{c|cccc}l&0&1&2&3\\\hline k&0&2&4&6\\ q_l^{(k)}(0)&d&a_0d&a_0^2d&a_0^3d\end{array} :: shortest paths in @threeiterate
+> \ddot q_2(0)=a_0(0-2\cdot0+0) :: initial neighboring heights
+> =0 :: add
+> q_2^{(4)}(0)=a_0(0-2\cdot0+a_0d) :: use accelerations at sites three, two and one
+> =a_0^2d :: multiply
+At the second neighbor the acceleration starts at zero but the fourth derivative is the original lift multiplied by the square of the acceleration factor. On an even ring the opposite bead has two shortest paths and their contributions add. Crossing the seam from zero to site $N-1$ only counts as a single step.
+A nonzero derivative at release should show up in the displacement for small positive times. The error in the Taylor expansion is controlled by a bound $B_l$ on $|q_l^{(2l+2)}|$ on a compact interval about zero. This constant can depend on $h,N$ and the lift.
+=beadtail q_l(t)=\sum_{k=0}^{2l+1}\frac{q_l^{(k)}(0)}{k!}t^k+R_l(t) :: Taylor expansion
+> |R_l(t)|\le B_l|t|^{2l+2}/(2l+2)! :: derivative remainder
+> q_l(t)=a_0^l d\,t^{2l}/(2l)!+R_l(t) :: only one contributing derivative
+> =d(vt/h)^{2l}/(2l)!+O(t^{2l+2}) :: insert $a_0$ and use bound
+For a fixed chain and nonzero lift the leading term has two fewer powers of time than the remainder bound. It therefore determines the sign for sufficiently small positive times and rules out any initial interval of exact rest. Its size at the second neighbor gives a more practical test for the pen. In the nine-bead ring with $L=4$ m, $v=2$ m/s and a $1$ mm lift, take $vt/h=0.1$.
+=threetailnum d(vt/h)^4/4!=(0.1)^4/24\ {\rm mm} :: second neighbor
+> =0.0001/24\ {\rm mm} :: fourth power
+> =(10^6)(0.0001)/24\ {\rm nm} :: millimeters to nanometers
+> \simeq4.167\ {\rm nm} :: divide
+The leading term is only about 4.167 nanometers. The Appendix to Chapter 3 also evolves all nine normal modes, the independent oscillation patterns derived in §3.2. It gives 4.158 nanometers, about 0.0083 nanometer below the unrounded leading term. A pen with a five-nanometer threshold would still show nothing then. If the physical distance stays fixed as the spacing shrinks, the number of links grows. The short-time calculation at fixed spacing gives no uniform estimate in this regime.
+### A disturbance with a fixed width
+A tap with a fixed spatial width moves more beads as the spacing decreases. This suggests sampling a single displacement profile on a sequence of finer rings at fixed $L$. A scalar field $\varphi(t,s)$ assigns one number to each spacetime point, here the height of the string. Primes on a field denote spatial derivatives. The chain acceleration divides a difference by the square of the spacing, so control of the error will require bounds on the higher derivatives that persist as the chain is refined.
+!INPUT|A304|
+!Result|Smooth continuum limit|For the harmonic chain A301–A303 on fixed smooth profiles A304, the acceleration prescribed by the chain differs from $v^2\varphi''$ by at most $v^2h^2\max|\partial_s^4\varphi|/12$. The sampled actions converge to the string action. This checks the equation on prescribed profiles. It gives no general convergence theorem for solutions with varying initial data.
+At fixed time the two neighbors sample the field at equal distances on opposite sides. Adding their Taylor expansions will cancel odd powers of the spacing, leaving a term in the second derivative and an error controlled by the fourth. Let $B_j$ bound the spatial derivative of order $j$ throughout the time interval and ring. Use periodic extensions near the seam and suppress the argument $s$ on unshifted functions.
+=fieldlim \varphi(s+h)=\varphi+h\varphi'+h^2\varphi''/2+h^3\varphi'''/6+R_+ :: Taylor through degree three
+> \varphi(s-h)=\varphi-h\varphi'+h^2\varphi''/2-h^3\varphi'''/6+R_- :: negative shift
+> |R_\pm|\le B_4h^4/24 :: fourth derivative bound, A304
+> \varphi(s+h)+\varphi(s-h)=2\varphi+h^2\varphi''+R_++R_- :: add, odd powers cancel
+> \varphi(s+h)-2\varphi+\varphi(s-h)=h^2\varphi''+R_++R_- :: subtract center twice
+> \frac{\varphi(s+h)-2\varphi+\varphi(s-h)}{h^2}=\varphi''+\frac{R_++R_-}{h^2} :: divide
+> \frac{|R_++R_-|}{h^2}\le\frac{|R_+|+|R_-|}{h^2} :: triangle inequality
+> \le 2B_4h^4/(24h^2) :: Taylor bounds
+> =B_4 h^2/12 :: simplify
+After division by the squared spacing the error is bounded by one twelfth of that squared spacing times the fourth derivative bound. Multiplication by $v^2$ gives the acceleration error. The spring energy involves a one-sided slope instead, so there is no second neighbor to cancel the leading error. A bound on the slope itself will also be useful because the energy uses its square.
+=threeforward [DEFINED] D_h\varphi(s)=[\varphi(s+h)-\varphi(s)]/h :: link slope
+> |D_h\varphi-\varphi'|\le B_2h/2 :: first-order Taylor remainder divided by $h$
+> |D_h\varphi|\le B_1 :: mean value theorem
+> |(D_h\varphi)^2-(\varphi')^2|=|D_h\varphi-\varphi'||D_h\varphi+\varphi'| :: difference of squares
+> \le (B_2h/2)(2B_1) :: previous bounds and triangle inequality
+> =B_1B_2h :: cancel two
+The squared link slope thus differs from the squared derivative by at most $B_1B_2h$. The action sums over an increasing number of links. Each carries a factor of its length, so the total error is governed by the circumference. For $H=\dot\varphi^2$ or $H=(\varphi')^2$ let $B$ bound $|\partial_sH|$ on the compact cylinder by A304. Every point on a link lies within $h$ of its left end.
+=threeriemann \left|h\sum_l H(t,lh)-\int_0^L H(t,s)\,ds\right|\le\sum_l\int_{lh}^{(l+1)h}|H(t,lh)-H(t,s)|\,ds :: sum absolute link errors
+> \le\sum_l\int_{lh}^{(l+1)h}Bh\,ds :: mean value theorem
+> =LBh :: total length
+> h\sum_l|(D_h\varphi)^2-(\varphi')^2|(t,lh)\le h\sum_l B_1B_2h :: @threeforward
+> =LB_1B_2h :: $Nh=L$
+Both spatial errors vanish linearly or faster in the spacing, uniformly in time. Integration multiplies the bounds by the fixed duration. The kinetic sum needs just the first estimate. For the spring sum the second estimate replaces the squared link slope by the squared derivative before the first converts the sum to an integral. This proves convergence of the actions on the prescribed histories. A304 separately takes the limiting acceleration law as the equation of the ideal string.
+=stringeq [ASSUMED] \ddot\varphi=v^2\varphi'' :: ideal continuum equation, A304 and @fieldlim in @threeaccel
+> \mathcal S_{\rm act}=\frac r2\int dt\int_0^L ds\,(\dot\varphi^2-v^2\varphi'^2) :: limit of @chain by @threeriemann
+The continuum action now integrates the kinetic and stretching terms over the ring, and the ideal wave equation relates the acceleration to the spatial second derivative. Consider initial height $d\cos(2\pi s/L)$. On a four-meter ring the same quarter wavelength of one meter spans two links at $N=8$ and four at $N=16$. The fourth spatial derivative has maximum magnitude $|d|(\pi/2)^4$ in meter units at either spacing. Halving $h$ quarters the bound in @fieldlim. For a lift confined to a single bead even the initial slope on one link has magnitude $|d|/h$, unbounded at fixed nonzero lift as the spacing shrinks.
+### Curves of propagation
+!Result|Traveling waves|Every smooth solution of @stringeq with $v>0$ on the covering line is a sum $F(vt-s)+G(vt+s)$. This separates the two propagation directions. [^2]
+The covering line consists of all real $s$ with positions differing by $L$ representing the same point of the ring. The difference of two squares of derivatives in the wave equation suggests using the sum and difference of distance and speed times time. A line along which one such traveling argument stays constant is a characteristic. We use the two arguments as null coordinates, so named because one coordinate difference vanishes on each characteristic. Write $\partial_\pm$ for differentiation in one argument with the other fixed.
+=threenull [DEFINED] \xi^+=vt+s,\qquad \xi^-=vt-s :: two traveling arguments
+> \partial_t=v\partial_++v\partial_- :: chain rule
+> \partial_s=\partial_+-\partial_- :: chain rule
+> \partial_t^2=v^2(\partial_+^2+\partial_+\partial_-+\partial_-\partial_++\partial_-^2) :: expand
+> \partial_s^2=\partial_+^2-\partial_+\partial_--\partial_-\partial_++\partial_-^2 :: expand
+> \partial_t^2-v^2\partial_s^2=2v^2(\partial_+\partial_-+\partial_-\partial_+) :: subtract
+> =4v^2\partial_+\partial_- :: equal mixed derivatives, A304
+The pure second derivatives cancel, leaving only a mixed derivative. Once that derivative vanishes, differentiation in one traveling coordinate gives a function independent of the other. Two integrations then recover the original field.
+=movers 4v^2\partial_+\partial_-\varphi=0 :: @stringeq and @threenull
+> \partial_+\partial_-\varphi=0 :: divide by positive factor
+> \partial_-\varphi=H(\xi^-) :: integrate in $\xi^+$
+> [DEFINED] F(x)=\int_0^x H(y)\,dy :: take a primitive
+> \varphi=F(\xi^-)+G(\xi^+) :: integrate in $\xi^-$ with arbitrary function of $\xi^+$
+> \varphi(t,s)=F(vt-s)+G(vt+s) :: restore arguments
+The solution is a sum of two profiles, each depending on only one traveling coordinate. Conversely each term has zero mixed derivative for just that reason. A feature of $F$ has $s=vt-\text{constant}$ and travels right, whereas for $G$ the position is $s=\text{constant}-vt$ and the motion is left. Only the sum on the ring must agree under $s\mapsto s+L$, since the changes to the two profiles can cancel.
+!Result|The light cone|For smooth initial height $f(s)$ and initial velocity $g(s)$ of the periodic string A304, @front gives the unique solution of @stringeq. The domain of dependence, the initial positions that can affect $(t,s)$, lies within distance $v|t|$ around the ring by the shorter route. This bounds the earliest possible stroke of the pen.
+The vibrating string was the subject of d’Alembert’s paper cited above. Here the two initial data are the height and the velocity. Extend both periodically along the line. Splitting the height equally between the two profiles gives the correct sum at time zero. The velocity has to enter through a primitive $H_g(x)=\int_0^x g(y)\,dy$, so that time differentiation recovers $g$. Opposite signs in the two profiles let the primitive cancel at release while the two velocity contributions add.
+=threeprofiles [DEFINED] F(x)=f(-x)/2-H_g(-x)/(2v) :: right-moving profile
+> [DEFINED] G(x)=f(x)/2+H_g(x)/(2v) :: left-moving profile
+> F(vt-s)=f(s-vt)/2-H_g(s-vt)/(2v) :: substitute
+> G(vt+s)=f(s+vt)/2+H_g(s+vt)/(2v) :: substitute
+Each profile samples a different endpoint, $a=s-vt$ or $b=s+vt$. Their sum involves a difference of primitives and hence an integral only over the segment between those endpoints. Evaluating the sum and its time derivative at release tests both initial conditions.
+=front \varphi(t,s)=\frac{f(a)+f(b)}2+\frac{H_g(b)-H_g(a)}{2v} :: add @threeprofiles
+> =\frac{f(a)+f(b)}2+\frac1{2v}\int_a^b g(y)\,dy :: fundamental theorem
+> \varphi(0,s)=\frac{f(s)+f(s)}2+\frac1{2v}\int_s^s g(y)\,dy :: equal endpoints
+> =f(s) :: zero length integral
+> \dot\varphi(t,s)=\frac{-vf'(a)+vf'(b)}2+\frac{vg(b)-(-v)g(a)}{2v} :: chain rule on first line
+> \dot\varphi(0,s)=\frac{-vf'(s)+vf'(s)}2+\frac{vg(s)+vg(s)}{2v} :: set $t=0$
+> =g(s) :: cancel
+The solution recovers the prescribed height and velocity. Shifting both endpoints by $L$ leaves the velocity integral unchanged by periodicity of $g$, and the height terms are periodic too. A second solution with the same data could affect the prediction for the pen only if the difference were a nonzero wave with zero initial data. By linearity that difference has the form @movers. Denote its two profiles by $F_0,G_0$.
+=threeunique F_0(-s)+G_0(s)=0 :: zero initial height
+> -F_0'(-s)+G_0'(s)=0 :: differentiate in $s$
+> vF_0'(-s)+vG_0'(s)=0 :: zero initial velocity
+> F_0'(-s)+G_0'(s)=0 :: divide by $v$
+> 2G_0'(s)=0 :: add derivative equations
+> G_0'(s)=0 :: divide by two
+> F_0'(-s)=0 :: substitute
+Both profiles are constant and their sum vanishes by the first line. The solution is therefore unique. At most the initial points within the distance traveled at speed $v$ can affect a reading. At $v=2$ m/s the value at $s=4.2$ m after $0.20$ s uses only the initial segment from $4.2-0.4=3.8$ m to $4.2+0.4=4.6$ m on the covering line.
+In @threeprofiles the value is $F(-3.8)+G(4.6)$ with arguments measured in meters.
+%cone
+The segment crosses $s=4$ m. Its last $0.6$ m samples the start of the ring. If the nearest disturbed point is one meter away, the delay is at least $1/2$ s at this speed. The lower bound tends to zero with distance. Even after contact the signal can vanish by cancellation or because only the wave traveling away was excited. One reading cannot distinguish these possibilities.
+### Frames that preserve the cone
+The earliest possible signal singles out two lines through any event. Write $\Delta t,\Delta s$ for time and position differences between two events. The squared interval $v^2(\Delta t)^2-(\Delta s)^2$ vanishes on those two null lines. The rays and their interior form the light cone. At spacelike separation $|\Delta s|>v|\Delta t|$, so a disturbance cannot cover that distance in the available time on the line. Here $v_{\rm light}=v$ is the propagation speed of this model.
+An inertial frame uses coordinates in which free motion is uniform. Einstein’s discussion of inertial coordinates relates measurements in frames with a common light speed. Our question is which linear changes of coordinates preserve the interval built with the wave speed on the covering line. The line avoids introducing a preferred seam into this local comparison.
+!INPUT|A305|[^3]
+!Result|Lorentz transformation on the line|With A305 the coordinates of a second frame are given by @boost for a real parameter $b$. This preserves the wave equation locally. The seam of a ring still selects a rest frame.
+In coordinates along the two rays the interval takes the form of a product, which will constrain the changes of scale on the two directions together.
+=threeinterval \Delta\xi^+\Delta\xi^-=(v\Delta t+\Delta s)(v\Delta t-\Delta s) :: @threenull
+> =v^2(\Delta t)^2-(\Delta s)^2 :: difference of squares
+An invertible linear map preserving that product takes its two zero lines into themselves as a set. Future orientation keeps both future rays pointing forward. Interchanging the rays would reverse spatial orientation, so each stays on its own line. Thus the map scales the two null axes by positive factors $a,d$. The product condition will leave only one real parameter $b$, called the rapidity of the change of frame.
+=threescale \xi'^+\xi'^-=ad\,\xi^+\xi^- :: multiply scaled coordinates
+> ad=1 :: A305 at a point off both axes
+> [DEFINED] b=-\log a :: $a>0$
+> a=e^{-b} :: exponentiate
+> d=e^b :: reciprocal
+> [DEFINED] \cosh b=(e^b+e^{-b})/2 :: hyperbolic cosine
+> [DEFINED] \sinh b=(e^b-e^{-b})/2 :: hyperbolic sine
+The factors are reciprocals. Writing them as exponentials gives hyperbolic cosine and sine when their sum and difference are taken. Those combinations restore the original time and space coordinates and allow a check of the wave equation by the chain rule.
+=boost vt'=(\xi'^++\xi'^-)/2 :: add null coordinates
+> =[e^{-b}(vt+s)+e^b(vt-s)]/2 :: @threescale
+> =vt(e^{-b}+e^b)/2+s(e^{-b}-e^b)/2 :: collect
+> =vt\cosh b-s\sinh b :: @threescale
+> s'=(\xi'^+-\xi'^-)/2 :: subtract null coordinates
+> =[e^{-b}(vt+s)-e^b(vt-s)]/2 :: scale
+> =s(e^{-b}+e^b)/2+vt(e^{-b}-e^b)/2 :: collect
+> =s\cosh b-vt\sinh b :: @threescale
+> \partial_+\partial_-=e^{-b}e^b\partial'_+\partial'_- :: chain rule
+> =\partial'_+\partial'_- :: inverse factors cancel in @movers
+The change mixes time and position, but the two reciprocal factors cancel in the mixed derivative and so preserve the wave equation. At zero rapidity the frames coincide. At $b=\log2$ the world line of the second origin gives its speed in the first frame. The same change applied to two descriptions of one event a circumference apart tests whether the time identification survives.
+=threeframes s\cosh b-vt\sinh b=0 :: $s'=0$
+> s=vt\sinh b/\cosh b :: positive denominator
+> ds/dt=v\sinh b/\cosh b :: constant $b$
+> =2(2-1/2)/(2+1/2)\ {\rm m/s} :: $v=2$ m/s and $e^b=2$
+> =1.2\ {\rm m/s} :: evaluate
+> v\Delta t'=-L\sinh b :: equal-time seam with $\Delta s=L$ in @boost
+> \Delta s'=L\cosh b :: same identification in new position
+The second origin moves at 1.2 meters per second in this example. For any nonzero rapidity the two images of the same event have different values of $t'$, since the spatial separation by a circumference enters the transformed time. The original periodicity at a fixed laboratory time therefore cannot simply be imposed at fixed transformed time.
+## 3.2 | Quantum modes
+A lift of one bead produces a complicated motion. A lift spread over the ring can give a simpler one. If the initial height of each bead is proportional to the cosine of its angular position, the acceleration of every bead is proportional to its own height. Such a pattern that evolves as one independent oscillator is called a normal mode. If the patterns span all possible initial heights and velocities, their separate motions determine even the response to a single tap.
+### Counting the patterns
+The phase of a wave on a ring must return to its starting value modulo a whole number of turns. A pattern making $j$ turns therefore has wave number $k_j=2\pi j/L$, the spatial phase change in radians per unit length. Take $N$ odd for this expansion, avoiding an unpaired alternating pattern at the largest wave number. The labels from $-m$ to $m$ with $m=(N-1)/2$ then give as many patterns as there are beads. Use the complex pattern $e_j(s)=e^{\mathrm i k_js}/\sqrt L$ sampled at the beads. In indices $i$ is an integer, while upright $\mathrm i$ is the imaginary unit.
+!Result|Finite Fourier basis|For odd $N$ in A301 the $N$ patterns $e_j$ form an orthonormal basis with the weight $h$ per site. This change of basis will separate the equations of motion into independent equations.
+The overlap between two patterns is a sum over the sites. Each site represents a length $h$, so the inner product carries that weight. The phase change from one site to the next is fixed for each pattern, making the overlap a geometric sum whose ratio records the difference in wave numbers.
+=discrete [DEFINED] (u,w)_h=h\sum_{l=0}^{N-1}\overline{u_l}w_l :: weighted inner product
+> (e_i,e_j)_h=\frac hL\sum_l e^{-\mathrm i k_i lh}e^{\mathrm i k_j lh} :: substitute
+> =\frac hL\sum_l e^{\mathrm i(k_j-k_i)lh} :: combine exponentials
+> =\frac1N\sum_l e^{2\pi\mathrm i(j-i)l/N} :: $h=L/N$ and wave numbers
+> [DEFINED] z=e^{2\pi\mathrm i(j-i)/N} :: ratio of consecutive terms
+> (e_i,e_j)_h=\frac1N\sum_l z^l :: replace exponential
+> (1-z)\sum_{l=0}^{N-1}z^l=\sum_{l=0}^{N-1}z^l-\sum_{l=0}^{N-1}z^{l+1} :: distribute
+> =1-z^N :: cancel common powers
+> =1-e^{2\pi\mathrm i(j-i)} :: raise $z$ to power $N$
+> =0 :: integer phase
+For equal labels the ratio is one and the average of $N$ ones is one. Otherwise $0<|j-i|\le N-1$ excludes a multiple of $N$. Division of the last equation by $1-z\ne0$ then gives zero. There are $2m+1=N$ orthogonal unit vectors in an $N$-dimensional space, so they form a basis. The finite Fourier transform gives the component along each of them. Putting these components back together should return the height at each bead.
+=finfour [DEFINED] \widehat q_j=(e_j,q)_h :: coordinate by projection
+> =h\sum_l\overline{e_j(lh)}q_l :: @discrete
+> q=\sum_{j=-m}^m e_j\widehat q_j :: orthonormal reconstruction
+> q_l=\sum_{j=-m}^m e_j(lh)\widehat q_j :: evaluate at bead $l$
+Thus projection and reconstruction convert in either direction between the list of site heights and the list of pattern amplitudes. On the smallest permitted ring there are three patterns. Their phases are powers of $z_3=e^{2\pi\mathrm i/3}$, so the cancellation in the overlap is visible in the sum of three entries.
+=threebasis e_0=(1,1,1)/\sqrt L :: constant
+> e_1=(1,z_3,z_3^2)/\sqrt L :: forward phase
+> e_{-1}=(1,z_3^2,z_3)/\sqrt L :: conjugate using $z_3^3=1$
+> (e_0,e_1)_h=(1+z_3+z_3^2)/3 :: @discrete
+> =0 :: geometric sum with $z_3\ne1$
+The three patterns are constant, forward rotating and backward rotating as the site index increases. The two changing patterns are conjugates, and the constant one has zero overlap with either.
+### The frequency of a pattern
+!Result|Dispersion relation|In the uniform chain A301–A303 a sampled wave with wave number $k_j$ has angular frequency $\omega_j=2v|\sin(k_jh/2)|/h$. The relation of frequency to wave number is called the dispersion relation. For each fixed nonzero $j$, the frequency tends to $v|k_j|$ as the spacing tends to zero. This comparison distinguishes long from short waves.
+The acceleration law uses two shifts by one site, and a shift multiplies each complex pattern by a phase. The sum of the two opposite phases is real. Subtracting twice the original pattern then leaves a multiple of that same pattern.
+=threeshift e_j(s+h)=e^{\mathrm i k_jh}e_j(s) :: add phases
+> e_j(s-h)=e^{-\mathrm i k_jh}e_j(s) :: subtract phases
+> (\mathcal D e_j)(s)=(e^{\mathrm i k_jh}-2+e^{-\mathrm i k_jh})e_j(s) :: @threeequation
+> =(2\cos(k_jh)-2)e_j(s) :: Euler formula
+> =-4\sin^2(k_jh/2)e_j(s) :: half-angle identity
+The multiplier of the second difference is nonpositive and proportional to the squared sine of half the phase change per link. Thus projecting the acceleration onto a pattern leaves only its own amplitude. The Kronecker symbol $\delta_{ji}$ records this selection, with value one for equal labels and zero otherwise.
+=disp \ddot{\widehat q}_j=(e_j,\ddot q)_h :: differentiate finite sum
+> =(v^2/h^2)(e_j,\mathcal D q)_h :: @threeaccel
+> =(v^2/h^2)\sum_i(e_j,\mathcal D e_i)_h\widehat q_i :: @finfour
+> =-(4v^2/h^2)\sum_i\sin^2(k_i h/2)\delta_{ji}\widehat q_i :: @threeshift and @discrete
+> =-(4v^2/h^2)\sin^2(k_j h/2)\widehat q_j :: select $i=j$
+> [DEFINED] \omega_j=\frac{2v}{h}|\sin(k_jh/2)| :: nonnegative square root of coefficient magnitude
+> \ddot{\widehat q}_j=-\omega_j^2\widehat q_j :: name frequency
+The acceleration of each Fourier coordinate is minus that coordinate times the square of its angular frequency. The constant mode $j=0$, called the zero mode, has zero frequency. For every other label we can compare the frequency with the continuum prediction by dividing by $v|k_j|$. The argument $x=|k_j|h/2=\pi|j|/N$ lies between zero and $\pi/2$, where the sine is positive. Its departure from a straight line bounds the frequency error.
+=threefreqerr \frac{\omega_j}{v|k_j|}=\frac{\sin x}{x} :: @disp, sine positive at $x$
+> 0\le x-\sin x :: integrate $1-\cos u\ge0$ from zero to $x$
+> |x-\sin x|\le x^3/6 :: Taylor to degree two, third derivative bounded by one
+> 0\le1-\omega_j/(v|k_j|)\le x^2/6 :: divide by $x$
+> \omega_j/(v|k_j|)\longrightarrow1 :: $x\to0$ at fixed $j,L$
+At fixed label the ratio tends to one, with a shortfall bounded by one sixth of the squared argument. For $N=9$, $L=4$ m and $v=2$ m/s the first frequency is $9\sin(\pi/9)\simeq3.07818$ rad/s. The limiting value is $\pi$ rad/s. The relative shortfall is about 2.02 percent, below $(\pi/9)^2/6\simeq0.02031$. A sequence with $|j|/N$ approaching $1/2$ instead gives the ratio $2/\pi$. At even $N$ the labels $\pm N/2$ would both give $(-1)^l/\sqrt L$, one real mode counted once. The local frequency calculation @threeshift still applies there.
+### Graphite as a chain of planes
+The largest discrepancy between the discrete and continuous descriptions in this comparison occurs when neighboring sites move oppositely. Graphite offers a test at this wavelength. It consists of stacked carbon sheets, each of which can move as a whole in a compression wave along the stacking axis. Inelastic scattering measures the change in energy and momentum of a probe exchanging excitations with the sample. A quantum of a normal vibration is called a phonon. Dividing its energy by the reduced Planck constant $\hbar$ gives the angular frequency, a relation derived for the chain below. The slope of a plot against transferred wave number gives the long-wave speed near zero. This measured speed and the layer spacing allow a prediction at the opposite end of the frequency curve under the following approximation.
+!INPUT|A306|[^7]
+The chain coordinate here is the displacement normal to a plane. The restoring force is supplied by compression of the gaps. The identification with the bead chain uses the same quadratic difference energy per gap, with effective mass and stiffness. Graphite has two layers in the repeat along the stacking axis. Neighboring sheets are displaced sideways. At zero in-plane wave number the phase gained under any sideways displacement is zero. The offset can affect the stiffness, but contributes no phase and does not change the alternating pattern of uniform normal motion in this model.
+Let $c_{\rm lat}$ denote the measured repeat length. Since each repeat contains two layers, the spacing of the model chain is half the repeat. The X-ray measurements of Bosak and colleagues give both the repeat and the longitudinal sound speed $v$ along this axis. An ångström is $10^{-10}$ m. Parentheses give the uncertainty in the last digits.
+=threegraphdata [CITED] c_{\rm lat}=6.712\ \mathring{\mathrm A} :: [^7], sample characterization
+> h=c_{\rm lat}/2 :: two layers per repeat
+> =3.356\times10^{-10}\ {\rm m} :: halve in meter units
+> [CITED] v=4.14(4)\ {\rm km/s} :: [^7], Table I, row 7
+> =(4140\pm40)\ {\rm m/s} :: multiply by one thousand
+The spacing is 3.356 ångströms and the speed is 4140 meters per second with a quoted uncertainty of 40 meters per second. In the one-plane chain, wave numbers differing by $2\pi/h$ give the same samples. The largest independent magnitude is $k=\pi/h$, with wavelength $2h$. At this wavelength the two-layer description repeats after two opposite displacements. This alternating compression is an optical mode, meaning that atoms within one repeat move relative to each other even when consecutive repeats are in phase. The discrete and continuous frequency predictions refer to the same shift of phase between planes.
+=threegraph \frac{e^{\mathrm i k(l+1)h}}{e^{\mathrm i klh}}=e^{\mathrm i kh} :: cancel common phase
+> =e^{\mathrm i\pi} :: shortest independent wave
+> =-1 :: neighboring planes move oppositely
+> \omega_{\rm chain}=(2v/h)\sin(\pi/2) :: @disp
+> =2v/h :: maximum sine
+> f_{\rm chain}=\omega_{\rm chain}/(2\pi) :: cycles per second
+> =v/(\pi h) :: cancel two
+> f_{\rm line}=v|k|/(2\pi) :: linear continuum dispersion
+> =v/(2h) :: same wave number
+The adjacent planes indeed move oppositely. The chain predicts a frequency in cycles per second equal to the speed divided by $\pi$ times the spacing, with the entire product in the denominator. Extrapolating the long-wave line replaces $\pi$ by two. A terahertz, THz, is $10^{12}$ cycles per second. Holding the displayed spacing fixed, we propagate only the quoted uncertainty on the speed, using the same linear factor as for the central value.
+=threegraphnum f_{\rm chain}=\frac{4140\pm40}{\pi(3.356\times10^{-10})}\ {\rm Hz} :: @threegraphdata
+> \simeq(3.93\pm0.04)\ {\rm THz} :: divide and convert
+> f_{\rm line}=\frac{4140\pm40}{2(3.356\times10^{-10})}\ {\rm Hz} :: continuum at same spacing
+> \simeq(6.17\pm0.06)\ {\rm THz} :: divide and convert
+> [CITED] f_{\rm neutron}\simeq3.9\ {\rm THz} :: secondary account [^8], p. 7
+The two predictions are 3.93 and 6.17 THz, respectively, with speed uncertainties contributing 0.04 and 0.06 THz. Michel and Verberck report the compression mode near 3.9 THz from neutron scattering by Nicklow, Wakabayashi and Smith. [^8] That approximate value is about 0.03 THz below the chain prediction and about 2.27 THz below the extrapolation of the continuum line. The first difference is smaller than the quoted speed contribution to the uncertainty. The second is much larger. The secondary account supplies no error bar for that frequency, so these differences cannot be converted into a statistical significance. The comparison favors the discrete dispersion at this wavelength. It does not determine all the forces between layers.
+### Real coordinates and mechanical energy
+!Result|Independent oscillators|For real displacements of the odd uniform ring A301–A303, real sine and cosine coordinates separate the energy into independent terms @modeenergy. This gives one quantum oscillator per nonconstant real pattern.
+The two complex amplitudes at opposite wave numbers cannot be varied independently for a real motion, since conjugating @finfour gives $\widehat q_{-j}=\overline{\widehat q_j}$. A sum and a difference of the two patterns give real cosine and sine directions. Retain $b_0=e_0$ and combine each pair at $j>0$, choosing the factors so the new pair also has unit lengths and zero overlap.
+=realmodes [DEFINED] b_j=(e_j+e_{-j})/\sqrt2 :: symmetric pair
+> =(e^{\mathrm i k_js}+e^{-\mathrm i k_js})/\sqrt{2L} :: insert modes
+> =\sqrt{2/L}\cos(k_js) :: Euler formula
+> [DEFINED] b_{-j}=(e_j-e_{-j})/(\mathrm i\sqrt2) :: antisymmetric pair with real values
+> =(e^{\mathrm i k_js}-e^{-\mathrm i k_js})/(\mathrm i\sqrt{2L}) :: insert
+> =\sqrt{2/L}\sin(k_js) :: Euler formula
+> (b_j,b_j)_h=(1+1)/2 :: @discrete removes cross terms
+> =1 :: add
+> (b_{-j},b_{-j})_h=(1+1)/2 :: squared coefficient magnitudes
+> =1 :: add
+> (b_j,b_{-j})_h=(1-1)/(2\mathrm i) :: opposite signs in the second vector
+> =0 :: subtract
+The resulting real pair is orthonormal, and different pairs use disjoint sets of orthogonal modes. For the three sites in @threebasis, retain the constant and use @realmodes to obtain one cosine and one sine. Each member of a pair has the same frequency $\omega_j$. Write $Q_j$ for the coordinate multiplying $b_j$. In the kinetic energy the cross terms between different velocities should disappear on summing over the sites by orthogonality.
+=threekinetic q_l=\sum_j b_j(lh)Q_j :: orthonormal basis
+> \dot q_l=\sum_j b_j(lh)\dot Q_j :: fixed basis
+> h\sum_l\dot q_l^2=h\sum_{l,i,j}b_i(lh)b_j(lh)\dot Q_i\dot Q_j :: expand square
+> =\sum_{i,j}(b_i,b_j)_h\dot Q_i\dot Q_j :: sum over sites
+> =\sum_{i,j}\delta_{ij}\dot Q_i\dot Q_j :: @realmodes
+> =\sum_j\dot Q_j^2 :: contract
+The kinetic term is indeed a sum of squares of the separate velocities. The spring term uses differences of heights, so orthogonality of the height patterns alone does not yet remove its cross terms. Moving one difference onto the other by @shiftchain gives the second difference, whose action on each pattern is already known.
+=threepotential \sum_l d_l^2=-\sum_l q_l(\mathcal Dq)_l :: @shiftchain with $\eta_l=q_l$ at fixed time
+> =-\sum_{l,i,j}Q_iQ_j b_i(lh)(\mathcal Db_j)_l :: expand both factors
+> =\frac{h^2}{v^2}\sum_{l,i,j}Q_iQ_j b_i(lh)b_j(lh)\omega_j^2 :: @threeshift and @disp
+> =\frac h{v^2}\sum_{i,j}Q_iQ_j\omega_j^2(b_i,b_j)_h :: site sum
+> =\frac h{v^2}\sum_{i,j}Q_iQ_j\omega_j^2\delta_{ij} :: orthonormality
+> =\frac h{v^2}\sum_j Q_j^2\omega_j^2 :: contract
+The spring energy also separates, with the squared frequency weighting each squared coordinate. This allows a change from velocity to momentum one mode at a time. The canonical momentum of a mode is the derivative of the Lagrangian with respect to its velocity holding coordinates and other velocities fixed. The Legendre transform replaces the velocity by this momentum in momentum times velocity less the Lagrangian. The resulting Hamiltonian is the energy in this mechanical system.
+=modeenergy \frac{rv^2}{2h}\sum_l d_l^2=\frac r2\sum_j\omega_j^2 Q_j^2 :: @threepotential
+> \mathcal L_j=r\dot Q_j^2/2-r\omega_j^2 Q_j^2/2 :: one mode, @threekinetic
+> [DEFINED] \Pi_j=\partial\mathcal L_j/\partial\dot Q_j :: canonical momentum
+> =r\dot Q_j :: differentiate
+> \dot Q_j=\Pi_j/r :: positive mass density
+> [DEFINED] H_j=\Pi_j\dot Q_j-\mathcal L_j :: Legendre transform
+> =\Pi_j^2/r-\Pi_j^2/(2r)+r\omega_j^2 Q_j^2/2 :: insert velocity
+> =\Pi_j^2/(2r)+r\omega_j^2Q_j^2/2 :: subtract
+> \widehat H=\sum_j\left(\Pi_j^2/(2r)+r\omega_j^2Q_j^2/2\right) :: total energy
+The Hamiltonian contains a separate kinetic and potential term for each mode and no product between different modes. Each $b_j$ has units $\mathrm m^{-1/2}$, so $Q_j$ has units $\mathrm m^{3/2}$ and $\Pi_j$ has units $\mathrm{kg\,m^{1/2}/s}$. Both energy terms have units $\mathrm{kg\,m^2/s^2}$. For one mode released at coordinate $Q_j=1$ in those units and zero velocity, $r=0.5$ kg/m and the first frequency $3.07818$ rad/s give about 2.37 joules from $0.5(3.07818)^2/2$ in the ideal quadratic model.
+### One quantum in a box
+The mechanical Hamiltonian gives the frequency of an oscillator, but it allows a continuous choice of energy. The interpretation of the scattering experiment in terms of single quanta requires another physical input. In canonical quantization the real coordinates and momenta become self-adjoint operators, and the products of a coordinate and its momentum depend on their order. Write $[O,O']=OO'-O'O$ for their commutator on vectors where both products are defined. In the Heisenberg description an observable evolves as $e^{\mathrm i\widehat H t/\hbar}Oe^{-\mathrm i\widehat H t/\hbar}$. We use this rule first on energy eigenvectors.
+!INPUT|A307|[^4]
+=threecanonical [ASSUMED] [Q_i,\Pi_j]=\mathrm i\hbar\delta_{ij}\mathbf1 :: canonical normalization, A307
+> [ASSUMED] [Q_i,Q_j]=0 :: commuting coordinates, A307
+> [ASSUMED] [\Pi_i,\Pi_j]=0 :: commuting momenta, A307
+Each canonical coordinate fails to commute only with its own momentum among these variables. This leaves the modes independent, but changes the factorization of the energy of any one of them.
+!Result|Oscillator spacing|For a nonzero mode in @modeenergy under A307, operators $a_j$ and $a_j^*$ lower and raise the oscillator energy by $\hbar\omega_j$ whenever the output is nonzero. This spacing converts the measured frequency into an energy difference.
+For one nonconstant mode the two squares in the energy suggest multiplying a complex combination of coordinate and momentum by its adjoint. The combinations are called ladder operators, the adjoint $a_j^*$ a creation operator and $a_j$ an annihilation operator. Their normalization is chosen to give a unit commutator.
+=raising [DEFINED] a_j=\frac{r\omega_jQ_j+\mathrm i\Pi_j}{\sqrt{2\hbar r\omega_j}} :: positive root since $\omega_j>0$
+> a_j^*=\frac{r\omega_jQ_j-\mathrm i\Pi_j}{\sqrt{2\hbar r\omega_j}} :: take adjoint
+The two combinations differ in the sign of the momentum term. The mixed terms in their product leave a commutator, whose sign depends on which factor acts first. Both orders are therefore needed. In the products below we suppress the index and write one for the identity.
+=ladder 2\hbar r\omega\, a^*a=(r\omega Q-\mathrm i\Pi)(r\omega Q+\mathrm i\Pi) :: @raising
+> =r^2\omega^2 Q^2+\mathrm i r\omega Q\Pi-\mathrm i r\omega\Pi Q+\Pi^2 :: expand
+> =r^2\omega^2 Q^2+\Pi^2+\mathrm i r\omega[Q,\Pi] :: collect
+> =r^2\omega^2 Q^2+\Pi^2-\hbar r\omega :: @threecanonical
+> 2\hbar r\omega\, aa^*=(r\omega Q+\mathrm i\Pi)(r\omega Q-\mathrm i\Pi) :: @raising
+> =r^2\omega^2 Q^2-\mathrm i r\omega Q\Pi+\mathrm i r\omega\Pi Q+\Pi^2 :: expand
+> =r^2\omega^2 Q^2+\Pi^2-\mathrm i r\omega[Q,\Pi] :: collect
+> =r^2\omega^2 Q^2+\Pi^2+\hbar r\omega :: @threecanonical
+> 2\hbar r\omega(aa^*-a^*a)=2\hbar r\omega :: subtract
+> [a,a^*]=1 :: divide
+> \hbar\omega a^*a=r\omega^2Q^2/2+\Pi^2/(2r)-\hbar\omega/2 :: divide first product by $2r$
+> \widehat H_j=\hbar\omega_j(a_j^*a_j+1/2) :: add constant and use @modeenergy
+The two products differ by the identity, and the energy in units of the reduced Planck constant times the angular frequency is the first product plus one half. Dirac’s discussion of radiation uses integral occupation numbers. Here the reason for such numbers follows from the nonnegativity of $\mathcal N=a^*a$, called the number operator, together with its commutators with the two ladder operators on their common domain.
+=threenumber \langle u|\mathcal N|u\rangle=\|a\ket u\|^2 :: adjoint
+> \ge0 :: squared length
+> [\mathcal N,a^*]=a^*aa^*-a^*a^*a :: expand
+> =a^*(aa^*-a^*a) :: factor on left
+> =a^* :: @ladder
+> a\mathcal N-\mathcal Na=a :: take adjoint
+> [\mathcal N,a]=-a :: reverse subtraction
+The commutators give back the creation operator with a plus sign and the annihilation operator with a minus sign. On a unit eigenvector $\ket n$ of number $n$ in the common invariant domain, this predicts shifts by one in opposite directions whenever the resulting vectors are nonzero. Their squared lengths tell us which shifts are possible.
+=threeladderact \mathcal Na^*\ket n=(a^*\mathcal N+a^*)\ket n :: @threenumber
+> =(n+1)a^*\ket n :: eigenvalue equation
+> \mathcal Na\ket n=(a\mathcal N-a)\ket n :: @threenumber
+> =(n-1)a\ket n :: eigenvalue equation
+> \|a\ket n\|^2=\langle n|\mathcal N|n\rangle :: adjoint
+> =n :: normalized eigenvector
+> \|a^*\ket n\|^2=\langle n|aa^*|n\rangle :: adjoint
+> =\langle n|(\mathcal N+1)|n\rangle :: @ladder
+> =n+1 :: normalized eigenvector
+Raising gives squared length one more than the initial occupation, and lowering gives the initial occupation itself. Each nonzero step changes the energy in @ladder by one spacing. Repeated lowering must stop before the number becomes negative by @threenumber, and the squared length of the next lowered vector vanishes only at zero. The starting number must therefore be a nonnegative integer. This argument about eigenvectors does not choose a representation. We take the one generated from the lowest state by these steps.
+!INPUT|A308|
+### The vacuum and occupation lists
+The vacuum of one oscillator is the normalized state killed by $a$. Its existence can be checked directly in the position representation of ordinary quantum mechanics, where $Q$ acts by multiplication and $\Pi=-\mathrm i\hbar\,d/dQ$. With $\alpha=r\omega/\hbar>0$, the annihilation equation is then a first-order differential equation for the vacuum wave function.
+=threegauss a\psi=0 :: vacuum
+> (r\omega Q+\hbar\,d/dQ)\psi=0 :: clear denominator in @raising
+> \psi'+\alpha Q\psi=0 :: divide by $\hbar$
+> e^{\alpha Q^2/2}(\psi'+\alpha Q\psi)=0 :: multiply
+> (e^{\alpha Q^2/2}\psi)'=0 :: product rule
+> e^{\alpha Q^2/2}\psi=C :: constant
+> \psi=C e^{-\alpha Q^2/2} :: divide
+The solution is a Gaussian with an undetermined constant $C$. With $Q$ and $\alpha$ expressed in fixed units, its squared Gaussian factor is bounded by $e^{-|Q|}$ when $\alpha |Q|\ge1$ and is bounded on the remaining finite interval. Its integral is finite and positive, so $C$ can be chosen real and positive to give norm one. The successive raised vectors have lengths given in @threeladderact. Keeping the phase of each raised vector as we divide by its positive length fixes the phase convention for the next state.
+=occup [DEFINED] \ket{n+1}=a^*\ket n/\sqrt{n+1} :: normalized successor
+> a^*\ket n=\sqrt{n+1}\ket{n+1} :: multiply
+> a\ket n=aa^*\ket{n-1}/\sqrt n\quad(n>0) :: preceding successor
+> =(\mathcal N+1)\ket{n-1}/\sqrt n :: @ladder
+> =n\ket{n-1}/\sqrt n :: eigenvalue
+> =\sqrt n\ket{n-1} :: cancel
+> a\ket0=0 :: vacuum
+Raising thus multiplies the next unit vector by the square root of the new occupation. Lowering multiplies its predecessor by the square root of the old occupation and kills the vacuum. Repeating this construction independently for each mode gives a basis indexed by lists of occupations.
+!Definition|Fock space|An occupation list gives the number $n_j$ of quanta in each nonconstant real mode, with only finitely many nonzero. Take the orthonormal product states specified by these lists. Their finite linear combinations form the working domain. Completing it by all superpositions whose squared coefficient magnitudes sum to a finite number gives bosonic Fock space. The vacuum vector $\Omega$ has the empty list. The vacuum functional $\omega(O)$ is the expectation $\langle\Omega|O|\Omega\rangle$. Here the argument distinguishes the functional from a frequency.
+The operators for distinct modes commute by @threecanonical. The same occupation state results whichever order the quanta are created in, the Bose statistics of these quanta. For a check with two modes $1,-1$ suppress all other entries of the list and compare creation in the occupied and empty slots.
+=threelist a_1^*\ket{1,0}=\sqrt2\ket{2,0} :: @occup in first slot
+> a_{-1}^*\ket{1,0}=\ket{1,1} :: second slot
+> a_1\ket{1,1}=\ket{0,1} :: first slot
+> a_{-1}\ket{1,0}=0 :: second slot empty
+Adding a second quantum to an occupied slot gives a factor of the square root of two, whereas filling the empty slot gives a factor of one. Both $a_1$ and $a_{-1}$ lower, and the attempt to lower the empty slot gives zero. The sign labels cosine or sine in @realmodes. A single list has finitely many occupied modes. A finite sum of lists has their finite union of possible modes. A general vector in the completed space may have nonzero coefficients on infinitely many lists.
+!Result|Excitation energy|On the oscillator domain A307–A308 the energy relative to the vacuum is $\sum_j\hbar\omega_j n_j$. Subtracting in a finite list of modes first avoids any subtraction of two infinite sums.
+Each mode contributes a vacuum energy even in an empty slot, so subtract the vacuum energy while the number of modes is still finite. Let $J$ be a cutoff and sum over $0<|j|\le J$, taking $J$ no larger than $m$ on the finite chain.
+=threeexc E_J(\mathbf n)=\sum_j\hbar\omega_j(n_j+1/2) :: @ladder
+> E_J(\mathbf0)=\sum_j\hbar\omega_j/2 :: set each occupation to zero
+> E_J(\mathbf n)-E_J(\mathbf0)=\sum_j\hbar\omega_j[(n_j+1/2)-1/2] :: subtract term by term
+> =\sum_j\hbar\omega_jn_j :: cancel
+Only the occupation multiplied by the energy spacing of each mode remains. In the continuum with $\omega_j=v|k_j|$, this sum stops changing once the cutoff contains the occupied modes. At $L=4$ m and $v=2$ m/s the first mode has frequency $\pi$ rad/s. Using $\hbar\simeq1.055\times10^{-34}$ joule seconds gives a spacing $\hbar\pi\,{\rm s}^{-1}\simeq3.31\times10^{-34}$ joules. At fixed label this spacing tends to zero as $L$ tends to infinity. Energy alone cannot tell which of two equal-frequency modes carries the excitation.
+### The missing oscillator
+A uniform displacement leaves every spring at its old length, so the constant coordinate has no spring energy and moves freely. Its lowest possible kinetic energy would require zero momentum. On the real line the momentum equation forces a constant wave function, whose squared norm can be tested first on a finite interval.
+=threezero H_0=\Pi_0^2/(2r) :: @modeenergy at $\omega_0=0$
+> \dot\Pi_0=0 :: sum @threeaccel over the ring, differences cancel
+> \dot Q_0=\Pi_0(0)/r :: @modeenergy
+> Q_0(t)=Q_0(0)+t\Pi_0(0)/r :: integrate constant velocity
+> -\mathrm i\hbar\psi'(Q_0)=0 :: zero momentum in the position representation used before @threegauss
+> \psi(Q_0)=C :: constant
+> \int_{-R}^R|\psi|^2\,dQ_0=2R|C|^2 :: length times density
+For $C\ne0$ the squared norm grows without bound as $R\to\infty$. The zero function cannot be a unit vector either. The oscillator formulas in @raising would also divide by zero. The separation of this free coordinate from the oscillator vacuum is explicit in Martín-Martínez and Louko’s treatment of particle detectors. Dropping the uniform part is a restriction on the field we describe.
+!INPUT|A309|[^4]
+A constant displacement has zero spatial derivative. Its velocity would add the constant $\Pi_0(0)/(r\sqrt L)$ to the field velocity, so discarding drift changes that observable. This model is called massless because the limiting dispersion has no nonzero frequency gap as the wave number tends to zero.
+### A detector of finite width
+The response of a detector with finite width depends on the field over a range of positions. Its smooth periodic sensitivity profile $f$ is called a test function. Smearing means integrating the field against this weight. A spatial average uses integral one, although signed profiles are also useful. [^5] Even smooth profiles may sample infinitely many frequencies, so a prescription for removing a frequency cutoff must accompany the choice of states on which these measurements are made.
+!INPUT|A310|
+In a sampled field each bead represents the width of its cell. In a continuous field the corresponding operation is an integral, and periodicity lets a spatial derivative pass to the detector profile by integration by parts.
+=threesmear [DEFINED] q(f)=h\sum_l f(lh)q_l :: sampled field
+> [DEFINED] \varphi(f)=\int_0^L f(s)\varphi(s)\,ds :: continuum field
+> \varphi'(f)=[f\varphi]_0^L-\int_0^L f'\varphi\,ds :: integrate by parts
+> =-\varphi(f') :: periodic boundary values
+Thus a slope measurement is a displacement measurement weighted by the negative derivative of the profile. The dependence on the spacing of the sampled field can be examined first for a single measurement between two specified states.
+!Result|One field insertion|Under A301–A304 and A307–A310, matrix elements of a smeared linear field or its velocity or centered spatial difference between fixed finite occupation lists converge to the corresponding continuum values. This licenses using continuum frequencies for these matrix elements.
+One insertion means one application of the observable between the initial and final lists. The ladder operators connect known lists. Adding their two formulas in @raising for $j\ne0$ cancels the momenta, leaving the field coordinate in just those operators.
+=threefieldop a_j+a_j^*=\frac{2r\omega_j Q_j}{\sqrt{2\hbar r\omega_j}} :: momenta cancel
+> Q_j=\frac{\sqrt{2\hbar r\omega_j}}{2r\omega_j}(a_j+a_j^*) :: isolate coordinate
+> =\sqrt{\frac{\hbar}{2r\omega_j}}(a_j+a_j^*) :: simplify positive roots
+Each coordinate contains a lowering and a raising term with a common factor inversely proportional to the square root of the frequency. Their time dependence follows from the energy difference of the two lists they connect. For energy eigenvectors $i,f$ with energies $E_i,E_f$, write $O_{fi}=\langle f|O|i\rangle$. Here $f$ in a ket is a final state label.
+=threephase O_{fi}(t)=\langle f|e^{\mathrm i\widehat Ht/\hbar}Oe^{-\mathrm i\widehat Ht/\hbar}|i\rangle :: A307
+> =e^{\mathrm i E_ft/\hbar}O_{fi}e^{-\mathrm i E_it/\hbar} :: eigenvectors
+> =e^{\mathrm i(E_f-E_i)t/\hbar}O_{fi} :: exponential product
+> E_f-E_i=-\hbar\omega_j\quad(O=a_j) :: lowering in @threeexc for nonzero entry
+> E_f-E_i=\hbar\omega_j\quad(O=a_j^*) :: raising
+Every nonzero lowering entry has the same negative energy difference for that mode, and every raising entry has the opposite difference. Their phases therefore rotate in opposite directions. Differentiating the two phases gives the velocity.
+=timefield a_j(t)=e^{-\mathrm i\omega_jt}a_j :: lowering phase
+> a_j^*(t)=e^{\mathrm i\omega_jt}a_j^* :: raising phase
+> Q_j(t)=\sqrt{\frac{\hbar}{2r\omega_j}}(a_je^{-\mathrm i\omega_j t}+a_j^*e^{\mathrm i\omega_j t}) :: @threefieldop
+> \dot Q_j(t)=\sqrt{\frac{\hbar}{2r\omega_j}}(-\mathrm i\omega_j a_je^{-\mathrm i\omega_j t}+\mathrm i\omega_j a_j^*e^{\mathrm i\omega_j t}) :: differentiate
+The velocity has the same two terms as the displacement with an additional signed imaginary frequency factor in each. A nonzero matrix element requires changing one occupation by one. For example between $\ket{1,0}$ and $\ket{0,0}$ only the first lowering term survives, with phase $e^{-\mathrm i\omega_1t}$. The frequency, prefactor and phases converge at fixed label by @threefreqerr and continuity. The detector weight $h\sum_lf(lh)b_j(lh)$ tends to $\int_0^L fb_j\,ds$ by Riemann sums. For the slope a centered spatial difference instead combines opposite phase shifts.
+=threecenter \frac{e_j(s+h)-e_j(s-h)}{2h}=\frac{e^{\mathrm i k_jh}-e^{-\mathrm i k_jh}}{2h}e_j(s) :: @threeshift
+> =\mathrm i\frac{\sin(k_jh)}h e_j(s) :: Euler formula
+> \longrightarrow \mathrm i k_j e_j(s) :: sine limit at fixed label
+> =e_j'(s) :: derivative
+Its multiplier tends to the imaginary unit times the signed wave number, which is exactly the multiplier of a spatial derivative on the complex pattern. This passes to each real pair by @realmodes and then to every fixed finite combination by linearity.
+### Why two insertions need a separate argument
+!Result|Continuum products|For the continuum oscillator representation A307–A310 a smeared field or first derivative acting once on a finite list gives a vector of finite norm in the limit of increasing frequency cutoff. Two insertions between finite lists have a convergent interpretation as an inner product. This is a continuum cutoff estimate. It supplies no uniform lattice tail estimate.
+A single insertion between two specified lists picks out only the changes connecting those lists. Two insertions can first create and then remove a quantum at arbitrarily high frequency. Suppression of these contributions comes from the width and smoothness of the detector. Write $\|f''\|_\infty$ for the largest absolute second derivative. With $e_j(s)$ now on the continuous ring, let $I_j(f)=\int_0^L f e_j\,ds$ for $j\ne0$. Each integration by parts moves a derivative to the detector and gains one inverse power of the wave number.
+=threeparts I_j(f)=\frac1{\mathrm i k_j}\int_0^L f e'_j\,ds :: @threecenter
+> =\frac{[fe_j]_0^L}{\mathrm i k_j}-\frac{I_j(f')}{\mathrm i k_j} :: parts
+> =-\frac{I_j(f')}{\mathrm i k_j} :: periodicity
+> I_j(f')=\frac{[f'e_j]_0^L}{\mathrm i k_j}-\frac{I_j(f'')}{\mathrm i k_j} :: integrate derivative weight by parts
+> =-\frac{I_j(f'')}{\mathrm i k_j} :: periodic first derivative
+> I_j(f)=-I_j(f'')/k_j^2 :: substitute
+> |I_j(f)|\le k_j^{-2}\int_0^L |f''|\,|e_j|\,ds :: triangle inequality
+> \le k_j^{-2}L\|f''\|_\infty/\sqrt L :: constant modulus
+> =\sqrt L\|f''\|_\infty/k_j^2 :: simplify
+Two integrations therefore bound the absolute coefficient by a constant times the inverse square of the wave number. Either real combination introduces at most the factor $2/\sqrt2=\sqrt2$. For example the detector $f(s)=\cos(2\pi s/L)$ has just one real mode coefficient $\sqrt{L/2}$ because $f=\sqrt{L/2}\,b_1$ and integration of the trigonometric products gives orthonormality. A point reading at zero instead samples $b_j(0)=\sqrt{2/L}$ for every $j>0$, with no decay.
+The field coefficient also contains the inverse square root of the frequency from @timefield. Differentiation can remove one power of this decay in the mode label. Let $u_j$ be the creation coefficient in the smeared field at fixed time and $u_j^{(1)}$ the corresponding coefficient in either first derivative. Constants in the estimates may depend on the fixed detector and ring.
+=threecoeff |u_j|=\sqrt{\frac{\hbar}{2r\omega_j}}\left|\int_0^L f b_j\,ds\right| :: @timefield and phase of unit modulus
+> \le\sqrt{\frac{\hbar}{2r\omega_j}}\sqrt{2L}\|f''\|_\infty/k_j^2 :: @threeparts
+> \le C|j|^{-5/2} :: $\omega_j=v|k_j|$ and $|k_j|=2\pi|j|/L$
+> |u_j^{(1)}|\le C_1|j|^{-3/2} :: time derivative adds $\omega_j$, space derivative exchanges sine and cosine with factor $|k_j|$
+The absolute coefficients thus decay at least as the inverse five-halves power of the mode label in the field and the inverse three-halves power in a first derivative. Take a unit list $\ket{\mathbf n}$ with no occupations above $J$. In the tail all annihilations vanish, while distinct creation terms give orthogonal unit lists by @occup. Hence their squared lengths add without cross terms. Write $O_K$ for the derivative field with cutoff $K>J$.
+=threetail \|(O_K-O_J)\ket{\mathbf n}\|^2=\sum_{J<|j|\le K}|u_j^{(1)}|^2 :: orthogonal outputs
+> \le 2C_1^2\sum_{j>J}j^{-3} :: @threecoeff, two signs
+> \le 2C_1^2\int_J^\infty y^{-3}dy :: decreasing integrand
+> =C_1^2/J^2 :: integrate for $J>0$
+> \longrightarrow0 :: increase cutoff
+The squared error is bounded by a constant divided by the squared cutoff, independently of the higher cutoff. The undifferentiated field has still faster decay. Completeness gives a limit for each list, and finite sums converge by the triangle inequality. For two observables $O,R$ the matrix element $\langle u|O_K R_K|w\rangle$ is $\langle O_K^*u|R_K w\rangle$. Both vectors converge by the estimate, so their inner product converges by Cauchy–Schwarz. This form of the product does not assume that the limiting vector after applying $R$ belongs to the domain of $O$.
+### Reconstructing a smooth detector profile
+!Result|Fourier reconstruction|A smooth periodic profile equals its uniformly convergent Fourier series. This allows the full frequency sum in a commutator to be replaced by an ordinary integral.
+Locality concerns the positions of the two detectors, whereas the calculation so far uses their separate mode coefficients. The link between the two descriptions requires recovery of the profiles from their Fourier series. With $\widehat f_j=\int_0^L f(s)\overline{e_j(s)}\,ds$, the absolute size of $\widehat f_je_j(s)$ is bounded by $\|f''\|_\infty/k_j^2$ for $j\ne0$ by @threeparts. Comparison with $\int_J^\infty x^{-2}\,dx$ gives absolute uniform convergence because the bound holds at every $s$. The identity of the limit can be settled by averaging successive symmetric partial sums, which puts the greatest weight on low frequencies. Let $S_m$ include $|j|\le m$, and set $T_j=\widehat f_j e_j$.
+=threeaverages S_0=T_0 :: central term
+> (S_0+S_1)/2=T_0+(T_{-1}+T_1)/2 :: average two
+> (S_0+S_1+S_2)/3=T_0+2(T_{-1}+T_1)/3+(T_{-2}+T_2)/3 :: average three
+> [DEFINED] A_n=\frac1n\sum_{m=0}^{n-1}S_m :: first $n$ partial sums
+> A_n=\sum_{|j|<n}(1-|j|/n)T_j :: frequency $j$ enters for $m=|j|,\ldots,n-1$
+The weights decrease linearly with the absolute mode label. For $f=\cos(2\pi s/L)$ the first three averages are zero, $f/2$ and $2f/3$. This averaging procedure is called Fejér summation. Its weights count how many pairs of integers in a finite list have a specified difference, divided by the length of that list. Such differences appear when a sum of phases is multiplied by its conjugate. The resulting nonnegative function, called a kernel, will weight an integral of translated profiles, called a convolution.
+=fejer [DEFINED] K_n(y)=\frac1{nL}\left|\sum_{l=0}^{n-1}e^{2\pi\mathrm i ly/L}\right|^2 :: nonnegative kernel
+> =\frac1{nL}\sum_{l,p=0}^{n-1}e^{2\pi\mathrm i(l-p)y/L} :: multiply by conjugate
+> =\frac1{nL}\sum_{|j|<n}(n-|j|)e^{2\pi\mathrm i jy/L} :: count pairs with $l-p=j$
+> =\frac1L\sum_{|j|<n}(1-|j|/n)e^{2\pi\mathrm i jy/L} :: divide coefficients
+> \int_0^L K_n(y)\,dy=1 :: only constant $1/L$ survives
+For $j\ge0$ the allowed $p$ run from zero through $n-1-j$, giving $n-j$ choices. For $j<0$ interchange the indices. The kernel has integral one, so its weighted average leaves a constant unchanged. Writing each Fourier term as an integral of a translated profile brings those same weights into the average for a general profile.
+=threeconv T_j(s)=\frac1L\int_0^L f(u)e^{\mathrm i k_j(s-u)}\,du :: Fourier coefficient times mode
+> =\frac1L\int_{s-L}^s f(s-y)e^{\mathrm i k_j y}\,dy :: $y=s-u$
+> =\frac1L\int_0^L f(s-y)e^{\mathrm i k_j y}\,dy :: periodicity
+> A_n(s)=\int_0^L K_n(y)f(s-y)\,dy :: @threeaverages and @fejer
+> A_n(s)-f(s)=\int_0^L K_n(y)[f(s-y)-f(s)]\,dy :: unit integral
+The error is now a weighted average of differences between translated and original values. Nearby differences are small by smoothness. At ring distance at least $\delta$ from zero, with $0<\delta<L/2$, the phase $z=e^{2\pi\mathrm i y/L}$ stays away from one, so the geometric sum bounds the weight there.
+=threefar \left|\sum_{l=0}^{n-1}z^l\right|=\frac{|1-z^n|}{|1-z|} :: geometric sum
+> \le 2/|1-z| :: unit modulus
+> =1/|\sin(\pi y/L)| :: half angle
+> \le 1/\sin(\pi\delta/L) :: distance restriction
+> K_n(y)\le\frac1{nL\sin^2(\pi\delta/L)} :: @fejer
+> \int_{\rm far}K_n(y)\,dy\le\frac1{n\sin^2(\pi\delta/L)} :: length at most $L$
+The far weight per unit length thus decreases at least inversely with the number of terms for fixed $\delta$. Near zero the integrand difference has magnitude at most $\delta\|f'\|_\infty$ by the mean value theorem. Far away the triangle inequality gives $2\|f\|_\infty$. Splitting the integral lets each bound apply on its own region.
+=threeuniform |A_n(s)-f(s)|\le\int_0^L K_n(y)|f(s-y)-f(s)|\,dy :: @threeconv
+> \le\delta\|f'\|_\infty+2\|f\|_\infty\int_{\rm far}K_n(y)\,dy :: split into two regions, unit mass
+> \le\delta\|f'\|_\infty+\frac{2\|f\|_\infty}{n\sin^2(\pi\delta/L)} :: @threefar
+Choose $\delta$ small enough for the first term and then $n$ large enough for the second. Thus the averages converge uniformly to $f$. They also converge to the series sum because any fixed number of initial partial sums has vanishing weight and all later sums are uniformly close to that limit. The limits agree. Changing to @realmodes preserves each paired sum by the orthonormal change of basis.
+### Two separated detectors
+We begin with the equal-time relation between displacement and the retained velocity $\dot\varphi$. In continuum formulas use $\int$ for integration over one spatial period. For $j$ a signed label let $f_j=\int f b_j$ and $g_j=\int g b_j$ in the real basis.
+!Result|Equal-time bracket|Under A307–A310 the commutator of the smeared displacement and velocity is given by @commfield. The constant mode contributes a specific subtraction. We need this term before passing to derivatives. [^5]
+At any common time the two observables have undergone conjugation by the same unitary, preserving the scalar commutators in @threecanonical. Begin with indices $0<|j|\le J$ unless indicated. Then the sum is finite, so the individual mode commutators can be inserted before the cutoff is removed.
+=commfield \varphi_J(f)=\sum_i f_i Q_i :: smear finite expansion
+> \dot\varphi_J(g)=\sum_j g_j\Pi_j/r :: @modeenergy
+> [\varphi_J(f),\dot\varphi_J(g)]=r^{-1}\sum_{ij} f_i g_j[Q_i,\Pi_j] :: bilinearity
+> =\frac{\mathrm i\hbar}r\sum_{ij} f_i g_j\delta_{ij}\mathbf1 :: @threecanonical
+> =\frac{\mathrm i\hbar}r\sum_j f_j g_j\mathbf1 :: contract
+> [\varphi(f),\dot\varphi(g)]=\frac{\mathrm i\hbar}r\sum_{j\ne0} f_j g_j\mathbf1 :: limit by @threetail
+Only equal labels contribute, leaving a sum of products of detector coefficients over the nonconstant modes. Reconstruction gives the sum over all labels as the integral of the product of the profiles. The constant term must then be subtracted explicitly.
+=threesubtract \sum_{j\in\mathbb Z}f_jg_j=\int f(s)\sum_j g_j b_j(s)\,ds :: uniform convergence after @threeuniform
+> =\int fg :: Fourier reconstruction
+> f_0g_0=\Big(\int f/\sqrt L\Big)\Big(\int g/\sqrt L\Big) :: $b_0=1/\sqrt L$
+> =\frac1L\int f\int g :: multiply
+> [\varphi(f),\dot\varphi(g)]=\frac{\mathrm i\hbar}r\left(\int fg-\frac1L\int f\int g\right)\mathbf1 :: remove constant from @commfield
+The bracket is proportional to the integral of the product less the product of the integrals divided by the circumference. Thus $f=g=1$ gives two terms $L$ and $L^2/L$ which cancel. For $f=g=\cos(2\pi s/L)$ the means vanish while the integral of the square is $L/2$. Brackets of two fields or two velocities vanish since each finite sum uses only mutually commuting coordinates or only mutually commuting momenta.
+!Result|Locality of the derivative field|In the massless continuum model A304 and A307–A310, smeared velocities and slopes commute in finite-list matrix elements whenever all pairs of points in the two detector regions are spacelike separated. This is the locality statement for the derivative field. It does not assert locality of the displacement with the constant mode discarded.
+Even when the two profiles are never nonzero together, the product of their integrals need not vanish. A derivative removes this difficulty because periodicity gives $\int f'=f(L)-f(0)=0$ and $\int g'=0$. The bosonic field here is built from oscillators with Bose statistics. For a sign $\sigma=\pm1$ let $j_\sigma=\dot\varphi+\sigma v\varphi'$ be a chiral current, a combination that propagates in one direction. Each direction is called a chirality. Here $j$ with a sign subscript denotes a field. With identity operators suppressed, expanding the bracket isolates the mixed terms between velocity and slope.
+=commcurr j_\sigma(f)=\dot\varphi(f)-\sigma v\varphi(f') :: @threesmear
+> [j_\sigma(f),j_\tau(g)]=[\dot\varphi(f),j_\tau(g)]-\sigma v[\varphi(f'),j_\tau(g)] :: expand first
+> [\dot\varphi(f),j_\tau(g)]=[\dot\varphi(f),\dot\varphi(g)]-\tau v[\dot\varphi(f),\varphi(g')] :: expand second
+> =-\tau v[\dot\varphi(f),\varphi(g')] :: velocities commute
+> =\tau v[\varphi(g'),\dot\varphi(f)] :: antisymmetry
+> =\frac{\mathrm i\hbar\tau v}r\int fg' :: @threesubtract, $\int g'=0$
+> [\varphi(f'),j_\tau(g)]=[\varphi(f'),\dot\varphi(g)]-\tau v[\varphi(f'),\varphi(g')] :: expand second
+> =[\varphi(f'),\dot\varphi(g)] :: coordinates commute
+> =\frac{\mathrm i\hbar}r\int f'g :: @threesubtract, $\int f'=0$
+The two mixed terms differentiate different profiles. Moving the derivative from the first profile to the second reverses the sign by periodicity, so the coefficients of the two terms now add.
+=threecurrsign [j_\sigma(f),j_\tau(g)]=\frac{\mathrm i\hbar v}r\left(\tau\int fg'-\sigma\int f'g\right) :: insert both brackets into @commcurr
+> \int f'g=[fg]_0^L-\int fg' :: parts
+> =-\int fg' :: periodic product
+> [j_\sigma(f),j_\tau(g)]=\frac{\mathrm i\hbar v}r(\tau+\sigma)\int fg' :: collect
+Opposite chiralities therefore commute at equal time. For equal chiralities the bracket involves one profile times the derivative of the other. A comparison at unequal times will be possible if the two currents just translate. Each mode satisfies the wave equation because the continuum frequency is proportional to the absolute wave number.
+=threewavesol \ddot Q_j=-\omega_j^2Q_j :: differentiate @timefield twice
+> =-v^2k_j^2Q_j :: continuum dispersion
+> b_j''=-k_j^2 b_j :: differentiate @realmodes twice
+> \partial_t^2(Q_j b_j)=v^2\partial_s^2(Q_j b_j) :: equal factors
+In a linear field between fixed finite lists the sum is finite. Thus the wave equation and its traveling solution @movers hold entry by entry. Upon forming the currents, the spatial derivative has opposite signs on the two profiles, selecting one profile for each current. Evaluate primes on $F,G$ at $\xi^-,\xi^+$ respectively.
+=threecurrentmove \dot\varphi=v(F'+G') :: @movers
+> \varphi'=-F'+G' :: spatial derivative
+> j_+=v(F'+G')+v(-F'+G') :: insert
+> =2vG'(vt+s) :: collect
+> j_-=v(F'+G')-v(-F'+G') :: insert
+> =2vF'(vt-s) :: collect
+> j_\sigma(t,s)=j_\sigma(0,s+\sigma vt) :: match arguments for each sign
+> j_\sigma(t,f)=\int f(s)j_\sigma(0,s+\sigma vt)\,ds :: smear
+> =\int f(y-\sigma vt)j_\sigma(0,y)\,dy :: $y=s+\sigma vt$, periodicity
+The positive current retains the left-moving profile and the negative current the right-moving one. Expressed at the initial time, the detector weights shift in opposite directions. Apply the shifts to both currents at a common finite cutoff before taking the limit justified by @threetail for the translated smooth functions. Opposite signs give zero by @threecurrsign, while for equal signs the relative shift is $\sigma v(t_1-t_2)$. The support of a function is the closure of the set where it is nonzero. Its derivative vanishes off that support. If every pair of supported points has ring distance greater than $v|t_1-t_2|$, the shifted supports are disjoint by the triangle inequality, so the integral vanishes. Adding and subtracting the two definitions gives $\dot\varphi=(j_++j_-)/2$ and $\varphi'=(j_+-j_-)/(2v)$. Bilinearity gives the claimed velocity and slope commutators.
+For example take supports $[1,1.2]$ and $[1.8,2]$ m on the four-meter ring. Set $v=2$ m/s. The first detector is read at time $t$ and the second at zero. Here are the effective supports of the first weight on the initial slice, in meters.
+=threetranslate \begin{array}{c|cc}t\ ({\rm s})&\sigma=+1&\sigma=-1\\\hline0&[1,1.2]&[1,1.2]\\0.20&[1.4,1.6]&[0.6,0.8]\\0.30&[1.6,1.8]&[0.4,0.6]\end{array} :: add $\sigma vt$ to endpoints by @threecurrentmove
+At $0.20$ s the nearest gap is still $0.20$ m, but at $0.30$ s one pair of supports first touches. Even overlap does not force a nonzero bracket, since identical weights at equal time give $\int ff'=[f^2/2]_0^L=0$. Exercise 3 exhibits a different pair with nonzero bracket.
+## 3.3 | Energy transported by a wave
+A motor sends a wave along a long string. The energy of the entire string does not tell us the power crossing a mark on it, since the energy might be passing in either direction. The energy of a short piece changes according to what enters at one end and leaves at the other. A shift of time that varies with position will distinguish the two ends.
+### Translating a short piece of the string
+The products here are classical products of ordinary functions. The argument makes no assumption about multiplying quantum fields at one point. The Lagrangian density $\mathcal L=r(\dot\varphi^2-v^2\varphi'^2)/2$ is the integrand of @stringeq per unit time and length. Noether related the invariance of an action under a continuous group of changes to differential conservation laws. For translations of the string profile, a shift that dies away outside a small region isolates the terms due to the variation of the shift itself. The ends of the time interval must remain fixed so that the condition concerns only the motion in the interior. Use $\delta$ for differentiation at zero with respect to a dimensionless parameter $\epsilon$.
+!INPUT|A311|[^6]
+For example let $\zeta(x)=\exp[-1/(1-x^2)]$ when $|x|<1$ and zero elsewhere. This smooth bump and each derivative tend to zero at its edges since exponential decay dominates powers of $1/(1-x^2)$. Choose a time window of half-width $T$ centered at $t_*$ inside the observation interval. Take a spatial window of half-width $a<L/2$ centered at $s_*$ and extend it periodically. The profile $\eta=\eta_0\zeta((t-t_*)/T)\zeta((s-s_*)/a)$ makes a local shift inside these windows. Give the coefficient $\eta_0$ units of time for a time shift and length for a spatial one.
+!Result|Conservation of energy|For the smooth classical string A304 and A311, the energy per unit length $\mathcal E$ and the energy crossing a mark per unit time $\mathcal J$ obey $\dot{\mathcal E}+\mathcal J'=0$. The sign of this energy flux is positive toward increasing $s$. This law lets us track the energy on any arc from the two endpoint readings.
+The time shift will give a particular smooth variation of the height. First consider any smooth test variation $\chi=\delta\varphi$ with the boundary properties in A311. Integration by parts in both variables moves the derivatives onto the displacement field, where the equation of motion applies. Write $\int dt\,ds$ for integration over the time interval and one period.
+=threefieldvar \delta\mathcal L=r\dot\varphi\dot\chi-rv^2\varphi'\chi' :: differentiate both squares
+> \int dt\,\dot\varphi\dot\chi=[\dot\varphi\chi]_{t_0}^{t_1}-\int dt\,\ddot\varphi\chi :: time parts
+> =-\int dt\,\ddot\varphi\chi :: $\chi$ vanishes at time ends
+> \int ds\,\varphi'\chi'=[\varphi'\chi]_0^L-\int ds\,\varphi''\chi :: space parts
+> =-\int ds\,\varphi''\chi :: periodicity
+> \delta\mathcal S_{\rm act}=r\int dt\,ds\,(-\ddot\varphi+v^2\varphi'')\chi :: apply both integrations to first line
+> =0 :: @stringeq
+The action is stationary for every such variation because the remaining integrand contains the wave equation. In particular a local time advance replaces $\varphi(t,s)$ by $\varphi(t+\epsilon\eta(t,s),s)$ and has a first variation of the required kind. Differentiating the new profile produces terms proportional to the shift and others proportional to its derivatives. The former can be put into a total time derivative, which changes the coefficient of the time derivative of the shift.
+=energylaw \chi=\eta\dot\varphi :: chain rule
+> \dot\chi=\dot\eta\dot\varphi+\eta\ddot\varphi :: product rule
+> \chi'=\eta'\dot\varphi+\eta\dot\varphi' :: product rule and equal mixed derivatives
+> \delta\mathcal L=r\dot\varphi(\dot\eta\dot\varphi+\eta\ddot\varphi)-rv^2\varphi'(\eta'\dot\varphi+\eta\dot\varphi') :: @threefieldvar
+> =\eta(r\dot\varphi\ddot\varphi-rv^2\varphi'\dot\varphi')+r\dot\varphi^2\dot\eta-rv^2\varphi'\dot\varphi\,\eta' :: collect
+> =\eta\partial_t\mathcal L+r\dot\varphi^2\dot\eta-rv^2\varphi'\dot\varphi\,\eta' :: differentiate density
+> =\partial_t(\eta\mathcal L)-\mathcal L\dot\eta+r\dot\varphi^2\dot\eta-rv^2\varphi'\dot\varphi\,\eta' :: product rule
+> =\partial_t(\eta\mathcal L)+(r\dot\varphi^2-\mathcal L)\dot\eta-rv^2\varphi'\dot\varphi\,\eta' :: group
+With the total derivative separated, the coefficients of the two derivatives of the shift have different physical units. The time coefficient is the kinetic plus elastic energy per unit length, in joules per meter. The space coefficient has units of joules per second, or watts. The localized shift makes the integral of the total derivative vanish. Moving the two remaining derivatives back onto their coefficients will give a local equation relating them.
+=energyflux [DEFINED] \mathcal E=r\dot\varphi^2-\mathcal L :: time coefficient
+> =r\dot\varphi^2-r(\dot\varphi^2-v^2\varphi'^2)/2 :: substitute
+> =\tfrac r2(\dot\varphi^2+v^2\varphi'^2) :: collect
+> [DEFINED] \mathcal J=-rv^2\dot\varphi\varphi' :: space coefficient
+> \int dt\,\partial_t(\eta\mathcal L)=[\eta\mathcal L]_{t_0}^{t_1} :: fundamental theorem
+> =0 :: A311
+> 0=\int dt\,ds\,(\mathcal E\dot\eta+\mathcal J\eta') :: @threefieldvar and @energylaw
+> =\int dt\,ds\,(-\dot{\mathcal E}\eta+\mathcal J\eta') :: time parts with zero endpoint term
+> =-\int dt\,ds\,\eta(\dot{\mathcal E}+\mathcal J') :: space parts with periodic cancellation
+> \dot{\mathcal E}+\mathcal J'=0 :: arbitrary localized $\eta$ as in @threeequation
+The time derivative of the energy density thus cancels the spatial derivative of the flux. Indeed, if their sum had a strict sign near any interior point, the nonnegative bump above supported there would contradict the zero integral. Integrating this relation over an arc between fixed marks $s_1<s_2$ converts the spatial derivative into endpoint readings and checks which sign denotes energy entering the arc.
+=threearcenergy \frac d{dt}\int_{s_1}^{s_2}\mathcal E\,ds=\int_{s_1}^{s_2}\dot{\mathcal E}\,ds :: smooth on compact interval
+> =-\int_{s_1}^{s_2}\mathcal J'\,ds :: @energyflux
+> =\mathcal J(s_1)-\mathcal J(s_2) :: fundamental theorem
+The rate of increase of the energy is the flux at the left mark less the flux at the right. An influx of two watts and outflux of one watt therefore add one joule per second to the arc. A density and flux obtained from a continuous symmetry in this way form a Noether current. Their differential equation is a local conservation law. [^6]
+### Translating the profile in space
+!Result|Momentum and stress|Under A304 and A311 the momentum density for translating the profile is $\mathcal P=\mathcal J/v^2$. Its flux, the longitudinal stress, is $\mathcal E$. The two conservation laws give the two columns of the stress tensor in coordinates $vt,s$.
+A feature moved to the right arrives at a point from a smaller spatial coordinate. The new value there must be the old value farther to the left, which fixes the minus sign in the replacement of $\varphi(t,s)$ by $\varphi(t,s-\epsilon\eta(t,s))$ for a positive shift. The momentum under discussion refers to translation of the profile along the ring, although each bead moves transversely. The part proportional to the shift can now be absorbed into a total spatial derivative.
+=momentum \chi=-\eta\varphi' :: chain rule
+> \dot\chi=-\dot\eta\varphi'-\eta\dot\varphi' :: time derivative
+> \chi'=-\eta'\varphi'-\eta\varphi'' :: space derivative
+> \delta\mathcal L=-r\dot\varphi(\dot\eta\varphi'+\eta\dot\varphi')+rv^2\varphi'(\eta'\varphi'+\eta\varphi'') :: @threefieldvar
+> =-\eta(r\dot\varphi\dot\varphi'-rv^2\varphi'\varphi'')-r\dot\varphi\varphi'\dot\eta+rv^2\varphi'^2\eta' :: collect
+> =-\eta\partial_s\mathcal L-r\dot\varphi\varphi'\dot\eta+rv^2\varphi'^2\eta' :: space derivative of density
+> =-\partial_s(\eta\mathcal L)+\mathcal L\eta'-r\dot\varphi\varphi'\dot\eta+rv^2\varphi'^2\eta' :: product rule
+> =-\partial_s(\eta\mathcal L)-r\dot\varphi\varphi'\dot\eta+(\mathcal L+rv^2\varphi'^2)\eta' :: group
+The total spatial derivative integrates to zero around the ring. The remaining time coefficient is proportional to the energy flux found earlier. In the space coefficient the extra squared slope term reverses the negative elastic term of the Lagrangian density. Their local relation follows again from stationarity for every allowed profile.
+=threepressure [DEFINED] \mathcal P=-r\dot\varphi\varphi' :: momentum per length from time coefficient
+> =\mathcal J/v^2 :: @energyflux
+> \mathcal L+rv^2\varphi'^2=\tfrac r2(\dot\varphi^2-v^2\varphi'^2)+rv^2\varphi'^2 :: space coefficient
+> =\tfrac r2(\dot\varphi^2+v^2\varphi'^2) :: add
+> =\mathcal E :: @energyflux
+> \int_0^L\partial_s(\eta\mathcal L)\,ds=0 :: periodic product
+> 0=\int dt\,ds\,(\mathcal P\dot\eta+\mathcal E\eta') :: stationarity and @momentum
+> =\int dt\,ds\,(-\dot{\mathcal P}\eta+\mathcal E\eta') :: time parts with A311
+> =-\int dt\,ds\,\eta(\dot{\mathcal P}+\mathcal E') :: space parts with A311
+> \dot{\mathcal P}+\mathcal E'=0 :: arbitrary localized $\eta$
+Momentum per unit length is the energy flux divided by the square of the wave speed, and its flux is the energy density. For example a local energy flux of two watts at $v=2$ m/s corresponds to momentum density $2/2^2=0.5$ kg/s. Both laws can be written in the same units by measuring time as a length. In the stress tensor $T^{\mu\nu}$ the first index labels transport along time or space and the second selects energy or $v$ times momentum. The coordinates $x^0=vt$ and $x^1=s$ now both have length units. This rescaling changes the time derivative, so the relative factors in the two columns require a check.
+=stresswave [DEFINED] (T^{\mu\nu})=\begin{pmatrix}\mathcal E&v\mathcal P\\\mathcal J/v&\mathcal E\end{pmatrix} :: column convention
+> \partial_{vt}T^{00}+\partial_sT^{10}=\dot{\mathcal E}/v+\mathcal J'/v :: chain rule
+> =0 :: @energyflux
+> \partial_{vt}T^{01}+\partial_sT^{11}=v\dot{\mathcal P}/v+\mathcal E' :: chain rule
+> =0 :: @threepressure
+Each column has zero divergence, meaning that the time-coordinate derivative of its top entry cancels the space derivative of its bottom entry. In the interval convention @threeinterval, lowering a spatial index changes the sign and lowering a time index preserves it. The two equal diagonal entries therefore cancel in the trace with one index lowered, $T^{00}-T^{11}=\mathcal E-\mathcal E=0$.
+### Direction of travel
+!Result|Chirality|For classical solutions under A304 and A311 each direction of propagation is called a chirality. A wave traveling only to the right has flux $v\mathcal E$, one going left has flux $-v\mathcal E$. This determines the power transported by a traveling wave.
+The wave profiles in @movers add linearly, whereas the energy and flux are quadratic. Cross terms between the profiles could prevent an assignment of separate energies to the two directions. Since the profiles have opposite signs in the spatial derivative, the kinetic and elastic terms provide a direct check of their cancellation. Evaluate $F'$ at $vt-s$ and $G'$ at $vt+s$, with each prime differentiating its own argument.
+=splitenergy \dot\varphi=v(F'+G') :: chain rule
+> \varphi'=-F'+G' :: spatial derivative
+> \mathcal E=\tfrac{rv^2}2[(F'+G')^2+(-F'+G')^2] :: @energyflux
+> =\tfrac{rv^2}2[F'^2+2F'G'+G'^2+(-F'+G')^2] :: expand first square
+> =\tfrac{rv^2}2[F'^2+2F'G'+G'^2+F'^2-2F'G'+G'^2] :: expand second
+> =rv^2(F'^2+G'^2) :: opposite cross terms cancel
+> \mathcal J=-rv^3(F'+G')(-F'+G') :: @energyflux
+> =-rv^3(-F'^2+F'G'-G'F'+G'^2) :: multiply
+> =rv^3(F'^2-G'^2) :: cancel cross terms
+> \mathcal J=v\mathcal E\quad(G'=0) :: right wave
+> \mathcal J=-v\mathcal E\quad(F'=0) :: left wave
+The two directional energy densities add in the energy, but their difference multiplied by the speed gives the flux. A wave traveling entirely to the right carries positive flux wherever it has energy, and one traveling to the left carries negative flux. Equal directional energy densities give zero net flux even when energy is present. For a right-moving wave $\varphi=d\cos[k(s-vt)]$ take $L=4$ m, $d=0.010$ m, $k=2\pi/L$, $r=0.50$ kg/m and $v=2$ m/s. The instantaneous power oscillates at a fixed mark, so let a bar denote its average, or that of any reading there, over one period.
+=threepower vk=\pi\ {\rm s}^{-1} :: substitute speed and length
+> \dot\varphi=dvk\sin[k(s-vt)] :: differentiate
+> \max|\dot\varphi|=0.010\pi\ {\rm m/s} :: peak sine
+> \overline{\sin^2}=\tfrac12(1-\overline{\cos(2\,\cdot\,)}) :: double angle at the same phase
+> =1/2 :: cosine integrates to zero over the period
+> \overline{\mathcal E}=r\overline{\dot\varphi^2} :: @splitenergy with $G'=0$
+> =r(dvk)^2/2 :: sine average
+> \overline{\mathcal J}=vr(dvk)^2/2 :: right-moving flux
+> =2(0.50)(0.010\pi)^2/2\ {\rm W} :: insert data
+> \simeq4.93\times10^{-4}\ {\rm W} :: evaluate
+The average power is about 0.000493 watt toward increasing position. Doubling the amplitude at fixed frequency multiplies this power by four. The Appendix to Chapter 3 computes the profile derivatives and integrates their product separately from using the propagation direction. A standing wave of the same height in Exercise 4 transports no net energy over one period.
+## exercises | Exercises
+### 1. A disturbance at the seam
+On the four-meter ring a smooth initial disturbance occupies the interval from $3.6$ m to $3.8$ m and vanishes elsewhere. In the continuum model, find the first time the front can reach $0.2$ m if $v=2$ m/s. Give the other arrival time along the longer route, using the first edge reached in that direction.
+### 2. Two quanta
+For nine beads on that ring, compute the energy above the vacuum of a state with one quantum in each of $b_1$ and $b_{-1}$. Compare it with two quanta of $b_1$ and with the continuum limit.
+### 3. An equal-time commutator
+Take $f(s)=\cos(2\pi s/L)$ and $g(s)=\sin(2\pi s/L)$. Find the commutators of $j_+(f)$ with $j_+(g)$ and $j_-(g)$. Explain why the first answer is compatible with locality.
+### 4. A standing wave
+For $\varphi(t,s)=d\cos(ks)\cos(vkt)$, with $k=2\pi/L$, compute the total energy and the time average of the flux at any mark. Use the values of $L,r,v$ above and $d=0.010$ m.
+## solutions | Worked solutions
+<details><summary>1. A disturbance at the seam</summary>
+The nearest right-moving edge starts at $3.8$ m. The nearest left-moving edge starts at $3.6$ m. Work on the covering line of @movers with position differences in meters.
+=threeseam d_{\rm right}=(4-3.8)+0.2 :: cross seam
+> =0.4 :: add
+> d_{\rm left}=3.6-0.2 :: direct path
+> =3.4 :: subtract
+> t_{\rm right}=0.4/2\ {\rm s} :: divide by speed
+> =0.20\ {\rm s} :: evaluate
+> t_{\rm left}=3.4/2\ {\rm s} :: other distance
+> =1.70\ {\rm s} :: evaluate
+These are the leading edges of possible response by @front. Smooth data vanish at the endpoints themselves. A one-direction preparation can omit one arrival.
+</details>
+<details><summary>2. Two quanta</summary>
+The two real modes in @realmodes have opposite labels and equal frequency. In units of meters and seconds,
+=threepairfreq h=4/9\ {\rm m} :: $N=9$
+> |k_1|=2\pi/4\ {\rm m}^{-1} :: first mode
+> |k_1|h/2=(2\pi/4)(4/9)/2 :: insert spacing
+> =\pi/9 :: simplify
+> \omega_1=\frac{2(2)}{4/9}\sin(\pi/9)\ {\rm s}^{-1} :: @disp
+> =9\sin(\pi/9)\ {\rm s}^{-1} :: divide
+> \omega_{-1}=\omega_1 :: equal wave-number magnitude
+=twoquanta E_{\rm exc}=\hbar\omega_1+\hbar\omega_{-1} :: @threeexc with list $(1,1)$
+> =2\hbar\omega_1 :: equal frequencies, also list $(2,0)$
+> =18\hbar\sin(\pi/9)\ {\rm s}^{-1} :: @threepairfreq
+> \simeq18(1.055)\sin(\pi/9)\times10^{-34}\ {\rm J} :: rounded $\hbar$
+> \simeq6.49\times10^{-34}\ {\rm J} :: evaluate
+> E_{\rm cont}=2\hbar v|k_1| :: linear dispersion
+> =2\hbar\pi\ {\rm s}^{-1} :: insert speed and length
+> \simeq6.63\times10^{-34}\ {\rm J} :: same value of $\hbar$
+> 1-E_{\rm exc}/E_{\rm cont}=1-9\sin(\pi/9)/\pi :: cancel common factors
+> \simeq0.0202 :: evaluate
+The two preparations have the same energy and different occupations. The relative shortfall is unchanged by doubling the number of quanta.
+</details>
+<details><summary>3. An equal-time commutator</summary>
+Write $k=2\pi/L$ for the first positive wave number. Keep the weights dimensionless so a smeared current has units of velocity times length.
+=testcurr g'=k\cos(ks) :: derivative
+> \int_0^L fg'\,ds=k\int_0^L\cos^2(ks)\,ds :: substitute
+> =\tfrac k2\int_0^L[1+\cos(2ks)]\,ds :: double angle
+> =\tfrac k2[s+\sin(2ks)/(2k)]_0^L :: integrate
+> =kL/2 :: sine vanishes at both ends
+> =\pi :: substitute $k$
+> [j_+(f),j_+(g)]=\frac{\mathrm i\hbar v}r(1+1)\pi :: @threecurrsign
+> =2\pi\mathrm i\hbar v/r :: add
+> [j_+(f),j_-(g)]=\frac{\mathrm i\hbar v}r(1-1)\pi :: opposite signs
+> =0 :: subtract
+A separate check uses the coefficients of the single sine and cosine modes. The projections of $f$ onto $b_1$ and $g$ onto $b_{-1}$ both equal $\sqrt{L/2}$. Differentiation turns that sine into the cosine with factor $k$, so their contracted weight is $k(\sqrt{L/2})^2=kL/2$. This bracket has units $\mathrm{m^4/s^2}$. It is an operator calculation, with no detector measurement supplied. Both weights extend around the entire ring, so spacelike separation does not apply.
+</details>
+<details><summary>4. A standing wave</summary>
+Write $\theta=vkt$, set the period $T=2\pi/(vk)$ and keep $k=2\pi/L$. The total energy is the spatial integral of @energyflux.
+=threestanding \dot\varphi=-dvk\cos(ks)\sin\theta :: time derivative
+> \varphi'=-dk\sin(ks)\cos\theta :: space derivative
+> \int_0^L\cos^2(ks)\,ds=L/2 :: @testcurr divided by $k$
+> \int_0^L\sin^2(ks)\,ds=\int_0^L[1-\cos^2(ks)]\,ds :: trigonometric identity
+> =L-L/2 :: previous integral
+> =L/2 :: subtract
+=stand \mathcal E=\tfrac{rd^2v^2k^2}2[\cos^2(ks)\sin^2\theta+\sin^2(ks)\cos^2\theta] :: derivatives in @energyflux
+> \int_0^L\mathcal E\,ds=\tfrac{rd^2v^2k^2}2[(L/2)\sin^2\theta+(L/2)\cos^2\theta] :: @threestanding
+> =rLd^2v^2k^2/4 :: sine and cosine squares add to one
+> =0.5(4)(0.010)^2\pi^2/4\ {\rm J} :: insert parameters
+> \simeq4.93\times10^{-4}\ {\rm J} :: evaluate
+> \mathcal J=-rd^2v^3k^2\cos(ks)\sin(ks)\sin\theta\cos\theta :: flux in @energyflux
+> \int_0^T\sin\theta\cos\theta\,dt=\tfrac12\int_0^T\sin(2vkt)\,dt :: double angle
+> =[-\cos(2vkt)/(4vk)]_0^T :: integrate
+> =0 :: same phase modulo $2\pi$
+> \overline{\mathcal J}=0\ {\rm W} :: time average at each mark
+The total energy here is positive. The traveling example @threepower has positive mean power at the same height. The similar decimal values in joules and watts describe different quantities.
+</details>

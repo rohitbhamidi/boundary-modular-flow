@@ -1,0 +1,12 @@
+25-degeneracy|boundary degeneracy|g|25.1|Positive square root of the high-temperature vacuum coefficient of the open heat trace. Its logarithm shifts the information difference.|g|
+25-open|open rotation generator|L_o|25.1|Generator measuring boundary energies above the unique vacuum in the single stress representation.|L|
+25-pieces|complementary mutual information|I_2|25.1|Relative entropy of the joint state of the complementary boundary pieces against the product of their own marginals.|I|
+25-sector|boundary shift|\gamma=6\log g/c|25.2|Logarithmic shift in the position coordinate at which the two reference costs agree.|γ|
+25-thermal|thermal crossing|Y=\delta+1/Y|25.2|Positive length at which the direct vacuum exponential and its reflected prediction agree.|Y|
+25-count|counting rate|R_\gamma(s)|25.2|Function specifying the exponential allowance for all open levels up through a shifted energy, including repeated states.|R|
+25-series|formal character sums|Z_o(y),\quad Z_b(y)|25.3|Series with the specified vacuum and oscillator factors and positive multiplicities. The construction requires no underlying boundary fields.||formal character sum
+25-normal|positive readings|G(m,\sigma)|25.4|The expectation of the positive part of a normal variable of mean m and standard deviation sigma, counting negative readings as zero.|G|
+25-clock|thermal double|(\mathcal M,\mathcal M',M)|25.5|A standard purification with the two forward motions defined separately by the modular clocks of the commuting sides.||
+25-completion|dual completion|N(B_t,L)|25.5|The commutant of both retained pieces. It contains the two exterior algebras and can be used without assuming that they generate it.|N|
+25-time|Page time|t_P|25.5|First nonnegative time of equality of the constant and time-dependent entropy references, when it exists.|t|
+25-dip|entropy deficit|d(t)|25.5|Nonnegative amount by which the calibrated entropy lies below the smaller reference value.|d|

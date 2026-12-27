@@ -1,0 +1,756 @@
+# The spectrum on a torus
+Join the left and right edges of a rectangle to make the ring of Chapter 4. Identifying the top edge with the bottom, matching every mark, closes the path in Euclidean time as well, so that a path leaving through any edge reappears at the corresponding point on the opposite edge.
+The height of this rectangle can measure the duration of a thermal experiment, but the width can serve that purpose too. Suppose these two choices give the same thermal trace. Then the vacuum energy of the ring constrains the heat stored in a long sample, since a large width in one description becomes a long time for the vacuum to dominate in the other. We shall test this connection on a vibrating string and compare it with measurements on a spin chain. The same exchange also constrains how many states the trace can contain. Even on a square where exchanging the cycles leaves the shape unchanged, a difficulty arises close to the energy chosen as zero. Each such state can carry substantial thermal weight while barely affecting the derivative of the trace.
+## 7.1 | Interchanging the cycles
+### The rectangle and its marking
+On the resulting torus a closed path is called a cycle. Following the ring once and following Euclidean time once give two basic cycles, whose directions and order constitute a marking. Draw space along the horizontal real axis and Euclidean time along the vertical imaginary axis, reversing the order of the axes in the coordinate $W$ of Chapter 6. Call the horizontal period $a$ and the vertical period $b$.
+Comparing a spatial circumference $L>0$ with a thermal duration requires a common unit. The Boltzmann constant $k_{\rm B}$ converts the absolute temperature $\Theta>0$ in kelvin into an energy in joules, whose reciprocal $\beta$ has units of inverse energy. Multiplying by the reduced Planck constant $\hbar$ in joule seconds supplies the thermal duration of Chapter 4. The wave speed $v>0$ converts it to the length used on our vertical axis.
+!INPUT|A701|
+=sevenperiods [ASSUMED] \beta=1/(k_{\rm B}\Theta) :: thermal convention, A701
+> [ASSUMED] t_{\rm E}=\hbar\beta :: thermal duration, A701 and @fourimag
+> vt_{\rm E}=v\hbar\beta :: convert duration to length
+> [DEFINED] a=L :: horizontal period to the right
+> [DEFINED] b=\mathrm i v\hbar\beta :: vertical period upward
+The two periods identify $(L,s)$ with $(0,s)$ at each height $s$ and $(x,v\hbar\beta)$ with $(x,0)$ at each horizontal position $x$. If the vertical path becomes the new space cycle, the horizontal path must run in the appropriate direction to keep the orientation. Arrows indicate the direction of increasing coordinate for each choice.
+=sevenmark [DEFINED] (a,b)=(L\ \rightarrow,\ v\hbar\beta\ \uparrow) :: original spatial and time directions
+> [DEFINED] (a',b')=(v\hbar\beta\ \uparrow,\ L\ \leftarrow) :: take the old time cycle first
+> (a',b')=(b,-a) :: read the arrows in complex coordinates
+> \det\begin{pmatrix}0&-1\\1&0\end{pmatrix}=1 :: orientation in the old basis
+Simply interchanging the arrows would have reversed orientation, so the second arrow now points left. The ratio of the second complex period to the first, called the torus modulus, records this choice without retaining the overall scale of the drawing. Initially the trace parameter $z$ will be just the ratio of the two positive lengths.
+=modrect [DEFINED] z=v\hbar\beta/L :: height divided by width
+> [DEFINED] \tau=b/a :: torus modulus
+> \tau=\mathrm i z :: @sevenperiods
+> \tau'=b'/a' :: use exchanged periods
+> =-a/b :: @sevenmark
+> =-1/\tau :: reciprocal
+> =-1/(\mathrm i z) :: substitute $\tau$
+> =\mathrm i/z :: $1/\mathrm i=-\mathrm i$
+Exchange therefore sends the aspect ratio to its reciprocal. An original ratio $z=2$ gives $\tau=2\mathrm i$ and $\tau'=\mathrm i/2$, while an unchanged ratio must satisfy $z^2=1$. The positive solution $z=1$ corresponds to a square and is called the self-dual point. Its temperature is the self-dual temperature.
+### The spectrum that the trace counts
+Each independent energy eigenvector contributes to a trace, including the independent descendants counted in §6.3. The total rotation energy $\mathsf L=L_0+\bar L_0$ has a discrete spectrum by A602, with finite multiplicities and no finite accumulation point. Thus any bounded interval contains only finitely many distinct eigenvalues. Such an eigenvalue is the scaling dimension $\Delta$, nonnegative by A603. Its multiplicity counts the orthonormal basis states at that dimension, so a five-dimensional eigenspace contributes five terms however many different descriptions of its vectors are available.
+A thermal experiment weights these states by physical energy. For two stress representations satisfying A601–A604 with common charge $c>0$ by A605, the conventions A606 and A607 gave the Hamiltonian in @cylham. Its shift makes it useful to distinguish the scale $R_c$ set by the charge, the dimensionless shifted energy $\epsilon$ and the vacuum exponent $a_c$ at the square.
+=sevenenergy [DEFINED] R_c=\sqrt{c/12} :: positive square root, A605
+> [DEFINED] \epsilon=\Delta-R_c^2 :: shift the dimension
+> [DEFINED] a_c=2\pi R_c^2 :: vacuum exponent at $z=1$
+> E_{\rm physical}=(2\pi\hbar v/L)(\Delta-c/12) :: @cylham, A605–A607
+> =(2\pi\hbar v/L)\epsilon :: insert shift
+In dimensionless units the vacuum lies one twelfth of the charge below zero. The shift thus puts zero energy at the positive dimension $R_c^2$. Changing the laboratory zero would multiply the unnormalized thermal trace by a temperature-dependent factor, so we keep the convention of @sevenenergy. [^1] Discreteness and finite multiplicities suffice for counting below any fixed energy, but the full thermal sum includes arbitrarily high levels if the spectrum is unbounded. Its convergence depends on how rapidly the count grows and the leading low-temperature weight depends on the multiplicity of the vacuum.
+!INPUT|A702|The spectrum and thermal sum are the hypotheses used in @torustrace.
+!Result|Shifted trace|With A601–A607 and A701–A702, the thermal trace is a sum of $e^{-2\pi z\epsilon}$ with one term per independent energy eigenvector. This is the function we differentiate at the square.
+In the heat operator $K(t_{\rm E})=\exp(-t_{\rm E}\widehat H/\hbar)$ of Chapter 4, a matrix entry connects a state at the lower edge to a state at the upper edge. Closing the time seam equates these two labels and sums them as in @fourcloseends. Starting with a finite set of orthonormal energy eigenvectors $\ket j$ lets us see how the circumference and the duration combine in each weight.
+=seventracefinite \sum_j\langle j|K(t_{\rm E})|j\rangle=\sum_j e^{-t_{\rm E}E_j/\hbar}\langle j|j\rangle :: diagonal action, @gibbs and @fourimag
+> =\sum_j e^{-t_{\rm E}E_j/\hbar} :: unit vectors
+> =\sum_j e^{-\beta E_j} :: @sevenperiods, A701
+> =\sum_j\exp[-\beta(2\pi\hbar v/L)\epsilon_j] :: @sevenenergy
+> =\sum_j e^{-2\pi z\epsilon_j} :: @modrect
+Only the aspect ratio and the shifted energy enter the exponent. At positive real $z$ all the resulting weights are positive, so increasing the finite sets to exhaust the basis gives a limit independent of order and A702 ensures that it is finite.
+=torustrace [DEFINED] Z(z)=\Tr\exp[-2\pi z(\mathsf L-c/12)] :: shifted trace, A702
+> =\sum_{\rm states}e^{-2\pi z\epsilon} :: energy basis, @seventracefinite
+> e^{-2\pi z\epsilon_{\rm vac}}=e^{a_c z} :: @sevenenergy at $\Delta=0$
+At the square for charge twelve the vacuum alone contributes about 535.49, while a fivefold level at dimension one contributes just five because its shifted energy is zero. These dimensionless weights have yet to be divided by $Z$. Their values at a given temperature depend on the speed as well as the circumference, and even a contribution of five need not mean five states unless the energy is known. Treating the same torus with either cycle chosen as time demands equality of the complete sums, a condition on all these weights together.
+!INPUT|A703|[^1]
+A list containing only one entry of shifted energy $-1$ tests how much of that demand follows from the drawing. The same two rectangles still exchange even though the list has only one exponential to compare at the two aspect ratios.
+=sevenbadtrace Z_{\rm toy}(2)=\exp[-2\pi(2)(-1)] :: @torustrace on the list
+> =e^{4\pi} :: multiply
+> Z_{\rm toy}(1/2)=\exp[-2\pi(1/2)(-1)] :: evaluate at reciprocal
+> =e^\pi :: multiply
+The unequal answers violate A703. The exchange of periods in @modrect alone says nothing about the number of quantum states propagating along either cycle.
+### A complex temperature parameter
+!Result|Continuation of inversion|Under A602, A603, A605 and A702, the scalar series @torustrace is holomorphic in the right half-plane $\operatorname{Re}z>0$. With A703 its inversion law holds there. This justifies differentiated trace identities and the use of complex damping in estimates.
+The trace parameter $z$ multiplies the sum of the two chiral energies, so its imaginary part supplies a phase depending on that sum. A spatial rotation would distinguish the two directions. Extending this scalar function of one variable will allow derivatives to be computed from the individual weights, provided their infinite sum converges suitably.
+At negative shifted energy the exponential grows as the real parameter increases. Before estimating the decaying terms, separate out the growing ones by bounding the number of basis states, denoted by $\#$, at dimensions below any finite threshold $t\ge0$. Each of these states gives at least the weight at the threshold in the square trace.
+=sevenfinite \epsilon\le t-R_c^2 :: subtract shift, @sevenenergy
+> -2\pi\epsilon\ge-2\pi(t-R_c^2) :: multiply by a negative number
+> e^{-2\pi\epsilon}\ge e^{-2\pi(t-R_c^2)}>0 :: increasing exponential
+> \#\{\Delta\le t\}\,e^{-2\pi(t-R_c^2)}\le Z(1) :: sum the lower bound, @torustrace
+Taking $t=R_c^2$ and using A702 leaves only finitely many negative or zero shifted energies. Each negative one gives an entire exponential and each zero one gives the constant one, with every positive-order derivative zero.
+At positive shifted energy a derivative brings down a power of the energy, which could spoil convergence. On any compact subset of the right half-plane the real part attains a positive minimum. Choose $0<\delta$ no larger than that minimum and reserve half the resulting exponential damping to control the extra power. The order $k=0$ includes the original series.
+=tracemajor \partial_z^k e^{-2\pi z\epsilon}=(-2\pi\epsilon)^ke^{-2\pi z\epsilon} :: exponential derivative $k$ times
+> |\partial_z^k e^{-2\pi z\epsilon}|=(2\pi\epsilon)^ke^{-2\pi(\operatorname{Re}z)\epsilon} :: modulus
+> \le(2\pi\epsilon)^k e^{-2\pi\delta\epsilon} :: lower bound on real part
+> =(2\pi\epsilon)^k e^{-\pi\delta\epsilon}e^{-\pi\delta\epsilon} :: split damping
+> e^{\pi\delta\epsilon}\ge(\pi\delta\epsilon)^k/k! :: retain degree $k$ in positive series
+> (\pi\delta\epsilon)^ke^{-\pi\delta\epsilon}\le k! :: multiply by $k!e^{-\pi\delta\epsilon}$
+> (2\pi\epsilon)^ke^{-\pi\delta\epsilon}\le(2/\delta)^k k! :: rescale
+> |\partial_z^k e^{-2\pi z\epsilon}|\le k!(2/\delta)^k e^{-\pi\delta\epsilon} :: restore second factor
+After absorbing the polynomial, the remaining exponential depends on the energy alone for fixed $\delta$. Its sum can be compared directly with a trace at a smaller positive real parameter, where the assumption on the full spectrum still applies.
+=seventail \sum_{\epsilon>0}e^{-\pi\delta\epsilon}=\sum_{\epsilon>0}e^{-2\pi(\delta/2)\epsilon} :: rewrite parameter
+> \le Z(\delta/2) :: add remaining positive terms
+> <\infty :: A702 at $\delta/2>0$
+For each fixed order this gives a summable bound independent of the point in the compact set. The supremum of the absolute value of any finite tail is at most the corresponding tail of this bounding series, which tends to zero. This is the Weierstrass test for absolute and locally uniform convergence.
+Uniform control on a circle allows the Cauchy integral formula for finite sums to pass to the limit inside it. Draw a circle of radius $r>0$ about $z_0$ with its closed disk in the half-plane, let $S_N$ be the first $N$ terms and put $D_N=\max_{|w-z_0|=r}|S_N(w)-Z(w)|$. For $|z-z_0|<r$ the quantity $b=r-|z-z_0|>0$ bounds the distance to the contour from below.
+=sevencircle S_N(z)=\frac1{2\pi\mathrm i}\oint\frac{S_N(w)}{w-z}\,dw :: @cauchy for a finite sum of entire functions
+> |w-z|\ge b :: reverse triangle inequality on the circle
+> \left|\frac1{2\pi\mathrm i}\oint\frac{S_N(w)-Z(w)}{w-z}\,dw\right|\le rD_N/b :: length $2\pi r$ times maximum integrand
+> rD_N/b\longrightarrow0 :: uniform convergence at $k=0$
+> Z(z)=\frac1{2\pi\mathrm i}\oint\frac{Z(w)}{w-z}\,dw :: take the limit
+The limit thus has the same integral representation, giving holomorphy inside the circle by the geometric expansion in @taylorc. For the coefficient of degree $k$ about $z_0$ the denominator is $(w-z_0)^{k+1}$, so the corresponding integral error is bounded by $rD_N/r^{k+1}=D_N/r^k$. This tends to zero for fixed $k$ and multiplication by $k!$ identifies the limit of derivatives with the derivative of $Z$. Every point admits such a circle. Applying the result to the inverted trace requires its argument to stay in the same half-plane.
+=seveninverse 1/z=\bar z/(z\bar z) :: $z\ne0$
+> =\bar z/|z|^2 :: squared modulus
+> \operatorname{Re}(1/z)=(\operatorname{Re}z)/|z|^2 :: take real part
+> >0 :: half-plane hypothesis
+Since reciprocation preserves the open right half-plane, the difference $Z(z)-Z(1/z)$ is holomorphic throughout this connected domain. A703 supplies zeros at $1+1/n$ for every positive integer $n$, with accumulation point $1$ inside the domain. The identity theorem of §5.1 therefore makes the difference zero throughout. For instance $z=1+\mathrm i$ has reciprocal $(1-\mathrm i)/2$ in that half-plane. At $z=\mathrm i$ both real parts vanish, leaving no positive damping bound and no conclusion about convergence.
+### The heat of a long ring
+!Result|From the vacuum energy to the heat capacity|For a fixed theory satisfying A601–A607 and A701–A703, keep $v$ and $\Theta>0$ fixed and let $L$ grow. Then the heat capacity per length tends to $\pi c k_{\rm B}^2\Theta/(3\hbar v)$. This relates the cold ring in Chapter 6 to heat storage in a long sample. It needs no bound uniform in $c$.
+Heat capacity $C_L$ measures the change of thermal mean energy $U_L$ with absolute temperature $\Theta$ at fixed circumference. Even a small error in a function can have a large derivative, so the long-ring prediction requires control of the derivatives before taking the limit.
+Write $y=v\hbar\beta/L$ for the real aspect ratio and $s=1/y$. As the ring grows at fixed temperature, $y$ tends to zero and many levels can contribute appreciably. In the exchanged description $s$ tends to infinity, so factoring out the vacuum weight should expose a decaying sum.
+=sevenhot [ASSUMED] Z(y)=Z(s) :: A703
+> =\sum_{\rm states}e^{-2\pi s(\Delta-R_c^2)} :: @torustrace
+> =e^{a_cs}\sum_{\rm states}e^{-2\pi s\Delta} :: extract common factor, @sevenenergy
+> [DEFINED] F(s)=\sum_{\Delta>0}e^{-2\pi s\Delta} :: include multiplicities
+> Z(y)=e^{a_cs}[1+F(s)] :: unique vacuum, A702
+The unit term left by the unique vacuum now stands apart from the contribution $F$ of all positive dimensions. If the positive list is empty then $F$ and its derivatives vanish. Otherwise it has a least element $\delta>0$ by finiteness below every cutoff as in @sevenfinite. For $s\ge1$ split off the weight at the square to bound the first two derivatives and the function itself, writing $F^{(0)}=F$.
+=sevenhotbound F^{(j)}(s)=\sum_{\Delta>0}(-2\pi\Delta)^j e^{-2\pi s\Delta} :: @tracemajor and @sevencircle applied to unshifted levels
+> |F^{(j)}(s)|\le\sum_{\Delta>0}(2\pi\Delta)^j e^{-2\pi s\Delta} :: triangle inequality
+> =\sum_{\Delta>0}(2\pi\Delta)^j e^{-2\pi\Delta}e^{-2\pi(s-1)\Delta} :: split the exponent
+> \le e^{-2\pi(s-1)\delta}\sum_{\Delta>0}(2\pi\Delta)^j e^{-2\pi\Delta} :: least positive dimension
+> [DEFINED] M_j=\sum_{\Delta>0}(2\pi\Delta)^j e^{-2\pi\Delta} :: finite by @tracemajor, @seventail and A702
+> |F^{(j)}(s)|\le M_j e^{-2\pi(s-1)\delta} :: collect
+The resulting exponential decay beats any fixed nonnegative integer power $s^p$, since $e^{2\pi\delta s}\ge(2\pi\delta s)^{p+1}/(p+1)!$ by its positive series, leaving at most a constant times $1/s$. The mean energy comes from the logarithm of the trace. In its derivatives the sum of the vacuum term and the other weights, after removing the common exponential, appears in the denominator. Its lower bound of one protects the decay estimate.
+=sevenhotlog [DEFINED] B(s)=\log(1+F(s)) :: remainder
+> 0\le B(s)\le F(s) :: integrate $1/(1+x)$ from zero to $F(s)\ge0$
+> B'(s)=F'(s)/(1+F(s)) :: chain rule
+> |B'(s)|\le|F'(s)| :: denominator at least one
+> B''(s)=\frac{F''(s)}{1+F(s)}-\frac{F'(s)^2}{(1+F(s))^2} :: quotient rule
+> |B''(s)|\le\frac{|F''(s)|}{1+F(s)}+\frac{|F'(s)|^2}{(1+F(s))^2} :: triangle inequality
+> \le |F''(s)|+|F'(s)|^2 :: drop denominators
+> \log Z(y)=a_cs+B(s) :: logarithm of @sevenhot
+> =\frac{\pi cL}{6\hbar v\beta}+B(s) :: @sevenenergy and $s=L/(\hbar v\beta)$
+> \log Z(y)-\frac{\pi cL}{6\hbar v\beta}\longrightarrow0 :: @sevenhotbound
+The logarithm thus has a term proportional to length and an error whose first two derivatives in $s$ also decay. Differentiating at fixed spectrum and circumference now gives the mean energy through @gibbsslope, justified for this sum by @tracemajor. The change from $s$ to inverse thermal energy introduces an extra factor of $s$ in this derivative.
+=sevenhotenergy \partial_\beta s=-L/(\hbar v\beta^2) :: derivative of $s$
+> =-s/\beta :: factor
+> U_L=-\partial_\beta\log Z(y) :: @gibbsslope and A701
+> =-(a_c+B'(s))\partial_\beta s :: chain rule in @sevenhotlog
+> =(a_c+B'(s))s/\beta :: substitute derivative
+> =\frac{\pi cL}{6\hbar v\beta^2}+\frac{sB'(s)}\beta :: separate leading term
+> U_L-\frac{\pi cL}{6\hbar v\beta^2}\longrightarrow0 :: the estimate after @sevenhotbound with $p=1$
+The energy grows with the circumference and the square of the temperature, with an error that tends to zero because the exponential dominates the extra factor. For the heat capacity we return to the finite-length expression before differentiating again. At fixed length the inverted aspect ratio is proportional to temperature, so the second derivative of the logarithmic error will also occur multiplied by the inverted ratio.
+=sevenhotheat [DEFINED] D=Lk_{\rm B}/(\hbar v) :: constant at fixed size
+> s=D\Theta :: A701
+> U_L=k_{\rm B}D\Theta^2(a_c+B'(s)) :: insert $s$ and $1/\beta$ in @sevenhotenergy
+> [DEFINED] C_L=\partial_\Theta U_L :: fixed length
+> =k_{\rm B}D[2\Theta(a_c+B'(s))+\Theta^2 B''(s)D] :: product and chain rules
+> =k_{\rm B}D\Theta[2a_c+2B'(s)+sB''(s)] :: factor $\Theta$
+> \frac{C_L}L=\frac{k_{\rm B}^2\Theta}{\hbar v}[2a_c+2B'(s)+sB''(s)] :: divide by $L$
+> \lim_{L\to\infty}C_L/L=\frac{2a_ck_{\rm B}^2\Theta}{\hbar v} :: @sevenhotbound and @sevenhotlog
+> =\frac{\pi c k_{\rm B}^2\Theta}{3\hbar v} :: @sevenenergy
+The heat capacity per length is therefore proportional to temperature in the long-ring limit, in units of energy per kelvin per length. Thermal inversion A703 relates the coefficient to the charge setting the vacuum energy of a cold ring. In a material the wire must be long compared with $\hbar v/(k_{\rm B}\Theta)$ while the temperature is still low enough for linear waves to describe the excitations.
+The string in @chsixstringcharge has $c=1$, but Chapter 3 removed the constant displacement and its uniform drift. The remaining oscillators have a different transformation law, derived in §7.2, so applying A703 directly to them would be unjustified. Summing the heat carried by the waves themselves gives an independent check of the limiting coefficient.
+### A sum needed for thermal waves
+For a long string the frequencies grow crowded, and the sum over oscillator energies approaches an integral. Expanding the thermal factor in decaying exponentials will reduce that integral to a sum of inverse squares. Two integrations by parts in a Fourier coefficient supply just this power of the frequency, giving a way to find the sum using Chapter 3.
+!Result|The inverse-square sum|The sum of $1/n^2$ over positive integers is $\pi^2/6$. We need its value to integrate the energy of the thermally excited waves.
+Choose the function equal to $t^2$ on $[-\pi,\pi]$ repeated with period $2\pi$. The endpoint values agree and evenness makes every sine coefficient vanish by oddness of the integrand. In the convention of @threeconv the constant coefficient is the average, while the cosine coefficient $a_n$ for positive frequency combines two opposite frequencies. Differentiating the quadratic twice in the integrations by parts will leave a constant.
+=sevenbaselcoef a_0=\frac1{2\pi}\int_{-\pi}^\pi t^2\,dt :: constant coefficient
+> =\frac1\pi\int_0^\pi t^2\,dt :: evenness
+> =\frac1\pi\left[\frac{t^3}3\right]_0^\pi :: integrate
+> =\frac{\pi^2}3 :: endpoints
+> a_n=\frac2\pi\int_0^\pi t^2\cos(nt)\,dt\quad(n\ge1) :: combine frequencies and use evenness
+> =\frac2\pi\left[\frac{t^2\sin(nt)}n\right]_0^\pi-\frac4{\pi n}\int_0^\pi t\sin(nt)\,dt :: integrate by parts
+> =-\frac4{\pi n}\int_0^\pi t\sin(nt)\,dt :: sine vanishes at both endpoints
+> =-\frac4{\pi n}\left(\left[-\frac{t\cos(nt)}n\right]_0^\pi+\frac1n\int_0^\pi\cos(nt)\,dt\right) :: integrate by parts again
+> =-\frac4{\pi n}\left(-\frac{\pi\cos(n\pi)}n\right) :: cosine integrates to zero
+> =4(-1)^n/n^2 :: integer multiple of pi
+The cosine coefficients alternate in sign and decrease in magnitude as the inverse square. Since $1/n^2\le1/(n-1)-1/n$ for $n\ge2$, comparison with the telescoping sum gives uniform convergence. Evaluating at the seam would remove the alternating signs, but the derivative jumps there. The averaging proof after @fejer still identifies the sum with the function because the change over a short arc of length $\delta$ is at most $2\pi\delta$ by the derivative bound on each smooth piece, splitting the arc at the seam if necessary. The far part of the average still tends to zero, so the uniform sum agrees with the function even at $\pi$.
+=sevenbasel \pi^2=\frac{\pi^2}3+4\sum_{n\ge1}\frac{(-1)^n\cos(n\pi)}{n^2} :: evaluate the series at the seam
+> =\frac{\pi^2}3+4\sum_{n\ge1}n^{-2} :: the two signs cancel
+> \frac{2\pi^2}3=4\sum_{n\ge1}n^{-2} :: subtract the average
+> \sum_{n\ge1}n^{-2}=\frac{\pi^2}6 :: divide by four
+The inverse-square sum is therefore one sixth of the square of pi, about 1.64493. The first hundred terms add to about 1.63498, within one hundredth of that value. The telescoping estimate gives the same upper bound of $1/100$ on the omitted tail without using the exact answer.
+!Result|The Planck integral|For positive dimensionless energy $x$ the integral of $f(x)=x/(e^x-1)$ over the positive axis is $\pi^2/6$. This is the energy integral for a wave with linear dispersion.
+Although both numerator and denominator vanish at zero, the derivative of the exponential gives the limit one there. At positive $x$ the thermal denominator allows an expansion in powers of $e^{-x}$. Keeping only $N$ terms leaves a remainder whose integral we can bound before passing to an infinite sum.
+=sevenplanckseries \sum_{n=1}^N e^{-nx}=e^{-x}\frac{1-e^{-Nx}}{1-e^{-x}} :: finite geometric sum, @geomtherm
+> =\frac{1-e^{-Nx}}{e^x-1} :: multiply numerator and denominator by $e^x$
+> x\sum_{n=1}^N e^{-nx}=f(x)-e^{-Nx}f(x) :: multiply by x
+> 0\le e^{-Nx}f(x)\le e^{-Nx} :: $e^x\ge1+x$
+> \int_0^\infty e^{-Nx}f(x)\,dx\le1/N :: integrate the exponential bound
+The integrated error is at most the reciprocal of the number of terms retained. Each retained term contains one power of the energy times a decaying exponential, so integration by parts removes the energy factor and leaves the inverse squares just summed.
+=sevenplanckint \int_0^\infty xe^{-nx}\,dx=\left[-\frac{x e^{-nx}}n\right]_0^\infty+\frac1n\int_0^\infty e^{-nx}\,dx :: integration by parts
+> =\frac1n\int_0^\infty e^{-nx}\,dx :: exponential decay at infinity
+> =\frac1{n^2} :: evaluate the primitive
+> \int_0^\infty f(x)\,dx=\sum_{n=1}^N\frac1{n^2}+\int_0^\infty e^{-Nx}f(x)\,dx :: finite sum in @sevenplanckseries
+> =\sum_{n\ge1}n^{-2} :: remainder at most $1/N$ tends to zero
+> =\pi^2/6 :: @sevenbasel
+The Planck integral thus equals the same inverse-square sum, about 1.64493, because the remainder tends to zero. Taking $N=100$ brackets it in the same interval of width $0.01$, and the Appendix to Chapter 7 also integrates $f$ by quadrature.
+### Counting the two waves at each frequency
+!Result|Heat from the standing waves|Take the continuum string of Chapters 3 and 6 with the uniform mode removed, both directions retained, linear dispersion at speed $v>0$ and thermal weights A701. At fixed $\Theta>0$ its energy per length tends to $\pi/(6\hbar v\beta^2)$ and its heat capacity per length to $\pi k_{\rm B}^2\Theta/(3\hbar v)$. This gives an independent comparison with @sevenhotenergy and @sevenhotheat at charge one.
+Each positive integer $n$ supplies two real oscillators, the sine and cosine in @realmodes or equivalently the two running waves in @chsixtravel. The positive wave number $k_n=2\pi n/L$ gives the frequency $\omega_n=vk_n$ by @threefreqerr in the continuum. Planck's law @thermalenergy with the ground energy subtracted gives the mean excitation energy $u_n$ of one oscillator. Measuring the quantum in thermal units makes the spacing $h$ of these energies explicit in the sum over the two directions.
+=sevenwavequantum [DEFINED] x_n=\beta\hbar\omega_n :: energy in thermal units
+> =2\pi n y :: insert frequency and $y$ defined before @sevenhot
+> [DEFINED] h=2\pi y :: step in x
+> x_n=nh :: definition
+> u_n=\frac{\hbar\omega_n}{e^{x_n}-1} :: excitation part of @thermalenergy
+> =\frac1\beta f(nh) :: multiply numerator and denominator by $\beta$
+> \frac{U_L-E_{\rm vac}}L=\frac2{L\beta}\sum_{n\ge1} f(nh) :: add both oscillators at each frequency
+> =\frac{h}{\pi\hbar v\beta^2}\sum_{n\ge1}f(nh) :: substitute $1/L=h/(2\pi\hbar v\beta)$
+The energy per length above the vacuum is now proportional to a sum of heights of rectangles times their common width. The function $f$ decreases since $1/f(x)=\int_0^1e^{tx}\,dt$ by direct integration and the integral increases with $x$. For any positive decreasing integrable function $w$ continuous at zero, the two endpoint heights on $[(n-1)h,nh]$ bracket the area after multiplication by the width. Summing over all intervals will leave just one unmatched rectangle.
+=sevenwavestep h w(nh)\le\int_{(n-1)h}^{nh}w(x)\,dx\le h w((n-1)h) :: endpoint values bound the height
+> h\sum_{n\ge1}w(nh)\le\int_0^\infty w(x)\,dx\le h\sum_{n\ge0}w(nh) :: sum adjacent intervals, then take the limit
+> 0\le\int_0^\infty w(x)\,dx-h\sum_{n\ge1}w(nh)\le h w(0) :: subtract the lower sum
+The integral bounds the lower sum, so the sum is finite and the error disappears with the step size as the circumference grows. The vacuum contribution per length in the continuum limit of @chsixbeadres is $-\pi\hbar v/(6L^2)$ and tends to zero as well. Using wave number as the integration variable displays the two directions explicitly before changing to thermal units for the Planck integral.
+=sevenwaveenergy \lim_{L\to\infty}\frac{U_L}L=2\int_0^\infty\frac{dk}{2\pi}\frac{\hbar v k}{e^{\beta\hbar v k}-1} :: @sevenwavequantum and @sevenwavestep with wave number step $2\pi/L$
+> =\frac1{\pi\beta}\int_0^\infty f(\beta\hbar v k)\,dk :: definition of f
+> =\frac1{\pi\hbar v\beta^2}\int_0^\infty f(x)\,dx :: $x=\beta\hbar v k$
+> =\frac{\pi^2}{6\pi\hbar v\beta^2} :: @sevenplanckint
+> =\frac{\pi}{6\hbar v\beta^2} :: cancel
+The energy per length agrees with the charge-one value of @sevenhotenergy. Agreement of the derivatives requires a separate check since the oscillator energies still depend on temperature at each finite length. For comparison with @sevenhotheat divide $C_L/L$ by $k_{\rm B}^2\Theta/(\hbar v)$ and call the resulting dimensionless heat ratio $R(y)$. On a closed temperature interval $0<\Theta_-\le\Theta\le\Theta_+$, the variable $x_n$ lies between $nh_{\min}$ and $nh_{\max}$ for positive minimum and maximum steps. In the derivative below $e^{-x_n}\le e^{-nh_{\min}}$ and $1-e^{-x_n}\ge1-e^{-h_{\min}}>0$, so a constant times $n^2e^{-nh_{\min}}$ bounds each derivative. This series converges by the ratio test. Integrating the uniformly convergent derivatives from a fixed temperature recovers the sum of the energy differences and hence justifies differentiation term by term.
+=sevenwaveheat \partial_\Theta x_n=-x_n/\Theta :: A701
+> \partial_\Theta u_n=-\frac{\hbar\omega_n e^{x_n}}{(e^{x_n}-1)^2}\partial_\Theta x_n :: chain rule
+> =\frac{\hbar\omega_n x_n e^{x_n}}{\Theta(e^{x_n}-1)^2} :: insert derivative
+> =k_{\rm B}\frac{x_n^2 e^{x_n}}{(e^{x_n}-1)^2} :: $\hbar\omega_n=k_{\rm B}\Theta x_n$
+> [DEFINED] w(x)=\frac{x^2e^{-x}}{(1-e^{-x})^2} :: divide the fraction by $e^{2x}$
+> C_L=2k_{\rm B}\sum_{n\ge1}w(nh) :: two oscillators and a temperature independent vacuum
+> [DEFINED] R(y)=\frac{\hbar v C_L}{L k_{\rm B}^2\Theta} :: dimensionless heat ratio
+> R(y)=2y\sum_{n\ge1}w(2\pi ny) :: A701 and the step h
+The heat ratio is another rectangle sum, this time for $w(x)=[(x/2)/\sinh(x/2)]^2$. It has $w(0)=1$ by continuity and decreases for positive $x$ because $\sinh u/u=1+u^2/3!+u^4/5!+\cdots$ increases. The extra power of the denominator compared with the energy integral comes from differentiating the occupation factor, so integration by parts should return the integral in @sevenplanckint.
+=sevenwaveintegral \frac{d}{dx}\frac1{e^x-1}=-\frac{e^x}{(e^x-1)^2} :: differentiate
+> \int_0^\infty w(x)\,dx=-\left[\frac{x^2}{e^x-1}\right]_0^\infty+\int_0^\infty\frac{2x}{e^x-1}\,dx :: integration by parts on finite intervals then take limits
+> =2\int_0^\infty f(x)\,dx :: boundary term $xf(x)$ vanishes at both ends
+> =\pi^2/3 :: @sevenplanckint
+> \lim_{y\downarrow0} R(y)=\frac1\pi\int_0^\infty w(x)\,dx :: @sevenwavestep since $2y=h/\pi$
+> =\pi/3 :: insert integral
+> \simeq1.0472 :: evaluate
+The dimensionless heat ratio thus approaches $\pi/3$, agreeing with @sevenhotheat at charge one without assuming cycle inversion for the string. At $y=0.1$ the oscillator sum still gives only $0.947198$. Section 7.2 calculates the finite-length difference by another method.
+### A spin chain measured in two ways
+In a material the wave speed can be measured independently of the heat capacity. Hammar and colleagues estimated the magnetic exchange energy in copper pyrazine dinitrate by measuring the energy and momentum transferred by neutrons. In a separate experiment they warmed a sample and recorded its return toward equilibrium to determine its heat capacity. [^6] The copper ions carry spins of one half, with neighboring spins along a chain favoring opposite alignment. In the isotropic Heisenberg model their interaction is $J\,\mathbf S_i\cdot\mathbf S_{i+1}$, where $J>0$ is an energy, spins are measured in units of $\hbar$ and isotropy means equal coefficients for all three components. This exchange energy sets the speed of the low-energy excitations, so a model relating the spin chain to the long ring turns the neutron result into a prediction for the heat experiment.
+!INPUT|A705|The speed in [^6], Eq. (3), has units of energy. Denote it by $v_s$ here.
+The neutron slope $v_s$ gives the change of energy per unit change in the dimensionless magnitude $|kd|$, where $k$ is the physical wave number and $d$ the spacing of the spins. The spacing also converts the heat per length to heat per mole since one mole contains $N_{\rm A}$ spins. Write $R_{\rm gas}=N_{\rm A}k_{\rm B}$ and call the leading molar magnetic heat capacity divided by temperature in the low-temperature, long-chain limit $\gamma$.
+=sevenmolar \hbar v|k|=v_s|kd| :: same linear energy in both wave-number conventions
+> v_s=\hbar v/d :: divide at $k\ne0$
+> \gamma=N_{\rm A}d\,\frac{\pi c k_{\rm B}^2}{3\hbar v} :: one mole has length $N_{\rm A}d$, @sevenhotheat and A705
+> =\frac{\pi c R_{\rm gas}k_{\rm B}}{3v_s} :: substitute $v_s$ and $R_{\rm gas}$
+> [CITED] v_s=\pi J/2 :: zero field, [^6] after Eq. (3)
+> \gamma=\frac{\pi c R_{\rm gas}k_{\rm B}}{3(\pi J/2)} :: insert speed
+> =\frac{2c R_{\rm gas}}{3(J/k_{\rm B})} :: cancel $\pi$
+The spacing cancels from the prediction, leaving the zero-field formula of [^6] at $c=1$. Comparing the exchange scales from the two instruments requires a common temperature unit. The exact conversion factors are $1$ millielectronvolt (meV) $=1.602176634\times10^{-22}$ joule and $k_{\rm B}=1.380649\times10^{-23}$ joule per kelvin. [^7] Parentheses in a measured value give uncertainty in its final digits.
+=sevenneutron [CITED] J_{\rm n}=0.90(1)\ {\rm meV} :: neutron fit in [^6], p. 7
+> [DEFINED] X=J_{\rm n}/k_{\rm B} :: exchange scale in kelvin
+> X=\frac{(0.90\pm0.01)\,1.602176634\times10^{-22}}{1.380649\times10^{-23}}\ {\rm K} :: unit conversion
+> \simeq(10.4441\pm0.1160)\ {\rm K} :: divide
+> \simeq10.44(12)\ {\rm K} :: round
+The neutron exchange scale is thus 10.44 kelvin with a quoted uncertainty of 0.12 kelvin. Extracting the corresponding scale from the heat measurements requires separating the magnetic contribution from lattice vibrations. The heat fit used temperatures above $2$ K and several fields, averaging calculations for chains of 15 and 16 spins, adding a lattice vibration term and fitting a common magnetic normalization. Write $C_{\rm spin}$ for the spin calculation at the experimental field, $B_{\rm lat}$ for the lattice coefficient and $A$ for the normalization.
+=sevenheatfit [CITED] C_{\rm fit}=A C_{\rm spin}(J_{\rm h},\Theta)+B_{\rm lat}\Theta^3 :: [^6], Eq. (2)
+> [CITED] Y=J_{\rm h}/k_{\rm B}=10.6(1)\ {\rm K} :: simultaneous heat fit, [^6], p. 6
+> [CITED] A=1.05(1) :: same fit
+The heat fit gives an exchange scale of 10.6 kelvin and a multiplier of 1.05. The authors attribute its excess over one to normalization error. For their comparison in Figure 9 they divide the separate low-temperature data shown below $1$ K in Figure 5 by $A$. Neither the fitted exchange scale $Y$ nor this normalization measures the limiting slope. The neutron result supplies a prediction for it independently of the heat fit. Use $R_{\rm gas}\simeq8.31446$ joules per mole per kelvin [^7] and express all slopes below in joules per mole per kelvin squared.
+=sevenpredictedheat \gamma_{\rm n}=2R_{\rm gas}/(3X) :: @sevenmolar, $c=1$ and @sevenneutron
+> \simeq2(8.31446)/(3\times10.4441) :: central values
+> \simeq0.53073 :: divide
+> d\gamma_{\rm n}/dX=-2R_{\rm gas}/(3X^2) :: differentiate inverse
+> =-\gamma_{\rm n}/X :: factor
+> \sigma_{\gamma_{\rm n}}\simeq(\gamma_{\rm n}/X)\sigma_X :: first-order propagation of the neutron uncertainty
+> \simeq0.53073(0.01/0.90) :: fractional uncertainty unchanged in unit conversion
+> \simeq0.00590 :: evaluate
+The predicted slope is about 0.531 joule per mole per kelvin squared, with propagated uncertainty 0.006 in the same units. Figure 9 of [^6] plots the extrapolated low-temperature heat capacity divided by temperature, but the authors do not tabulate the plotted values. At zero field two nearly coincident open circles cover the short vertical bars in the main graph. We read both from the drawing commands of the arXiv PDF, comparing the heights of the bars with the labeled ticks on the same axis. These readings have limited precision. For vertical position $p$ increasing upward in drawing units, a tick interval spans $3127.5-2850.5=277$ units. A bar with ends $p_-,p_+$ gives a midpoint and half-height in the same units.
+=sevenreadheat [CITED] (p_{0.50},p_{0.55})=(2850.5,3127.5) :: ticks in [^6], Fig. 9, main axes
+> [DEFINED] \gamma(p)=0.50+0.05(p-2850.5)/277 :: linear interpolation
+> [CITED] (p_-,p_+)=(2993.5,3015.5) :: first bar, same figure
+> p_{\rm mid}=(2993.5+3015.5)/2 :: midpoint
+> =3004.5 :: evaluate
+> \gamma(p_{\rm mid})=0.50+0.05(154)/277 :: interpolate
+> \simeq0.528 :: round
+> \Delta\gamma=0.05(3015.5-2993.5)/(2\times277) :: half-height converted to slope
+> \simeq0.002 :: evaluate
+> [CITED] (p_-,p_+)=(3004.5,3015.5) :: second bar
+> p_{\rm mid}=(3004.5+3015.5)/2 :: midpoint
+> =3010 :: evaluate
+> \gamma(p_{\rm mid})=0.50+0.05(159.5)/277 :: interpolate
+> \simeq0.529 :: round
+> \Delta\gamma=0.05(3015.5-3004.5)/(2\times277) :: second half-height
+> \simeq0.001 :: evaluate
+The two readings are about 0.528 and 0.529, with respective bar half-heights of 0.002 and 0.001 as drawn. We neither assign them a confidence level nor average them. The neutron prediction $0.531\pm0.006$ exceeds the two central readings by about $0.003$ and $0.002$ respectively, both smaller than the propagated neutron uncertainty. Yet the plotted heat data already include a common correction $1/A\simeq0.95$ of about five percent, limiting the comparison of the charge to roughly five percent even though the bars are smaller. This test assumes the zero-field spin model, lattice subtraction and low-temperature extrapolation. Because the normalization uses a chain calculation, the comparison cannot serve as an independent precision measurement of $c$.
+### Finite-temperature correction in the material
+Even with perfect normalization the isotropic chain has a slowly varying correction to the leading zero-field slope. Its size at the plotted temperatures can be estimated from the low-temperature expression of Johnston and colleagues [^8]. Let $C_{\rm mag}$ be the magnetic heat per mole and measure temperature in exchange units by $t=\Theta/Y$. In this example $g$ denotes the small positive solution below one of an equation involving $\log(t_0/t)$, which is why the correction is called logarithmic.
+=sevenrunning [CITED] t_0\simeq2.866257058 :: [^8], Eq. (35d)
+> [CITED] 1/g+\tfrac12\log g=\log(t_0/t) :: [^8], Eq. (35b)
+> [CITED] \frac{C_{\rm mag}}{R_{\rm gas}}=\frac{2t}3\left[1+\frac38 g^3+O(g^4)\right]+\frac{2\cdot3^{5/2}}{5\pi}t^3[1+O(g)] :: [^8], Eq. (46), zero field
+> \frac{C_{\rm mag}}{(2t/3)R_{\rm gas}}=1+\frac38 g^3+O(g^4)+\frac{3^{7/2}}{5\pi}t^2[1+O(g)] :: divide by the leading term
+Dividing by the leading heat term separates a correction cubic in $g$ from another quadratic in reduced temperature. Their relative sizes depend on the solution for $g$. The temperatures below span the range in [^6], Fig. 5, including the approximate edges, without representing a list of individual data points. We find the solution by repeatedly halving an interval whose ends give opposite signs after subtracting the right side, checking the derivative to establish uniqueness.
+=sevenruntable \frac{d}{dg}(1/g+\tfrac12\log g)=-1/g^2+1/(2g) :: differentiate
+> =(g-2)/(2g^2) :: common denominator
+> <0\qquad(0<g<1) :: signs
+> \begin{array}{r|rrr}\Theta\ ({\rm K})&g&100(3g^3/8)&100(3^{7/2}t^2/(5\pi))\\\hline0.1&0.1500&0.127&0.026\\0.2&0.1692&0.182&0.106\\0.5&0.2040&0.318&0.662\\1.0&0.2426&0.535&2.650\end{array} :: leading percentage corrections from @sevenrunning, $Y=10.6$ K
+The left side of the equation for $g$ decreases from infinity to one, while the right side exceeds one throughout the table, so the halving procedure selects a unique root in the stated interval. The leading logarithmic term changes the slope by about 0.13 to 0.54 percent and the separate term quadratic in $t$ can be larger. The omitted coefficients have no bound here at the measured temperatures. These estimates therefore cannot justify applying the low-temperature approximation throughout the fit above $2$ K.
+## 7.2 | The light-state test
+A thermal trace includes all states, but in a long list many of the observations we need can be made by counting levels only up to physical energy zero. A light state in our convention has shifted energy $\epsilon\le0$, so a detector resolving the whole light range must retain the endpoint. We label its threshold $t$ by the unshifted dimension, a dimensionless number unrelated to elapsed time.
+=sevenlight [DEFINED] N_{\rm light}(t)=\#\{\Delta\le t\}\quad(0\le t\le c/12) :: cumulative count with multiplicity
+> N_{\rm light}(0)=1 :: A603, A702
+> N_{\rm light}(c/12)=\#\{\epsilon\le0\} :: @sevenenergy
+The count thus starts with the single vacuum and ends with all the nonpositive shifted energies. Which states enter between these limits depends on the available primary states and the independent excitations built on each of them.
+### What counts as one state
+Even a single primary can yield several light states. Consider just the vacuum and its descendants at $c=24$, so the highest light dimension is $24/12=2$. The raising modes in either chirality advance by positive integers. Thus the count requires only the unit steps, their products in the two chiralities and the single steps by two.
+=sevendesc L_{-1}\Omega=0 :: A604
+> \bar L_{-1}\Omega=0 :: A604
+> L_{-1}\bar L_{-1}\Omega=0 :: act on the second equality
+> \|L_{-2}\Omega\|^2=24/2 :: @vacmode
+> =12 :: division
+> \|\bar L_{-2}\Omega\|^2=12 :: equal charges, A605
+The words with two unit steps on a single side also vanish because the rightmost step kills the vacuum. The two surviving excitations have ordered rotation energies $(2,0)$ and $(0,2)$ by @chsixlevel and A604. They are orthogonal by A603 because their first rotation energies differ. The vacuum contribution to the cumulative count therefore jumps from one for $0\le t<2$ to three at $t=2$, while counting primary states alone would keep only the vacuum. Any other primary sectors present must be counted with their own independent descendants.
+At a much smaller charge even the first excited primary may lie beyond the light range. In the diagonal Ising theory each primary has equal left and right weights, and the three primary sectors have chiral weights $0,1/16,1/2$ at $c=1/2$ [^2]. Since positive-level descendants add positive integers, the comparison with the light threshold starts by adding the two weights of each primary.
+=sevenising [CITED] (h,\bar h)=(0,0),(1/16,1/16),(1/2,1/2) :: diagonal Ising weights [^2]
+> \Delta=0,1/8,1 :: add the two weights in each pair
+> c/12=(1/2)/12 :: insert Ising charge
+> =1/24 :: divide
+> N_{\rm light}(1/24)=1 :: only the vacuum fits
+Only the vacuum is light in this example. One fixed charge tells us nothing about whether the same constants will bound the count through a family of arbitrarily large charges, but the full Ising spectrum lets us test the thermal inversion used in §7.1.
+### Counting the Ising states
+!Result|A spectrum with inversion|Take the three diagonal sectors in @sevenising with the fermion occupations A706. Their full trace has the three products in @sevenisingfull. With the Jacobi identity A707, Gaussian Fourier summation gives $Z(1/y)=Z(y)$ for $y>0$ in this model. This checks the input A703 used in the heat calculation and in §7.3.
+A list of the three primary weights leaves their multiplicities at higher levels undetermined unless we also know which descendants are independent. Here an equivalent description uses fermions, with either zero or one quantum at each allowed frequency. A character is the trace in one chiral sector with its ground energy shift included. In the diagonal theory each character pairs with another of the same weight, so it suffices to determine which occupations are retained in each chirality. [^9]
+!INPUT|A706|The periodic sector keeps one ground state after the projection described in [^9], Eqs. (7.22)–(7.23). Do not add another factor of two.
+Let $q=e^{-2\pi y}$, so $0<q<1$. A mode of positive dimension $r$ contributes either $1$ or $q^r$. For the half-integer frequencies the allowed lists are separated by whether the total number of occupied modes is even or odd. Denote the corresponding sums by $E$ and $O$. Attaching a sign $u=1$ or $u=-1$ to each occupation makes the lists with odd total change sign when $u$ changes, allowing us to separate the two sums by adding and subtracting products.
+=sevenisingprod \sum_{b=0}^1(u q^r)^b=1+u q^r :: two possible occupations, A706
+> [DEFINED] P_u=\prod_{k\ge1}(1+u q^{k-1/2}) :: independent half-integer modes
+> [DEFINED] P_{\rm int}=\prod_{k\ge1}(1+q^k) :: positive integer modes
+> [DEFINED] P_+=P_{1},\qquad P_-=P_{-1} :: abbreviate the two choices
+> P_+=E+O :: separate even and odd occupation sums $E,O$
+> P_-=E-O :: one minus sign per occupied mode
+> P_++P_-=2E :: add
+> E=(P_++P_-)/2 :: divide
+> P_+-P_-=2O :: subtract
+> O=(P_+-P_-)/2 :: divide
+The even and odd lists thus come from the same two products. All the products converge to positive limits because for tail terms with $|x|\le1/2$ the derivative of $\log(1+x)$ has magnitude at most two. Thus $|\log(1+x)|\le2|x|$ and the absolute logarithms are bounded by a summable geometric sequence. Expanding finite products and taking the limit counts every finite list, with the unsigned product bounding the sum of absolute weights. The empty list supplies $1$ in $E$, whereas the first term in $O$ is $q^{1/2}$ from a single half-step. This already includes the odd primary weight. The integer-frequency sector starts from a different ground state, and all three sectors require the same vacuum shift.
+=sevenisingchars -c/24=-(1/2)/24 :: one chiral cylinder shift, @cylstress and @sevenising
+> =-1/48 :: divide
+> \chi_0=q^{-1/48}(P_++P_-)/2 :: even lists, @sevenisingprod
+> \chi_{1/2}=q^{-1/48}(P_+-P_-)/2 :: odd lists
+> \chi_{1/16}=q^{1/16-1/48}P_{\rm int} :: integer steps above weight $1/16$, A706
+> =q^{1/24}P_{\rm int} :: subtract exponents
+The integer-frequency character starts with a positive power after the shift, while the vacuum character carries the growing term at low temperature. Since A706 allows independent occupations on the two sides of a diagonal sector, multiplication of the two characters counts every joint choice. The two half-integer sectors then contribute squares of a sum and a difference.
+=sevenisingfull Z(y)=\chi_0^2+\chi_{1/2}^2+\chi_{1/16}^2 :: equal left and right sectors, real $q$
+> =\tfrac14q^{-1/24}[(P_++P_-)^2+(P_+-P_-)^2]+q^{1/12}P_{\rm int}^2 :: @sevenisingchars
+> =\tfrac14q^{-1/24}[2P_+^2+2P_-^2]+q^{1/12}P_{\rm int}^2 :: cross terms cancel
+> =\tfrac12q^{-1/24}[P_+^2+P_-^2]+q^{1/12}P_{\rm int}^2 :: reduce
+Their mixed terms cancel, leaving three products. The spin sector starts with $q^{1/12}$ since its dimension $1/8$ is shifted by $-1/24$, and the unique empty pair in the vacuum sector gives the single vacuum. Product convergence and this uniqueness establish A702 for the model.
+### From products to Gaussian sums
+Exchanging a long and a short direction replaces $y$ by its reciprocal, a change difficult to follow in a product of occupation factors. The Fourier transform of a Gaussian already makes such an exchange. The Jacobi triple product converts each occupation product into a Gaussian sum over equally spaced points, with a common factor that must also be transformed.
+!INPUT|A707|We use the identity with real $q$ between zero and one and $w=1,-1,q^{1/2}$. [^9]
+=sevenjacobi [DEFINED] D(q)=\prod_{k\ge1}(1-q^k) :: unshifted common factor
+> [CITED] D(q)\prod_{k\ge1}(1+wq^{k-1/2})(1+w^{-1}q^{k-1/2})=\sum_{n\in\mathbb Z}q^{n^2/2}w^n :: Jacobi triple product, A707
+> [DEFINED] \vartheta_3(y)=\sum_{n\in\mathbb Z}e^{-\pi yn^2} :: integer Gaussian sum
+> \vartheta_3(y)=D(q)P_+^2 :: $w=1$, $q=e^{-2\pi y}$
+> [DEFINED] \vartheta_4(y)=\sum_{n\in\mathbb Z}(-1)^ne^{-\pi yn^2} :: alternating sum
+> \vartheta_4(y)=D(q)P_-^2 :: $w=-1$
+> [DEFINED] \vartheta_2(y)=\sum_{n\in\mathbb Z}e^{-\pi y(n+1/2)^2} :: half-step shift
+> \vartheta_2(y)=\sum_n q^{(n+1/2)^2/2} :: substitute $q$
+> =q^{1/8}\sum_n q^{n^2/2} (q^{1/2})^n :: expand square
+> =q^{1/8}D(q)\prod_{k\ge1}(1+q^k)(1+q^{k-1}) :: $w=q^{1/2}$ in A707
+> =2q^{1/8}D(q)P_{\rm int}^2 :: separate $k-1=0$ and reindex
+All three Gaussian sums are positive by their product formulas, even the one with alternating signs. Each contains the common product $D(q)$, so that a formula for this factor in terms of the sums would permit the transformation of the whole expression. Multiplying the two half-integer products produces the factors with odd positive indices, allowing the integer product to supply the cancellation.
+=sevenoddprod P_+P_-=\prod_{k\ge1}(1-q^{2k-1}) :: difference of squares
+> =D(q)/D(q^2) :: remove even factors
+> P_{\rm int}=\prod_{k\ge1}\frac{1-q^{2k}}{1-q^k} :: factor numerator
+> =D(q^2)/D(q) :: collect factors
+> P_+P_-P_{\rm int}=1 :: cancel
+> \vartheta_2\vartheta_3\vartheta_4=2q^{1/8}D(q)^3(P_+P_-P_{\rm int})^2 :: multiply @sevenjacobi
+> =2q^{1/8}D(q)^3 :: insert product
+> [DEFINED] H(y)=q^{1/24}D(q) :: positive shifted product
+> H(y)^3=\vartheta_2(y)\vartheta_3(y)\vartheta_4(y)/2 :: cube of definition
+The occupation factors have canceled in the product of the three sums. The positive cube root now determines $H$ from them, with the vacuum power already included. In the trace itself the integer product carries a different power of $q$, so its coefficient must be compared with those of the other two terms after the substitution.
+=sevenisingtheta Z(y)=\frac{q^{-1/24}(\vartheta_3+\vartheta_4)}{2D(q)}+\frac{q^{1/12}\vartheta_2}{2q^{1/8}D(q)} :: @sevenisingfull and @sevenjacobi
+> =\frac{q^{-1/24}(\vartheta_3+\vartheta_4+\vartheta_2)}{2D(q)} :: $1/12-1/8=-1/24$
+> =\frac{\vartheta_2+\vartheta_3+\vartheta_4}{2H(y)} :: @sevenoddprod
+All three sums enter the numerator with equal weight. Thus a permutation under inversion would leave their sum unchanged, provided any common scale factor also occurs in the denominator.
+### Exchanging the Gaussian sums
+!Result|Poisson summation for this Gaussian|For real $u$ and $y>0$, the periodized Gaussian equals its Fourier sum in @sevenpoisson. Integer and half-integer evaluations exchange the three sums used for the Ising trace.
+Adding all integer translates of the Gaussian, called periodization, makes a function of period one. Its Fourier coefficients can be computed by combining translated unit intervals into the whole real line. For $0\le u\le1$ and $|n|\ge2$ we have $|n+u|\ge |n|/2$, so the Gaussian is bounded by $e^{-\pi y n^2/4}$. Each fixed derivative adds only a polynomial in $n+u$, still summable against this bound since the ratio of consecutive tail bounds tends to zero. The translates and their derivatives therefore converge uniformly, allowing integration term by term and reconstruction as proved after @threeuniform.
+=sevenperiodgauss [DEFINED] G_y(u)=\sum_{n\in\mathbb Z}e^{-\pi y(n+u)^2} :: periodization
+> G_y(u+1)=G_y(u) :: shift integer label
+> [DEFINED] \widehat G_y(k)=\int_0^1 G_y(u)e^{-2\pi\mathrm i k u}\,du :: Fourier coefficient, integer $k$
+> =\sum_n\int_0^1 e^{-\pi y(n+u)^2}e^{-2\pi\mathrm i k u}\,du :: uniform convergence
+> =\sum_n\int_n^{n+1}e^{-\pi y x^2}e^{-2\pi\mathrm i k(x-n)}\,dx :: $x=n+u$
+> =\sum_n\int_n^{n+1}e^{-\pi y x^2}e^{-2\pi\mathrm i kx}\,dx :: $e^{2\pi\mathrm i kn}=1$
+> =\int_{\mathbb R}e^{-\pi y x^2}e^{-2\pi\mathrm i kx}\,dx :: join intervals, absolute convergence
+> =\sqrt{\frac{\pi}{\pi y}}\exp\left[-\frac{(-2\pi k)^2}{4\pi y}\right] :: @gaussian and @heatfree for a real Fourier frequency
+> =y^{-1/2}e^{-\pi k^2/y} :: cancel factors
+The coefficient is another Gaussian with reciprocal parameter and a common inverse square-root factor. Reconstructing the periodic function at zero weights all coefficients equally, whereas a displacement by half a period gives alternating signs. These two choices will account for all three sums.
+=sevenpoisson G_y(u)=\sum_{k\in\mathbb Z}\widehat G_y(k)e^{2\pi\mathrm i ku} :: Fourier reconstruction after @threeuniform
+> =y^{-1/2}\sum_{k\in\mathbb Z}e^{-\pi k^2/y}e^{2\pi\mathrm i ku} :: @sevenperiodgauss
+> \vartheta_3(y)=y^{-1/2}\vartheta_3(1/y) :: $u=0$
+> \vartheta_2(y)=y^{-1/2}\vartheta_4(1/y) :: $u=1/2$, phase $(-1)^k$
+> \vartheta_2(1/y)=y^{1/2}\vartheta_4(y) :: replace $y$ by $1/y$
+> \vartheta_4(y)=y^{-1/2}\vartheta_2(1/y) :: divide
+The unshifted sum thus returns to itself at the reciprocal parameter up to the common factor, while the shifted and alternating sums exchange places. At $y=1$ these last two sums both give about $0.91358$ despite the different signs term by term. Their exchange leaves the product of the three sums affected only by the three scale factors. Taking its positive cube root gives the transformation of the denominator of @sevenisingtheta.
+=sevenisinginv H(y)^3=y^{-3/2}\vartheta_3(1/y)\vartheta_4(1/y)\vartheta_2(1/y)/2 :: @sevenoddprod and @sevenpoisson
+> =y^{-3/2}H(1/y)^3 :: @sevenoddprod at reciprocal
+> H(y)=y^{-1/2}H(1/y) :: positive cube root
+> Z(y)=\frac{y^{-1/2}[\vartheta_3(1/y)+\vartheta_4(1/y)+\vartheta_2(1/y)]}{2y^{-1/2}H(1/y)} :: @sevenisingtheta with transformed sums
+> =\frac{\vartheta_3(1/y)+\vartheta_4(1/y)+\vartheta_2(1/y)}{2H(1/y)} :: cancel scale
+> =Z(1/y) :: @sevenisingtheta
+The common factors cancel, so the full Ising trace satisfies A703. A numerical check should include rectangles away from the square, since at the square the two arguments agree even for the one-entry trace $Z_{\rm toy}(y)=e^{2\pi y}$ of @sevenbadtrace.
+=sevenisingtable \begin{array}{r|rr|rr}y& Z(y)&Z(1/y)&Z_{\rm toy}(y)&Z_{\rm toy}(1/y)\\\hline 1&1.8963138962&1.8963138962&535.492&535.492\\2&2.0390199367&2.0390199367&286751.313&23.141\\3&2.4011596441&2.4011596441&153552935.395&8.121\end{array} :: @sevenisingfull and @sevenbadtrace, Appendix to Chapter 7
+Away from the square the toy answers separate while the Ising traces still agree. This permits another check at small aspect ratio. Multiplying the logarithm of the trace by $y$ should isolate the vacuum exponent in @sevenhotlog as $y$ decreases.
+=sevenisinghot \lim_{y\downarrow0} y\log Z(y)=a_c :: remainder tends to zero
+> =2\pi(1/2)/12 :: @sevenenergy
+> =\pi/12 :: simplify
+> \simeq0.2617994 :: evaluate
+> Z(0.1)\simeq13.7135172 :: products in @sevenisingfull
+> 0.1\log Z(0.1)\simeq0.2618382 :: take logarithm and scale
+The scaled logarithm exceeds its limit of pi divided by twelve by about 0.0000388, consistent with a positive nonvacuum contribution in @sevenhot. For these numbers 120 factors suffice. Even in the slowest product at $y=0.1$ the neglected absolute log tail of a half-step product is bounded by $2q^{120+1/2}/(1-q)$ by the derivative bound after @sevenisingprod, and the integer tail is smaller.
+### Why the string fails thermal inversion
+!Result|The finite string without drift|For the two oscillator families of @sevenwavequantum with the limiting vacuum energy of @chsixbeadres and the product identity A707, the trace $Z_{\rm str}$ satisfies $Z_{\rm str}(1/y)=Z_{\rm str}(y)/y$ for $y>0$. The extra logarithm in the thermal trace contributes $-k_{\rm B}$ to the heat of the whole ring. We use this to test the finite-size approach to @sevenwaveintegral.
+Here heat refers to heat capacity in joules per kelvin. The string of Chapter 3 retains only oscillators of positive frequency and the vacuum shift, having dropped the spatially constant motion. Both running directions contribute separately. With $q=e^{-2\pi y}$ each excitation of mode $n$ gives a factor $q^n$, but now its occupation number $m$ can be any nonnegative integer. Summing those occupations should express the trace in terms of the same product that appeared in the denominator of the Ising trace.
+=sevenstringtrace \sum_{m\ge0}(q^n)^m=(1-q^n)^{-1} :: @geomtherm with $0<q<1$
+> e^{-\beta E_{\rm vac}}=e^{\pi y/6} :: continuum limit of @chsixbeadres and A701
+> =q^{-1/12} :: definition of q
+> Z_{\rm str}(y)=q^{-1/12}\prod_{n\ge1}(1-q^n)^{-2} :: multiply the two independent oscillator sums for each n
+> =q^{-1/12}D(q)^{-2} :: @sevenjacobi
+> =H(y)^{-2} :: @sevenoddprod
+The trace is the inverse square of $H$. The finite products for the trace increase to this value since every finite occupation list occurs eventually, and convergence follows from $-\log(1-q^n)\le q^n/(1-q)$ by integrating $1/(1-u)$ on $[0,q^n]$. The transformation of $H$ already follows from the Gaussian sums, so it can be used here without presuming inversion for the string.
+=sevenstringratio H(1/y)=\sqrt y\,H(y) :: rearrange @sevenisinginv
+> Z_{\rm str}(1/y)=(\sqrt y\,H(y))^{-2} :: @sevenstringtrace
+> =Z_{\rm str}(y)/y :: square and invert
+> Z_{\rm str}(1/2)/Z_{\rm str}(2)=1/2 :: $y=2$
+> Z_{\rm str}(1/3)/Z_{\rm str}(3)=1/3 :: $y=3$
+A factor of the reciprocal aspect ratio remains. In @sevenisingtheta the numerator supplied the factor needed to cancel the one from $H$, but the string with the drift removed has no corresponding sum. The first invalid step in applying the inversion argument to this string would be the initial equality of @sevenhot.
+With $s=1/y$ as in §7.1, let $B_{\rm str}(s)$ be the logarithmic remainder in @sevenhotlog formed from the positive excitation levels of the string. The vacuum is unique, the smallest positive dimension is one and the product converges at every positive parameter, so @sevenhotbound and the derivative bounds in @sevenhotlog still apply. Correcting the exchange factor adds a logarithm to the trace logarithm. Its temperature derivatives tell us how much heat the uncorrected prediction would miss.
+=sevenstringlog \log Z_{\rm str}(y)=\log y+\log Z_{\rm str}(s) :: @sevenstringratio
+> =\log y+\pi s/6+B_{\rm str}(s) :: separate the vacuum in @sevenstringtrace
+> -\partial_\beta\log y=-\frac1y\partial_\beta y :: logarithmic derivative
+> =-\frac1y\frac{\hbar v}L :: $y=\beta\hbar v/L$
+> =-1/\beta :: cancel
+> =-k_{\rm B}\Theta :: A701
+> \partial_\Theta(-k_{\rm B}\Theta)=-k_{\rm B} :: fixed length
+> \frac{\hbar v(-k_{\rm B})}{Lk_{\rm B}^2\Theta}=-y :: contribution to R
+The logarithm subtracts one Boltzmann constant from the heat capacity of the entire ring, a term that disappears per length as the ring grows. The remaining terms have exactly the form differentiated in @sevenhotenergy and @sevenhotheat. Keeping their derivatives at finite $s$ gives a separate estimate of the error due to excited states.
+=sevenstringdelta [DEFINED] \delta R(s)=2B_{\rm str}'(s)+s B_{\rm str}''(s) :: remainder in the heat ratio
+> R(y)=\pi/3-y+\delta R(1/y) :: @sevenstringlog and @sevenhotheat with $2a_1=\pi/3$
+> |\delta R(s)|\le2|B_{\rm str}'(s)|+s|B_{\rm str}''(s)| :: triangle inequality
+> \le2M_1e^{-2\pi(s-1)}+s(M_2 e^{-2\pi(s-1)}+M_1^2 e^{-4\pi(s-1)}) :: @sevenhotbound and @sevenhotlog with gap one
+> \le(2M_1+M_2+M_1^2)s e^{-2\pi(s-1)} :: $s\ge1$
+> \delta R(1/y)=O(y^{-1}e^{-2\pi/y}) :: restore y and absorb constant factors
+The residual is exponentially small with a prefactor proportional to the inverse aspect ratio in this bound. That factor comes from the second derivative and must be retained when specifying the order. The constants $M_j$ here refer to the string spectrum.
+A numerical test can use the product instead of enumerating occupation lists. Put $r_n=2\pi n$, $z_n=e^{-r_ns}$. On $s\ge1$ the denominator $1-z_n\ge1-e^{-2\pi}$, so each term in the series of logarithms and its first two derivatives is bounded by a constant times $(1+n^2)e^{-2\pi n}$. Uniform convergence permits differentiating the series to obtain both contributions to the residual.
+=sevenstringder B_{\rm str}(s)=-2\sum_{n\ge1}\log(1-z_n) :: @sevenstringtrace with vacuum removed
+> z_n'=-r_n z_n :: exponential derivative
+> B_{\rm str}'(s)=2\sum_{n\ge1}z_n'/(1-z_n) :: chain rule
+> =-2\sum_{n\ge1}r_n z_n/(1-z_n) :: substitute derivative
+> \frac{d}{ds}\frac{z_n}{1-z_n}=\frac{z_n'(1-z_n)+z_n z_n'}{(1-z_n)^2} :: quotient rule
+> =\frac{z_n'}{(1-z_n)^2} :: cancel
+> B_{\rm str}''(s)=2\sum_{n\ge1}\frac{r_n^2 z_n}{(1-z_n)^2} :: substitute derivative into the sum
+The two derivative sums now give a cold-trace calculation of the heat ratio, including the logarithmic correction above. Compare it in the second numerical column with the hot oscillators summed directly in the first and the infinite-length prediction in the last. All three ratios are dimensionless.
+=sevenstringtable \begin{array}{c|rrr} y&\text{waves}&\text{cold trace}&\text{limit}\\\hline 0.1&0.947198&0.947198&1.047198\\0.01&1.037198&1.037198&1.047198\end{array} :: @sevenwaveheat, @sevenstringdelta and @sevenwaveintegral, Appendix to Chapter 7
+The direct and transformed answers agree at both sizes. Reducing the aspect ratio tenfold also reduces the difference from the limiting value tenfold to the precision shown. Dropping the reciprocal factor $1/y$ in @sevenstringratio would miss the difference at both sizes.
+### The integral in the hypothesis
+Thermal inversion compares two complete traces. The large-charge estimate will also require a separate restriction on how rapidly the number of light states grows with dimension. Its exponent is an integral involving the inverse hyperbolic sine, whose origin in the later estimate we shall return to below. For a real argument $u$, solving $u=(e^w-e^{-w})/2$ for $w$ reduces to a quadratic on putting $x=e^w>0$.
+=seveninversehyper 2u=x-1/x :: exponential definition of hyperbolic sine
+> 2ux=x^2-1 :: multiply by $x$
+> x^2-2ux-1=0 :: rearrange
+> x=u\pm\sqrt{1+u^2} :: quadratic formula
+> x=u+\sqrt{1+u^2} :: positive root since $\sqrt{1+u^2}>|u|$
+> \operatorname{asinh}u=\log(u+\sqrt{1+u^2}) :: take real logarithm
+Only the positive root supplies a logarithm with real value. As the counting threshold $t$ runs from zero to $c/12$, the quantity $1-12t/c$ falls from one to zero. Its nonnegative square root, called the light parameter $\alpha$, will serve as the lower integration limit so that the interval contributing to the light exponent $\mathcal L_c(t)$ grows with the threshold.
+=lightcount [DEFINED] \alpha=\sqrt{1-12t/c} :: use nonnegative root, A605
+> [DEFINED] g(s)=\operatorname{asinh}(\sin(\pi s/2)) :: integrand on $[0,1]$
+> [DEFINED] \mathcal L_c(t)=\frac{2c}{3}\int_\alpha^1g(s)\,ds :: dimensionless exponent
+> \alpha(0)=1 :: insert $t=0$
+> \mathcal L_c(0)=0 :: equal integration limits
+> \alpha(c/12)=0 :: insert endpoint
+Thus at dimension zero the exponent vanishes, and at the last light dimension the integral uses the full unit interval. A restriction on one finite spectrum would say little about growth with the charge, since its finitely many light states could all be covered by choosing a sufficiently large coefficient. The next hypothesis requires a single choice of constants throughout the family.
+!INPUT|A704|The precise bound is @sevenhyp.
+=sevenhyp [ASSUMED] N_{\rm light}(t)\le K(1+c)^d e^{\mathcal L_c(t)} :: A704, $0\le t\le c/12$
+> 1\le K(1+c)^d :: set $t=0$ using @sevenlight and @lightcount
+The bound constrains the cumulative count on the low side of the energy zero, including the endpoint. The vacuum already requires a prefactor of at least one. For the single Ising example $K=1,d=0$ suffice since the integrand is nonnegative and the count is one. No family of unbounded $c$ has been verified here to meet A704. The estimates using that input remain conditional.
+### A first, weaker consequence
+!Result|Linear upper bound|For $c>0$ and $0\le t\le c/12$, $\mathcal L_c(t)\le2\pi t$, with strict inequality for $t>0$. Under A704 this gives an elementary bound on the number of states. We use it to sum bins of light levels. For comparison with a density bound see [^3].
+The thermal weights decay exponentially with the dimension. A linear upper bound on the exponent of the count would put both contributions on the same scale. In the integrand, the sine and inverse hyperbolic sine each start at zero with derivative one. Bounding their derivatives by that initial value for nonnegative arguments gives a comparison with the argument itself.
+=seventangent \frac{d}{du}\operatorname{asinh}u=\frac{1+u/\sqrt{1+u^2}}{u+\sqrt{1+u^2}} :: log derivative, @seveninversehyper
+> =1/\sqrt{1+u^2} :: cancel positive common factor
+> \le1 :: $\sqrt{1+u^2}\ge1$
+> \operatorname{asinh}u=\int_0^u\frac{dx}{\sqrt{1+x^2}} :: value zero at zero
+> \le\int_0^u1\,dx :: $u\ge0$, derivative bound
+> =u :: integrate
+> \sin w=\int_0^w\cos x\,dx :: value zero at zero
+> \le\int_0^w1\,dx :: $w\ge0$, $\cos x\le1$
+> =w :: integrate
+For $0<s\le1$ the angle $w=\pi s/2$ belongs to $(0,\pi/2]$, so both the sine and its inverse hyperbolic sine are positive. Cosine is strictly below one for $0<x\le w$, and $(1+x^2)^{-1/2}<1$ for $x>0$. Both bounds are therefore strict for these positive inputs. Combining them leaves a linear integrand, whose primitive contains precisely the square of the light parameter needed to recover $t$.
+=lightloose 0\le g(s)\le\sin(\pi s/2) :: @seventangent at $u=\sin(\pi s/2)$
+> g(s)\le\pi s/2 :: sine bound in @seventangent
+> \mathcal L_c(t)\le\frac{2c}3\int_\alpha^1\frac{\pi s}2\,ds :: integrate with positive prefactor
+> =\frac{2c}3\left[\frac{\pi s^2}{4}\right]_\alpha^1 :: antiderivative
+> =\frac{2c}3(\pi/4-\pi\alpha^2/4) :: endpoint evaluation
+> =\frac{\pi c}6(1-\alpha^2) :: factor
+> =\frac{\pi c}6(12t/c) :: square $\alpha$ in @lightcount
+> =2\pi t :: cancel $c>0$
+> e^{\mathcal L_c(t)}\le e^{2\pi t} :: increasing exponential
+> N_{\rm light}(t)\le K(1+c)^d e^{2\pi t} :: @sevenhyp, A704
+The bound on the exponent is linear with slope twice pi, strict for $t>0$ because $\alpha<1$ leaves an interval of positive length where the integrand comparison is strict. At $t=0$ both exponents vanish. The linear bound can allow many more states. At $c=12,t=1/2$ it gives $e^\pi\simeq23.14$ while the integral gives a factor near $7.44$, both before multiplication by $K(1+c)^d$.
+### Computing the integral with a numerical error bound
+!Result|Endpoint sums|On $[\alpha,1]$ divide the interval into $n\ge1$ equal pieces. The left and right sums bound the light exponent, with a difference at most $(2c/3)(1-\alpha)\operatorname{asinh}(1)/n$. We use these bounds to assess the numerical factors in this section and Exercise 3.
+The size of this discrepancy can be checked without relying on a numerical routine's estimate of its own error. On $[0,\pi/2]$ sine has nonnegative derivative, and the inverse hyperbolic sine has positive derivative by @seventangent. Since their composition $g$ is nondecreasing, using the two endpoint values on each subinterval brackets the integral. Write $h=(1-\alpha)/n$ for the step and $s_j=\alpha+jh$.
+=sevenquad hg(s_j)\le\int_{s_j}^{s_{j+1}}g(s)\,ds\le hg(s_{j+1}) :: monotonicity on one piece
+> [DEFINED] D_n=\frac{2c}3h\sum_{j=0}^{n-1}g(s_j) :: lower endpoint sum
+> [DEFINED] U_n=\frac{2c}3h\sum_{j=1}^n g(s_j) :: upper endpoint sum
+> D_n\le\mathcal L_c(t)\le U_n :: sum the piece bounds, @lightcount
+> U_n-D_n=\frac{2c}3h(g(1)-g(\alpha)) :: interior cancellation
+> \le\frac{2c}3h g(1) :: $g(\alpha)\ge0$
+> =\frac{2c}3\frac{1-\alpha}{n}\operatorname{asinh}(1) :: insert step and sine endpoint
+Interior values cancel from the difference of the two sums, leaving an error bound inversely proportional to the number of pieces. At $c=12,t=1/2$ the lower endpoint is $\alpha=1/\sqrt2$, giving a bound below $0.00021$ with $10{,}000$ pieces. The Appendix to Chapter 7 evaluates both sums and compares their bracket with Simpson quadrature, which samples endpoints and midpoints with weights proportional to $1,4,1$ on each pair of adjacent subintervals. Only the endpoint bounds are needed to estimate the exponential factor.
+=sevenquadnum D_{10000}\simeq2.00642684 :: left sum, @sevenquad
+> U_{10000}\simeq2.00644452 :: right sum, @sevenquad
+> 7.435<e^{\mathcal L_{12}(1/2)}<7.439 :: exponentiate with outward rounding
+The bracket places the exponential near 7.44, much smaller than the linear estimate of about 23.14. For the exponent itself the midpoint sum gives $2.00644$ to five decimals, and the separate Simpson value $2.00643568$ lies within $0.000009$ of both endpoint sums. These are floating-point comparisons for the integral, while the inequalities bounding it are exact. None of the numerical values measures the number of states in a conformal field theory.
+### Why this integral appears
+The linear estimate will suffice for §7.3. Why impose the sharper integral bound? In §19.4 the contribution from a unit energy interval involves both the number of states and a rapidly decreasing weight. Unless their exponents compensate one another, even the difference between the two bounds just compared can grow large enough to spoil the estimate.
+The weight uses a complex variable $b$ from §18.1, lying on the imaginary segment from zero to $\mathrm i/2$ for the light range. The real function $A$ used in the exponent is the real part of a function $W$ along this segment. Its derivative and starting value suffice to determine the restriction to the segment without finding the function elsewhere.
+=sevenpotential [DEFINED] b=\mathrm i\sqrt{3(c/12-t)/c} :: light side of the variable in §18.1
+> =\mathrm i\sqrt{1-12t/c}/2 :: factor one quarter
+> =\mathrm i\alpha/2 :: @lightcount
+> [DEFINED] W'(b)=\tfrac43\arcsin(\sinh\pi b) :: branch from zero, §18.1
+> [DEFINED] W(0)=\tfrac23\int_0^1 g(s)\,ds :: same definition
+> [DEFINED] A(b)=\operatorname{Re}W(b) :: real part
+The point on the imaginary axis has height half the light parameter, so it moves down the segment as the counting threshold rises. Along this segment the argument of the inverse sine is purely imaginary. For $0\le u\le1$ the identity $\sin(\mathrm i w)=\mathrm i\sinh w$ follows from the two exponentials. Choosing $w=\operatorname{asinh}u$ gives $\mathrm i u$, and $\cos(\mathrm i w)=\cosh w>0$ keeps the inverse on the continuous branch from zero. Thus $\arcsin(\mathrm i u)=\mathrm i\operatorname{asinh}u$. This branch lets us integrate the derivative along the segment using the real integrand of the count.
+=sevenpotentialder \frac{d}{ds}W(\mathrm i s/2)=\frac{\mathrm i}2 W'(\mathrm i s/2) :: chain rule
+> =\tfrac{2\mathrm i}3\arcsin(\sinh(\mathrm i\pi s/2)) :: @sevenpotential
+> =\tfrac{2\mathrm i}3\arcsin(\mathrm i\sin(\pi s/2)) :: hyperbolic sine from exponentials
+> =-\tfrac23\operatorname{asinh}(\sin(\pi s/2)) :: imaginary argument identity
+> =-\tfrac23 g(s) :: @lightcount
+> W(\mathrm i\alpha/2)=W(0)-\tfrac23\int_0^\alpha g(s)\,ds :: integrate
+> =\tfrac23\int_0^1g(s)\,ds-\tfrac23\int_0^\alpha g(s)\,ds :: initial value
+> =\tfrac23\int_\alpha^1g(s)\,ds :: subtract integrals
+> cA(\mathrm i\alpha/2)=\tfrac{2c}3\int_\alpha^1g(s)\,ds :: real part times $c$
+> =\mathcal L_c(t) :: @lightcount
+The weight exponent at the chosen threshold therefore has exactly the function of dimension used in A704. A count bounded by a polynomial times its exponential and a weight bounded by a polynomial times the opposite exponential have a product bounded by a polynomial. Within a unit interval the count and weight may have to be estimated at different thresholds. The rate of change of the exponent for $0<t<c/12$ controls the effect of that mismatch.
+=sevenpotentialshift \frac{d\alpha}{dt}=-6/(c\alpha) :: @lightcount
+> \mathcal L_c'(t)=-(2c/3)g(\alpha)\,d\alpha/dt :: lower-limit derivative
+> =4g(\alpha)/\alpha :: substitute
+> \le4(\pi\alpha/2)/\alpha :: @lightloose
+> =2\pi :: cancel
+The derivative lies between zero and twice pi, since $g$ is nonnegative. Continuity at both endpoints lets the mean value theorem bound the change across a light interval of width at most one by $2\pi$. The full argument in §19.4 uses the integral through the endpoint. Substituting the linear bound for the whole exponent instead would leave a surplus. For example @sevenquadnum gives about $2.00644$ at $c=12,t=1/2$, while the linear bound gives $\pi$. At $t=c/24$ the lower limit stays $1/\sqrt2$, so the two exponents and their positive difference grow in proportion to $c$. An exponential of that difference cannot be absorbed into a fixed polynomial.
+### The zero of energy in the gravity comparison
+The count is defined entirely by the two-dimensional spectrum. A separate three-dimensional comparison explains why the energy zero is of interest there as well. The rotating black hole family called BTZ after Bañados, Teitelboim and Zanelli has mass proportional to the sum of the two dimensionless energies and angular momentum proportional to their difference. In the conventions of [^10] these energies are $E_L=h-c/24$ and $E_R=\bar h-c/24$, where $h,\bar h$ are the two rotation eigenvalues. On the black hole branch both energies must be nonnegative, which constrains how their sum can reach the light threshold.
+=sevenbtz [CITED] E_L+E_R=h-c/24+\bar h-c/24 :: [^10], shifted energies
+> =\Delta-c/12 :: add levels and shifts
+> =0\quad(\Delta=c/12) :: light threshold
+> E_L=E_R=0 :: nonnegative summands on the BTZ branch
+Both energies must vanish there, so the threshold meets that branch at the massless, nonrotating limit. At $c=12$ this gives $h=\bar h=1/2$. The sum condition alone permits unequal chiral energies, and A704 counts every state on the line $\Delta=c/12$ whatever its angular momentum.
+### Keeping track of the polynomial
+The cancellation of exponential factors leaves an allowance whose size still depends on charge. We call an allowance polynomial if it is bounded by $\mathcal P(c)=C(1+c)^p$ for fixed $C>0$ and $p\ge0$. Rounding a noninteger power upward to the next integer can only enlarge the bound. Products multiply the coefficients and add the powers, while a finite sum is bounded by the sum of the coefficients times the largest power of $1+c$ since the base is at least one.
+Taking a logarithm turns that allowance into an additive error, which we shall compare with the charge itself. Write $f(c)=O(g(c))$ when $|f(c)|\le M g(c)$ for all sufficiently large $c$ with fixed $M$ and positive $g$, and $f(c)=o(c)$ when $f(c)/c\to0$. An elementary integral bound on the logarithm will distinguish these two estimates here.
+=sevenlogpoly \log\mathcal P(c)=\log C+p\log(1+c) :: logarithm of positive product
+> |\log\mathcal P(c)|\le|\log C|+p\log(2+c) :: triangle bound and monotonicity
+> \le(|\log C|/\log2+p)\log(2+c) :: $\log(2+c)\ge\log2$
+> \log(1+c)=\int_1^{1+c}dx/x :: antiderivative
+> \le\int_1^{1+c}dx/\sqrt x :: $x\ge1$
+> =2(\sqrt{1+c}-1) :: integrate
+> 0\le\log(1+c)/c\le2(\sqrt{1+c}-1)/c :: divide by $c>0$
+> =2/(\sqrt{1+c}+1) :: rationalize upper bound
+The logarithm of a polynomial allowance of the displayed form is thus $O(\log(2+c))$ and also $o(c)$ since the last upper bound tends to zero. An extra factor of $e^{0.01c}$ would instead add $0.01c$ to the logarithm, leaving $0.01$ at every charge after division by $c$.
+## 7.3 | The derivative at the fixed point
+At real trace parameter $y=1$, the vacuum weight $e^{a_c}$ is already large for large $c$. Each state with positive shifted energy contributes less than one, yet enough small positive energies could still outweigh the vacuum. The light count gives no direct information about these states. How much does thermal inversion add?
+### A balance of weighted energies
+!Result|Vanishing self-dual derivative|Under A702 and A703 with the spectrum of §7.1, $Z'(1)=0$. The total positive shifted energy with thermal weights at the square equals the weighted absolute negative part. We use this balance to control energies at least one above the shift. [^4]
+At the square the two sides of inversion have identical arguments, so evaluating them there gives no constraint. Their derivatives acquire opposite signs because increasing one argument decreases the other. Differentiating the individual weights, justified by @tracemajor and @sevencircle, converts that sign change into a relation between contributions on opposite sides of zero energy.
+=balance [ASSUMED] Z(y)=Z(1/y) :: A703
+> Z'(y)=Z'(1/y)(-1/y^2) :: chain rule, @tracemajor
+> Z'(1)=-Z'(1) :: substitute $y=1$
+> 2Z'(1)=0 :: add $Z'(1)$
+> Z'(1)=0 :: divide by two
+> 0=\sum_{\rm states}(-2\pi\epsilon)e^{-2\pi\epsilon} :: termwise derivative by @sevencircle
+> 0=\sum_{\rm states}\epsilon e^{-2\pi\epsilon} :: divide by $-2\pi$
+> 0=\sum_{\epsilon>0}\epsilon e^{-2\pi\epsilon}+\sum_{\epsilon<0}\epsilon e^{-2\pi\epsilon} :: absolute convergence by @tracemajor, zero terms vanish
+> \sum_{\epsilon>0}\epsilon e^{-2\pi\epsilon}=-\sum_{\epsilon<0}\epsilon e^{-2\pi\epsilon} :: subtract negative part
+> =\sum_{\epsilon<0}|\epsilon| e^{-2\pi\epsilon} :: negative sign on each energy
+The thermally weighted positive energy equals the thermally weighted magnitude of the negative energy. At $c=12$ the vacuum alone contributes $1\cdot e^{2\pi}\simeq535.49$ to the latter. But a state of shifted energy $0.001$ contributes about $0.99374$ to the trace and only $0.000994$ to the positive moment. The moment weights suppress precisely the states close to zero, and the derivative is insensitive to the number exactly at zero.
+This suggests separating the spectrum into three bands, reserving the positive energies below one for a different estimate. At $c=12$ the shift gives $\epsilon=\Delta-1$, so the sample levels below show where to place each endpoint. Each column represents a possible level without specifying a complete spectrum.
+=sevenbandtable \begin{array}{c|ccccc}\Delta&0&1&1.001&2&2.001\\ \epsilon&-1&0&0.001&1&1.001\end{array} :: subtract one from each dimension
+> \begin{array}{c|ccccc}\text{band}&\text{light}&\text{light}&\text{near}&\text{high}&\text{high}\end{array} :: light $\epsilon\le0$, near $0<\epsilon<1$, high $\epsilon\ge1$
+The threshold itself belongs to the light count, while shifted energy one belongs to the high band. Thus $Z_-$ includes $\epsilon=0$, $Z_{\rm near}$ is the contribution from the open middle band and $Z_+$ includes $\epsilon=1$. Each symbol denotes its sum of $e^{-2\pi\epsilon}$ at $y=1$. The level at dimension $1.001$ falls between the two endpoints, but the raising operation below will take it to dimension $2.001$ in the high band.
+### Counting the light and high bands
+!Result|Two of the three bands|Under A702–A704 and the hypotheses of §7.1, $Z_-\le P_-(c)e^{a_c}$ and $Z_+\le P_+(c)e^{a_c}$ for the polynomial allowances below. This leaves just the open band near zero.
+In the light band, increasing the dimension reduces each thermal weight while increasing the permitted cumulative count. Grouping nearby levels will let those two effects compensate. For a unit bin $[j,j+1)$ starting at integer $j\ge0$, retain only light states, so $0\le j\le J=\lfloor R_c^2\rfloor$. Write $M_j$ for the number retained. The cutoff $t_j$ for the cumulative count is the minimum of the bin's right endpoint and the light threshold, meaning the smaller of the two numbers or their common value if equal. The left endpoint gives an upper bound on each weight.
+=sevenbins [DEFINED] t_j=\min(j+1,R_c^2) :: cap at last light dimension
+> M_j\le N_{\rm light}(t_j) :: cumulative count includes all retained states
+> \le K(1+c)^d e^{2\pi t_j} :: @lightloose using A704
+> -2\pi\epsilon=a_c-2\pi\Delta :: @sevenenergy
+> \le a_c-2\pi j :: $\Delta\ge j$
+> e^{-2\pi\epsilon}\le e^{a_c-2\pi j} :: monotonicity
+The count and weight bounds thus use dimensions differing by at most one. For $c=12$ the first bin ends just before $\Delta=1$ and the second contains only its left endpoint after the light cutoff. At $c=24$ the last bin begins at $2$ and again contributes the states exactly at its lower edge. Omitting this bin at an integral cutoff would lose these states. Keeping it adds at most one term when the products of the two bounds are summed.
+=lighttrace Z_-\le\sum_{j=0}^J M_j e^{a_c-2\pi j} :: @sevenbins, disjoint retained bins
+> \le\sum_{j=0}^J K(1+c)^d e^{2\pi t_j}e^{a_c-2\pi j} :: multiplicity bound in @sevenbins
+> =K(1+c)^d e^{a_c}\sum_{j=0}^J e^{2\pi(t_j-j)} :: combine exponentials
+> \le K(1+c)^d e^{a_c}\sum_{j=0}^J e^{2\pi} :: $t_j-j\le1$
+> =(J+1)K(1+c)^d e^{2\pi}e^{a_c} :: count bins
+> \le(1+c/12)K(1+c)^d e^{2\pi}e^{a_c} :: floor bound
+> \le K e^{2\pi}(1+c)^{d+1}e^{a_c} :: $1+c/12\le1+c$
+> [DEFINED] p=\lceil d\rceil+1 :: integer exponent, A704
+> [DEFINED] P_-(c)=K e^{2\pi}(1+c)^p :: polynomial allowance
+> Z_-\le P_-(c)e^{a_c} :: $1+c\ge1$ and $p\ge d+1$
+The cancellation within each bin leaves a fixed factor times the vacuum weight and a polynomial allowance, enlarged by one power for the number of bins. This also controls the weighted negative energy because $|\epsilon|=R_c^2-\Delta\le R_c^2$ there by A603. By @balance this is enough for the high band, where multiplying each weight by its shifted energy can only increase it or leave it unchanged.
+=highband Z_+\le\sum_{\epsilon\ge1}\epsilon e^{-2\pi\epsilon} :: multiply each weight by at least one
+> \le\sum_{\epsilon>0}\epsilon e^{-2\pi\epsilon} :: enlarge positive sum
+> =\sum_{\epsilon<0}|\epsilon|e^{-2\pi\epsilon} :: @balance, A703
+> \le R_c^2\sum_{\epsilon<0}e^{-2\pi\epsilon} :: bound magnitude using A603
+> \le R_c^2 Z_- :: include zero
+> \le(c/12)P_-(c)e^{a_c} :: @lighttrace and @sevenenergy
+> [DEFINED] P_+(c)=(1+c)P_-(c)/12 :: polynomial allowance
+> Z_+\le P_+(c)e^{a_c} :: enlarge $c$ to $1+c$
+The high band therefore adds at most one more power of the charge than the light estimate. In the middle band, however, the first inequality would reverse. The ratio of a weight to its moment contribution is $1/\epsilon$, already $1000$ for $\epsilon=0.001$ and unbounded as $\epsilon$ approaches zero.
+### Moving a level by one
+A weight in the middle band would be easier to estimate if the theory supplied a distinct state one step higher for every independent state there. The negative modes of Chapter 6 raise energy, but they can also annihilate vectors. With both chiralities, the total dimension alone shows when no vector can be lost.
+!Result|Injection between levels|In the common finite-energy domain of A601–A604, the sum of the two unit raising modes maps the full eigenspace at scaling dimension $\Delta>0$ injectively into that at $\Delta+1$. It lets us count the open band by comparing it to part of the high band.
+Write $V_\Delta$ for the eigenspace at scaling dimension $\Delta$ and $m_\Delta$ for its vector-space dimension, taken as zero for a missing level. Work on the domain $\mathcal D$ invariant under the individual modes by A602. The two unit raising modes need not produce the same vectors. Their sum will still have a definite destination if they change the total rotation energy by the same amount.
+=sevenraise [DEFINED] B=L_{-1}+\bar L_{-1} :: sum of raising modes
+> B^*=L_1+\bar L_1 :: adjoints on $\mathcal D$, A604
+> [\mathsf L,L_{-1}]=[L_0,L_{-1}]+[\bar L_0,L_{-1}] :: total generator
+> =[L_0,L_{-1}] :: mixed bracket zero, A604
+> =L_{-1} :: @vir at $0,-1$
+> [\mathsf L,\bar L_{-1}]=[L_0,\bar L_{-1}]+[\bar L_0,\bar L_{-1}] :: total generator
+> =[\bar L_0,\bar L_{-1}] :: mixed bracket zero, A604
+> =\bar L_{-1} :: barred @vir at $0,-1$
+> [\mathsf L,B]=B :: add
+> \mathsf L B\psi=B\mathsf L\psi+B\psi :: commute
+> =(\Delta+1)B\psi :: $\psi\in V_\Delta$
+Any nonzero image thus lies one level higher. The possible loss of vectors can be tested by comparing the squared lengths after raising and lowering. This difference involves the commutator of the two operations, in which the mixed terms from opposite chiralities should vanish.
+=inject [B^*,B]=[L_1,B]+[\bar L_1,B] :: expand adjoint in @sevenraise
+> =[L_1,L_{-1}]+[L_1,\bar L_{-1}]+[\bar L_1,L_{-1}]+[\bar L_1,\bar L_{-1}] :: expand $B$
+> =[L_1,L_{-1}]+[\bar L_1,\bar L_{-1}] :: opposite chiralities commute, A604
+> =2L_0+[\bar L_1,\bar L_{-1}] :: @vir and $1^3-1=0$
+> =2L_0+2\bar L_0 :: barred @vir with same zero
+> =2\mathsf L :: total energy
+The commutator gives twice the total rotation energy. Taking its expectation on an input of definite dimension now fixes the difference of the squared lengths. Since lowering gives a nonnegative squared length, this difference provides a lower bound on the result of raising.
+=seveninorm \|B\psi\|^2-\|B^*\psi\|^2=\langle\psi|B^*B|\psi\rangle-\|B^*\psi\|^2 :: A604
+> =\langle\psi|B^*B|\psi\rangle-\langle\psi|BB^*|\psi\rangle :: A604
+> =\langle\psi|[B^*,B]|\psi\rangle :: commutator
+> =2\langle\psi|\mathsf L|\psi\rangle :: @inject
+> =2\Delta\|\psi\|^2 :: $\psi\in V_\Delta$
+> \|B\psi\|^2\ge2\Delta\|\psi\|^2 :: squared norm nonnegative
+The bound is positive on every nonzero input at $\Delta>0$, so the raising map has zero kernel on that space. A dependence among images of a basis would produce a nonzero combination of basis vectors in the kernel. Thus $m_{\Delta+1}\ge m_\Delta$ by @sevenraise. For example three independent vectors give three independent images however their lengths change. The vacuum at $\Delta=0$ is killed by A604, and the lower bound uses the unshifted dimension throughout.
+At $c=12$ and $\epsilon=0.001$ a unit input gives a squared length difference of $2(1+0.001)=2.002$. The image has $\epsilon'=1.001$, with thermal weight only about $0.001856$. Recovering a bound on the original contribution therefore requires the ratio between the two weights.
+!Result|The trace at the square|Under A601–A607 and A701–A704, $Z(1)\le\mathcal P(c)e^{a_c}$ with a single polynomial allowance independent of the spectrum and charge within the family. The next estimate uses this one temperature to bound every other real temperature.
+A unit increase in dimension leaves the vacuum shift unchanged. The two exponents then differ by the same amount at every starting energy, even for states arbitrarily close to zero.
+=sevenratio \epsilon'=(\Delta+1)-R_c^2 :: @sevenraise and @sevenenergy
+> =\epsilon+1 :: collect
+> e^{-2\pi\epsilon'}=e^{-2\pi}e^{-2\pi\epsilon} :: exponential of sum
+> e^{-2\pi\epsilon}=e^{2\pi}e^{-2\pi\epsilon'} :: multiply by $e^{2\pi}$
+Moving each state upward thus introduces a fixed factor in estimating its original weight. Every input dimension in the near band is positive and different dimensions move to different output levels. Within each such level the injection controls the multiplicity. Sum once per distinct $\Delta$ with multiplicities explicit so the comparison does not count any destination twice.
+=smallband Z_{\rm near}=\sum_{0<\epsilon<1} m_\Delta e^{-2\pi\epsilon} :: group by level
+> =e^{2\pi}\sum_{0<\epsilon<1} m_\Delta e^{-2\pi(\epsilon+1)} :: @sevenratio
+> \le e^{2\pi}\sum_{0<\epsilon<1}m_{\Delta+1}e^{-2\pi(\epsilon+1)} :: injection, @seveninorm
+> \le e^{2\pi}\sum_{1<\epsilon'<2}m_{\Delta+1}e^{-2\pi\epsilon'} :: include all target levels, $\Delta+1=\epsilon'+R_c^2$
+> \le e^{2\pi}Z_+ :: target band contained in $\epsilon'\ge1$
+> \le e^{2\pi}P_+(c)e^{a_c} :: @highband
+The destination levels lie in the part of the high band strictly between one and two in shifted energy. Bounding that part by the entire high contribution suffices. All three estimates now have the same vacuum exponential, so adding them requires only a common polynomial prefactor.
+=sevenatone Z(1)=Z_-+Z_{\rm near}+Z_+ :: disjoint bands defined after @sevenbandtable
+> \le(P_-(c)+e^{2\pi}P_+(c)+P_+(c))e^{a_c} :: @lighttrace, @smallband, @highband
+> =P_-(c)\big[1+(1+e^{2\pi})(1+c)/12\big]e^{a_c} :: insert $P_+$ from @highband and factor $P_-$
+> \le P_-(c)\big[(1+c)+(1+e^{2\pi})(1+c)/12\big]e^{a_c} :: enlarge one to $1+c$ by A605
+> =P_-(c)(1+c)\big[1+(1+e^{2\pi})/12\big]e^{a_c} :: factor $1+c$
+> [DEFINED] \mathcal P(c)=K e^{2\pi}(1+(1+e^{2\pi})/12)(1+c)^{p+1} :: common allowance
+> Z(1)\le\mathcal P(c)e^{a_c} :: insert $P_-$ from @lighttrace
+The trace at the square is bounded by the vacuum weight times a polynomial uniform over the family under the stated hypotheses. The comparison with raised levels introduces a factor $e^{2\pi}\simeq535.49$, which can be large at fixed charge but is independent of the distance from zero. The Appendix to Chapter 7 checks the balance by summing a finite table of multiplicities. Such a table cannot establish inversion for all positive parameters or verify A704 for an unbounded family.
+### A count for higher energies
+!Result|Trace bound at other temperatures|Under A601–A607 and A701–A704, $Z(y)\le\mathcal P(c)\exp(a_c\max(y,1/y))$ for every $y>0$. This gives a bound on a cumulative count by selecting the temperature.
+On cooling the ring to $y\ge1$ the negative energy terms can grow, but none grows faster than the vacuum term. Removing that common factor leaves only nonnegative dimensions in the sum, so each remaining weight can be compared with its value at the square.
+=traceenvelope Z(y)=\sum_{\rm states}e^{-2\pi y(\Delta-R_c^2)} :: @torustrace and @sevenenergy
+> =e^{a_c y}\sum_{\rm states} e^{-2\pi y\Delta} :: factor common exponential, @sevenenergy
+> \le e^{a_c y}\sum_{\rm states} e^{-2\pi\Delta} :: $y\ge1$, $\Delta\ge0$ by A603
+> =e^{a_c y}e^{-a_c}Z(1) :: second line at one
+> \le e^{a_c y}e^{-a_c}\mathcal P(c)e^{a_c} :: @sevenatone
+> =\mathcal P(c)e^{a_c y} :: cancel exponentials
+The same polynomial therefore works on the entire cold branch with the new vacuum exponential. For $0<y\le1$ the reciprocal parameter lies on the cold branch, so inversion transfers the estimate without changing the polynomial.
+=seventhermal [ASSUMED] Z(y)=Z(1/y) :: A703
+> \le\mathcal P(c)e^{a_c/y} :: @traceenvelope at $1/y\ge1$
+> Z(y)\le\mathcal P(c)e^{a_c\max(y,1/y)}\quad(y>0) :: combine branches
+The larger of the aspect ratio and its reciprocal now determines the exponent, with both prescriptions giving $a_c$ at $y=1$. At $c=12$ we have $a_c=2\pi$, so $y=2$ and $y=1/2$ both give exponent $4\pi$. The first is colder because the parameter is proportional to inverse temperature at fixed $L,v$.
+!Result|Cumulative upper bound|With A601–A607 and A701–A704, the number of states with shifted energy at most $u$ is bounded by $\mathcal P(c)e^{4\pi R_c\sqrt u}$ for $u\ge R_c^2$. We use this estimate when a thermal sum needs its high-energy part controlled from the light spectrum. It is a one-sided bound and does not give a density at a particular level.
+A state of shifted energy at most $u$ has thermal weight at least the weight at $u$ for any $y>0$. Dividing the upper bound on the whole trace by this common minimum bounds the cumulative count $N_{\rm sh}(u)$. The freedom to choose a temperature is useful here because increasing the temperature raises the minimum weight for positive $u$ but also raises the hot-branch bound on the trace.
+=cheavy [DEFINED] N_{\rm sh}(u)=\#\{\epsilon\le u\} :: include all states at equality
+> e^{-2\pi y\epsilon}\ge e^{-2\pi yu}\quad(\epsilon\le u) :: monotonicity
+> N_{\rm sh}(u)e^{-2\pi yu}\le\sum_{\epsilon\le u} e^{-2\pi y\epsilon} :: sum over counted states
+> \le Z(y) :: add remaining terms of @torustrace
+> N_{\rm sh}(u)\le e^{2\pi yu}Z(y) :: divide by positive endpoint weight
+> \le e^{2\pi yu}\mathcal P(c)e^{a_c/y}\quad(0<y\le1) :: hot branch, @seventhermal
+> =\mathcal P(c)\exp[2\pi(yu+R_c^2/y)] :: insert vacuum exponent
+The exponent to be minimized on the hot branch thus contains one term proportional to the trace parameter and another inversely proportional to it. With $u\ge0$ and $y>0$ their product is independent of $y$, so completing a square separates out the part we can change.
+=sevensquare (\sqrt{yu}-R_c/\sqrt y)^2=yu-2R_c\sqrt{yu}/\sqrt y+R_c^2/y :: binomial square
+> =yu-2R_c\sqrt u+R_c^2/y :: cancel positive root
+> yu+R_c^2/y=2R_c\sqrt u+(\sqrt{yu}-R_c/\sqrt y)^2 :: add cross term
+The square vanishes precisely when the two terms agree. At a sufficiently high threshold this choice falls within the hot branch, giving an admissible temperature at which to evaluate the bound.
+=highcount \sqrt{yu}=R_c/\sqrt y :: set square to zero
+> y\sqrt u=R_c :: multiply by $\sqrt y$
+> y=R_c/\sqrt u :: divide, $u>0$
+> 0< R_c/\sqrt u\le1 :: $u\ge R_c^2$, A605
+> N_{\rm sh}(u)\le\mathcal P(c)e^{2\pi(2R_c\sqrt u)} :: chosen $y$ in @cheavy and @sevensquare
+> =\mathcal P(c)e^{4\pi R_c\sqrt u} :: multiply
+For thresholds at least $R_c^2$ the optimized hot exponent therefore grows as the square root of the threshold at fixed charge. Below that range the formal optimum would leave the hot branch. Write $F(y)$ for the exponent after applying @seventhermal in @cheavy. Its derivative on each side of the square will show whether moving into the cold range can ever help for a nonnegative threshold.
+=sevenbranches F(y)=2\pi y(u+R_c^2)\quad(y\ge1) :: cold exponent from @traceenvelope
+> F'(y)=2\pi(u+R_c^2)\quad(y>1) :: differentiate
+> >0\quad(u\ge0) :: $R_c>0$, A605
+> F(y)=2\pi(yu+R_c^2/y)\quad(0<y\le1) :: hot exponent, @cheavy
+> F'(y)=2\pi(u-R_c^2/y^2)\quad(0<y<1) :: derivative of reciprocal
+> \le2\pi(u-R_c^2) :: $1/y^2\ge1$
+> <0\quad(0\le u<R_c^2) :: hypothesis on cutoff
+> F(1)=2\pi(u+R_c^2) :: insert one in either expression
+The cold exponent always increases from the square. For $0\le u<R_c^2$ the hot exponent decreases toward it, so both branches have their minimum at the shared endpoint. At $u=R_c^2$ that endpoint gives $4\pi R_c^2$, while larger cutoffs admit the interior hot optimum.
+At $c=24$ the transition occurs at $R_c^2=2$. For $u=1$ the square gives exponent $6\pi$, since the candidate $y=\sqrt2$ lies outside the hot branch. For $u=8$ the hot optimum is $y=\sqrt2/\sqrt8=1/2$, giving $4\pi\sqrt{16}=16\pi\simeq50.27$ in the natural logarithm of the upper bound before adding $\log\mathcal P(c)$. This count includes all dimensions through $u+R_c^2=10$ without a separate hypothesis on the high-energy spectrum.
+Nothing in the cumulative estimate determines how many of those states lie exactly at dimension ten. For comparison, [^5] treats an averaged density.
+## exercises | Exercises
+### 1. A reciprocal pair
+At what temperature is a ring of circumference $4$ m and speed $2$ m/s self-dual? Find the exchanged temperature if the actual temperature is three times this value, with $L$ and $v$ kept fixed.
+### 2. A level exactly at the threshold
+For $c=24$ a hypothetical list includes seven states of dimension two. Find their total contribution to $Z(y)$ and to the first derivative at one. Identify the bin in @lighttrace that counts them.
+### 3. The strength of the envelope
+Evaluate the two exponents of @lightloose at $c=12$ and $t=1$, estimating the integral to two decimals by endpoint sums. Compute the ratio of the loose exponential factor to the original one.
+### 4. A spectrum without a ladder
+Consider a pair of toy levels with shifted energies $-1$ and $\delta>0$, the latter with multiplicity $m$. Treat $m$ as a real weight first. Choose it to make $Z'(1)=0$ and find the contribution of the positive-energy level to $Z(1)$. Explain which conclusion would fail if the derivative condition alone were used.
+## solutions | Worked solutions
+<details><summary>1. A reciprocal pair</summary>
+Let $\Theta_*$ be the temperature at the square. Use $h_{\rm P}=6.62607015\times10^{-34}$ J s and $k_{\rm B}=1.380649\times10^{-23}$ J/K in SI units.
+=seventemperature 1=v\hbar/(Lk_{\rm B}\Theta_*) :: @modrect and A701
+> \Theta_*=v\hbar/(Lk_{\rm B}) :: multiply by $\Theta_*$
+> =v h_{\rm P}/(2\pi Lk_{\rm B}) :: reduced Planck constant
+> =\frac{2(6.62607015\times10^{-34})}{2\pi(4)(1.380649\times10^{-23})}\ {\rm K} :: $L=4$ m and $v=2$ m/s
+> \simeq3.82\times10^{-12}\ {\rm K} :: divide
+> z=\Theta_*/\Theta :: @modrect at fixed $v,L$
+> =1/3 :: $\Theta=3\Theta_*$
+> z'=3 :: take reciprocal
+> \Theta'=\Theta_*/z' :: solve for temperature
+> \simeq1.27\times10^{-12}\ {\rm K} :: divide by three
+</details>
+<details><summary>2. A level exactly at the threshold</summary>
+=sevenseven R_c^2=24/12 :: @sevenenergy
+> =2 :: divide
+> \epsilon=2-2 :: subtract shift
+> =0 :: arithmetic
+> 7e^{-2\pi y\epsilon}=7e^0 :: insert zero
+> =7 :: constant contribution
+> \frac d{dy}7e^{-2\pi y\epsilon}=0 :: derivative of constant
+> J=\lfloor 2\rfloor :: final bin index
+> =2 :: integer endpoint
+> t_2=\min(3,2) :: @sevenbins
+> =2 :: smaller number
+The retained portion of $[2,3)$ is just $\{2\}$. All seven states contribute to @lighttrace. None contributes to either side of @balance.
+</details>
+<details><summary>3. The strength of the envelope</summary>
+For $c=12,t=1$, take $n=10^6$. Then $\alpha=0$ and $2c/3=8$. Work with the integrand $g$ of @lightcount.
+=sevenratioquad D_n=\frac8n\sum_{j=0}^{n-1}g(j/n) :: left sum, @sevenquad
+> \simeq4.66497094 :: endpoint calculation, Appendix to Chapter 7
+> U_n=D_n+\frac8n\operatorname{asinh}(1) :: endpoint cancellation, $g(0)=0$
+> \simeq4.66497799 :: add endpoint contribution
+> D_n\le\mathcal L_{12}(1)\le U_n :: monotonicity, @sevenquad
+> 2\pi-U_n\le2\pi-\mathcal L_{12}(1)\le2\pi-D_n :: subtract from linear exponent
+> e^{2\pi-U_n}\le\frac{e^{2\pi}}{e^{\mathcal L_{12}(1)}}\le e^{2\pi-D_n} :: increasing exponential
+The two endpoints for the integral exponent both give $4.66$ to two decimals. The linear exponent is $2\pi\simeq6.28$. Using the full endpoint sums inside the exponential gives a ratio between $5.04403$ and $5.04408$, hence about $5.044$. The polynomial allowance cancels in the ratio.
+</details>
+<details><summary>4. A spectrum without a ladder</summary>
+Let $\delta>0$ and treat $m$ initially as a positive real weight. This is an arithmetic test of one derivative constraint.
+=toycount [DEFINED] Z_{\rm toy}(y)=e^{2\pi y}+m e^{-2\pi y\delta} :: levels $-1,\delta$
+> \frac d{dy}e^{2\pi y}=2\pi e^{2\pi y} :: chain rule
+> \frac d{dy}(m e^{-2\pi y\delta})=-2\pi m\delta e^{-2\pi y\delta} :: chain rule
+> Z_{\rm toy}'(1)=2\pi e^{2\pi}-2\pi m\delta e^{-2\pi\delta} :: add at one
+> 0=2\pi e^{2\pi}-2\pi m\delta e^{-2\pi\delta} :: impose stationarity
+> 0=e^{2\pi}-m\delta e^{-2\pi\delta} :: divide by $2\pi$
+> m\delta e^{-2\pi\delta}=e^{2\pi} :: move term
+> m=e^{2\pi}e^{2\pi\delta}/\delta :: divide by positive coefficient
+> =e^{2\pi(1+\delta)}/\delta :: combine powers
+> m e^{-2\pi\delta}=e^{2\pi(1+\delta)-2\pi\delta}/\delta :: restore positive-level weight
+> =e^{2\pi}/\delta :: cancel
+At $\delta=0.001$ this contribution is $1000e^{2\pi}$, with real $m$ allowed. It diverges as $\delta$ decreases to zero while the negative contribution stays fixed. The derivative condition alone cannot provide the estimate at the square.
+The balance formula holds for every $\delta>0$. For the limit and the construction of integer multiplicities restrict to $0<\delta\le1$. Write $m(\delta)$ for the formula above. It is continuous on $(0,1]$ and tends to infinity at zero. Given an integer larger than $m(1)$, choose a small positive endpoint where $m$ exceeds the integer. The intermediate value theorem on that closed interval supplies a solution. Along solutions with integers tending to infinity, $\delta$ must approach zero, since $m$ is bounded on every $[\delta_0,1]$ with $\delta_0>0$.
+There is no level one step above $\delta$ to receive an injection. The toy also fails full inversion. For each fixed list,
+=seventoylimit Z_{\rm toy}(y)\ge e^{2\pi y} :: omit positive term
+> e^{2\pi y}\longrightarrow\infty :: $y\to\infty$
+> Z_{\rm toy}(1/y)=e^{2\pi/y}+m e^{-2\pi\delta/y} :: substitute reciprocal
+> \longrightarrow1+m :: continuity at zero exponent
+The two limiting behaviors exclude A703 even when the first derivative at the square vanishes.
+</details>

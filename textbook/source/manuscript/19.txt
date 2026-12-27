@@ -1,0 +1,521 @@
+# From inversion to a bound on every energy bin
+A spectrometer of finite resolution reports a line somewhere inside an interval. Several states can contribute at the same frequency. Even when no instrument resolves them, every state contributes a term to the spectral sum used to bound the fourth power in Chapter 13. The number we seek is an upper bound on the count in an interval of width one. Its exponential part is $e^{cA(b(t))}$, evaluated at the lower end $t$ of the interval. Outside this factor we allow a polynomial in the charge $c$.
+Consider a measurement with a known uncertainty. Parthey and colleagues used two photons to measure the hydrogen transition from $1S$ to $2S$. For the center of the hyperfine structure they reported the following frequency and standard uncertainty. [^1] Remove a common offset to make the last digits visible.
+=nineteenline [CITED] \nu=2\,466\,061\,413\,187\,035\ {\rm Hz},\qquad \sigma_\nu=10\ {\rm Hz} :: measured center and uncertainty [^1]
+> [DEFINED] \nu_0=2\,466\,061\,413\,187\,000\ {\rm Hz} :: choose an origin
+> \nu-\nu_0=35\ {\rm Hz} :: subtract
+> [\nu-\nu_0-\sigma_\nu,\nu-\nu_0+\sigma_\nu]=[25,45]\ {\rm Hz} :: one standard uncertainty on either side
+The central value would enter the bin from $20$ up to $40$ Hz above this origin. The uncertainty reaches into the next bin. This measures the location of a line. Counting all the states in one bin would require separate information about their multiplicities. In the field theory our source of that information is a thermal trace, which counts even states of identical energy separately. All subsequent energies are dimensionless.
+## 19.1 | Crossing with multiplicities
+Chapter 18 gave us a function of the desired size at each energy. A large number of states could still produce a large sum of those weights. Thermal inversion gives two readings whose totals agree, connecting the heavy states to the light states we can already count.
+### Adding energy and taking a Fourier amplitude
+!INPUT|A1901|
+Keep the notation of Chapter 18. The shifted energy $u$ is zero at the threshold. A sum over $i$ has one term for each state label, including repeated dimensions. The polynomial $\mathcal P(c)$ may increase between estimates.
+=nineteenshift [DEFINED] u_i=\Delta_i-c/12,\quad R=\sqrt{c/12},\quad b^2=3u/c :: real nonnegative $b$ above threshold and positive imaginary $b$ below
+> u_i\ge-R^2 :: nonnegative dimension
+> [DEFINED] Z(y)=\sum_i e^{-2\pi y u_i} :: thermal trace at $y>0$
+> Z(y)=Z(1/y)<\infty :: thermal inversion, §18.1
+For a first example compare $y=2$ with $1/2$ and multiply the difference by one half. A level just above the threshold has a negative reading. A level equally far below it has a large positive reading.
+=nineteenexample [DEFINED] g^{[2]}(u)=\tfrac12(e^{-4\pi u}-e^{-\pi u}) :: two Boltzmann weights
+> g^{[2]}(1/4)=\tfrac12(e^{-\pi}-e^{-\pi/4})\simeq-0.20636 :: substitute the upper level
+> g^{[2]}(-1/4)=\tfrac12(e^\pi-e^{\pi/4})\simeq10.47371 :: substitute the lower level
+> g^{[2]}(0)=0 :: both weights equal one
+> \sum_i g^{[2]}(u_i)=\tfrac12[Z(2)-Z(1/2)]=0 :: @nineteenshift
+The factor one half was chosen to make the following integral work. For a test $h$ for which both integrals converge absolutely, one reading averages over an extra quadratic degree of freedom with coordinate $t$. The second takes a Fourier amplitude at a frequency determined by the original energy. For a negative energy this frequency is imaginary. The formulas define linear combinations of spectral weights. Individual terms can have either sign.
+!INPUT|A1902|
+=nineteenread [DEFINED] g_1(u)=\int_0^\infty h(u+v)\,\frac{dv}{\sqrt v} :: add a nonnegative energy
+> =\int_{\mathbb R}h(u+t^2)\,dt :: put $v=t^2$ and use both signs of $t$
+> [DEFINED] g_2(u)=\int_0^\infty h(v)\cos(4\pi\sqrt{uv})\,\frac{dv}{\sqrt v} :: use $\cosh(4\pi\sqrt{|u|v})$ for $u<0$
+> =\int_{\mathbb R}h(t^2)e^{-4\pi\mathrm i\sqrt u\,t}\,dt :: the two signs give the cosine
+> =\widehat f(2\sqrt u) :: A1902
+> [DEFINED] g(u)=g_1(u)-g_2(u) :: difference of the readings
+Take $h(v)=e^{-2\pi yv}$ for now. Denote the resulting difference by $g^{[y]}$. In the first integral the energy sum becomes a product. In the second the Gaussian transform of Chapter 4 changes the scale to $1/y$. Its complex-frequency extension follows by the identity theorem since the Gaussian absorbs every bounded exponential tilt.
+=nineteengauss g_1(u)=e^{-2\pi yu}\int_{\mathbb R} e^{-2\pi yt^2}\,dt :: factor the exponential
+> =(2y)^{-1/2}e^{-2\pi yu} :: @gaussian
+> A=2\pi y,\qquad k=-4\pi\sqrt u :: coefficients of $-t^2$ and $\mathrm i t$ in the second integral
+> g_2(u)=\sqrt{\pi/A}\,e^{-k^2/(4A)} :: @heatfree, continued to complex $k$ as above
+> =(2y)^{-1/2}e^{-\pi(2\sqrt u)^2/(2y)} :: substitute the coefficients
+> =(2y)^{-1/2}e^{-2\pi u/y} :: square the frequency
+> \sum_i g^{[y]}(u_i)=(2y)^{-1/2}[Z(y)-Z(1/y)] :: sum both convergent traces
+> =0 :: @nineteenshift
+We call this equality crossing of the spectral readings. It is thermal inversion. The two measurements here are functions of one spectrum. There is no exchange of the observed spatial intervals.
+### Choosing the test
+At $y=1$ the Gaussian gives identical readings at each single level. Their difference then carries no information about the number of states. We seek a difference that is positive across a whole range above threshold and large enough to detect an excessive count. Chapter 18 supplied the paired product $B$ with the desired exponential size. Near zero even its readings nearly cancel. A quartic tilt gives its real and imaginary arguments different weights. The tilt strength $K_1$ controls the separation.
+=nineteentest [DEFINED] J(b)=b^2-b^4/100 :: a positive quadratic term near zero and a negative quartic term at infinity
+> [DEFINED] h(cb^2/3)=B(b)\exp(K_1\log c\,J(b)) :: tilt the product by a power of $c$
+> J(1/2)=1/4-1/1600=0.249375 :: the real-axis weight increases here
+> J(\mathrm i/2)=-1/4-1/1600=-0.250625 :: the imaginary-axis weight decreases here
+> J(\mathrm i/2)-J(1/2)=-1/2 :: the ratio of tilt factors is $c^{-K_1/2}$
+The even factors make $h$ independent of the sign of the square root. We call $h$ our spectral test, the two weighted integrals in @nineteenread the crossing integrals, and $g$ the crossing difference. Expanding an arbitrary test in powers of energy and summing over all states could give an infinite error. We first insert an oscillating factor in a Gaussian. The Gaussian damping controls each sum, and integrating over the frequencies recovers our chosen test.
+### Turning inversion into a family of identities
+Write $\eta=2\pi y>0$. The identity @nineteengauss holds throughout an open interval about this $\eta$. Differentiating a finite number of times gives it for a polynomial times a Gaussian. For the first reading the needed majorant comes from the positive side of the spectrum. For the second it comes from the explicit transformed Gaussian.
+=nineteenpoly (-\partial_\eta)^n e^{-\eta v}=v^n e^{-\eta v} :: differentiate $n$ times
+> \sup_{v\ge0}v^n e^{-\eta v/4}<\infty :: exponential decay
+> v^n e^{-\eta'v}\le C_{n,\eta} e^{-\eta v/4}\quad(v\ge0,\ \eta'\ge\eta/2) :: retain a second quarter of the decay
+> \sum_i e^{-\eta u_i/4}=Z(\eta/(8\pi))<\infty :: @nineteenshift
+The part with negative argument in the first reading is bounded because there are only finitely many $u_i<0$, each at least $-R^2$, and then $u_i+t^2<0$ requires $|t|\le R$. For the second reading take $\eta/2\le\eta'\le2\eta$.
+=nineteenother [DEFINED] F(\eta',u)=\sqrt{\pi/\eta'}\,e^{-4\pi^2 u/\eta'} :: second reading in @nineteengauss at $y=\eta'/(2\pi)$
+> \partial_{\eta'}\log F=-1/(2\eta')+4\pi^2u/(\eta')^2 :: differentiate the logarithm
+> \partial_{\eta'}(P F)=(\partial_{\eta'}P+P\,\partial_{\eta'}\log F)F :: product rule for a polynomial $P$ in $u$ with smooth coefficients in $\eta'$
+> |\partial_{\eta'}^n F(\eta',u)|\le C_{n,\eta}(1+u^n)e^{-2\pi^2 u/\eta}\quad(u\ge0) :: each derivative adds at most one power of $u$
+> \le C'_{n,\eta}e^{-\pi^2 u/\eta} :: absorb that polynomial as in @nineteenpoly
+> \sum_i e^{-\pi^2 u_i/\eta}=Z(\pi/(2\eta))<\infty :: thermal convergence
+Thus all those differentiated identities are valid. At a single level differentiation inside the Fourier integral is allowed by Gaussian decay even at imaginary frequency. Next give the test a frequency $k$, for the moment complex.
+=nineteenmodulate [DEFINED] h_k(v)=e^{-\eta v}\cos(2\pi k\sqrt v) :: a Gaussian with an even oscillation in $\sqrt v$
+> h_k(v)=\sum_{n\ge0}\frac{(-1)^n(2\pi k)^{2n}}{(2n)!}v^n e^{-\eta v} :: entire cosine series
+> [DEFINED] G_\eta(q)=\sqrt{\pi/\eta}\,e^{-\pi^2 q^2/\eta} :: Gaussian transform
+> g_{2,k}(u)=\tfrac12[G_\eta(2\sqrt u-k)+G_\eta(2\sqrt u+k)] :: split the cosine into exponentials
+Here and below a subscript $k$ on a reading means the test $h_k$. To identify the summed Taylor series, fix $|k|\le M$. For nonnegative arguments in $g_{1,k}$ the growth of the cosine can be absorbed into half of the Gaussian decay. For $g_{2,k}$ the real part of the shifted square must stay large.
+=nineteencompact 2\pi M\sqrt v\le\eta v/2+2\pi^2 M^2/\eta :: complete the square for $v\ge0$
+> |h_k(v)|\le e^{2\pi^2 M^2/\eta} e^{-\eta v/2} :: bound both exponentials in the cosine
+> \operatorname{Re}(q\pm k)^2\ge q^2/2-|k|^2\quad(q\in\mathbb R) :: $(q\pm\operatorname{Re}k)^2\ge q^2/2-(\operatorname{Re}k)^2$
+> |G_\eta(q\pm k)|\le C_{\eta,M}e^{-\pi^2 q^2/(2\eta)} :: insert the real part
+For the first sum the majorant factors as in @nineteenpoly. For the second sum put $q=2\sqrt u$ in the last line. Negative energies contribute finitely many entire terms. Write $S(k)$ for the sum of the differences. Uniform convergence on every compact disk lets us extract its Taylor coefficients by integrating around a circle term by term.
+=nineteencoeff \sum_{u_i\ge0}e^{-\pi^2(2\sqrt{u_i})^2/(2\eta)}\le Z(\pi/\eta)<\infty :: restore all the negative levels
+> [DEFINED] S(k)=\sum_i [g_{1,k}(u_i)-g_{2,k}(u_i)] :: entire by the compact bounds
+> [k^{2n}]S(k)=\frac{(-1)^n(2\pi)^{2n}}{(2n)!}(-\partial_\eta)^n\sum_i g^{[\eta/(2\pi)]}(u_i) :: coefficient in @nineteenmodulate and @nineteenpoly, with superscript denoting $y$
+> =0 :: @nineteengauss for every positive $y$
+> S(k)=0 :: the odd coefficients vanish by evenness
+This proves crossing for each frequency. We still have to integrate these identities over unbounded real frequencies.
+### Summing the frequencies with their multiplicities
+For real $k$, the cosine in the first reading has absolute value at most one unless its energy argument is negative. On the negative part its absolute value is bounded by an exponential set by the lowest possible energy.
+=nineteenfirst |\cos(2\pi k\sqrt v)|\le e^{2\pi R|k|}\quad(v\ge-R^2) :: $\cosh a\le e^{|a|}$ when $v<0$
+> \sum_i |g_{1,k}(u_i)|\le e^{2\pi R|k|}\sqrt{\pi/\eta}\,Z(\eta/(2\pi)) :: integrate the Gaussian with this common bound
+In the second reading a large frequency can meet many almost resonant levels. Group the nonnegative energies according to the integer part $n$ of their frequency $q=2\sqrt u$. Let $m_n$ count these labels. The coarse bound of §18.1 is just precise enough here.
+=nineteencost m_n\le\#\{u_i\le(n+1)^2/4\} :: include every smaller energy
+> \le\mathcal P(c)e^{2\pi R(n+1)}\quad(n+1\ge2R) :: insert the endpoint in the coarse count
+> m_n\le C_c e^{2\pi R n}\quad(n\ge0) :: enlarge the constant for finitely many smaller bins
+> |q\pm k|\ge(|n-|k||-1)_+\quad(n\le q<n+1) :: triangle inequality
+> \sum_{u_i\ge0}|g_{2,k}(u_i)|\le C_{c,\eta}\sum_{n\ge0} e^{2\pi Rn-\pi^2(|n-|k||-1)_+^2/\eta} :: @nineteenmodulate
+This sum is bounded by a constant times the exponential bound in @nineteenfirst. To see the uniformity, move the origin to the nearest lower integer to $|k|$. The remaining sum over distances on both sides is bounded by one fixed Gaussian series.
+=nineteendist [DEFINED] j=n-\lfloor|k|\rfloor :: integer distance with sign
+> n\le |k|+|j|,\qquad |n-|k||\ge|j|-1 :: the fractional part is less than one
+> \sum_{u_i\ge0}|g_{2,k}(u_i)|\le C_{c,\eta} e^{2\pi R|k|}\sum_{j\in\mathbb Z}e^{2\pi R|j|-\pi^2(|j|-2)_+^2/\eta} :: extend the positive sum
+> \le C'_{c,\eta} e^{2\pi R|k|} :: quadratic decay dominates linear growth
+> |G_\eta(2\sqrt u\pm k)|\le\sqrt{\pi/\eta}\,e^{4\pi^2R^2/\eta}\quad(-R^2\le u<0) :: $\operatorname{Re}(2\sqrt u\pm k)^2=k^2-4|u|$
+In particular the full second sum obeys the weaker bound $O_{c,\eta}((1+|k|)e^{2\pi R|k|})$. The constants can diverge when the damping goes to zero. We remove it after evaluating the frequency integral.
+### Reconstructing the chosen test
+For $f(t)=h(t^2)$ in @nineteentest the enlarged strip is available by the product estimate of §18.2 and the edge calculation in §19.3. That calculation uses only the individual factors of $B$. It is independent of crossing. To see why the enlargement has the right size, scale the two horizontal coordinates.
+=nineteenstrip b=\sqrt{3/c}\,t :: $cb^2/3=t^2$
+> \sqrt{3/c}\,R=1/2 :: @nineteenshift
+> \sqrt{3/c}\,(R+\varepsilon)<1/2+1/c :: A1902
+> \operatorname{Re}J(x+\mathrm i y)=-x^4/100+(1+6y^2/100)x^2-y^2-y^4/100 :: expand the fourth power
+Fix $c$ large enough that $1/2+1/c<3/4$. The convergence estimate @eighteenconverge gives analyticity. Write $b=x+\mathrm i y$. The following bounds hold throughout $|y|\le1/2+1/c$. Constants with subscript $c$ can depend on this fixed charge.
+=nineteendecay \log|B(b)|\le C_c(1+|x|) :: @eighteenapprox with $A\ge0$ by @eighteengrowth inside, @nineteenproduct on the extension
+> \log|h(cb^2/3)|\le C_c(1+|x|)+K_1\log c\,(1.06x^2-x^4/100) :: @nineteenstrip with $|y|\le1$
+> \le C'_c-(K_1\log c)x^4/200 :: the remaining polynomial has negative leading coefficient on either half-axis
+> |f(t)|\le C''_c e^{-\gamma_c|\operatorname{Re}t|^4},\quad \gamma_c=9K_1\log c/(200c^2)>0 :: scale back by @nineteenstrip
+The same estimate holds at zeros, by the zero value of the test. For A940 and A941 use length measure on each whole real axis and the frequency sign in A1902. Analyticity and decay give continuity and absolute integrability on the real line. For A942 it remains to check the integrability of the transform. Denote $R+\varepsilon/2$ by $a$. The damping is uniformly bounded on $|\operatorname{Im}t|\le a$ for $0\le\eta\le1$.
+=nineteenreturn [DEFINED] f_\eta(t)=f(t)e^{-\eta t^2} :: include $\eta=0$
+> |e^{-\eta t^2}|=e^{-\eta(\operatorname{Re}t)^2+\eta(\operatorname{Im}t)^2} :: real part of the exponent
+> \le e^{a^2} :: use the bounds on height and damping
+> \widehat f_\eta(k)=\int_{\mathbb R} f_\eta(x-\mathrm i a\,\operatorname{sgn}k)e^{-2\pi\mathrm i kx}e^{-2\pi a|k|}\,dx :: shift the contour, vertical sides vanish by @nineteendecay
+> |\widehat f_\eta(k)|\le C_c e^{-2\pi a|k|} :: integrate the common horizontal bound
+> \int_{\mathbb R}|\widehat f(k)|\,dk\le C_c/(\pi a) :: integrate at $\eta=0$
+> f(t)=\int_{\mathbb R}\widehat f(k)e^{2\pi\mathrm i kt}\,dk :: @lineinverse for continuous integrable $f$ with integrable transform and real $t$
+> =\int_{\mathbb R}\widehat f(k)\cos(2\pi kt)\,dk :: $\widehat f$ is even so the sine integrates to zero
+The last integral converges locally uniformly for $|\operatorname{Im}t|<a$, since the cosine is bounded in modulus by $e^{2\pi|k||\operatorname{Im}t|}$. The identity theorem gives the same formula at every imaginary argument required in the first reading. Before integrating over the frequencies, check the order of integration for a fixed energy $u\ge-R^2$. Use $k,t$ real and fix $\eta>0$. In the first reading the negative part of $u+t^2$ is at most $R^2$. In the second only the Fourier phase can grow with $|t|$.
+=nineteenabsolute |\widehat f(k)h_k(u+t^2)|\le C_c e^{-2\pi a|k|}e^{2\pi R|k|}e^{\eta R^2-\eta t^2} :: @nineteenfirst and @nineteenreturn
+> \le C_{c,\eta}e^{-\pi\varepsilon |k|-\eta t^2} :: $a-R=\varepsilon/2$
+> |\widehat f(k)h_k(t^2)e^{-4\pi\mathrm i\sqrt u\,t}|\le C_c e^{-2\pi a|k|}e^{4\pi R|t|-\eta t^2} :: real cosine in $h_k(t^2)$ and $|\operatorname{Im}\sqrt u|\le R$
+> \le C_{c,\eta}e^{-2\pi a|k|-\eta t^2/2} :: complete the square in $|t|$
+Each bound factors into an integrable exponential and an integrable Gaussian. This permits the interchange for a single state. For the sum over all states we use the frequency-bin bound.
+=nineteenintegrate \int_{\mathbb R}\widehat f(k) h_k(v)\,dk=e^{-\eta v}h(v)\quad(v\ge-R^2) :: put $t=\sqrt v$ in @nineteenreturn, using the continuation just after it for $v<0$
+> (1+|k|)e^{2\pi R|k|}|\widehat f(k)|\le C_c(1+|k|)e^{-\pi\varepsilon |k|} :: the strip is wider than $R$
+> \int_{\mathbb R}|\widehat f(k)|\sum_i(|g_{1,k}(u_i)|+|g_{2,k}(u_i)|)\,dk<\infty :: @nineteenfirst and @nineteendist at fixed $\eta>0$
+Denote the readings with the new weight $e^{-\eta v}h(v)$ by $g_{j,\eta}^{\rm damp}$. This distinguishes damping a test from modulating it by a cosine. We may now integrate the identity for each frequency.
+=nineteenswap 0=\int_{\mathbb R}\widehat f(k)S(k)\,dk :: @nineteencoeff
+> =\sum_i\int_{\mathbb R}\widehat f(k)[g_{1,k}(u_i)-g_{2,k}(u_i)]\,dk :: absolute convergence in @nineteenintegrate
+> =\sum_i[g_{1,\eta}^{\rm damp}(u_i)-g_{2,\eta}^{\rm damp}(u_i)] :: @nineteenabsolute permits @nineteenintegrate inside each reading
+For each $\eta$ the two damped sums agree. For the second sum the damping now occurs inside the transform in @nineteenreturn. This gives a bound independent of the damping.
+=nineteenremove \sum_{n\le2\sqrt{u_i}<n+1}|g_{2,\eta}^{\rm damp}(u_i)|\le m_n C_c e^{-2\pi a n} :: nonnegative shifted energies
+> \le C'_c e^{-\pi\varepsilon n} :: @nineteencost
+> \sum_{u_i\ge0}|g_{1,\eta}^{\rm damp}(u_i)|\le C_c\sum_{u_i\ge0}\int_{\mathbb R}e^{-(u_i+t^2)}\,dt :: quartic decay gives $|h(v)|\le C_c e^{-v}$ for $v\ge0$
+> \le C_c\sqrt\pi\,Z(1/(2\pi)) :: integrate and restore the omitted positive terms
+The finitely many negative levels have the same pointwise limits by quartic decay. We can now take $\eta$ down to zero by dominated convergence on each side.
+=nineteencross \sum_i g(u_i)=0 :: remove the auxiliary damping from @nineteenswap
+!Result|Crossing with multiplicities|Under A1901 and A1902 the two sums for the tilted product converge absolutely and agree. Every state enters with its own multiplicity.
+The total crossing difference now vanishes for the tilted weight. A count requires a lower bound on the difference for each state above threshold. The two readings agree exactly at zero, so even levels very close to zero require a sign estimate.
+## 19.2 | The sign at zero
+Crossing specifies the total. Just above the threshold we distinguish the two readings at a single level. Estimates of their absolute sizes can agree even when one is strictly larger. We compare the first terms that survive subtraction.
+### An exactly soluble perturbation
+Start with the Gaussian for which the readings agree at every level. Change it by a small multiple of the energy times that same Gaussian. Since increasing $y$ suppresses high energies, we can produce the change by a negative derivative.
+=nineteenprobe [DEFINED] h_*(v)=e^{-2\pi v}(1+\eta_1 v) :: a trial weight with $\eta_1>0$
+> h_*(v)=\left.(1-\tfrac{\eta_1}{2\pi}\partial_y)e^{-2\pi yv}\right|_{y=1} :: differentiate the exponential
+> \left.\partial_y(e^{-2\pi yu}-e^{-2\pi u/y})\right|_{y=1}=-4\pi u e^{-2\pi u} :: the derivatives have opposite signs
+> g_*(u)=-\frac{\eta_1}{2\pi\sqrt2}(-4\pi u e^{-2\pi u}) :: @nineteengauss, the derivative of the prefactor multiplies zero
+> =\sqrt2\,\eta_1u e^{-2\pi u} :: collect factors
+> g_*(1/4)\simeq0.07350\,\eta_1 :: a positive difference
+The difference vanishes linearly in $u$. Even a small constant error independent of $u$ could reverse the sign for a level arbitrarily close to zero. There is no hypothesis on how close the first such level lies.
+### Extracting the first change in slope
+We now compare the actual test with @nineteenprobe. The analytic function $W$ of §18.1 has real part $A$ and satisfies
+=nineteenlocal [DEFINED] V_0(b)=\frac{\arcsin(\sinh(\pi b))}{\pi},\qquad \lambda=4\pi/3 :: branches at zero
+> W'(b)=\lambda V_0(b) :: potential of §18.1
+> \sinh(\pi b)=\pi b+\pi^3 b^3/6+O(b^5) :: Taylor series
+> \arcsin z=z+z^3/6+O(z^5) :: integrate the Taylor series of $(1-z^2)^{-1/2}$
+> V_0(b)=b+\pi^2 b^3/3+O(b^5) :: substitute and divide by $\pi$
+> W(b)=W(0)+\lambda b^2/2+\lambda\pi^2 b^4/12+O(b^6) :: integrate
+The zeros of $B$ have real parts of magnitude at least $b_0=\operatorname{arsinh}(1)/\pi$. Choose a fixed disk of radius less than $b_0$. The logarithm on it is fixed by taking the real value at zero. It is even, since changing $b$ to $-b$ gives a second logarithm with the same value at zero. Write the logarithmic correction as $D_1=\log B+cW$.
+The upper estimate of §18.2 bounds only the real part of $D_1$. We need its derivatives. The corresponding lower estimate at the center lets us reduce the problem to a bounded analytic function. Write $r$ for the radius of the disk.
+=nineteendisk \operatorname{Re}D_1(b)\le C\log c,\qquad |D_1(0)|\le C\log c :: §18.2 and reality at zero
+> [DEFINED] F(b)=D_1(b)-D_1(0),\qquad M=3C\log c :: take $C>0$
+> |2M-F|^2-|F|^2=4M(M-\operatorname{Re}F)>0 :: expand and use $\operatorname{Re}F\le2C\log c$
+> [DEFINED] w(b)=F(b)/(2M-F(b)) :: bounded by one and zero at the center
+> |w(b)|\le |b|/r :: maximum modulus on $w(b)/b$ on smaller circles, then let their radii increase to $r$
+> |F(b)|\le2M\quad(|b|\le r/2) :: solve $F=2Mw/(1+w)$ and use $|w|\le1/2$
+> |D_1^{(j)}(b)|\le j!(4/r)^j(2M+C\log c)\quad(|b|\le r/4) :: Cauchy on circles of radius $r/4$
+This gives the desired complex estimate without needing a lower bound near any displaced zero. The quadratic coefficients now determine the slope excess in the trial weight. All the following errors are uniform on $|u|\le2\log^2 c$ for fixed $K_1$ and large $c$.
+=nineteenslope [DEFINED] \eta_1=\frac3c(K_1\log c+D_1''(0)/2) :: convert the coefficient of $b^2$ to one of $u$
+> \frac{3K_1\log c}{2c}\le\eta_1\le\frac{9K_1\log c}{2c} :: choose $K_1$ with $|D_1''(0)|\le K_1\log c$ by @nineteendisk
+> \log\frac{h(u)}{h(0)}=-c[W(b)-W(0)]+D_1(b)-D_1(0)+K_1\log c\,J(b) :: @nineteentest
+> =-c\lambda b^2/2+(D_1''(0)/2+K_1\log c)b^2+O(c|b|^4) :: even Taylor series and @nineteendisk
+> =-2\pi u+\eta_1u+O(|u|^2/c) :: put $b^2=3u/c$
+> \eta_1^2=O(1/c) :: $(\log c)^2/c$ is bounded
+> h(u)/h(0)=e^{-2\pi u}(1+\eta_1u+R_1(u)) :: exponentiate and define the test remainder
+> |R_1(u)|\le C'|u|^2/c :: the exponent after removing $-2\pi u$ tends uniformly to zero, use the quadratic exponential remainder
+> |R'_1(u)|\le C'(1+u)^2/c\quad(0\le u\le\log^2 c) :: Cauchy estimate on a circle of radius one in the energy plane
+### Keeping the error zero at zero
+Fix a finite matching scale $L_1>0$ at which the next estimate will take over. To justify replacing the weight by its local expansion inside both integrals, we first bound what lies outside that expansion. Write $L=\log^2 c$. On the real axis §18.2 bounds the product from above and gives a lower bound at zero. For positive $v$ write $x=\sqrt{3v/c}$.
+=nineteentailstart h(v)/h(0)\le\mathcal P(c)(2+x)^C e^{-c(A(x)-A(0))}c^{K_1 J(x)} :: product estimates at $x$ and zero
+> J(x)=25-(x^2-50)^2/100\le25 :: complete the square
+> A(x)-A(0)\ge a\min(x^2,x)\quad(x\ge0) :: some $a>0$ by @nineteenlocal, strict increase and the linear tail in §18.1
+> c\min(x^2,x)=\min(3v,\sqrt{3cv}) :: rescale
+For $L\le v\le c/3$ the minimum is $3v$ and $x\le1$. Beyond $c/3$ put $w=\sqrt{3cv}$. We can bound the polynomial weights in the new variable uniformly for $c\ge1$. Take any fixed $p\ge0$.
+=nineteentailscale v=w^2/(3c),\quad x=w/c,\quad dv=2w\,dw/(3c) :: invert the change of variables
+> w\ge c\quad(v\ge c/3) :: the endpoint maps to $c$
+> (1+v)^p(2+x)^C\,dv\le (1+w^2)^p(2+w)^C\,2w\,dw :: use $c\ge1$
+> \le C_p e^{aw/2}\,dw :: a polynomial times $e^{-aw/2}$ is bounded
+On the shorter range the same comparison with $e^{3av/2}$ bounds $(1+v)^p(2+x)^C$. In both ranges we retain half the exponential decay.
+=nineteentails \int_L^\infty (1+v)^p\frac{h(v)}{h(0)}\,dv\le\mathcal P(c)\left[\int_L^\infty e^{-3av/2}\,dv+\int_c^\infty e^{-aw/2}\,dw\right] :: absorb the polynomial weights in half the decay
+> \le\mathcal P(c)(e^{-3aL/2}+e^{-ac/2}) :: integrate
+> =O(c^{-n})\quad\text{for every fixed }n :: $L/\log c\to\infty$
+For $g_1$ make the change of variable to the total argument $v+u$ before cutting the integral at $L$. There the test is evaluated at the new variable $w$, and all dependence on $u$ is in the factor $(w-u)^{-1/2}$. For $g_2$ the derivative of the cosine looks singular at zero. The sine that accompanies it supplies the missing square root.
+=nineteenderiv \partial_u(w-u)^{-1/2}=\tfrac12(w-u)^{-3/2}\quad(w\ge L,\ 0\le u\le L_1) :: $L>2L_1$ for large $c$
+> |\partial_u\cos(4\pi\sqrt{uv})|=2\pi\sqrt{v/u}\,|\sin(4\pi\sqrt{uv})|\quad(u>0) :: chain rule
+> \le8\pi^2v :: $|\sin t|\le|t|$ for positive $u$. At $u=0$ the coefficient of $u$ in the cosine series is $-8\pi^2 v$.
+Thus @nineteentails bounds the tails of both integrals and their first derivatives. The trial weight has the same tail property by exponential decay. On the retained part put $r(v)=e^{-2\pi v}R_1(v)$. In $g_1$ the upper limit in the original variable is $L-u$. Differentiating it produces a boundary term that is also negligible.
+=nineteenremainder |r(v)|+|r'(v)|\le C(1+v)^2 e^{-2\pi v}/c :: @nineteenslope and the product rule
+> |r'(u+v)|/\sqrt v\le C(1+L_1+v)^2 e^{-2\pi v}/(c\sqrt v) :: $0\le u\le L_1$ and $u+v\le L$
+> \partial_u\int_0^{L-u}\frac{r(u+v)}{\sqrt v}\,dv=\int_0^{L-u}\frac{r'(u+v)}{\sqrt v}\,dv-\frac{r(L)}{\sqrt{L-u}} :: differentiate the integrand and the endpoint
+> \left|\partial_u\int_0^{L-u}\frac{r(u+v)}{\sqrt v}\,dv\right|\le C_{L_1}/c :: integrable square-root singularity and exponential decay
+> \left|\partial_u\int_0^L r(v)\cos(4\pi\sqrt{uv})\frac{dv}{\sqrt v}\right|\le\frac{C}{c}\int_0^\infty(1+v)^2e^{-2\pi v}\sqrt v\,dv :: @nineteenderiv
+The derivatives of the two errors are therefore bounded by a constant times $1/c$. At zero, the first and second readings of any test integrable against $dv/\sqrt v$ on the positive half-line coincide. This removes the integration constant.
+=nineteenzero g(0)=g_*(0)=0 :: @nineteenread at zero energy
+> g(u)/h(0)-g_*(u)=\int_0^u[g'(w)/h(0)-g_*'(w)]\,dw :: fundamental theorem of calculus
+> g(u)/h(0)=\sqrt2\,\eta_1u e^{-2\pi u}+O_{L_1}(u/c) :: @nineteenprobe and @nineteenremainder
+> g(u)/h(0)\ge u(\sqrt2\,\eta_1 e^{-2\pi L_1}-C_{L_1}/c) :: $0\le u\le L_1$
+> g(u)>0\quad(0<u\le L_1) :: @nineteenslope, $\log c$ eventually exceeds any fixed constant
+This argument includes levels arbitrarily close to the threshold. It loses its force at growing $u$ because the leading exponential then becomes very small. We next compare the integrals relative to $h(u)$ itself.
+### Moving the Fourier line to the saddle
+For $u\ge L_1$ with $0<b\le\delta_0$ we use different arguments for the two readings. The first sees $h$ at real energies just above $u$. The second oscillates on the real axis. We can reduce the oscillation by lifting the line of integration until the derivative of the phase vanishes at its center. Such a stationary point in a complex integral is called a saddle.
+For instance take $b=0.1$ to see the change of coordinates. This example illustrates the identity on the analytic branch. It makes no choice of the eventual small radius $\delta_0$.
+=nineteenheight [DEFINED] y=V_0(b)=\arcsin(\sinh(\pi b))/\pi :: $0<b<b_0$
+> y\simeq0.10347\quad(b=0.1) :: evaluate the contour displacement
+> \sin(\pi y)=\sinh(\pi b) :: undo the principal arcsine
+> V_0(\mathrm i y)=\mathrm i\operatorname{arsinh}(\sin(\pi y))/\pi :: continue the inverse sine along the imaginary axis
+> =\mathrm i b :: undo the real hyperbolic sine
+In this calculation only, $t$ will denote the coordinate after rescaling by $\sqrt{3/c}$. In particular the top edge is at height $1/2$ in this variable. We choose the positive phase in the Fourier integral since the function multiplying it is even.
+=nineteensaddle g_2(u)=\sqrt{c/3}\int_{\mathbb R}h(ct^2/3)e^{\mathrm i c\lambda b t}\,dt :: @nineteenread with $u=cb^2/3$ for every $u\ge0$
+> [DEFINED] \Phi(z)=W(z)-\mathrm i\lambda bz :: $e^{-c\Phi}$ contains the large exponential on the central disk
+> \Phi'(\mathrm i y)=\lambda(V_0(\mathrm i y)-\mathrm i b)=0 :: @nineteenheight
+> \frac{d}{db}[W(\mathrm i y)+\lambda b y]=\mathrm i\lambda V_0(\mathrm i y)y'+\lambda y+\lambda by' :: $y=V_0(b)$
+> =\lambda y=W'(b) :: cancel using @nineteenheight
+> W(\mathrm i y)+\lambda b y=W(b) :: the values agree at zero
+The derivative argument applies for $0<b<b_0$. As $b$ decreases to zero, $y$ decreases to zero. Both arguments of $W$ then tend to zero. As $b$ increases to $b_0$, $y$ increases to $1/2$ by @nineteenheight. The real argument approaches contact from the left, where the bounded derivative gives a finite limit by §18.1. The imaginary argument tends to the midpoint of the top edge, where the inverse sine is analytic. Taking these limits in @nineteensaddle gives the identity at both endpoints. This equality explains why the two readings have the same leading exponential. An error proportional to $c b^4$ in that identity would swamp the small change we are trying to measure. We shift the original integral of $h$ along a rectangle. The test is analytic across the two real slits even though $W$ is used only on its own branch. The vertical sides vanish by @nineteendecay.
+### A lower bound on the first reading
+For $0\le v\le L$ only the squared coordinate changes by $3v/c$. Since the local functions are even, they are analytic functions of the squared coordinate $q$. Write $\widetilde W(q)=W(\sqrt q)$ and likewise for $D_1,J$. Choose $\delta_0$ small enough that all arguments stay on the smaller disk used in @nineteendisk.
+=nineteenfirstlocal \widetilde W'(q)=\lambda/2+O(q) :: differentiate the series in @nineteenlocal
+> c[\widetilde W(q+3v/c)-\widetilde W(q)]=c\int_0^{3v/c}[\lambda/2+O(q+s)]\,ds :: integrate the slope
+> =3\lambda v/2+O(3qv+9v^2/(2c)) :: integrate each term
+> =2\pi v+O(qv+v^2/c) :: insert $\lambda$
+> |\widetilde D_1'(q)|\le C\log c :: Cauchy on a fixed smaller disk in the squared coordinate
+> |(\widetilde D_1+K_1\log c\,\widetilde J)'(q)|\le C'K_1\log c :: $\widetilde J(q)=q-q^2/100$ and $K_1\ge1$
+> \left|\log\frac{h(u+v)}{h(u)}+2\pi v\right|\le C''(b^2 v+v^2/c+K_1v\log c/c) :: combine at $q=b^2$
+Call the nonnegative error bound on the last line $E_v$. The inequality $e^{-E_v}\ge1-E_v$ works even at the top of the integration interval. Outside the interval positivity of the paired test allows us to drop the rest.
+=nineteenfirstgain \frac{g_1(u)}{h(u)}\ge\int_0^L e^{-2\pi v}(1-E_v)\,\frac{dv}{\sqrt v} :: @nineteenread and @nineteenfirstlocal
+> \int_0^\infty e^{-2\pi v}\,\frac{dv}{\sqrt v}=1/\sqrt2 :: @nineteengauss at zero
+> \int_0^L e^{-2\pi v} E_v\,\frac{dv}{\sqrt v}=O(b^2+K_1\log c/c) :: the first two Gaussian energy moments are finite
+> g_1(u)\ge\frac{h(u)}{\sqrt2}[1-O(b^2+K_1\log c/c)] :: the remaining Gaussian tail past $L$ is smaller than $1/c$
+### An upper bound on the shifted reading
+At height $y=V_0(b)$ the real part of $W$ increases to the right and left of the saddle. We need the exact leading curvature there because the leading factor $1/\sqrt2$ in @nineteenfirstgain must cancel. To keep it, use a fixed small interval $|t|\le r_0$ and the even series @nineteenlocal.
+=nineteencurve \operatorname{Re}[(t+\mathrm i y)^2-(\mathrm i y)^2]=t^2 :: take the real part
+> \operatorname{Re}[(t+\mathrm i y)^4-(\mathrm i y)^4]=t^4-6t^2y^2 :: expand
+> \operatorname{Re}[W(t+\mathrm i y)-W(\mathrm i y)]=\lambda t^2/2+\lambda\pi^2(t^4-6t^2y^2)/12+O(t^2(t^2+y^2)^2) :: each higher real difference has at least two powers of $t$
+> \ge(\lambda/2-C b^2)t^2 :: shrink $r_0$ to absorb $O(t^6)$ in the positive fourth power and use $y=O(b)$
+The error estimate follows by absolute convergence on a slightly larger disk. Terms odd in $t$ have imaginary coefficients there. The constant term cancels. The remaining real terms of degree at least six contain $t^2$ times a polynomial of degree at least four in $t,y$. The same cancellation removes the first derivative of the real parts of $D_1$ and $J$ at the saddle.
+=nineteenwidth [DEFINED] P(b)=D_1(b)+K_1\log c\,J(b) :: smaller terms in the logarithm
+> |\operatorname{Re}[P(t+\mathrm i y)-P(\mathrm i y)]|\le C K_1\log c\,t^2 :: integrate the second derivative bounded by @nineteendisk
+> [DEFINED] a_c=\lambda/2-C_1 b^2-C_2 K_1\log c/c :: choose the two constants from the preceding lower and upper estimates
+> a_c\ge\lambda/4 :: take $\delta_0$ small and then $c$ large for fixed $K_1$
+> \sqrt{c/3}\int_{\mathbb R}e^{-c a_c t^2}\,dt=\sqrt{\pi/(3a_c)} :: @gaussian
+> =2^{-1/2}\exp[O(b^2+K_1\log c/c)] :: $3\lambda/2=2\pi$ and the logarithm has bounded derivative here
+The remaining factor is the ratio of the two weights at the centers. At the imaginary point the tilt suppresses the signal. At the real point it increases the signal.
+=nineteencenters J(\mathrm i y)-J(b)=-y^2-b^2+(b^4-y^4)/100 :: @nineteentest
+> =-2b^2+O(b^4) :: $y=b+O(b^3)$ from @nineteenlocal
+> D_1(\mathrm i y)-D_1(b)=O(b^2\log c) :: even Taylor expansion and @nineteendisk
+> P(\mathrm i y)-P(b)\le-K_1 b^2\log c :: make the quartic error at most $b^2/2$, then choose $K_1$ above twice the last error coefficient
+For the central part of the shifted integral we compare the magnitude of each contribution with the test at $u$. Put $z=t+\mathrm i y$ for $|t|\le r_0$. In this disk $B$ is nonzero. The Taylor coefficients of $P$ are real and even, so $P(\mathrm i y)$ is real as well.
+=nineteencenterbound [DEFINED] H(t)=|h(cz^2/3)e^{\mathrm i c\lambda bz}|/h(u) :: relative magnitude on the shifted line
+> \log H(t)=-c[\operatorname{Re}W(z)+\lambda b y-W(b)]+\operatorname{Re}P(z)-P(b) :: @nineteentest and @nineteenwidth
+> =-c\operatorname{Re}[W(z)-W(\mathrm i y)]+\operatorname{Re}[P(z)-P(\mathrm i y)]+P(\mathrm i y)-P(b) :: @nineteensaddle and insertion of the center value
+> \le-ca_ct^2+P(\mathrm i y)-P(b) :: @nineteencurve and @nineteenwidth
+> H(t)\le e^{-ca_ct^2-K_1 b^2\log c} :: @nineteencenters and monotonicity of the exponential
+> |g_{2,\rm center}|/h(u)\le\sqrt{c/3}\int_{-r_0}^{r_0}H(t)\,dt :: triangle inequality in @nineteensaddle
+> \le e^{-K_1 b^2\log c}\sqrt{\pi/(3a_c)} :: enlarge the Gaussian integral to the line and use @nineteenwidth
+Outside the central interval we require a positive lower bound for the increase in $A$ as we move horizontally. Take $t>0$ and $0<y<1/2$. The sign of the slope follows from the real part of the argument of the principal inverse sine.
+=nineteenhorizontal [DEFINED] p+\mathrm i q=\arcsin(\sinh(\pi(t+\mathrm i y))) :: $-\pi/2\le p\le\pi/2$
+> \sin p\cosh q=\operatorname{Re}\sinh(\pi(t+\mathrm i y)) :: take the real part after applying sine
+> =\sinh(\pi t)\cos(\pi y)>0 :: addition formula and the range of $y$
+> \operatorname{Re}V_0(t+\mathrm i y)=p/\pi>0 :: $\cosh q>0$ and $\sin p$ has the sign of $p$
+At height zero the real tail has positive slope by §18.1. At large $t$ we can use a single positive lower bound for the slopes throughout the small range of heights. Choose $T$ so that beyond it the slope is at least half the smallest limiting value. On the other side of the imaginary axis $A$ has the same values by conjugation and evenness.
+=nineteenmargin \partial_t A(t+\mathrm i y)=\lambda\operatorname{Re}V_0(t+\mathrm i y) :: differentiate horizontally, using the boundary value on a slit
+> \longrightarrow\lambda(1/2-y) \quad(t\to+\infty) :: §18.1 uniformly for $0\le y\le V_0(\delta_0)$
+> A(t+\mathrm i y)-A(\mathrm i y)\ge\kappa_0+\kappa_1(|t|-T)_+\quad(|t|\ge r_0) :: compact minimum at $r_0$, then a positive slope beyond some $T$
+Here $\kappa_0,\kappa_1$ are fixed positive numbers. Apply the product upper bound of §18.2 off the disk. The real part of the quartic tilt is bounded above uniformly on the strip by @nineteenstrip. At the real center use the corresponding product lower bound.
+=nineteenoutside \frac{|h(c(t+\mathrm i y)^2/3)e^{\mathrm ic\lambda b(t+\mathrm i y)}|}{h(u)}\le\mathcal P(c)(2+|t|)^C e^{-c[\kappa_0+\kappa_1(|t|-T)_+]} :: @nineteensaddle and @nineteenmargin
+> \frac{|g_{2,\rm outside}|}{h(u)}\le\mathcal P(c)e^{-c\kappa_0} :: integrate over $|t|>r_0$, including the factor $\sqrt{c/3}$
+> |g_2(u)|\le\frac{h(u)}{\sqrt2}\exp[-K_1 b^2\log c+O(b^2+K_1\log c/c)] :: @nineteencenterbound and @nineteenwidth, absorbing the exponential tail
+The discarded part is smaller even than $c^{-K_1\delta_0^2}/c$ for all sufficiently large $c$. Thus it fits inside the indicated error in the exponent.
+### A uniform lower bound above the matching scale
+Let $x=K_1 b^2\log c$ and $\epsilon=C(b^2+K_1\log c/c)$, with $C$ large enough for both errors. The meeting point controls their ratio.
+=nineteenmatch \frac{\sqrt2\,g(u)}{h(u)}\ge1-\epsilon-e^{-x+\epsilon} :: @nineteenfirstgain and @nineteenoutside
+> \epsilon/x=C/(K_1\log c)+C/(3u) :: $c b^2=3u$
+> \epsilon/x\le1/8 :: choose $L_1$ large, then $c$ large
+> \epsilon\le1/8 :: $\delta_0$ can be chosen small from the fixed error coefficients
+> 1-\epsilon-e^{-x+\epsilon}\ge1-x/8-e^{-7x/8}\quad(0<x\le1) :: apply the ratio bound
+> \ge x(1-e^{-7/8}-1/8) :: concavity of $1-e^{-7x/8}$ on the unit interval
+> 1-\epsilon-e^{-x+\epsilon}\ge7/8-e^{-7/8}\quad(x\ge1) :: use both bounds
+> g(u)\ge C_*h(u)\min(1,b^2\log c) :: both constants are positive and $K_1\ge1$
+Together with @nineteenzero this proves the sign through the small fixed radius. For $1\le u\le L_1$ the leading gain is bounded below by a constant times $(\log c)/c$ relative to $h(0)$. For $u\ge L_1$ use the last line and the real-axis bound.
+=nineteensmall h(0)\ge\mathcal P(c)^{-1} e^{-cA(0)} :: §18.2 and $J(0)=0$
+> e^{-cA(0)}\ge e^{-cA(b)} :: monotonicity on the real axis
+> h(u)\ge\mathcal P(c)^{-1}e^{-cA(b)}\quad(0\le b\le\delta_0) :: §18.2 and $J(b)\ge0$
+> b^2\log c\ge3\log c/c\quad(u\ge1) :: @nineteenshift
+> g(u)\ge\mathcal P(c)^{-1}e^{-cA(b)}\quad(u\ge1,\ b\le\delta_0) :: combine both ranges, increasing the polynomial
+Each state at least one unit above threshold in this range has a guaranteed positive weight. The states closer than one unit still have positive weight, but the weight can become arbitrarily small. We count those states by the one-level shift from Chapter 18.
+## 19.3 | Contact and the high-energy tail
+The previous comparison used the curvature near a maximum of the integrand on the displaced line. As the energy rises the line reaches the top edge of the strip. In this contact regime the leading exponential becomes constant along the edge. The separation of the readings must now come from the quartic tilt alone.
+### The contour near the top edge
+First take $b=0.4$, above the contact point $b_0$. On the top edge stop the central piece at $t=\pm T_b$. Turn both ends down before continuing to infinity.
+=nineteenturnex b_0=\operatorname{arsinh}(1)/\pi\simeq0.28055 :: §18.1
+> [DEFINED] T_b=\sqrt{b^2+0.10} :: choose a distance beyond $b$
+> T_{0.4}=\sqrt{0.26}\simeq0.50990 :: the right turn
+> \operatorname{Re}J(T_{0.4}+\mathrm i/2)-J(0.4)=-0.147145 :: @nineteenstrip
+The last difference tells us that at the turn the tilt suppresses the second reading by a power of $c$ relative to the first. The short descent will move us to a line where $A$ increases again as we move out.
+%turn19
+We compare the two readings for the entire fixed range $\delta_0\le b\le0.55$. Define a common size $H$. The lower estimate on the real axis follows from §18.2 by keeping the first unit of added energy in $g_1$. Denote the new real coordinate by $b_v$.
+=nineteenbaseline [DEFINED] H=e^{-cA(b)}c^{K_1J(b)},\qquad b_v=\sqrt{b^2+3v/c} :: $0\le v\le1$
+> b_v-b=\frac{3v}{c(b_v+b)}\le\frac{3}{2c\delta_0} :: rationalize
+> c[A(b_v)-A(b)]\le C :: bounded variation over a unit bin in §18.1
+> J(b_v)\ge J(b) :: $J'(r)=2r-r^3/25$ is positive on this range for large $c$
+> h(u+v)\ge c^{-M}H :: §18.2, absorb fixed constants by increasing $M$
+> g_1(u)\ge c^{-M}H :: $\int_0^1dv/\sqrt v=2$ and the rest is positive
+In particular $M$ is independent of the eventual fixed strength $K_1$. In the second reading the factor from shifting the exponential in @nineteensaddle gives us the height-dependent term below.
+=nineteencontact [DEFINED] y=V_0(b)\ (b<b_0),\qquad y=1/2\ (b\ge b_0) :: height chosen at the given energy
+> [DEFINED] D(t,y)=A(t+\mathrm i y)+\lambda by-A(b) :: positive values give exponential suppression relative to $H$
+> D(t,y)\ge D(0,y)=0\quad(y<1/2) :: @nineteensaddle and the horizontal increase in @nineteenhorizontal
+> D(t,1/2)=\lambda b/2-A(b)=0\quad(b\ge b_0) :: $A$ vanishes on the edge and $A(b)=2\pi b/3$ on the real tail
+The saddle identity up to contact follows by the differentiation in §19.2 at every $0<b<b_0$. Its proof used only the inverse relation, which holds throughout that range. The small disk was needed for the estimates after the identity.
+### Where the quartic gives the gain
+On the middle of the line put $Q(t,y)=\operatorname{Re}J(t+\mathrm i y)-J(b)$. The modulus of the integrand divided by $H$ is at most a polynomial times $e^{-cD(t,y)}c^{K_1Q(t,y)}$ by §18.2. We calculate where the second factor is small. For $y\le0.4$ keep $|t|\le\delta_0/3$.
+=nineteenlow Q(t,y)=t^2-b^2-y^2+(6t^2y^2-t^4-y^4+b^4)/100 :: @nineteenstrip
+> \le(1+0.06 y^2)t^2-(1-b^2/100)b^2 :: discard three nonpositive terms
+> \le1.01\,\delta_0^2/9-0.99\,\delta_0^2 :: $b\in[\delta_0,0.55]$ and $y\le0.4$
+> \le-\delta_0^2/2 :: subtract
+Outside that central piece the horizontal increase gives a fixed positive margin at both endpoints. It persists by @nineteenhorizontal. By @eighteenpartials and @eighteenlarge the limiting slope is at least $\lambda(1/2-0.4)$, with uniform convergence throughout this range of heights. For $0.4\le y\le1/2$ keep $|t|\le T_b$ instead.
+=nineteenhigh t^2\le b^2+0.10\le0.4025 :: @nineteenturnex
+> Q(t,y)\le0.10-0.4^2+0.06(0.4025)(1/2)^2+0.55^4/100 :: @nineteenlow with the two fourth powers dropped
+> =-0.0530474375<-0.05 :: evaluate the bound
+This gives a strict gain on the retained segment even when $D=0$. To carry it round the corners, let $\tau$ be the distance moved vertically downward at either end. Analyticity across the upper edge there gives the inward derivative of $A$. For the right turn,
+=nineteendown \left.\partial_\tau D(T_b,y-\tau)\right|_{\tau=0}=\lambda[\operatorname{Im} V_0(T_b+\mathrm i y)-b] :: $\operatorname{Re}(-\mathrm iW')=\operatorname{Im} W'$
+> \sinh(\pi(T_b+\mathrm i/2))=\mathrm i\cosh(\pi T_b) :: addition formula
+> \operatorname{Im} V_0(T_b+\mathrm i/2)=\operatorname{arsinh}(\cosh(\pi T_b))/\pi :: inverse sine on the imaginary axis
+> >T_b :: $\cosh(\pi T_b)>\sinh(\pi T_b)$ and increasing inverse
+> T_b-b=0.10/(T_b+b)>0 :: rationalize
+> \left.\partial_\tau D(T_{0.4},1/2-\tau)\right|_{\tau=0}\simeq0.56083 :: insert the example values
+The bound on $T_b-b$ is uniformly positive on the compact range. Evenness in $t$ gives the same at the left turn. Continuity therefore gives a fixed short length of descent with a positive derivative for all heights sufficiently close to $1/2$. On the remaining compact range below the edge we start with a strictly positive minimum of $D$ at the turn, by @nineteencontact and strict horizontal increase. Shorten the descent if necessary to preserve half that minimum there. Finally, by @nineteenhigh and uniform continuity, choose the common length $\tau_0$ small enough to keep $Q\le-0.04$ throughout each turn. We can require $\tau_0<0.4$.
+At the lower end of either turn $D$ now has a fixed positive margin, including when the starting height was exactly $1/2$. Use horizontal rays from there. Their height stays below $1/2$ by at least $\tau_0$. Use @nineteenhorizontal again. By @eighteenpartials and @eighteenlarge the limiting slope is now at least $\lambda\tau_0$. The vertical segments at infinity used to justify this deformation have zero limiting integral by @nineteendecay.
+### Positivity through contact
+On all retained pieces we have a fixed loss in $Q$ and no gain in the leading exponential. On the outer rays we can afford any fixed power of $c$ since the leading exponential decays strictly. To make the order of choices explicit, put $\beta=\min(0.04,\delta_0^2/2)$.
+=nineteenpieces |g_{2,\rm retained}|/H\le c^{M'-K_1\beta} :: @nineteenlow and @nineteenhigh with the turns, bounded lengths and the product upper estimate
+> |g_{2,\rm rays}|/H\le\mathcal P(c)e^{-c\kappa}\quad(\kappa>0) :: the strict margins and integrable tails as in @nineteenoutside
+> |g_2|/H\le 2c^{M'-K_1\beta} :: a fixed exponential dominates every fixed power
+The exponent $M'$ accounts for the product approximation, the lengths and the square-root prefactor on the retained pieces. It is independent of $K_1$. The threshold for sufficiently large $c$ in the last line may depend on that strength.
+=nineteensign K_1\beta>M'+M+1 :: impose this extra lower bound after choosing $\delta_0$
+> g(u)\ge c^{-M}H(1-2/c) :: @nineteenbaseline and @nineteenpieces
+> \ge\tfrac12 c^{-M}e^{-cA(b)} :: $c\ge4$ and $J(b)\ge0$
+Together with §19.2 we have proved nonnegativity from $b=0$ through $0.55$ and the inverse-polynomial lower bound times $e^{-cA(b)}$ there whenever $u\ge1$. The choices in the two proofs are compatible. First fix the small disk and $\delta_0$. Increase $K_1$ to meet the slope, center and turn requirements. Next fix $L_1$ for @nineteenmatch. All remaining restrictions apply only to how large $c$ must be.
+### One more displacement controls the high-energy tail
+An unbounded negative contribution from the remaining states could cancel all the terms in the positive range. A bound on the total negative part suffices. For example take $b=0.6$. The exponential in the coarse count just cancels the gain from shifting to height $1/2$. A further displacement by $1/c$ gives a factor independent of $c$.
+=nineteenextra \lambda c b/2=0.4\pi c\quad(b=0.6) :: insert $\lambda=4\pi/3$
+> \exp[-\lambda c b(1/2+1/c)]/\exp[-\lambda c b/2]=e^{-\lambda b} :: cancel the edge gain
+> =e^{-0.8\pi}\simeq0.08100 :: substitute the example value
+The gain survives if we can control the growth of the paired product over that extra distance. For a cell of midpoint $s$ and length $\ell$, put $w=s+\mathrm i\ell/16$. Its two factors are $T_w$ and $T_{\bar w}$ in the notation of §18.2. On the top edge their moduli are reciprocal.
+=nineteenedge |T_w(t+\mathrm i/2)T_{\bar w}(t+\mathrm i/2)|=1 :: the modulus calculation in @eighteenanswerthree
+> |B(t+\mathrm i/2)|=1 :: convergent product of the pairs
+Now move $z$ vertically a little. The factorization into hyperbolic tangents in @eighteentanh, applied to the displaced zeros in §18.2, lets us estimate the derivative due to a single zero at $\zeta$, one of $\pm w,\pm\bar w$. In the next calculation $z=t+\mathrm i y$ and $q=z-\zeta$. Use $|y-1/2|\le1/8$ and $\ell/16\le1/8$ for large $c$.
+=nineteenfactor \frac{d}{dq}\log\tanh(\pi q/2)=\pi/\sinh(\pi q) :: @eighteenlogder at any regular nonzero value of the factor
+> 1/4\le\operatorname{Im}q\le3/4 :: bounds on $y$ and the displacement of the zero
+> |\sinh(\pi q)|^2=\sinh^2(\pi\operatorname{Re}q)+\sin^2(\pi\operatorname{Im}q) :: @eighteenlogder
+> \ge\sinh^2(\pi\operatorname{Re}q)+1/2 :: minimum of the sine squared on that range
+> \ge\tfrac12\cosh^2(\pi\operatorname{Re}q) :: $\cosh^2 x=1+\sinh^2 x$
+> |\partial_y\log|\tanh(\pi q/2)||\le 2\sqrt2\,\pi e^{-\pi|t-\operatorname{Re}\zeta|} :: take the real part after multiplying the derivative by $\mathrm i$, then use $\cosh x\ge e^{|x|}/2$
+No pole or zero lies in this band. The sum of the four absolute derivatives is at most $C e^{-\pi||t|-s|}$. To sum them, group midpoints by integer distance $j$ from $|t|$. Each distance group uses at most two intervals of length one. Chapter 18 bounds the number of cells in each.
+=nineteenproduct \#\{s:j\le||t|-s|<j+1\}\le Cc(2+|t|+j) :: @eighteennumber, increase the constant for the end cells
+> \sum_s C e^{-\pi||t|-s|}\le C'c\sum_{j\ge0}(2+|t|+j)e^{-\pi j} :: group by distance
+> \le C''c(1+|t|) :: geometric series and its first moment
+> |\log|B(t+\mathrm i(1/2+h))||\le C''c|h|(1+|t|)\quad(|h|\le1/c) :: integrate from @nineteenedge, first for finite products and then pass to the limit
+The local uniform convergence on the wider strip was proved in §18.2. We now have the growth bound needed there for the contour in §19.1. Conjugation supplies the lower edge. In particular the analytic continuation used here is that of the product. The slit formula for $W$ is no longer needed.
+The linear bound on the logarithm still allows exponential growth along the new line. The quartic tilt restores integrability. For $|y|\le1$ use @nineteenstrip and reserve half of the negative quartic. The rest has a fixed upper bound, since it is a downward quadratic in $t^2$.
+=nineteenintegrable \operatorname{Re}J(t+\mathrm i y)\le1.06t^2-t^4/100 :: drop the nonpositive terms independent of $t$
+> \le C_0-t^4/200 :: maximize $1.06t^2-t^4/200$ over $t^2\ge0$
+> c^{K_1\operatorname{Re}J(t+\mathrm i y)}\le c^{K_1 C_0}e^{-t^4/200} :: $K_1\log c\ge1$
+> \int_{\mathbb R} e^{C''(1+|t|)-t^4/200}\,dt<\infty :: the fourth power dominates the linear term
+We can now move the Fourier line past the edge. Since $g_1$ stays nonnegative, the size of the second reading bounds the negative part of their difference.
+=nineteentail (-g(u))_+\le |g_2(u)| :: @nineteenread
+> \le\mathcal P(c)e^{-\lambda cb(1/2+1/c)} :: @nineteensaddle shifted by $1/2+1/c$, with @nineteenproduct and @nineteenintegrable
+> =\mathcal P(c)e^{-2\pi cb/3-\lambda b} :: collect the exponents
+> 4\pi R\sqrt u=4\pi\sqrt{c/12}\sqrt{cb^2/3} :: definitions
+> =2\pi cb/3 :: simplify for positive $b$
+The first exponential cancels the coarse count at the same energy. The count at the upper end of an energy bin is slightly larger than at its lower end. For $b>0.55$ we have $u>c/12=R^2$. Start successive unit bins at $U_j=0.55^2 c/3+j$ for integers $j\ge0$.
+=nineteensum 4\pi R(\sqrt{U_j+1}-\sqrt{U_j})=\frac{4\pi R}{\sqrt{U_j+1}+\sqrt{U_j}} :: rationalize
+> \le2\pi :: $\sqrt{U_j}\ge R$
+> \sum_{U_j\le u_i<U_j+1}(-g(u_i))_+\le\mathcal P(c)e^{2\pi}e^{-\lambda\sqrt{3U_j/c}} :: coarse count through $U_j+1$ and @nineteentail at $U_j$
+> \sum_{j\ge0}e^{-\lambda\sqrt{3U_j/c}}\le1+\int_0^\infty e^{-\lambda\sqrt{3u/c}}du :: decreasing function
+> =1+\frac{2c}{3}\int_0^\infty b e^{-\lambda b}\,db :: substitute $u=cb^2/3$
+> =1+\frac{2c}{3\lambda^2} :: integrate by parts
+Thus the available negative weight from the whole high-energy tail is bounded by a polynomial. This estimate permits some negative readings on the tail. It prevents their sum from concealing exponentially many more states near threshold than the tilted weight permits.
+## 19.4 | The light side
+We have bounded the possible cancellation from the heavy states by a polynomial. The light states pose a different problem. Their second reading uses a rapidly growing hyperbolic cosine. Its competition with the test weight leads to the inverse of the exponential in the light count.
+### A maximum that moves to the edge
+Write $u=-c\alpha^2/12$, with $0\le\alpha\le1$. A level halfway in this coordinate, $\alpha=1/2$, has
+=nineteenlightpoint u=-c/48 :: insert $\alpha=1/2$
+> \Delta=c/12-c/48=c/16 :: undo the shift
+> V_0(v)=1/4\ \Longleftrightarrow\ \sinh(\pi v)=\sin(\pi/4) :: invert on $0\le v\le b_0$
+> v=\operatorname{arsinh}(1/\sqrt2)/\pi\simeq0.20960 :: the point that will maximize the exponent
+Adding energy in $g_1$ moves the square root down the imaginary segment to zero and then out along the real axis. Along that whole path $A$ increases by §18.1. We can take its starting value out of the integral as an upper bound on the exponential. If $w$ denotes the added energy, the new squared coordinate is real on both parts of this path.
+=nineteenlightfirst [DEFINED] z_w^2=3w/c-\alpha^2/4 :: $b=\mathrm i\alpha/2$ before the addition
+> A(z_w)\ge A(\mathrm i\alpha/2) :: monotonicity on the path
+> J(z_w)=z_w^2-z_w^4/100\le C_0-z_w^4/200 :: bounded maximum of the other half as in @nineteenintegrable
+> |g_1(u)|\le\mathcal P(c)e^{-cA(\mathrm i\alpha/2)}\int_0^\infty (2+|z_w|)^C e^{-z_w^4/200}\frac{dw}{\sqrt w} :: §18.2 and $K_1\log c\ge1$
+The remaining integral is at most a constant times $\sqrt c$. For uniformity in $\alpha$ put $w=cr$. At large $r$ the negative exponent is quadratic in $r$.
+=nineteenlightcost dw/\sqrt w=\sqrt c\,dr/\sqrt r :: change variables
+> -1/4\le z_w^2\le3\quad(0\le r\le1) :: $0\le\alpha\le1$
+> 2r\le z_w^2\le3r\quad(r\ge1) :: $3r-1/4\ge2r$
+> \int_1^\infty(2+\sqrt{3r})^C e^{-4r^2/200}\frac{dr}{\sqrt r}<\infty :: Gaussian tail
+> |g_1(u)|\le\mathcal P(c)e^{-cA(\mathrm i\alpha/2)} :: absorb $\sqrt c$ and use integrability at zero
+For $g_2$ scale the positive square root by $\sqrt{c/3}$ as in @nineteensaddle. The hyperbolic cosine adds a linear term to the exponent. We locate its maximum before estimating the integral.
+=nineteenopt g_2(u)=2\sqrt{c/3}\int_0^\infty h(cv^2/3)\cosh(c\lambda\alpha v/2)\,dv :: @nineteenread at negative energy
+> [DEFINED] P_\alpha(v)=\lambda\alpha v/2-A(v) :: use $\cosh s\le e^s$ for $s\ge0$
+> P_\alpha'(v)=\lambda[\alpha/2-V_0(v)]\quad(0<v<b_0) :: §18.1
+> P_\alpha'(v)=\lambda(\alpha-1)/2\quad(v>b_0) :: linear real tail
+On the first interval $V_0$ rises strictly from zero to $1/2$. Thus for $0\le\alpha<1$ the maximum occurs at $v_*=V_0^{-1}(\alpha/2)$, with $v_*=0$ at $\alpha=0$. For the vacuum $\alpha=1$ the function increases to $b_0$ and then stays constant. We use the saddle identity for $\alpha<1$ and evaluate the constant tail directly for $\alpha=1$.
+=nineteenlight \sup_{v\ge0}P_\alpha(v)=\lambda v_* V_0(v_*)-W(v_*) :: $W$ real before contact
+> =-W(\mathrm i V_0(v_*)) :: @nineteensaddle at $b=v_*$, including $v_*=0$ where $V_0(0)=0$
+> =-A(\mathrm i\alpha/2) :: $W$ real on the imaginary segment
+> \sup_{v\ge0}P_1(v)=0=-A(\mathrm i/2) :: the linear parts cancel for every $v\ge b_0$
+> |g_2(u)|\le\mathcal P(c)e^{-cA(\mathrm i\alpha/2)}\int_0^\infty(2+v)^C e^{-v^4/200}\,dv :: §18.2, @nineteenopt and @nineteenintegrable
+> \le\mathcal P(c)e^{-cA(\mathrm i\alpha/2)} :: finite integral
+At the vacuum the leading exponential alone is constant over an infinite interval. The fourth power in the tilt gives an integrable bound there.
+### Counting without losing levels near the threshold
+A light bin may begin at any real dimension. Write $E(t)=cA(b(t))$ for the exponent at its lower end, with $b(t)$ as in §18.1. The variation bound @eighteenmove gives $|E(t')-E(t)|\le C$ if the two dimensions are at most a unit apart. On the closed light interval $E$ is the exponent $\mathcal L_c$ of @lightcount and @sevenhyp. For now take successive integer starts $j$ from zero through $\lfloor c/12\rfloor$ and let $t_j=\min(j+1,c/12)$.
+=nineteenbudget \#\{i:j\le\Delta_i\le t_j\}\le K_0(1+c)^d e^{E(t_j)} :: use the cumulative light cap at $t_j$
+> |g(u_i)|\le\mathcal P(c)e^{-E(t_j)+C}\quad(j\le\Delta_i\le t_j) :: @nineteenlightcost and @nineteenlight with bin variation
+> \sum_{u_i\le0}|g(u_i)|\le\mathcal P(c) :: multiply the last two bounds and include at most $1+\lfloor c/12\rfloor$ bins
+The closed bins may count endpoints twice, which is harmless in an upper bound on absolute values. At $u=0$ the reading is zero. Split the crossing sum into light labels, the nonnegative part we can count, and the far tail. Denote the middle set of labels by $M$.
+=nineteenmiddle [DEFINED] M=\{i:0<u_i\le0.55^2 c/3\} :: nonnegative readings by @nineteenzero, @nineteenmatch and @nineteensign
+> \sum_{i\in M}g(u_i)=-\sum_{u_i\le0}g(u_i)-\sum_{u_i>0.55^2 c/3}g(u_i) :: @nineteencross
+> \le\sum_{u_i\le0}|g(u_i)|+\sum_{u_i>0.55^2 c/3}(-g(u_i))_+ :: keep only possible increases
+> \le\mathcal P(c) :: @nineteenbudget and @nineteensum
+Now select any half-open unit bin $[t,t+1)$ with $t\ge0$. Among its labels retain first those in $M$ with $u_i\ge1$. Each contributes at least the weight at the bin start divided by a polynomial. Since all the other readings in $M$ are nonnegative, the bound on the sum over $M$ also bounds this subcollection.
+=nineteenpay g(u_i)\ge \mathcal P(c)^{-1}e^{-E(\Delta_i)} :: §19.2 and §19.3 for $i\in M$ with $u_i\ge1$
+> \ge\mathcal P(c)^{-1}e^{-E(t)-C} :: unit-bin variation
+> \#\{i\in M:u_i\ge1,\ t\le\Delta_i<t+1\}\le\mathcal P(c)e^{E(t)} :: divide the bound in @nineteenmiddle by the positive lower bound per label
+For $0<u_i<1$ a reading could be arbitrarily small. Use the injection of §18.1. It preserves distinct labels, including those of equal energy. This moves the entire subcollection to a bin where @nineteenpay applies.
+=nineteenmove 1<u_{j(i)}=u_i+1<2 :: one-level shift on the open interval
+> 2\le0.55^2 c/3 :: require sufficiently large $c$
+> t+1\le\Delta_{j(i)}<t+2 :: translate the half-open bin
+> \#\{i:0<u_i<1,\ t\le\Delta_i<t+1\}\le\mathcal P(c)e^{E(t+1)} :: inject and use @nineteenpay in the translated bin
+> \le\mathcal P(c)e^{E(t)} :: absorb the fixed variation factor
+Two further pieces can occur when the bin crosses a boundary. The light piece is covered by the cap up to the smaller of the threshold and $t+1$. In this case the truncated endpoint $t_L$ is within one unit of $t$.
+=nineteenlightbin [DEFINED] t_L=\min(t+1,c/12) :: here $t\le c/12$
+> \#\{i:u_i\le0,\ t\le\Delta_i<t+1\}\le\#\{i:\Delta_i\le t_L\} :: enlarge to a closed interval
+> \le\mathcal P(c)e^{E(t_L)} :: closed light count of §18.1
+> \le\mathcal P(c)e^{E(t)} :: unit-bin variation
+If there is a far-tail piece, the upper endpoint has shifted energy above $R^2$. At that endpoint the coarse exponent equals the linear branch.
+=nineteenlast U=t+1-c/12>0.55^2 c/3>R^2 :: whenever the bin meets the far tail
+> \#\{i:u_i\le U\}\le\mathcal P(c)e^{4\pi R\sqrt U} :: §18.1
+> 4\pi R\sqrt U=E(t+1) :: @eighteenhot on the real linear branch
+> \#\{i:u_i\le U\}\le\mathcal P(c)e^{E(t)} :: bin variation
+Adding the four bounds changes the polynomial only. These estimates count states with multiplicity regardless of whether two levels can be separated experimentally.
+!Result|An upper bound on every energy bin|Under A1901 and A1902, for all sufficiently large $c$ and every real $t\ge0$, the number of states in a bin of unit width obeys @nineteenbins. The polynomial is independent of the bin and the particular spectrum with the given light constants.
+=nineteenbins \#\{i:t\le\Delta_i<t+1\}\le\mathcal P(c)\exp[cA(b(t))] :: @nineteenlightbin for the light count, @nineteenpay, @nineteenmove and @nineteenlast
+A detector that resolves one unit can use this as a ceiling on multiplicity in its window. The bin could still be empty. Chapter 20 can now choose a different displacement for each energy range using only the lower end of its bin.
+## 19.5 | The unit-bin statement in the formal archive
+The analytic proof uses a Hilbert space in §18.1 to raise an energy by one unit. The specification for a proof checker retains only the consequence for the number of labels at the raised energy. We can describe the input by labeling the states, without giving the checker any field operators.
+### Multiplicity in a list of energies
+For example, suppose two different labels lie a quarter unit above the threshold. If there is only one label at the raised energy, the list of distinct frequencies would still exhibit the shifted value. A map preserving both original labels as distinct outcomes could not have that target.
+=nineteenlabels [DEFINED] u_1=u_2=1/4,\qquad u_3=5/4 :: three test entries in a list
+> u_1+1=u_2+1=u_3 :: both entries require the same new frequency
+> \#\{1,2\}=2>1=\#\{3\} :: a single label cannot receive an injection from two
+This is a test of one condition on the list. The three entries by themselves have no thermal inversion claim.
+!INPUT|A1903|
+A proof checker needs a precise predicate for a count. In particular the numerical convention for the cardinality of a set can assign zero to an infinite set if the result type contains only natural numbers. We require finiteness separately so that convention cannot turn an infinite count into a small one.
+=nineteenspec [DEFINED] \mathcal C(S,a)=[S\ \text{finite and}\ \#S\le a] :: both parts must hold
+> [DEFINED] u_i=\Delta_i-c/12,\quad w_i(y)=e^{-2\pi y u_i} :: one weight per label
+> [DEFINED] Z(y)=\sum_i w_i(y) :: sum over the label type
+The three assumptions on formal data have the following meanings. The finite thermal sums below require absolute summability, independently of any convention for the value of a divergent sum.
+=nineteendata [ASSUMED] c>0,\quad\Delta_i\ge0\quad(\text{all }i) :: thermal input in A1903
+> [ASSUMED] \sum_i |w_i(y)|<\infty,\quad Z(y)=Z(1/y)\quad(y>0) :: thermal convergence and inversion
+> [ASSUMED] \mathcal C(\{i:\Delta_i\le t\},K(1+c)^d e^{\mathcal L_c(t)})\quad(0\le t\le c/12) :: light input with the exponent of @lightcount and the cap of @sevenhyp
+> [ASSUMED] j:\{i:0<u_i<1\}\longrightarrow\{\text{all labels}\}\quad\text{injective} :: shift input
+> [ASSUMED] \Delta_{j(i)}=\Delta_i+1 :: only on this open domain
+The formal statement can now use real functions throughout. For $t$ above threshold take the positive real square root. For $t$ at or below threshold insert the light exponent directly. On the real part of the strip the definition of $A$ before contact amounts to integrating its derivative from zero.
+=nineteenreal [DEFINED] b=\sqrt{3(t-c/12)/c}\quad(t>c/12) :: real coordinate
+> A(b)=W(0)+\tfrac43\int_0^b\arcsin(\sinh(\pi s))\,ds\quad(0\le b<b_0) :: @nineteenlocal integrated on the real interval
+> A(b)=2\pi b/3\quad(b\ge b_0) :: §18.1, including contact
+> [DEFINED] E(c,t)=\begin{cases}\mathcal L_c(t)&0\le t\le c/12\\cA(b)&t>c/12\end{cases} :: real representation of the exponent in @nineteenbins
+### Which assertion remains open
+The order of the quantifiers prevents choosing an arbitrarily large constant after looking at a particularly crowded bin. First give any two real numbers $K,d$. The following is the target of the formal proof.
+=nineteentarget [DEFINED] B>0,\qquad p\ge0,\qquad c_0\ge1 :: constants sought as functions of $K,d$ alone
+> [DEFINED] S_t=\{i:t\le\Delta_i<t+1\} :: label set at a real $t\ge0$
+> \mathcal C(S_t,B(1+c)^p e^{E(c,t)}) :: required for every list satisfying @nineteendata with $c\ge c_0$ and every such $t$
+!LEDGER|R145|The formal proof of @nineteentarget is open. The implication from that assertion to the subsequent bound presumes its antecedent. The analytic proof in §§18.1–19.4 and the proof of the implication do not certify that antecedent in the formal system.
+A proof of an implication can accept a bin estimate as an argument without ever constructing it. The formal problem still includes constructing the analytic test, transferring inversion to its two readings, and proving the pointwise estimates. A detector reading and its multiplicity have the same meaning throughout. What remains unsettled here is the formal verification of the estimate.
+## exercises | Exercises
+### 1. A resolved interval
+Keep the frequency origin of @nineteenline. Divide the line into half-open bins of width $20$ Hz starting at integer multiples of $20$ Hz. Identify the bins containing the two ends of the quoted one-standard-uncertainty range. Decide where a reported value exactly $40$ Hz above the origin goes.
+### 2. Interchange of temperatures
+Take the Gaussian from @nineteengauss. Compare the single-level differences at $y$ and $1/y$ for $y>0$. Evaluate $g^{[1/2]}(1/4)$ from the example at $y=2$.
+### 3. Moving past the edge
+In the last step of @nineteensum replace the extra height $1/c$ by $\gamma/c$ with $0<\gamma\le1$. Compute the new integral. What happens to this estimate when $\gamma=0$?
+### 4. Labels and the shift
+A small portion of a spectrum has shifted energies $0,1/4,1/4,1,5/4,5/4,2$. Count the labels in $[0,1)$ and $[1,2)$ in shifted units. Identify the labels to which the shift assumption applies and give one valid matching.
+## solutions | Worked solutions
+<details><summary>1. A resolved interval</summary>
+A closed uncertainty interval can meet more than one half-open bin.
+=nineteenansone 20\le25<40 :: lower end in $[20,40)$ Hz
+> 40\le45<60 :: upper end in $[40,60)$ Hz
+> 40\in[40,60) :: the left endpoint is included
+</details>
+<details><summary>2. Interchange of temperatures</summary>
+Write $g^{[y]}$ for the Gaussian difference with thermal parameter $y$ in this solution.
+=nineteenanstwo g^{[1/y]}(u)=\sqrt{y/2}(e^{-2\pi u/y}-e^{-2\pi yu}) :: substitute the reciprocal in @nineteengauss
+> =-y\,g^{[y]}(u) :: reverse the order of subtraction and factor $y/\sqrt{2y}$
+> g^{[1/2]}(1/4)=-2g^{[2]}(1/4) :: take $y=2$
+> \simeq0.41272 :: @nineteenexample before rounding
+</details>
+<details><summary>3. Moving past the edge</summary>
+Only the extra damping changes. The product estimate still applies since the height stays within the band.
+=nineteenansthree \int_0^\infty e^{-\gamma\lambda\sqrt{3u/c}}du=\tfrac{2c}{3}\int_0^\infty b e^{-\gamma\lambda b}\,db :: same substitution as @nineteensum
+> =\tfrac{2c}{3(\gamma\lambda)^2}\int_0^\infty z e^{-z}\,dz :: put $z=\gamma\lambda b$
+> =\tfrac{2c}{3(\gamma\lambda)^2} :: integrate by parts
+At zero extra height the integrand on the left is one. Its integral diverges, so this summation no longer bounds the total negative weight.
+</details>
+<details><summary>4. Labels and the shift</summary>
+Number the seven labels in the order given. Equal energies leave their labels distinct.
+=nineteenansfour \{i:0\le u_i<1\}=\{1,2,3\} :: three labels, including zero
+> \{i:1\le u_i<2\}=\{4,5,6\} :: three labels, excluding two
+> \{i:0<u_i<1\}=\{2,3\} :: open shift domain
+> j(2)=5,\qquad j(3)=6 :: distinct targets of energy $5/4$
+</details>

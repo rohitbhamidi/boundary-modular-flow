@@ -1,0 +1,1046 @@
+# Distances on a disk and entropy on a time slice
+Return to the four ordered marks of §30.4. For all six intervals we now subtract the radial contribution at each end, using the same subtraction whenever a mark occurs. Suppose we measure the leading interval entropy $S_{ij}$ for each pair, in nats, in a theory of central charge $c>0$. Put $D_{ij}=\exp(3S_{ij}/c)$. In a class of time-symmetric geometries the two diagonals must satisfy $D_{13}D_{24}\ge D_{12}D_{34}+D_{23}D_{41}$. The same six numbers allow a converse test for realizing one quartet on a disk if we can choose the endpoint scales. A vacuum interpretation at unequal times has a further test when we observe more marks. To separate the geometric and physical inputs we first compute the numbers from distances alone.
+## 31.1 | The disk comparison and its equality case
+### A distance measurement and its resolution
+In the 85-site circuit of Lenggenhager and collaborators [^1], a pulse excited many modes at once. Which sites reached the same phase at the same time gave a way of testing distance. At early times the phase correlated more closely with hyperbolic distance in the simulated lattice than with Euclidean distance on the board. The mean frequency of the pulse sets the time scale of one cycle.
+=boardperiod [CITED] f=500\,\mathrm{kHz} :: discussion of Fig. 4b,c in [^1]
+> =500\cdot 10^3\,\mathrm{s}^{-1} :: convert kilohertz
+> 1/f=2\cdot10^{-6}\,\mathrm s :: reciprocal
+> =2\,\mathrm{\mu s} :: convert to microseconds
+Two microseconds is a time scale for interpreting the phase. The authors made a separate check by comparing sixteen measured eigenvalues to predictions from the lattice. They report relative discrepancies below two percent for almost all of them, with modes 14 and 15 the outliers. For a positive predicted value $\lambda$ that percentage has the following meaning for a reading $m$.
+=boarderror \vert m-\lambda\vert/\lambda<0.02 :: select a mode passing the comparison
+> \vert m/\lambda-1\vert<0.02 :: divide both terms inside the modulus
+> -0.02<m/\lambda-1<0.02 :: remove absolute value
+> 0.98<m/\lambda<1.02 :: add one
+The interval concerns measured eigenvalues compared with the lattice. It supplies no uncertainty on an ideal distance or on an entropy. Even an exact distance measured at two finite sites would require care when compared with the formula for endpoints at infinity.
+### Removing the two radial lengths
+A disk here is an open surface with the topology of the inside of a circle. Its ideal circle records directions of escape. No point of that circle lies at finite distance. Outside a compact interior, a collar consists of circles labeled by an outward coordinate $t$ with an angular coordinate $u$ on each. A hyperbolic cone of angle $\gamma$ has the metric $dr^2+\sinh^2r\,d\theta^2$ with $\theta$ taken modulo $\gamma$, and one tip at $r=0$. A missing angle $2\pi-\gamma>0$ is called a positive deficit.
+!INPUT|A3101|
+The radial part of the collar metric measures change in height exactly on a path of fixed angle. On any path in the collar the angular part can only increase length. Thus reaching arbitrarily high circles costs arbitrarily much length. We want to compare paths to different marks after accounting for this common cost.
+!INPUT|A3102|
+Write $d$ for the infimum of path lengths and $i_T=(T,i)$ for the point over mark $i$ at height $T$. At an interior point $o$ we also need the one-ended version of the subtraction. We define the following quantities subject to proving the limits.
+=ideallength [DEFINED] \ell_{ij}=\lim_{T,U\to\infty}(d(i_T,j_U)-T-U) :: two independent heights
+> D_{ij}=\exp(\ell_{ij}/2) :: convert additions to factors
+> \beta_i(o)=\lim_{T\to\infty}(d(o,i_T)-T) :: subtract only at the escaping end
+> t_i=\exp(\beta_i(o)/2) :: factor for the ray from $o$
+Each endpoint occurs once in each product of opposite pairs. Changing the subtracted length at a single endpoint therefore multiplies all three products by the same positive number. This invariance requires using the same subtraction every time the endpoint occurs.
+!LEDGER|R018|Under A3101 and A3102 the limits in @ideallength exist. For every cyclic quartet $D_{13}D_{24}\ge D_{12}D_{34}+D_{23}D_{41}$. Equality for every quartet holds exactly for the complete hyperbolic plane, allowing changes of boundary coordinate and radial subtraction. Equality in just one measurement does not give this conclusion. The four nearby directions after @coneratio give an example.
+### Two finite legs in the hyperbolic plane
+Two segments of lengths $a,b$ from the same point and the smaller angle $\phi$ between them make a hinge. We need the distance $d$ between their far ends. For example, take a right angle and both lengths $\log 2$ in the curvature $-1$ plane. The answer will be $\cosh d=25/16$. The measured ratio $\exp((d-a-b)/2)$ is then about $0.8311$. The ideal prediction at that angle is only about $0.7071$. We derive both values to find which direction of comparison survives.
+In the half-plane of Chapter 8 put $w_j=X_j+\mathrm i z_j$, $z_j>0$. Move the two points to a vertical line by @eightcenter and @eighttoaxis if necessary. Under the map in @eightmap of determinant $\Delta$, the squared separation and the product of depths pick up the same factor.
+=halfinvariant F(w_1)-F(w_2)=\Delta(w_1-w_2)/[(Cw_1+D)(Cw_2+D)] :: @mobdiff
+> \vert F(w_1)-F(w_2)\vert^2=\frac{\Delta^2\vert w_1-w_2\vert^2}{\vert Cw_1+D\vert^2\vert Cw_2+D\vert^2} :: square modulus
+> \operatorname{Im}F(w_1)\operatorname{Im}F(w_2)=\frac{\Delta^2 z_1z_2}{\vert Cw_1+D\vert^2\vert Cw_2+D\vert^2} :: multiply the depths from @eightmap
+> \frac{\vert F(w_1)-F(w_2)\vert^2}{\operatorname{Im}F(w_1)\operatorname{Im}F(w_2)}=\frac{\vert w_1-w_2\vert^2}{z_1z_2} :: divide
+This invariant lets us compute the distance on the vertical line and return to the original points. Denote the two new depths by $Z_1,Z_2$.
+=halfcosh d=\vert\log(Z_2/Z_1)\vert :: @vertical
+> \cosh d=\cosh(\log(Z_2/Z_1)) :: evenness
+> =\tfrac12(Z_2/Z_1+Z_1/Z_2) :: exponential definition
+> =1+(Z_2-Z_1)^2/(2Z_1Z_2) :: complete the square
+> =1+\vert w_1-w_2\vert^2/(2z_1z_2) :: @halfinvariant
+Moving the hinge vertex to $\mathrm i$ by translation and positive dilation puts it at the center in the disk of @diskcurve. These maps preserve angles since their derivatives multiply by nonzero complex numbers. A radial segment in that disk is minimizing by rotation of the real radius, which maps to a vertical segment. A drawing radius $p$ therefore corresponds to a leg of length $a$ given by the disk length element.
+=diskpolar a=\int_0^p2\,dq/(1-q^2) :: @diskcurve
+> =\int_0^p[(1+q)^{-1}+(1-q)^{-1}]\,dq :: partial fractions
+> =\log(1+p)-\log(1-p) :: integrate
+> =\log((1+p)/(1-p)) :: combine logs
+> e^a=(1+p)/(1-p) :: exponentiate
+> e^a-1=p(e^a+1) :: collect the terms in $p$
+> p=(e^a-1)/(e^a+1) :: divide
+> \cosh a=\tfrac12[(1+p)/(1-p)+(1-p)/(1+p)] :: substitute the exponentials
+> =(1+p^2)/(1-p^2) :: common denominator
+> \sinh a=\tfrac12[(1+p)/(1-p)-(1-p)/(1+p)] :: take the half difference instead
+> =2p/(1-p^2) :: common denominator
+> 2\,dp/(1-p^2)=da :: differentiate the integral
+> d(pe^{\mathrm i\theta})=e^{\mathrm i\theta}(dp+\mathrm i p\,d\theta) :: product rule
+> \vert d(pe^{\mathrm i\theta})\vert^2=dp^2+p^2d\theta^2 :: squared modulus
+> d\mathscr L^2=\frac{4(dp^2+p^2d\theta^2)}{(1-p^2)^2} :: @diskcurve
+> =\left(\frac{2\,dp}{1-p^2}\right)^2+\left(\frac{2p}{1-p^2}\right)^2d\theta^2 :: distribute
+> =da^2+\sinh^2a\,d\theta^2 :: substitute the radial differential and the hyperbolic sine above
+The angular coefficient gives the length per radian at a given distance from the center. With the second drawing radius $q$ corresponding to $b$, put $\zeta_1=p,\ \zeta_2=q e^{\mathrm i\phi}$. The change to disk coordinates also puts the angle into the distance formula.
+=diskhinge w_1-w_2=\frac{-2\mathrm i(\zeta_1-\zeta_2)}{(1+\zeta_1)(1+\zeta_2)} :: subtract the two fractions of @diskcurve
+> [DEFINED] B=\vert1+\zeta_1\vert^2\vert1+\zeta_2\vert^2 :: common denominator
+> \vert w_1-w_2\vert^2=4\vert\zeta_1-\zeta_2\vert^2/B :: square the modulus
+> 2z_1z_2=2(1-p^2)(1-q^2)/B :: multiply the depths from @diskcurve
+> \frac{\vert w_1-w_2\vert^2}{2z_1z_2}=\frac{2\vert\zeta_1-\zeta_2\vert^2}{(1-p^2)(1-q^2)} :: divide
+> \cosh d=1+\frac{2(p^2+q^2-2pq\cos\phi)}{(1-p^2)(1-q^2)} :: expand the squared modulus in @halfcosh
+> =\frac{(1+p^2)(1+q^2)-4pq\cos\phi}{(1-p^2)(1-q^2)} :: common denominator
+> =\cosh a\cosh b-\sinh a\sinh b\cos\phi :: @diskpolar
+For positive legs the product of their hyperbolic sines is positive. The cosine decreases strictly from zero angle to a straight angle. Thus the right side increases strictly, and so does the nonnegative distance. The two extreme distances fix the range where the angle can be recovered.
+=hingeends \cosh d(0)=\cosh a\cosh b-\sinh a\sinh b :: cosine of zero is one
+> =\cosh(a-b) :: hyperbolic difference identity
+> d(0)=\vert a-b\vert :: nonnegative inverse, including equal lengths
+> \cosh d(\pi)=\cosh a\cosh b+\sinh a\sinh b :: cosine of a straight angle is minus one
+> =\cosh(a+b) :: hyperbolic sum identity
+> d(\pi)=a+b :: nonnegative inverse
+The opposite distance ranges from the absolute difference of the legs to their sum. Three distances obeying the triangle inequalities, with both hinge lengths positive, thus determine a unique angle in the model. This is their comparison angle.
+The finite example can now be evaluated directly. Its cosine term vanishes at a right angle.
+=finiteexample \cosh(\log 2)=(2+1/2)/2 :: exponential definition
+> =5/4 :: sum
+> \cosh d=(5/4)^2 :: @diskhinge
+> =25/16 :: square
+> d=\operatorname{arcosh}(25/16) :: invert on nonnegative lengths
+> e^{(d-2\log2)/2}=e^{\operatorname{arcosh}(25/16)/2}/2 :: evaluate the subtraction factor
+> \simeq0.8311 :: numerical evaluation
+> \sin(\pi/4)=1/\sqrt2 :: half-angle value
+> \simeq0.7071 :: numerical evaluation
+The finite ratio exceeds the sine. The first bad step in trying to use the ideal formula at a finite cutoff is replacing this ratio by an upper bound of the sine of the half-angle.
+!LEDGER|R181|Rejected. Even in the hyperbolic plane, for finite $a,b>0$ and $0<\phi<\pi$, the proposed upper bound $e^{(d-a-b)/2}\le\sin(\phi/2)$ has the wrong sign.
+To see the sign for all such hinges set $r=\sin^2(\phi/2)$, strictly between zero and one, and $s=a+b$. The term that survives at large distance is a fraction of the growing exponential of the sum of the legs.
+=finitehinge \cosh d=\cosh(a-b)+2r\sinh a\sinh b :: @diskhinge with $\cos\phi=1-2r$
+> =r\cosh s+(1-r)\cosh(a-b) :: difference of the two hyperbolic cosines
+> 2\cosh d=r e^s+r e^{-s}+2(1-r)\cosh(a-b) :: expand the first cosine
+> 2\cosh(s+\log r)=r e^s+r^{-1}e^{-s} :: exponential definition
+> 2[\cosh d-\cosh(s+\log r)]=(r-r^{-1})e^{-s}+2(1-r)\cosh(a-b) :: subtract
+> =(1-r)[2\cosh(a-b)-(1+r)e^{-s}/r] :: factor
+If the comparison argument $s+\log r$ is nonpositive, the positive distance already exceeds it. Otherwise the last factor in brackets is positive by the following estimate.
+=finitestrict e^{-s}<r :: exponentiate $-s<\log r$
+> (1+r)e^{-s}/r<1+r :: multiply by a positive factor
+> 1+r<2 :: $r<1$
+> 2\le2\cosh(a-b) :: minimum of hyperbolic cosine
+> d>s+\log r :: @finitehinge and strict increase on the positive axis
+> d-s>\log r :: subtract $s$
+> (d-s)/2>\tfrac12\log r :: divide by two
+> e^{(d-s)/2}>\sqrt r :: exponentiate
+> =\sin(\phi/2) :: positive sine
+This strict finite inequality cannot supply the upper bound we seek. Instead we will keep the angle comparison at finite distances and evaluate its limit only after both points recede.
+### Shortest segments and polar coordinates
+We need shortest paths even when a long geodesic need not minimize. There are two existence questions. One asks if the infimum of lengths is attained between two points. The other asks if the shortest paths near a regular point can be labeled by their initial directions.
+!Prerequisite|Three properties of a length space|Distance in a length space is the infimum of curve lengths. Complete means every Cauchy sequence converges. Locally compact means each point has a neighborhood with compact closure. Proper means every closed bounded ball is compact. A minimizing segment parametrized by length preserves distance between any two values of its parameter.
+Each smooth point has a small closed coordinate disk on which metric length is bounded above and below by positive multiples of Euclidean length, since the two eigenvalues are continuous and hence have finite maxima and strictly positive minima on the closed disk. Paths leaving that disk have a positive minimum cost from the center. At a tip, rescale the angle to one full turn. The ratio $\sinh r/r$ tends to one, so the rescaled polar metric also has such bounds. Thus this length space is locally compact. A3101 gives completeness. Alexander, Kapovitch and Petrunin, Theorem 2.15 and Corollary 2.14 [^2], now give properness and then a minimizing segment between any two points.
+On a regular chart, a position $x$ and velocity $v$ evolve by @geoeq with the positive metric here. The connection formula @christoffel and speed calculation @eightconst use only symmetry, metric preservation and an invertible metric. These three requirements hold with the Riemannian metric and its symmetric metric connection. We explain why the equation gives usable coordinates near zero velocity.
+=geodesicflow [DEFINED] X=(x,v),\qquad G(X)=(v,-\Gamma(x)[v,v]) :: first order form of @geoeq, with both lower indices contracted
+> X(s)=X(0)+\int_0^sG(X(q))\,dq :: integral equation
+> \Vert G(Y)-G(Z)\Vert\le L\Vert Y-Z\Vert :: integrate the derivative on a compact convex box with $\Vert DG\Vert\le L$
+> \sup_{\vert s\vert\le\tau}\Vert X(s)-X(0)\Vert\le\tau\sup\Vert G\Vert :: bound the integral
+Choose initial data in a smaller box and choose the time so the last displacement fits inside the margin and $\tau L<1/2$. The same displacement bound holds for the integral with any trial path inside the box. The iteration of @flowode and the continuity estimate @twelvepathdiff apply in the vector norm. To differentiate in the starting data along a unit vector $e$, change those data by $h e$. Denote the resulting path and the original one by $X_h,X_0$. The scalar slope in @twelvequotient becomes a matrix.
+=geodesicder [DEFINED] B_h(q)=\int_0^1 DG(X_0(q)+u(X_h(q)-X_0(q)))\,du :: mean derivative
+> [DEFINED] Q_h=(X_h-X_0)/h :: path difference quotient
+> Q_h(s)=e+\int_0^s B_h(q)Q_h(q)\,dq :: @twelvequotient component by component
+> [DEFINED] Y(s)=e+\int_0^s DG(X_0(q))Y(q)\,dq :: unique solution by the same contraction $\tau L<1/2$
+> \Vert Q_h-Y\Vert_\infty\le 2\tau\Vert B_h-DG(X_0)\Vert_\infty\Vert Y\Vert_\infty :: norm estimate in @flowder
+> \longrightarrow0 :: uniform continuity of $DG$ on the box
+Here the two paths entering $B_h$ converge uniformly to $X_0$ as $h$ tends to zero, so their segment also approaches $X_0$ uniformly. The last convergence is uniform in direction because the displacement estimate in @twelvepathdiff depends only on the size of the change. The limit is linear in the initial change by uniqueness of the linear equation. Solving for all basis directions gives the derivative, continuous in the starting data by the bound in @geodesicder with $B_h$ replaced by the derivative along the perturbed path and $Q_h$ by its linearized solution. Adjoining their linear differential equations to the original system again gives a smooth right side. Repetition yields all higher derivatives. Finitely many short steps give these conclusions up to time one for sufficiently small initial velocities, since the trajectory at zero velocity stays put.
+Write $F_x(v)$ for position at time one starting at $x$ with velocity $v$. We can vary the starting point too. At zero velocity both velocity factors in the acceleration vanish, so even its first variation vanishes. A velocity variation $w$ with fixed initial position therefore gives the following change.
+=geodesiclinear \delta x''(s)=0 :: linearize the quadratic acceleration at rest
+> \delta x'(s)=w :: initial velocity variation
+> \delta x(s)=sw :: initial position variation zero
+> D_vF_x(0)w=w :: evaluate at time one
+The derivative at zero velocity is invertible. Here is the local inverse argument that lets us specify an endpoint instead of the initial velocity. For a smooth map $F$ with invertible derivative $A$ at $x_0$, fix a target $y$. In a small closed ball of radius $b$ about $x_0$, continuity gives $\Vert I-A^{-1}DF\Vert\le1/2$. Take $\Vert A^{-1}(y-F(x_0))\Vert<b/2$.
+=geodesicinverse [DEFINED] P_y(x)=x+A^{-1}(y-F(x)) :: correction using the linearized map
+> \Vert P_y(x)-P_y(z)\Vert\le\tfrac12\Vert x-z\Vert :: integrate its derivative
+> \Vert P_y(x)-x_0\Vert\le\tfrac12 b+\Vert A^{-1}(y-F(x_0))\Vert :: insert $P_y(x_0)$
+> <b :: choice of target
+> F(x)=y :: fixed point by the geometric iteration of @flowode
+> x(y)-x(y')=P_y(x(y))-P_y(x(y'))+A^{-1}(y-y') :: subtract the fixed point equations
+> \Vert x(y)-x(y')\Vert\le\tfrac12\Vert x(y)-x(y')\Vert+\Vert A^{-1}\Vert\Vert y-y'\Vert :: norm estimate above
+> \Vert x(y)-x(y')\Vert\le 2\Vert A^{-1}\Vert\Vert y-y'\Vert :: absorb the half
+The last bound converts a remainder small compared with the change of input into one small compared with the change of target. Throughout the ball $DF$ is invertible since $A^{-1}DF$ differs from the identity by norm at most one half. In finite dimensions the resulting trivial kernel suffices. For $\delta x=x(y+\delta y)-x(y)$ we get
+=geodesicinvder \delta y=DF(x)\delta x+o(\Vert\delta x\Vert) :: differentiate the forward map
+> =DF(x)\delta x+o(\Vert\delta y\Vert) :: @geodesicinverse
+> \delta x=DF(x)^{-1}\delta y+o(\Vert\delta y\Vert) :: multiply by the bounded inverse at $x$
+The derivative of the inverse is smooth as far as the inverse itself is smooth, by the formula for inverse matrices. Induction gives all orders. For the map $(x,v)\mapsto(x,F_x(v))$ the diagonal blocks at $(x_0,0)$ are both identities and the upper right block is zero. Thus the conclusion works for all initial and final points in a common small neighborhood.
+Choose orthonormal axes at the center $x$ and use $v=r(\cos\theta,\sin\theta)$. The curve $\sigma(r,\theta)=F_x(v)$ at fixed angle is a unit-speed geodesic by rescaling the time in @geoeq and using @eightconst. Denote its two derivatives by $U=\partial_r\sigma$ and $V=\partial_\theta\sigma$. The covariant derivative $\nabla$ adds the connection term of Chapter 8 when differentiating a vector. Its two orders on the derivatives of the position agree because ordinary mixed derivatives agree and the lower connection indices are symmetric.
+=geodesicorth \partial_r\langle U,V\rangle=\langle\nabla_r U,V\rangle+\langle U,\nabla_r V\rangle :: metric preservation
+> =\langle U,\nabla_r V\rangle :: the radial curve is a geodesic
+> =\langle U,\nabla_\theta U\rangle :: interchange the two directions
+> =\tfrac12\partial_\theta\langle U,U\rangle :: metric preservation
+> =0 :: unit speed
+> \langle U,V\rangle=0 :: $V=0$ at the center
+Thus the local metric is $dr^2+J(r,\theta)^2d\theta^2$, where $J$ is the length of $V$. Put $e(\theta)=(\cos\theta,\sin\theta)$ in the orthonormal frame at the center. The angular velocity vanishes there, so we divide out one radius before taking the limit.
+=polarorigin V=D_v F_x(r e(\theta))[r e'(\theta)] :: chain rule
+> V/r=D_v F_x(r e(\theta))[e'(\theta)] :: linearity
+> V/r\longrightarrow e'(\theta) :: smooth dependence and @geodesiclinear
+> J(r,\theta)/r\longrightarrow1 :: take the metric norm of the unit limiting direction
+> J_r(0,\theta)=1 :: right difference quotient with $J(0,\theta)=0$
+The quotient of angular velocity by radius extends smoothly by the second line. Its norm stays positive near the center. Thus $J$ is smooth from the right and positive at sufficiently small positive radii.
+A path from the center to radius $r$ has length at least $r$, with equality only for monotone radial motion. The same length test applies to a minimizing segment given in the metric sense. Its coordinates away from the center are locally Lipschitz by the metric bounds, and on each small subarc the variation of radius is bounded by length. If the angle changes between two points of a subarc bounded away from the center, use a positive lower bound for $J$ there. The Euclidean displacement in radius and angle scaled by this bound strictly exceeds the radial displacement alone. This strict lower bound holds for the subarc by subdividing inside the chart and summing the local distance bounds. Returning to the center would also increase length. A path exiting a larger coordinate ball costs at least that larger radius. By shrinking the common neighborhood of the two endpoints we therefore obtain the unique short minimizing segment, radial about its starting point. Every interior portion of a minimizing line away from tips consequently satisfies the smooth equation.
+### Curvature and the hinge angle
+In an orthonormal frame on a surface the Gaussian curvature $K$ is the component $R_{1212}$ with @curvature's sign. Swapping the last two indices changes the sign by that formula. For the first pair we need metric preservation. First identify the curvature map acting on a smooth vector field $U$. In commuting coordinates $r,\theta$ write $\nabla_j U=\partial_j U+\Gamma_j U$, using the matrix of connection coefficients for direction $j$.
+=curvatureaction \nabla_r\nabla_\theta U=(\partial_r+\Gamma_r)(\partial_\theta U+\Gamma_\theta U) :: apply the two operators
+> =\partial_r\partial_\theta U+(\partial_r\Gamma_\theta)U+\Gamma_\theta\partial_r U+\Gamma_r\partial_\theta U+\Gamma_r\Gamma_\theta U :: product rule
+> \nabla_\theta\nabla_r U=\partial_\theta\partial_r U+(\partial_\theta\Gamma_r)U+\Gamma_r\partial_\theta U+\Gamma_\theta\partial_r U+\Gamma_\theta\Gamma_r U :: interchange the two coordinates
+> (\nabla_r\nabla_\theta-\nabla_\theta\nabla_r)U=(\partial_r\Gamma_\theta-\partial_\theta\Gamma_r+\Gamma_r\Gamma_\theta-\Gamma_\theta\Gamma_r)U :: subtract, canceling commuting partials
+> =\mathcal R_{r\theta}U :: @eightcurvmatrix
+The curvature map records the change when the derivative order is reversed. For a scalar inner product the two ordinary derivative orders agree. Applying the product rule twice therefore constrains the map on the two vector slots. Take another smooth field $V$ and collect the terms with one derivative on each field in $B$.
+=curvaturepair \partial_\theta\langle U,V\rangle=\langle\nabla_\theta U,V\rangle+\langle U,\nabla_\theta V\rangle :: metric preservation
+> [DEFINED] B=\langle\nabla_\theta U,\nabla_r V\rangle+\langle\nabla_r U,\nabla_\theta V\rangle :: cross terms
+> \partial_r\partial_\theta\langle U,V\rangle=\langle\nabla_r\nabla_\theta U,V\rangle+B+\langle U,\nabla_r\nabla_\theta V\rangle :: metric preservation on each term
+> \partial_\theta\partial_r\langle U,V\rangle=\langle\nabla_\theta\nabla_r U,V\rangle+B+\langle U,\nabla_\theta\nabla_r V\rangle :: interchange the coordinates, exchanging the two summands of $B$
+> 0=\langle(\nabla_r\nabla_\theta-\nabla_\theta\nabla_r)U,V\rangle+\langle U,(\nabla_r\nabla_\theta-\nabla_\theta\nabla_r)V\rangle :: subtract and use commuting scalar partials
+> =\langle\mathcal R_{r\theta}U,V\rangle+\langle U,\mathcal R_{r\theta}V\rangle :: @curvatureaction
+Lowering the output index in @curvature means pairing it with the other vector. The two terms therefore give opposite signs for opposite orders in the first pair. To check that the component used for curvature does not depend on our orthonormal axes, hold either pair fixed. Call the resulting bilinear form on the other pair $F$. Its diagonal is zero and reversing the pair negates it.
+=curvatureframe F(ae_1+be_2,ce_1+de_2)=ad F(e_1,e_2)+bc F(e_2,e_1) :: expand with zero diagonal
+> =(ad-bc)F(e_1,e_2) :: reverse the second pair of arguments
+> R(e'_1,e'_2,e'_1,e'_2)=(\det O)R(e_1,e_2,e'_1,e'_2) :: change the first pair by the orthogonal matrix $O$
+> =(\det O)^2R_{1212} :: apply the identity to the last pair as well
+> =R_{1212} :: $\det(O^{\rm T}O)=1$
+Thus the curvature has the same value in every orthonormal frame, including a radial unit vector paired with the normalized angular vector.
+The angular distance between two nearby rays is governed by this curvature. In the polar metric the radial entry is constant and only the squared angular coefficient varies. Denote differentiation in the radial direction by a prime.
+=polarconnection \Gamma^r_{\theta\theta}=-\tfrac12\partial_r(J^2) :: @christoffel
+> =-JJ' :: power rule
+> \Gamma^\theta_{r\theta}=\tfrac12 J^{-2}\partial_r(J^2) :: @christoffel
+> =J'/J :: simplify
+> \Gamma^r_{rr}=\Gamma^r_{r\theta}=\Gamma^\theta_{rr}=0 :: constant radial entry and zero mixed entry
+> R^r{}_{\theta r\theta}=\partial_r(-JJ')-(-JJ')(J'/J) :: @curvature with the zero entries
+> =-(J')^2-JJ''+(J')^2 :: product rule
+> =-JJ'' :: cancel
+> K=-JJ''/J^2 :: normalize each angular vector by $J$
+> =-J''/J :: divide
+This calculation allows the angular coefficient to depend on the direction too. At curvature minus one the model coefficient $\sinh r$ solves the resulting radial equation with the same initial data. Compare the two by differentiating the numerator in the derivative of their ratio.
+=polarcomparison [DEFINED] W=J'\sinh r-J\cosh r :: numerator
+> W'=J''\sinh r+J'\cosh r-J'\cosh r-J\sinh r :: product rule
+> =(J''-J)\sinh r :: cancel
+> =-(K+1)J\sinh r :: @polarconnection
+> \le0 :: A3101 on the regular ball
+> W(r)\le0 :: $W(0)=0$
+> (J/\sinh r)'=W/\sinh^2 r :: quotient rule
+> \le0 :: positive denominator
+> J/\sinh r\le1 :: both first derivatives at zero are one
+> J\le\sinh r :: multiply by the model coefficient
+If the curvature at the center exceeds minus one, smoothness makes $K+1$ positive throughout a small ball. The derivative of the numerator is therefore strictly negative for every positive radius in that ball. The angular length is then strictly smaller than in the model.
+Take two nearby radial endpoints. Draw the hyperbolic segment with those radial lengths and angle and transfer its polar coordinates to our ball. The model segment stays there for sufficiently small endpoints, since its length is at most the sum of the radii. For a segment through the origin transfer the two radial pieces. All other paths have their length bounded by comparing speeds.
+=polartransfer \dot r^2+J^2\dot\theta^2\le\dot r^2+\sinh^2r\,\dot\theta^2 :: @polarcomparison
+> \sqrt{\dot r^2+J^2\dot\theta^2}\le\sqrt{\dot r^2+\sinh^2r\,\dot\theta^2} :: nonnegative roots
+> L_{\rm transferred}\le d_{\rm model} :: integrate along the model segment
+> d_{\rm actual}\le d_{\rm model} :: take the infimum on our surface
+The actual comparison angle can thus be no larger than the angle between the rays, by strict increase in @diskhinge. When $K>-1$ throughout a small ball and the angle is strictly between zero and a straight angle, the model chord has a changing angular coordinate somewhere. The speed inequality is strict on an interval. In particular equal short legs then give strict angle comparison.
+### Cone points and the global comparison
+!Prerequisite|Local angle test|For a complete length space, take a center and three other points near it. Compare each of the three pairs of directions at the center by using their three distances in the plane of curvature minus one. A local lower curvature bound in this sense requires the three comparison angles to add to at most a full turn for every such quadruple in a neighborhood of each point. The center also varies within that neighborhood. [^2]
+At a regular point the joint choice of small radii above lets us apply @polartransfer at every center in a sufficiently small neighborhood. The actual three angles sum to at most a full turn. In cyclic order each smaller angle is no larger than the corresponding one of the three consecutive gaps, whose sum is a full turn. The comparison angles pass the same test.
+Near a tip of angle $\gamma<2\pi$, choose the points so close that leaving the cone chart is longer than going by the tip. For two positive radii the shortest angular separation is at most $\gamma/2<\pi$. Unroll that sector in the model plane. Its chord stays inside the sector, since each boundary geodesic separates the plane and a geodesic returning to cross the same boundary twice would contradict the unique segment of Chapter 8. The chord misses the tip and is shorter than the route by the tip by @diskhinge. Conversely any minimizer must miss the tip. Lifting its angle continuously gives a hyperbolic geodesic segment. The angular change has magnitude less than $\pi$, because points on opposite radial rays can be joined by a geodesic only through the center. The smallest absolute angular change among lifts thus gives exactly the cone distance. The same shortcut on short pieces excludes any passage through a tip on a longer minimizing line.
+For a center at the tip the comparison angles are the shorter angular separations. Their sum is at most $\gamma$. For a regular center near the tip, choose the lift of each endpoint within $\gamma/2$ of the center's angular coordinate. Its distance to the center agrees with its model distance. For two positive radii let $\delta$ be the absolute difference between the chosen lifts of two endpoints. For an endpoint at the tip, its distance to every point is just the radius, so it needs no angle choice.
+=conedifference 0\le\delta\le\gamma :: both lifts in a common interval of width $\gamma$
+> \gamma-\delta\le2\pi-\delta :: angle deficit
+> \min(\delta,\gamma-\delta)\le\min(\delta,2\pi-\delta) :: take the smaller with $\delta$
+> d_{\rm cone}\le d_{\rm lifted} :: @diskhinge at the tip with fixed radial lengths
+The actual distance between the two endpoints is therefore bounded by the distance of their lifts in the plane. Applying @diskhinge now at the lifted regular center bounds the three comparison angles by the three planar angles there. Their sum is again at most a full turn.
+Theorem 8.30(1) of [^2] identifies this neighborhood test with the local lower bound. Theorem 8.31 of [^2] gives the global bound since our length space is complete. Theorem 8.14(b,c) of [^2] then applies to every minimizing hinge, with no perimeter restriction at curvature minus one. Write $\widetilde\phi(a,b)$ for its comparison angle and $\phi$ for the angle between the actual initial directions at a regular center.
+=globalangle \widetilde\phi(a,b)\le\phi :: hinge comparison, Theorem 8.14(c), or the short-leg argument below
+> \widetilde\phi(a',b)\le\widetilde\phi(a,b)\quad(a'\ge a>0) :: Theorem 8.14(b) on the first side for $a'>a$, identity for $a'=a$
+> \widetilde\phi(a',b')\le\widetilde\phi(a',b)\quad(b'\ge b>0) :: Theorem 8.14(b) on the second side for $b'>b$, identity for $b'=b$
+Shortening either minimizing leg with the other fixed can only increase the comparison angle or leave it unchanged. Shorten both legs into the same regular ball and apply @polartransfer there. This bounds the comparison angle from above by the ordinary initial angle. In the other direction, extending the minimizing legs toward infinity gives a lower bound on the finite comparison angles. We will use both bounds in the equality case.
+### Escape toward a boundary mark
+On a high circle in the collar, a tiny change in angle can represent a large distance. To use points of a minimizing line in place of the prescribed radial cutoffs we need the error in length to go to zero. We first bound how far in angle a segment staying high can travel. Then we sharpen that bound along an escaping ray.
+Choose $t_0$ sufficiently large that, for $t\ge t_0$, $0<h_*\le h\le h^*$ and $1+\partial_t\log h\ge1/2$. These constants exist by A3101 and compactness of the angular circle. Write $H=e^t h$ and let dots denote derivatives in arc length $s$. The radial connection in @polarconnection used only a unit radial entry, zero cross term and a squared angular entry. It therefore works in the collar.
+=collaraccel \ddot t=H(\partial_tH)\dot u^2 :: @geoeq with $\Gamma^t_{uu}=-H\partial_t H$
+> =(\partial_t\log H)H^2\dot u^2 :: logarithmic derivative
+> =(\partial_t\log H)(1-\dot t^2) :: unit speed
+> =(1+\partial_t\log h)(1-\dot t^2) :: differentiate $\log H=t+\log h$
+> \ge\tfrac12(1-\dot t^2) :: choice of height
+> \ge0 :: $\vert\dot t\vert\le1$
+Thus height has nondecreasing slope along any segment staying in the collar. Starting at a minimum, use the outward direction on either side, with $s=0$ at height $m$ and $\dot t(0)\ge0$. An endpoint minimum requires only one outward leg. We compare the slope with $w(s)=\tanh(s/2)$, which starts at zero.
+=collarslope w'=(1-w^2)/2 :: differentiate
+> (\dot t-w)'\ge (w^2-\dot t^2)/2 :: subtract from @collaraccel
+> =-(\dot t+w)(\dot t-w)/2 :: factor
+> [DEFINED] J_0(s)=\exp\left(\int_0^s(\dot t+w)/2\,dq\right) :: integrating factor, integrand evaluated at $q$
+> (J_0(\dot t-w))'=J_0[(\dot t-w)'+(\dot t+w)(\dot t-w)/2] :: product rule
+> \ge0 :: factored inequality
+> J_0(\dot t-w)\ge0 :: initial value nonnegative
+> \dot t\ge\tanh(s/2) :: divide by the positive factor
+> t(s)\ge m+2\log\cosh(s/2) :: integrate
+Even starting horizontally, the path eventually points outward. In particular its possible angular travel is bounded independently of how long we follow it. We count angular change on a continuous lift, before reduction modulo a turn.
+=collardrift \vert\dot u\vert=\sqrt{1-\dot t^2}/H :: unit speed
+> \le e^{-t}/h_* :: numerator at most one
+> \le e^{-m}\cosh^{-2}(s/2)/h_* :: @collarslope
+> \int_{\rm leg}\vert\dot u\vert\,ds\le\frac{e^{-m}}{h_*}\int_0^\infty\cosh^{-2}(s/2)\,ds :: enlarge the positive integral
+> =2e^{-m}/h_* :: primitive $2\tanh(s/2)$
+> \int_{\rm segment}\vert\dot u\vert\,ds\le4e^{-m}/h_* :: at most two outward legs
+For two distinct limiting angles their circular separation stays bounded below by a positive number. Hence the minimum height along a joining segment cannot tend to infinity. The same compact interior therefore meets all minimizing segments once their endpoints are close enough to those two distinct marks.
+We can now justify the independent limits in @ideallength. Extend one radial endpoint from $T$ to $T'\ge T$. For a minimizing segment reaching some height at most $M$ below both endpoints, count the inward and outward travel separately.
+=collarminimum d(i_{T'},j_U)\le T'-T+d(i_T,j_U) :: extend the old path radially
+> d(i_{T'},j_U)-T'-U\le d(i_T,j_U)-T-U :: subtract the two new heights
+> d(i_T,j_U)\ge(T-M)+(U-M) :: radial changes on the two outer legs
+> d(i_T,j_U)-T-U\ge-2M :: subtract the two old heights
+The drift bound gives a single such $M$ for all high endpoints at the chosen angles. Extension at the other end gives the same monotonicity in its height. The infimum is finite, and beyond any pair approaching the infimum both larger heights keep the expression just as close. This proves the two-variable limit. From a fixed point $o$ choose a circle enclosing it. The one outer leg gives a lower bound by minus that circle's height after subtraction, and the same extension argument proves the one-variable limit.
+### Minimizing lines and their ends
+A minimizing line means a curve defined on the whole real length axis, minimizing between every two of its points. Take segments between the two cutoff points and let both heights increase to infinity. Use time zero at a point of each segment in the common compact set. The two remaining lengths tend to infinity because each segment must cover the height difference from that fixed set to its corresponding cutoff. For any bounded interval of parameters the images lie in a common compact ball by properness. Take converging subsequences at successive rational parameters and then the diagonal subsequence. Distances between parameter values equal their differences in absolute value. A finite fine mesh of rationals thus gives uniform convergence on each bounded interval and a limiting minimizing line.
+Each tail of the line leaves every compact set, since its distance from its origin is elapsed length. It therefore crosses arbitrarily high levels. An outward crossing at a high level persists on nearby segments by uniform convergence just before and after that crossing. Once a segment crosses outward its height continues to increase by @collaraccel. Its remaining angular variation is bounded by the one-leg estimate in @collardrift starting at the crossing. The same estimate holds on the limiting line. Sending the level to infinity identifies each limiting end with its prescribed mark. This argument works also when the cutoff angles themselves approach the two distinct marks.
+On any such line we need a stronger estimate than convergence of angles. Restart the arc length parameter on an outward leg. The radial speed deficit controls how much angular motion remains at a fixed physical scale.
+=collardeficit 0\le1-\dot t\le1-\tanh(s/2) :: @collarslope
+> =2/(e^s+1) :: exponential formula
+> \le2e^{-s} :: decrease the denominator
+> 1-\dot t^2=(1-\dot t)(1+\dot t) :: factor
+> \le4e^{-s} :: $1+\dot t\le2$
+> \vert\dot u\vert\le 2e^{-t-s/2}/h_* :: unit speed as in @collardrift
+The first bound is integrable, so the excess of length over height approaches a finite limit. Let $s_T$ be the parameter where the ray meets the circle of height $T$. On the part beyond that circle we may bound the radial exponential using just $T$.
+=collarjoin \int_{s_T}^\infty\vert\dot u\vert\,ds\le\frac{2e^{-T}}{h_*}\int_{s_T}^\infty e^{-s/2}\,ds :: @collardeficit
+> =4e^{-T-s_T/2}/h_* :: integrate
+> d(\sigma(s_T),i_T)\le e^T h^*\int_{s_T}^\infty\vert\dot u\vert\,ds :: join along the circle to the limiting angle
+> \le4(h^*/h_*)e^{-s_T/2} :: substitute
+> \longrightarrow0 :: $s_T\to\infty$
+Here $\sigma$ denotes the escaping ray to $i$. The physical distance to the radial point goes to zero despite the growing length per radian. Hence moving the ends of a distance measurement from the line to the prescribed radial points changes it by a vanishing amount by the triangle inequality.
+On a line with ends $i,j$ choose any point $o$ as origin. Write $a_T,b_U$ for the lengths on its two sides up to the high circles. Since every subsegment minimizes, the distance along the whole segment is the sum of these two lengths.
+=idealadd a_T=d(o,i_T)+o(1),\quad b_U=d(o,j_U)+o(1) :: @collarjoin on the two rays
+> d(i_T,j_U)=a_T+b_U+o(1) :: @collarjoin on the full segment
+> d(i_T,j_U)-T-U=(a_T-T)+(b_U-U)+o(1) :: group by endpoint
+> \ell_{ij}=\beta_i(o)+\beta_j(o) :: @ideallength and the first line
+> D_{ij}=t_i t_j :: exponentiate half the sum
+This identity holds on every minimizing line for those endpoints. Different choices, if present, give the same product.
+### The crossing of the diagonals
+A minimizing line is injective since it preserves all distances in its parameter. It has no interior accumulation from either infinite tail. With its two distinct ideal ends added it is a simple arc in the closed disk. We give the separation argument because it is also useful when a comparison curve has several components.
+!Prerequisite|Crossing parity|Record a crossing of a smooth arc by changing a binary label from zero to one or back. The parity of a count is the remainder after division by two. Parities add when paths are joined. Paths are taken transverse to the arc, meaning that at each crossing their tangents point in different line directions.
+A small disk at any interior point either misses the line or is cut by one piece into two sides. In the latter case use local coordinates straightening that piece, possible by @geodesicinverse since its velocity is nonzero. No distant piece can intrude by injectivity and escape of the tails. Inside such a disk the parity of crossings just compares the two endpoint sides. A loop in the open disk contracts to a point by using plane coordinates on the topological disk. Subdivide this continuous contraction into a fine grid of triangles, so each image lies within one of these small charts. Such a mesh exists by compactness, since otherwise shrinking triangles violating the requirement have a subsequence converging to one point with its image in an open chart.
+Move the finitely many mesh vertices off the line by arbitrarily small amounts. Replace each shared edge once by short transverse pieces staying within all charts for its incident faces. This is possible by covering the edge by smaller straightening charts within that open intersection and joining successive nearby points by straight pieces there. Keep any given transverse outer path subdivided on the boundary. Each triangle has even crossing count around it. Internal edges count twice, so the original loop has even parity. Thus crossing parity from a fixed base point defines a side independent of the path chosen.
+Points with the same label can be joined without crossing. Along a connecting path remove two successive crossings by going instead just alongside the compact segment of the line between them. The same side can be followed throughout because overlapping straightening charts identify the sides continuously, and the segment is an interval. Repeat for the finitely many crossings. Both sides occur in a chart at the line. On sufficiently high circles there is one crossing on each tail and no others by monotone height and compactness of the middle piece. Thus the two ideal boundary arcs complementary to its ends have opposite labels.
+A minimizing line with alternating ends must cross it. A tangency would identify both lines by uniqueness for @geodesicflow, since neither meets a tip. If they crossed twice, their pieces between the two crossings would have equal length, the distance between those points. Replacing one piece by the other inside a slightly longer segment would leave the length minimal but create a corner. The unique smooth short minimizer in a regular chart forbids that corner. We have one transverse crossing $o$ for any choices of the diagonals $13$ and $24$.
+%hinges31
+The marked angle in Figure 31.1 is between the rays to 1 and 2. The ray to 3 continues the one from 1 through the crossing, and the ray to 4 continues the one from 2. Thus one angle and its supplement describe all four adjacent pairs. Opposite angles agree since reversing both tangent vectors preserves their inner product. Reversing just one negates that product and takes the angle to its supplement.
+### The angle after both cutoffs are removed
+Take points on rays to adjacent marks $i,j$ at distances $a,b$ from $o$. Write $T,U$ for their heights, $d$ for their mutual distance and $\phi_{ij}$ for the angle at $o$. The sum of these two radial lengths need not be a minimum between the points. Subtract it from the measured distance.
+=raydifference d-a-b=(d-T-U)-(a-T)-(b-U) :: add and remove the two heights
+> \longrightarrow \ell_{ij}-\beta_i(o)-\beta_j(o) :: @collarjoin on the two rays and @ideallength
+> e^{d-a-b}\longrightarrow D_{ij}^2/(t_i^2t_j^2) :: exponentiate
+Since the subtracted distance has a finite limit while the two lengths grow, the distance grows without bound. In the comparison triangle divide by the growing exponential of the sum of the legs. This also deals with very different cutoff rates.
+=idealhinge \sin^2(\widetilde\phi(a,b)/2)=\frac{\cosh d-\cosh(a-b)}{2\sinh a\sinh b} :: solve the first line of @finitehinge for the comparison angle
+> =\frac{2e^{-a-b}\cosh d-2e^{-a-b}\cosh(a-b)}{4e^{-a-b}\sinh a\sinh b} :: scale numerator and denominator
+> =\frac{e^{d-a-b}(1+e^{-2d})-2e^{-a-b}\cosh(a-b)}{4e^{-a-b}\sinh a\sinh b} :: expand the term containing $d$
+> =\frac{e^{d-a-b}(1+e^{-2d})-e^{-2a}-e^{-2b}}{4e^{-a-b}\sinh a\sinh b} :: expand the term containing $a-b$
+> =\frac{e^{d-a-b}(1+e^{-2d})-e^{-2a}-e^{-2b}}{(1-e^{-2a})(1-e^{-2b})} :: expand the two hyperbolic sines
+> \longrightarrow D_{ij}^2/(t_i^2t_j^2) :: @raydifference and all three distances diverge
+> D_{ij}^2/(t_i^2t_j^2)\le\sin^2(\phi_{ij}/2) :: @globalangle and monotonicity on the half-angle range
+> D_{ij}/(t_i t_j)\le\sin(\phi_{ij}/2) :: both sides nonnegative
+> D_{ij}\le t_i t_j\sin(\phi_{ij}/2) :: multiply by the two ray factors
+At a right angle in the model the limiting ratio is the sine of half a right angle, as claimed in @finiteexample. The correction that made the finite ratio larger has disappeared. In a general disk the comparison angle can also have decreased along the rays.
+The two diagonals contain the crossing, so their product gives exactly the four ray factors by @idealadd. Denote this positive product by $P$ and the angle between the first two rays by $\phi$.
+=diskcomparison P=D_{13}D_{24} :: definition
+> =t_1t_2t_3t_4 :: multiply the two diagonal identities
+> D_{12}D_{34}\le P\sin^2(\phi/2) :: multiply the two equal-angle bounds of @idealhinge
+> D_{23}D_{41}\le P\sin^2((\pi-\phi)/2) :: multiply the supplementary pair
+> =P\cos^2(\phi/2) :: complementary sine
+> D_{12}D_{34}+D_{23}D_{41}\le P(\sin^2(\phi/2)+\cos^2(\phi/2)) :: add
+> =P :: square identity
+> =D_{13}D_{24} :: restore the two observed diagonals
+The supplementary angles give a squared sine and a squared cosine of the same half-angle. They sum to one. Thus the sum of the two opposite-side products cannot exceed the diagonal product. For a detector able to compare all six lengths after the common subtraction, this is a test with no fitted crossing point. For example, four equally spaced directions through the center in the hyperbolic plane contribute one half from each pair after division by the product of the diagonals.
+### Equality determines the crossing
+Suppose every quartet gives equality. All four factors bounded in @idealhinge are positive. A strict inequality in any one would make one product strictly smaller and the sum strictly smaller too. Thus every limiting angle equals the initial angle. Each finite comparison angle lies between them by @globalangle. It must agree too. The strict short-segment test after @polartransfer excludes curvature greater than minus one at the crossing.
+We must still show that the crossings reach the whole surface. Fix any minimizing line $24$ first. At any crossing with a possible line $13$ put $s=\sin(\phi/2)$, $q=\cos(\phi/2)$. Saturation lets us read off a coordinate on the fixed line from the four adjacent measurements.
+=diskrigid \frac{D_{12}D_{23}}{D_{34}D_{41}}=\frac{(t_1t_2s)(t_2t_3q)}{(t_3t_4s)(t_4t_1q)} :: four saturated bounds
+> =t_2^2/t_4^2 :: cancel positive factors
+> \log\frac{D_{12}D_{23}}{D_{34}D_{41}}=\beta_2(o)-\beta_4(o) :: @ideallength
+> D_{12}D_{34}/(D_{13}D_{24})=\sin^2(\phi/2) :: first product in @diskcomparison at equality
+Divide the product of the entries incident on mark 2 by the product of those incident on mark 4, using only the adjacent pairs. The logarithm gives the difference of the two one-ended lengths at the crossing. Dividing the side product for pairs 12 and 34 by the diagonal product gives the squared sine of half the crossing angle. Move a distance $v$ from $o$ toward 4 on the fixed line to $o'$. On the part beyond both points the length to end 2 increases by this distance and that to end 4 decreases by it. The radial connectors have vanishing length by @collarjoin.
+=crosscoordinate \beta_2(o')=\beta_2(o)+v :: subtract the same cutoff from the longer ray
+> \beta_4(o')=\beta_4(o)-v :: subtract it at the other end of the line with that end's own height
+> \beta_2(o')-\beta_4(o')=\beta_2(o)-\beta_4(o)+2v :: subtract
+The difference therefore determines a unique point. At that point the second measurement in @diskrigid determines the angle uniquely between zero and a straight angle. The ray to 1 must start on the prescribed side of $24$, since another crossing is impossible. This fixes its direction, and smooth geodesic uniqueness fixes the line. For any pair of marks we can choose another pair alternating with it. Thus every pair now has a unique minimizing line.
+### The chords sweep out the disk
+For a separated limiting pair, the compactness argument above applies directly to sequences of complete lines. A uniform bound on minimum height follows by taking longer and longer segments in @collardrift. The lines converge on bounded parameter intervals after choosing origins in the common compact set and passing to a subsequence. Escaping points on these lines can approach only the prescribed ends. In fact beyond any fixed sufficiently high level the angular variation is uniformly small, and points staying below it remain in a bounded parameter interval by properness and minimality. By uniqueness every subsequential limiting arc has the same image. Hence the closed arcs vary continuously as sets, meaning that every point of either arc is close in the compactified disk to some point of the other. Otherwise a subsequence of points staying apart would have either an excluded limit or a point of the limiting arc missed on all approximating arcs.
+We also need continuity as both marks approach one mark. Let their angular separation be $\delta>0$ small and set $R=-\log\delta$ in the collar. A competitor descends to that height from both ends and joins there along a level circle.
+=shortcollar d(i_T,j_U)\le (T-R)+(U-R)+e^Rh^*\delta :: $T,U>R$
+> \le T+U-2R+h^* :: $e^R\delta=1$
+> \ell_{ij}\le-2R+h^* :: take the subtracted limit
+> \ell_{ij}\ge-2M\quad\text{if the line reaches level }M :: radial travel and @collarjoin
+> M\ge R-h^*/2 :: combine the two inequalities
+Thus the entire line escapes to arbitrarily high circles. Its angular diameter tends to zero by @collardrift, so the closed chord shrinks to the common mark.
+Parametrize the ideal circle by $e^{iu}$. Join the ends $e^{iu},e^{-iu}$ as $u$ increases from zero to $\pi$. If a fixed interior point were missed by the family, it would stay on one side, labeled by which of the boundary marks $1$ or $-1$ it could reach without crossing. At each interior parameter value a compact connecting path in the complement persists for all nearby chords by the set continuity just proved. This makes the label locally constant. Near zero the chord has shrunk so close to $1$ that the point can reach $-1$ by a fixed path away from $1$. Near $\pi$ it can reach $1$ by a fixed path away from $-1$. This contradicts constancy on the connected parameter interval. In particular there can be no tip, since no minimizing line can contain one.
+Through a given interior point fix one of these chords. Move the two ends of another chord along the two complementary ideal arcs from one end of the fixed chord to the other. The unique intersection varies continuously. Any subsequential limit must be on both limiting closed chords, and at interior parameter values they have no common ideal end. At the extremes the moving chord shrinks to the corresponding end of the fixed one. By the intermediate value theorem the intersection visits every point of that fixed chord. The short-segment argument therefore gives curvature minus one everywhere.
+### Identification with the full model plane
+In constant curvature minus one, the polar coefficient from @polarconnection solves the same initial value problem as $\sinh r$. The radial map from the hyperbolic plane to our disk, obtained by following the corresponding unit directions from a fixed center, is defined for all radii. A finite stretch stays in a compact ball. Unit tangent vectors over it also stay in a compact set, by covering the ball by finitely many bounded coordinate neighborhoods with uniform bounds on the metric and its inverse. Thus the local geodesic equation continues with a common short time step.
+Where the polar map is nonsingular, the coefficient is exactly $\sinh r$ by uniqueness for the linear equation. Suppose there is a first singular radius $r_*>0$ on one ray. As $r$ increases to $r_*$ both derivative vectors converge to the derivatives there by smooth dependence in @geodesicder. The angular length tends to $\sinh r_*>0$ and its pairing with the radial derivative remains zero by @geodesicorth. The radial derivative still has length one. This excludes singularity. The map therefore preserves lengths locally everywhere, including at the center by @geodesiclinear. Every point is reached by a minimizing segment.
+For clarity, a surjective map preserving lengths locally with local inverses here covers each sufficiently small ball by disjoint copies. Choose the ball with unique radial segments from its center. Starting at any preimage of the center follow these segments by local inverse maps. A lift cannot end early, because its length on the remaining segment tends to zero, giving a limit by completeness of the model plane. The model is complete since a bounded radial ball is a compact subdisk by @diskpolar. Local uniqueness and a finite chain of inverse neighborhoods along each lifted segment give continuous inverse branches on the ball. Lifting back along each radius assigns every point over the ball to exactly one such branch.
+Any loop in our topological disk contracts while fixing its starting point. The lift of that contraction starting at a chosen preimage has continuous endpoints, by subdividing the parameter square into rectangles each mapped into a ball with the preceding inverse branches. On each rectangle take the branch specified by the initial corner. Agreement along the shared edges follows from uniqueness of the path lifts. The endpoints stay over one point and so are constant, since the preimages are isolated. If two preimages of one point were distinct, a path between them in the model plane would project to a loop whose lift did not close. Thus the radial map is one-to-one as well. It and its inverse preserve lengths, giving the full hyperbolic plane.
+Conversely in that plane every comparison angle equals the actual angle by @diskhinge. All inequalities in @diskcomparison become equalities. The argument uses only the common endpoint subtraction, so changing the labels or the radial convention within A3101–A3102 does not affect the test for equality. This finishes the distance calculation. An entropy interpretation requires a separate physical input.
+## 31.2 | Entropy on a time-reflection disk
+A density measurement is local to the surface, whereas the comparison in §31.1 uses lengths all the way across it. The constraint component of the Einstein equation relates the density to exactly the curvature used there. A second input will identify the measured leading entropy with a minimum length. Neither follows from an entropy table alone.
+### The normal constraint
+Take a spacelike slice, a surface on which the induced metric measures spatial distance. The unit timelike normal $n$ has squared norm minus one. The energy density $\rho$ below is the stress tensor on two copies of $n$. Extrinsic curvature measures the change of the normal as we move tangent to the slice. A time reflection fixing the slice reverses the normal while preserving the spatial geometry, so this curvature vanishes. Intrinsic curvature measures parallel transport within the surface and need not vanish.
+!INPUT|A3103|
+We assume the classical constraint in the time-symmetric form of Steif [^3], with negative cosmological constant $\Lambda=-1$ and gravitational constant $G>0$. For the entropy we use the leading prescription of Ryu and Takayanagi [^4] with the homology requirement in Headrick [^5]. Homology here means that the measured interval and the cut in the interior together bound a region of the slice. This is an input about the physical system, extending the specific vacuum example in Chapter 8.
+Consider for illustration a normal density such that $8\pi G\rho=1/4$ in the chosen units. The constraint gives a scalar curvature of minus one and a half. The curvature needed for a hinge is half that number.
+=slicedensity R^{(2)}=2(-1)+2(1/4) :: substitute into the constraint of A3103
+> =-3/2 :: add
+> R^{(2)}/2=-3/4 :: halve
+Thus a positive density can be consistent with negative curvature. To find the factor of two for a general reading, work in a spatial orthonormal basis. Only the two orders of the two distinct directions survive the scalar contraction.
+=sliceconstraint R^{(2)}=\sum_{i,j=1}^2 R_{ijij} :: @curvature with unit spatial metric at the point
+> =R_{1212}+R_{2121} :: antisymmetry within each pair
+> R_{2121}=-R_{1221} :: reverse the first pair by @curvaturepair
+> =R_{1212} :: reverse the last pair by @curvature
+> R^{(2)}=R_{1212}+R_{1212} :: substitute in the contraction
+> =2K :: definition of Gaussian curvature
+> 2K=-2+16\pi G\rho :: A3103 and unit radius
+> K=-1+8\pi G\rho :: divide by two
+> K\ge-1 :: nonnegative density
+This supplies A3101's regular curvature bound without a perturbation estimate. Deficits at any cone tips and the conditions at infinity are still independent assumptions.
+### Choosing the homologous length
+On a disk any simple chord and the specified boundary interval enclose a region by the separation argument in §31.1. There are no additional boundaries to keep outside that region. A tip is an allowed point of the filling. Closed curves can be dropped because the open chord already gives an admissible cut. At a high common cutoff a shortest segment stays below the cutoff. An excursion above it would attain an interior maximum there, excluded by @collaraccel, whose lower bound is strictly positive at zero slope.
+For a cut taken directly to infinity a minimizing line gives the prescribed subtracted length by @idealadd. A competing geodesic with the same ends has the same vanishing connector errors by @collarjoin. Between the cutoff points its length cannot beat the global distance. Any failure to minimize a finite piece would also allow a fixed saving on all longer truncations by replacing that piece, since the disk has no excluded interior. Thus even when minimizing curves change with the endpoints we use the global distance.
+Denote by $S_{ij}$ the leading entropy with the two radial contributions removed, using the same convention as in @ideallength. A3103 supplies both constants in @eightcoeff with radius one and $G_3=G$. We use just its conversion of units. For an interval $J$ write $E(J)$ for its exponential in these units.
+=sliceentropy S_{ij}=(c/6)\ell_{ij} :: common length coefficient from @eightcoeff with A3103
+> 3S_{ij}/c=\ell_{ij}/2 :: multiply by $3/c$
+> [DEFINED] E(J)=\exp(3S(J)/c) :: leading entropy in nats
+> E(ij)=\exp(\ell_{ij}/2) :: insert the converted length
+> =D_{ij} :: @ideallength
+Multiply the subtracted leading entropy by three, divide by the central charge and exponentiate. This gives the exponential of half the subtracted length in the disk comparison. A detector using finite cutoffs must compare the appropriate combinations before taking the limit. With mark $i$ regulated at $T_i$, the corresponding length before subtraction differs from the ideal one by $T_i+T_j+o(1)$. For four distinct marks each division into two pairs has the same growing exponential.
+=sliceregulator e^{d(i_{T_i},j_{T_j})/2}=D_{ij}e^{(T_i+T_j)/2}e^{o(1)} :: @ideallength
+> e^{[d(i_{T_i},j_{T_j})+d(k_{T_k},l_{T_l})]/2}=D_{ij}D_{kl}e^{(T_i+T_j+T_k+T_l)/2}e^{o(1)} :: multiply for disjoint pairs
+> \frac{e^{[d(i_{T_i},j_{T_j})+d(k_{T_k},l_{T_l})]/2}}{e^{\sum_m T_m/2}}=D_{ij}D_{kl}e^{o(1)} :: divide by the common exponential of the four heights
+> \longrightarrow D_{ij}D_{kl} :: the combined error tends to zero at independent rates
+After division by the common four-endpoint factor, the limiting diagonal product bounds the sum of the limiting opposite-side products from above. Only the limiting comparison is controlled. Neither a finite-cutoff sign nor a bound on the subleading part of the entropy follows.
+### Conditional information
+Write $A=12$, $B=23$, $C=34$, $D=41$ for consecutive intervals. Juxtaposition of intervals denotes their union. The letter $D$ without indices denotes the fourth arc. Define the conditional mutual information $I(A:C\mid B)$ as the sum of the two overlapping interval entropies minus the entropy of the overlap and that of the union. For fixed distinct endpoints every endpoint occurs with both signs, so the leading combination is finite.
+For four equal arcs in the hyperbolic plane with its ordinary angular coordinate the adjacent angles at the center are right angles. The two opposite side products are equal and each is half the diagonal product by @diskcomparison at equality. In a pure state with $c=6$ this gives a conditional information of $2\log 2$, about $1.3863$ nats. We compute the quantity for a general quartet to see the difference between a lower bound and an equality.
+!LEDGER|R019|Under A3101–A3103, with the regular curvature bound supplied by @sliceconstraint, the leading entries obey $E(AB)E(BC)\ge E(A)E(C)+E(B)E(D)$. With purity, @slicecmi gives a strictly positive lower bound on conditional information. Equality in the length comparison for every quartet requires zero normal density on the regular slice and no positive deficits.
+In a pure state the two complementary regions have the same entropy, so $S(ABC)=S(D)$. The disk comparison can therefore be divided by precisely the product that is subtracted after taking logarithms.
+=slicecmi [DEFINED] I(A:C\mid B)=S(AB)+S(BC)-S(B)-S(ABC) :: leading conditional information
+> =S(AB)+S(BC)-S(B)-S(D) :: purity
+> =\frac c3(\log E(AB)+\log E(BC)-\log E(B)-\log E(D)) :: @sliceentropy
+> =\frac c3\log\frac{E(AB)E(BC)}{E(B)E(D)} :: log rules
+> E(AB)E(BC)\ge E(A)E(C)+E(B)E(D) :: @diskcomparison for $13,24$ using @sliceentropy
+> \frac{E(AB)E(BC)}{E(B)E(D)}\ge1+\frac{E(A)E(C)}{E(B)E(D)} :: divide by a positive product
+> \log\frac{E(AB)E(BC)}{E(B)E(D)}\ge\log\left(1+\frac{E(A)E(C)}{E(B)E(D)}\right) :: increasing logarithm
+> I(A:C\mid B)\ge\frac c3\log\left(1+\frac{E(A)E(C)}{E(B)E(D)}\right) :: multiply by $c/3>0$
+> >0 :: positive ratio inside the sum
+In the equal-arc example the ratio inside the sum is one. Since all bounds saturate in the model, the leading value is
+=sliceequal I(A:C\mid B)=(6/3)\log(1+1) :: @slicecmi at equality
+> =2\log2 :: simplify
+> \simeq1.3863\ \text{nats} :: numerical evaluation
+This recovers the stated equal-arc reading. More generally if the measured comparison is an equality for every quartet, §31.1 gives the full model plane and @sliceconstraint forces the density to vanish. Inferring that the matter data are vacuum data requires a model where vanishing energy has that implication. This proof does not infer pointwise energy positivity from the sign of the comparison.
+## 31.3 | The bound for least homologous cuts
+With an extra asymptotic circle, the region complementary to $D$ on the measured circle need not have the same entropy as $D$. Even the two open parts of the minimizing cuts need not cross each other. The proof uses the first meeting with the other cut from each endpoint. This keeps any closed curves that are required for the region to have the right boundary.
+### The two sectors at a marked corner
+!INPUT|A3104|
+In place of the disk take the orientable surface of A3104. An orientation is a consistent choice of clockwise order in the local charts. A properly embedded open curve is simple and leaves every compact set at both ends. The cuts we use have this property on their open parts. Their closed parts are disjoint simple loops within each cut. All other asymptotic circles must remain outside each region we use to compete for the measured interval.
+Let $R$ be a minimizing region for $AB$ and $T$ one for $BC$. Their interior boundaries are the two cuts. Assign to a point off the cuts the pair of bits recording membership in $R$ and in $T$, in that order. A cell here means all points with the same pair, possibly in several components. At the four ideal arcs the pairs are fixed by which interval was used.
+=cellbits A:\ (1,0),\quad B:\ (1,1),\quad C:\ (0,1),\quad D:\ (0,0) :: membership in $AB$ and $BC$
+> [DEFINED] U_A=R\setminus T,\quad U_B=R\cap T,\quad U_C=T\setminus R,\quad U_D=(R\cup T)^c :: cells away from the cuts
+> U_D^c=R\cup T :: double complement
+The fourth cell may contain the other circles. Use its complement to compete for $ABC$. The interior boundary length is unchanged by taking the complement. Thus the opposite pairs of cells compare the cuts for $A,C$ and for $B,ABC$.
+Along a generic piece of either cut just one bit changes. The two neighboring cells belong to opposite pairings, so each pairing counts that length once. Along a shared closed curve both bits change, leaving two cells from the same pairing. That pairing counts the length twice, the other zero, while the two original cuts counted it twice. The cuts cannot share an open piece without sharing the whole component, by smooth uniqueness. Their ideal endpoints are distinct. After setting aside shared loops their intersections are transverse, since minimizing curves miss the tips and tangency identifies the component. They are finite. The open ends have disjoint high neighborhoods, while in a compact part infinitely many crossings would accumulate, contradicting the local transverse intersection of two embedded arcs.
+Use the same four high truncations on the original open ends and all pieces cut from them. Write $L_X$ for the total interior boundary length of cell $U_X$ and $L_R,L_T$ for the original two cut lengths, including all closed pieces. At crossings the four bit pairs occupy the four individual sectors, so no isolated crossing contributes length.
+=celllength L_A+L_C\le L_R+L_T :: sum the counts in the first pairing
+> L_B+L_D\le L_R+L_T :: count in the second pairing
+The total boundary length of each opposite-cell pairing is bounded by the original two-cut total. Even when both cells count a shared loop, the two original cuts have already counted it twice. There is one open boundary path per cell, since at every interior vertex both edges of that cell join and there are just two ideal ends for its boundary. The rest consists of closed paths. In particular the two rays from the ends of a given open boundary path lead into the closure of the same cell component.
+An open cut starts and finishes on different sides of the other cut. For example the $AB$ cut starts at 1, outside $BC$, and ends at 3, inside $BC$. The $BC$ cut goes from 2 inside $AB$ to 4 outside. Thus from each end there is a first crossing with the other cut, possibly on a closed component of that other cut. Mark it. The two cells incident at that ideal end share the initial path up to the mark and occupy supplementary sectors there, each of angle strictly less than $\pi$.
+At each end $i$ let $\phi_i$ be the marked angle of the cell in the $A,C$ pairing. Write $s_i=\sin(\phi_i/2)$ and $q_i=\cos(\phi_i/2)$, the half-angle sines for the two pairings. To illustrate why we retain all four marks, use angles $\pi/3,\pi/2,\pi/3,\pi/2$. These are trial sector data for the arithmetic. The two factors that will multiply the two length bounds are
+=sectorexample \left(\prod_{i=1}^4 s_i\right)^{1/2}=\sqrt{(1/2)^2(1/\sqrt2)^2} :: half-angle sines
+> =\sqrt2/4 :: simplify the positive root
+> \left(\prod_{i=1}^4 q_i\right)^{1/2}=\sqrt{(\sqrt3/2)^2(1/\sqrt2)^2} :: half-angle cosines
+> =\sqrt6/4 :: simplify
+> (\sqrt2+\sqrt6)/4\simeq0.9659 :: sum evaluated numerically
+Together they leave a strict margin below one. To justify the two factors, a shortcut must respect the route taken by a boundary path around any handle. We first give the construction that enforces that restriction.
+### A shortest path in the prescribed class
+!Prerequisite|Paths with fixed ends|Two paths are homotopic relative to their ends if one can be deformed continuously into the other while both endpoints stay fixed. A path class consists of paths related by such deformations. Within a disk any two paths with the same ends are in one class, by straight interpolation after mapping to a round disk.
+Take the closure of the component of the cell touching the open path and measure distance intrinsically, allowing paths only in this closure. At a smooth boundary piece the chart is a half-disk bounded by a geodesic. At a crossing it is a sector of angle below $\pi$. Locally these sets contain the short minimizing segment between any two sufficiently close points in them. For one geodesic boundary a departure and return would give a second minimizing segment between points of that boundary, contrary to uniqueness in the regular chart. For a corner extend both boundary segments through the vertex. Each allowed side has the preceding property and the sector is their intersection locally. Thus the intrinsic and surface distances agree locally. Tips are interior points. Every intrinsic Cauchy sequence has an ambient limit by completeness and converges intrinsically by these charts. The closure is therefore a complete locally compact length space.
+Base paths at the first truncated end. Above any point $p$ place one copy of $p$ for each class of paths from the base to it. Nearby points in a small disk, half-disk or sector can be reached by appending paths inside that chart. All such extensions give the same class at a given endpoint because the chart contracts. Conversely append a return path to $p$ to see which copy any nearby class belongs to. Thus the space of classes consists locally of disjoint copies of the chart, each with its original lengths. This is the universal cover in this construction. Forgetting the class is called projection. Following a given path while recording the class traced so far gives its lift.
+For completeness upstairs, project a Cauchy sequence to get a convergent sequence downstairs. Pick a small ball about the limit covered by disjoint copies, of radius $r$. Far enough along the sequence the projections are within $r/4$ of the limit and any two corresponding terms upstairs can be joined by length less than $r/2$. Projecting that join cannot leave the ball, so the terms occupy one copy. They converge there by local agreement of length. This cover is locally compact and its distance is the infimum of path lengths by construction. The same Theorem 2.15 and Corollary 2.14 of [^2] used in §31.1 give shortest paths. The local angle test in §31.1 holds in each copy, including the boundary by the local segment property. Theorem 8.31 of [^2] globalizes this bound. For a short hinge in a boundary sector the distances agree with the ambient ones in its chart by the local segment property. The angle estimate from @polartransfer applies there. Theorem 8.14(b,c) of [^2] then gives @globalangle for the full minimizing legs in the cover.
+Lift the original truncated open boundary path of length $L$, retaining which lifted endpoint its route reaches. Choose either of its two marks and take shortest paths from that lifted mark to both lifted ends. Call their lengths $a,b$, and the shortest distance between the ends $d$. Each length from the mark diverges as its cutoff rises, since even the ambient radial travel diverges. Their sum is at most $L$, by using the two old portions as competitors. Both new paths start inside the chosen sector, so their angle is at most that sector's angle $\phi$.
+### The saving from either mark
+We can bound the new length without requiring a limit for the angle between the new paths. Use the largest allowed angle in the model, and write $r=\sin^2(\phi/2)$ in this calculation.
+=homologyhinge e^{d-L}\le e^{d-a-b} :: $a+b\le L$
+> \le 2e^{-a-b}\cosh d :: $e^d\le e^d+e^{-d}$
+> \le2e^{-a-b}[r\cosh(a+b)+(1-r)\cosh(a-b)] :: @globalangle and @finitehinge
+> =r(1+e^{-2(a+b)})+(1-r)(e^{-2a}+e^{-2b}) :: expand
+> \limsup e^{d-L}\le r :: $a,b\to\infty$
+> \limsup e^{(d-L)/2}\le\sin(\phi/2) :: increasing continuous square root
+The exponential of half the length change has upper limit at most the sine of half the marked angle. The whole sector gives the largest possible angle between the new paths, and increasing the angle can only increase the model distance. Projection of the shortest join preserves its length and gives a path in the original class, since it reaches the same lifted endpoint. Attach the original tails to it and keep the other boundary components. We explain why the least homologous cut costs no more even if this projection has crossings.
+The homotopy between the old and new truncated paths lies in a compact set. One can approximate the replacement by a finite chain of short segments with fixed endpoints and arbitrarily small increase of length. Subdivide the path in small charts and take local minimizing segments there. At a tip use a detour on an arbitrarily small circle, whose length tends to zero by @diskpolar with the cone angle range. The detour preserves the class because the tip is allowed. Slight displacements of finitely many vertices then make crossings transverse and remove overlaps. To see the choice locally, a segment tangent to an existing geodesic has to lie on it, and a segment through a prescribed vertex has a prescribed direction from its starting point. Avoid these finitely many arcs of forbidden final positions in a small regular chart. Extra vertices permit the same choice on pieces ending at the two fixed endpoints. Each moved endpoint changes the length of its short minimizing segment by at most its displacement by the triangle inequality. There are only finitely many segments, so the total cost tends to zero with the displacements in these contractible charts.
+Triangulate the deformation as in the parity argument of §31.1 with every small triangle mapped into a disk chart. Keep the old and new paths on its two sides and the endpoints fixed on the remaining sides. For each interior edge choose a common finite chain of short geodesic pieces for its two incident faces, using smaller charts inside the overlap. Use the vertex choices of the preceding paragraph for this finite collection as well, keeping the boundary pieces fixed. When a chart contains a tip, the chain can be taken off the tip while the filling may include it. Transverse intersections of the compact pieces are isolated and finite. Otherwise there would be an accumulation point that violated transversality in a short chart. Ignore any constant edge at the fixed endpoints. For a small triangular boundary in a chart color each point according to the parity of crossings from outside that loop. This is independent of path. The loop is a finite collection of pieces after subdivision at crossings. Equivalently in straight coordinates one can replace its pieces by short polygonal edges and fill a polygonal walk by triangles from one vertex, counting overlaps modulo two. The replacements can be joined back to the original edges by the narrow regions between each edge, written locally as a graph, and its chord. Every internal edge of the grid occurs twice and cancels modulo two.
+Toggle membership in the original region wherever the total coloring is odd. This removes the old path and inserts the replacement as boundary, with coincident portions canceled. No ideal circle has changed membership since the deformation was compact. Orient the resulting boundary by the side belonging to the region. At crossings a small rounding around the sectors of that side produces admissible curves with arbitrarily little extra length. Thus the infimum over homologous cuts is bounded by the total replacement length. This is where access to the full homotopy and the absence of forbidden punctures enter.
+For each cell let $P_X$ be the limit of $\exp(L_X/2)$ after removing its two endpoint factors. It exists because its open path agrees with the original geodesic tails outside a compact set, and @collardeficit gives an integrable radial speed deficit. Let $J_X=X$ for $X=A,B,C$ and $J_D=ABC$. If $\sigma_i$ and $\sigma_j$ are the two half-angle sines for this cell, the same shortest distance in the cover is bounded using either mark. The closed paths do not change in the replacement estimate.
+Fix the inner truncations defining $L,d$. At outer heights $U,V$ farther along the two original tails let $L_X(U,V)$ be the total cell length, including closed paths. Write $m_\epsilon(U,V)$ for the length of the competitor there, allowing at most $\epsilon>0$ extra for the finite approximation and rounding. The change is confined to the inner path. The outer heights can be arbitrarily large with this path fixed.
+=cellouter m_\epsilon(U,V)\le L_X(U,V)-L+d+\epsilon :: keep the same tails and closed paths
+> m_\epsilon(U,V)-U-V\le L_X(U,V)-U-V+d-L+\epsilon :: subtract the two outer heights
+> \lim_{U,V\to\infty}(m_\epsilon(U,V)-U-V)\le 2\log P_X+d-L+\epsilon :: independent outer limits exist by the common tails and the definition of $P_X$
+> \frac6c S(J_X)\le 2\log P_X+d-L+\epsilon :: least homologous length under A3103 and @sliceentropy
+> \frac{6}{c}S(J_X)\le2\log P_X+d-L :: $\epsilon$ arbitrarily small
+> E(J_X)\le P_X e^{(d-L)/2} :: exponentiate half by @sliceentropy
+This compares the ideal minimum to a factor depending on the fixed inner truncations. Only now move the inner truncations out independently. The estimate @homologyhinge applies at either chosen mark, because it concerns the distance between the same two lifted endpoints.
+=cellbound E(J_X)\le P_X\sigma_i :: upper limit in @cellouter at the first mark by @homologyhinge
+> E(J_X)\le P_X\sigma_j :: use the second mark on the same path
+> E(J_X)^2\le P_X^2\sigma_i\sigma_j :: multiply positive bounds
+> E(J_X)\le P_X\sqrt{\sigma_i\sigma_j} :: positive square root
+Even if the two rays encounter the same corner, both bounds hold. They require no relation between the angles at different marks. Removing the common factors from @celllength gives the other part of the estimate, since each endpoint appears once in either pairing.
+=cellpair [DEFINED] F_T=\exp(\tfrac12\sum_i T_i) :: common endpoint factor
+> e^{L_A/2}e^{L_C/2}\le e^{L_R/2}e^{L_T/2} :: exponentiate half the first inequality of @celllength
+> e^{(L_A+L_C)/2}/F_T\le e^{(L_R+L_T)/2}/F_T :: divide
+> P_A P_C\le E(AB)E(BC) :: take subtracted limits using @collardeficit and A3103
+> e^{L_B/2}e^{L_D/2}\le e^{L_R/2}e^{L_T/2} :: exponentiate half the second inequality
+> e^{(L_B+L_D)/2}/F_T\le e^{(L_R+L_T)/2}/F_T :: divide
+> P_B P_D\le E(AB)E(BC) :: the four endpoints are unchanged, with $U_D^c$ representing $ABC$
+> \frac{E(A)E(C)}{E(AB)E(BC)}\le\left(\prod_i s_i\right)^{1/2} :: @cellbound for the first pair
+> \frac{E(B)E(ABC)}{E(AB)E(BC)}\le\left(\prod_i q_i\right)^{1/2} :: @cellbound for the second pair
+The marks enter once apiece in each product. Their supplementary angles allow us to bound the sum by Cauchy–Schwarz twice. For the inner products use the unit vectors $(s_i,q_i)$, each of squared length one by the sine and cosine identity.
+=homologycut \frac{E(A)E(C)+E(B)E(ABC)}{E(AB)E(BC)}\le\sqrt{s_1s_2s_3s_4}+\sqrt{q_1q_2q_3q_4} :: add @cellpair
+> \le\sqrt{s_1s_2+q_1q_2}\sqrt{s_3s_4+q_3q_4} :: Cauchy–Schwarz on the two square-root pairs
+> \le\sqrt{1}\sqrt{1} :: Cauchy–Schwarz on each unit-vector pair
+> =1 :: simplify
+> E(A)E(C)+E(B)E(ABC)\le E(AB)E(BC) :: clear the positive denominator
+In the trial of @sectorexample the measured ratio would be bounded by about $0.9659$ if the four angles had those values. The bound by one applies without measuring any angles.
+!LEDGER|R020|Under A3104 with the endpoint convention of A3102 and leading length and charge inputs of A3103, @homologycut holds for successive arcs partitioning the same circle. Conditional information obeys @slicecmi with $S(ABC)$ in place of $S(D)$ throughout the bound. This comparison makes no rigidity assertion for surfaces with handles or additional circles.
+The conditional bound uses exactly the logarithm and division in @slicecmi, omitting its purity step. The detector needs the entropy of the three-arc union. Knowing the entropy of the fourth arc is sufficient only with an additional reason to identify the complementary entropies.
+## 31.4 | Exact realization of six lengths
+A quartet passing the disk comparison need not identify the disk that produced it. There is a simpler question we can answer exactly. Can any disk of the allowed class produce those six numbers? Here the positions on the boundary are free in their prescribed order, and one radial offset at each mark is free. We will first remove those four offsets from the test. The remaining two numbers can be varied continuously using a smooth metric and one angle.
+### Two ratios remove the four scales
+!INPUT|A3105|
+For the six real entries $S_{ij}$ put $D_{ij}=e^{3S_{ij}/c}$, with $c>0$. An endpoint decoration means adding one real constant to the length at every occurrence of that endpoint. In the exponential of half the length it is a positive multiplier. The three pair products all use the same four multipliers. Dividing by the diagonal product gives the two positive ratios
+=diskratios [DEFINED] x=\frac{D_{12}D_{34}}{D_{13}D_{24}},\qquad y=\frac{D_{14}D_{23}}{D_{13}D_{24}} :: cancel endpoint scales
+> x+y\le1 :: necessary by @diskcomparison in any realization
+For example take both ratios to be one third. Their sum is two thirds and the sum of their square roots is greater than one. At one quarter each, the sum is smaller still but the square roots add to exactly one. Figure 31.2 shows why the choice between those two data sets matters if we allow just one deficit.
+%regions31
+!LEDGER|R021|For A3101, A3102 and A3105 a decorated disk realizes the six entries exactly when $x+y\le1$. A complete smooth disk with $-1\le K\le0$ suffices. In the strict region $x+y<1$ a disk hyperbolic except for one ordinary positive deficit realizes the entries exactly when $\sqrt{x}+\sqrt{y}>1$. The test allows free angular placement and endpoint scales.
+Suppose a model supplies entries $D'_{ij}$ with the same ratios. The logarithmic discrepancies $l_{ij}=\log(D_{ij}/D'_{ij})$ must split as one term per endpoint. Matching the two ratios tells us which sums to use.
+=decorations l_{12}+l_{34}=l_{13}+l_{24} :: logarithm of the agreement in $x$
+> l_{14}+l_{23}=l_{13}+l_{24} :: logarithm of the agreement in $y$
+> [DEFINED] a_1=(l_{12}+l_{13}-l_{23})/2 :: solve on the first triangle
+> [DEFINED] a_j=l_{1j}-a_1\quad(j=2,3,4) :: fit the three pairs through 1
+> a_2+a_3=l_{12}+l_{13}-2a_1 :: add the definitions
+> =l_{23} :: insert $2a_1$
+> a_2+a_4=l_{12}+l_{14}-2a_1 :: pair 24
+> =l_{14}+l_{23}-l_{13} :: insert $2a_1$
+> =l_{24} :: second sum identity
+> a_3+a_4=l_{13}+l_{14}-2a_1 :: pair 34
+> =l_{14}+l_{23}-l_{12} :: insert $2a_1$
+> =l_{34} :: the two sum identities
+Raising each cutoff to $T+2a_i$ but still subtracting $T$ there changes half the ideal length by $a_i$ per end. All six entries now agree. Even a single smooth function of the boundary label can take these prescribed shifts. Around each mark choose a disjoint small interval and a smooth function equal to one at that mark and zero outside its interval. Multiply each by its shift and sum. Thus it suffices to realize the two ratios.
+### A family of smooth disks
+Use the full angular period $2\pi$. For $0<a\le1$ take the coefficient $f_a$ below for length per radian. At $a=1$ this is the model plane. At $a=1/2$ the length per radian is the average of the flat and hyperbolic values. At the center the value vanishes, so smoothness must be tested in ordinary Cartesian coordinates.
+=smoothdisk [DEFINED] f_a(r)=(1-a)r+a\sinh r,\qquad g_a=dr^2+f_a(r)^2d\theta^2 :: interpolate angular coefficients
+> f_a(r)=r+a\sum_{n=1}^\infty r^{2n+1}/(2n+1)! :: power series
+> f_a(r)^2-r^2=r^4 B_a(r^2) :: factor the first possible nonzero power, defining an analytic $B_a$
+> g_a=dX^2+dY^2+(f_a(r)^2-r^2)d\theta^2 :: Cartesian coordinates $X=r\cos\theta$, $Y=r\sin\theta$
+> =dX^2+dY^2+B_a(X^2+Y^2)(X\,dY-Y\,dX)^2 :: $r^2d\theta=X\,dY-Y\,dX$
+The last expression extends smoothly through the center and is Euclidean there. A path escaping to infinite radius has infinite length, and closed bounded balls are contained in compact coordinate disks. Thus the metric is complete. The curvature and the approach to the collar form follow from two derivatives.
+=smoothcurvature f_a'(r)=1-a+a\cosh r :: differentiate
+> f_a''(r)=a\sinh r :: differentiate again
+> K=-a\sinh r/f_a(r) :: @polarconnection
+> -1\le K\le0 :: $0\le a\sinh r\le f_a(r)$ for $r>0$
+> \lim_{r\downarrow0}K(r)=-a :: $\sinh r/r$ and $f_a(r)/r$ both tend to one
+> K(0)=-a :: smooth metric in @smoothdisk makes curvature continuous
+> h(r)=e^{-r}f_a(r) :: collar with $t=r$
+> =(1-a)re^{-r}+\tfrac a2(1-e^{-2r}) :: expand
+> \longrightarrow a/2 :: positive for every allowed $a$
+> h'(r)=(1-a)(1-r)e^{-r}+ae^{-2r} :: differentiate the expanded expression
+> \longrightarrow0 :: exponential decay
+> (\log h)'=h'/h\longrightarrow0 :: nonzero limiting denominator
+All these metrics therefore meet A3101. As $a$ decreases to zero the coefficients approach the flat ones on every compact set. The flat metric itself would violate the positive collar limit and will never be selected.
+Write $\ell_a(t)$ for the ideal length at angular separation $0<t\le\pi$ in this family, with the two radii subtracted. Here $t$ denotes an angle. The antipodal value is zero. In fact $f_a(r)\ge r$ by @smoothdisk, so any path between opposite radial points has length at least its Euclidean length, bounded below by the sum of those radii. The diameter attains that sum. At smaller separation a minimizing line cannot contain the origin, since continuing a radial geodesic smoothly there gives the opposite direction.
+### Separation and length from the turning radius
+For example in the model plane the line whose minimum radius satisfies $\sinh r=1$ has angle $\pi/2$ and ideal length $-\log 2$. To compute the two numbers away from the model we label each line by $p$, the length per radian at its point of closest approach. Dots denote arc length derivatives and primes radial derivatives. Abbreviate $f=f_a$. Since $f$ is independent of angle, @christoffel gives zero for the connection coefficient with three angular indices. The two mixed terms in the angular equation are therefore the only surviving terms.
+=rotationalmoment \ddot\theta=-2(f'/f)\dot r\dot\theta :: @geoeq and @polarconnection
+> (f^2\dot\theta)^{\displaystyle\cdot}=2ff'\dot r\dot\theta+f^2\ddot\theta :: product rule
+> =0 :: insert the angular equation
+> [DEFINED] p=f^2\vert\dot\theta\vert :: constant magnitude
+> \dot r^2=1-f^2\dot\theta^2 :: unit speed
+> =1-p^2/f^2 :: substitute
+> \ddot r=ff'\dot\theta^2 :: radial equation
+Both tails go to infinity, so the line attains a minimum radius. The constant cannot vanish, since that would force radial speed of magnitude one throughout. At the minimum the radial speed is zero and the positive coefficient is $p$. The radial acceleration is strictly positive everywhere since $f'>0$ and the angle keeps changing. Thus there is just one turn.
+Let $F_a$ be the inverse of $f_a$ on nonnegative radii. Put $G_a(u)=1/f_a'(F_a(u))$, its derivative. On either half, followed outward, use $b$ defined by $f_a(r)=p\sec b$. At the turn $b=0$, and $b$ approaches $\pi/2$ at infinite radius. Work first on $0<b<\pi/2$, where the radial speed and cosine are strictly positive. This choice of variable lets the square root in the radial speed cancel.
+=turnchange \dot r=\sqrt{1-p^2/f^2} :: nonnegative outward speed
+> =\sin b :: substitute the secant
+> dr=pG_a(p\sec b)\sec b\tan b\,db :: differentiate $F_a(p\sec b)$
+> \vert d\theta\vert=\frac{p}{f^2}\frac{dr}{\sin b} :: divide the angular speed by the radial speed
+> =\frac{p}{p^2\sec^2 b}\frac{pG_a(p\sec b)\sec b\tan b}{\sin b}\,db :: substitute
+> =G_a(p\sec b)\,db :: cancel
+The two halves have the same angular integral. Its full value is less than a half turn, since $G_a(u)<1$ for positive $u$. Hence there is no winding and we have the smaller separation. For length we must subtract the radial increase along each half. The resulting expression is regular even at the outer endpoint of integration.
+=turnexcess ds-dr=(1/\sin b-1)dr :: invert the radial speed
+> =(1/\sin b-1)pG_a(p\sec b)\sec b\tan b\,db :: @turnchange
+> =pG_a(p\sec b)(1-\sin b)\sec^2 b\,db :: use $\tan b=\sin b\sec b$
+> =\frac{pG_a(p\sec b)}{1+\sin b}\,db :: factor $\cos^2 b=1-\sin^2 b$
+Both changes of variable are first integrated between interior parameter values. As $b$ decreases to zero, $p\sec b$ tends to $p$, so the two final integrands approach $G_a(p)$ and $pG_a(p)$ respectively. As $b$ increases to $\pi/2$, the inverse radius tends to infinity, hence $f_a'$ tends to infinity and $G_a(p\sec b)$ tends to zero. Both integrands then vanish. These finite one-sided limits justify reaching both endpoints without ever dividing by the radial speed at the turn.
+On each half the radial increase we have subtracted falls short of the entire cutoff radius by the turning radius. Subtract that radius as well. The endpoints on the ray have vanishing connector costs by @collarjoin.
+=turnintegrals t=2\int_0^{\pi/2}G_a(p\sec b)\,db :: add the two angular changes
+> \ell_a(t)+2F_a(p)=2p\int_0^{\pi/2}\frac{G_a(p\sec b)}{1+\sin b}\,db :: add the excesses in @turnexcess
+> \ell_a(t)=-2F_a(p)+2p\int_0^{\pi/2}\frac{G_a(p\sec b)}{1+\sin b}\,db :: remove the two turning radii
+The two integrands without the prefactors are between zero and one. As $p$ increases from zero to infinity the angular integral decreases continuously from a half turn to zero. In fact $G_a$ decreases strictly from one to zero since $f_a'$ increases strictly from one without bound. For any positive $a$, the inverse $F_a$ varies continuously with the input and with $a$. For positive input, values at radii just below and above $F_a(u)$ bracket $u$ strictly. At either fixed test radius the coefficient varies continuously with $a$, so the two strict inequalities persist under small changes of $a$ and $u$. At input zero the estimate $0\le F_a(u)\le u$ follows from $f_a(r)\ge r$. Thus $G_a$ is jointly continuous. On every closed integration interval ending before $\pi/2$, $\sec b$ stays bounded and both integrands converge uniformly as the two parameters approach finite limiting values with $a>0$ and $p\ge0$. At $p=0$ the first integrand tends to one. The omitted integral is at most the width of the omitted interval. For $p$ tending to infinity the angular integrand is bounded throughout by $G_a(p)$, which tends to zero. This proves the claims about the angular integral.
+For each $t$ strictly between zero and $\pi$ the angle equation thus has exactly one solution $p>0$. Its dependence on $(a,t)$ is continuous. At a fixed solution take slightly smaller and larger positive $p$. The first integral in @turnintegrals at these values, with its factor two, lies respectively above and below the prescribed angle by strict decrease. Its proven continuity in $a$ keeps this bracket valid when $a,t$ both vary slightly. As $t$ tends to $\pi$ the solution $p$ tends to zero for $a$ near any fixed positive value, by comparison with arbitrarily small fixed positive $p$. Both terms in the length equation are therefore jointly continuous for $0<t<\pi$. At the antipodal endpoint $F_a(p)$ tends to zero, and the second term has magnitude at most $\pi p$ since its integrand is at most one. This proves convergence to the diameter value.
+The numerical check of @turnintegrals uses $p=1$. The inequalities $a\sinh r\le f_a(r)\le\sinh r$ give the brackets for inverse evaluation. Bisection of the bracket followed by quadrature gives
+=turncheck \operatorname{arsinh}u\le F_a(u)\le\operatorname{arsinh}(u/a) :: apply the increasing inverse hyperbolic sine
+> (t,\ell_1(t))\simeq(1.5708,-0.6931)\quad(a=1) :: numerical integration at $p=1$
+> (t,\ell_{1/2}(t))\simeq(1.8640,-0.5974)\quad(a=1/2) :: same input at the intermediate metric
+> (t,\ell_{1/10}(t))\simeq(2.4036,-0.3659)\quad(a=1/10) :: decrease the coefficient again
+At fixed turning parameter one, decreasing the metric coefficient from one to a tenth raises the separation from about 1.5708 to 2.4036 radians and the subtracted length from about −0.6931 to −0.3659. For an independent check on the first row, use the right triangle formed by the turning point, the center and a distant point on the line. At the turn the radial velocity is zero. The line there makes a right angle with the radius. Write $r_0$ for the turning radius, $R$ for the distant radius and $s$ for length from the turn. The angle at the center is $\alpha_R$.
+=turnmodel \cosh R=\cosh r_0\cosh s :: @diskhinge at the right angle
+> \cosh s=\cosh r_0\cosh R-\sinh r_0\sinh R\cos\alpha_R :: same triangle at the center
+> \cosh R/\cosh r_0=\cosh r_0\cosh R-\sinh r_0\sinh R\cos\alpha_R :: insert the first equality
+> \sinh r_0\sinh R\cos\alpha_R=(\cosh r_0-1/\cosh r_0)\cosh R :: collect
+> \sinh r_0\sinh R\cos\alpha_R=\frac{\sinh^2r_0}{\cosh r_0}\cosh R :: $\cosh^2r_0-1=\sinh^2r_0$
+> \cos\alpha_R=\tanh r_0\coth R :: divide by the two positive hyperbolic sines
+> \cos(t/2)=\tanh r_0 :: $\coth R\to1$ and $\alpha_R\to t/2$ by the outward integral of @turnchange
+> =1/\sqrt2 :: $\sinh r_0=p=1$
+> t=\pi/2 :: take the angle in the first quadrant
+> \ell_1(\pi/2)=2\log\sin(\pi/4) :: equality in @idealhinge at the model center with zero radial offsets
+> =-\log 2 :: half-angle value
+This agrees with the first numerical pair. For smaller $a$ we need only continuity and the range of the lengths, as shown next.
+### Fitting both ratios in the smooth family
+For fixed $a$, larger angular separation gives strictly greater subtracted length. Take a minimizing line at $t_2<\pi$ and lift its angle continuously starting at zero. Given $0<t_1<t_2$, multiply that angle by $\lambda=t_1/t_2$ while leaving the radius unchanged. The original speed was one.
+=shorterarc v_{\rm new}^2=\dot r^2+\lambda^2 f_a(r)^2\dot\theta^2 :: speed after rescaling the angle
+> =1-(1-\lambda^2)f_a(r)^2\dot\theta^2 :: subtract the removed angular contribution
+> <1 :: $p>0$ and $\lambda<1$
+In particular there is a fixed positive saving on a compact segment of nonzero length, and the remaining pieces do not lengthen. Scaling the angle also reduces the lengths of level-circle connectors to the rescaled ideal marks, so their costs still vanish. Comparing with the minimum at the smaller separation proves strict increase. The limit at a half turn is zero by the two bounds after @turnintegrals. At the other extreme we may compare with the model plane since $f_a\le\sinh r$.
+=shortseparation \ell_a(t)\le\ell_1(t) :: use the model paths as competitors before taking the common radial limit
+> =2\log\sin(t/2) :: @idealhinge at the model center with equality
+> \longrightarrow-\infty\quad(t\downarrow0) :: positive sine tending to zero
+At vanishing separation even the model upper bound tends to negative infinity. The actual subtracted length must do so too. Its exponential therefore tends to zero. Now place the endpoints at $0,t,\pi,\pi+t$. Both diagonals are antipodal. Each of the two remaining angular separations occurs twice. Denote the resulting trial ratios by $X,Y$.
+=trialratios X=e^{\ell_a(t)},\qquad Y=e^{\ell_a(\pi-t)} :: @diskratios with unit diagonal factors
+> X/Y=\exp(\ell_a(t)-\ell_a(\pi-t)) :: divide
+> X+Y=\sin^2(t/2)+\sin^2((\pi-t)/2)\quad(a=1) :: @shortseparation in the model
+> =1 :: complementary angles
+For every fixed $a$ the quotient increases continuously from zero to infinity as $t$ increases from zero to $\pi$. Solve for the quotient $x/y$. There is one solution. At test angles on either side, the quotient is strictly below and strictly above the target, respectively. Each persists for nearby $a$ by the joint continuity of both lengths and positivity of the denominator, so the solution angle converges as $a$ varies toward any positive value. At $a=1$ the sum of the two trial ratios is already one. To decrease the sum, take $a$ small while keeping that quotient fixed.
+One of the two angles is at most a right angle. To bound its length, take both radial legs down to some fixed radius $R$ and join points separated by a right angle there by the straight Euclidean chord. On that compact disk the speed of the chord in the chosen metric tends uniformly to its Euclidean speed by @smoothdisk. Write $L_a$ for its length.
+=flattrial \ell_a(\pi/2)\le L_a-2R :: subtract the full radii from the competing path
+> \limsup_{a\downarrow0}\ell_a(\pi/2)\le\sqrt{R^2+R^2}-2R :: Euclidean limit of the chord length
+> =-(2-\sqrt2)R :: simplify
+> \ell_a(\pi/2)\longrightarrow-\infty :: $R$ arbitrarily large
+> \min(X,Y)\le e^{\ell_a(\pi/2)} :: monotone length at the smaller separation
+> [DEFINED] \lambda=X/x :: positive scale of the first ratio
+> Y/y=\lambda :: the quotient was fixed
+> \min(X,Y)=\min(\lambda x,\lambda y) :: substitute both trial ratios
+> =\lambda\min(x,y) :: a positive multiplier preserves either order and ties
+> X+Y=\lambda(x+y) :: factor the common scale
+> =\frac{x+y}{\min(x,y)}\min(X,Y) :: eliminate the scale
+> \longrightarrow0 :: the smaller factor tends to zero
+In the flat limit the chord shortens the two radial legs by an amount growing linearly with the trial radius. Taking a large radius and then a small positive metric parameter therefore makes one trial ratio arbitrarily small. The fixed quotient takes the other to zero with it. The continuous sum starts at one in the model and thus attains every prescribed positive $x+y\le1$ for some positive $a$. Equality of the sums forces the common scale to be one, so @decorations recovers all six numbers. This proves that every point of the indicated triangle with positive coordinates can be measured on some smooth disk in the class.
+### A single cone has only one angular parameter
+Suppose instead that away from just one positive deficit the surface has curvature minus one. To use the short cone formula globally we must exclude additional freedom outside the tip chart.
+!Prerequisite|Development|To develop a path, express one small piece in a model plane and continue that coordinate through overlapping isometric charts. The return map after continuation around a closed path is called its holonomy. The point of using a common model is to compare radial distance in different charts.
+Each regular point has a local hyperbolic chart by the polar calculation at constant curvature in §31.1. On a connected overlap the coordinate change is a restriction of a hyperbolic isometry. To see existence, move the two images of a chosen point to the disk center using @eightmap and @diskcurve. A rotation or a reflection followed by a rotation matches the two orthonormal frames there. Move back. This isometry and the chart change now agree on a neighborhood because a short geodesic is specified by its initial velocity. Repetition along paths in the overlap gives agreement throughout. This also proves uniqueness.
+Consequently continuation around any contractible loop returns the initial coordinates. Subdivide the contracting square finely enough that each small square lies in a chart. Changing a route around one such square leaves the continuation unchanged since a single chart works on it. Successive replacements reduce the loop to the constant one. For the disk with one point removed, every loop is deformable to an integer number of turns about that point. In topological disk coordinates with the puncture at zero, slide the radial coordinate to a fixed positive radius. The resulting circular path has a continuous lifted angle by subdivision into short arcs. Interpolate that angle to a linear one with the same two endpoint values, whose difference is an integer number of turns. A path to the chosen small circle and its reverse account for any change of base point.
+In the initial tip neighborhood continuation once around the tip acts by a rotation fixing the developed center. Every power fixes that center too. Thus distance from the developed center is a single-valued continuous function, say $r$, even though the coordinates may rotate. It agrees with ordinary radius near the tip and extends by zero there. Its change along any path is bounded by the path length, by local distance comparison and subdivision, also at the tip by the radial bound.
+A radial geodesic leaving the tip develops to the model radial line. Its distance function $r$ is its elapsed length. It cannot return to the tip, and it continues for all positive lengths by completeness and smooth continuation on compact sets away from the tip. Each point is reached by a minimizing segment from the tip, necessarily radial at its start by the metric in the tip chart. At its endpoint its direction is determined by the gradient of the developed distance, which is smooth there since the reached radius is positive. Any two such segments ending there have equal length and the same final velocity and coincide by smooth uniqueness back to the tip chart. This proves global polar coordinates. The local angular coefficient remains $\sinh r$ by development, so the only parameter is the original angular period $\gamma$.
+### The cone in a different collar
+In these polar coordinates with radial subtraction, define $t_{ij}$ to be the shorter angular distance on the circle of circumference $\gamma$. It lies in $(0,\gamma/2]$. The proof at @conedifference now works at all radii. A minimum avoids the tip and unfolds to a chord of angular change less than $\pi$. Comparing all those lifts picks the shortest angular difference. The model limit from @idealhinge has no angle loss in the unfolded sector.
+=coneratio \ell_{ij}^{\rm polar}=2\log\sin(t_{ij}/2) :: unfolded hyperbolic hinge in the ideal limit
+> D_{ij}^{\rm polar}=\sin(t_{ij}/2) :: exponentiate half the length
+Each polar entry is the sine of half the shorter angular distance. Four nearby marks illustrate why one equality in @diskcomparison cannot identify the whole plane. Consider a cone of total angle $4\pi/3$ and marks $\theta_j=(j-1)\pi/12$ for $1\le j\le4$.
+=conenear \theta_4-\theta_1=3\pi/12 :: three successive gaps
+> =\pi/4 :: reduce
+> <2\pi/3 :: less than half the cone angle
+> t_{ij}=\theta_j-\theta_i\quad(i<j) :: each forward gap is shorter than the other way around
+> D_{ij}^{\rm polar}=\sin((\theta_j-\theta_i)/2) :: @coneratio
+> =D_{ij}^{\rm plane} :: @shortseparation with $a=1$ and the same radial subtraction
+All six entries agree with those for the same directions in the plane. Hence this quartet gives equality by §31.1, although the cone retains its positive deficit. Moving the marks farther apart can reveal it. For example a total angle $4\pi/3$ with four equal gaps gives side angle $\pi/3$ and diagonal angle $2\pi/3$. These produce the equal one-third ratios in Figure 31.2.
+=coneexample D_{\rm side}=\sin(\pi/6) :: @coneratio for a side
+> =1/2 :: evaluate
+> D_{\rm diagonal}=\sin(\pi/3) :: @coneratio at separation $2\pi/3$
+> =\sqrt3/2 :: evaluate
+> x=y=(1/2)^2/(\sqrt3/2)^2 :: @diskratios
+> =1/3 :: simplify
+We still have to check that the polar convention has retained every ideal mark allowed in A3101. Every polar ray escapes uniformly in its initial angle, because the polar radius equals distance from the tip and the complement of the collar above any fixed height is compact. At a high circle the outward crossing is transverse by @collaraccel and the preceding lower heights. Its position depends continuously on direction by the smooth local equation. The remaining angular displacement is uniformly small at high levels by @collardrift. The ideal endpoint is therefore a continuous function of the polar direction.
+Every mark occurs. Join the tip to successively higher radial cutoff points at that mark. A subsequence of these initial directions converges on the compact direction circle. The same uniform bound beyond each high level forces the limiting direction to have the prescribed mark. Nor can two distinct directions approach the same mark. Their points on a common high circle would have distance tending to zero by @collarjoin. But both polar radii grow without bound, so @coneratio with the fixed positive angular separation would force distance tending to infinity. The resulting continuous bijection of circles has continuous inverse by compactness and preserves cyclic order up to reversal. This last assertion follows on removing one mark, since a continuous one-to-one map of an interval is strictly monotone.
+On each ray $i$ let $b_i$ be the finite limit of polar radius minus collar height. It exists by the integral of the speed deficit in @collardeficit. With $r_i(T)$ the polar radius on that ray at height $T$, denote the distance between the two ray points by $d_*$. The two subtractions differ by endpoint constants.
+=conecollar d(i_T,j_U)-T-U=d_*-T-U+o(1) :: @collarjoin
+> d_*-T-U=[d_*-r_i(T)-r_j(U)]+[r_i(T)-T]+[r_j(U)-U] :: add and remove the polar radii
+> \ell_{ij}=\ell_{ij}^{\rm polar}+b_i+b_j :: take the independent limits
+> D_{ij}=D_{ij}^{\rm polar}\,e^{b_i/2}e^{b_j/2} :: exponentiate half
+The two ratios are unchanged, so we may use the polar entries for the necessary condition. This matters because the triangle inequalities we use next concern the polar entries before arbitrary endpoint multipliers are applied.
+### The strict curved boundary
+Any three distinct marks obey strict metric triangle inequalities for the entries in @coneratio. Let $u,v$ be the two shorter angular distances by way of the third mark, and $w$ the angular distance to be bounded. Concatenating shortest arcs gives $w\le u+v$. If $u+v\le\pi$, then
+=conetriangle \sin(w/2)\le\sin((u+v)/2) :: increasing sine up to $\pi/2$
+> =\sin(u/2)\cos(v/2)+\cos(u/2)\sin(v/2) :: addition rule
+> <\sin(u/2)+\sin(v/2) :: both sines positive and both cosines below one
+When $u+v>\pi$, use $\pi-u$ as a shorter test angle in place of $v$. Both angles are positive and their sum is $\pi$. The second and third lines of @conetriangle then give the bound at a half turn.
+=conelarge \sin(w/2)\le1 :: maximum of sine
+> =\sin(\pi/2) :: evaluate
+> <\sin(u/2)+\sin((\pi-u)/2) :: addition rule and strict cosine bounds as in @conetriangle
+> <\sin(u/2)+\sin(v/2) :: $\pi-u<v<\pi$
+Thus the strict triangle inequalities also hold in this range.
+Use letters $a,b,c_0,d$ for the four consecutive side entries in polar convention and $P$ for the product of the two diagonals. Start with a smallest side and choose the direction in which the second side is no longer than the fourth. This may interchange the two ratios but their square roots still have the same sum. The two paths from one end of a diagonal to the other bound that diagonal strictly. In particular one diagonal is strictly below $a+b$ and the other below each of $a+d$ and $b+c_0$. The product of the first two sides cannot exceed that of the last two. It is therefore at most the square root of the product of all four.
+=conemin ab\le c_0d :: multiply $a\le c_0$ and $b\le d$
+> (ab)^2\le abc_0d :: multiply by $ab$
+> ab\le\sqrt{abc_0d} :: positive roots
+If the first and fourth sides together are no longer than the second and third, use the first and fourth for the second diagonal. Subtracting both opposite-side products leaves a multiple of the first side. The route comparison bounds the multiplier by twice the second side.
+=conefirst a+b+d-c_0\le2b :: rearrange the case condition
+> P<(a+b)(a+d) :: two strict triangle bounds
+> (a+b)(a+d)-ac_0-bd=a^2+ab+ad-ac_0 :: expand
+> =a(a+b+d-c_0) :: factor
+> \le 2ab :: first line
+> \le 2\sqrt{abc_0d} :: @conemin
+When the second and third sides together are no longer, use them instead. This time the excess is a multiple of the second side, and the reversed comparison bounds the multiplier by twice the first side. Either choice works for equal route lengths.
+=conesecond a+b+c_0-d\le2a :: rearrange this case condition
+> P<(a+b)(b+c_0) :: two strict triangle bounds
+> (a+b)(b+c_0)-ac_0-bd=ab+b^2+bc_0-bd :: expand
+> =b(a+b+c_0-d) :: factor
+> \le 2ab :: first line
+> \le2\sqrt{abc_0d} :: @conemin
+Each route thus bounds the excess by twice the product of the first two sides. Both bounds give the same strict comparison for the diagonals. Dividing it by the product of the diagonals brings back our measured ratios.
+=onecone P<ac_0+bd+2\sqrt{abc_0d} :: add back the side products in either case
+> =(\sqrt{ac_0}+\sqrt{bd})^2 :: square identity
+> \sqrt P<\sqrt{ac_0}+\sqrt{bd} :: positive roots
+> 1<\sqrt{ac_0/P}+\sqrt{bd/P} :: divide by $\sqrt P$
+> 1<\sqrt x+\sqrt y :: @diskratios up to exchange
+For a single cone the two square roots of the measured ratios must sum to strictly more than one. This rules out the point with two one-quarter ratios for a single cone despite its smooth realization. We next build one cone for every point strictly above the curve and strictly below the sloping line.
+### The angle required by a pair of ratios
+Suppose $x+y<1$ and $\sqrt x+\sqrt y>1$. A Euclidean triangle can have sides $\sqrt{x},\sqrt{y},1$, since the first two are positive and below one and their sum exceeds one. Write $A,B,C$ for the angles opposite these respective sides. The cosine rule shows that the largest angle is obtuse.
+=coneangle 1=x+y-2\sqrt{xy}\cos C :: squared norm of the difference of the two side vectors
+> \cos C=(x+y-1)/(2\sqrt{xy}) :: solve
+> <0 :: $x+y<1$
+> C>\pi/2 :: $C$ is a triangle angle
+> A+B<\pi/2 :: angle sum
+Take total cone angle $\gamma=4(A+B)$ and successive gaps $2A,2B,2A,2B$. Their sum is a positive angle strictly below a full turn. Each diagonal separation is half the period. By @coneratio the opposite side entries are equal in pairs. The Euclidean triangle supplies their ratios to the diagonal entry.
+=conesines \sin(A+B)=\sin C :: supplementary angles
+> \frac{\sin A}{\sin C}=\sqrt x,\qquad \frac{\sin B}{\sin C}=\sqrt y :: Euclidean sine rule with unit third side
+> \frac{\sin^2 A}{\sin^2(A+B)}=x,\qquad \frac{\sin^2 B}{\sin^2(A+B)}=y :: square with the first line
+Thus the constructed cone attains both target ratios. Restore the four endpoint scales by @decorations. On the straight boundary the complete hyperbolic plane already suffices. The construction is a statement about ideal lengths. It does not fit a table at a prescribed finite radial cutoff.
+## 31.5 | Ordered vacuum tables at unequal times
+The disk test uses one time-reflection slice. A strict sign in that test can also arise in vacuum if the observers measure at different times. To distinguish what the sign actually tests, we keep the coordinates of the two light directions separate. For a finite table there is then a second test involving the rank of one matrix. We will derive a reconstruction, so a table passing both tests comes with an assignment of the observation events.
+### The two chiral lists
+Use spatial coordinate $y$ of period $2\pi$ and time $t$ in units of light speed one. The variables $u=y+t$ and $v=y-t$ both increase along a spacelike graph in increasing spatial order. Each is constant in one of the two light directions. We call them the two chiral coordinates. Our second coordinate increases spatially, so it has the opposite orientation to a light coordinate written $t-y$.
+!INPUT|A3106|
+For marks $i<j$ on a single lift of the circle put $U_{ij}=2\sin((u_j-u_i)/2)$ and $V_{ij}=2\sin((v_j-v_i)/2)$. Both are positive chord lengths by @fivechord, since the lifts increase by less than one turn between any two marks. The physical input for the continuum vacuum is that the exponential $D_{ij}=e^{3S_{ij}/c}$ is the geometric mean of these chords up to positive endpoint factors. We state the normalization argument to clarify the square root.
+Calabrese and Cardy [^6] give the single-interval Euclidean replica weights on $n$ sheets and the static circular expression. The per-sheet weight in each direction is $c(1-1/n^2)/24$. The factor for the pair of endpoints in each chiral direction is the chord to minus twice the total weight. Taking the differentiable expression at $n=1$ in the two real coordinates is part of the vacuum input. The Euclidean formulas by themselves do not prove that continuation for unequal times.
+=chiralweight h_n=n\frac c{24}(1-1/n^2) :: multiply the weight in one direction by the sheet count
+> =\frac c{24}(n-1/n) :: distribute
+> h'_n=\frac c{24}(1+1/n^2) :: differentiate the assumed expression
+> h'_1=c/12 :: set $n=1$
+> \log(U_{ij}^{-2h_n}V_{ij}^{-2h_n})=-2h_n(\log U_{ij}+\log V_{ij}) :: log of the chord factors
+> -\partial_n\log(U_{ij}^{-2h_n}V_{ij}^{-2h_n})\big\vert_{n=1}=\tfrac c6(\log U_{ij}+\log V_{ij}) :: insert the derivative at one
+> D_{ij}=(U_{ij}V_{ij})^{1/2} :: exponentiate with coefficient $3/c$ before endpoint decorations
+This gives one factor of each chord in the square of the observable. For orientation-preserving chiral changes of coordinate let $p_i,q_i>0$ be the derivatives of the two maps at mark $i$. In the transformation of the primary two-point factors the additional multiplier at that mark is $(p_iq_i)^{h_n}$. The product of two different derivatives is important. In [^7] the two chiral Jacobians occur separately in the holographic formula, while the Euclidean map and its conjugate give an absolute square in the field theory formula.
+=chiraljacobian -\partial_n\log((p_iq_i)^{h_n})\big\vert_{n=1}=-h'_1\log(p_iq_i) :: differentiate the endpoint term only
+> =-(c/12)\log(p_iq_i) :: @chiralweight
+> \exp\left(-\frac6c\frac c{12}\log(p_iq_i)\right)=(p_iq_i)^{-1/2} :: multiplier of the squared entry
+A freely specified derivative product therefore supplies a positive factor for the squared observable at one mark. We will check simultaneous realizability of all those factors.
+### A quartet with unequal chiral ratios
+For a numerical example use line coordinates, with the first label at infinity. For the other three take $0,1,3$ in the first direction and $0,1,2$ in the second. We justify the conversion back to the circle below. Normalize the entries from the first label to one and take the product of the coordinate differences for each other pair. Write $M_{ij}=D_{ij}^2$ for distinct marks and set $M_{ii}=0$ by convention.
+=orderedexample M_{23}=(1-0)(1-0) :: two differences
+> =1 :: evaluate
+> M_{24}=(3-0)(2-0) :: second to fourth
+> =6 :: evaluate
+> M_{34}=(3-1)(2-1) :: third to fourth
+> =2 :: evaluate
+> D_{13}D_{24}=\sqrt6 :: square root of the diagonal product in $M$
+> D_{12}D_{34}+D_{14}D_{23}=\sqrt2+1 :: sum of the two side products in $D$
+> (D_{13}D_{24})^2-(D_{12}D_{34}+D_{14}D_{23})^2=6-(\sqrt2+1)^2 :: substitute
+> =3-2\sqrt2 :: square
+> =(\sqrt2-1)^2>0 :: complete the square
+The strict sign here will come from distinct chiral ratios. For a general quartet relabel the marks in order as $1,2,3,4$. Each term in the sign test uses the same four endpoint factors, so suppress them. Put $A=U_{12}U_{34}$, $B=U_{23}U_{14}$, and use $A',B'$ for the corresponding products in $V$. Each list separately consists of four cyclic marks as in A509. Thus the complementary cross-ratios of @chordx and @complement give
+=chiralidentity U_{13}U_{24}=A+B,\qquad V_{13}V_{24}=A'+B' :: clear the positive denominators
+> (D_{13}D_{24})^2=(A+B)(A'+B') :: @chiralweight
+> D_{12}D_{34}+D_{14}D_{23}=\sqrt{AA'}+\sqrt{BB'} :: group the two side products
+> (D_{12}D_{34}+D_{14}D_{23})^2=AA'+BB'+2\sqrt{AA'BB'} :: square
+> (D_{13}D_{24})^2-(D_{12}D_{34}+D_{14}D_{23})^2=AB'+BA'-2\sqrt{AA'BB'} :: subtract
+> =(\sqrt{AB'}-\sqrt{BA'})^2 :: complete the square
+The diagonal product is at least the sum of the side products because both are positive. Equality requires $AB'=BA'$. The two cross-ratios test exactly this equality.
+=orderedagreement AB'=BA'\quad\Longleftrightarrow\quad AA'+AB'=AA'+BA' :: add $AA'$
+> \Longleftrightarrow\quad A(A'+B')=A'(A+B) :: factor
+> \Longleftrightarrow\quad \frac{A}{A+B}=\frac{A'}{A'+B'} :: divide by the positive product of diagonal factors
+The two fractions are the cross-ratios in @chordx for the two chiral lists. Disagreement alone produces a strict inequality in a vacuum.
+### Rank and ordered signs
+!LEDGER|R030|For A3106 let $M$ have zero diagonal and entries $e^{6S_{ij}/c}$ elsewhere, and let $D_{ij}=\sqrt{M_{ij}}$. A vacuum realization exists exactly under the two tests @orderedtest. Rank three has one positive and two negative eigenvalues and permits an equal-time fit. Rank four has two of each sign and a mismatch of chiral cross-ratios on at least one quartet. Testing only principal five-row determinants can miss an obstruction.
+Square the positive entries and put zeros on the diagonal. This matrix must have rank at most four. For each quartet in prescribed order, use the original positive entries to check that the diagonal product is at least the sum of the opposite-side products.
+=orderedtest \operatorname{rank}M\le4 :: number of independent columns
+> D_{ik}D_{jl}\ge D_{ij}D_{kl}+D_{il}D_{jk}\qquad(i<j<k<l) :: each quartet in the prescribed order
+Necessity of the second line follows from @chiralidentity. For the first, a point with angular coordinate $\theta$ determines the column $w(\theta)=(\cos(\theta/2),\sin(\theta/2))^{\rm T}$. Denote the determinant of two columns by brackets and write $J$ for the matrix of this alternating pairing. Let $P_i=w(u_i)$ and $Q_i=w(v_i)$. Absorb the two factors of two in the product of chords by choosing a common additional factor of two at each endpoint. Denote the resulting positive endpoint factors by $b_i$.
+=orderedgram [P_i,P_j]=\sin((u_j-u_i)/2) :: sine of a difference
+> [P_i,P_j]=P_i^{\rm T}J P_j,\qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix} :: determinant in two coordinates
+> M_{ij}=b_i b_j[P_i,P_j][Q_i,Q_j] :: product of the two chiral chords with the factors absorbed
+> [DEFINED] W_i=b_i(P_i\otimes Q_i) :: column of the four products of components
+> (W_i)_{ab}=b_iP_{ia}Q_{ib} :: paired component indices $a,b\in\{1,2\}$
+> (J\otimes J)_{(a,b),(c,d)}=J_{ac}J_{bd} :: tensor product in this component order
+> W_i^{\rm T}(J\otimes J)W_j=b_i b_j\sum_{a,b,c,d=1}^2 P_{ia}Q_{ib}J_{ac}J_{bd}P_{jc}Q_{jd} :: expand the pairing
+> =b_i b_j\left(\sum_{a,c=1}^2 P_{ia}J_{ac}P_{jc}\right)\left(\sum_{b,d=1}^2 Q_{ib}J_{bd}Q_{jd}\right) :: separate the two finite sums
+> =b_i b_j[P_i,P_j][Q_i,Q_j] :: alternating pairings
+> =M_{ij} :: the product above
+> \operatorname{rank}M\le4 :: the middle vector space has dimension four
+This rank test alone forgets the order of the detector labels. If two rows are interchanged together with the corresponding columns the rank is unchanged. The ordered inequalities prevent an incorrect reconstruction from such a permutation.
+### Normalizing the first three marks
+Assume the two tests now hold. All off-diagonal entries are finite and positive. Scale row and column $i$ by the same positive number $f_i$. We choose these numbers so the first three marks supply a fixed invertible block.
+=orderedscale [DEFINED] f_1=\sqrt{M_{23}/(M_{12}M_{13})},\qquad f_i=1/(f_1M_{1i})\quad(i>1) :: positive scales
+> [DEFINED] C_{ij}=f_i f_j M_{ij} :: scaled symmetric table
+> C_{1i}=f_1M_{1i}/(f_1M_{1i})\quad(i>1) :: insert $f_i$
+> =1 :: cancel
+> C_{23}=M_{23}/(f_1^2M_{12}M_{13}) :: insert $f_2,f_3$
+> =1 :: choice of $f_1$
+Every term of an ordered inequality is multiplied by the same square root of the product of four scales. The matrix operation is a congruence, multiplication on the right by an invertible matrix and on the left by its transpose. This preserves rank and the numbers of positive and negative eigenvalues, called the inertia here. In fact the number of positive eigenvalues is the maximum dimension of a subspace where the quadratic form is positive on nonzero vectors. The positive eigenspace attains that dimension. A larger subspace must meet the span of the remaining eigenvectors by the dimension formula. An invertible change of variables preserves this maximum, and applying the same argument to the negative of the form handles negative eigenvalues.
+For $i\ge4$ put $s_i=C_{2i}$ and $t_i=C_{3i}$. The tests on quartets containing the first two labels force a useful ordering.
+=orderedsequence \sqrt{s_i}\ge1+\sqrt{t_i} :: @orderedtest on $1,2,3,i$ in the scaled table
+> s_i\ge1+2\sqrt{t_i}+t_i :: square
+> s_i>1,\qquad s_i>t_i :: $t_i>0$
+> \sqrt{s_j}\ge\sqrt{C_{ij}}+\sqrt{s_i}\quad(3<i<j) :: @orderedtest on $1,2,i,j$
+> s_j>s_i :: $C_{ij}>0$ and square roots preserve order
+This ensures strictly increasing values from the second row. The two lists we need must both have increasing coordinates. The third row will tell us how far those lists can separate.
+### The matrix remaining after the first three rows
+Write $A$ for the leading three by three block, $X$ for the block of the first three rows in the remaining columns and $B$ for the remaining square block. The column of $X$ at mark $i$ is $X_i=(1,s_i,t_i)^{\rm T}$. For the three-component column $\mathbf1$ of ones put $P=\mathbf1\mathbf1^{\rm T}$. The block is $A=P-I$. For a vector $z$ orthogonal to $\mathbf1$, the rank-one term vanishes. This leaves two independent negative directions.
+=orderedbase A\mathbf1=\mathbf1(\mathbf1^{\rm T}\mathbf1)-\mathbf1 :: multiply
+> =2\mathbf1 :: the inner product is three
+> Az=\mathbf1(\mathbf1^{\rm T}z)-z :: multiply on the orthogonal complement
+> =-z :: orthogonality
+> \det A=2(-1)^2 :: product of eigenvalues in dimension three
+> =2 :: multiply
+The inertia is therefore $(1,2)$. The rank-one term also makes the inverse particularly short.
+=orderedinverse P^2=3P :: inner product of the column of ones with itself
+> (P-I)(P/2-I)=P^2/2-3P/2+I :: distribute
+> =I :: substitute the square
+> A^{-1}=P/2-I :: inverse identified
+Eliminate the block $X$ by subtracting a linear combination of the first three columns. Make the matching row operation so inertia is preserved. The lower right block left by this operation is called the Schur complement.
+=orderedblock [DEFINED] L=\begin{pmatrix}I&-A^{-1}X\\0&I\end{pmatrix} :: invertible change of columns
+> CL=\begin{pmatrix}A&0\\ X^{\rm T}&B-X^{\rm T}A^{-1}X\end{pmatrix} :: multiply on the right
+> [DEFINED] H=B-X^{\rm T}A^{-1}X :: Schur complement of $A$
+> L^{\rm T}CL=\begin{pmatrix}A&0\\0&H\end{pmatrix} :: multiply on the left
+> \operatorname{rank}H=\operatorname{rank}C-3 :: rank of a block diagonal matrix
+> \le1 :: @orderedtest
+A symmetric matrix of rank one could still have a negative eigenvalue. To fix its sign, define $r_i=1+s_i-t_i$. The two measured rows and the diagonal of zeros determine the diagonal entries of $H$.
+=ordereddiag H_{ii}=-X_i^{\rm T}A^{-1}X_i :: $B_{ii}=0$
+> =1+s_i^2+t_i^2-(1+s_i+t_i)^2/2 :: @orderedinverse
+> =(1+s_i^2+t_i^2-2s_i-2t_i-2s_it_i)/2 :: expand
+> =[(1+s_i-t_i)^2-4s_i]/2 :: complete the square
+> =(r_i^2-4s_i)/2 :: definition
+> \sqrt{t_i}\le\sqrt{s_i}-1 :: @orderedsequence
+> t_i\le s_i-2\sqrt{s_i}+1 :: square nonnegative sides
+> r_i\ge2\sqrt{s_i} :: rearrange
+> H_{ii}\ge0 :: substitute in the completed square
+The trace is nonnegative. At most one eigenvalue is nonzero, so any nonzero eigenvalue must be positive. We can write $H=hh^{\rm T}$, using a unit eigenvector times the square root of that eigenvalue, or the zero vector when $H=0$. The full matrix has inertia $(1,2)$ in the latter case and $(2,2)$ in the former. A sign choice for the entire vector remains, but its components cannot be assigned signs independently.
+### Reconstruction in the prescribed order
+Represent the first three labels by $\infty,0,1$ in both lists of real coordinates. Here infinity names the point omitted when a circle is displayed on a line. For the other labels define the two coordinates $u_i^{\rm aff},v_i^{\rm aff}$ below. Within this calculation abbreviate them to $u_i,v_i$. They are line coordinates before conversion back to angles.
+=orderedroots [DEFINED] u_i=(r_i+\sqrt2 h_i)/2,\qquad v_i=(r_i-\sqrt2 h_i)/2 :: choose one sign for the whole vector
+> u_i+v_i=r_i :: add
+> u_iv_i=(r_i^2-2h_i^2)/4 :: difference of squares
+> =(r_i^2-2H_{ii})/4 :: diagonal of $hh^{\rm T}$
+> =s_i :: @ordereddiag
+> (u_i-1)(v_i-1)=u_iv_i-(u_i+v_i)+1 :: multiply
+> =s_i-r_i+1 :: insert product and sum
+> =t_i :: definition of $r_i$
+The roots have positive sum and positive product and so are both positive. Their shifted product is positive too, so both exceed one or both fall below one. The latter would contradict $s_i>1$. In the numerical quartet @orderedexample the normalized entries give $s_4=6,t_4=2$. There is just one diagonal entry to use for the choice of sign.
+=orderedtrial r_4=1+6-2 :: definition of $r_i$
+> =5 :: add
+> H_{44}=(25-24)/2 :: @ordereddiag
+> =1/2 :: simplify
+> h_4=1/\sqrt2 :: positive choice of square root
+> (u_4,v_4)=((5+1)/2,(5-1)/2) :: @orderedroots
+> =(3,2) :: evaluate
+This recovers the example. Choosing the negative square root exchanges the two coordinates.
+The remaining pairs test the consistency of this choice across labels. Compute the off-diagonal block product before taking coordinate differences.
+=orderedcross X_i^{\rm T}A^{-1}X_j=\tfrac12(1+s_i+t_i)(1+s_j+t_j)-(1+s_i s_j+t_i t_j) :: @orderedinverse
+> =\tfrac12[-1+s_i+s_j+t_i+t_j-s_i s_j+s_i t_j+t_i s_j-t_i t_j] :: expand
+> =s_i+s_j-\tfrac12(1+s_i-t_i)(1+s_j-t_j) :: collect constant, linear and bilinear terms
+> =s_i+s_j-r_i r_j/2 :: abbreviate
+> C_{ij}=s_i+s_j-r_i r_j/2+h_i h_j :: add $H_{ij}$ using @orderedblock
+This is precisely the product of the reconstructed differences. The mixed terms are where the common sign choice enters.
+=ordereddifferences (u_j-u_i)(v_j-v_i)=u_jv_j+u_iv_i-u_jv_i-u_iv_j :: distribute
+> =s_j+s_i-\tfrac14[(r_j+\sqrt2 h_j)(r_i-\sqrt2 h_i)+(r_i+\sqrt2 h_i)(r_j-\sqrt2 h_j)] :: @orderedroots
+> =s_j+s_i-\tfrac14(2r_i r_j-4h_i h_j) :: cancel opposite cross terms
+> =C_{ij} :: @orderedcross
+Since the product is strictly positive, both differences have the same sign. If both were negative for $i<j$, the positive product $u_jv_j$ would be less than $u_iv_i$, contrary to @orderedsequence. Both lists therefore have the prescribed order. At rank three they agree. At rank four some $h_i$ is nonzero. For this label @ordereddiag makes the test on $123i$ strict.
+=orderedstrict r_i^2-4s_i=2h_i^2>0 :: positive diagonal
+> r_i>2\sqrt{s_i} :: $r_i$ is positive
+> t_i<1+s_i-2\sqrt{s_i} :: rearrange the definition of $r_i$
+> =(\sqrt{s_i}-1)^2 :: complete the square
+> \sqrt{t_i}<\sqrt{s_i}-1 :: $\sqrt{s_i}>1$ by @orderedsequence
+A chiral mismatch on at least that quartet is unavoidable by @orderedagreement.
+### Returning the marks to the cylinder
+Keep angle zero for the point at infinity. Send a finite real coordinate $w$ to angle $\alpha(w)=\pi+2\arctan w$. This is an increasing map onto the interval between zero and a full turn. The difference between an affine distance and a circular chord can be absorbed at the two endpoints.
+=orderedangles \sin((\alpha(w_j)-\alpha(w_i))/2)=\sin(\arctan w_j-\arctan w_i) :: insert the angles
+> =\sin(\arctan w_j)\cos(\arctan w_i)-\cos(\arctan w_j)\sin(\arctan w_i) :: subtraction formula
+> =\frac{w_j-w_i}{\sqrt{1+w_i^2}\sqrt{1+w_j^2}} :: right-triangle functions
+> \sin(\alpha(w_i)/2)=\cos(\arctan w_i) :: from the mark at infinity
+> =1/\sqrt{1+w_i^2} :: positive cosine
+Thus the factors from the first mark to every other one have unit numerator, as required by @orderedscale. Denote by $U_{ij},V_{ij}$ the full circular chords of the two reconstructed lists. For the moment $u_i,v_i$ still denote the two real coordinates at a finite mark. Define a number $g_i$ for the two denominators there and $g_1=1$ at infinity.
+=orderedrestore g_i=\sqrt{(1+u_i^2)(1+v_i^2)}\quad(i>1) :: product of endpoint denominators
+> [DEFINED] n_{ij}=(u_j-u_i)(v_j-v_i)\quad(1<i<j) :: numerator of the product of half chords in @orderedangles
+> n_{1j}=1\quad(j>1) :: the two unit numerators from infinity
+> =C_{1j} :: @orderedscale
+> n_{23}=(1-0)^2 :: fixed coordinates
+> =1 :: evaluate
+> =C_{23} :: @orderedscale
+> n_{2i}=u_iv_i\quad(i\ge4) :: the second mark is at zero in both lists
+> =s_i :: @orderedroots
+> =C_{2i} :: definition of $s_i$
+> n_{3i}=(u_i-1)(v_i-1)\quad(i\ge4) :: the third mark is at one
+> =t_i :: @orderedroots
+> =C_{3i} :: definition of $t_i$
+> n_{ij}=C_{ij}\quad(4\le i<j) :: @ordereddifferences
+> \frac{U_{ij}}{2}\frac{V_{ij}}{2}=\frac{n_{ij}}{g_i g_j}\quad(i<j) :: multiply the two half chords from @orderedangles
+> =\frac{C_{ij}}{g_i g_j} :: the cases above
+> U_{ij}V_{ij}=4C_{ij}/(g_i g_j) :: restore each factor of two
+> C_{ij}=g_i g_j U_{ij}V_{ij}/4 :: rearrange
+> M_{ij}=\frac{g_i}{2f_i}\frac{g_j}{2f_j}U_{ij}V_{ij} :: undo @orderedscale
+All endpoint factors are positive. They may be assigned directly as free scales in A3106. For the alternative with prescribed detector positions and chiral changes of coordinate, we must fit all the angles and all the derivative factors at once.
+Take any initial ordered positions $\theta_i$. First prescribe one target angular list and positive derivatives $p_i$ at those positions. Denote by $I_i$ the arc from $\theta_i$ to $\theta_{i+1}$ in a lift, of length $l_i$, and by $L_i>0$ the corresponding target angular increment. Both lists of increments sum to one full turn. The interpolation of @twelvemarkmap fits arc integrals with a constant initial speed. We modify that initial speed near the marks to fit its point values too.
+Choose a constant $q>0$ so small that $q<p_i$ and $ql_i<L_i/2$ for every $i$. At each mark use a nonnegative smooth bump $b_i$ with peak one there, supported in a narrow interval about the mark. These can be translated and rescaled from the function preceding @twelvelocal. Keep the supports disjoint. Since there are finitely many marks and all desired derivatives are finite, take the widths so small that the sum of the integrals of $(p_i-q)b_i$ over the whole circle is smaller than half the smallest target increment.
+=orderedspeed [DEFINED] p_0(\theta)=q+\sum_i(p_i-q)b_i(\theta) :: initial speed with the required peaks
+> p_0(\theta_i)=q+(p_i-q) :: only that mark contributes
+> =p_i :: cancel
+> \int_{I_i}p_0<ql_i+\tfrac12\min_j L_j :: bound the added mass by the whole sum
+> <L_i :: choice of $q$
+> [DEFINED] \delta_i=L_i-\int_{I_i}p_0>0 :: remaining increment
+Use unit-integral smooth bumps $B_i$ strictly inside the arcs as in @twelvemarkmap. They change none of the prescribed values at the marks.
+=orderedfill p=p_0+\sum_i\delta_i B_i :: add the remaining increments
+> p(\theta_i)=p_i :: the added bumps vanish there
+> \int_{I_i}p=\int_{I_i}p_0+\delta_i :: one bump contributes with unit integral
+> =L_i :: definition of $\delta_i$
+The integration step of @twelvemarkmap, with the sum over all marks, now gives a smooth increasing degree-one lift. Degree one means that increasing the argument by a turn increases the value by a turn. Its speed is at least $q$, so it has a smooth inverse. The construction works for each chiral list. In the conformal description we use the same requested derivative at a mark for the two maps, despite their generally different values there.
+=orderedderivative p_i=q_i=2f_i/g_i :: choose the two positive derivatives
+> (p_iq_i)^{-1/2}=((2f_i/g_i)^2)^{-1/2} :: @chiraljacobian
+> =g_i/(2f_i) :: positive root
+This gives exactly the measured entries in @orderedrestore.
+Alternatively use the two increasing lifts $U(\theta),V(\theta)$ as the two chiral coordinates themselves on a cut. The half sum is space and the half difference is time.
+=orderedspacelike y=(U+V)/2,\qquad t=(U-V)/2 :: solve for physical coordinates
+> y'=(U'+V')/2>0 :: positive speeds
+> t'=(U'-V')/2 :: differentiate the time coordinate
+> (y')^2-(t')^2=[(U'+V')^2-(U'-V')^2]/4 :: substitute both speeds
+> =U'V' :: difference of squares
+> >0 :: both speeds positive
+After one turn the spatial coordinate has increased by one turn and the time is unchanged. Thus the cut is a spacelike graph on the cylinder. At rank three the two lists coincide, so the same lift can be used twice and all times can be zero. At rank four the mismatch found after @ordereddifferences prevents an equal-time vacuum fit. This completes both directions of @orderedtest.
+### The obstruction missed by principal minors
+A minor is the determinant on equally many selected rows and columns. It is principal if the two index sets coincide. For five labels the rank bound says that the full determinant vanishes. With more labels we need all minors of size five, including those with different row and column labels. In fact five independent columns have a row reduction with five pivots, hence five independent rows in the restricted matrix. Their determinant is nonzero. Conversely a nonzero minor gives independent columns.
+Here are six labels for which each five-label restriction works. Normalize the first row as in @orderedscale. For labels 2 through 6 start from the real coordinates
+=mixedlists u=(0,1,3,363/103,11),\qquad v=(0,1,2,220/103,10) :: one common point at infinity
+> M_{ij}=(u_j-u_i)(v_j-v_i)\quad(2\le i<j\le6) :: unmodified entries, indexed by label
+> M_{46}=(11-3)(10-2) :: substitute
+> =64 :: multiply
+Change the entries in row 4 column 6 and row 6 column 4 from 64 to 63. All diagonals stay zero and every other entry in the first row and column stays one. For the arithmetic write $m=103^2$. The remaining off-diagonal entries can be checked with a common denominator in column 5.
+=mixedentries m=10609 :: square 103
+> M_{24}=6,\quad M_{34}=2,\quad M_{23}=1 :: @orderedexample
+> M_{26}=11\cdot10,\qquad M_{36}=10\cdot9 :: differences to the last mark
+> M_{26}=110,\qquad M_{36}=90 :: multiply
+> m M_{25}=363\cdot220 :: remove both denominators
+> =79860 :: multiply
+> m M_{35}=(363-103)(220-103) :: subtract one in each list
+> =260\cdot117 :: evaluate differences
+> =30420 :: multiply
+> m M_{45}=(363-309)(220-206) :: differences from the fourth mark
+> =54\cdot14 :: evaluate differences
+> =756 :: multiply
+> m M_{56}=(1133-363)(1030-220) :: differences to the sixth mark
+> =770\cdot810 :: evaluate differences
+> =623700 :: multiply
+These values determine the symmetric table. We can test the signs using rational numbers only. On an ordered quartet $i<j<k<l$ abbreviate $a=M_{ik}M_{jl}$, $b=M_{ij}M_{kl}$ and $d=M_{il}M_{jk}$. Write $P=a-b-d$ and $Q=P^2-4bd$. Strict positivity of the sign has two parts because squaring a negative difference could lose its sign.
+=mixedtest \sqrt a>\sqrt b+\sqrt d\ \Longleftrightarrow\ a>b+d+2\sqrt{bd} :: square positive sides
+> \Longleftrightarrow P>2\sqrt{bd} :: subtract
+> \Longleftrightarrow P>0\ \text{and}\ Q>0 :: square with the sign retained
+For example the quartet $2345$ gives the smallest $Q$. It uses the modified table, although the changed pair itself is absent from this quartet.
+=mixedsmall m a=6\cdot30420 :: entries 24 and 35
+> =182520 :: multiply
+> m b=1\cdot756 :: entries 23 and 45
+> =756 :: multiply
+> m d=79860\cdot2 :: entries 25 and 34
+> =159720 :: multiply
+> mP=182520-756-159720 :: common denominator
+> =22044 :: subtract
+> m^2 Q=22044^2-4\cdot756\cdot159720 :: definition of $Q$
+> =2944656 :: evaluate
+The following rows give both numerators for every quartet. To keep the denominators small use $e=1$ if label 5 is absent and $e=m$ if it is present. Every pair product on a quartet containing 5 has exactly one factor involving that label.
+=mixedfirst \begin{array}{c|rr}ijkl&eP&e^2Q\\1234&3&1\\1235&38831&216943441\\1236&19&1\\1245&15450&46212804\\1246&41&169\end{array} :: @mixedtest for the first five quartets
+> \begin{array}{c|rr}ijkl&eP&e^2Q\\1256&463430&15532636900\\1345&8446&7171684\\1346&25&121\\1356&300690&14522660100\\1456&43911&42107121\end{array} :: next five by the same products
+> \begin{array}{c|rr}ijkl&eP&e^2Q\\2345&22044&2944656\\2346&257&10609\\2356&3217500&2004206490000\\2456&1205820&209196464400\\3456&601020&21732656400\end{array} :: last five
+All signs are strict. The rank obstruction remains to be checked. A direct test of all the determinants is in the program. Here the same block elimination as in @orderedblock gives a shorter hand calculation.
+### A mixed minor and the six principal minors
+Consider first the unmodified table. In @orderedroots the difference of the recovered coordinates at label $i$ is $\sqrt2 h_i$. Here we know the two lists already. For $i=4,5,6$ put $d_i=u_i-v_i$, the signed difference at the same label. The letter $d$ now denotes the column of these three entries. Before modifying the table the measured second and third rows come directly from the two lists, so we can read off the vector needed in the Schur complement.
+=mixedoriginal r_i=1+u_i v_i-(u_i-1)(v_i-1) :: insert the two measured products
+> =u_i+v_i :: expand
+> [DEFINED] h_i=(u_i-v_i)/\sqrt2 :: use the given signed differences
+> (r_i+\sqrt2h_i)/2=u_i,\quad(r_i-\sqrt2h_i)/2=v_i :: substitute sum and difference
+> M_{ij}=s_i+s_j-\tfrac14(2r_ir_j-4h_ih_j) :: @ordereddifferences through cancellation for the supplied lists, including the zero difference product at $i=j$
+> =s_i+s_j-r_i r_j/2+h_i h_j :: distribute the negative quarter
+> H_{ij}=h_ih_j :: subtract $X_i^{\rm T}A^{-1}X_j$ as evaluated before the last line in @orderedcross
+> =d_i d_j/2 :: product of the two components
+Only the bottom right block is changed by modifying pair 46. Thus we need the three differences for labels 4 through 6.
+=mixedfactor d=(3-2,\,(363-220)/103,\,11-10)^{\rm T} :: differences in @mixedlists
+> =(1,143/103,1)^{\rm T} :: subtract
+> [DEFINED] D_0=\operatorname{diag}(d) :: three nonzero entries
+> H_{46}=1/2-1 :: change the pair from 64 to 63 with $A,X$ unchanged
+> =-1/2 :: subtract
+> H=D_0 T D_0/2,\qquad T=\begin{pmatrix}1&1&-1\\1&1&1\\-1&1&1\end{pmatrix} :: only the two symmetric corner entries have changed
+The column operations in @orderedblock have determinant one, as do the row operations. They also work in a minor containing the whole leading block on both sides, using only the selected rows and columns outside it. In particular rows $1,2,3,4,5$ and columns $1,2,3,4,6$ keep rows 4 and 5 but columns 4 and 6 of the Schur complement. Put $d_5=143/103$.
+=mixedminor \det M_{12345,12346}=2\det\begin{pmatrix}1/2&-1/2\\d_5/2&d_5/2\end{pmatrix} :: factor out $\det A=2$
+> =2(d_5/4+d_5/4) :: two by two determinant
+> =143/103 :: substitute
+> \det T=1(1-1)-1(1+1)-1(1+1) :: expand the first row
+> =-4 :: sum
+> \det M=2\det H :: @orderedblock
+> =2d_5^2\det T/8 :: two diagonal factors and three factors of one half
+> =-d_5^2 :: insert the determinant
+> =-20449/10609 :: square the fraction
+The full table is invertible. A principal minor obtained by deleting row and column $i$ is the determinant times the $i$th diagonal entry of the inverse, by the cofactor formula. Thus we can check all six simultaneously. First invert the lower block. Denote $T-I$ by $J_0$.
+=mixedinverse J_0=\begin{pmatrix}0&1&-1\\1&0&1\\-1&1&0\end{pmatrix} :: subtract the identity
+> T J_0=\begin{pmatrix}1+1&1-1&-1+1\\1-1&1+1&-1+1\\1-1&-1+1&1+1\end{pmatrix} :: multiply
+> =2I :: sum
+> T^{-1}=J_0/2 :: divide
+> H^{-1}=2D_0^{-1}T^{-1}D_0^{-1} :: invert @mixedfactor
+> =D_0^{-1}J_0D_0^{-1} :: substitute
+The diagonal here vanishes. To find the first three diagonal entries, invert the congruence from @orderedblock. Write $K_0=A^{-1}X$. In this normalized example $C=M$.
+=mixedupper M^{-1}=L\begin{pmatrix}A^{-1}&0\\0&H^{-1}\end{pmatrix}L^{\rm T} :: invert the congruence
+> =\begin{pmatrix}A^{-1}&-K_0H^{-1}\\0&H^{-1}\end{pmatrix}L^{\rm T} :: left product
+> =\begin{pmatrix}A^{-1}+K_0H^{-1}K_0^{\rm T}&-K_0H^{-1}\\-H^{-1}K_0^{\rm T}&H^{-1}\end{pmatrix} :: right product
+> [DEFINED] Z=K_0D_0^{-1} :: scale the three columns
+> K_0 H^{-1} K_0^{\rm T}=ZJ_0Z^{\rm T} :: @mixedinverse
+The correction to each diagonal of the first block is the quadratic form of $J_0$ on the corresponding row of $Z$. The columns of $Z$ can be computed by taking half each column sum of $X$, subtracting the respective entries and dividing by the corresponding $d_i$.
+=mixedrows Z_i=\frac1{d_i}\left[\frac{1+s_i+t_i}{2}\mathbf1-(1,s_i,t_i)^{\rm T}\right] :: column $i$ by @orderedinverse
+> [DEFINED] q_i=(1+s_i+t_i)/2 :: half column sum
+> (q_4,q_5,q_6)=\tfrac12(1+6+2,1+79860/m+30420/m,1+110+90) :: @mixedentries
+> =(9/2,120889/21218,201/2) :: add with $m=10609$
+> q_4\mathbf1-X_4=(7,-3,5)^{\rm T}/2 :: subtract the fourth column
+> q_5\mathbf1-X_5=(99671,-38831,60049)^{\rm T}/21218 :: subtract the fifth column
+> q_6\mathbf1-X_6=(199,-19,21)^{\rm T}/2 :: subtract the sixth column
+> Z_4=(7,-3,5)^{\rm T}/2,\quad Z_6=(199,-19,21)^{\rm T}/2 :: both outside differences are one
+> Z_5=\tfrac{103}{143}(99671,-38831,60049)^{\rm T}/21218 :: divide by the middle difference $143/103$
+> =(697/206,-29/22,53/26)^{\rm T} :: reduce the three fractions
+> Z=\begin{pmatrix}7/2&697/206&199/2\\-3/2&-29/22&-19/2\\5/2&53/26&21/2\end{pmatrix} :: assemble the columns
+> (x,y,z)J_0=(y-z,x+z,y-x) :: row product
+> (x,y,z)J_0(x,y,z)^{\rm T}=x(y-z)+y(x+z)+z(y-x) :: contract with the row
+> =2(xy-xz+yz) :: collect equal terms
+Substitute each row in order. We show the three products before adding because the terms in the first row nearly cancel.
+=mixedcancel xy-xz+yz=4879/412-1393/4+138703/412 :: first row
+> =(4879-143479+138703)/412 :: common denominator
+> =1/4 :: simplify
+> xy-xz+yz=87/44-57/4+551/44 :: second row
+> =(87-627+551)/44 :: common denominator
+> =1/4 :: simplify
+> xy-xz+yz=265/52-105/4+1113/52 :: third row
+> =(265-1365+1113)/52 :: common denominator
+> =1/4 :: simplify
+> (ZJ_0Z^{\rm T})_{ii}=2(1/4)\quad(i=1,2,3) :: factor two in @mixedrows
+> =1/2 :: multiply
+> (M^{-1})_{ii}=-1/2+1/2\quad(i=1,2,3) :: @mixedupper and the diagonal of @orderedinverse
+> =0 :: cancel
+Together with the vanishing diagonal of @mixedinverse this makes all six diagonal cofactors, hence all six principal minors of size five, vanish. Every five-label restriction passes the rank and order tests. The single mixed minor in @mixedminor prevents any simultaneous vacuum interpretation. A detector with overlapping sets of five observations would miss that obstruction if it kept only the principal determinants.
+## exercises | Exercises
+### 1. Distance before subtraction
+In the curvature minus one plane put two rays at a right angle and observe at equal radius one. Find the opposite distance and the exponential ratio in @finiteexample. Compare with the limiting sine and state which sign would fail at this cutoff.
+### 2. Conditional information at a smaller angle
+For a pure disk with the model metric, place four marks on two diameters whose first adjacent angle is $\pi/3$. Take $c=6$. Find $I(A:C\mid B)$ in the leading prescription A3103 with common subtraction. Compare with the equal-arc value.
+### 3. Three trial sector angles
+Take the four marked angles $\pi/3,\pi/2,\pi/3,\pi/2$ of @sectorexample, but replace the last by $2\pi/3$. Evaluate both factors of @cellpair and find the sum bound in @homologycut. Does it require a common crossing of the two open arcs?
+### 4. A cone decorated at one end
+Use the one-third example @coneexample. Add $2\log2$ to the subtracted length at mark 1 every time it occurs. Find the new side and diagonal entries from 1 and the two new ratios. Does the metric triangle argument in @conetriangle apply to the rescaled entries?
+### 5. An interchange of labels
+Take both affine lists equal to $\infty,0,1,2,3$ and exchange just the last two marks in both lists. With the original order of the detector labels still prescribed, test the quartet $1,2,4,5$. Compare with the determinant test for five labels.
+## solutions | Worked solutions
+<details><summary>1. Distance before subtraction</summary>
+The radial lengths are equal and the cosine term vanishes. With one unit on each leg the cosine law first gives the measured length.
+=exdiskdistance \cosh d=\cosh^2 1 :: @diskhinge
+> d=\operatorname{arcosh}(\cosh^2 1) :: positive inverse
+> \simeq1.5134 :: evaluate
+> e^{(d-2)/2}\simeq0.7840 :: insert the unrounded length
+> \sin(\pi/4)\simeq0.7071 :: ideal half-angle factor
+The finite ratio again exceeds the limiting factor. An upper bound by that factor would fail.
+</details>
+<details><summary>2. Conditional information at a smaller angle</summary>
+In the model all four factors in @idealhinge saturate. Normalize by the diagonal product. The angle between the first two rays supplies the first side product and its supplement supplies the second.
+=exdiskcmi \frac{E(A)E(C)}{E(AB)E(BC)}=\sin^2(\pi/6) :: @diskcomparison and @sliceentropy
+> =1/4 :: square
+> \frac{E(B)E(D)}{E(AB)E(BC)}=1-1/4 :: equality of the sum
+> =3/4 :: subtract
+> I(A:C\mid B)=\frac63\log(4/3) :: @slicecmi, using purity
+> \simeq0.5754\ \text{nats} :: evaluate
+This is below the equal-arc value because the complementary side product is a larger fraction of the diagonal product.
+</details>
+<details><summary>3. Three trial sector angles</summary>
+The last half-angle is now $\pi/3$. It increases the last sine and decreases the last cosine compared with the old mark.
+=exdiskcell \sqrt{\prod_i s_i}=\sqrt{(1/2)^2(1/\sqrt2)(\sqrt3/2)} :: half-angle sines
+> \simeq0.3913 :: positive root
+> \sqrt{\prod_i q_i}=\sqrt{(\sqrt3/2)^2(1/\sqrt2)(1/2)} :: half-angle cosines
+> \simeq0.5149 :: positive root
+> \sqrt{\prod_i s_i}+\sqrt{\prod_i q_i}\simeq0.9062 :: add the unrounded values
+This bounds the ratio in @homologycut for the indicated marked angles. The construction uses the first crossing from each end, so a closed component of the other cut can supply a mark.
+</details>
+<details><summary>4. A cone decorated at one end</summary>
+An offset changes only entries incident to the decorated mark. For the chosen value the exponential multiplier is two.
+=exdiskoffset e^{(2\log2)/2}=2 :: exponential of half the offset
+> D'_{12}=D'_{14}=2(1/2) :: two sides in @coneexample
+> =1 :: multiply
+> D'_{13}=2(\sqrt3/2) :: one diagonal in @coneexample
+> =\sqrt3 :: multiply
+> x'=\frac{1\cdot(1/2)}{\sqrt3(\sqrt3/2)} :: insert the other unchanged side and diagonal in @diskratios
+> =1/3 :: simplify
+> y'=x' :: the side products agree
+The ratios are unchanged, but the strict triangle claim concerns the unscaled entries. Here the direct entry from 1 to 3 exceeds the sum from 1 to 2 and from 2 to 3, since $\sqrt3>3/2$. It would be incorrect to apply @conetriangle after this decoration.
+</details>
+<details><summary>5. An interchange of labels</summary>
+A simultaneous permutation of rows and columns preserves rank. Before the interchange an ordered vacuum fit exists with identical lists, so the rank is three and the full determinant is zero. After the exchange these statements about the matrix still hold. For the ordered sign test use the positive square roots of the products of differences.
+=exdiskorder D_{14}D_{25}=1\cdot\vert2-0\vert :: first row normalized to one
+> =2 :: evaluate
+> D_{12}D_{45}+D_{15}D_{24}=1\cdot\vert2-3\vert+1\cdot\vert3-0\vert :: side products
+> =4 :: evaluate
+The ordered inequality would require two to be at least four. The determinant alone does not enforce the detector order.
+</details>

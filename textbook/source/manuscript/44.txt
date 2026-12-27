@@ -1,0 +1,798 @@
+# The supercritical window and the transfer obstruction
+An array of paired detectors has lost its labels. Before the loss, each counter on the left had a partner on the right. Suppose a technician groups the counters into rows and records which entries are neighbors in each row. The starting point of each row and the matching of the rows are missing. The correction to the sharp area rule depends on the mutual information that survives this loss of labels.
+At the corner of Chapter 8 the sharp area rule gives zero mutual information. Here we bound the correction in nats per copy. There are two ways to look for it. We can use the ordinary measurements that ignore the missing labels, or we can also use the operations that join copies, as in Chapter 35. At a rate just above the matching capacity, the first measurements retain a vanishing fraction of the information. Even this small fraction can give a reading much greater than the square root of the charge. For the full set of measurements the spacing of two edges gives a smaller upper bound than the count of missing labels.
+## 44.1 | The information per row has an exponential decay rate
+Chapter 42 controls the change near capacity on the scale of a standard deviation. Above that range its error can exceed the answer per row. We need the exponent of the small remaining correlation, because we have exponentially many rows.
+### Losing the row labels
+First give a left counter a fair bit and let its right partner read the same bit. Give an unrelated right counter an independent fair bit. If the right positions are exchanged at random, agreement of the two right readings reveals the left bit. Disagreement leaves its two values equally likely.
+=bits44 \Pr(\text{right readings agree})=1/2 :: two of four equally likely ordered pairs
+> H(A\mid C_1,C_2)=\tfrac12\cdot0+\tfrac12\log2 :: average the two conditional entropies
+> I(A:C_1C_2)=\log2-\tfrac12\log2 :: subtract from the prior entropy
+> =\tfrac12\log2\simeq0.34657\ {\rm nat} :: one half of a bit
+This is the information about a single left counter, obtained by observing both possible partners. On a whole array the same right counter cannot be assigned to two different left counters. We must account for this dependence.
+!INPUT|A4401|
+Write $O$ for the separate invariant measurements and $M$ for the full extension. Denote their mutual informations by $I_O$ and $I_M$. In one seed pair let $\rho$ be the vacuum and $\sigma$ the product of its marginals. The logarithmic reading $J$ of §42.1 has mean $I_0$ at the tie. The row rate counts the number of possible partner rows on the same logarithmic scale as the information in a single copy.
+=rows44 [DEFINED] N=bm,\quad c=N/2,\quad G=C_m\wr S_b :: number of copies, charge on one ray and group in A4401
+> g=m^b b! :: the group order in @size42
+> [DEFINED] R_m=(\log b)/m :: candidate positions per row, in nats per copy
+> [DEFINED] K(t)=\log\mathbb E_\rho e^{tJ},\quad V=K''(0) :: cumulant function and variance of the seed reading
+> K'(0)=I_0 :: the first moment, §42.1
+One possible array has two rows of three entries. The row position then costs $(\log2)/3$ nats per copy. The total number of labelings also includes the rotations.
+=smallarray44 g=18 :: the two triples in @triple40
+> (\log g)/N=\log(18)/6\simeq0.48173 :: all labels in nats per copy
+> R_m\simeq0.23105 :: row positions alone
+The distinction disappears in the leading rate. The factorial estimate of §40.3 uses the counting formula alone, so it also holds for the present choice of row length.
+=group44 \log g=b\log b+O(b\log m) :: §40.3 for the cyclic row group in @rows44
+> (\log g)/N=R_m+O(\log m/m) :: divide by $bm$
+> \longrightarrow R :: A4401
+### The excess in units of the row length
+The distance from capacity can also be measured in multiples of $\sqrt m$ per row. A large distance on this scale need not be a positive fraction of $m$. For this example alone let the limiting rate equal capacity. Put $l=\log b$.
+=rounded44 [DEFINED] m=\lceil l/I_0+l^{3/4}\rceil :: an array approaching capacity from below in rate
+> mI_0-l=I_0 l^{3/4}+O(1) :: rounding changes $m$ by less than one
+> \sqrt m\sim\sqrt{l/I_0} :: divide the formula for $m$ by $l$ before taking the root
+> z=(mI_0-l)/\sqrt m\sim I_0^{3/2}l^{1/4} :: divide the last two estimates
+> I_O/(b\sqrt m)=z+o(1) :: diverging positive excess in §42.2
+> I_O/N=(mI_0-l)/m+o(m^{-1/2}) :: divide by $\sqrt m$
+> \longrightarrow0 :: $l^{3/4}/m\to0$
+The full detector also sees operations across copies. To bound its reading, insert the per-copy estimate into the complementary comparison, keeping the discrepancy between the two rates until the last step.
+=roundedfull44 0\le I_M(0)/N\le 2 I_O(0)/N+(\log g)/N-I_0 :: §40.1 at the tie
+> (\log g)/N-I_0=R_m-I_0+O(\log m/m) :: @group44 before its final limit
+> \longrightarrow0 :: $m\sim l/I_0$
+> I_M(0)/c=2I_M(0)/N\longrightarrow0 :: squeeze using @rounded44
+!LEDGER|R193|The inference from many standard deviations to a nonzero limiting fraction fails at the division by the row length in @rounded44. On this path even the full fraction vanishes by the budget in §40.1 and @group44.
+For the remainder of this section use the strictly supercritical rate of A4401. The exponent will be specified by finite tests of the seed. A test here means a unital finite-dimensional algebra of operations on each of the two intervals, used together. Denote this pair by $Q$ and the restricted densities by $\rho_Q,\sigma_Q$. Keep only pairs with $D(\rho_Q\Vert\sigma_Q)>0$. There are such pairs by the increasing test limit and $I_0>0$.
+### A number from one finite test
+For commuting densities the number we need is an ordinary logarithmic moment. A model with uniform binary marginals has probabilities $3/8$ on each equal pair and $1/8$ on each unequal pair. The product has probability $1/4$ everywhere.
+=bitmoment44 \rho_Q/\sigma_Q=3/2\ \text{or}\ 1/2 :: divide cell by cell in this diagonal example
+> \Lambda_Q(s)=\log[\tfrac34(3/2)^s+\tfrac14(1/2)^s] :: average the likelihood to power $s$ under the joint law
+> \Lambda_Q(1)=\log(5/4) :: add the two weighted ratios
+> \Lambda_Q'(0)=\tfrac34\log(3/2)-\tfrac14\log2 :: differentiate at unit total weight
+> \simeq0.13081\ {\rm nat} :: information of these two bits
+For noncommuting matrices, weighting the density on only one side could destroy positivity. We place the same positive power of the inverse reference on both sides. The sandwiched power below is the one that appears when a row is placed in many possible positions. The marginal restrictions are faithful. All powers are taken on their supports.
+=moment44 [DEFINED] p=1+s,\quad p'=p/s\quad(s>0) :: conjugate exponents
+> [DEFINED] \|Y\|_{p,S}=\|S^{-1/(2p')}Y S^{-1/(2p')}\|_p :: Schatten norm after weighting by the reference $S$
+> [DEFINED] \Lambda_Q(s)=\log\|\rho_Q\|_{p,\sigma_Q}^p :: log moment of a finite pair
+> \Lambda_Q(0)=\log\operatorname{Tr}\rho_Q=0 :: continuous extension to the trace norm
+> \log\|\rho_Q^{\otimes m}\|_{p,\sigma_Q^{\otimes m}}^p=m\Lambda_Q(s) :: singular values multiply on tensor products
+!Result|The additive rate at the tie|Under A4401 the rate @rowrate is positive. Take the limit in the array size at each fixed $R>I_0$. Only afterward let $R$ approach $I_0$ to use the quadratic approximation.
+=rowrate [DEFINED] E(R)=\inf_Q\max_{0\le s\le1}\{sR-\Lambda_Q(s)\} :: each test can choose its own maximizing exponent
+> I_O(0)=b\exp[-mE(R)+o(m)] :: proved below for the actual invariant measurements
+> E(I_0+\delta)\sim\delta^2/(2V)\quad(\delta\downarrow0) :: the near-capacity limit below
+A rate measured by changing the row length at fixed $R$ can be compared with this prediction. The logarithm to plot is that of the information divided by the number of rows. Dividing the total information by the number of entries instead changes the logarithm by only $\log m$. Proving the formula takes two bounds. A limit on the signal left by the missing positions gives the upper bound on information. A rare detection event will give the reverse bound.
+### Hiding one row among many
+Fix $Q$ and write $D_Q=D(\rho_Q\Vert\sigma_Q)$. Before averaging over rotations, let $\tau_n$ pair one row with one of $n$ candidate columns uniformly. Here a column means an entire candidate row on the right. The other columns are independent with their true marginal. Write $P_n$ for the product of all marginals and $U_n=D(\tau_n\Vert P_n)$.
+Write $X_i$ for the position assigned to row $i$ by the random permutation $X$. Let $Y$ contain the outputs of all the repeated tests. Reveal the positions in order. With the earlier positions known, $n=b-i+1$ positions remain possible and are equally likely. Denote the information about the next position in the ensemble conditioned on $X_{<i}=a$ by $\chi_{i,a}$.
+=allrows44 \chi_{\rm all}=H(X)-H(X\mid Y) :: the classical register identity of §40.3
+> =\sum_{i=1}^b[H(X_i\mid X_{<i})-H(X_i\mid Y X_{<i})] :: the two entropy expansions in §40.3
+> =\sum_{i=1}^b\sum_a \Pr(X_{<i}=a)\chi_{i,a} :: condition on the classical record as in §40.3
+For the present guess discard all other left rows and the already assigned columns. The ensemble of the retained variables has mean $\tau_n$. Each member has information $mD_Q$ against $P_n$. The mixture identity of §40.1 gives the cost of revealing this position.
+=reveal44 \chi_{\rm retained}=mD_Q-U_n :: subtract the information of the mixture
+> \chi_{i,a}\ge mD_Q-U_n :: discard the unused outputs by @restrictrel in each divergence
+> \chi_{\rm all}\ge\sum_{n=1}^b(mD_Q-U_n) :: average over $a$ in @allrows44 and list the values of $n$
+> I_{\rm unrotated}=bmD_Q-\chi_{\rm all} :: same mixture identity for the full permutation
+> I_{O,Q}\le I_{\rm unrotated} :: further average over independent rotations with fixed product reference
+> I_{O,Q}\le\sum_{n=1}^b U_n :: insert the bound on the information revealed
+Here $I_{O,Q}$ denotes the information in the averaged tensor state restricted to these repeated tests. To bound $U_n$ one must remove the part common to all placements. Otherwise even a product state would contribute one unit of weighted norm at every position.
+Let $S=\sigma_Q^{\otimes m}=A\otimes B$, with $A,B$ the row and column marginals. Write $Y_j$ for the placement of a matrix $Y$ in position $j$, attaching $B$ at all other positions. Let $Y_A$ be its partial trace over the matched column. The following map subtracts the product part.
+=center44 [DEFINED] C_jY=Y_j-Y_A\otimes B^{\otimes n} :: center one position
+> [DEFINED] CY=n^{-1}\sum_j C_jY :: hide the position
+> C(\rho_Q^{\otimes m})=\tau_n-P_n :: the true row marginal is $A$
+> \|Y_A\|_1=\sup_{\|T\|\le1}|\operatorname{Tr}[(T\otimes1)Y]| :: @tracepair and the partial trace
+> \le\|Y\|_1 :: $T\otimes1$ is a contraction
+> \|Y_j\|_1=\|Y\|_1\|B\|_1^{n-1}=\|Y\|_1 :: tensor singular values multiply and $B$ has trace one
+> \|Y_A\otimes B^{\otimes n}\|_1=\|Y_A\|_1 :: the same rule
+> \|CY\|_1\le2\|Y\|_1 :: triangle inequality on the centered terms and their average
+At power two use the ordinary squared matrix norm after multiplying by the inverse fourth roots in @moment44. Each unused column now carries the vector $B^{1/2}$ in the space of matrices. It has length one. Subtracting the row marginal is precisely removal of the projection on that vector.
+=orthogonal44 [DEFINED] \widehat Y=S^{-1/4}Y S^{-1/4} :: weighted coordinates
+> [DEFINED] \widehat{C_jY}=P_n^{-1/4}(C_jY) P_n^{-1/4} :: output weighting on the row and all $n$ columns
+> \langle B^{1/2},B^{-1/4}ZB^{-1/4}\rangle=\operatorname{Tr} Z :: cycle the trace for any column matrix $Z$
+> \|\widehat{C_jY}\|_2\le\|\widehat Y\|_2 :: subtract the orthogonal projection on the matched column
+> \langle\widehat{C_jY},\widehat{C_kY}\rangle=0\quad(j\ne k) :: column $j$ is centered in only the first vector
+> \|CY\|_{2,P_n}^2=n^{-2}\sum_j\|C_jY\|_{2,P_n}^2 :: expand the squared length in output coordinates
+> \le n^{-1}\|Y\|_{2,S}^2 :: sum the contraction bounds
+The powers between one and two require an interpolation. For a nonzero input choose the matrix $U$ in the direction of the weighted input. Choose an arbitrary test $V$ of unit dual norm. Write $a_i,b_i$ for their respective singular values. Vary only the positive singular values, keeping both sets of singular vectors fixed.
+=weightedinput44 [DEFINED] U=S^{-1/(2p')}Y S^{-1/(2p')}/\|Y\|_{p,S} :: divide by the norm in @moment44
+> \|U\|_p=1,\qquad\|V\|_{p'}=1 :: normalized input and dual test
+> \sum_i a_i^p=\sum_i b_i^{p'}=1 :: definition of Schatten norms
+The argument of the analytic functions will move across the strip from real part zero to real part one. The input goes from trace norm to second norm while the test goes from operator norm to second norm.
+=interpolate44 [DEFINED] \theta=2s/p,\quad 0<s<1 :: gives $1-\theta/2=1/p$
+> [DEFINED] a_i(z)=a_i^{p(1-z/2)},\quad b_i(z)=b_i^{p'z/2} :: zero values remain zero on the strip
+> a_i(\theta)=a_i,\quad b_i(\theta)=b_i :: recover the two given matrices
+> \sum_i |a_i(\mathrm it)|=\sum_i a_i^p=1 :: input trace norm on the near edge
+> \max_i |b_i(\mathrm it)|=1 :: output test in operator norm
+> \sum_i |a_i(1+\mathrm it)|^2=\sum_i a_i^p=1 :: input Hilbert space norm on the far edge
+> \sum_i |b_i(1+\mathrm it)|^2=\sum_i b_i^{p'}=1 :: corresponding dual norm
+Form matrices $U(z),V(z)$ from these lists. The finite sums are analytic and bounded on the closed strip since imaginary powers of positive numbers have unit modulus. Imaginary powers of the faithful density matrices likewise act by unitaries on the edges.
+=placed44 [DEFINED] W(z)=S^{z/4}U(z)S^{z/4} :: undo the input weighting
+> [DEFINED] f(z)=\operatorname{Tr}[V(z)P_n^{-z/4}C(W(z))P_n^{-z/4}] :: test the weighted output
+> |f(\mathrm it)|\le2 :: @center44 and trace duality
+> |f(1+\mathrm it)|\le n^{-1/2} :: @orthogonal44 and Cauchy–Schwarz
+> |f(\theta)|\le 2^{1-\theta}n^{-\theta/2} :: three-lines theorem @threelines
+> \theta/4=s/(2p)=1/(2p') :: @interpolate44 and @moment44
+> W(\theta)=Y/\|Y\|_{p,S} :: undo the two powers in @weightedinput44
+> 1-\theta=(p-2s)/p=2/p-1 :: $p=1+s$
+> \|CY\|_{p,P_n}\le 2^{2/p-1}n^{-s/p}\|Y\|_{p,S} :: take the dual supremum and restore the input scale
+The remaining task is to turn this estimate on a centered matrix into an entropy estimate. We derive the finite reversed Clarkson–McCarthy inequality [^1]. It bounds the sum of two powers, one with each sign. The term with the negative sign will control the product contribution.
+### A diagonal estimate for the two signs
+Put $q=p/2$, so $0<q<1$. For a positive matrix $C$ take an orthonormal eigenbasis $v_j$ of eigenvalues $\lambda_j$ and any orthonormal basis $e_i$. The diagonal seen in the second basis averages the eigenvalues.
+=diagpower44 [DEFINED] w_{ij}=|\langle e_i,v_j\rangle|^2 :: squared change-of-basis entries
+> \sum_j w_{ij}=\sum_j w_{ji}=1 :: completeness of both bases
+> \langle e_i,C e_i\rangle^q=\left(\sum_j w_{ij}\lambda_j\right)^q :: spectral expansion
+> \ge\sum_j w_{ij}\lambda_j^q :: concavity of $t^q$ on the positive axis and continuity at zero
+> \sum_i\langle e_i,C e_i\rangle^q\ge\operatorname{Tr} C^q :: sum first over $i$ on the right
+Take any two square matrices $A,B$ of the same size. For $S=A^*A+B^*B$ choose orthonormal eigenvectors $u_i$ of eigenvalues $s_i$. Use two copies of the space to average the two signs without changing the trace. Write $|A|^2=A^*A$.
+=signs44 [DEFINED] C=|A+B|^2\oplus|A-B|^2,\quad e_i^\pm=(u_i,\pm u_i)/\sqrt2 :: the vectors together form an orthonormal basis
+> \langle e_i^\pm,C e_i^\pm\rangle=\tfrac12\langle u_i,(|A+B|^2+|A-B|^2)u_i\rangle :: the second sign occurs twice
+> =\langle u_i,S u_i\rangle=s_i :: the two cross terms cancel in the sum
+> \|A+B\|_p^p+\|A-B\|_p^p=\operatorname{Tr} C^q :: $2q=p$
+> \le2\operatorname{Tr} S^q :: @diagpower44 with two entries per $s_i$
+Stack the matrices in a column $Z$. The diagonal blocks of $ZZ^*$ can be diagonalized separately, even though the off-diagonal blocks are present.
+=stack44 [DEFINED] Z=\binom{A}{B},\qquad Z^*Z=S :: multiply the column by its adjoint on the left
+> ZZ^*=\begin{pmatrix}AA^*&AB^*\\BA^*&BB^*\end{pmatrix} :: multiply in the other order
+> \operatorname{Tr} S^q=\operatorname{Tr}(ZZ^*)^q :: same positive squared singular values
+> \le\operatorname{Tr}(AA^*)^q+\operatorname{Tr}(BB^*)^q :: @diagpower44 in the union of the two diagonal block eigenbases
+> =\|A\|_p^p+\|B\|_p^p :: singular values of each matrix
+Combining @signs44 and @stack44 proves the inequality. Apply it to the weighted product and difference below.
+=clark44 [DEFINED] A'=P_n^{1/p},\quad B'=P_n^{-1/(2p')}(\tau_n-P_n)P_n^{-1/(2p')} :: weighted product and difference
+> \operatorname{Tr}[P_n^{1/p'}(A'-B')]=1 :: the difference has trace zero before weighting
+> \|A'-B'\|_p\ge1 :: Hölder with a dual vector of norm one
+> \|A'+B'\|_p^p+\|A'-B'\|_p^p\le2+2\|B'\|_p^p :: @signs44 with @stack44 and $\|A'\|_p=1$
+> \|\tau_n\|_{p,P_n}^p\le1+2\|B'\|_p^p :: subtract the lower bound
+> \|B'\|_p^p\le2^{2-p}n^{-s}\|\rho_Q^{\otimes m}\|_{p,S}^p :: raise @placed44 to power $p$ using @center44
+> =2^{2-p}n^{-s} e^{m\Lambda_Q(s)} :: tensor law in @moment44
+> \|\tau_n\|_{p,P_n}^p\le1+2^{3-p}n^{-s}e^{m\Lambda_Q(s)} :: substitute into the preceding bound on the sum
+The estimate concerns a weighted power of a mixture. To use it in @reveal44 we need the ordinary relative entropy of that same mixture.
+### Comparing the logarithmic moments
+We need estimates that remain valid as more observables become available. Let $a,b_0$ be two faithful finite densities. The following calculation applies both to the row and to one seed test. Write $\Lambda$ for @moment44 with this pair, and $K_a$ for the logarithmic moment of the relative modular reading. Its sign is fixed by the negative spatial logarithm. For faithful matrices, left multiplication by $b_0$ and right multiplication by $a^{-1}$ commute. As explained just before @fourteeninfo, the row and column eigenvectors give a basis that diagonalizes this product. The vector representing the first density is $a^{1/2}$.
+=ordinary44 [DEFINED] U(Y)=b_0Ya^{-1},\qquad J_a=-\log U :: relative operator on the whole matrix space
+> e^{tJ_a}a^{1/2}=b_0^{-t}a^{1/2}a^t :: apply the power on each eigenvector pair
+> e^{K_a(t)}=\operatorname{Tr}[a^{1/2}b_0^{-t}a^{1/2}a^t] :: expectation in the representing vector
+> =\operatorname{Tr}a^{1+t}b_0^{-t} :: cycle and combine the powers of $a$
+> K_a'(0)=\operatorname{Tr}a\log a-\operatorname{Tr}a\log b_0 :: product rule and unit trace at zero
+> =D(a\Vert b_0) :: finite relative entropy
+One inequality compares this ordinary moment at a smaller argument to the sandwiched moment at the original argument.
+=compare44 [DEFINED] t=s/(1+s),\qquad K_a(t)=\log\operatorname{Tr}a^{1+t}b_0^{-t} :: $s>0$
+> e^{K_a(t)/2}=\|b_0^{-t/2}a^{1/2}a^{t/2}\|_2 :: square the norm and cycle the trace
+> \le\|b_0^{-t/2}a^{1/2}\|_{2p}\|a^{t/2}\|_{2/t} :: Hölder since $1/p+t=1$
+> =e^{\Lambda(s)/(2p)} :: the second norm is one, the first uses @moment44
+> K_a(t)/t\le\Lambda(s)/s :: take logarithms and use $pt=s$
+For the reverse comparison at the same argument apply three lines to the matrix $b_0^{-sz/2}a^{pz/2}$. On the left edge it is unitary. On the right its squared second norm is $e^{K_a(s)}$. In the trace pairing use a dual test of unit Schatten norm of order $r'$ defined below. For its nonzero singular values $b_i$, vary the exponents as for the input in @interpolate44. Write $A(z)$ for the displayed matrix function and $V(z)$ for this test. Both have bounded analytic entries on the strip.
+=uppermoment44 [DEFINED] \theta=1/p,\qquad r'=2p/(2p-1) :: target power $2p$ with its conjugate
+> [DEFINED] b_i(z)=b_i^{r'(1-z/2)} :: retain zero singular values as zero
+> r'(1-\theta/2)=1 :: insert $\theta$ to recover the original test
+> \|V(\mathrm it)\|_1=\sum_i b_i^{r'}=1 :: take absolute values
+> \|V(1+\mathrm it)\|_2^2=\sum_i b_i^{r'}=1 :: take squared moduli
+> \|A(1+\mathrm it)\|_2^2=\operatorname{Tr}a^{p/2}b_0^{-s}a^{p/2} :: remove unitary factors on the left and right
+> =e^{K_a(s)} :: cycle and apply @ordinary44
+> |\operatorname{Tr}V(\mathrm it)A(\mathrm it)|\le1 :: trace against operator norm
+> |\operatorname{Tr}V(1+\mathrm it)A(1+\mathrm it)|\le e^{K_a(s)/2} :: second-norm pairing
+> \|b_0^{-s/(2p)}a^{1/2}\|_{2p}\le e^{\theta K_a(s)/2} :: @threelines with the unit left bound
+> \|b_0^{-s/(2p)}a^{1/2}\|_{2p}^{2p}=\operatorname{Tr}(b_0^{-s/(2p)}a b_0^{-s/(2p)})^p :: singular values through the left square
+> =e^{\Lambda(s)} :: @moment44
+> \Lambda(s)\le K_a(s) :: take logs in the norm bound and multiply by $2p$
+> D(a\Vert b_0)\le\Lambda(s)/s :: @compare44 and convexity of $K_a$ with derivative $D$ at zero
+The last line uses convexity of an ordinary scalar log moment, which follows from Hölder. Apply the comparison to the mixture and its product reference. The resulting upper bound is largest at the end of the reveal, when few choices remain.
+=rowupper44 U_n\le s^{-1}\log\|\tau_n\|_{p,P_n}^p :: @uppermoment44 for the two faithful densities
+> \le(4/s)n^{-s}e^{m\Lambda_Q(s)} :: @clark44, $\log(1+x)\le x$ and $p>1$
+> \sum_{n=1}^b n^{-s}\le\int_0^b x^{-s}\,dx :: decreasing integrable function for $0<s<1$
+> =b^{1-s}/(1-s) :: evaluate the power integral
+> I_{O,Q}/b\le\frac4{s(1-s)}e^{-m(sR_m-\Lambda_Q(s))} :: @reveal44 and $b=e^{mR_m}$
+We also need convexity of the sandwiched log moment itself. Erase only the off-diagonal blocks between unequal eigenvalues of the reference in $m$ repetitions. This operation is called pinching. The change in the logarithm grows much more slowly than $m$.
+=pinch44 [DEFINED] a_m=a^{\otimes m},\quad b_m=b_0^{\otimes m},\quad \widehat a_m=\sum_j P_j a_m P_j :: distinct spectral projections of $b_m$
+> v_m=\#\{P_j\}\le(m+1)^{\dim b_0} :: count possible multiplicities of each one-copy eigenvalue
+> \langle h,a_m h\rangle=\|\sum_j a_m^{1/2}P_jh\|^2 :: resolve the identity
+> \le v_m\sum_j\|a_m^{1/2}P_jh\|^2 :: Cauchy–Schwarz on the list
+> a_m\le v_m\widehat a_m :: form order on every $h$
+In a simultaneous eigenbasis for the pinched pair, sample with probabilities given by $\widehat a_m$. Write $W_m$ for the log ratio per entry. The pinching is an average of conjugations by unitaries commuting with the reference. Label the blocks from zero through $v_m-1$. The cancellation follows from the finite geometric sum.
+=phases44 [DEFINED] \zeta=e^{2\pi\mathrm i/v_m},\qquad U_k=\sum_j\zeta^{jk}P_j :: one phase on each block
+> U_k^*U_k=\sum_jP_j=\mathbf1 :: orthogonal projections and phases of modulus one
+> P_j U_k a_m U_k^* P_l=\zeta^{(j-l)k}P_j a_m P_l :: select the row and column blocks
+> \sum_{k=0}^{v_m-1}\zeta^{(j-l)k}=0\quad(j\ne l) :: geometric sum with ratio different from one whose $v_m$th power is one
+> v_m^{-1}\sum_{k=0}^{v_m-1}U_k a_m U_k^*=\widehat a_m :: only diagonal blocks survive
+Thus the weighted norm of the pinched matrix is bounded above by that of the original. The order inequality in @pinch44 supplies a bound in the other direction.
+=pinmoment44 [DEFINED] W_m=m^{-1}\log(\widehat a_m/b_m) :: ratios of the paired eigenvalues
+> [DEFINED] k_m(s)=m^{-1}\log\mathbb E e^{msW_m} :: log moment per entry
+> e^{mk_m(s)}=\|\widehat a_m\|_{p,b_m}^p :: commuting densities
+> \le e^{m\Lambda(s)} :: norm convexity and the unitary average
+> e^{m\Lambda(s)}\le v_m^p e^{mk_m(s)} :: sandwich @pinch44 by the reference powers and compare ordered eigenvalues
+> 0\le\Lambda(s)-k_m(s)\le p(\log v_m)/m :: logarithm and division
+> k_m(s)\longrightarrow\Lambda(s) :: a polynomial factor has vanishing log per entry
+This is the pinching argument of Mosonyi and Ogawa [^2]. The limit of the convex functions is convex, since each chord inequality passes to its three pointwise limits. At positive $s$ the finite faithful matrix expression is differentiable by the matrix functional calculus. At zero the two bounds @compare44 and @uppermoment44 give the same right derivative.
+### Passing from tests to the interval
+Write $K_Q$ for the finite ordinary log moment. Chapter 35 gives two successive increasing limits, first through matrix tests and then through interior factors. For $0\le t\le1/2$ use the increasing-algebra theorem for the standard divergence of the operator convex power $x^{1+t}$ [^3]. The power belongs to this range because the integral formula for fractional powers writes it as a positive mixture of quadratic resolvents when $0<t<1$.
+=operatorpower44 x^2/(x+r)=x-r+r^2/(x+r) :: polynomial division for $r>0$
+> x^{1+t}=c_t\int_0^\infty\frac{x^2}{x+r}r^{t-1}\,dr :: substitute $r=xu$ for $x>0$
+> [DEFINED] c_t^{-1}=\int_0^\infty\frac{u^{t-1}}{1+u}\,du :: integrable at both ends for $0<t<1$
+The formula holds at zero by substitution. The inverse of a positive shifted matrix is operator convex by the quadratic supremum for its matrix elements in @relvar of Chapter 10D. Its supremum is over functions affine in the matrix. Thus the first line is operator convex for each $r$. One can integrate the inequality on each vector. At $t=0$ the power is linear.
+To apply the theorem, the order of the two states needs care. Let $Q_{1+t}$ denote the standard power divergence in the convention of §39.2. Reversal of the relative operator there identifies the moment taken in the joint state with the power integral in the product state. This part of that argument uses only faithfulness and the standard vectors. It applies to every restricted pair and to their limit.
+=exhaust44 e^{K_Q(t)}=Q_{1+t}(\rho_Q\Vert\sigma_Q) :: reverse the relative operator as in §39.2
+> Q_{1+t}(\rho_Q\Vert\sigma_Q)\uparrow Q_{1+t}(\rho\Vert\sigma) :: increasing tests with dense union in each limit [^3]
+> Q_{1+t}(\rho\Vert\sigma)=e^{K(t)} :: the same identification for the seed
+> K_Q(t)\uparrow K(t) :: apply the increasing continuous logarithm
+> \Lambda_Q(s)\le K_Q(s)\le K(s)\quad(0<s\le1/2) :: @uppermoment44 and restriction
+> E(R)\ge sR-K(s) :: keep this same $s$ for all tests in @rowrate
+> \lim_{s\downarrow0}(sR-K(s))/s=R-I_0>0 :: @rows44 and A4401
+In particular $E(R)>0$. The moment limits are uniform on the closed half interval. Each function is continuous there by domination with one plus the half exponential. For any tolerance the open sets where the remaining error is smaller cover the compact interval. A finite subcover and monotonicity give a single stage working everywhere. This argument applies to each exhaustion in turn.
+The bound @rowupper44 excludes both endpoints of the maximization. We need a small correction uniform in the choice of test to include them. Put $f_Q(s)=sR-\Lambda_Q(s)$ and move any proposed maximizer $s$ to the closest point $s'$ of $[1/m,1-1/m]$, for $m\ge2$.
+=clip44 f_Q(s)-f_Q(s')\le R/m\quad(s>1-1/m) :: $\Lambda_Q$ is increasing by convexity and its nonnegative initial slope
+> f_Q(s)-f_Q(s')\le K(1/m)\quad(s<1/m) :: drop the nonpositive linear difference and use @exhaust44
+> f_Q(s')\ge E(R)-R/m-K(1/m) :: apply either bound to a maximizer
+> s'R_m-\Lambda_Q(s')\ge f_Q(s')-|R_m-R| :: $s'\le1$
+> I_{O,Q}/b\le4m^2 e^{-m(E(R)-o(1))} :: @rowupper44 with the clipped point
+> \liminf\frac{-\log(I_O/b)}m\ge E(R) :: take both increasing limits at fixed array size, then let $m$ grow
+The $o(1)$ here can be taken to be $R/m+K(1/m)+|R_m-R|$, independently of the test. The restricted divergence becomes positive eventually because it increases to $I_0>0$. For the last step we have used the averaged tensor state description of §40.1. Its restrictions increase to the full averaged information even though an individual test can use a particular labeling.
+### Detecting a rare match
+An upper bound on the remaining information cannot say whether a rare strong correlation survives. Fix a single eligible $Q$. Put $a=\rho_Q$, $b_0=\sigma_Q$ in @pinmoment44. Weight a reading by its likelihood raised to the maximizing exponent. This makes a large reading typical under the changed probabilities, so we can estimate how often it occurs under the original probabilities.
+=tilt44 [DEFINED] s\in\operatorname*{arg\,max}_{0\le t\le1}(tR-\Lambda_Q(t)) :: keep this test fixed
+> R-\Lambda_Q'(0)=R-D_Q>0 :: $D_Q\le I_0$ by restriction
+> 0<s\le1,\quad a_*=\Lambda_Q'(s)\ge D_Q>0 :: convexity and the derivative at zero
+> a_*=R\ (s<1),\qquad a_*\le R\ (s=1) :: interior or left derivative test at the maximum
+> [DEFINED] d\Pr_s=e^{msW_m-mk_m(s)}d\Pr :: divide by the moment for total mass one
+Fix $0<\epsilon<a_*$. The probability of being more than $\epsilon$ from the slope goes to zero in the new law. To see both tails at once use a small signed number $h$ with $s+h>0$.
+=tiltedtail44 \Pr_s[h(W_m-a_*)\ge |h|\epsilon]\le e^{-m(ha_*+|h|\epsilon)}\mathbb E_s e^{mhW_m} :: Markov's inequality
+> =\exp m[k_m(s+h)-k_m(s)-ha_*-|h|\epsilon] :: @tilt44
+> \lim_{m\to\infty}[k_m(s+h)-k_m(s)]=\Lambda_Q(s+h)-\Lambda_Q(s) :: @pinmoment44 also for $s+h>1$
+> \Lambda_Q(s+h)-\Lambda_Q(s)-ha_*=o(|h|) :: differentiability at $s$
+Choose one small positive and one small negative $h$ for which the last error is smaller than $|h|\epsilon/2$. Both limiting exponents are negative. Let $q$ select the remaining band in the common eigenbasis. It is block diagonal in $b_m$, so the true and pinched states give it the same probability.
+=band44 [DEFINED] q=\mathbf1_{\{|W_m-a_*|<\epsilon\}},\qquad p_m=\operatorname{Tr}a_m q :: spectral test
+> p_m=\operatorname{Tr}\widehat a_m q :: pinching leaves this test fixed
+> =\mathbb E_s[q e^{-msW_m+mk_m(s)}] :: undo the tilt
+> \ge (1-o(1))e^{-m[s(a_*+\epsilon)-k_m(s)]} :: bound the weight below on the band
+> h_m=\operatorname{Tr}b_m q\le p_m e^{-m(a_*-\epsilon)} :: likelihood lower bound there
+Now rotate the tested column through all $m$ positions and average the effect $q$, obtaining $W$. Every true rotation gives this average the same score $p'_m$. The correct alignment contributes at least its share. Integrate the column of $W$ against its marginal to obtain a row effect $B'$. When the candidate is unrelated, $W-B'$ has conditional mean zero on every row input.
+=rotate44 p'_m\ge p_m/m :: keep only the correctly aligned positive term
+> \operatorname{Tr} b_m W=h_m :: the product reference is invariant under rotation
+> [DEFINED] X=\sum_{j=1}^b(W_j-B') :: one centered term per candidate, with unused identities understood
+> P(X)=0 :: product state $P$ of the row and all columns
+> \tau(X)=p'_m-h_m :: one true partner in the rotated mixture $\tau$
+The terms in the sum need not commute. Nevertheless every cross term has an unmatched column appearing just once, whichever position is the true match. Integrating that column first gives zero in either order. For an unmatched diagonal term, integrating the column in the two mixed products gives the same square of the row effect.
+=noise44 P((W_j-B')^2)=P(W_j^2)-P((B')^2) :: conditional mean on the row
+> \le h_m :: $W_j^2\le W_j$
+> P(X^2)\le b h_m :: all columns unmatched under $P$
+> (W_j-B')^2\le2W_j^2+2(B')^2 :: the difference is the positive square of the sum
+> \tau(X^2)\le b h_m+2p'_m+2h_m :: apply the last inequality on the matched column, whose row marginal is unchanged
+A single measurement of $X$ gives classical laws $p_i,q_i$ under $\tau,P$ on the outcomes $x_i$. To recover a bound linear in the rare success probability, we keep the second moments of this measurement.
+=raretest44 D(\tau\Vert P)\ge -2\log\sum_i\sqrt{p_i q_i} :: restrict to the measurement and apply Jensen to $\sqrt{q_i/p_i}$ on the support
+> \ge\sum_i(\sqrt{p_i}-\sqrt{q_i})^2 :: $-\log t\ge1-t$ and normalization
+> p'_m-h_m=\sum_i x_i(\sqrt{p_i}-\sqrt{q_i})(\sqrt{p_i}+\sqrt{q_i}) :: @rotate44
+> (p'_m-h_m)^2\le2D(\tau\Vert P)[\tau(X^2)+P(X^2)] :: Cauchy–Schwarz and $(a+b)^2\le2(a^2+b^2)$
+For large $m$ the false probability is less than half the matched one. Each row has the same marginal pair with all columns. The left rows themselves are independent, so the chain rule and discarding earlier rows from the joint observation give one lower bound per row, as in §42.1.
+=lowerrow44 h_m/p'_m\le m e^{-m(a_*-\epsilon)} :: @rotate44 and @band44
+> I_O/b\ge D(\tau\Vert P) :: restrict the averaged state and use the independent row bound
+> \ge\frac{(p'_m)^2}{16(bh_m+p'_m+h_m)} :: @raretest44 and @noise44 with $p'_m-h_m\ge p'_m/2$
+> h_m\le b h_m :: at least one row
+> 16(bh_m+p'_m+h_m)\le32(bh_m+p'_m) :: enlarge the denominator
+> I_O/b\ge\frac{p'_m}{32(1+bh_m/p'_m)} :: divide numerator and denominator by $p'_m$
+> \ge\frac{p_m/m}{32(1+bm e^{-m(a_*-\epsilon)})} :: @rotate44 and the first line
+The logarithm of the denominator has a simple leading part. The elementary bounds in @logweights apply for every real argument. Here the argument includes the logarithm of the number of possible rotations.
+=ratearg44 [DEFINED] x_m=\log b+\log m-m(a_*-\epsilon) :: logarithm of the second summand
+> x_m/m\to R-a_*+\epsilon>0 :: A4401, @tilt44 and $\log m/m\to0$
+> 1+e^{x_m}\ge\max(1,e^{x_m}) :: both summands are positive
+> (x_m)_+/m\le m^{-1}\log(1+e^{x_m})\le(x_m)_+/m+(\log2)/m :: logarithm of the lower bound and @logweights for the upper bound
+The two sides converge to the same number. We can now take logarithms in the detection bound.
+=matchrate44 m^{-1}\log(1+bm e^{-m(a_*-\epsilon)})\longrightarrow R-a_*+\epsilon :: $a_*\le R$ and $(\log m)/m\to0$
+> -m^{-1}\log(I_O/b)\le-m^{-1}\log p_m+\frac{\log(32m)}m+\frac{\log(1+e^{x_m})}m :: @lowerrow44
+> \limsup\frac{-\log(I_O/b)}m\le s(a_*+\epsilon)-\Lambda_Q(s)+R-a_*+\epsilon :: @band44 and @pinmoment44
+> \le sR-\Lambda_Q(s)+(1+s)\epsilon :: $(1-s)(R-a_*)=0$ by @tilt44
+> \limsup\frac{-\log(I_O/b)}m\le E(R) :: send $\epsilon$ to zero before taking the infimum over fixed tests
+Together with @clip44 this proves the rate. The rotations cost only a factor $m$ in the detection probability. Losing an additive constant per row in the information estimate would have destroyed this conclusion.
+### The scale just above capacity
+The seed has finite exponential moments of both signs near zero. The positive half moment is in A4401. At exponent minus one the expectation is the product reference on the vacuum support by @relmoment. This equals one by separation and normalization. We can differentiate its moment under the integral because a slightly larger exponential dominates each of the first three polynomial factors. Expanding about zero gives a useful trial exponent.
+=trial44 K(s)=sI_0+s^2 V/2+O(s^3) :: Taylor expansion with bounded third derivative
+> E(I_0+\delta)\ge s\delta-s^2 V/2-O(s^3) :: @exhaust44 for $0<s\le1/2$
+> \ge\delta^2/(2V)-O(\delta^3) :: choose $s=\delta/V$ for small positive $\delta$
+To obtain the other side choose the matrix exhaustions above as a particular sequence of tests. The lower estimate for $\Lambda_Q$ in @compare44 uses $s/(1+s)\le1/2$, exactly the interval of uniform convergence.
+=near44 E(R)\le\max_{0\le s\le1}\{sR-(1+s)K_Q(s/(1+s))\} :: @rowrate and @compare44
+> E(R)\le\max_{0\le s\le1}\{sR-(1+s)K(s/(1+s))\} :: both uniform limits preserve maxima
+> K(t)>t I_0\quad(t>0,\ t\le1/2) :: strict Jensen since $V>0$
+At $\delta=0$ the last maximum is attained only at zero. On every closed interval away from zero the objective is strictly negative by compactness. Its change on adding $\delta$ is at most $\delta$, so all maximizers approach zero.
+=quadratic44 sR-(1+s)K(s/(1+s))=s\delta-\frac{Vs^2}{2(1+s)}+O(s^3) :: insert @trial44
+> =s\delta-Vs^2/2+O(s^3) :: expand the denominator
+> 0\le s\delta-Vs^2/4 :: at a maximizer for small $\delta$, absorb the cubic and compare with $s=0$
+> s\le4\delta/V :: divide for $s>0$, automatic at zero
+> s\delta-Vs^2/2=\delta^2/(2V)-V(s-\delta/V)^2/2 :: complete the square
+> E(I_0+\delta)\le\delta^2/(2V)+O(\delta^3) :: discard the negative square and use the bound on $s$
+!LEDGER|R122|At a fixed supercritical rate @clip44 and @matchrate44 give @rowrate. The quadratic law follows from @trial44 and @quadratic44 in the subsequent limit.
+The number of rows restores a large total signal. The comparison with the stress fluctuation scale uses $c=bm/2$.
+=total44 \log(I_O/\sqrt c)=\log b-m E(R)+o(m)-\tfrac12\log(bm/2) :: @rowrate
+> =\tfrac12\log b-mE(R)+o(m) :: $\log m=o(m)$
+> m^{-1}\log(I_O/\sqrt c)\longrightarrow R/2-E(R) :: A4401
+This is positive just above capacity, since $I_0>0$ and the rate tends to zero. There the ordinary invariant measurements already exceed the square-root scale by a diverging factor. A lower bound of that size on the full information therefore gives no positive lower bound on the extra contribution by subtraction.
+If $E(R)>R/2$, the sign in @total44 is negative and the ratio tends to zero. At equality this estimate leaves the sign of the smaller correction undetermined.
+### Moving the detectors
+A physical change of separation changes the reference information too. Put the four ends in order as in Chapter 8. The cross ratio $x$ increases as we close the gaps. We can exchange the measured arcs and the gaps by reversing the sign of the log odds $y$.
+!INPUT|A4402|
+=movetie44 [DEFINED] y=\log[x/(1-x)],\quad i(y)=\mathbb E J_y :: single seed at these ends, §42.2
+> i(0)=I_0,\qquad i(y)-i(-y)=y/6 :: seed crossing from §41.1
+> [DEFINED] T(y)=I_M(y)-I_O(y) :: additional information of the full pair
+> [DEFINED] L(y)=Ni(y)-I_O(y) :: information lost on passing from labeled copies to invariant measurements
+> L(y)-[NI_0-I_O(y)]=N[i(y)-I_0] :: subtract the proposed fixed reference
+> \ge Ny/12\quad(y>0) :: convexity from §41.1 and $i'(0)=1/12$ from §42.2
+!LEDGER|R195|The tie reference misses at least $Ny/12$ on the positive side. The comparison at the new geometry requires the tensor information at that same geometry.
+At $x=3/4$ the omitted amount is at least $(\log3)/12$ per copy. We now have the additive decay rate at the tie and the right reference for comparing the two measurements away from it.
+## 44.2 | The two edges fix all exterior readings
+The decay rate answers a question at a single separation. How far can the detectors move before their information per copy is forced back onto the two straight branches of Chapter 8? At a fixed new geometry an error small compared with the number of copies will suffice.
+First try a curve with the seed crossing rule. It will give us concrete numbers for the width of a window. We use it as a numerical example only.
+=examplecurve44 [DEFINED] j(y)=\tfrac16\log(1+e^y) :: a trial information in nats per copy
+> j(y)-j(-y)=\tfrac16\log[(1+e^y)/(1+e^{-y})] :: subtract logarithms
+> =y/6 :: the ratio is $e^y$
+> j(0)=(\log2)/6\simeq0.11552 :: tie
+> R_{\rm ex}=(\log4)/6\simeq0.23105 :: choose twice this rate
+> j(d_{\rm ex})=R_{\rm ex}\ \Longleftrightarrow\ 1+e^{d_{\rm ex}}=4 :: exponentiate
+> d_{\rm ex}=\log3 :: solve for the positive edge
+> x_-=1/(1+e^{d_{\rm ex}})=1/4 :: invert the negative log odds
+> x_+=e^{d_{\rm ex}}/(1+e^{d_{\rm ex}})=3/4 :: invert the positive log odds
+For the actual seed the crossing rule gives a lower bound on the growth to the right. Its derivative at the tie is positive. All later secant slopes are at least that large by convexity.
+=edge44 i(u)-i(v)\ge (u-v)/12\quad(u>v\ge0) :: ordered slopes in §41.1
+> i(u)\ge I_0+u/12 :: put $v=0$
+> [DEFINED] i(d)=R,\qquad d>0 :: continuity, unbounded growth and strict increase give one solution
+Use the row estimate of §42.1 at the chosen geometry. Its matching argument uses the split product exhaustions and the normal-state entropy formula, available at each fixed separation. The variance bound now involves the variance $V_y$ there. Write $J_{m,y}$ for the sum of $m$ independent copies of $J_y$.
+=fixedrow44 I_O(y)=b\,\mathbb E(J_{m,y}-\log b)_++O_y(b\log m) :: fixed pair row estimate of §42.1
+> I_O(y)/N=\mathbb E(J_{m,y}/m-R_m)_++O_y(\log m/m) :: divide by $bm$
+> |\mathbb E(J_{m,y}/m-R_m)_+-(i(y)-R)_+|\le\mathbb E|J_{m,y}/m-i(y)|+|R_m-R| :: positive part is 1-Lipschitz
+> \le\sqrt{V_y/m}+|R_m-R| :: Cauchy–Schwarz and independent variances
+The error vanishes at each fixed $y$. To bound the extra information, §42.3 charges it against the information lost on the complementary pair. The remainder $\Delta$ measures what that upper bound leaves unused.
+=outerlaw I_O(y)/N\longrightarrow(i(y)-R)_+ :: @fixedrow44
+> L(y)/N\longrightarrow\min(i(y),R) :: @movetie44 and subtraction of the positive part
+> \Delta(y)=\log g-L(-y)-T(y) :: compression loss from @loss42 under A4402
+> \Delta(y)=\Delta(-y)\ge0 :: complementary comparison of §42.3 under A4402
+> 0\le T(y)/N\le R-\min(i(-y),R)+o(1) :: restriction and @group44
+> =(R-i(-y))_++o(1) :: subtract the smaller number
+Normalize as in §41.1. Then the right branch of the sharp rule has slope one. We suppress the rank on $T,L$ and $\Delta$, retaining it on the normalized full answer $F_N$.
+=outside44 [DEFINED] F_N(y)=6I_M(y)/N :: divide by $c/3$
+> I_O(y)/N\to0,\quad T(y)/N\to0\quad(y\le-d) :: $i(y)\le I_0$ and $i(-y)\ge R$ in @outerlaw
+> F_N(y)\to0\quad(y\le-d) :: add and multiply by six
+> F_N(y)=y+F_N(-y)\to y\quad(y\ge d) :: full crossing
+> T(y)/N\to y/6-i(y)+R\quad(y\ge d) :: subtract the additive limit where $i(y)\ge R$
+> =R-i(-y) :: seed crossing
+> \Delta(y)/N\to0\quad(y\ge d) :: @outerlaw with $i(-y)<R$
+> \Delta(y)/N\to0\quad(y\le-d) :: evenness
+The endpoint limits constrain the threshold law as well. In §41.1 the normalized curve is the mean of a hinge at a random threshold $Z_N$ with a symmetric law. Here $Z_N$ is measured in log odds, the units of $Y_N$ in @threshold42. A threshold beyond the left edge by at least $a$ contributes at least $a$ there.
+=tails44 F_N(-d)=\mathbb E(-d-Z_N)_+ :: §41.1
+> \mathbb E(|Z_N|-d)_+=2F_N(-d) :: sum both symmetric tails
+> \Pr(|Z_N|\ge d+a)\le2F_N(-d)/a\quad(a>0) :: Markov
+> \longrightarrow0 :: @outside44 at the endpoint
+!LEDGER|R123|Both closed exterior regions have the sharp limiting answer. Any weak limit of threshold laws is supported on $[-d,d]$ by @tails44 applied to the open exterior of every slightly enlarged interval.
+The two edges therefore confine any leading rounding. An experiment accurate only to a fixed fraction of $N$ cannot resolve the smaller corrections in the exterior.
+## 44.3 | A strictly positive loss inside the window
+The exterior readings give the two ends of a chord. Could the complementary bound be attained somewhere between them? We need to know whether the seed information can contain a straight segment. Ordinary convexity leaves this possible.
+### Why equality would recover a missing interval
+Consider adding two small detectors, one to each side. For a simple example take independent fair bits $U,V$ as the two new readings. Let the old apparatus record their parity $Z$. Knowing the parity alone leaves both possibilities for $U$. Adding $V$ determines $U$.
+=parity44 I(U:Z)=0 :: either value of $U$ gives a fair parity
+> I(U:ZV)=\log2 :: $U=Z\mathbin{\rm xor}V$
+> I(U:ZV)-I(U:Z)=\log2 :: gain in nats
+For interval detectors we shall prove a strictly positive gain without estimating its size. Take the configuration of §41.1 for a mixed increment with steps $h,k>0$. The old intervals are $A,C$. Enlarge them by touching pieces $X,Y$ respectively. Write $Z$ for the algebra generated by $A,C$. Inside $X$ choose nested intervals strictly separated from its ends, then a type I factor $X_0$ between their algebras by split. Choose $Y_0$ inside $Y$ in the same way.
+=gain44 [DEFINED] C_i(y;h,k)=i(y+h+k)-i(y+h)-i(y+k)+i(y) :: mixed increment for one seed
+> C_i(y;h,k)\ge I(X_0:Z\vee Y_0)-I(X_0:Z) :: discard the other new detectors as explained below
+> \ge0 :: restriction of the second side
+For the first inequality use the nested type I factors of §41.1. At late stages the larger factors contain $X_0,Y_0$ by compact containment. Locality makes each commute with the old factor on its side. In each relative commutant we can thus separate the chosen type I factor as a tensor component. Use matrix approximations respecting these components. With $U,V$ the retained new detectors and $U',V'$ the discarded ones, the chain rule at the finite stage reads
+=discard44 I(UU':VV'\mid Z)=I(U:VV'\mid Z)+I(U':VV'\mid ZU) :: split the first side
+> \ge I(U:VV'\mid Z) :: strong subadditivity
+> =I(U:V\mid Z)+I(U:V'\mid ZV) :: split the second side
+> \ge I(U:ZV)-I(U:Z) :: strong subadditivity and the chain rule
+Here $Z$ in the finite calculation means the retained old detectors. Take the matrix limits and then the interior interval limits as in §41.1. The two informations on the right stay finite by enclosing $X_0$ and the other detectors in separated arcs. We have never taken a product across the touching ends.
+Suppose the last difference in @gain44 vanishes. Then discarding $Y_0$ preserves the divergence between the joint vacuum and the product of its $X_0$ and $Z\vee Y_0$ marginals. These are faithful normal states by split and separation. Equality recovery [^4] for this inclusion gives an exact recovery of the joint vacuum. Indeed its fidelity lower bound is one when the divergence loss is zero.
+The recovery acts on observables in the direction from the larger algebra to the smaller one. Why can it leave the first detector alone? In the product reference, the inner product defining the adjoint in §42.6 factors on simple tensors. Denote these inner products by brackets with a subscript indicating the second algebra. Write $B_0=Z\vee Y_0$, $j:Z\to B_0$ for inclusion and $j^\sharp$ for its adjoint in that inner product.
+=factor44 \langle a\otimes j(z),a'\otimes b\rangle_{B_0}=\langle a,a'\rangle_{X_0}\langle j(z),b\rangle_{B_0} :: product reference, second bracket on the right on $B_0$ alone
+> =\langle a,a'\rangle_{X_0}\langle z,j^\sharp(b)\rangle_Z :: definition of the adjoint
+> =\langle a\otimes z,a'\otimes j^\sharp(b)\rangle_Z :: product on the smaller algebra
+> (\operatorname{id}\otimes j)^\sharp=\operatorname{id}\otimes j^\sharp :: simple tensors determine the normal maps
+In the rotation formula of §42.6 write $\gamma_t$ for the modular group on $X_0$ and $\mathcal R_t$ for the rotated adjoint of $j$ from $B_0$ to $Z$. The marginal on $X_0$ is unchanged. Its modular groups on the two sides are therefore the same. Write $w(t)$ for the normalized averaging density in that formula.
+=cancelrotation44 (\operatorname{id}\otimes j)^\sharp_t(a\otimes b)=\gamma_{-t}(\gamma_t(a))\otimes\mathcal R_t(b) :: @factor44 with the two product rotations
+> =a\otimes\mathcal R_t(b) :: inverse times cancel
+> [DEFINED] E(b)=\int_{\mathbb R}w(t)\mathcal R_t(b)\,dt :: weak integral of the bounded family in §42.6
+> \int_{\mathbb R}w(t)(\operatorname{id}\otimes j)^\sharp_t(a\otimes b)\,dt=a\otimes E(b) :: the first factor is fixed
+Exact recovery now has a strong consequence. It fixes all correlations with $X_0$. Write $\Omega$ for the seed vacuum.
+=impossible44 \omega(a b)=\omega(a E(b))\quad(a\in X_0,\ b\in B_0) :: exact recovery
+> \langle a^*\Omega,(b-E(b))\Omega\rangle=0 :: subtract and use the vector state
+> (b-E(b))\Omega=0 :: $X_0$ contains an open interval with cyclic vacuum
+> b=E(b) :: $B_0$ commutes with this cyclic algebra, hence has separating vacuum
+> Y_0\subset Z :: take $b$ in $Y_0$
+But $Y_0$ is a separate nontrivial tensor factor by split. Its intersection with $Z$ consists only of scalars. Equality is impossible. Equal steps in @gain44 now give strict midpoint convexity. For a continuous convex function any equality with a chord at an interior point would make the entire segment straight, since the successive slopes would have to agree. Thus $i$ is strictly convex.
+### How much of the budget must be lost
+For the numerical example @examplecurve44 the tangent at zero falls short of the right edge. This shortfall will be the lower bound at the tie.
+=shortfall44 j(d_{\rm ex})-j(0)-d_{\rm ex}/12=(\log2)/6-(\log3)/12 :: insert the example values
+> =\log(4/3)/12\simeq0.02397 :: collect logarithms in nats per copy
+Join the two full endpoint values. For any fixed $-d\le y\le d$ the weight of the right endpoint is its fractional distance from the left. With $a=|y|$, use the chord at $-a$ so the complementary budget involves $i(a)$.
+=chord44 [DEFINED] w=(y+d)/(2d) :: $y=(1-w)(-d)+wd$
+> F_N(y)\le(1-w)F_N(-d)+w F_N(d) :: convexity of the full curve
+> =(y+d)/2+o(1) :: @outside44 at both ends
+> T(-a)/N\le(d-a)/12+o(1) :: use $I_O\ge0$ at $y=-a$ and divide by six
+The complementary comparison subtracts this last upper bound from the unused part of the label count. We can calculate the unused part at the reflected position because the loss is even.
+=strictloss \Delta(y)/N=\Delta(-a)/N :: evenness
+> =(\log g)/N-L(a)/N-T(-a)/N :: @outerlaw
+> L(a)/N\longrightarrow i(a)\quad(0\le a\le d) :: @outerlaw since $i(a)\le R$
+> \liminf\Delta(y)/N\ge i(d)-i(a)-(d-a)/12 :: @group44 and @chord44 with $R=i(d)$
+> >0\quad(a<d) :: the secant from $a$ to $d$ has slope strictly greater than $i'(0)=1/12$
+!LEDGER|R124|At every fixed interior point a positive fraction of $N$ is lost. The upper bound $\Delta\le\log g$ follows from the nonnegative costs in @outerlaw. No lower bound uniform up to the endpoints is asserted.
+### A test that sees both edges
+A mixed increment measures a change of slope. A threshold at an endpoint can therefore escape a measurement made entirely inside the window. Try the two symmetric laws shown below. Each gives the correct exterior readings.
+=profiles44 [DEFINED] F_{\rm center}(y)=y_+ :: all the mass at zero
+> [DEFINED] F_{\rm ends}(y)=\tfrac12(y+d)_++\tfrac12(y-d)_+ :: half at each edge
+> F_{\rm center}(0)=0,\quad F_{\rm ends}(0)=d/2 :: the two tie readings
+> F_{\rm ends}(0)=(\log3)/2\simeq0.54931\quad(d=\log3) :: example in normalized units
+%window44
+Both functions are affine on $(-d,0)$. For either one set $F(z)=p z+q$ on that interval. Put all four arguments strictly inside it.
+=affine44 F(y+h+k)-F(y+k)=p h :: subtract the two affine values
+> F(y+h)-F(y)=p h :: the same step at the earlier position
+> F(y+h+k)-F(y+h)-F(y+k)+F(y)=0 :: subtract the two increases
+Every such mixed increment agrees for the two laws. Inside the window the additive leading term vanishes. The profile with mass at the edges equals the chord throughout the window. The other lies below it in the interior. Both satisfy the chord bound used in @strictloss. They test the inference from the inequalities. We have no construction of either law as the actual limiting vacuum law.
+The same ambiguity persists if we set $y=-d/2$ and $h=k=d/4$. The last point is then zero. Both functions are still affine on the closed interval $[-d,0]$, so @affine44 gives zero in both cases. We can distinguish the two tie values by moving the starting point beyond the left edge.
+!LEDGER|R127|All the strictly interior negative-side increments can agree while the tie values differ. The increment from $-2d$ to zero with $h=k=d$ distinguishes the profiles.
+=corner44 [DEFINED] C_N(y;h,k)=I_M(y+h+k)-I_M(y+h)-I_M(y+k)+I_M(y) :: full mixed increment
+> C_N(-2d;d,d)=I_M(0)-2I_M(-d)+I_M(-2d) :: put the last argument at the tie
+> =I_M(0)+o(N) :: @outside44 at both negative points
+One can do better by stepping beyond the edge. Fix $D>d$. At $r=D,2D$ the mean row information exceeds the cost by a positive fraction of $m$ for all sufficiently large arrays. We keep track of the error introduced by the positive part.
+=beyond44 [DEFINED] a_m=mi(r)-\log b,\qquad Z=J_{m,r}-mi(r) :: excess and centered fluctuation
+> a_m/m\to i(r)-R>0 :: @edge44
+> (a_m+Z)_+=a_m+Z+(-a_m-Z)_+ :: separate the negative tail
+> (-a_m-Z)_+\le Z^2/(4a_m) :: the scalar bound of §38.6 at reading $-Z$ and threshold $a_m>0$
+> \mathbb E(-a_m-Z)_+\le mV_r/(4a_m)=O_r(1) :: independent variance
+> I_O(r)=b a_m+O_r(b\log m) :: @fixedrow44 and zero mean of $Z$
+> L(r)=b\log b+O_r(b\log m) :: subtract from $Ni(r)$
+> 0\le T(-r)\le\log g-L(r)=O_r(b\log m) :: @group44 and @outerlaw
+At the three nonpositive arguments the additive information is at most its value at the tie, by inclusion of the smaller detector configuration into the larger one. This avoids a separate exponential estimate at each argument.
+=biggerstep44 0\le I_O(-r)\le I_O(0)=o(b) :: monotonicity and @rowrate
+> C_N(-2D;D,D)=T(0)+O_D(b\log m) :: @corner44 with $D$ and @beyond44
+> =T(0)+o(b\sqrt m) :: $\log m/\sqrt m\to0$
+Thus the four readings with starting point $-2D$ and equal steps $D>d$ can isolate the extra contribution on the fluctuation scale. Keeping the step strictly larger than the edge removed any need to know the rounding speed of the array rate.
+## 44.4 | The tie ceiling is strictly smaller than the label budget
+The mixed increment describes a measurement. It has yet to give us the size of the signal. What limit on a detector reading follows from the chord alone?
+=ceilingex44 d_{\rm ex}/12=(\log3)/12\simeq0.09155 :: chord height divided by six in the trial example
+> R_{\rm ex}-j(0)=(\log2)/6\simeq0.11552 :: unused label budget per copy before compression
+In the actual array use $y=0$ in the same chord. The strict inequality is the secant bound already proved in §44.3.
+=tiechord \limsup I_M(0)/N\le d/12 :: @chord44 divided by six
+> d/12<i(d)-i(0)=R-I_0 :: @strictloss at zero
+> 0<d\le12(R-I_0) :: @edge44
+> d\to0\quad(R\downarrow I_0) :: squeeze after the array limit
+> (R-I_0)/d=[i(d)-i(0)]/d\to1/12 :: seed derivative at zero
+> d\sim12(R-I_0) :: invert the positive ratio
+!LEDGER|R125|The ceiling approaches the linear excess at small excess. Neither the actual tie value nor its leading order is fixed by this asymptote.
+A reading above the smaller ceiling by a fixed amount per copy would contradict the model in the limit. A reading far below it would still fit the constraints. To narrow that range we need to specify which observables could carry the missing signal.
+## 44.5 | A test for the extra information
+The chord leaves a whole interval of possible readings at the tie. We can distinguish a signal proportional to the number of copies from a smaller signal by asking for one observable whose fluctuations are exponentially small in the independently averaged state. The observable must disappear under either of the two separate averages.
+### Four possible partners
+Let a label on each side take four values. In one preparation the labels are equal and uniform. In the other they are independent and uniform. Use $\rho$ and $\eta$ respectively for these laws. The effect $q$ tests for equality. Averaging just one label already gives the independent success probability. Subtract it and call the result $X$.
+=matchfour44 \rho(q)=1,\qquad\eta(q)=4/16=1/4 :: count the matching pairs
+> [DEFINED] X=q-1/4 :: center the test on each side
+> X=3/4\ \text{or}\ -1/4 :: value on agreement or disagreement
+> \rho(X)=3/4 :: the labels agree in the first preparation
+> \eta(X^2)=\tfrac14(3/4)^2+\tfrac34(1/4)^2 :: average the two squared readings
+> =3/16<1/4 :: compare with the original reference probability
+The centered reading can be negative. Its second moment still measures how strongly the reference preparation suppresses it. With more labels we could make this second moment smaller while retaining a large positive mean in the matched preparation.
+### The two conditional means
+Return to the full pair at the tie. In this section $\rho$ denotes its vacuum state. Let $E_A$ and $E_C$ average the two legs separately. Each is a conditional expectation, so averaging an operator that is already in its range leaves it unchanged. Write $E_M$ for their product and $H$ for the logarithm of the group order. In formulas for operators a scalar stands for that multiple of the identity.
+=joint44 [DEFINED] E_M=E_AE_C=E_CE_A,\qquad H=\log g :: A4402
+> [DEFINED] \eta=\rho E_M=\rho E_A=\rho E_C :: the same averaged vacuum after either operation, §42.3
+> \eta E_A=\eta E_C=\eta :: idempotence and commutation
+> \rho\le e^H\eta :: single-leg bound of A4402 on positive operators
+> T(0)=D(\rho\Vert\eta) :: full information minus additive information, §42.3
+For a real $v\ge0$ take the supremum over the actual algebra of the full pair. The upper bound of one on the signal fixes its scale. The lower bound of minus two will allow both conditional means to be subtracted.
+=twisttest44 [DEFINED] \mathcal X_v=\{X=X^*:-2\le X\le1,\ E_A X=E_C X=0,\ \eta(X^2)\le e^{-v}\} :: admissible observables
+> [DEFINED] W(v)=\sup_{X\in\mathcal X_v}\rho(X) :: largest mean allowed by these conditions
+> 0\le W(v)\le1 :: the zero observable is admissible
+> W(v')\le W(v)\quad(v'\ge v) :: the allowed set decreases
+Compare this with a test of the two states in which an ordinary effect incurs a penalty for false positives. The positive-part formula of §39.4 applies to two normal states of unit mass. Its integral has a second term with the states interchanged. That term never exceeds one after integration. [^5]
+=twistpenalty44 [DEFINED] C(v)=\sup_{0\le q\le1}\{\rho(q)-e^v\eta(q)\} :: largest penalized excess
+> 0\le C(v)\le1,\qquad C(v)=0\quad(v\ge H) :: use $q=0$ and @joint44
+> 0\le T(0)-\int_0^\infty C(v)\,dv\le1 :: log penalty estimate of §39.4 for @joint44
+> 0\le T(0)-\int_0^H C(v)\,dv\le1 :: remove the zero tail
+### Turning a centered observable into an effect
+For example, with a threshold $\epsilon=1/2$ the effect of exceeding the threshold has reference probability at most four times the second moment. At $v=\log 8$ this gives at most one half. To obtain a small penalty at large $v$ lower the log penalty by an amount $\ell$ chosen to leave just one power of $\epsilon$.
+=uncenter44 [DEFINED] 0<\epsilon\le1,\quad\ell=3\log(1/\epsilon),\quad v\ge\ell :: $e^{-\ell}=\epsilon^3$
+> [DEFINED] q=\mathbf1_{(\epsilon,\infty)}(X)\quad(X\in\mathcal X_v) :: record a large positive reading
+> X\le\epsilon+q,\qquad \epsilon^2q\le X^2 :: scalar comparisons on the spectrum
+> e^{v-\ell}\eta(q)\le e^{v-\ell}e^{-v}/\epsilon^2 :: second moment in @twisttest44
+> =\epsilon :: choice of shift
+> \rho(X)\le\epsilon+\rho(q) :: take the vacuum mean
+> \le\epsilon+C(v-\ell)+e^{v-\ell}\eta(q) :: @twistpenalty44
+> W(v)\le C(v-\ell)+2\epsilon :: bound the penalty and take the supremum
+### Removing a large conditional mean
+In the reverse direction an effect with a small reference probability can have a large conditional mean on a rare subspace. Subtracting both means naively leaves a positive correction from adding back the common mean. We cut away the part where that last correction is large. Choose an effect attaining $C(v)$. Such an effect exists because the order interval is compact in the ultraweak topology and both states are normal. Equivalently take the support projection of the positive part of the functional as in §39.4.
+=cuttest44 e^v\eta(q)\le\rho(q)\le1 :: its penalized excess is nonnegative
+> [DEFINED] a=E_M q,\qquad p=\mathbf1_{[0,\epsilon]}(a),\qquad q'=pqp :: keep the subspace of small conditional mean
+> 0\le q'\le p\le1 :: compress the effect
+> E_M q'=p a p :: $p$ belongs to the range algebra of $E_M$
+> =pa\le\epsilon :: functional calculus
+> \eta(q')=\rho(pa)\le\rho(a)=\eta(q) :: $p$ commutes with $a$
+> \epsilon(1-p)\le a :: spectral projection for values above the threshold
+> \rho(1-p)\le e^{-v}/\epsilon\le\epsilon^2 :: take expectations and use $v\ge\ell$
+The projection and the effect in this definition can fail to commute. To relate the means of $q'$ and $q$ we use the small discarded vacuum probability to control each cross term.
+=vacuumcut44 q-pqp=(1-p)q+pq(1-p) :: expand and cancel
+> |\rho((1-p)q)|\le\sqrt{\rho(1-p)\rho(q^2)}\le\epsilon :: Cauchy–Schwarz and @cuttest44
+> |\rho(pq(1-p))|\le\sqrt{\rho(pq^2p)\rho(1-p)}\le\epsilon :: $pq^2p\le p$
+> \rho(q')\ge\rho(q)-2\epsilon :: add the two errors
+Now subtract the two conditional means and add the common mean once. Each subtracted effect lies between zero and one. The common mean is at most $\epsilon$. Division by $1+\epsilon$ therefore restores the required upper bound.
+=centertest44 [DEFINED] Y=q'-E_Aq'-E_Cq'+E_Mq' :: double centering
+> E_A Y=E_C Y=0 :: double centering in §38.6 using @joint44
+> -2\le Y\le1+\epsilon :: positivity and @cuttest44
+> [DEFINED] X=Y/(1+\epsilon),\qquad -2\le X\le1 :: normalize
+The contraction argument of §38.6 works in the second norm of any state preserved by both commuting expectations. The first three lines of @reduceexpect38 identify each expectation with an orthogonal projection using only preservation and bimodularity. Here @joint44 gives preservation of $\eta$. The cut effect here need not be a projection. Its square is bounded above by itself.
+=centerlength44 Y=(1-E_A)(1-E_C)q' :: @centertest44
+> \eta(X^2)=\eta(Y^2)/(1+\epsilon)^2 :: rescale both factors
+> \le\eta(Y^2)\le\eta((q')^2) :: use the contraction of §38.6 on $q'$
+> \le\eta(q')\le e^{-v} :: $q'$ is an effect and @cuttest44 applies
+Thus $X$ is admissible at the original $v$. Three of its four terms have the same vacuum mean, up to their signs.
+=reverse44 (1+\epsilon)\rho(X)=\rho(q')-\eta(q') :: @joint44 and @centertest44
+> \ge\rho(q)-2\epsilon-\eta(q) :: @vacuumcut44 and @cuttest44
+> \ge C(v)-2\epsilon :: $e^v\ge1$
+> \rho(X)\ge C(v)-2\epsilon-\epsilon\rho(X) :: take the last term to the right
+> W(v)\ge C(v)-4\epsilon :: use $|\rho(X)|\le2$ and take the supremum
+### Integrating the errors
+The comparisons only start at $\ell$. On the first interval use the bound one for either function. If $\ell>H$ that interval alone suffices. In the other case the shifted integral on the right of @uncenter44 runs from zero to $H-\ell$.
+=twistcost44 \int_0^H W(v)\,dv\le\ell+\int_0^H C(v)\,dv+2\epsilon H :: integrate @uncenter44 and enlarge the interval
+> \int_0^H C(v)\,dv\le\ell+\int_0^H W(v)\,dv+4\epsilon H :: integrate @reverse44
+> \left|T(0)-\int_0^H W(v)\,dv\right|\le1+\ell+4\epsilon H :: @twistpenalty44
+> [DEFINED] \epsilon=(1+H)^{-1},\qquad\ell=3\log(1+H) :: choose a threshold after fixing the group
+This choice restricts the contribution of the term proportional to $H$. We can use the same numerical allowance for every finite group.
+=twistintegral \epsilon H=H/(1+H)\le1 :: positive denominator
+> 1+\ell+4\epsilon H\le1+3\log(1+H)+4 :: substitute @twistcost44
+> \left|T(0)-\int_0^H W(v)\,dv\right|\le6+3\log(1+H) :: round the constant up by one
+!LEDGER|R126|The estimate applies to the full split pair of A4402. The same proof works at each fixed $y\le0$ with the corresponding pair of states. No finite matrix cutoff on the full pair was used.
+At a fixed positive fraction of the number of copies the test now has an exact asymptotic interpretation. Put $A_N=N^{-1}\int_0^H W(v)\,dv$. For $0<\delta<R$ we eventually have $\delta N<H$. Monotonicity bounds the area before and after that point separately.
+=testscale44 \delta W(\delta N)\le A_N :: lower rectangle over $[0,\delta N]$
+> A_N\le\delta+(H/N)W(\delta N) :: bound the first height by one and all later heights by $W(\delta N)$
+> H/N\to R :: @group44
+> A_N-T(0)/N\to0 :: @twistintegral, since $\log(1+H)/N\to0$
+Write $\mathcal A$ for either the upper limit or the lower limit, using the same choice on both sides. The rectangle bounds are preserved in either case because the prefactors converge and the heights stay bounded.
+=rectangles44 [DEFINED] a=\mathcal A_N[T(0)/N],\qquad w_\delta=\mathcal A_N W(\delta N) :: limiting information per copy and test height
+> \delta w_\delta\le a\le\delta+Rw_\delta :: @testscale44
+> a>0\quad\text{if }w_\delta>0 :: positive area under the first rectangle
+> w_\delta\ge(a-\delta)/R>0\quad(0<\delta<\min(a,R)) :: rearrange the upper estimate when $a>0$
+A test at a larger value of $\delta$ also works at any smaller positive value by monotonicity. Thus a positive limiting height for some positive rate is equivalent to a positive limiting information per copy, for either choice of limit.
+An observable fixed by either separate average has zero double centering in @centerlength44. The individual placements in §44.1 use labels. Only after averaging them over both independent actions do we get an observable of the separate fixed points. That average is annihilated by the centering. Determining the extra information requires measurements of the full pair.
+## 44.6 | The reference changes under a further average
+The experiment in §44.5 uses the two full intervals. Could we get the same information by keeping a suitable algebra of observations in the input of the comparison of §42.6? The answer depends on what its expectation does to the reference. Even for two copies the change is visible in a correlation measurement.
+### Same copy or different copies
+Suppose each of two pairs carries two identical fair signs. The pairs are independent. Choose one pair uniformly and multiply its two signs. The mean is one. Now choose the left and right indices independently. Write $a_j,c_j$ for the signs on copy $j$.
+=twosigns44 \mathbb E(a_1 c_1)=\mathbb E(a_2 c_2)=1 :: the square of either sign is one
+> \mathbb E(a_1 c_2)=\mathbb E(a_1)\mathbb E(c_2)=0 :: independence and centering
+> \mathbb E(a_2 c_1)=0 :: the other crossed pair
+> \mathbb E[(a_1+a_2)(c_1+c_2)/4]=(1+0+0+1)/4 :: four equally likely choices
+> =1/2 :: only the matches survive
+In the field example both averages occur on the same subalgebra. We first identify the maps that produce them. Allow any nontrivial permutation group $G$ on the copies for the rest of this chapter, with the comparison of A4402. Keep the two measured intervals $A,C$ at a fixed finite separation. Let $F$ be the tensor theory before taking invariants. The symbols $\rho,\sigma$ will now denote states on the input algebra of the comparison.
+=inputpair44 [DEFINED] \mathcal E=A\cup C,\qquad H_O=H_F^G :: separated pair and invariant vacuum space
+> [DEFINED] D=O(A)\vee O(C),\quad B=F(\mathcal E)^{G_{\rm diag}}|_{H_O} :: separate invariants and simultaneous invariants
+> [DEFINED] S=O(\mathcal E^c)' :: all operators commuting with the complementary observations on $H_O$
+> [ASSUMED] D\subset B\subset S,\qquad K_B:S\to B,\qquad J_D:B\to D :: A4402 with the normalized expectations
+> [DEFINED] P=J_D K_B,\quad \rho(s)=\langle\Omega,s\Omega\rangle,\quad \sigma=\rho K_B :: vacuum and first average
+The subscript on the group means that the same permutation acts on the two legs. On $B$ the map $J_D$ averages the legs independently. The prime on $S$ in later formulas denotes the commutant in the bounded operators on $H_O$. In this section $D$ without arguments denotes the algebra. With state arguments it denotes relative entropy.
+### Compression and products
+Write $i$ for the identification of $D$ with its copy inside the full pair and $V$ for the vacuum isometry of §42.6. We use the comparison in the direction of observables. In the direction of states a map on observables acts by precomposition. The three equalities below give the measured state, its reference and their relative entropy loss.
+=compress44 [DEFINED] \Phi(x)=V^*xV,\qquad x\in M(A)\vee M(C) :: compression to $H_O$
+> K_B\Phi=i^{-1}E_M=P\Phi :: @comparison42 under A4402, then apply $J_D$, which fixes the range $D$
+> \rho\Phi=\omega_M,\qquad \sigma\Phi=\omega_M E_M :: @statechannel42 in §42.6 at the chosen separation
+> \Delta(y)=D(\rho\Vert\sigma)-D(\rho\Phi\Vert\sigma\Phi) :: §§42.3 and 42.6
+An inclusion would preserve products. To test this demand on the first interval, choose $z$ outside the range of the single-leg expectation $E_A$. This is possible because the index there is $g>1$. The expectation agrees with the compression on this leg after the identification.
+=kernel44 [DEFINED] x=z-E_Az\ne0 :: choice of $z$
+> E_Ax=E_Az-E_A^2z=0 :: idempotence
+> \Phi(x)=i^{-1}E_Ax=0 :: apply @phiu38 on $A$ using vacuum preservation from @singlebasis38 under A4402
+> \Phi(x)^*\Phi(x)=0 :: multiply
+> x^*x\ne0 :: $x$ has nonzero norm
+> \Phi(x^*x)=i^{-1}E_A(x^*x)\ne0 :: faithfulness and injectivity of the identification
+!LEDGER|R165|A literal restriction to an included algebra would require multiplicativity of this map. The single-leg test @kernel44 disproves it.
+This test leaves a second possibility. Some other algebra of input observations might capture the comparison. We can test a class of such proposals even without knowing whether the image of $\Phi$ is closed under multiplication.
+### The common values of two expectations
+The equalizer of two linear maps is the linear space on which they agree. Here it is closed in the ultraweak topology because the maps are normal. If an element is in this space its first average is in $D$. Conversely, $J_D$ fixes every element of $D$.
+=common44 [DEFINED] \mathcal L=\{s\in S:K_Bs=Ps\} :: equalizer
+> =\{s\in S:K_Bs\in D\} :: $P=J_D K_B$ and $J_D$ is a projection onto $D$
+> D\subset\Phi(M(A)\vee M(C))\subset\mathcal L :: $\Phi i$ fixes $D$ and @compress44 applies
+Suppose a von Neumann algebra $\mathcal H$ lies between $D$ and $\mathcal L$ and admits a normal conditional expectation $E':S\to\mathcal H$. The symbol $\mathcal H$ here names an algebra of observations. To compare its action on the two states, consider the composition of $E'$ with $P$.
+=compose44 PE'(d_1sd_2)=P(d_1 E'(s)d_2) :: $d_1,d_2\in D\subset\mathcal H$, bimodularity
+> =d_1 PE'(s)d_2 :: bimodularity of $P$
+> PE'(d)=d\quad(d\in D) :: both maps fix $D$
+> (PE')^2=PE' :: the range is in $D$
+Thus the composition is a normal unital positive expectation onto $D$. The inclusion $D\subset S$ is irreducible under A4402, which means its relative commutant consists of scalars. Here $D$ is the split product of the two type III interval factors. It is properly infinite, and so is the larger factor $S$ containing its isometries. The finite-index expectation $P$ therefore has the uniqueness property proved in §38.1. That argument tests any competing expectation, including one whose faithfulness has yet to be established.
+=changeref44 PE'=P :: apply uniqueness to @compose44
+> K_B E'=P E' :: the range of $E'$ is in @common44
+> \sigma E'=\rho K_B E' :: definition in @inputpair44
+> =\rho P :: substitute the preceding two identities
+> \sigma|_{\mathcal H}=(\rho P)|_{\mathcal H} :: $E'$ fixes its range
+The same calculation implies faithfulness of $E'$. A positive element mapped to zero is killed by $P$, hence vanishes since both factors of $P$ are faithful.
+### A test on a moved orbit
+Choose an index moved by the group. Write $\mathcal O$ for its orbit and $r>1$ for the orbit size. In the seed choose a nonzero bounded centered observable $a$ in $A$. Subtracting its vacuum expectation from any nonscalar self-adjoint element gives such an observable. Separation makes $a\Omega_1$ nonzero. Cyclicity of the other interval makes some vector $c\Omega_1$ have nonzero overlap with it. Taking real or imaginary parts and centering $c$ retains a nonzero overlap for at least one choice. Denote the seed vacuum by $\omega_1$.
+=orbit44 [DEFINED] z=\omega_1(ac)\ne0,\qquad \omega_1(a)=\omega_1(c)=0 :: the chosen seed tests
+> [DEFINED] b_0=r^{-1}\sum_{j\in\mathcal O}a^{(j)}c^{(j)} :: same index on the two legs
+> \alpha_{h,h}(b_0)=r^{-1}\sum_{j\in\mathcal O}a^{(hj)}c^{(hj)} :: simultaneous permutation by $h$
+> =b_0 :: the action permutes the summation set
+> [DEFINED] b=b_0|_{H_O}\in B :: @inputpair44
+> \sigma(b)=\rho(b)=r^{-1}\sum_{j\in\mathcal O}z=z :: $K_B$ fixes $b$ and the vacuum is a tensor product over copies
+Each image of a given index in its orbit is equally likely under a uniform permutation. In fact the permutations giving that image are a coset of the stabilizer, hence all the fibers have equal size. Independent permutations therefore give the following comparison.
+=independent44 \rho P(b)=r^{-2}\sum_{j,k\in\mathcal O}\omega_F(a^{(j)}c^{(k)}) :: independent averages of each summand in @orbit44
+> \omega_F(a^{(j)}c^{(k)})=\omega_1(a)\omega_1(c)=0\quad(j\ne k) :: distinct copies
+> \rho P(b)=r^{-2}r z :: $r$ equal-index terms
+> =z/r\ne z :: $r>1$ and $z\ne0$
+> \sigma E'\ne\sigma :: compare @changeref44 and @orbit44
+!LEDGER|R128|For every proposed range in the equalizer, invariance of the reference fails on @independent44. Generating an algebra by taking additional products can leave the equalizer and changes the restriction problem.
+### The missing entropy
+Both $\sigma$ and $\rho P$ factor through the expectation $K_B$. Write $\rho_B$ for the restriction of $\rho$ to $B$. Idempotence means that $K_B$ preserves both states. We can therefore apply the equality for preserved states in §10.4.
+=restrict44 D(\sigma\Vert\sigma E')=D(\sigma\Vert\rho P) :: @changeref44
+> =D(\rho_B K_B\Vert\rho_B J_D K_B) :: the two factorizations
+> =D_B(\rho_B\Vert\rho_B J_D) :: equality in @restrictrel as proved just after @tdbothcosts
+> =L(y) :: simultaneous-invariant comparison @middle42 in §42.2
+> >0 :: the states differ by @independent44
+For the conditional expectation chain rule [^6] the last reference must be invariant. This holds for $E'$ by @changeref44 and for $K_B$ because $K_B^2=K_B$. The states are faithful by separation and the expectations are faithful. All terms are finite by the finite-index bounds on $P$ and $K_B$ and the nonnegative chain rule terms. Applying that rule in two ways gives
+=twopath44 D(\rho\Vert\rho P)=D(\rho\Vert\rho K_B)+D_B(\rho_B\Vert(\rho P)|_B) :: expectation identity of §38.1 for $K_B$
+> =D(\rho\Vert\sigma)+L(y) :: @inputpair44 and @restrict44
+> D(\rho\Vert\rho P)=D(\rho\Vert\rho E')+D_{\mathcal H}(\rho|_{\mathcal H}\Vert(\rho P)|_{\mathcal H}) :: the same identity for $E'$
+> =D(\rho\Vert\rho E')+D_{\mathcal H}(\rho|_{\mathcal H}\Vert\sigma|_{\mathcal H}) :: @changeref44
+Even if restriction to this algebra gave exactly the output divergence, the cost of applying the expectation would contain a further term.
+=equalizerloss [ASSUMED] D_{\mathcal H}(\rho|_{\mathcal H}\Vert\sigma|_{\mathcal H})=D(\rho\Phi\Vert\sigma\Phi) :: hypothetical reproduction of the output
+> D(\rho\Vert\rho E')=D(\rho\Vert\sigma)+L(y)-D(\rho\Phi\Vert\sigma\Phi) :: @twopath44
+> =\Delta(y)+L(y) :: @compress44
+!LEDGER|R129|The loss @equalizerloss assumes the stated reproduction property and an expected intermediate algebra as specified just after @common44. The comparison itself supplies neither.
+At the supercritical tie the size of the difference is especially simple. The additive fraction goes to zero by §44.2, while the seed still carries $I_0$ nats per copy. Thus replacing the compression by this restriction would change a term of the very order we are trying to measure.
+## 44.7 | Guessing a permutation on the complementary pair
+The missing entropy in §44.6 concerns a proposed restriction. There is also a direct experiment on the input states themselves. At equal lengths it bounds their overlap. The apparatus now has access to both gaps between the original intervals. One gap has had its tensor labels permuted. The apparatus tries to identify that permutation.
+### A photon measurement with three answers
+Consider first what a guessing probability measures. In the antitrine experiment of Clarke and collaborators [^8], one of three equally probable polarizations is sent to a detector with three output channels. In the ideal conditional table an output rules out one of the possible signals. The two others are equally likely. Write $k$ for the input label and $j$ for the recorded output.
+=antitrine44 [CITED] p(j\mid k)=\begin{cases}0&j=k\\1/2&j\ne k\end{cases} :: ideal antitrine probabilities [^8]
+> p(j)=\tfrac13(0+1/2+1/2)=1/3 :: average over the sent labels
+> p(k\mid j)=p(j\mid k)(1/3)/p(j) :: Bayes' rule
+> =p(j\mid k) :: uniform output
+> p_{\rm best}=\sum_j p(j)\max_k p(k\mid j) :: choose one most probable label after each output
+> =1/2 :: two tied survivors at every output
+The information in the same ideal record can be expressed in bits, as in the experiment. Only the six nonzero entries enter the logarithm. Each joint probability is one sixth.
+=photon44 I_{\rm ideal}=6\cdot\tfrac16\log_2\frac{1/6}{(1/3)(1/3)} :: mutual information of the input and output
+> =\log_2(3/2) :: cancel the probabilities
+> \simeq0.58496\ {\rm bit} :: base two
+> [CITED] I_{\rm measured}=0.491^{+0.011}_{-0.027}\ {\rm bit} :: antitrine row of Table I [^8]
+> 0.491-0.027=0.464,\qquad 0.491+0.011=0.502 :: limits from the quoted errors
+The detector counts determine an empirical conditional table. The authors estimated the errors by Monte Carlo sampling with a uniform error range of $\pm2.5$ percent in the measurements. The half-success probability above uses the ideal table. The measured information by itself gives neither the measured success of a guess nor the overlap of two field states. We return to natural logarithms.
+### A projection with known reference probability
+Let $f(\rho,\sigma)$ denote root fidelity, the supremum of the absolute inner product of unit vectors implementing the states in a common representation of $S$. Keep the input pair of @inputpair44. Let $\xi$ be the vector representing $\sigma$ in the standard positive cone for $S$. The vacuum is cyclic for $B$ because $B$ contains a single invariant diamond. The complementary diamond makes it separating for $S$. The vector $\xi$ is cyclic and separating for $S$ by faithfulness in standard form.
+The states agree on $B$. There is consequently an isometry which moves one preparation to the other and commutes with every observation in $B$.
+=iso44 [DEFINED] v(b\Omega)=b\xi\quad(b\in B) :: define on a dense set
+> \|b\xi\|^2=\sigma(b^*b)=\rho(b^*b) :: $K_B$ fixes $B$
+> =\|b\Omega\|^2 :: vacuum state
+> \|b_n\xi-b_m\xi\|=\|b_n\Omega-b_m\Omega\| :: norm identity for $b_n-b_m$ in $B$
+> \longrightarrow0 :: choose $b_n\Omega\to z$ by cyclicity for any vector $z$
+> [DEFINED] vz=\lim_n b_n\xi :: completeness, with equal limits for any two choices by the difference identity
+> \|vz\|=\lim_n\|b_n\xi\| :: norm continuity
+> =\lim_n\|b_n\Omega\| :: @iso44
+> =\|z\| :: convergence to $z$
+> v^*v=\mathbf1 :: polarization, since sums and scalar multiples of approximants give linearity
+> v a(b\Omega)=ab\xi=a v(b\Omega)\quad(a,b\in B) :: apply the definition to $ab$
+> v\in B' :: equality on a dense set
+> [DEFINED] e=vv^*\in B' :: projection onto the closure of $B\xi$
+The larger algebra $S$ can take $\xi$ outside this closed subspace. We can use the projection identities of §39.3 because the faithful state $\sigma$ is preserved by the conditional expectation onto $B$. The projection onto the smaller orbit is precisely $e$ by @iso44. Write $\mathsf J$ for the modular conjugation of $S$ with vector $\xi$.
+=jones44 \sigma K_B=\rho K_B^2=\sigma :: idempotence
+> e x\xi=(K_B x)\xi\qquad(x\in S) :: preserved-state projection in §39.3
+> e\mathsf J=\mathsf J e :: the reduced reversal argument in §39.3 for this same projection
+This $e$ is called the Jones projection. We need its value under the dual expectation $J_c:B'\to S'$. The basic construction is the algebra generated by $S$ and $e$ on the space of the faithful state $\sigma$. Its normalized expectation onto $S$ takes the projection to the reciprocal index times the identity [^7].
+To transport this normalization, identify the commutant of the basic construction. Each member of $S'$ is $\mathsf J x\mathsf J$ for $x\in S$ by the commutation theorem of §10.3. Such an operator commutes with $e$ exactly when $x$ does by @jones44. An element of $S$ commuting with $e$ belongs to $B$.
+=basic44 x\xi=x e\xi=e x\xi\qquad(xe=ex) :: $e$ fixes $\xi$
+> =(K_B x)\xi :: @jones44
+> x=K_B x :: separation by $\xi$
+> S\cap\{e\}'=B :: converse from $e\in B'$
+> (S\vee\{e\})'=S'\cap\{e\}' :: commutant of the generated algebra
+> =\mathsf J B\mathsf J :: conjugate the intersection
+> S\vee\{e\}=\mathsf J B'\mathsf J :: take commutants
+Conjugation thus identifies the basic construction over $S$ with $B'$ over $S'$. It fixes $e$. The inclusion is irreducible because $B$ contains $D$ and $S\cap D'$ consists of scalars. Transporting the normalized expectation therefore gives the unique normalized dual in A4402.
+=dualtest44 [CITED] J_c(e)=\mathbf1/g :: Jones normalization [^7] with index $[S:B]=g$
+> [DEFINED] X=x e x^*,\qquad x\in S',\quad \|x\|\le1 :: test in $B'$ since $S'\subset B'$
+> 0\le X\le xx^*\le1 :: conjugate the projection inequality
+> J_c(X)=xJ_c(e)x^* :: take range elements outside the expectation
+> =xx^*/g\le\mathbf1/g :: normalization
+The same effect controls the overlap. Consider any pair of unit vectors $\eta_1,\eta_2$ realizing $\rho,\sigma$ in a representation $\pi$ on a common Hilbert space. As in @iso44 the following maps are isometries, now defined by extension from dense $S$ orbits. They intertwine the actions by multiplication on these orbits.
+=overlap44 [DEFINED] U_1(a\Omega)=\pi(a)\eta_1,\qquad U_2(a\xi)=\pi(a)\eta_2\quad(a\in S) :: equality of vector states
+> U_i a=\pi(a)U_i :: the intertwining relation
+> aU_1^*=U_1^*\pi(a) :: apply the adjoint to the relation for $a^*$
+> [DEFINED] x=U_1^* U_2,\qquad \|x\|\le1 :: product of contractions
+> a x=U_1^*\pi(a)U_2=x a :: apply the two relations
+> x\in S' :: definition of commutant
+> |\langle\eta_1,\eta_2\rangle|^2=|\langle\Omega,x v\Omega\rangle|^2 :: $v\Omega=\xi$
+> \le\|v^*x^*\Omega\|^2 :: Cauchy–Schwarz against the unit vacuum
+> =\langle\Omega,X\Omega\rangle :: @iso44 and @dualtest44
+### Making the effect into a guessing measurement
+The two components of $\mathcal E^c$ have separate tensor labels. By A4402 the algebra $B'$ on $H_O$ is the compression of their simultaneous tensor invariants. This representation is faithful. Indeed, a simultaneous invariant acts within $H_O$. If its action there vanishes, it kills the vacuum, which separates the tensor pair by cyclicity on an interval outside it. Thus the effect $X$ has a unique invariant lift, denoted by the same letter. Positivity and order are preserved in both directions by this faithful representation.
+Write $\alpha_j$ for the action of $j\in G$ on the first complementary component alone, and $\beta_k$ for the action of $k$ on the second. They commute. The normalized dual acts on the lift by averaging the two components independently. Invariance reduces this average to a single sum.
+=translate44 \alpha_k\beta_k(X)=X :: the simultaneous action
+> \beta_k(X)=\alpha_{k^{-1}}(X) :: undo the first permutation
+> \frac1{g^2}\sum_{j,k}\alpha_j\beta_k(X)=\frac1{g^2}\sum_{j,k}\alpha_{jk^{-1}}(X) :: compose actions on the first leg
+> =\frac1g\sum_h\alpha_h(X) :: for each $k$ there is one $j$ with $jk^{-1}=h$
+> \le\mathbf1/g :: lift of @dualtest44 under A4402
+> \sum_h\alpha_h(X)\le\mathbf1 :: multiply by the group order
+These effects give the labels of a measurement with a possible inconclusive outcome. Add the positive remainder to any one of them. Each correct-detection probability stays at least as large. In the next formulas $\omega_F$ denotes the tensor vacuum on the complementary pair.
+=guesslower44 [DEFINED] \rho_j=\omega_F\circ\alpha_{j^{-1}} :: state when the hidden permutation is $j$
+> \rho_j(\alpha_j(X))=\omega_F(X) :: undo the action
+> =\langle\Omega,X\Omega\rangle :: the vacuum lies in $H_O$
+> [DEFINED] p_{\rm guess}=\sup_{\{Y_j\}}g^{-1}\sum_j\rho_j(Y_j) :: positive effects with sum one
+> p_{\rm guess}\ge g^{-1}\sum_j\rho_j(\alpha_j(X)) :: use the completed measurement
+> =\langle\Omega,X\Omega\rangle :: the same number for each label
+> \ge|\langle\eta_1,\eta_2\rangle|^2 :: @overlap44
+> p_{\rm guess}\ge f(\rho,\sigma)^2 :: take the supremum over common representations
+### Testing the whole measurement against independent gaps
+Now consider an arbitrary guessing measurement. Undo each candidate permutation on its own effect and average. Its mean in the true vacuum is the success probability. Its mean in the product of the two tensor marginals is known, because that state is invariant under every separate permutation. Denote this product by $\pi_0$.
+=guessaverage44 [DEFINED] Z=g^{-1}\sum_j\alpha_{j^{-1}}(Y_j) :: mean of effects, so $0\le Z\le1$
+> \omega_F(Z)=g^{-1}\sum_j\rho_j(Y_j) :: definition of the alternatives
+> \pi_0(Z)=g^{-1}\sum_j\pi_0(Y_j) :: invariance
+> =\pi_0(\mathbf1)/g=1/g :: complete measurement
+On the complementary tensor pair the reference and actual states are faithful by split and separation. Put $J_N=-\log\Delta_{\pi_0,\omega_F}$. The spectral estimate of §39.7 admits a bounded self-adjoint test. Here the effect $Z$ replaces a projection, so its square must be retained in the reference term.
+=guesspower44 \pi_0(Z^2)\le\pi_0(Z)=1/g :: $0\le Z\le1$ and @guessaverage44
+> \|Z\Omega\|\le1 :: $Z$ is a contraction
+Choose a real threshold $Ns$. Below it, the exponential factor in the estimate multiplies a small reference amplitude. Above it, the error is controlled by the length of the projected vacuum.
+=guesscut44 [DEFINED] Q=\mathbf1_{(-\infty,Ns]}(J_N) :: allow a point mass at the threshold
+> |\langle\Omega,QZ\Omega\rangle|\le e^{Ns/2}\sqrt{\pi_0(Z^2)} :: bounded test in §39.7 with lower projection $Q$
+> \le e^{Ns/2}/\sqrt g :: @guesspower44
+> |\langle\Omega,(1-Q)Z\Omega\rangle|\le\sqrt{\Pr_{\omega_F}(J_N>Ns)}\,\|Z\Omega\| :: upper projection estimate of §39.7
+> \le\sqrt{\Pr_{\omega_F}(J_N>Ns)} :: @guesspower44
+> \omega_F(Z)\le e^{(Ns-\log g)/2}+\sqrt{\Pr_{\omega_F}(J_N>Ns)} :: add the bounds
+At the tie the complementary pair has the same geometry as the original pair. Both compared states are products over copies, since taking the two marginals separately preserves the product over copies. The tensor argument of §42.1 therefore gives a sum of independent relative logarithms. Write $\rho_1$ for the one-copy vacuum on this pair. Its log moment is $K$ of @rows44, finite through $t=1/2$ by A4401.
+=guesstail44 \mathbb E_{\omega_F} e^{tJ_N}=(\mathbb E_{\rho_1} e^{tJ})^N\quad(0<t\le1/2) :: independence of the seed readings
+> =e^{NK(t)} :: log moment
+> \Pr_{\omega_F}(J_N>Ns)\le e^{-tNs}\mathbb E_{\omega_F} e^{tJ_N} :: Markov's inequality
+> =e^{-N(ts-K(t))} :: combine exponents
+The estimate is independent of the choice of guessing measurement. Combining it with the measurement constructed from any two implementing vectors gives a bound on the input fidelity.
+=guessbound f(\rho,\sigma)^2\le p_{\rm guess} :: @guesslower44
+> \le e^{(Ns-\log g)/2}+e^{-N(ts-K(t))/2} :: @guesscut44 and @guesstail44
+!LEDGER|R130|At the tie with the comparison and complementary moment assumptions, @guessbound holds for real $s$ and $0<t\le1/2$. The permutation acts on one complementary tensor component. The measurement uses both.
+For a family whose lower limiting group rate exceeds $I_0$, choose $s$ strictly between those two numbers. This includes the row family by @group44. The first term is then exponentially small. We can make the second small with the same $s$.
+=decay44 K(t)/t\longrightarrow I_0\quad(t\downarrow0) :: @rows44 with $K(0)=0$
+> ts-K(t)>0 :: choose and fix a sufficiently small positive $t\le1/2$
+> (\log g)/N-s\ge a>0 :: some fixed $a$ for all sufficiently large $N$
+> [DEFINED] \eta=\tfrac14\min(a,ts-K(t))>0 :: reserve half the decay rate
+> f(\rho,\sigma)^2\le2e^{-2\eta N} :: @guessbound
+> \le e^{-\eta N}\quad(N\ge(\log2)/\eta) :: absorb the factor two
+### Which preparations the experiment compares
+Compression can increase fidelity. For instance, two orthogonal pure states give identical observations when the only retained observable is the identity. The input root fidelity is zero and the output root fidelity is one. In our comparison, data processing and @decay44 give two inequalities with the smaller quantity on the same side.
+=direction44 f(\rho,\sigma)\le f(\rho\Phi,\sigma\Phi) :: fidelity under a state channel, §42.6
+> f(\rho,\sigma)\le e^{-\eta N/2} :: take the nonnegative root in @decay44
+There is a restriction on any proposed recovery that does its work entirely inside $B$. Write $\Psi$ for the recovery map on observables and require the recovered reference to be $\sigma$. The two input states agree on $B$.
+=recovery44 [ASSUMED] \Phi\Psi(S)\subset B,\qquad \sigma\Phi\Psi=\sigma :: restricted recovery proposal
+> \rho\Phi\Psi=\sigma\Phi\Psi :: agreement on the range
+> =\sigma :: preservation of the reference
+> f(\rho,\rho\Phi\Psi)=f(\rho,\sigma)\le e^{-\eta N/2} :: @decay44
+The recovery of §42.6 has no such range guarantee. For the full output the corresponding commutant would act on the full vacuum space. We used the invariant vacuum space and the independent complementary average at @translate44. Without those identifications the translated effects have no proved normalization. The input estimate therefore leaves open the full information inside the window. The observable in §44.5 specifies a way to look for that missing signal.
+## exercises | Exercises
+### 1. A hidden partner
+Replace the binary signals of @bits44 by $q\ge2$ equally likely letters. Keep two candidate partners, one exact and one independent. What information remains about the sent letter?
+### 2. Reading the edge
+Use the trial curve of @examplecurve44 at a rate $R$ above its tie value. Find both edges in the original cross-ratio. Test their limits as $R$ decreases to the tie value.
+### 3. A threshold test with many outcomes
+Give the two labels in @matchfour44 each $g$ possible values, with $g\ge2$. At $v=\log g$ find a lower bound on $W(v)$ in this classical experiment. Compare the exact mutual information with the integral of $W$ up to that point.
+### 4. Comparing two exponents
+For the classical permutation guessing problem on independent copies of the binary pair in @bitmoment44 use $s=1/4$, $t=2/5$ and a group rate of at least $0.45$ nat per copy. Bound the two exponential terms of @guessbound at $N=100$. What changes if the threshold $s$ is chosen below the seed mean?
+## solutions | Worked solutions
+<details><summary>1. A hidden partner</summary>
+Equal outputs identify the sent letter. When the outputs differ, either position could have been the exact partner. The two possible histories have equal probabilities.
+=letters44 \Pr(C_1=C_2)=q/q^2=1/q :: count the ordered pairs before the swap
+> H(A\mid C_1C_2)=(1/q)\cdot0+(1-1/q)\log2 :: average the two posterior entropies
+> I(A:C_1C_2)=\log q-(1-1/q)\log2 :: subtract from the entropy of the uniform input
+> I(A:C_1C_2)|_{q=2}=\tfrac12\log2 :: recover @bits44
+The loss stays below one bit even as the number of possible letters grows.
+</details>
+<details><summary>2. Reading the edge</summary>
+At the positive edge the trial information equals the rate. Use the same log odds as in @movetie44.
+=odds44 \log(1+e^d)=6R :: trial function of @examplecurve44
+> e^d=e^{6R}-1 :: exponentiate and subtract one
+> x_+=\frac{e^{6R}-1}{e^{6R}}=1-e^{-6R} :: invert the odds
+> x_-=\frac{1}{1+e^d}=e^{-6R} :: reflection gives reciprocal odds
+> e^{-6R}\longrightarrow e^{-\log2}=1/2 :: rate decreases to the trial tie value
+The two contacts approach the same point.
+</details>
+<details><summary>3. A threshold test with many outcomes</summary>
+Use $q$ for the equality effect again. Either independent average assigns it the constant $1/g$. The centered effect meets both order bounds.
+=many44 [DEFINED] X=q-1/g :: conditional means zero
+> \rho(X)=1-1/g :: true labels match
+> \eta(X^2)=\eta(q)-2\eta(q)/g+1/g^2 :: use $q^2=q$
+> =1/g-1/g^2\le e^{-\log g} :: independent labels
+> W(\log g)\ge1-1/g :: $X$ is admissible
+> (1-1/g)\log g\le\int_0^{\log g}W(v)\,dv\le\log g :: monotonicity and the upper bound one
+> I=\sum_{j=1}^g g^{-1}\log\frac{1/g}{1/g^2}=\log g :: uniform matching law
+The difference is at most $(\log g)/g$ in this experiment. The label model lacks the local field algebras of A4402.
+</details>
+<details><summary>4. Comparing two exponents</summary>
+The two commuting densities make the moment in @guesstail44 the ordinary likelihood moment of @bitmoment44.
+=exponents44 K(2/5)=\log[\tfrac34(3/2)^{2/5}+\tfrac14(1/2)^{2/5}] :: average over the two likelihood values
+> \simeq0.069082 :: natural logarithm
+> (Ns-\log g)/2\le50(0.25-0.45)=-10 :: use the lower bound on group rate
+> e^{(Ns-\log g)/2}\le e^{-10}\simeq0.0000454 :: exponential is increasing
+> e^{-N(ts-K(t))/2}=\exp[-50(0.1-K(2/5))] :: insert the threshold
+> \simeq0.21312 :: use the unrounded moment
+Choosing a threshold below the seed mean prevents the second term from giving decay.
+=badcut44 K(t)\ge t\,\mathbb E J :: Jensen's inequality for the exponential, then take the logarithm
+> ts-K(t)\le t(s-\mathbb E J)<0 :: threshold below the mean
+> e^{-N(ts-K(t))/2}>1 :: the exponent is positive
+The bound then exceeds the unit upper bound on every success probability.
+</details>

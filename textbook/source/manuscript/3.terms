@@ -1,0 +1,75 @@
+3-lab|laboratory coordinates|t=t_{\rm lab},\ s=s_{\rm lab}|3.1|Elapsed time and position measured along the string in the rest frame of the beads. On the ring, positions a circumference apart coincide.|t s|laboratory time
+3-ring|circumference|L|3.1|Length of one circuit of the ring. The same length sets the period of a field in the box.|L|box length
+3-sites|number of beads|N|3.1|Number of sites in one circuit. Site labels differing by this number refer to the same bead.|N|number of sites
+3-spacing|lattice spacing|h=L/N|3.1|Distance between neighboring sites along the undisturbed string.|h|spacing
+3-displacement|bead displacement|q_l(t)|3.1|Signed height of bead l relative to its equilibrium position at time t. A dot denotes a time derivative.|q|transverse displacement
+3-density|line density|r|3.1|Mass per unit length of the string. Each bead has the mass of one interval of length h.|r|mass per unit length
+3-speed|limiting speed|v=v_{\rm light}|3.1|Speed of the continuum waves. Its square equals the tension divided by the line density.|v|wave speed,propagation speed
+3-stiffness|spring stiffness|rv^2/h|3.1|Force per unit relative displacement of two adjacent beads in the quadratic approximation.||stiffness
+3-order|order of a remainder|O(h^2)|3.1|An upper bound in magnitude by a fixed constant times the stated scale in the limit under discussion. The constant can depend on quantities held fixed.||big O
+3-action|action|\mathcal S_{\rm act}|3.1|For this chain, the integral over time of kinetic energy minus potential energy. It has units of energy times time.|𝒮|discrete action,continuum action
+3-stationary|stationary action|\delta\mathcal S_{\rm act}=0|3.1|The first variation vanishes along a physical path for every smooth change of that path fixing both endpoints in time.||stationarity
+3-variation|variation|\epsilon\eta_l(t)|3.1|A small change of the path of bead l. The function fixes the shape of the change and the parameter sets its size. The first variation is the derivative at zero parameter.|ϵ η|first variation,variations
+3-second|second difference|(\mathcal Dq)_l=q_{l+1}-2q_l+q_{l-1}|3.1|Add the two neighboring heights and subtract twice the central height. Dividing by the squared spacing approximates the second spatial derivative.||second differences
+3-field|scalar field|\varphi(t,s)|3.1|One displacement value at each point of spacetime in the classical continuum model. A dot denotes a time derivative and a prime a spatial derivative.|φ|displacement field
+3-limit|continuum limit|h\to0|3.1|Let the bead spacing shrink at fixed circumference and fixed physical scales of the initial data or detector.||continuum approximation
+3-wave|wave equation|\ddot\varphi=v^2\varphi''|3.1|The local acceleration equals the second spatial derivative of the displacement times the squared wave speed.||wave equations
+3-null|null coordinates|\xi^\pm=vt\pm s|3.1|Time in length units plus or minus position. Each coordinate stays constant along one family of light rays.|ξ|null coordinate
+3-waves|traveling waves|F(vt-s),\ G(vt+s)|3.1|The first profile travels toward increasing position and the second toward decreasing position, each at speed v.|F G|right-moving wave,left-moving wave
+3-cone|light cone|\lvert\Delta s\rvert\le v\lvert\Delta t\rvert|3.1|The events reachable from a given event, or able to reach it, at or below the limiting speed. On the ring use the shortest distance around the circle.||light cones,null cone
+3-spacelike|spacelike separation|\lvert\Delta s\rvert>v\lvert\Delta t\rvert|3.1|The separation in space exceeds the distance a wave can travel in the elapsed time.||spacelike separated,spacelike
+3-interval|squared interval|v^2(\Delta t)^2-(\Delta s)^2|3.1|The signed combination of time and distance preserved by boosts on the line. It vanishes for a light ray.||spacetime interval
+3-boost|Lorentz transformation|\xi^\pm\mapsto e^{\mp b}\xi^\pm|3.1|A linear change of inertial frame preserving the squared interval. The boosts used here preserve the orientations of space and time.||Lorentz transformations,Lorentz boost,boosts,boost
+3-rapidity|rapidity|b|3.1|Dimensionless parameter of a boost. The two null coordinates scale by reciprocal exponentials of this parameter.||boost parameter
+3-mode|normal mode|b_j|3.2|A fixed displacement pattern with an independently evolving coefficient. Each nonzero frequency gives a harmonic oscillator.||normal modes
+3-fourier|finite Fourier transform|\widehat q_j|3.2|Change from bead heights to coefficients of orthonormal complex waves. The inverse sum reconstructs all the heights.||Fourier transform
+3-wavenumber|wave number|k_j=2\pi j/L|3.2|Signed change in phase per unit length of a complex wave, in radians per meter. The integer j counts full turns of the phase around the ring.|k|wave numbers
+3-dispersion|dispersion relation|\omega_j=(2v/h)\lvert\sin(k_jh/2)\rvert|3.2|The dependence of angular frequency on wave number. At fixed nonzero mode label the chain frequency approaches the continuum value as the spacing shrinks.||lattice dispersion,continuum dispersion
+3-frequency|angular frequency|\omega_j|3.2|Rate of oscillation in radians per second. An unsubscripted omega in the single-oscillator calculation denotes the frequency of that mode.||angular frequencies,mode frequency
+3-basis|real mode functions|b_j(s)|3.2|Orthonormal spatial patterns. Positive indices give cosines, negative indices give sines and zero gives the constant function. The unsubscripted b in a boost is its rapidity.|b|real basis functions,real modes
+3-coordinate|mode coordinate|Q_j|3.2|Coefficient of the real pattern with index j in the expansion of the bead heights. Its units are displacement times the square root of length.|Q|mode coordinates,normal coordinate,normal coordinates
+3-momentum|mode momentum|\Pi_j=r\dot Q_j|3.2|Momentum conjugate to the mode coordinate, obtained by differentiating the Lagrangian with respect to that coordinate’s velocity.|Π|canonical momentum,mode momenta
+3-ham|Hamiltonian|\widehat H|3.2|The total energy of the chain. As a quantum operator it generates time evolution. A mode index restricts it to one oscillator.|H|Hamiltonians
+3-planck|reduced Planck constant|\hbar|3.2|The constant of action that converts angular frequency to the energy of one quantum. Its units are joule seconds.|ℏ|
+3-commutator|commutator|[O,O']=OO'-O'O|3.2|The product of two operators in one order minus their product in reverse order, on states where both products are defined.||commutators
+3-canonical|canonical quantization|[Q_i,\Pi_j]=\mathrm i\hbar\delta_{ij}\mathbf1|3.2|Represent mode coordinates and momenta by operators. Only a coordinate and the momentum of the same mode have a nonzero canonical commutator.||canonical commutators
+3-ladder|ladder operators|a_j,\ a_j^*|3.2|For a nonzero mode, the annihilation operator lowers its occupation by one and kills the empty state. Its adjoint creates one quantum.|a|lowering and raising operators,raising operator,lowering operator,creation operator,annihilation operator,creation operators,annihilation operators
+3-occupation|occupation number|n_j|3.2|Nonnegative integer counting quanta in mode j. One more quantum raises its energy by the reduced Planck constant times its angular frequency.|n|occupation numbers,occupation,occupations
+3-fock|Fock space|-|3.2|The Hilbert space of square-summable superpositions of occupation states. Each basis state has finitely many quanta in the nonzero modes.||bosonic Fock space
+3-vacuum|vacuum vector|\Omega|3.2|Normalized state with no quanta in any of the nonzero modes. Every annihilation operator of those modes sends it to zero.|Ω|oscillator vacuum
+3-functional|vacuum functional|\omega(O)=\langle\Omega\vert O\vert\Omega\rangle|3.2|The rule assigning an observable its expectation in the vacuum vector. With a mode index, omega denotes angular frequency.|ω|vacuum expectation
+3-zero|zero mode|Q_0|3.2|Uniform displacement of the whole chain. With no restoring force it moves like a free particle. For noncompact displacement it has no normalizable state of zero momentum.||spatially constant mode,uniform mode
+3-massless|massless field|-|3.2|A field with no mass term in the wave equation. Its continuum frequency tends to zero as the wave number tends to zero.||massless
+3-test|test function|f,g|3.2|Smooth periodic weight used to sample a field over a detector. In the initial-value formula the same letters denote initial height and velocity.|f g|test functions,detector profile,detector profiles
+3-smear|smearing|\varphi(f)=\int_0^L f(s)\varphi(s)\,ds|3.2|Integrating a field against a smooth weight. A derivative can be transferred to the weight by integration by parts.||smeared field,smeared fields
+3-fsupport|support of a function|\operatorname{supp} f|3.2|Closure of the set of positions where the function is nonzero. For a detector it specifies the region sampled.||detector support,translated support
+3-current|chiral currents|j_\pm=\dot\varphi\pm v\varphi'|3.2|Two combinations of velocity and slope. The plus current moves toward decreasing position and the minus current toward increasing position. As an index on a mode, j is an integer.|j|chiral current,derivative currents
+3-boson|bosonic field|-|3.2|The field quanta have symmetric exchange statistics. Its local observables commute at spacelike separation.||bosonic fields,Bose statistics
+3-locality|locality|-|3.2|Observables supported in spacelike separated regions commute. Here the check concerns smeared velocities and slopes between states with finitely many excitations.||microcausality,spacelike commutation
+3-lagrangian|Lagrangian density|\mathcal L|3.3|The integrand of the action per unit time and length. For the string it is the kinetic energy density minus the potential energy density.|ℒ|
+3-energy|energy density|\mathcal E|3.3|Energy per unit length stored in the motion and stretching of the string. Integrating over an interval gives the energy in it.|ℰ|energy densities
+3-flux|energy flux|\mathcal J|3.3|Energy crossing a fixed mark per unit time, positive for transport toward increasing position. Its unit is the watt.|𝒥|mean power,net flux
+3-conserve|conservation law|\dot{\mathcal E}+\mathcal J'=0|3.3|The rate of change of a density equals minus the spatial derivative of its flux. The displayed equation is the energy balance.||local conservation law,conservation laws
+3-noether|Noether current|(\mathcal E,\mathcal J)|3.3|A density and flux obeying a conservation law because of a continuous symmetry of the action. Time translations give the energy current shown here.||Noether currents
+3-wave-momentum|momentum density|\mathcal P=\mathcal J/v^2|3.3|Momentum per unit length associated with translating the wave profile along the string.|𝒫|momentum per length
+3-stress|stress tensor|T^{\mu\nu},\ T_{\mu\nu}|3.3|Collects the energy and momentum densities and fluxes. In the upper-index convention the first index gives the transport direction. Lowering a spatial index changes the sign.|T|stress-energy tensor
+3-chirality|chirality|-|3.3|One of the two directions in which a massless wave travels at the limiting speed. The contributions to the energy density add and the fluxes have opposite signs.||chiralities
+3-circle|circle constant|\pi|3.1|Ratio of circumference to diameter. One full turn subtends twice this many radians.|π|
+3-trig|trigonometric functions|\cos,\sin|3.1|Horizontal and vertical components of the point on the unit circle at the indicated angle in radians.|cos sin|sine,cosine
+3-hyp|hyperbolic functions|\cosh b,\sinh b|3.1|Half the sum and half the difference of the two reciprocal boost factors, respectively.|cosh sinh|
+3-arg|integration variable|y|3.1|A dummy real coordinate of integration or the specified real argument of an elementary function.|y|
+3-sgn|direction signs|\sigma,\tau|3.2|A sign for each of the two derivative currents. Plus moves toward decreasing position and minus toward increasing position.|σ τ|
+3-upper|largest positive mode index|m=(N-1)/2|3.2|For an odd number of sites, half the count of modes other than the constant one.|m|
+3-root|Fourier phase factor|z|3.2|Successive terms in the finite orthogonality sum differ by this Nth root of unity.|z|
+3-length|stretched length|a|3.1|Positive hypotenuse for one link with horizontal spacing h and height difference d.||
+3-link|link rise|d_l|3.1|Signed height of the next bead minus the height of bead l. The symbol d also denotes a specified lift or amplitude in examples.||
+3-cover|covering line|-|3.1|Real positions along the unwrapped ring. Positions a circumference apart represent one point.||
+3-character|characteristic|-|3.1|A line along which one traveling argument stays constant.||characteristics
+3-dependence|domain of dependence|-|3.1|The initial positions capable of affecting a specified observation in spacetime.||
+3-phonon|phonon|-|3.2|One quantum of a normal vibration in a material.||phonons
+3-graphite|graphite repeat|c_{\rm lat}|3.2|Length of the repeat along the stacking axis. It includes two plane spacings.||
+3-optical|optical mode|-|3.2|A vibration with relative motion within the repeat even when successive repeats are in phase.||
+3-legendre|Legendre transform|H_j=\Pi_j\dot Q_j-\mathcal L_j|3.2|Use the canonical momentum to eliminate the velocity in this expression for one mode.||
+3-number-op|number operator|\mathcal N=a^*a|3.2|The nonnegative operator giving the occupation of one oscillator.||
+3-insert|insertion|-|3.2|An application of an observable in a matrix element. Two insertions can involve intermediate states of arbitrarily high frequency.||insertions
+3-convolve|convolution|-|3.2|An integral against translated copies of a function. In Fejér summation the copies are averaged with a nonnegative kernel of integral one.||

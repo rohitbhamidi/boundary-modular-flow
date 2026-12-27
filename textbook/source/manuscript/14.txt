@@ -1,0 +1,889 @@
+# The entropy error
+The mutual information $I(A{:}C)$ of the first and third counters depends on the spatial log ratio $D$ of @dratio or @spatialvars and on the entropy residual, written $E_{\rm res}$ in @res and $E$ in @continuumsub. This chapter bounds that residual in $I(A{:}C)=\langle\log(1+e^D)\rangle+E$. For a pure finite table with the products of the individual marginals, or under the vacuum assumptions of Chapters 10 and 11, the fourth power $T$ of @fourtrace gives $-\log2\le E\le\log T+6\log2$. The distribution of $D$ gives the first term. The upper bound needs the additional information in $T$.
+Set four spin counters to give definite results. Two distant observers comparing their records learn nothing from one another. In the only occupied entry both reference probabilities equal one, so the spatial log ratio $D$ of @dratio vanishes. Yet the soft logarithm $\log(1+e^D)$ assigns $\log 2$, about $0.69315$ nat. The entropy residual, the information minus that prediction, is negative.
+Replace the spins by four eight-outcome counters. A source that emits a coherent sum of eight equally likely alternatives with all counters showing the same label also gives zero for $D$. Now the first observer can predict which of eight labels the other will see. The two preparations have identical predictions from the log ratio and different mutual informations. The distinction will enter through the overlap of the recorded amplitudes and the size of the subspace they occupy.
+## 14.1 | Upper and lower strips
+### The two logarithms in the residual
+For a definite spin every recorded pair already has independent marginals. With several labels the reference built from those marginals can give positive probability to pairs that never occur. Relative entropy compares the joint state with that reference.
+!INPUT|A1401|
+The finite experiment uses A01–A05 and A201–A203, with the supported table of A1301. Rows of the amplitude table $M$ refer to counters $A,C$ and columns to the conjugated copy of counters $B,D_{\rm arc}$. Write $\rho=MM^*$ and $\nu=M^*M$ for the true states as in §2.1. The product references $P,Q$ of @refs are built from the actual individual marginals. After restriction to their positive supports they are faithful. Each occupied direction survives this restriction by §2.1, even when an actual density has a kernel.
+A continuum experiment replaces each counter by the operations on one arc. A product of the two marginal preparations must exist as a normal state on the corresponding two-arc algebra. A second product must be defined on its entire commutant. These requirements and the finiteness of the comparisons were the purpose of §11.3.
+!INPUT|A1402|
+In the field case $M$ is the vacuum in the standard representation. Its two densities $\rho,\nu$ refer to the two opposite algebras. For the vacuum net of A1302, @intervalmotion10d gives the modular motion A1104 and the reflection A1105. We still assume two-interval duality A1107 and the finite heat trace A702. The split identification in §11.3 supplies the faithful normal products. Then @endfactors and @logend give finite relative entropies as required by A1067 and A1068. No family of theories is being assumed.
+Use $\langle B\rangle$ for the spectral mean of an observable $B$ in the actual unit vector $M$, with inner product linear in its second argument by A907. Apply @ninesigned to the spectral measure in @nbrealmeasure. A finite integral of the absolute value defines the mean even when the squared reading in @funcdom has infinite integral. The mixed spatial derivatives $U,V$ compare one side at a time. The spatial logarithm $X$ compares the two references. The following sign convention is shared by @dratio and @spatialvars.
+=fourteenvars U=\partial(P\mid\nu) :: left comparison in @spatialvars
+> V=\partial(\rho\mid Q) :: right comparison in @spatialvars
+> X=\log\partial(P\mid Q) :: both references in @spatialvars
+> D=-X :: spatial log ratio A203
+> w=(1+e^{-X})^{-1} :: logistic weight of @weight and @middlemult
+> 1-w=e^{-X}(1+e^{-X})^{-1} :: subtract from the identity
+> =(1+e^X)^{-1} :: divide numerator and denominator by the same exponential
+The reference ratio has the row probability in the numerator and the column probability in the denominator. Its logarithm is the reading of $X$. The detector reading $D$ has the opposite sign, so it is positive where the column probability is larger. In the last two lines the arithmetic is on a finite real spectral reading, followed by bounded spectral calculus. In matrices the reading of $X$ is $\log(p/q)$ in a cell of positive reference weights $p,q$, making $w=p/(p+q)$. In a field the construction uses the spectral law of $X$ directly.
+!Result|The residual as a difference of logarithms|For A1401 or A1402 the residual $E$ of @res or @continuumsub is the mean of $\log w$ minus the mean of $\log U$. Both terms are absolutely integrable, as is $\log(1-w)$. The two comparisons satisfy @finitecancel on the actual vector for every real time.
+A joint detector estimates the left mutual information by comparing its full density with the product of its own marginal densities. In a finite table $U$ acts on $Y$ by $PY\nu^+$ on the supported columns of @mixedmaps. Here $+$ means inversion of the positive eigenvalues on their span and zero elsewhere. Left and right multiplications commute, so a row eigenvector of $P$ and a column eigenvector of $\nu$ of positive weight $\mu$ give an eigenvalue $p/\mu$ of $U$. The logarithm splits in this basis even when $P$ and $\rho$ have different eigenvectors.
+=fourteeninfo (\log U)M=(\log P)M-M\log\nu :: scalar log quotient on the supported columns
+> \langle\log U\rangle=\Tr(M^*(\log P)M)-\Tr(M^*M\log\nu) :: @matrixip
+> =\Tr(MM^*\log P)-\Tr(M^*M\log\nu) :: @cycle
+> =\Tr(\rho\log P)-\Tr(\nu\log\nu) :: side densities
+> =\Tr(\rho\log P)-\Tr(\rho\log\rho) :: same positive eigenvalues by @svd
+> =-I(A{:}C) :: @irel
+The field identity follows from @araki and @spatialvars with the first comparison in A1067. The second contribution to $E$ uses only the distribution of $D$. Writing the soft logarithm as a negative logarithm makes the sign of both contributions explicit.
+=residdef -\log w=\log(1+e^{-X}) :: negative logarithm of the reciprocal
+> =\log(1+e^D) :: @fourteenvars
+> E=I(A{:}C)-\langle\log(1+e^D)\rangle :: @res or @continuumsub
+> =I(A{:}C)+\langle\log w\rangle :: first two lines
+> =-\langle\log U\rangle+\langle\log w\rangle :: @fourteeninfo or @araki
+The finite table has only finitely many positive reference probabilities. In a field the two logarithms of weights may be unbounded. For a real number $y$, either $y\le0$ and $e^y\le1$, or $y\ge0$ and $1\le e^y$. In both cases each summand of $1+e^y$ is at most $e^{y_+}$, where $y_+=\max(y,0)$.
+=logweights 1\le1+e^y\le2e^{y_+} :: bounds on the summands
+> 0\le\log(1+e^y)\le\log 2+y_+ :: logarithm is increasing
+> 0\le-\log w(\lambda)\le\log2+(-\lambda)_+ :: take $y=-\lambda$
+> 0\le-\log(1-w(\lambda))\le\log2+\lambda_+ :: take $y=\lambda$
+> \max\{-\log w(\lambda),-\log(1-w(\lambda))\}\le\log2+|\lambda| :: each positive part is bounded by the magnitude
+The first absolute moments of $X$ and $\log U$ are finite in the field by @logend and the estimate following @logdifference. Thus both weights give integrable logarithms under the spectral law of $X$. This is a statement about means, with no uniform bound on the magnitude of every possible reading.
+### Powers on the actual supports
+A single pure column illustrates the difference between the two supports in the finite calculation. Let the first and third spins be in $(\ket{00}+\ket{11})/\sqrt2$ and the second and fourth in $\ket{00}$. Each spin of the superposed pair is fair since tracing out its partner removes the off-diagonal terms. After restricting the other pair to its sole possible label, the rows in order $00,01,10,11$ give
+=fourteencolumn M=\frac1{\sqrt2}(1,0,0,1)^{\mathsf T} :: amplitudes in the only column
+> P=\mathbf1_4/4 :: product of the two fair marginals
+> Q=1 :: product of the definite marginals
+> \nu=(1+1)/2 :: column norm squared
+> =1 :: evaluate
+> \rho=MM^* :: rank one projection since the column is a unit vector
+> \rho(1,0,0,-1)^{\mathsf T}=0 :: the difference is orthogonal to the column
+%support14
+The projector onto the two marked rows would count two dimensions. The actual support counts one because the relative phase is fixed. In particular $\rho$ has no ordinary inverse on the space of $P$. Its inverse on the support acts as one along $M$ and annihilates every orthogonal vector.
+Write $e=\mathbf1_\rho$ and $f=\mathbf1_\nu$ for the true support projections within the product supports. The supported powers of $U$ act on tables $Yf$ and those of $V$ on $eY$. Extended to the full table they first project onto these spaces, so even the zeroth powers give $U^0Y=Yf$ and $V^0Y=eY$. Both fix $M$ by @twoadmit. In the field $e=f=\mathbf1$ by cyclicity for both opposite algebras in §11.3.
+The comparison of imaginary powers uses the same positive singular values on each side of $M$. Write its singular expansion as in @svd with coefficients $c_k>0$. Left and right multiplication by the two actual imaginary powers give
+=fourteenpolar \rho^{\mathrm i t}M=\sum_{k:+}c_k\rho^{\mathrm i t}\ket{u_k}\bra{\bar v_k} :: insert @svd
+> =\sum_{k:+}c_k(c_k^2)^{\mathrm i t}\ket{u_k}\bra{\bar v_k} :: left eigenvectors
+> =\sum_{k:+}c_k\ket{u_k}\bra{\bar v_k}\nu^{\mathrm i t} :: right eigenvectors with the same eigenvalues
+> =M\nu^{\mathrm i t} :: collect @svd
+The matched singular values give the same phase whether the actual density acts on the row or on the column of the input. The product of two imaginary powers on the same side depends on their order. First apply the power of $V$ to the input, then the unitary generated by $X$. This places the two powers of $Q$ beside each other.
+=finitecancel V^{-\mathrm i t}M=\rho^{-\mathrm i t}M Q^{\mathrm i t} :: @mixedmaps on the supported rows
+> e^{\mathrm i tX}V^{-\mathrm i t}M=P^{\mathrm i t}(\rho^{-\mathrm i t}M Q^{\mathrm i t})Q^{-\mathrm i t} :: exponentiate the logarithm in @dratio on the basis of @twounits
+> =P^{\mathrm i t}\rho^{-\mathrm i t}M(Q^{\mathrm i t}Q^{-\mathrm i t}) :: associate
+> =P^{\mathrm i t}\rho^{-\mathrm i t}M :: faithful Q
+> =P^{\mathrm i t}M\nu^{-\mathrm i t} :: @fourteenpolar at negative time
+> =U^{\mathrm i t}M :: @mixedmaps on the supported columns
+The equality on the input uses precisely that transfer between matched singular directions. This modular cancellation also holds in the field by @spatialcancel. Nothing in the calculation interchanges $P$ with $\rho$ or $Q$ with $\nu$. The detector compares two evolutions on the specified input. Equality on that input need not imply equality as operations.
+### Two powers at the edge
+A measurement of $D$ sorts the amplitudes by the reference ratio. Multiplying by $w$ and its complement divides the vector into two contributions. Their sum is the original vector, but their squared lengths need not add to one, as in @weightsample. The weighted legs $H_{\rm L},H_{\rm R}$ of @weightlegs give factorizations of these two contributions.
+!Result|Two powers at the edge|Under A1401 or A1402, with the legs of @weightlegs, the weighted quarter powers and both half-power bounds in @twoedgepowers hold on the indicated supports.
+For matrices the projections enter before division. In the first product, the positive quarter power of $\nu$ already kills the missing columns. In the other product the corresponding power of $\rho$ removes the missing rows.
+=fourteenmatrixedge U^{-1/4}wM=P^{-1/4}(wM)\nu^{1/4} :: @mixedmaps and A203
+> =P^{-1/4}(P^{1/4}H_{\rm L})\nu^{1/4} :: @weightlegs
+> =H_{\rm L}\nu^{1/4} :: cancel positive powers of P
+> V^{1/4}(1-w)M=\rho^{1/4}((1-w)M)Q^{-1/4} :: @mixedmaps and A203
+> =\rho^{1/4}(H_{\rm R}Q^{1/4})Q^{-1/4} :: @weightlegs
+> =\rho^{1/4}H_{\rm R} :: cancel positive powers of Q
+In the field, moving a density root requires a domain statement. The products below lie in the Hilbert space by @holderfour since the two factors have finite fourth norm. The quarter-power rule of §11.1 places the inputs in the domains of the displayed powers.
+=fourteenfieldedge U^{1/4}(H_{\rm L}\nu^{1/4})=P^{1/4}H_{\rm L} :: @quarterrule with denominator $\nu$
+> =wM :: @weightlegs
+> U^{-1/4}wM=H_{\rm L}\nu^{1/4} :: invert on the range
+> V^{1/4}(H_{\rm R}Q^{1/4})=\rho^{1/4}H_{\rm R} :: @quarterrule with denominator Q
+> V^{1/4}(1-w)M=\rho^{1/4}H_{\rm R} :: @weightlegs
+The first two edge powers therefore require no separate measurement of a negative power on a vector outside its domain. The other edge will use the original vector. Its two squared lengths are the reference masses computed in §14.2.
+=twoedgepowers U^{-1/4}wM=H_{\rm L}\nu^{1/4} :: @fourteenmatrixedge or @fourteenfieldedge
+> V^{1/4}(1-w)M=\rho^{1/4}H_{\rm R} :: same two calculations
+> \|U^{1/2}M\|_2^2=\langle U\rangle :: positive spectral form @nbform
+> \le1 :: @supportmass or @relmoment
+> \|V^{-1/2}M\|_2^2=\langle V^{-1}\rangle :: @nbform on the opposite side
+> \le1 :: @supportmass or @relmoment with @reciprocate
+A spectral average here is the mean of a positive reading. Taking the squared norm of its square root needs only that first moment, even if applying the full operator would give infinite squared length.
+### The upper strip
+The detector probabilities determine real averages of logarithms. Imaginary powers encode those means in phase changes, since differentiating a scalar phase at zero brings down its logarithm. A bound on a phase average along the imaginary axis alone puts no useful restriction on its rate of change. The two entropy strip functions below give opposite bounds on the same residual. The finite fourth norms in @twoedgepowers supply information at a positive displacement into a strip. This gives the second boundary needed for @threelines.
+Take a positive injective self-adjoint operator $B$ on its supported space and a vector $v$ in the domain of $B^b$ for $b>0$. At a positive spectral value $\lambda$ put $\lambda^z=\exp(z\log\lambda)$ with the real logarithm. The strip domain test uses $z=x+\mathrm i t$ with $0\le x\le b$. Denote the spectral measure of $v$ by $\mu_v$.
+=fourteenstriptest |\lambda^z|=\lambda^x :: modulus of the phase is one
+> \le\max\{1,\lambda^b\} :: separate $\lambda\le1$ and $\lambda\ge1$
+> |\lambda^z|^2\le\max\{1,\lambda^{2b}\} :: square
+> \le1+\lambda^{2b} :: positive terms
+> \int (1+\lambda^{2b})\,d\mu_v=\|v\|^2+\|B^bv\|^2 :: @funcdom under A922 and A924
+Thus $B^zv$ is bounded in norm on the closed strip. The squared difference of two scalar powers there is bounded by four times the same integrable majorant, so @ninedom gives continuity in norm. For a derivative keep a distance $\delta>0$ from both edges. Put $y=|\log\lambda|$. The distance from the left edge supplies exponential decay for small readings and the distance from the right edge does so relative to the largest power for large readings.
+=fourteenderiv |\lambda^z|\le e^{-\delta y}\max\{1,\lambda^b\} :: $\delta\le x\le b-\delta$
+> e^{\delta y}\ge(\delta y)^m/m! :: one exponential series term for $m=1,2$
+> y^m e^{-\delta y}\le m!\,\delta^{-m} :: rearrange
+> |(\log\lambda)^m\lambda^z|\le m!\,\delta^{-m}\max\{1,\lambda^b\} :: multiply the first bound by $y^m$
+The first derivative is therefore square integrable. Integrating the second derivative along the segment from $z$ to $z+h$ bounds the error of the difference quotient by $|h|$ times the last majorant for $m=2$ whenever the segment stays in the smaller strip. Its squared integral tends to zero, proving holomorphy in norm. Negative powers use the inverse on its supported space. In a matrix first project the input onto the support required by the power.
+!Result|The upper strip|For A1401 or A1402 the upper strip function @upperstrip is bounded and continuous on $0\le\operatorname{Re}z\le1/4$, holomorphic inside and equal to one at zero. Its modulus is at most one on the near edge and at most $2\sqrt2\|H\|_4$ on the far edge, with $H$ from @averagedleg.
+Here and below the near edge is the imaginary axis. The far edge is the line where the real part equals the strip width. A pair of detectors with equal reference probabilities gives a particularly simple near-edge test since $X=0$ on those entries. For general weights the two contributions develop different phases. Their sum is bounded because each reading supplies a convex combination.
+=upperstrip [DEFINED] F_{\rm up}(z)=\langle M,U^{-z}wM+V^z(1-w)M\rangle :: $0\le\operatorname{Re}z\le1/4$
+> F_{\rm up}(0)=\langle M,U^0wM\rangle+\langle M,V^0(1-w)M\rangle :: linearity
+> =\langle U^0 M,wM\rangle+\langle V^0M,(1-w)M\rangle :: projections are self-adjoint
+> =\langle M,wM\rangle+\langle M,(1-w)M\rangle :: @twoadmit or full supports
+> =\langle M,M\rangle :: complementary weights
+> =1 :: normalization
+Apply @fourteenstriptest and the derivative estimate @fourteenderiv to $U^{-1}$ on the projection of $wM$ and to $V$ on the projection of $(1-w)M$. Both far powers exist by @twoedgepowers. The pairing with $M$ is continuous and linear, so the function has the stated continuity and holomorphy. The two vectors on the far edge include imaginary powers of opposite signs, each unitary on its own support.
+=fourteenuppernorm \|U^{-1/4-\mathrm i t}wM\|_2=\|U^{-\mathrm i t}(U^{-1/4}wM)\|_2 :: powers on one support
+> =\|U^{-1/4}wM\|_2 :: unitary on supported columns
+> =\|H_{\rm L}\nu^{1/4}\|_2 :: @twoedgepowers
+> \|V^{1/4+\mathrm i t}(1-w)M\|_2=\|V^{\mathrm i t}(V^{1/4}(1-w)M)\|_2 :: powers on the other support
+> =\|V^{1/4}(1-w)M\|_2 :: unitary on supported rows
+> =\|\rho^{1/4}H_{\rm R}\|_2 :: @twoedgepowers
+The fourth power of the fourth norm of either density root is the mass of that density, equal to one. In the field this uses the pairing of §11.1. In the table it is the ordinary trace. The upper edge bound now follows from the product estimate @holderfour and the detector-independent multiplier bound @weightlegs.
+=upperfar |F_{\rm up}(1/4+\mathrm i t)|\le\|U^{-1/4-\mathrm i t}wM+V^{1/4+\mathrm i t}(1-w)M\|_2 :: Cauchy–Schwarz with unit M
+> \le\|U^{-1/4-\mathrm i t}wM\|_2+\|V^{1/4+\mathrm i t}(1-w)M\|_2 :: triangle inequality
+> =\|H_{\rm L}\nu^{1/4}\|_2+\|\rho^{1/4}H_{\rm R}\|_2 :: @fourteenuppernorm
+> \le\|H_{\rm L}\|_4\|\nu^{1/4}\|_4+\|\rho^{1/4}\|_4\|H_{\rm R}\|_4 :: @holderfour
+> =\|H_{\rm L}\|_4+\|H_{\rm R}\|_4 :: both density roots have norm one
+> \le\sqrt2\|H\|_4+\sqrt2\|H\|_4 :: @weightlegs
+> =2\sqrt2\|H\|_4 :: add
+On the near edge, each imaginary power can act on the actual vector in the first slot through its adjoint. Applying the same unitary $e^{\mathrm i tX}$ to both slots of the second term then brings the two first slots into agreement.
+=uppernear F_{\rm up}(\mathrm i t)=\langle M,U^{-\mathrm i t}wM\rangle+\langle M,V^{\mathrm i t}(1-w)M\rangle :: expand @upperstrip
+> =\langle U^{\mathrm i t}M,wM\rangle+\langle M,V^{\mathrm i t}(1-w)M\rangle :: first adjoint
+> =\langle U^{\mathrm i t}M,wM\rangle+\langle V^{-\mathrm i t}M,(1-w)M\rangle :: second adjoint
+> =\langle U^{\mathrm i t}M,wM\rangle+\langle e^{\mathrm i tX}V^{-\mathrm i t}M,e^{\mathrm i tX}(1-w)M\rangle :: unitary invariance
+> =\langle U^{\mathrm i t}M,wM\rangle+\langle U^{\mathrm i t}M,e^{\mathrm i tX}(1-w)M\rangle :: @finitecancel
+> =\langle U^{\mathrm i t}M,[w+e^{\mathrm i tX}(1-w)]M\rangle :: common first vector
+At each reading $\lambda$ of $X$, the two fractions are nonnegative and add to one. Although the shifted phase may depend on the entry, this pointwise constraint suffices.
+=fourteenphase |w(\lambda)+e^{\mathrm i t\lambda}(1-w(\lambda))|\le w(\lambda)+|e^{\mathrm i t\lambda}|(1-w(\lambda)) :: triangle inequality
+> =w(\lambda)+(1-w(\lambda)) :: unit phase
+> =1 :: add
+> \|[w+e^{\mathrm i tX}(1-w)]M\|_2\le1 :: spectral norm bound on unit vector
+> |F_{\rm up}(\mathrm i t)|\le\|U^{\mathrm i t}M\|_2 :: @uppernear by Cauchy–Schwarz
+> =1 :: M lies on the support
+Thus the upper bound needs the fourth-norm data only on the far edge. These data are not the frequencies of the two reference readings alone. For instance the rotations in @rotatetable preserve the row overlaps while changing the list of entry magnitudes.
+### The lower strip
+The two half powers in @twoedgepowers act directly on $M$. Putting them in the first slot allows a strip twice as wide. The weights must now vary with $z$ too, because the phases of the two terms on the near edge have to combine into one unitary.
+!Result|The lower strip|For A1401 or A1402 the lower strip function @lowerstrip is bounded and continuous on $0\le\operatorname{Re}z\le1/2$, holomorphic inside and equal to one at zero. Its modulus on the near edge is at most one. The squared modulus on the far edge is at most $\langle U\rangle+\langle V^{-1}\rangle\le2$.
+In a detector test the two summands can be regarded as components of a single pairing. A bound on their sum then keeps the reference probability of each actual support. The conjugate parameter in the first slot compensates for A907. For instance multiplying the first vector by $\bar z$ multiplies the pairing by $z$.
+=lowerstrip [DEFINED] F_{\rm low}(z)=\langle U^{\bar z}M,w^{1-z}M\rangle+\langle V^{-\bar z}M,(1-w)^{1-z}M\rangle :: width one half
+> F_{\rm low}(0)=\langle M,wM\rangle+\langle M,(1-w)M\rangle :: both support projections fix M
+> =1 :: @upperstrip at zero
+Both first slots have convergent local expansions in $\bar z$ in the interior by @fourteenderiv and @twoedgepowers. The weight powers use the strip test with exponent $1-z$ of real part between one half and one. Each weight is a positive injective contraction, so its first power exists on $M$. Pairing the two norm-convergent series on a smaller disk conjugates the powers of $\bar z$ back to powers of $z$. The series converge absolutely there by the Cauchy estimate of §5.1 applied as in the argument after @thirteencauchy, so their product can be collected by degree. This proves interior holomorphy. Boundedness and boundary continuity follow from the corresponding vector properties.
+Use the direct sum of two Hilbert spaces, with the squared norm of $(a,b)$ defined as $\|a\|^2+\|b\|^2$ and the pairing the sum of component pairings. For a single definite outcome the two components on the far edge have first-slot magnitudes $1,1$ and second-slot magnitudes $1/\sqrt2,1/\sqrt2$. Their direct sum norms are $\sqrt2$ and one. In the general calculation the first pair retains the support masses.
+=fourteenpairs \|U^{1/2-\mathrm i t}M\|_2^2=\|U^{1/2}M\|_2^2 :: remove unitary on supported columns
+> =\langle U\rangle :: @twoedgepowers
+> \|V^{-1/2+\mathrm i t}M\|_2^2=\|V^{-1/2}M\|_2^2 :: remove unitary on supported rows
+> =\langle V^{-1}\rangle :: @twoedgepowers
+> \|w^{1/2-\mathrm i t}M\|_2^2=\langle w\rangle :: squared modulus of each positive weight power
+> \|(1-w)^{1/2-\mathrm i t}M\|_2^2=\langle1-w\rangle :: complementary weight
+The total squared length of the second pair is one. The lower edge bound therefore depends only on the total squared length of the first pair.
+=lowerfar |F_{\rm low}(1/2+\mathrm i t)|^2\le(\|U^{1/2-\mathrm i t}M\|_2^2+\|V^{-1/2+\mathrm i t}M\|_2^2)(\|w^{1/2-\mathrm i t}M\|_2^2+\|(1-w)^{1/2-\mathrm i t}M\|_2^2) :: direct sum Cauchy–Schwarz
+> =(\langle U\rangle+\langle V^{-1}\rangle)(\langle w\rangle+\langle1-w\rangle) :: @fourteenpairs
+> =(\langle U\rangle+\langle V^{-1}\rangle)\langle1\rangle :: linearity
+> =\langle U\rangle+\langle V^{-1}\rangle :: unit mass
+> \le2 :: @twoedgepowers
+On the near edge $z=\mathrm i t$ the first-slot vectors have opposite signs of time. In the second term apply $e^{-\mathrm i tX}$ in both slots. The resulting first vector is $U^{-\mathrm i t}M$ by @finitecancel with $-t$. For the second vector, $X$ and both weights are functions of the same spectral coordinate. The signs follow from the ratio of those weights.
+=fourteenlowerphase \frac{w(\lambda)}{1-w(\lambda)}=\frac{1}{e^{-\lambda}} :: divide the first two weight formulas in @fourteenvars
+> =e^\lambda :: reciprocal
+> \lambda=\log w(\lambda)-\log(1-w(\lambda)) :: real logarithm of the quotient
+> e^{-\mathrm i tX}=w^{-\mathrm i t}(1-w)^{\mathrm i t} :: bounded spectral functions
+> e^{-\mathrm i tX}(1-w)^{1-\mathrm i t}=w^{-\mathrm i t}(1-w)^{\mathrm i t}(1-w)^{1-\mathrm i t} :: substitute
+> =w^{-\mathrm i t}(1-w) :: add exponents
+Now both terms carry the same phase on the second vector. This exact cancellation, stronger than a pointwise convex bound, determines the sign of the logarithm in the lower slope.
+=lowernear F_{\rm low}(\mathrm i t)=\langle U^{-\mathrm i t}M,w^{1-\mathrm i t}M\rangle+\langle V^{\mathrm i t}M,(1-w)^{1-\mathrm i t}M\rangle :: @lowerstrip
+> =\langle U^{-\mathrm i t}M,w^{1-\mathrm i t}M\rangle+\langle e^{-\mathrm i tX}V^{\mathrm i t}M,e^{-\mathrm i tX}(1-w)^{1-\mathrm i t}M\rangle :: unitary invariance
+> =\langle U^{-\mathrm i t}M,w^{1-\mathrm i t}M\rangle+\langle U^{-\mathrm i t}M,e^{-\mathrm i tX}(1-w)^{1-\mathrm i t}M\rangle :: @finitecancel
+> =\langle U^{-\mathrm i t}M,w^{1-\mathrm i t}M+e^{-\mathrm i tX}(1-w)^{1-\mathrm i t}M\rangle :: common first vector
+> =\langle U^{-\mathrm i t}M,[w^{1-\mathrm i t}+w^{-\mathrm i t}(1-w)]M\rangle :: @fourteenlowerphase
+> =\langle U^{-\mathrm i t}M,w^{-\mathrm i t}[w+(1-w)]M\rangle :: common phase
+> =\langle U^{-\mathrm i t}M,w^{-\mathrm i t}M\rangle :: add
+> |F_{\rm low}(\mathrm i t)|\le1 :: Cauchy–Schwarz on two unit vectors
+%strips14
+At equal weights $w=1/2$, the phase contributed by the second vector is $e^{\mathrm i t\log2}$. At unit time its real part is $\cos(\log2)$, about 0.76924. Omitting this phase would change the derivative even for the definite preparation. Figure 14.2 compares bounds on scalar functions of complex time. A laboratory is not being asked to operate a detector for an imaginary duration.
+### The derivative at the edge
+The phases on the imaginary axis have a direct relation to spectral readings. The estimate @threelines, by contrast, limits growth with the real part of the exponent. The two directions meet at the origin on the boundary, where the interior power series gives no derivative. A comparison on a half-disk relates their first-order terms.
+!INPUT|A1403|
+Write $o(|t|)$ for a quantity whose magnitude divided by $|t|$ tends to zero. Suppose the scalar function $G$ of A1403 has width $b>0$ and $G(\mathrm i t)=1+\mathrm i t A+o(|t|)$. Here $A$ is a number unrelated to the detector name.
+!Derived result|A boundary derivative|Under A1403, $G(x)=1+xA+o(x)$ as the real number $x$ decreases to zero through positive values. For real $A$, with modulus at most one on the near edge and at most $B>0$ on the far edge, the strip slope bound is $A\le(\log B)/b$.
+A small change in the mean phase of a detector supplies the coefficient $A$ for the applications below. The first difficulty is that division by the displacement might amplify an error inside the strip even when the quotient along the boundary stays small. Choose $0<R<b$ and use the right half-disk $|z|<R$, $\operatorname{Re}z>0$. Subtract the proposed derivative from the difference quotient.
+=diffedge [DEFINED] C(z)=\frac{G(z)-1}{z}-A :: nonzero displacement
+> C(\mathrm i t)=\frac{1+\mathrm i tA+o(|t|)-1}{\mathrm i t}-A :: A1403
+> =\frac{o(|t|)}{\mathrm i t} :: cancel
+> \longrightarrow0 :: definition of the remainder
+> |C(z)|\le\frac{\sup|G|+1}{|z|}+|A| :: triangle inequality
+> \le\frac{\sup|G|+1+R|A|}{|z|} :: $|z|\le R$
+The quotient is bounded on the punctured diameter by its limit and continuity elsewhere, and on the semicircle by compactness. Let $K$ bound both. An interior bound of $K$ will follow by damping near the one boundary point where continuity has yet to be proved.
+Use $z=r e^{\mathrm i\theta}$ with $r>0$ and $-\pi/2\le\theta\le\pi/2$. The positive-real-part square root is the continuous choice $\sqrt r\,e^{\mathrm i\theta/2}$. It is holomorphic inside, since rationalizing its difference quotient gives $1/(\sqrt{z+h}+\sqrt z)$ with limit $1/(2\sqrt z)$. This branch fixes the sign of the damping exponent.
+=dampedge \frac1{\sqrt z}=r^{-1/2}e^{-\mathrm i\theta/2} :: reciprocal of the chosen root
+> \operatorname{Re}\frac1{\sqrt z}=r^{-1/2}\cos(\theta/2) :: real part
+> \ge r^{-1/2}\cos(\pi/4) :: cosine is even and decreases on the positive range
+> =\frac1{\sqrt{2r}} :: cosine at forty-five degrees
+> [DEFINED] C_\epsilon(z)=C(z)e^{-\epsilon/\sqrt z} :: $\epsilon>0$
+> |C_\epsilon(z)|=|C(z)|e^{-\epsilon\operatorname{Re}(1/\sqrt z)} :: exponential modulus
+> \le |C(z)|e^{-\epsilon/\sqrt{2r}} :: preceding lower bound
+The exponential goes to zero fast enough to absorb the reciprocal radius in @diffedge. With $u=\epsilon/\sqrt{2r}$ positive, the third term of positive degree in the exponential series gives a quantitative bound.
+=fourteendamp e^u\ge u^3/6 :: retain the cubic term
+> e^{-u}\le6/u^3 :: positive reciprocals
+> e^{-\epsilon/\sqrt{2r}}\le6(2r)^{3/2}/\epsilon^3 :: substitute u
+> r^{-1}e^{-\epsilon/\sqrt{2r}}\le6(2r)^{3/2}/(r\epsilon^3) :: divide by r
+> =6\cdot2^{3/2}\sqrt r/\epsilon^3 :: subtract powers
+> \longrightarrow0 :: fixed positive damping
+Thus the damped quotient extends continuously by zero at the origin. The half-disk is bounded and convex, hence connected as required by A506. The holomorphy of $G$ in A1403 and the chosen square root make the damped function holomorphic inside as required by A501. It is continuous on the closure. Its boundary modulus is at most $K$ by @dampedge. The maximum principle @fivemax gives this bound inside, and removing the damping at each fixed interior point gives $|C(z)|\le K$.
+A bound alone does not show that the error tends to zero. Given $\delta>0$, shrink $R$ until $|C(\mathrm i t)|\le\delta$ on $0<|t|\le R$, keeping the old value of $K$. Only the open arc still needs that larger bound. Its effect can be bounded by a harmonic function. The Laplacian of a twice continuously differentiable function is the sum of its two unmixed second derivatives. A real function with zero Laplacian is harmonic. The harmonic measure of the arc here is the bounded harmonic function whose boundary values are one on the open arc and zero on the open diameter. The two corners need their own comparison. [^1]
+A fractional linear map takes the two boundary pieces to perpendicular rays, where an angle measures the contribution of one piece. Write $z=x+\mathrm i y$. Multiplying the quotient by the conjugate of its denominator divided by the same conjugate identifies the two rays.
+=harmedge [DEFINED] W_R(z)=\frac{R+\mathrm i z}{R-\mathrm i z} :: quadrant map
+> =\frac{(R+\mathrm i z)(R+\mathrm i\bar z)}{|R-\mathrm i z|^2} :: rationalize
+> =\frac{R^2+\mathrm iR(z+\bar z)-z\bar z}{|R-\mathrm i z|^2} :: expand
+> =\frac{R^2-|z|^2+2\mathrm i Rx}{|R-\mathrm i z|^2} :: real coordinates
+> [DEFINED] h_R(z)=\frac2\pi\arg W_R(z) :: first-quadrant angle in quarter turns
+%halfdisk14
+Inside the half-disk both coordinates in the numerator are positive. On the open diameter the imaginary part vanishes and the real part stays positive. On the open arc the real part vanishes and the imaginary part stays positive. This gives precisely the two boundary values in Figure 14.3. The map has a zero at $\mathrm iR$ and a pole at $-\mathrm iR$. The angle is not assigned a value at either corner.
+Use the branch of the logarithm with angle between zero and $\pi/2$ in the quadrant. Its derivative at $w_0$ there is $1/w_0$ by the local power series for $\log(1+(w-w_0)/w_0)$. The angle is its imaginary part. A rotation of the logarithm turns that imaginary part into a real part.
+=fourteenharmonic [DEFINED] L_R(z)=-\frac{2\mathrm i}{\pi}\log W_R(z) :: holomorphic in the half-disk
+> \operatorname{Re} L_R(z)=\frac2\pi\operatorname{Im}\log W_R(z) :: multiply by negative imaginary unit
+> =h_R(z) :: @harmedge
+> [DEFINED] v_R=\operatorname{Im}L_R :: imaginary component
+> \partial_x^2h_R+\partial_y^2h_R=\partial_x\partial_y v_R-\partial_y\partial_xv_R :: differentiate @cr
+> =0 :: continuous second derivatives from interior Taylor series
+The harmonic measure takes values between zero and one, so $\delta+K h_R$ is at least $\delta$ everywhere and reaches $\delta+K$ on the open arc. Compare it with the real part of $\alpha C_\epsilon$, where the comparison phase $\alpha$ has modulus one. Write $J=\alpha C_\epsilon-\delta-KL_R$. On the diameter, including zero, the damped quotient has modulus at most $\delta$. On the open arc it has modulus at most $K$. At each corner its continuity gives a limiting modulus at most $\delta$ from the diameter, while $h_R$ stays nonnegative along every interior approach. This proves the required bound even at the jump in boundary data.
+=fourteenboundary \limsup_{z\to z_0}\operatorname{Re}J(z)\le0 :: preceding comparison at every boundary point
+> \limsup_{z\to z_0}|e^{J(z)}|\le1 :: modulus of the exponential
+> |e^{J(z)}|\le1 :: interior maximum argument below
+> \operatorname{Re}J(z)\le0 :: logarithm is increasing
+> \operatorname{Re}(\alpha C_\epsilon(z))\le\delta+K h_R(z) :: substitute the real part of $L_R$
+For the interior step, if a modulus exceeded one, choose a level strictly between one and that value. The closed upper level set inside the half-disk stays away from every boundary point by the upper limits. It is therefore compact and nonempty, and its maximum is an interior maximum. By the interior part of @fivemax the holomorphic exponential would be constant on this connected domain. A constant of that magnitude contradicts the boundary upper limits. This application requires no continuous extension of $h_R$ to the corners.
+For any prescribed point with $C_\epsilon(z)\ne0$, take the constant phase $\alpha=\overline{C_\epsilon(z)}/|C_\epsilon(z)|$. The left side of @fourteenboundary then equals the modulus at that point. When the value is zero the bound already holds. Let $\epsilon$ decrease to zero there. On the real radius $0<x<R$, the numerator and denominator of $W_R$ have opposite arguments. The resulting arc contribution vanishes with $x$ at fixed $R$.
+=arccontrol \arg W_R(x)=\arctan(x/R)-(-\arctan(x/R)) :: subtract the two arguments, with result in the first quadrant
+> =2\arctan(x/R) :: subtract
+> h_R(x)=\frac4\pi\arctan(x/R) :: @harmedge
+> |C(x)|\le\delta+\frac{4K}{\pi}\arctan(x/R) :: undamped comparison
+> \le\delta+\frac{4Kx}{\pi R} :: integrate $1/(1+u^2)\le1$ from zero
+> \limsup_{x\downarrow0}|C(x)|\le\delta :: fixed R
+> C(x)\longrightarrow0 :: arbitrary positive $\delta$
+> G(x)=1+xA+o(x) :: @diffedge
+At $x=R/100$ the arc contributes at most $0.01274K$. Shrinking the radius and $x$ in a fixed ratio would keep that bound constant. This is why the inward limit comes first.
+For real $A$ a bound on the real part controls the slope without differentiating a modulus. At the origin both the modulus and the real part equal one, so subtracting one preserves the comparison.
+=slopeedge \operatorname{Re}G(x)\le|G(x)| :: real part
+> \le B^{x/b} :: @threelines with near bound one
+> =e^{(x/b)\log B} :: positive far bound
+> =1+x(\log B)/b+o(x) :: exponential at zero
+> 1+xA+o(x)\le1+x(\log B)/b+o(x) :: real part of @arccontrol
+> xA+o(x)\le x(\log B)/b+o(x) :: subtract one
+> A+o(1)\le(\log B)/b+o(1) :: divide by positive x
+> A\le(\log B)/b :: inward limit
+The far bound may be less than one. For $G(z)=2^{-2z}$ on the half-width strip the near modulus is one and the far modulus is $1/2$. The derivative is $-2\log2$ at zero, about $-1.38629$ per unit real displacement. The strip slope bound gives the same negative number.
+## 14.2 | An explicit finite bound
+### First moments suffice
+The mean of a counter can be finite even when its second moment diverges. An example is the counter in Exercise 3 with positive integer readings $n$ of probability $p_n=4/[n(n+1)(n+2)]$. The two finite sums below follow by the telescoping differences in @powerlaw.
+=fourteentails \sum_{n=1}^N p_n=1-\frac2{(N+1)(N+2)} :: @powerlaw
+> \longrightarrow1 :: denominator grows
+> \sum_{n=1}^N np_n=2-\frac4{N+2} :: first-moment sum in Exercise 3
+> \longrightarrow2 :: vanishing remainder
+> n^2p_n=\frac{4n}{(n+1)(n+2)} :: cancel n
+> \ge\frac{4n}{(2n)(3n)} :: $n\ge1$
+> =\frac2{3n} :: simplify
+The harmonic series diverges, since every block from $2^k$ through $2^{k+1}-1$ contains $2^k$ terms each at least $2^{-k-1}$. Thus the mean detector reading exists but the state lies outside the generator domain @funcdom. A formula that differentiates the evolving vector in norm would exclude this example. Differentiating its mean phase requires less.
+!INPUT|A1404|
+!Result|A first moment is enough|For a self-adjoint $B$ and a unit vector $M$ with finite first absolute moment A1404, the phase average has derivative $\mathrm i\langle B\rangle$ at zero and the norm of the vector increment is $o(\sqrt{|t|})$. This needs no finite second moment.
+Chapter 10D used @tdphasebound and @tdincrements for three logarithms, and the same argument applies to any generator satisfying A1404. Let $\lambda$ be a finite reading and $t\ne0$ real. The unitary increment is $(e^{\mathrm i tB}-\mathbf1)M$. On a single reading the integral of the phase velocity bounds the change even for negative $t$, since the length of the interval is $|t|$.
+=fourteenscalar e^{\mathrm i t\lambda}-1=\int_0^t\mathrm i\lambda e^{\mathrm i s\lambda}\,ds :: fundamental theorem of calculus
+> |e^{\mathrm i t\lambda}-1|\le|t|\,|\lambda| :: magnitude of the integrand is constant
+> |e^{\mathrm i t\lambda}-1|\le|e^{\mathrm i t\lambda}|+1 :: triangle inequality
+> =2 :: modulus one
+The detector law $\mu_M$ is a probability measure by the spectral theorem for A922. The scalar limit of the first difference quotient follows by differentiation of the exponential. For the vector norm it is the squared modulus divided by $|t|$, with just one power of time in the denominator, that must tend to zero.
+=fourteenmaj \left|\frac{e^{\mathrm i t\lambda}-1}{t}\right|\le|\lambda| :: @fourteenscalar
+> \frac{e^{\mathrm i t\lambda}-1}{t}\longrightarrow\mathrm i\lambda :: derivative at zero
+> \frac{|e^{\mathrm i t\lambda}-1|^2}{|t|}\le2|\lambda| :: multiply the two bounds of @fourteenscalar
+> \frac{|e^{\mathrm i t\lambda}-1|^2}{|t|}\le|t|\lambda^2 :: square the first bound before division
+> \longrightarrow0 :: fixed reading
+The last estimate gives a pointwise limit. The previous estimate supplies the integrable majorant. Using the latter for both averages avoids any integral of the second moment. All limits use the measurable spectral functions of A924 and dominated convergence @ninedom under A904 and A905.
+=smallinc \frac{\langle e^{\mathrm i tB}-\mathbf1\rangle}{t}=\int\frac{e^{\mathrm i t\lambda}-1}{t}\,d\mu_M :: spectral mean
+> \longrightarrow\int\mathrm i\lambda\,d\mu_M :: dominated by $|\lambda|$
+> =\mathrm i\langle B\rangle :: first moment
+> \langle e^{\mathrm i tB}-\mathbf1\rangle=\mathrm i t\langle B\rangle+o(|t|) :: multiply by t
+> \frac{\|(e^{\mathrm i tB}-\mathbf1)M\|_2^2}{|t|}=\int\frac{|e^{\mathrm i t\lambda}-1|^2}{|t|}\,d\mu_M :: @funcdom
+> \longrightarrow0 :: dominated by $2|\lambda|$
+> \frac{\|(e^{\mathrm i tB}-\mathbf1)M\|_2}{\sqrt{|t|}}\longrightarrow0 :: positive square root
+> \|(e^{\mathrm i tB}-\mathbf1)M\|_2=o(\sqrt{|t|}) :: definition of small remainder
+For the counter above the average phase therefore has derivative $2\mathrm i$. The vector estimate has a different use. Pairing two such increments makes their product negligible at first order, even for generators with different spectral bases.
+### The two slopes
+The near edges in @uppernear and @lowernear involve different preparations in the two slots. Their variation can be read from separate scalar means, provided that the paired increments do not contribute to the derivative. This is where the first absolute moments justified after @logweights enter.
+!Result|The two slopes|Under A1401 or A1402 the upper and lower strip functions have coefficients $E+\langle h_{\rm bin}(w)\rangle$ and $-E$ respectively in their first-order expansions in $\mathrm i t$ at zero. Here $h_{\rm bin}(u)=-u\log u-(1-u)\log(1-u)$ is the binary entropy of Chapter 1.
+The bound @smallinc applies separately to $\log U$ on its support, $X$ and $\log w$. In the table each has finite spectrum there. In the field these are the three first moments justified after @logweights. For the upper strip, the bra changes by the increment of $\log U$. The ket changes by the increment of $X$ times the complementary weight. Denote those changes by $a_t,b_t$.
+=fourteenupinc [DEFINED] a_t=(U^{\mathrm i t}-\mathbf1)M :: first slot of @uppernear
+> [DEFINED] b_t=(1-w)(e^{\mathrm i tX}-\mathbf1)M :: second slot since the factors commute
+> \|a_t\|_2=o(\sqrt{|t|}) :: @smallinc for $\log U$
+> \|b_t\|_2\le\|(e^{\mathrm i tX}-\mathbf1)M\|_2 :: complementary weight is a contraction
+> =o(\sqrt{|t|}) :: @smallinc for X
+> |\langle a_t,b_t\rangle|\le\|a_t\|_2\|b_t\|_2 :: Cauchy–Schwarz
+> =o(|t|) :: product of the two norm bounds
+The scalar coefficient for $b_t$ follows by multiplying the first quotient in @fourteenmaj by $1-w(\lambda)$. This factor lies between zero and one, so the original majorant still applies. In the bra the phase derivative is conjugated.
+=fourteenupbra \langle a_t,M\rangle=\overline{\langle M,a_t\rangle} :: A907
+> =\overline{\mathrm i t\langle\log U\rangle+o(|t|)} :: @smallinc
+> =-\mathrm i t\langle\log U\rangle+o(|t|) :: real mean
+> \langle M,b_t\rangle=\mathrm i t\langle(1-w)X\rangle+o(|t|) :: weighted quotient above
+The detector-dependent correction in the ket is an average of a scalar function of $X$. The ratio of the two fractions expresses the reading itself as a difference of logarithms.
+=fourteenbinary (1-w)X=(1-w)[\log w-\log(1-w)] :: @fourteenlowerphase on each reading
+> =(1-w)\log w-(1-w)\log(1-w) :: distribute
+> =\log w-w\log w-(1-w)\log(1-w) :: expand the first term
+> =\log w+h_{\rm bin}(w) :: binary entropy
+Consequently the upper slope contains the residual and a nonnegative entropy of the two fractions. The pair of detectors need only supply their relative reading distribution for this latter term.
+=upperslope F_{\rm up}(\mathrm i t)=\langle M+a_t,M+b_t\rangle :: @uppernear
+> =\langle M,M\rangle+\langle a_t,M\rangle+\langle M,b_t\rangle+\langle a_t,b_t\rangle :: expand
+> =1+\langle a_t,M\rangle+\langle M,b_t\rangle+o(|t|) :: unit input and @fourteenupinc
+> =1+\mathrm i t[-\langle\log U\rangle+\langle(1-w)X\rangle]+o(|t|) :: @fourteenupbra
+> =1+\mathrm i t[-\langle\log U\rangle+\langle\log w\rangle+\langle h_{\rm bin}(w)\rangle]+o(|t|) :: @fourteenbinary
+> =1+\mathrm i t[E+\langle h_{\rm bin}(w)\rangle]+o(|t|) :: @residdef
+The upper slope is the residual plus the mean binary entropy. The correction is nonnegative, so an upper bound on that slope also bounds the residual. For the lower strip both increments have negative exponents. Complex conjugation in the first slot reverses only the first sign. Denote the two changes by $c_t,d_t$.
+=fourteenlowinc [DEFINED] c_t=(U^{-\mathrm i t}-\mathbf1)M :: bra increment in @lowernear
+> [DEFINED] d_t=(w^{-\mathrm i t}-\mathbf1)M :: ket increment
+> \|c_t\|_2=o(\sqrt{|t|}) :: @smallinc for $-\log U$
+> \|d_t\|_2=o(\sqrt{|t|}) :: @smallinc for $-\log w$
+> |\langle c_t,d_t\rangle|\le\|c_t\|_2\|d_t\|_2 :: Cauchy–Schwarz
+> =o(|t|) :: product bound
+> \langle c_t,M\rangle=\overline{-\mathrm i t\langle\log U\rangle+o(|t|)} :: @smallinc in the first slot
+> =\mathrm i t\langle\log U\rangle+o(|t|) :: conjugate
+> \langle M,d_t\rangle=-\mathrm i t\langle\log w\rangle+o(|t|) :: @smallinc in the second slot
+The two logarithmic means thus occur in the reverse order from @residdef. A bound from above on this slope will give a bound from below on the error in the predicted detector information.
+=lowerslope F_{\rm low}(\mathrm i t)=\langle M+c_t,M+d_t\rangle :: @lowernear
+> =\langle M,M\rangle+\langle c_t,M\rangle+\langle M,d_t\rangle+\langle c_t,d_t\rangle :: expand
+> =1+\langle c_t,M\rangle+\langle M,d_t\rangle+o(|t|) :: unit input and cross term
+> =1+\mathrm i t[\langle\log U\rangle-\langle\log w\rangle]+o(|t|) :: @fourteenlowinc
+> =1-\mathrm i tE+o(|t|) :: @residdef
+The definite preparation checks both signs. With $w=1/2$ and $E=-\log2$ the upper slope vanishes, while the lower slope is positive. Exercise 2 evaluates the two functions away from the origin.
+### Reference mass on the true supports
+For the single column in Figure 14.1 a detector can project onto the coherent direction of the actual state. That test always succeeds in the actual preparation. Its success probability in the product preparation is just one quarter. The two summands in @lowerfar have this interpretation for general pairs.
+!Result|Reference mass on the true support|Under A1401 or A1402 let $e,f$ be the true support projections inside the product supports. Then $\langle U\rangle=P(e)$ and $\langle V^{-1}\rangle=Q(f)$. Each mass lies in $(0,1]$ and equals one precisely for full support on its side. Under A1402 both equal one.
+Here $P(e)$ is the probability of the projector $e$ in the product state, equal to $\Tr(Pe)$ for a matrix. Taking an inverse on the support leaves zero on the missing directions. The finite proof uses the support identities of §2.3. In the singular bases a positive squared singular value $\mu_k$ meets its own inverse. The rows and columns left after contraction carry the same index.
+=fourteensupport M\nu^+M^*=\sum_{k:+}\mu_k\mu_k^{-1}\ket{u_k}\bra{u_k} :: @projections
+> =\sum_{k:+}\ket{u_k}\bra{u_k} :: cancel each positive factor
+> =e :: left support
+> M^*\rho^+M=\sum_{k:+}\mu_k\mu_k^{-1}\ket{\bar v_k}\bra{\bar v_k} :: @twoprojectcopy
+> =\sum_{k:+}\ket{\bar v_k}\bra{\bar v_k} :: cancel each positive factor
+> =f :: right support
+With $U^{1/2}M=P^{1/2}M(\nu^+)^{1/2}$ the two inverse roots meet when the first is cycled to the end. With $V^{-1/2}M=(\rho^+)^{1/2}M Q^{1/2}$ the inverse roots meet immediately. Cycling the product trace is legitimate for the rectangular factors by @cycle.
+=edgemass \langle U\rangle=\Tr[(\nu^+)^{1/2}M^*PM(\nu^+)^{1/2}] :: squared norm in @twoedgepowers
+> =\Tr[PM(\nu^+)^{1/2}(\nu^+)^{1/2}M^*] :: move initial block to the end
+> =\Tr(PM\nu^+M^*) :: square
+> =\Tr(Pe) :: @fourteensupport
+> =P(e) :: product probability
+> \langle V^{-1}\rangle=\Tr[Q^{1/2}M^*\rho^+M Q^{1/2}] :: opposite squared norm
+> =\Tr[M^*\rho^+M Q^{1/2}Q^{1/2}] :: cycle first root
+> =\Tr[M^*\rho^+M Q] :: square
+> =\Tr(fQ) :: @fourteensupport
+> =\Tr(Qf) :: cycle
+> =Q(f) :: opposite product probability
+Both projections are nonzero because $M$ has unit length. Faithfulness makes both probabilities positive. For example $P(e)=1-P(\mathbf1-e)$, which is one if $e$ is the identity and strictly below one if any direction is missing. On the other side $Q(f)=1-Q(\mathbf1-f)$ gives precisely the same criterion for $f$. The two tests apply separately even when the table is rectangular.
+For a field with A1402 both supports are full. The relative reversal of @relativezero sends the vector of the actual preparation at the identity to the vector of the comparison. The squared norm of the latter is the total mass of the corresponding state. The polar decomposition preserves this norm on the initial space. Applied to the other algebra the reversal uses the inverse operator by @reciprocate.
+=fourteenfieldmass \langle U\rangle=P(\mathbf1) :: @relmoment for the faithful left preparation
+> =1 :: normalized product
+> \langle V^{-1}\rangle=Q(\mathbf1) :: @relmoment on the opposite algebra
+> =1 :: normalized opposite product
+A detector known to miss a whole direction in the finite model thus gives additional information for the lower bound. A small observed count alone would not establish such a kernel, as the small mixture after @twolimit illustrates.
+### The two inequalities
+Only the two strip widths and the far bounds remain to be inserted into the slope estimate. Both slopes are real by @upperslope and @lowerslope. The fourth-power quantity $T=\|H\|_4^4$ in @fourtrace is positive, as is the sum of the support masses. This justifies the logarithms in the slope bounds even when the sum is below one.
+=fourteenwidths b_{\rm up}=1/4 :: @upperstrip
+> b_{\rm up}^{-1}=4 :: reciprocal
+> B_{\rm up}=2\sqrt2\|H\|_4 :: @upperfar
+> b_{\rm low}=1/2 :: @lowerstrip
+> b_{\rm low}^{-1}=2 :: reciprocal
+> B_{\rm low}=\sqrt{P(e)+Q(f)} :: positive root of @lowerfar using @edgemass or @fourteenfieldmass
+Both functions have near bound one and value one at zero. The verified strip properties and the two expansions therefore meet A1403. The factor four multiplying the upper logarithm changes the fourth norm into its fourth power. The factor two on the lower logarithm cancels the square root.
+=refinederr E+\langle h_{\rm bin}(w)\rangle\le4\log(2\sqrt2\|H\|_4) :: @slopeedge for @upperslope
+> =4(\log2+\tfrac12\log2+\log\|H\|_4) :: logarithm of a product
+> =6\log2+4\log\|H\|_4 :: distribute
+> =6\log2+\log\|H\|_4^4 :: power rule
+> =6\log2+\log T :: @fourtrace
+> -E\le2\log\sqrt{P(e)+Q(f)} :: @slopeedge for @lowerslope
+> =\log(P(e)+Q(f)) :: power rule
+> E\ge-\log(P(e)+Q(f)) :: reverse sign
+The refined residual bounds use different information from the preparation. A small support can force a positive error, while a large fourth norm can leave considerable room above it. For an estimate requiring fewer inputs, the binary entropy is nonnegative because each logarithm in its definition is nonpositive. The reference masses add to at most two.
+!Derived result|Finite error in a single theory|For a pure finite table with the product references of A1401, or conditionally for one vacuum theory under A1402 with two-interval duality and finite heat traces, the mutual information equals the mean soft logarithm plus a finite residual. Its lower bound uses the two reference masses and its upper bound the fourth power $T$ from @fourtrace.
+=entropybound I(A{:}C)=\langle\log(1+e^D)\rangle+E :: rearrange @residdef
+> -\log2\le-\log(P(e)+Q(f)) :: negative logarithm decreases
+> \le E :: @refinederr
+> \le6\log2+\log T-\langle h_{\rm bin}(w)\rangle :: subtract the binary entropy in @refinederr
+> \le6\log2+\log T :: drop a nonpositive term
+Without support data the residual can be no lower than minus the logarithm of two. Dropping the binary entropy leaves the logarithm of the fourth power plus six times the logarithm of two as the upper bound. For the pair of detectors the sign of $E$ specifies which way the prediction errs. The finite residual bound in the field at fixed central charge uses no uniform light-state count. The finiteness of $T$ in one theory does not give a bound uniform in central charge.
+In the definite preparation each reference has one probability equal to one. The sole amplitude of $H$ is therefore $2^{-1/4}$, giving $T=1/2$ and $E=-\log2$ as in the opening. For the equal-label preparation take $N$ alternatives, each with amplitude $1/\sqrt N$. Tracing out either pair removes off-diagonal terms because distinct labels give orthogonal vectors on the discarded side. Each remaining counter and the remaining pair have the same nonzero probability list. Their joint entropy counts only one copy of the uncertainty.
+=fourteenlabels S(A)=S(C)=S(AC)=-N(1/N)\log(1/N) :: N equal probabilities on each support
+> =\log N :: simplify
+> I(A{:}C)=\log N+\log N-\log N :: @info
+> =\log N :: subtract
+> p=q=(1/N)^2 :: independent marginal products at a matched label
+> D=\log1=0 :: @dratio
+> E=\log N-\log2 :: @residdef
+Each product assigns $1/N^2$ to each of the $N$ equal-label directions. Off those directions no amplitude contributes to the fourth power, even though the products are positive on the full pair spaces.
+=fourteenlabelpower H_{ii}=\frac{1/\sqrt N}{(2/N^2)^{1/4}} :: @thirteenentry at matched label i
+> =2^{-1/4} :: cancel powers of N
+> T=N(2^{-1/4})^4 :: diagonal fourth power
+> =N/2 :: simplify
+> P(e)=Q(f)=N/N^2 :: sum over the N matched labels
+> P(e)+Q(f)=2/N :: add
+> -\log(P(e)+Q(f))=\log N-\log2 :: logarithm of quotient
+> =E :: @fourteenlabels
+At eight labels the exact residual is $\log4\simeq1.38629$ nats. The upper estimate after discarding the binary entropy gives $\log4+6\log2=\log256\simeq5.54518$ nats. The lower estimate using both masses is exact here. Changing the phase of a matched amplitude leaves all these numbers unchanged since the discarded labels remain orthogonal. The comparison therefore cannot reconstruct those phases.
+### The subtraction in the entropy formula
+Each single counter determines its own marginal. For the absolute entropy formula, let $P+Q$ in a mean denote the sum of left and right multiplication, whose eigenvalues are $p_i+q_j$ by @actions. The sum of the two individual entropies is the mean of $-\log P$ by @productlog. Subtracting it removes the row term from the logarithm of the sum.
+=subentropy I(A{:}C)=S(A)+S(C)-S(AC) :: @info in a finite system
+> S(AC)-S(A)-S(C)=-I(A{:}C) :: negate
+> -\langle\log(P+Q)\rangle-S(A)-S(C)=-\langle\log(P+Q)\rangle+\langle\log P\rangle :: @productlog
+> =-\sum_{ij}|M_{ij}|^2[\log(p_i+q_j)-\log p_i] :: use @matrixip in the diagonal bases of @actions
+> =-\sum_{ij}|M_{ij}|^2\log(1+q_j/p_i) :: @factorlog
+> =-\langle\log(1+e^D)\rangle :: @dratio
+The first subtracted expression is therefore the second minus $E$. The sign reversal comes from the minus sign on the mutual information. In the eight-label example the pair entropy is $\log8$ while the sum of the two singles is $2\log8$. Their difference is $-\log8$. The predicted subtracted expression is $-\log2$, which differs from the first by $\log4$ nats.
+!Definition|Subtracted entropy|In the field use the two finite right sides of @subentropy to define the respective subtracted quantities, as in @continuumsub. Their difference in the displayed order is $-E$. No value for the absolute entropy of a single region is required.
+The joint density on the first pair determines the mutual information. The prediction also requires the relative reading involving the other pair. Neither a subtraction of two divergent absolute entropies nor a choice of a microscopic cutoff is involved in these finite comparisons.
+### Two independent choices of reference
+Suppose the row observer and the column observer each supply a list of reference probabilities before the run. They need not agree with the observed marginal frequencies. With a joint amplitude table one can still ask how well the smaller of the two reference surprises predicts the entropy of one side. The mutual information interpretation of @subentropy used the actual marginal products and need no longer hold. Here $C$ denotes a mean cost, with no counter labeled by that letter.
+!INPUT|A1406|
+Use the reference eigenbases with the transposed reference acting on columns, as in §2.1. Write $p_i,q_j$ for their probabilities. The entropy $S$ uses the positive eigenvalues $\lambda_k$ of $MM^*$, counted with multiplicity. The reference sums define the weighted table exactly as in @thirteenentry.
+=fourteencosts [DEFINED] r_{ij}=|M_{ij}|^2 :: joint frequency
+> [DEFINED] S=-\sum_k\lambda_k\log\lambda_k :: single-side entropy
+> [DEFINED] C=-\sum_{ij}r_{ij}\log(p_i+q_j) :: cost using the sum
+> [DEFINED] C_{\min}=\sum_{ij}r_{ij}\min\{-\log p_i,-\log q_j\} :: mean smaller cost
+> [DEFINED] E=C-S :: residual for this pair of references
+> H_{ij}=M_{ij}(p_i+q_j)^{-1/4} :: weighted amplitudes as in @thirteenentry
+> T=\|H\|_4^4 :: fourth power as in @fourtrace
+Both means use the squared modulus of each cell amplitude as its probability. The first takes the negative logarithm of the sum of the reference probabilities. The second takes the smaller of their separate negative logarithms. For a run with only one occupied cell and both references certain, the smaller cost and entropy vanish, while the summed probabilities give a negative cost of $-\log2$. The same difference can persist when the single-side entropy is large.
+!LEDGER|R001|For a normalized pure table and positive reference probabilities on both supports as in A1406, $-\log2\le E\le C_{\min}-S\le\log T+6\log2$. This holds for every Schmidt rank in finite dimensions and in countable bases when $C$ and $T$ are finite.
+### The matched singular vectors
+First work in finite dimensions. In this proof either reference list may sum to less than one because later we will retain only part of each list. To compare the two logarithms in $C$ and $S$, take the inner product of matrices to be $\langle Y,Z\rangle=\Tr(Y^*Z)$ and define the positive operator $A$ by $A(Y)=PY+YQ$. On the ordinary matrix units its eigenvalues are the sums $p_i+q_j$, so its logarithm has mean $-C$ in $M$.
+Use the singular expansion $M=\sum_k\sqrt{\lambda_k}u_k v_k^*$, with $v_k$ already in the conjugated column space. On the list of positive weights define $Je_k=u_kv_k^*$ for the standard unit vectors $e_k$. A left multiplication by $P$ leaves $v_k^*$ unchanged and a right multiplication by $Q$ leaves $u_k$ unchanged. Thus off-diagonal entries between different matched pairs vanish in each term separately.
+=fourteenmatched \langle Je_l,Je_k\rangle=(u_l^*u_k)(v_k^*v_l) :: trace of rank-one products
+> =\delta_{lk} :: orthonormal singular vectors
+> (J^*AJ)_{lk}=(u_l^*Pu_k)(v_k^*v_l)+(u_l^*u_k)(v_k^*Qv_l) :: apply A
+> =\delta_{lk}(u_k^*Pu_k+v_k^*Qv_k) :: untouched factors
+> [DEFINED] a_k=u_k^*Pu_k+v_k^*Qv_k :: positive diagonal entry
+> \sum_k a_k\le\Tr P+\Tr Q :: complete both orthonormal lists and drop nonnegative terms
+> \le2 :: reference masses
+The map $J$ therefore preserves lengths. To compare the logarithm before and after this restriction, first compare inverses. For $t\ge0$ write $B=A+t\mathbf1$. For any vector $v$ and trial vector $y$ in its space, strict positivity gives
+=fourteensquare \|B^{1/2}y-B^{-1/2}v\|^2=\langle y,By\rangle-2\operatorname{Re}\langle v,y\rangle+\langle v,B^{-1}v\rangle :: expand the squared length
+> 2\operatorname{Re}\langle v,y\rangle-\langle y,By\rangle=\langle v,B^{-1}v\rangle-\|B^{1/2}y-B^{-1/2}v\|^2 :: rearrange
+> \le\langle v,B^{-1}v\rangle :: nonnegative square
+The choice $y=B^{-1}v$ attains the maximum. Requiring the trial vector to lie in the matched space can only decrease the maximum. The resulting quadratic form there has the strictly positive matrix $J^*BJ$.
+=fourteenrestrict \langle x,J^*B^{-1}Jx\rangle=\max_y\{2\operatorname{Re}\langle Jx,y\rangle-\langle y,By\rangle\} :: @fourteensquare
+> \ge\max_z\{2\operatorname{Re}\langle Jx,Jz\rangle-\langle Jz,BJz\rangle\} :: restrict trials
+> =\max_z\{2\operatorname{Re}\langle x,z\rangle-\langle z,J^*BJz\rangle\} :: isometry
+> =\langle x,(J^*BJ)^{-1}x\rangle :: @fourteensquare in the matched space
+The negative logarithm in @logres is an integral of the inverse shifted by $t$, with the same scalar subtraction in both spaces. Integrate first over a bounded interval, then take its upper endpoint to infinity on the finitely many eigenvalues. Write $x_k=\sqrt{\lambda_k}$, so $Jx=M$.
+=fourteenlogmatch J^*(A+t\mathbf1)^{-1}J\ge(J^*AJ+t\mathbf1)^{-1} :: @fourteenrestrict for all x
+> J^*(A+t\mathbf1)^{-1}J-\frac{\mathbf1}{1+t}\ge(J^*AJ+t\mathbf1)^{-1}-\frac{\mathbf1}{1+t} :: subtract a common scalar
+> -J^*\log(A)J\ge-\log(J^*AJ) :: integrate by @logres
+> C\ge-\langle x,\log(J^*AJ)x\rangle :: take the mean
+> =-\sum_k\lambda_k\log a_k :: @fourteenmatched
+The cost from the original reference sums is at least the mean negative logarithm of the matched diagonal entries, now averaged with the Schmidt probabilities. The scalar inequality $\log u\le u-1$ for $u>0$ follows because the derivative of $u-1-\log u$ changes from negative to positive at one, where its value is zero. Dividing the ratios by two first makes their weighted mean at most one.
+=fourteenlogsum S-C\le-\sum_k\lambda_k\log\lambda_k+\sum_k\lambda_k\log a_k :: @fourteenlogmatch
+> =\sum_k\lambda_k\log(a_k/\lambda_k) :: combine logarithms
+> =\log2+\sum_k\lambda_k\log(a_k/(2\lambda_k)) :: total weight one
+> \le\log2+\sum_k\lambda_k\left(\frac{a_k}{2\lambda_k}-1\right) :: scalar inequality
+> =\log2+\tfrac12\sum_k a_k-1 :: total weight one
+> \le\log2 :: @fourteenmatched
+> E\ge-\log2 :: negate
+Thus the entropy can exceed the cost from the reference sums by at most the logarithm of two. The total mass available in the two reference lists controls this side of the estimate, even if the measured state occupies many fewer directions than either reference.
+### One strip for the smaller cost
+A detector registering cell $(i,j)$ assigns a fraction $w_{ij}=p_i/(p_i+q_j)$ to the row reference and the rest to the column reference. Denote entrywise multiplication by $\circ$. Put $B_L=w\circ M$ and $B_R=(1-w)\circ M$. The two weighted costs arise by differentiating the corresponding reference powers. Use $M=W|M|$ as in the polar decomposition, with all powers of $|M|$ set to zero on its kernel.
+=fourteenonestrip [DEFINED] Y(z)=|M|^{1+2z}W^* :: factor carrying the entropy
+> [DEFINED] Z(z)=P^{-z}B_L+B_RQ^{-z} :: factors carrying the reference costs
+> [DEFINED] F(z)=\Tr(Y(z)Z(z)) :: strip function
+> F(0)=\Tr(M^*(B_L+B_R)) :: evaluate powers
+> =\Tr(M^*M) :: complementary fractions
+> =1 :: normalization
+The finite sum of exponentials is holomorphic and bounded on $0\le\operatorname{Re}z\le1/4$ because all bases on the supports are positive. At $z=\mathrm i t$ the measured amplitude in each cell is multiplied by a convex combination of unit phases. The singular values of the first factor are $\sqrt{\lambda_k}$ there because the polar isometry preserves the occupied directions.
+=fourteenonenear |Z(\mathrm i t)_{ij}|=|M_{ij}|\,|w_{ij}p_i^{-\mathrm i t}+(1-w_{ij})q_j^{-\mathrm i t}| :: diagonal references
+> \le|M_{ij}|[w_{ij}+(1-w_{ij})] :: triangle inequality
+> =|M_{ij}| :: fractions add to one
+> \|Z(\mathrm i t)\|_2\le1 :: sum squares and take the norm of M
+> |F(\mathrm i t)|\le\|Y(\mathrm i t)\|_2\|Z(\mathrm i t)\|_2 :: trace Cauchy–Schwarz
+> \le1 :: both factors bounded by one
+The unit phases therefore keep the modulus at most one on the near edge. At $z=1/4+\mathrm i t$ the nonzero singular values of $Y$ are $\lambda_k^{3/4}$. Raising each to $4/3$ returns the original weights, so the $4/3$ norm is one. The other factor consists of two masks of $H$.
+=fourteenonemasks (P^{-1/4}B_L)_{ij}=p_i^{-1/4}w_{ij}M_{ij} :: row multiplication
+> =[w_{ij}(p_i+q_j)]^{-1/4}w_{ij}M_{ij} :: substitute for p
+> =w_{ij}^{3/4}H_{ij} :: collect powers
+> (B_RQ^{-1/4})_{ij}=(1-w_{ij})M_{ij}q_j^{-1/4} :: column multiplication
+> =(1-w_{ij})M_{ij}[(1-w_{ij})(p_i+q_j)]^{-1/4} :: substitute for q
+> =(1-w_{ij})^{3/4}H_{ij} :: collect powers
+For fixed column and level in $(0,1)$ the first mask retains the rows above a threshold in $p_i$, the second those below a threshold. Both families are nested within their own mask, so the finite fourth-norm inequality of @thirteenlevel applies to each. The imaginary powers of the references are unitary and can be removed from the two norms separately.
+=fourteenonefar |F(1/4+\mathrm i t)|\le\|Y(1/4+\mathrm i t)\|_{4/3}\|Z(1/4+\mathrm i t)\|_4 :: absolute trace from @diagtrace and Hölder from @holderdual on square matrices after padding with zeros, which preserves the nonzero singular values
+> =\|Z(1/4+\mathrm i t)\|_4 :: first norm one
+> \le\|P^{-1/4}B_L\|_4+\|B_RQ^{-1/4}\|_4 :: triangle inequality and unitary invariance
+> \le\sqrt2\|H\|_4+\sqrt2\|H\|_4 :: @fourteenonemasks and @thirteenlevel
+> =2\sqrt2\|H\|_4 :: add
+Each mask contributes at most the square root of two times the fourth norm of the weighted table. The far bound is twice that amount. The origin is a point of equality on the near edge. We can therefore bound the derivative there using @slopeedge once we check that the derivative is real. The derivative of the first factor brings down twice the logarithm of a singular value, hence the logarithm of its square.
+=fourteenoneentropy \Tr(Y'(0)Z(0))=2\Tr(|M|\log|M|\,W^*M) :: derivative on the occupied subspace
+> =2\Tr(|M|^2\log|M|) :: polar decomposition
+> =2\sum_k\lambda_k\log\sqrt{\lambda_k} :: singular basis
+> =\sum_k\lambda_k\log\lambda_k :: power rule
+> =-S :: entropy
+The first factor thus contributes the negative of the entropy. At zero the second factor differentiates entry by entry. Each reference power contributes its own negative logarithm. Write $b_{ij}$ for the resulting weighted cost.
+=fourteenonecost [DEFINED] b_{ij}=w_{ij}(-\log p_i)+(1-w_{ij})(-\log q_j) :: assigned cost
+> Z'(0)_{ij}=b_{ij}M_{ij} :: differentiate both powers
+> \Tr(Y(0)Z'(0))=\sum_{ij}\overline{M_{ij}}b_{ij}M_{ij} :: trace pairing
+> =\sum_{ij}r_{ij}b_{ij} :: squared magnitudes
+> F'(0)=-S+\sum_{ij}r_{ij}b_{ij} :: product rule with @fourteenoneentropy
+> F'(0)\le4\log(2\sqrt2\|H\|_4) :: real slope, @slopeedge with width one quarter
+> =\log T+6\log2 :: logarithm expansion in @refinederr
+The derivative is the mean weighted cost minus the entropy. In every cell the smaller of the two costs is at most their weighted average. The sum of the reference weights is at least the larger weight, and the negative logarithm decreases.
+=fourteensmallercost -\log(p_i+q_j)\le-\log\max(p_i,q_j) :: order of probabilities
+> =\min(-\log p_i,-\log q_j) :: decreasing function
+> \le b_{ij} :: convex average
+> C\le C_{\min}\le\sum_{ij}r_{ij}b_{ij} :: average the inequalities
+> E\le C_{\min}-S\le F'(0) :: subtract S
+> \le\log T+6\log2 :: @fourteenonecost
+Both mean costs are at least the entropy minus the logarithm of two. Neither exceeds the entropy by more than the logarithm of the fourth power plus six times the logarithm of two. For the two equal probabilities $p=q=(1/2,1/2)$ and $M$ diagonal with both amplitudes $1/\sqrt2$, the sum of the references in each occupied cell is one. Hence $C=0$, $H=M$ and $T=2(1/2)^2=1/2$. Both the entropy and the smaller cost equal $\log2$. The residual saturates the lower bound at about $-0.69315$ nat, and the smaller cost gives the entropy exactly.
+### Countably many possible readings
+A detector may retain more and more channels. Even if the missed probability tends to zero, a large number of rare outcomes can still contribute entropy. The first step is to rule out infinite entropy using the lower bound on $E$ before using an entropy limit.
+Take increasing finite rectangles exhausting both lists as in A963. The unit vector of A964 gives a table $M$ of squared entry sum one. The argument after @ndtable makes it compact by finite truncation and Hilbert–Schmidt. The finite fourth power hypothesis on $H$ means it too is compact and in the fourth class. Both operators therefore satisfy A960–A961 and have the singular expansions of @compactsvd. Retain the entries in rectangle $n$ in $M_n,H_n$, extending by zero elsewhere. Write $a_n$ for the retained probability. Once it is positive, normalize only the amplitude table. Renormalizing the two reference lists would alter every retained sum.
+=fourteenrectangles a_n=\sum_{(i,j)\in n}r_{ij} :: retained cells
+> a_n\uparrow1 :: exhaustion
+> [DEFINED] \widehat M_n=M_n/\sqrt{a_n} :: unit vector
+> \widehat H_n=H_n/\sqrt{a_n} :: same reference sums
+> \|\widehat H_n\|_4^4=\frac{\|H_n\|_4^4}{a_n^2} :: homogeneity
+> \le\frac{T}{a_n^2} :: @twosided for coordinate projections
+For the cost using the sum, the possible negative part is bounded by $\log2$ per cell since $p_i+q_j\le2$. Finiteness of $C$ implies absolute integrability. The additional cost of taking the larger probability alone is bounded as well.
+=fourteenrectcost \max(p_i,q_j)\le p_i+q_j\le2\max(p_i,q_j) :: two positive terms
+> 1\le\frac{p_i+q_j}{\max(p_i,q_j)}\le2 :: divide
+> 0\le\log(p_i+q_j)-\log\max(p_i,q_j)\le\log2 :: logarithm
+> 0\le C_{\min}-C\le\log2 :: average
+Both cost sums on rectangles therefore converge absolutely to the full sums. Dividing each by $a_n$ preserves its limit. Denote the normalized costs by $\widehat C_n,\widehat C_{\min,n}$ and the corresponding entropy by $\widehat S_n$.
+Write $s_k$ for singular values in decreasing order with zeros appended. For the unnormalized rectangles let $d_{nk}=s_k(M_n)^2$. Projections are contractions. To control convergence in the other direction, compare both best rank errors under A962, with permitted rank $k-1$. Write $R$ for a minimizer for $M_n$.
+=fourteenrectrank s_k(M_n)\le s_k(M) :: @twosided
+> s_k(M)\le\|M-R\| :: @bestrank
+> \le\|M-M_n\|+\|M_n-R\| :: triangle inequality
+> =\|M-M_n\|+s_k(M_n) :: choice of R
+> \le\|M-M_n\|_2+s_k(M_n) :: largest singular value bounded by second norm
+> =\sqrt{1-a_n}+s_k(M_n) :: discarded probability
+> 0\le s_k(M)-s_k(M_n)\le\sqrt{1-a_n} :: subtract
+> s_k(M_n)\longrightarrow s_k(M) :: squeeze
+> d_{nk}\longrightarrow\lambda_k :: square
+Every singular value of an unnormalized rectangle is at most the corresponding singular value of the full table. Each converges to that value as the rectangles grow. For $h(x)=-x\log x$ on $(0,1]$ put $h(0)=0$. The weighted logarithm has a finite limit even though the logarithm alone does not. Use $x=e^{-u}$ with $u>0$ as in @zeroentropy.
+=fourteenempty h(x)=u e^{-u} :: @zeroentropy with $p=x$
+> e^u\ge u^2/2 :: quadratic term bound in @zeroentropy
+> e^{-u}\le 2/u^2 :: reciprocal bound in @zeroentropy
+> 0\le h(x)\le 2/u :: multiply by $u>0$
+> h(x)\longrightarrow0\quad(x\downarrow0) :: $u$ tends to infinity
+The normalized entropy differs from the raw sum of these terms because the squared singular values are divided by the retained probability.
+=fourteenrectentropy \widehat S_n=\sum_k h(d_{nk}/a_n) :: scaling the table
+> =-\sum_{k:d_{nk}>0}(d_{nk}/a_n)(\log d_{nk}-\log a_n) :: logarithm of a quotient
+> =a_n^{-1}\sum_k h(d_{nk})+a_n^{-1}\log a_n\sum_k d_{nk} :: distribute
+> =a_n^{-1}\sum_k h(d_{nk})+\log a_n :: squared singular values sum to the retained probability
+Normalizing divides the raw sum by the retained probability and then adds the logarithm of that probability. This last term is negative whenever some mass was discarded. The lower bound on $E$ in @fourteenlogsum gives $\widehat S_n\le\widehat C_n+\log2$. To see the consequence for an infinite list, first keep just the first $K$ entropy terms. Each is nonnegative and has a limit.
+=fourteenrectfinite \sum_{k=1}^K h(d_{nk})\le\sum_k h(d_{nk}) :: nonnegative tail
+> =a_n(\widehat S_n-\log a_n) :: @fourteenrectentropy
+> \le a_n(\widehat C_n+\log2-\log a_n) :: finite lower bound on the residual
+> \sum_{k=1}^K h(\lambda_k)\le C+\log2 :: limit with K fixed
+> S\le C+\log2 :: let K increase
+Now the full entropy series is summable. The derivative $h'(x)=-1-\log x$ is nonnegative up to $e^{-1}$. Only finitely many $\lambda_k$ exceed this threshold because their sum is one. On the remaining tail, $0\le d_{nk}\le\lambda_k$ by @fourteenrectrank, so $h(d_{nk})\le h(\lambda_k)$. Dominated convergence @ninedom applies on this tail and the finitely many other terms converge separately.
+=fourteenrectlimit \sum_k h(d_{nk})\longrightarrow S :: summable bound on the tail
+> \widehat S_n\longrightarrow S :: @fourteenrectentropy with $a_n\to1$
+> \widehat C_{\min,n}-\widehat S_n\le\log\|\widehat H_n\|_4^4+6\log2 :: finite upper estimate
+> \le\log(T/a_n^2)+6\log2 :: @fourteenrectangles
+> C_{\min}-S\le\log T+6\log2 :: limit of the two outer terms
+Together with @fourteenrectfinite and @fourteenrectcost this gives the stated inequalities. As a normalization check, retain just the first cell of the diagonal two-label example. The retained mass is one half, and the normalized amplitude becomes one. The two retained reference probabilities remain one half each. The normalized entropy is zero, as the two terms $\log2$ and $-\log2$ in @fourteenrectentropy cancel. The normalized fourth power is now one. It would have been one half if both reference probabilities had been reset to one.
+## 14.3 | Computing the residual
+### Two resolvents
+A detector model may specify the action of a positive operator well enough to solve a linear system without providing its full list of eigenvectors. Applying the inverse of the operator shifted by the identity then requires one solve. Such an inverse is called a resolvent. The two needed here can act on different spaces. There is no need to apply one after the other.
+!INPUT|A1405|
+The series cutoff $J=J_{\rm cut}$ counts how many powers to keep. It discards no spectral values, so even a reading close to an endpoint contributes to each retained mean. Cutting the spectrum itself would change the preparation being tested or the rule for its readings.
+!Result|The resolvent series|For A1401 or A1402 the residual equals the series @resseries formed from @resoperators. Each of the three nonnegative component series converges separately by the half-moment bounds below. Partial residuals use the same positive integer cutoff A1405 in all three components.
+The first resolvent acts on the supported columns for $U$. The identity appearing beside it below is the identity on that space, which contains $M$. The second resolvent is defined on the full comparison space.
+=resoperators [DEFINED] R_{\rm res}=(\mathbf1+U)^{-1} :: first resolvent
+> [DEFINED] B_{\rm res}=(\mathbf1+e^X)^{-1} :: second resolvent
+> =\mathbf1-w :: @fourteenvars
+> [DEFINED] r=(1+\lambda)^{-1} :: scalar value at $\lambda>0$ of U
+> [DEFINED] b=(1+e^\xi)^{-1} :: scalar value at $\xi$ of X
+Both scalar resolvent values are strictly between zero and one. Their suprema may be one. For example, if $\lambda=1/100$ then $r=100/101$ and after ten powers its value still exceeds $0.90$. A bound on the tail of a single logarithm must keep track of this behavior before it can be averaged.
+For $0\le u<1$, integrating a finite geometric sum on $[0,u]$ avoids any assumption about termwise integration at one. The extra term in that finite sum gives an explicit geometric remainder.
+=fourteengeometric (1-t)\sum_{k=0}^{J-1}t^k=1-t^J :: cancel common powers
+> \frac1{1-t}=\sum_{k=0}^{J-1}t^k+\frac{t^J}{1-t} :: solve for the reciprocal
+> -\log(1-u)=\sum_{k=0}^{J-1}\frac{u^{k+1}}{k+1}+\int_0^u\frac{t^J}{1-t}\,dt :: integrate
+> =\sum_{j=1}^J\frac{u^j}{j}+\int_0^u\frac{t^J}{1-t}\,dt :: shift the index
+Since $1-t\ge1-u>0$ throughout this integration, the remainder is bounded by an elementary integral. This gives the logarithm series at each fixed reading.
+=reslog 0\le\int_0^u\frac{t^J}{1-t}\,dt\le\frac1{1-u}\int_0^u t^J\,dt :: denominator bound
+> =\frac{u^{J+1}}{(J+1)(1-u)} :: integrate the power
+> \longrightarrow0 :: fixed $u<1$
+> -\log(1-u)=\sum_{j=1}^\infty\frac{u^j}{j} :: @fourteengeometric in the limit
+The logarithm of $U$ contributes two series with opposite signs. On the support, no mass lies at zero because $U$ has zero kernel there. The complementary weight of the second resolvent contributes a third series. Since $r$ and $b$ refer to different spectral laws, the following two scalar computations are separate.
+=fourteensigns 1-r=\lambda/(1+\lambda) :: subtract @resoperators from one
+> \lambda=(1-r)/r :: divide by r
+> -\log\lambda=-\log(1-r)+\log r :: quotient rule
+> =\sum_{j\ge1}\frac{r^j}{j}+\log r :: @reslog at r
+> =\sum_{j\ge1}\frac{r^j}{j}-\sum_{j\ge1}\frac{(1-r)^j}{j} :: @reslog at $1-r$
+> \log w(\xi)=\log(1-b) :: @resoperators
+> =-\sum_{j\ge1}\frac{b^j}{j} :: @reslog at b
+Each positive series can be integrated separately by monotone convergence @monotone, since every partial sum increases pointwise. The estimates below show all three integrals are finite before subtraction. Let $E_J$ denote the partial residual through the index $J$.
+=resseries E=-\langle\log U\rangle+\langle\log w\rangle :: @residdef
+> =\sum_{j\ge1}\frac{\langle R_{\rm res}^j\rangle}j-\sum_{j\ge1}\frac{\langle(\mathbf1-R_{\rm res})^j\rangle}j-\sum_{j\ge1}\frac{\langle B_{\rm res}^j\rangle}j :: @fourteensigns with convergence below
+> =\sum_{j\ge1}\frac{\langle R_{\rm res}^j\rangle-\langle(\mathbf1-R_{\rm res})^j\rangle-\langle B_{\rm res}^j\rangle}j :: add by common index
+A calculation can carry three vectors forward from $M$. The first and third are replaced by the solutions of the corresponding shifted systems. The second is replaced by its previous value minus the solution of the first shifted system with that value as input. Pairing each with $M$ gives the three means for the new index.
+### Half moments
+Each high power emphasizes the spectral values nearest one. A finite expectation of an inverse square root limits the probability of very small readings of $U$, precisely where the first resolvent lies nearest one. Its positive half moment gives the corresponding control at the opposite end.
+!Result|Half moments|For A1401 or A1402 let $R_P$ be the pairing tensor from @riesztable in the field or $P^{-1/4}\rho P^{-1/4}$ in a table. For every integer $j\ge1$, the three means in @resseries times $\sqrt j$ are at most $\|R_P\|_2$, one and $\|R_P\|_2$ respectively, as form estimates.
+For the detector law, these bounds use a mean square root of the reading or its reciprocal. They do not require that every reading stay a fixed distance from zero. The first two terms of the binomial expansion exhibit the suppression by the series index.
+=fourteenpowers (1+\lambda)^j\ge1+j\lambda :: keep degrees zero and one
+> 1+j\lambda\ge2\sqrt{j\lambda} :: $(1-\sqrt{j\lambda})^2\ge0$
+> \ge\sqrt{j\lambda} :: positive root
+> (1+\lambda)^{-j}\le(j\lambda)^{-1/2} :: invert the bound
+> \sqrt j\,r^j\le\lambda^{-1/2} :: @resoperators times $\sqrt j$
+> \sqrt j\,(1-r)^j\le\lambda^{1/2} :: replace $\lambda$ by $1/\lambda$ since $(1+1/\lambda)^{-1}=1-r$
+> \sqrt j\,b^j\le e^{-\xi/2} :: use $e^\xi$ for $\lambda$ in the first estimate
+These bounds apply at every positive $\lambda$ and every real $\xi$. Integration against the corresponding spectral probability gives the resolvent power estimates.
+=resmoments \sqrt j\,\langle R_{\rm res}^j\rangle\le\langle U^{-1/2}\rangle :: first power estimate
+> \sqrt j\,\langle(\mathbf1-R_{\rm res})^j\rangle\le\langle U^{1/2}\rangle :: reciprocal estimate
+> \sqrt j\,\langle B_{\rm res}^j\rangle\le\langle e^{-X/2}\rangle :: exponential estimate
+> \langle U^{1/2}\rangle\le\langle U\rangle^{1/2}\langle\mathbf1\rangle^{1/2} :: Cauchy–Schwarz against the constant one
+> =\langle U\rangle^{1/2} :: total probability
+> \le1 :: @twoedgepowers
+The positive half moment is at most one. It therefore bounds the corresponding power mean by the reciprocal square root of its index. The other two estimates use the same left endpoint factor $M=P^{1/4}Y_{\rm L}$. In the field, @leftfactor gives $Y_{\rm L}Y_{\rm L}^*=R_P$ with finite second norm by @riesztable. In a table this identity can be checked before any averages are taken.
+=fourteenleft Y_{\rm L}=P^{-1/4}M :: @finiteleg on the reference supports in A1401
+> Y_{\rm L}Y_{\rm L}^*=P^{-1/4}MM^*P^{-1/4} :: adjoint of product
+> =P^{-1/4}\rho P^{-1/4} :: true left density
+> =R_P :: table definition
+> \|Y_{\rm L}\|_4^2=\|R_P\|_2 :: take the nonnegative square root in @fourtrace with $Y_{\rm L}$ in place of $H$
+In the table we multiply the amplitude matrix on the left by the inverse fourth root of the row reference. Multiplying the resulting factor by its adjoint gives the left pairing tensor. Its second norm is therefore the square of the fourth norm of the factor. The quarter-power rule with denominator $\nu$ and then with denominator $Q$ puts the same vector in the ranges of two different positive powers. In a finite table $Y_{\rm L}f=Y_{\rm L}$ since $Mf=M$. Hence the intermediate support projection leaves this factor unchanged.
+=fourteeninverse U^{1/4}(Y_{\rm L}\nu^{1/4})=P^{1/4}Y_{\rm L} :: @quarterrule or @mixedmaps on supported columns
+> =M :: left endpoint
+> U^{-1/4}M=Y_{\rm L}\nu^{1/4} :: inverse on the range
+> e^{X/4}(Y_{\rm L}Q^{1/4})=P^{1/4}Y_{\rm L} :: @twoends
+> =M :: left endpoint
+> e^{-X/4}M=Y_{\rm L}Q^{1/4} :: inverse on the range
+Both right factors have fourth norm one, so the pairing tensor norm bounds both negative half moments. The squared lengths below require only the quarter powers just shown to exist on $M$.
+=reshalves \langle U^{-1/2}\rangle=\|U^{-1/4}M\|_2^2 :: positive spectral form
+> =\|Y_{\rm L}\nu^{1/4}\|_2^2 :: @fourteeninverse
+> \le\|Y_{\rm L}\|_4^2\|\nu^{1/4}\|_4^2 :: @holderfour
+> =\|R_P\|_2 :: @endfactors or @fourteenleft with unit root norm
+> \langle e^{-X/2}\rangle=\|e^{-X/4}M\|_2^2 :: positive spectral form
+> =\|Y_{\rm L}Q^{1/4}\|_2^2 :: @fourteeninverse
+> \le\|Y_{\rm L}\|_4^2\|Q^{1/4}\|_4^2 :: @holderfour
+> =\|R_P\|_2 :: same left factor and unit root norm
+The detector can therefore use one bound on the left pairing tensor for two series, even though their measured coordinates differ. This argument controls integrals near the ends of the spectrum without requiring a finite inverse on the entire Hilbert space.
+### The error after a finite number of terms
+!Result|The error after J terms|For A1401 or A1402, with the common series cutoff A1405, the absolute truncation error is bounded by @restail. The opposite residual series uses $V^{-1},-X,R_Q$ in place of $U,X,R_P$. Neither estimate includes errors of individual linear solves.
+A numerical estimate of the detector information is useful only with an error budget. Each term has one factor $1/j$ from the logarithm and one factor $1/\sqrt j$ from the half moments. The resulting summable majorant also justifies the separate integrations in @resseries.
+=fourteenmajor \langle R_{\rm res}^j\rangle+\langle(\mathbf1-R_{\rm res})^j\rangle+\langle B_{\rm res}^j\rangle\le\frac{\|R_P\|_2+1+\|R_P\|_2}{\sqrt j} :: @resmoments and @reshalves
+> \frac{\langle R_{\rm res}^j\rangle+\langle(\mathbf1-R_{\rm res})^j\rangle+\langle B_{\rm res}^j\rangle}j\le(2\|R_P\|_2+1)j^{-3/2} :: divide by j
+> j^{-3/2}\le\int_{j-1}^j t^{-3/2}\,dt\quad(j\ge2) :: integrand decreases
+All terms on the left are nonnegative. The integral comparison from $j=2$ onward proves separate convergence once the integral from one to infinity is evaluated. It bounds the tail at any desired cutoff by the same argument.
+=restail |E-E_J|\le(2\|R_P\|_2+1)\sum_{j>J} j^{-3/2} :: triangle inequality and @fourteenmajor
+> \le(2\|R_P\|_2+1)\int_J^\infty t^{-3/2}\,dt :: sum preceding unit intervals
+> =(2\|R_P\|_2+1)[-2t^{-1/2}]_J^\infty :: antiderivative
+> =\frac{2(2\|R_P\|_2+1)}{\sqrt J} :: upper endpoint gives zero
+The tail bound falls as the reciprocal square root of the number of retained terms. Thus a target truncation error $\epsilon>0$ is ensured by $\sqrt J\ge2(2\|R_P\|_2+1)/\epsilon$, or $J\ge4(2\|R_P\|_2+1)^2/\epsilon^2$. An error in one solve also changes the inputs to later solves, so a bound on the tail alone does not certify a numerical implementation.
+The other pair of detectors gives the same residual by @continuumsub or the sign exchange in @swapall. The inverse comparison on that side is $V^{-1}$ on the supported rows of the original table. The third resolvent becomes $w$. The positive half moment of $V^{-1}$ is bounded by one since its first moment is at most one. The other two estimates use $M=Y_{\rm R}Q^{1/4}$.
+=fourteenopposite \langle V^{1/2}\rangle=\|V^{1/4}M\|_2^2 :: spectral form
+> =\|\rho^{1/4}Y_{\rm R}\|_2^2 :: @powerright or @mixedmaps with $eY_{\rm R}=Y_{\rm R}$
+> \le\|\rho^{1/4}\|_4^2\|Y_{\rm R}\|_4^2 :: @holderfour
+> =\|R_Q\|_2 :: unit root and @endfactors
+> \langle e^{X/2}\rangle=\|e^{X/4}M\|_2^2 :: spectral form
+> =\|P^{1/4}Y_{\rm R}\|_2^2 :: @quarterrule with $M=Y_{\rm R}Q^{1/4}$
+> \le\|P^{1/4}\|_4^2\|Y_{\rm R}\|_4^2 :: @holderfour
+> =\|R_Q\|_2 :: unit root and right endpoint
+Here in a finite table $R_Q=Q^{-1/4}\nu Q^{-1/4}=Y_{\rm R}^*Y_{\rm R}$, by multiplying $Y_{\rm R}=MQ^{-1/4}$ by its adjoint on the left. Thus @fourteenmajor and @restail apply to the opposite series with the right pairing tensor norm.
+### Three occupied entries
+A small four-spin preparation tests the sign and the numerical error of a partial residual. The detector bases are the bit strings $00,01,10,11$ in that order for the rows $AC$ and the columns $BD_{\rm arc}$. Put amplitude $1/\sqrt3$ at the three occupied entries $(00,00),(11,00),(11,11)$ and zero elsewhere. The sum of their squared magnitudes is one. On the ordered labels $00,11$ the two reduced blocks are
+=resblocks M_{\rm block}=\frac1{\sqrt3}\begin{pmatrix}1&0\\1&1\end{pmatrix} :: occupied rows and columns
+> \rho_{\rm block}=\frac13\begin{pmatrix}1^2+0^2&1\cdot1+0\cdot1\\1\cdot1+1\cdot0&1^2+1^2\end{pmatrix} :: row products
+> =\frac13\begin{pmatrix}1&1\\1&2\end{pmatrix} :: sum entries
+> \nu_{\rm block}=\frac13\begin{pmatrix}1^2+1^2&1\cdot0+1\cdot1\\0\cdot1+1\cdot1&0^2+1^2\end{pmatrix} :: column products
+> =\frac13\begin{pmatrix}2&1\\1&1\end{pmatrix} :: sum entries
+The off-diagonal terms connect strings differing on both spins. Tracing out either spin kills these terms. Each left spin thus has probabilities $(1/3,2/3)$ and each right spin $(2/3,1/3)$. Both full products are faithful. The two blocks in @resblocks have nonzero determinant, so their supports include both indicated labels.
+=fourteenblockrefs \operatorname{diag}P=(1,2,2,4)/9 :: pairwise products of the left probabilities
+> \operatorname{diag}Q=(4,2,2,1)/9 :: pairwise products of the right probabilities
+> P(e)=1/9+4/9 :: select rows 00 and 11
+> =5/9 :: evaluate
+> Q(f)=4/9+1/9 :: select columns 00 and 11
+> =5/9 :: evaluate
+> (q/p)_{\rm occupied}=(4/1,4/4,1/4) :: read the three cells in the specified order
+The two density blocks have the same eigenvalues. The trace of either is one and the determinant is $(1\cdot2-1)/9=1/9$. First evaluate the entropy directly, without any resolvent iteration.
+=fourteenroots 0=\lambda^2-\lambda+1/9 :: characteristic polynomial
+> (\lambda-1/2)^2=1/4-1/9 :: complete the square
+> =5/36 :: common denominator
+> \lambda-1/2=\pm\sqrt5/6 :: both roots
+> \lambda_\pm=(3\pm\sqrt5)/6 :: add one half
+The pair therefore has entropy $h_{\rm bin}(\lambda_+)$ because $\lambda_-=1-\lambda_+$. Each single counter on the left has entropy $h_{\rm bin}(1/3)$. The pair entropy is about 0.38126 nat, below the entropy of either single counter, about 0.63651 nat. The prediction uses the three reference ratios. Substituting the three nonzero amplitudes of @resblocks into @twolaw gives each ratio weight $1/3$.
+=resdirect I(A{:}C)=2h_{\rm bin}(1/3)-h_{\rm bin}(\lambda_+) :: @info
+> \simeq0.891764283 :: eigenvalues of @fourteenroots
+> \langle\log(1+e^D)\rangle=\tfrac13(\log5+\log2+\log(5/4)) :: @fourteenblockrefs
+> \simeq0.841909548 :: natural logarithms
+> E=2h_{\rm bin}(1/3)-h_{\rm bin}(\lambda_+)-\tfrac13(\log5+\log2+\log(5/4)) :: @residdef
+> \simeq0.049854735\ \text{nat} :: round the unrounded difference
+The direct mutual information exceeds the prediction, giving a positive residual of about 0.04985 nat. The last digit of each displayed decimal is rounded to the nearest billionth. The Appendix to Chapter 14 checks the values at higher precision. A detector that recorded only the three occupied probabilities would miss the off-diagonal elements of the reduced blocks. The pure amplitudes in @resblocks supply the information needed here.
+For the independent iteration use the ratios to get the three scalar values of $B_{\rm res}$, namely $4/5,1/2,1/5$. The column density $\nu$ has off-diagonal entries in the basis of $Q$, so the other resolvent mixes the columns. Let $z$ be a row on the two-column support with row weight $p$ in $P$. Denote by $y$ the corresponding row after applying $R_{\rm res}$ and write $C(p)$ for the matrix on the right satisfying $y=zC(p)$. The first shifted system in @resoperators uses $U(y)=py\nu_{\rm block}^{-1}$.
+=resrows y+py\nu_{\rm block}^{-1}=z :: first shifted system
+> y\nu_{\rm block}+py=z\nu_{\rm block} :: multiply on the right by the column density
+> y(\nu_{\rm block}+p\mathbf1)=z\nu_{\rm block} :: collect the two terms
+> y=z\nu_{\rm block}(\nu_{\rm block}+p\mathbf1)^{-1} :: positive shift makes the inverse exist
+> C(p)=\nu_{\rm block}(\nu_{\rm block}+p\mathbf1)^{-1} :: read off the row resolvent for all z
+For a row weight $p=k/9$ multiply both factors inside the quotient by nine. Write $N=9\nu_{\rm block}$ temporarily. The determinant is positive at either value of $k$.
+=fourteeninverseblock N=\begin{pmatrix}6&3\\3&3\end{pmatrix} :: @resblocks
+> \det(N+k\mathbf1)=(6+k)(3+k)-9 :: two by two determinant
+> =9+9k+k^2 :: expand
+> (N+k\mathbf1)^{-1}=\frac1{9+9k+k^2}\begin{pmatrix}3+k&-3\\-3&6+k\end{pmatrix} :: adjugate over determinant
+> C(k/9)=N(N+k\mathbf1)^{-1} :: common factor cancels in @resrows
+> =[(N+k\mathbf1)-k\mathbf1](N+k\mathbf1)^{-1} :: add and subtract k times identity
+> =\mathbf1-k(N+k\mathbf1)^{-1} :: distribute
+Only the first and fourth rows are occupied, with respective weights $p_1=1/9$ and $p_2=4/9$. Evaluating the two determinants and subtracting from the identity gives the matrices that act at every step.
+=fourteentworows \det(N+\mathbf1)=9+9+1 :: first weight
+> =19 :: evaluate
+> C(1/9)=\mathbf1-\frac1{19}\begin{pmatrix}4&-3\\-3&7\end{pmatrix} :: $k=1$
+> =\frac1{19}\begin{pmatrix}15&3\\3&12\end{pmatrix} :: subtract
+> \det(N+4\mathbf1)=9+36+16 :: second weight
+> =61 :: evaluate
+> C(4/9)=\mathbf1-\frac4{61}\begin{pmatrix}7&-3\\-3&10\end{pmatrix} :: $k=4$
+> =\frac1{61}\begin{pmatrix}33&12\\12&21\end{pmatrix} :: subtract
+The initial rows are $z_1=(1,0)/\sqrt3$ and $z_2=(1,1)/\sqrt3$. Multiplication of the row by $C(p_i)$ gives the action of $R_{\rm res}$, while subtracting that output from the input gives the complementary action. Write $C_i=C(p_i)$ and let $j\ge1$.
+=resiterate z_i\longmapsto z_i C_i^j :: iterate @resrows
+> \langle R_{\rm res}^j\rangle=\sum_{i=1}^2 z_i C_i^j z_i^* :: pair with original rows
+> z_i\longmapsto z_i(\mathbf1-C_i)^j :: iterate the complementary action
+> \langle(\mathbf1-R_{\rm res})^j\rangle=\sum_{i=1}^2 z_i(\mathbf1-C_i)^j z_i^* :: pair the complementary output with the input
+> \langle B_{\rm res}^j\rangle=\frac{(4/5)^j+(1/2)^j+(1/5)^j}{3} :: three equally weighted entries
+> [DEFINED] a_j=\sum_{i=1}^2 z_i[C_i^j-(\mathbf1-C_i)^j]z_i^*-\frac{(4/5)^j+(1/2)^j+(1/5)^j}{3} :: numerator in @resseries
+> E_J=\sum_{j=1}^J a_j/j :: partial residual
+The first term reveals why the sum needs a tail estimate. The first row selects the first row of $C_1$. The second adds the two rows of $C_2$. Each initial row contributes a factor $1/\sqrt3$ both before and after the multiplication.
+=fourteenfirstrow \sqrt3\,z_1C_1=(15,3)/19 :: first row
+> \sqrt3\,z_2C_2=(33+12,12+21)/61 :: add rows
+> =(45,33)/61 :: sums
+> \langle R_{\rm res}\rangle=\tfrac13(15/19+(45+33)/61) :: dot with initial rows
+> =799/1159 :: common denominator
+> \langle\mathbf1-R_{\rm res}\rangle=1-799/1159 :: complement
+> =360/1159 :: subtract
+> \langle B_{\rm res}\rangle=(4/5+1/2+1/5)/3 :: average
+> =1/2 :: evaluate
+> E_1=799/1159-360/1159-1/2 :: @resiterate at one
+> =-281/2318 :: subtract
+The first term gives a negative residual, opposite in sign to the direct positive value in @resdirect. Continue multiplying the two rows by their respective matrices and, separately, by the complements. The Appendix to Chapter 14 uses rational entries with the overall factor $1/3$ outside the row products. It checks each sign through the first reversal.
+=resvalues E_4\simeq-0.029351428 :: four terms of @resiterate
+> E_6\simeq-0.001027137 :: all first six partial residuals are negative
+> E_7\simeq0.007755444 :: first positive partial residual
+> E_{20}\simeq0.044149164 :: twenty terms
+> E_{80}\simeq0.049853262\ \text{nat} :: eighty terms
+The partial residual is negative through six terms and first becomes positive at seven. At eighty terms the absolute difference from the direct entropy calculation is about 1.47 millionths of a nat. Each of the two displayed values has rounding uncertainty at most half a billionth of a nat. The general tail estimate needs the tensor norm in @fourteenleft. In the two active rows its entries are $\rho_{ij}/(p_ip_j)^{1/4}$.
+=fourteengeneral (R_P)_{11}=(1/3)/\sqrt{1/9} :: first diagonal
+> =1 :: evaluate
+> (R_P)_{22}=(2/3)/\sqrt{4/9} :: second diagonal
+> =1 :: evaluate
+> (R_P)_{12}=(1/3)/(4/81)^{1/4} :: off diagonal
+> =1/\sqrt2 :: evaluate
+> (R_P)_{21}=1/\sqrt2 :: Hermitian symmetry
+> \|R_P\|_2^2=1+1+1/2+1/2 :: squared entries
+> =3 :: evaluate
+> |E-E_{80}|\le2(2\sqrt3+1)/\sqrt{80} :: @restail
+> \simeq0.9982\ \text{nat} :: numerical value of the bound
+The general guarantee is much larger than the discrepancy. This table allows a tighter check because all contributing powers stay away from one. The eigenvalues of $C(p)$ are $\lambda_\pm/(\lambda_\pm+p)$ by @resrows. They increase with $\lambda$ and decrease with $p$, as follows by writing them as $1/(1+p/\lambda)$. The complements have the opposite ordering.
+=fourteenlargest \max_i\|C_i\|=\lambda_+/(\lambda_++1/9) :: largest eigenvalue and smallest weight
+> <0.89 :: @fourteenroots
+> \max_i\|\mathbf1-C_i\|=(4/9)/(\lambda_-+4/9) :: smallest eigenvalue and largest weight
+> <0.89 :: @fourteenroots
+> \max_{\rm occupied} b=4/5 :: @resiterate
+> <0.89 :: compare
+Thus every scalar remainder in @reslog uses $u\le0.89$. Each integration is against a probability measure, so the sum of the three individual error bounds still controls the signed difference.
+=fourteentight |E-E_J|\le\frac{3(0.89)^{J+1}}{(J+1)(1-0.89)} :: @reslog for three series
+> |E-E_{80}|\le\frac{3(0.89)^{81}}{81(0.11)} :: substitute
+> <2.68\times10^{-5}\ \text{nat} :: evaluate
+This faster rate uses the known spectral gap of the example from one. Agreement for these three occupied entries cannot guarantee that rate for another detector. In the definite preparation the special value $1/2$ for both resolvents gives another direct check. The first two series then cancel term by term, leaving $E_J=-\sum_{j=1}^J 2^{-j}/j$ decreasing to $-\log2$.
+## 14.4 | The formal statement for finite matrices
+### The domain of the recorded proof
+The finite proof in §14.2 gives the same two constants for any numbers of row and column outcomes and any number of occupied singular directions. A second check is available for part of its conclusion. To see exactly what was checked, one must translate the inputs as well as the inequality.
+A formal statement is a proposition expressed in a proof assistant. A proof term is an expression whose type the assistant checks against that proposition. In Lean the notation $x:T$ says that $x$ has type $T$. For a proposition in place of $T$, an accepted term of this type establishes that proposition using the dependencies of the term.
+!INPUT|A1407|
+The archived proposition is named RT.S1. Its row index type is Fin $m$, the integers from zero through $m-1$, and its column index type is Fin $n$. The matrix has complex entries. Its normalization sums Complex.normSq, the squared complex modulus, over the two finite index sets. The two reference lists contain real entries, each strictly positive. An empty list cannot sum to one. Thus allowing zero as a possible dimension in the quantifiers introduces no empty normalized experiment.
+!LEDGER|R144|Under A1407, for every normalized finite complex matrix and every pair of strictly positive normalized reference lists, the archived proof of RT.S1 gives $-\log2\le E\le\log T+6\log2$. The formal check covers these finite inequalities only.
+To compare the formula with @fourteencosts, denote the eigenvalues of $MM^*$ by $d_i$ with repetitions and zeros. The convention Real.log at zero in Lean gives zero. Only the product $d_i\log d_i$ needs this convention here. No positive reference sum is replaced by zero.
+=fourteenformalentropy S_{\rm formal}=-\sum_{i=0}^{m-1}d_i\log d_i :: entropy field in the proposition
+> =-\sum_{i:d_i>0}d_i\log d_i :: zero terms vanish
+> =S :: positive eigenvalues with multiplicity
+> E_{\rm formal}=-\sum_{ij}|M_{ij}|^2\log(p_i+q_j)-S :: normalized finite input
+> =C-S :: summed-weight cost
+> =E :: residual
+The formal weighted table uses the real power $-1/4$ of each sum and then treats that scalar as complex. Hence its entries equal those of $H$. The code takes the real part of a trace. To verify that no component is lost, let $B=H^*H$, a square matrix on the column space.
+=fourteenformaltrace T_{\rm formal}=\operatorname{Re}\Tr(BB) :: formal trace
+> =\operatorname{Re}\Tr(B^*B) :: B is Hermitian
+> =\operatorname{Re}\sum_{jk}|B_{jk}|^2 :: trace of the Gram matrix
+> =\sum_{jk}|B_{jk}|^2 :: real terms
+> =\|H\|_4^4 :: squared second norm of the Gram matrix
+> =T :: @fourteencosts
+The trace is already real and nonnegative. Taking its real part therefore leaves the same fourth power that occurs in the bound of §14.2.
+### A one-cell comparison
+Use the deterministic detector from the opening. Choose the sole amplitude to be one and both reference lists to be $(1)$. The density has eigenvalue one, so both entropies in @fourteenformalentropy vanish. The Gram matrix in @fourteenformaltrace still needs to be squared.
+=fourteenformalcell H_{00}=(1+1)^{-1/4} :: weighted entry
+> =2^{-1/4} :: sum
+> B_{00}=|2^{-1/4}|^2 :: Gram entry
+> =2^{-1/2} :: square
+> T=(2^{-1/2})^2 :: square the Gram entry
+> =1/2 :: simplify
+> \log T+6\log2=\log(1/2)+6\log2 :: insert the fourth power
+> =5\log2 :: combine logarithms
+The residual is $-\log2$, about $-0.69315$ nat. The upper limit is about $3.46574$ nats. This one-cell test distinguishes the fourth power from the squared norm and checks the lower equality. It cannot establish a bound for arbitrary dimensions.
+### A parity measurement and the reference weights
+The one-cell input has a density with eigenvalue one. Its ordinary purity, the sum of squared eigenvalues, is therefore one. The weighted fourth power in @fourteenformalcell is smaller because it uses two reference weights, both equal to one. To see which number an atom counter can test, return to the two-well calibration in §13.2.
+!INPUT|A1408|
+Islam and collaborators put one atom in each of two wells. At the first balanced setting they measured a probability $p_{11}=0.05\pm0.02$ of finding one atom on each side after the mixing. The data were averaged over two independent pairs of wells. The negligible interaction assumption describes the ideal comparison. The wells in the experiment had a small residual interaction. The quoted uncertainty is one statistical standard deviation. [^2] The count parity of a chosen output is minus one in a split and plus one if the atoms emerge together, including when the chosen output is empty. Thus the mean parity from @thirteenparity has the following range when the split probability is varied by one standard deviation.
+=fourteenparitycheck p_{\rm low}=0.05-0.02 :: lower end of the split interval
+> =0.03 :: subtract
+> p_{\rm high}=0.05+0.02 :: upper end
+> =0.07 :: add
+> \Pi_{\rm low}=1-2(0.07) :: largest split probability gives the smallest mean parity
+> =0.86 :: evaluate
+> \Pi_{\rm high}=1-2(0.03) :: smallest split probability
+> =0.94 :: evaluate
+The resulting mean parity ranges from 0.86 to 0.94. The whole interval lies below one. The authors report $0.90\pm0.04$ for the purity reading, consistent with these endpoints. The ideal definite preparation would give unit purity. The difference between the experimental reading and one does not determine a change in $E$. Neither the reference lists nor a weighted measurement of $H$ enter this parity test. Substituting the measured purity for $T$ would already give the wrong answer for the ideal one-cell input.
+### The recorded proof dependencies
+The statement alone has type Prop, which says only that it is a proposition. Inferring a proof from that type is the first invalid step in an audit that checks only the definition. The additional archived line is “RT.S1_proof : RT.S1”. The rebuild report records Lean 4.37.1, 44 project modules and three dependencies of this proof. The name propext allows logically equivalent propositions to be identified. Classical.choice selects an element of a nonempty type. Quot.sound identifies the images of related elements in a quotient.
+The present check compares the archived statement and proof report with the formulas above. It does not rerun the Lean build. The comparison with the smaller cost, the limit over countably many outcomes and the field hypotheses lie outside RT.S1. Their justification must be read separately from the finite proof report.
+## exercises | Exercises
+### 1. A rectangular amplitude table
+Let the first and third counters form the pure state $(|00\rangle+|11\rangle)/\sqrt2$, and put the other two in $|00\rangle$. Restrict the reference spaces first. Find the two support masses, $T$ and $E$. Compare $E$ with both lower bounds.
+### 2. The sign of the derivative
+For a single definite outcome compute $F_{\rm up}$ and $F_{\rm low}$ throughout their strips. Which slope in @slopeedge reaches the stated far bound? Compare $E$ and $\langle h_{\rm bin}(w)\rangle$.
+### 3. A vector outside the generator domain
+Suppose a generator $B$ has spectral readings $n=1,2,\ldots$ with probabilities $4/[n(n+1)(n+2)]$ in $M$. Check normalization. Find the derivative of $\langle e^{\mathrm i tB}\rangle$ at zero. Can we differentiate the vector $e^{\mathrm i tB}M$ in norm there?
+### 4. Truncating the series
+For the pure product at the end of §14.3, use the geometric remainder in @reslog to guarantee absolute error below $10^{-3}$ nat. Compare with a sufficient cutoff from @restail, using $\|R_P\|_2=1$.
+## solutions | Worked solutions
+<details><summary>1. A rectangular amplitude table</summary>
+The single column is @fourteencolumn, with product references $P=\mathbf1_4/4$ and $Q=1$. The actual support on the left is the rank-one projector $e=MM^*$ and on the right $f=1$. Thus the test probabilities and the fourth power are
+=fourteenrectmass P(e)=\Tr(e)/4 :: uniform product
+> =1/4 :: rank one
+> Q(f)=1 :: only column
+> H=M/(1/4+1)^{1/4} :: @thirteenentry
+> =(4/5)^{1/4}M :: reciprocal root
+> H^*H=(4/5)^{1/2}M^*M :: multiply
+> =(4/5)^{1/2} :: column normalization
+> T=4/5 :: square the single entry
+Each left spin is fair and the joint state is pure. The prediction uses the ratio of column to row weights, which is four at both occupied entries.
+=rectres I(A{:}C)=\log2+\log2-0 :: @info
+> =2\log2 :: add
+> E=2\log2-\log(1+4) :: @residdef
+> =\log(4/5) :: logarithm rules
+> =-\log(1/4+1) :: invert
+> =-\log[P(e)+Q(f)] :: @fourteenrectmass
+The mass bound is exact at approximately $-0.22314$ nat. The universal lower bound $-\log2\simeq-0.69315$ nat is smaller.
+</details>
+<details><summary>2. The sign of the derivative</summary>
+Here $U=V=1$, the input amplitude has modulus one and $w=1/2$. Thus the two terms of each pairing have the same scalar factor.
+=fourteendefinite F_{\rm up}(z)=1/2+1/2 :: @upperstrip
+> =1 :: add
+> F_{\rm low}(z)=(1/2)^{1-z}+(1/2)^{1-z} :: @lowerstrip
+> =2(1/2)^{1-z} :: add
+> =2^z :: combine powers
+> F_{\rm up}'(0)=0 :: constant
+> F_{\rm low}'(0)=\log2 :: exponential derivative
+The far bounds are $\sqrt2$ on the lower strip and $2\sqrt2\,2^{-1/4}$ on the upper strip since $T=1/2$. The two strip widths give different factors in @slopeedge.
+=fourteendefiniteslope 2\log\sqrt2=\log2 :: power rule for the lower slope bound
+> 4\log(2\sqrt2\,2^{-1/4})=4\log(2^{5/4}) :: combine powers
+> =5\log2 :: upper slope bound
+> E+h_{\rm bin}(1/2)=-\log2+\log2 :: definite information and fair binary entropy
+> =0 :: cancel
+The lower slope attains its bound and the upper slope vanishes. This agrees with both signs in @upperslope and @lowerslope.
+</details>
+<details><summary>3. A vector outside the generator domain</summary>
+The law of @fourteentails gives two telescoping differences. The factor $n$ in the first moment cancels exactly one factor of the denominator.
+=powerlaw \frac4{n(n+1)(n+2)}=\frac{2[(n+2)-n]}{n(n+1)(n+2)} :: write the numerator as a difference
+> =2\left[\frac1{n(n+1)}-\frac1{(n+1)(n+2)}\right] :: split fractions
+> np_n=\frac4{(n+1)(n+2)} :: cancel n
+> =\frac{4[(n+2)-(n+1)]}{(n+1)(n+2)} :: difference of consecutive terms
+> =4\left[\frac1{n+1}-\frac1{n+2}\right] :: split fractions
+In each sum the negative term at index $n$ cancels the positive term at $n+1$. The negative boundary term from the final index has to be kept before taking the limit.
+=fourteentelescope \sum_{n=1}^N p_n=2\left[\frac1{1\cdot2}-\frac1{(N+1)(N+2)}\right] :: first and last terms
+> =1-\frac2{(N+1)(N+2)} :: distribute
+> \longrightarrow1 :: normalization
+> \sum_{n=1}^N np_n=4\left[\frac12-\frac1{N+2}\right] :: second difference
+> =2-\frac4{N+2} :: distribute
+> \longrightarrow2 :: first moment
+> \left.\frac d{dt}\langle e^{\mathrm i tB}\rangle\right|_{t=0}=2\mathrm i :: @smallinc
+The second moment diverges by the harmonic series comparison after @fourteentails. Projecting any proposed norm derivative onto the first $N$ readings gives a vector of squared length $\sum_{n=1}^N n^2p_n$ by ordinary finite differentiation. These squared lengths are unbounded in $N$, whereas every projection of a fixed vector has length at most that of the vector. There is no derivative in norm.
+</details>
+<details><summary>4. Truncating the series</summary>
+For the definite preparation the first two series cancel, leaving a single geometric remainder from $u=1/2$. Its error at seven terms satisfies
+=fourteenseven |E-E_J|\le\frac{(1/2)^{J+1}}{(J+1)(1/2)} :: @reslog
+> =\frac{2^{-J}}{J+1} :: cancel the half
+> |E-E_7|\le2^{-7}/8 :: substitute
+> =1/1024 :: multiply denominators
+> \simeq0.000977\ \text{nat} :: below one thousandth
+The general bound assumes only that $\|R_P\|_2=1$. With that norm the coefficient of the tail is six.
+=fourteenlargecut |E-E_J|\le6/\sqrt J :: @restail
+> 6/\sqrt J<10^{-3}\iff\sqrt J>6000 :: positive denominator
+> \iff J>36{,}000{,}000 :: square
+> J=36{,}000{,}001 :: first sufficient integer by this test
+The larger cutoff allows spectral values arbitrarily close to one. The geometric estimate uses the known value one half instead.
+</details>

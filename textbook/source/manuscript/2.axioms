@@ -1,0 +1,9 @@
+A01
+A02
+A03
+A04
+A05
+A06
+A201|Independent postulate|Purity of the whole|In amplitude calculations all four groups together have one normalized pure state on a finite tensor product. Either pair of groups can have a mixed state.|The four-spin superposition in §2.1 with a fixed relative phase.|A mixed whole need not have a single amplitude matrix for this division. The two reduced entropies may differ. The support argument survives.
+A202|Convention|Logarithms and support|A matrix logarithm uses the strictly positive eigenvalues on their span. A prediction assigning zero probability to a possible event has infinite relative entropy cost.|The correlated pair in §2.1 occupies two directions of its four-dimensional product reference.|Assigning a finite logarithm to zero would hide a forbidden outcome. The support tests must precede finite trace arithmetic.
+A203|Convention|Orientation and inverses|Use the transpose on the right and the negative logarithm of the left to right reference ratio. Invert a positive matrix only on the span of its positive eigenvectors. Use zero on vectors it kills when extending that inverse.|The four-spin example in §2.1 has two occupied directions on either side and two missing ones.|Using the copied density with the original complex test vector can change a probability. Reversing the ratio reverses the sign. A matrix that kills a nonzero vector has no ordinary inverse.

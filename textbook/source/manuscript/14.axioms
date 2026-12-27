@@ -1,0 +1,36 @@
+A01
+A02
+A03
+A04
+A05
+A201
+A202
+A203
+A501
+A506
+A702
+A904
+A905
+A907
+A922
+A924
+A960
+A961
+A962
+A963
+A964
+A1067
+A1068
+A1104
+A1105
+A1107
+A1301
+A1302
+A1401|Detector model|Four finite groups|Use a normalized pure table of four groups under A01–A05 and A201–A203. Use the products of the actual individual marginals for the opposite pairs, acting on their respective product supports as in A1301. The actual supports can be smaller.|The first and third spins form a coherent pair and the other two have definite readings as in Figure 14.1.|An arbitrary reference can disagree with the individual frequencies. Its relative entropy need not equal the mutual information.
+A1402|Field hypotheses|One vacuum theory|Use A1302 with the vacuum on four successive arcs. Retain the net, stress, two-interval duality and thermal hypotheses of Chapters 10 and 11. Chapter 10D supplies the single-interval motion and reflection. The faithful product comparisons on the opposite algebras and the first moment estimates are those of §11.3.|The finite calculation illustrates the role of each product comparison. It does not verify the field hypotheses.|Without the trace condition the endpoint norms need not be controlled by this proof. Without duality the opposite product may fail to specify a state on the commutant.
+A1403|Hypothesis|Boundary data for a scalar function|Use a bounded continuous complex function on the closed strip of positive finite width, holomorphic inside. At zero on the imaginary edge require value one and a first derivative along that edge. In the application the derivative is purely imaginary.|The scalar function $2^{-2z}$ on the strip of width one half.|A phase containing a cusp in its parameter has no two-sided boundary derivative at the cusp. An interior series alone supplies no derivative there.
+A1404|Hypothesis|Finite mean magnitude|For a self-adjoint generator on its supported space and a unit vector there, assume a finite first absolute moment in that vector. Only a scalar phase reading will be differentiated.|The integer counts of Exercise 3 have mean two and infinite second moment.|A law proportional to the reciprocal square of the positive integer reading has divergent first moment. The majorant in the scalar derivative argument would fail.
+A1406|Hypothesis|Two reference lists|Take a normalized pure amplitude table in finite or countable orthonormal reference bases. Each reference is a probability list, positive on the retained support. Delete zero rows or columns of a reference only if the state has no amplitude there. In countable bases require finite summed-weight cost and a weighted table in the Schatten fourth class.|Two counters in a coherent superposition of two equal matched labels with uniform references.|Removing a row carrying nonzero amplitude changes the preparation. A finite fourth power alone does not supply the cost convergence used here.
+A1407|Formal input|Finite probability lists|Use only the finite case of A1406, with both lists strictly positive on the retained bases and each list summing to one. Normalize the sum of the squared complex moduli to one.|A single certain outcome in each list with a single unit amplitude.|The unscaled reference restrictions used in the countable proof can have total mass below one. The archived proposition cannot be applied directly to those lists.
+A1408|Detector comparison|Two output wells|For the ideal purity interpretation in §13.2 use independent identical fixed-number inputs, indistinguishable bosons, a balanced beam splitter and negligible interactions during the mixing. The experimental statistics refer to the first balanced setting of Islam et al. (2015), Fig. 3b.|Each well initially holds one atom in the same single-particle mode relative to its well.|If the atoms are distinguishable, the paths to a split carry different labels and the two amplitudes need not cancel. The odd-count probability still determines the parity without implying that the parity equals the input purity.
+A1405|Numerical convention|Common truncation index|Keep the same positive integer number of powers in the three logarithm sums. The stated error refers to exact applications of the shifted inverses.|The three-entry table uses eighty steps in each sum.|A solver with rounding or iteration error can change every later input. A bound on the discarded terms does not control those errors.

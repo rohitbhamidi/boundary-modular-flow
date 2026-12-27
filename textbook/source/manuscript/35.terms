@@ -1,0 +1,9 @@
+35-permutation|permutation orbifold|-|35.1|A theory formed from identical copies by imposing permutation invariance and including sectors in which going around a point permutes the copies. This chapter specifies the local extension too.||permutation orbifolds
+35-sector|chiral sector|-|35.1|An irreducible way to represent the observables on one light ray, with charges that can be localized in an interval.||chiral sectors
+35-orbit|decorated cycle|-|35.1|A cycle of a permutation together with the seed sector chosen on it.||decorated cycles
+35-index|Jones index|[B:A]|35.1|A size of a factor inclusion. In finite matrix factors it is the squared multiplicity of the smaller matrix algebra in the larger one.||
+35-dimension|statistical dimension|d_a|35.1|The square root of the index of the localized charge endomorphism of sector a. Dimensions multiply under composition and add under direct sum.|d_a|statistical dimensions
+35-centralizer|centralizer|-|35.2|The permutations that commute with a specified spatial permutation. They act on the states obeying its boundary condition.||
+35-twist|transposition twist|-|35.3|An insertion that exchanges two seed copies on going once around it. A replica operation can instead permute whole copies of the measured system.||
+35-sewing|replica surface|\Sigma_g|35.4|The surface obtained by cyclically joining copies along the measured intervals. Its genus counts handles.|Sigma_g|replica surfaces
+35-cube|cubic moment|\operatorname{Tr}\rho^3|35.5|Sum of the cubes of the eigenvalues of a normalized density. Three replica preparations permit a direct cyclic permutation test.||

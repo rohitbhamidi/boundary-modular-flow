@@ -1,0 +1,12 @@
+A904
+A905
+A906
+A907
+A908
+A963
+A964
+A1406
+A2401|Reference convention|Fixed lists of weights|Use two positive probability lists on finite or countable detector bases, diagonal on their respective sides. In any finite restriction retain those weights without rescaling them. Use natural logarithms and a common positive addition to both logarithms when taking the residual limit.|Two counters with probabilities three quarters and one quarter on each side, compared even when only the first channel is retained.|Rescaling a retained weight changes the cost assigned to a click. Separate additions inside the two logarithms would define a different subtraction prescription.
+A2402|Statistical model|Circular Gaussian amplitudes|Fix a nonnegative probability table with at least one positive entry in every row and every column. Multiply each square root of a table entry by a separate independent standard circular complex Gaussian. Normalize the whole draw once. The reference lists are the table marginals for all draws.|A single circular Gaussian on one occupied cell, with squared modulus of mean one.|If every entry shares one random phase, rectangular products can survive averaging even with distinct rows and distinct columns.
+A2403|Conditional model|Radiation and energy labels|Fix inverse temperature $\beta>0$, brane parameter $\mu$, and a positive integer radiation dimension $k$. Draw the Hamiltonian first. Use the independent Gaussian brane coefficients of Penington et al. (2022), Appendix D, without closed brane loops, in a finite or countable energy basis with multiplicity. Require the squared energy factors to have finite positive sum almost surely.|A fixed zero energy level at $\mu=3/2$ has Gamma factor one. The energy weight before division is $1/4$.|With a divergent sum there is no probability list of normalized energy weights. Correlated coefficients would also invalidate the independent-column estimate.
+A2404|Detector model|Conditional count independence|Given the nonnegative intensity $X$ in a window, counts on two arms are independent with means $aX,bX$ for fixed positive gains.|Two independent Poisson counters at those conditional rates.|A common electronic pulse can add coincidences even at fixed intensity, so the normalized count product no longer gives the optical intensity ratio.

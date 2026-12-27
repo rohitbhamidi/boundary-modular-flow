@@ -1,0 +1,14 @@
+29-bond|bond|n_e|29.1|An index summed over between two tensors. Its dimension is the number of possible values.||bonds
+29-deficit|cut deficit|C(D)-S(D)|29.1|The minimum cut cost separating the chosen terminals from their complement, less the measured entropy of those terminals.||
+29-doubleton|doubleton|D|29.2|Two terminals treated as one laboratory for a purification test.||doubletons
+29-crossed|crossed cut|uC{:}vB|29.2|The split joining the small terminal of each tensor to the large terminal of the other.||crossed cuts
+29-catalan|Catalan numbers|C_j|29.2|Counts of partitions of a circle of labeled points for which distinct blocks never alternate. Each count is also a moment of the balanced density of scaled eigenvalues.||Catalan number
+29-pendant|pendant edge|w_i|29.3|An edge ending at a leaf. Its weight bounds from above the cost of separating that leaf.||pendant edges
+29-cap|retained probability|h_k|29.3|Sum of the k largest Schmidt probabilities. It bounds the squared overlap with every unit vector of rank at most k on that split.||
+29-layer|phase layer|\phi|29.4|A four-site factor that repeats each of two indices on a neighboring pair, with an extra phase when they agree.||phase layers
+29-label|matching events|E_i|29.4|Each event projects both opposite sites onto the subspaces for one common branch label.||matching event
+29-allowance|bond cap|100M|29.5|Largest permitted dimension of each internal index in a competing ring.||
+29-assign|exterior cost|A(T)|29.6|Total log dimension of output indices severed by a given assignment of the local vertices.||
+29-wholesite|whole-site cut|T|29.6|A partition retaining all registers of each selected site and none of any other site.||whole-site cuts
+29-power|symmetric tensor|h|29.7|A tensor unchanged by every permutation of its tensor factors. Here the factors are entire copies of a four-site space.||symmetric tensors
+29-direction|unit direction|v|29.7|A nonzero vector divided by its Euclidean norm. Scaling by a positive constant leaves its unit direction unchanged.||unit directions

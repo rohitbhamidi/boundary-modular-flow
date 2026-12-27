@@ -1,0 +1,61 @@
+16-seam|seam|\Gamma|16.1|A common edge where two pieces are joined at corresponding labels.||seams
+16-thick|thick pieces|-|16.1|Pieces in a motion where each intervening annulus has strictly positive length.||thick
+16-germ|disk germ|-|16.1|Agreement of the disks in an open neighborhood of the prescribed arc, with the same labeled boundary and inward side.||disk germs
+16-lift|angle lift|h|16.1|A real representative of a circle relabeling that gains one full turn when its argument gains a turn.||angular lifts
+16-bump|smooth bump|\psi|16.1|A smooth function that vanishes outside a bounded interval, used here with a prescribed nonnegative integral.||bump
+16-cap|cap|-|16.1|A piece of a disk between a boundary arc and a cut through the interior joining the ends of the arc.||caps
+16-annulus|annulus propagation|A_{\rm ann}|16.1|The operator that changes the incoming labels, propagates by a positive Euclidean length and restores the outgoing labels.||
+16-uniform|uniformization|-|16.1|A conformal identification with a standard domain such as a round disk or annulus.||
+16-ray|ray of a vector|-|16.1|The set of its nonzero scalar multiples for a nonzero vector.||same ray
+16-projective|projective operator|-|16.1|An operator specified up to multiplication by a nonzero scalar.||projective operators
+16-contour|contour velocity|v|16.1|The time derivative of a moving contour divided by its tangent in a fixed conformal chart. Its real part gives the tangential speed in label units.||
+16-edge|edge action|\mathcal D(v)|16.1|The sum of the two infinitesimal stress actions with the second velocity reflected and conjugated.||
+16-dirichlet|Dirichlet problem|-|16.1|Find a solution of the specified differential equation with prescribed boundary values.||
+16-harmonic|harmonic function|U|16.1|A function whose second derivatives in the Cartesian coordinate directions sum to zero.||
+16-harmonicconjugate|harmonic conjugate|V|16.1|A local function whose pairing with the given harmonic real part gives a holomorphic function.||
+16-chartmotion|chart contribution|W|16.1|The change of the round coordinate at a fixed surface point, expressed in angular units.||
+16-elliptic|uniformly elliptic|-|16.1|The quadratic form of the second derivative coefficients has a positive common lower bound on unit vectors over the region and times used.||
+16-hoelder|Hölder continuous|-|16.1|A bound on the change of a function by a constant times a fixed positive power of the distance, here of exponent below one.||
+16-empty|empty reading|Z_{\rm empty}|16.1|The amplitude of the same labeled surface with the local operations replaced by identities.||empty amplitude
+16-collar|collapsing collar|-|16.1|An annulus of strictly positive width whose two edges both approach one separating circle.||
+16-normal|conformal normal coordinates|-|16.1|Angle and transverse displacement whose coordinate vectors are perpendicular and equally long at the specified curve.||
+16-width|stretched coordinates|s=t/\epsilon|16.1|Position across a thin strip measured in multiples of the small width parameter.||
+16-jacobian|Jacobian|J|16.1|The determinant of the coordinate derivative, using the positive order of the two directions.||
+16-rotating|outer disk|O_t|16.1|The upper half-plane after a clockwise rotation through angle $t$ in the ratio coordinate.||
+16-output|normalized output|W_t(a)|16.1|The vector propagated from the insertion disk divided by the coefficient of the empty vector in the vacuum direction.||
+16-depth|inward depth|s|16.1|The negative logarithm of radius in the moving outer disk, zero on its circular edge.||
+16-marked|marked torus|-|16.2|Torus with specified horizontal and vertical cycle directions.||
+16-face|face|-|16.2|Region left after the four angular strips have been cut from one upper half-plane.||faces
+16-tube|tilt tube|0<\operatorname{Re}r_j<1/4|16.2|The product of four open strips, one for each of the four leg parameters.||
+16-theta|tilt angle|\theta_j=2\pi r_j|16.2|Angular strip width on the observed arcs for real parameters.||tilt angles
+16-beta|complementary angle|\beta_j=\pi/2-\theta_j|16.2|Angular strip width on a gap for real parameters.||
+16-poles|circle points|p_\pm|16.2|Locations of the two poles of the face differential, counted with multiplicity.||
+16-chart|face differential|d\mathcal W|16.2|The complex differential whose primitive maps the face to a rectangle.||
+16-labels|edge coordinates|u,v|16.2|Parameters between minus one and one that describe the original rays before angular displacement.||
+16-winding|winding number|-|16.2|The net change in a continuous angle of a closed path relative to a point off the path, divided by a full turn.||
+16-period|marked period|z|16.2|The real vertical length in units of the normalized horizontal period for real tilts. Its continuation is the bilinear energy, with positive real part.||period parameter
+16-potential|potential|h|16.2|The real part of the common coordinate, increasing by one horizontally and periodic vertically. At complex tilts it is defined by the weak equation.||
+16-weak|weak derivative|h_S|16.2|A derivative defined by integrating against smooth tests and transferring the derivative to the test with a minus sign.||weak derivatives
+16-direnergy|Dirichlet energy|-|16.2|Integral of the squared gradient of a real potential in the rectangle coordinates. The two weights in label coordinates account for the different local length scales.||
+16-weaksolution|weak solution|-|16.2|Here a potential whose weighted gradient has zero integrated pairing with every smooth periodic test gradient.||weak equation
+16-beltrami|Beltrami equation|w_{\bar Z}=\mu w_Z|16.2|A relation between the conjugate linear and complex linear parts of a derivative, with a prescribed coefficient of absolute value bounded strictly below one.||
+16-quasiconformal|quasiconformal coordinate|-|16.2|An orientation preserving homeomorphism with locally square integrable weak derivatives, satisfying the Beltrami equation with a uniform bound on its coefficient strictly below one.||
+16-homeomorphism|homeomorphism|-|16.2|A continuous bijection with continuous inverse.||homeomorphisms
+16-weights|face weights|G_j|16.2|The two reciprocal scale ratios in the Dirichlet energy on one square of labels.||
+16-coercivity|coercivity|-|16.2|A positive lower bound for the real part of a quadratic pairing divided by the squared norm, common to all nonzero inputs.||coercive
+16-poincare|Poincaré inequality|-|16.2|Here the bound on the square integral norm of a periodic mean-zero function by a constant times the norm of its gradient.||
+16-curve|regular simple curve|-|16.3|A curve with nonvanishing first derivative and no repeated point except for the closure of a loop.||regular simple curves
+16-correspondence|boundary correspondence|h|16.3|The relation between the round angle and the prescribed edge label. In §16.3 the map goes from angle to label. Propagation uses its inverse.||boundary angles
+16-h2|boundary norm|H^2|16.3|The square root of the sum of the squared integral norms of the periodic function and its first two weak derivatives. For an angle lift take the periodic difference from the identity.||
+16-sphere|spherical distance|-|16.3|Distance measured on the sphere with infinity included in the plane chart.||
+16-circleop|circle conjugation|\mathcal C|16.3|The integral transform that recovers the nonconstant real boundary data from their harmonic conjugate with the stated sign convention.||harmonic conjugation
+16-weld|welding|-|16.3|Making a common surface by identifying boundary points with their assigned partners while keeping each interior coordinate conformal.||
+16-shift|tilted disk|D(s)|16.3|The disk bounded by the four arcs moved by the signed rotation in each ratio coordinate, with their original labels.||tilted disks
+16-displace|displacement|s|16.3|The difference $1/4-r$ between the reference position and the position of a leg.||displacements
+16-rowtest|empty test|m_{12}|16.4|The row pairing with both detector operations replaced by identities.||empty value
+16-sector|developed coordinate|\xi|16.4|A plane coordinate continued successively through the identified open edges. It may change on returning to the first sector.||developed sector coordinate
+16-return|return map|G|16.4|The change of the developed coordinate after one positive circuit about the join.||
+16-sectorchart|sector coordinate|t|16.4|A single-valued local coordinate obtained by correcting the translation of the reciprocal developed coordinate after a circuit.||
+16-deficit|deficit|\delta|16.4|The amount by which a concentric cap circle lies inside the unit radius.||
+16-realign|realignment|\operatorname{mat}|16.4|Reading a tensor as a Hilbert–Schmidt operator from the conjugate second space to the first, linear in both factors of an elementary tensor.||realigned tensor
+16-rowop|row operator|B_{12}|16.4|The realigned tensor after changing the input from the conjugate second space to the interval space of the second detector. Its empty test fixes the normalization.||operator of one row

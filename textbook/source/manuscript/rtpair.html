@@ -1,0 +1,43 @@
+<figure id="rtpair">
+  <figcaption><b>Figure 8.1 &nbsp; The shorter cut</b>
+    The thick arcs A and C each span 2α as in @symarcs.
+    The length element is @diskcurve. The semicircle in @semicircle and its conformal image meet the boundary at right angles.
+    Set α to 45°, then move 1° each way. For <i>c</i> = 12, when is the RT value in @rtsharp positive?
+  </figcaption>
+  <div class="rt-layout">
+    <svg viewBox="-164 -154 328 308" role="img" aria-labelledby="rt-title rt-description">
+      <title id="rt-title">Two geodesic pairings on the unit disk</title>
+      <desc id="rt-description">Endpoints run counterclockwise from 1 at lower right. Solid P joins the endpoints of A on the right and C on the left. Dashed Q joins the endpoints of the top and bottom gaps.</desc>
+      <circle r="120" fill="var(--paper)" stroke="var(--muted)" stroke-width="2"/>
+      <g fill="none">
+        <path id="rt-rim" stroke="var(--ink)" stroke-width="8"/>
+        <path id="rt-p" stroke="var(--sea)"/>
+        <path id="rt-q" stroke="var(--rust)"/>
+      </g>
+      <text x="148" y="0">A</text><text x="-148" y="0">C</text>
+      <g id="rt-ends">
+        <g><circle r="5"/><text>1</text></g>
+        <g><circle r="5"/><text>2</text></g>
+        <g><circle r="5"/><text>3</text></g>
+        <g><circle r="5"/><text>4</text></g>
+      </g>
+    </svg>
+    <div class="rt-panel">
+      <div class="rt-key"><b>P</b> 1–2 and 3–4</div>
+      <div class="rt-key rt-dashed"><b>Q</b> 2–3 and 4–1</div>
+      <label for="rt-angle">Half-angle α <strong id="rt-degrees"></strong></label>
+      <input id="rt-angle" type="range" min="5" max="85" step="1" value="30">
+      <div class="switches" role="group" aria-label="Set the half-angle">
+        <button type="button" data-angle="30">30°</button>
+        <button type="button" data-angle="45">45°</button>
+        <button type="button" data-angle="60">60°</button>
+      </div>
+      <output for="rt-angle" aria-live="polite" aria-atomic="true">
+        <strong id="rt-shorter"></strong>
+        <span>Cross-ratio <i>x</i> = <span id="rt-x"></span></span>
+        <span>Difference <span class="rt-diff">ℒ<sub>P</sub> − ℒ<sub>Q</sub> = <span id="rt-gap"></span></span></span>
+        <span><i>I</i><sub>RT</sub> = <strong id="rt-info"></strong> nats</span>
+      </output>
+    </div>
+  </div>
+</figure>

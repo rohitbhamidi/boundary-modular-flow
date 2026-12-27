@@ -1,0 +1,10 @@
+27-dom|left domination|UU^*\le LP|27.1|Every left detector probability of the term is bounded by the stated multiple of the corresponding reference probability.||
+27-pur|entanglement of purification|E_P|27.2|Minimum entropy across the two enlarged laboratories among all pure extensions of a specified pair state.||
+27-can|canonical purification|\sqrt{\rho}|27.2|Vector of the entries of the positive square root of the density, with one copy register per physical party.||
+27-realign|realignment|M|27.2|Reordering matrix entries so that the row contains both indices of one site and the column both indices of the other.||
+27-gap|purification gap|G|27.2|Twice the minimum purification entropy minus the order-two entropy on one doubled site in the canonical purification.||
+27-col|collision entropy|H_2|27.2|Negative logarithm of the probability that two independent draws from one distribution agree.||
+27-net|net|u/K|27.3|Finite set within the prescribed distance of every point of a space.||
+27-flat|flat link|r|27.4|A pure bipartite state with uniform positive Schmidt probabilities. Its rank counts the occupied directions.||
+27-branch|readable branch|\phi_j|27.5|Term in a coherent sum whose label can be read perfectly at each individual site.||
+27-type|Schmidt type|t|27.6|Counts of each Schmidt symbol in a word of identical copies.||

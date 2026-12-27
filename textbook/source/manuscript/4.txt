@@ -1,0 +1,692 @@
+# Heat, propagation and the cylinder
+A ring of beads has come to equilibrium in a warm enclosure. On each fresh preparation a detector counts the quanta of one standing wave. When the detector reports zero, the wave is in its ground state as far as the occupation measurement can tell. Suppose that half the trials give at least one count. At what temperature would this happen? The answer will depend on the spacing of the energy levels and on how equilibrium distributes probability over them. The same weights that let us read a temperature from a vibration will also describe propagation through a cylinder in Euclidean time.
+## 4.1 | Counting occupations
+### An equilibrium prescription
+An energy measurement gives the mean energy only after many trials, whereas a prediction for the counter needs the probabilities of individual outcomes. How much can the mean tell us about these probabilities? Begin with a finite system whose Hamiltonian $\widehat H$ is the energy operator. List one energy level $E_n$ for each orthonormal energy eigenvector $\ket n$, even at repeated energies. The occupation probabilities $p_n$ give the probabilities of the corresponding basis measurements. For two levels $0,E$ with $E>0$, normalization leaves just one unknown in the mean $U_{\rm th}$.
+=fourmean U_{\rm th}=0\,p_0+Ep_1 :: mean of the two possible readings, A02 and A04
+> =Ep_1 :: zero ground energy
+> p_1=U_{\rm th}/E :: divide by the positive gap
+> p_0=1-U_{\rm th}/E :: normalization
+In this case the excited fraction is the mean divided by the gap. Already with three levels $0,E,2E$ the conclusion fails. A state in the middle level has mean $E$, but so does a distribution with half on each extreme, since $(0+2E)/2=E$. The mean therefore leaves a choice of state. In a classical ensemble Gibbs used weights exponential in the energy. For a quantum ensemble von Neumann asked which state gives the largest entropy at a specified mean. Here entropy $S$ is measured in nats as in A05.
+!INPUT|A401|The two historical settings for this prescription are distinguished in [^1].
+Even after making this choice, an energy measurement in joules must be converted to an absolute temperature $\Theta$ in kelvin. We write $k_{\rm B}$ for the Boltzmann constant and $\beta=\beta_{\rm th}$ for the reciprocal of the energy associated with that temperature. The slope convention below will be checked on the maximizing family.
+!INPUT|A402|Use the SI constants in [^2].
+=fourtemp [CITED] k_{\rm B}=1.380649\times10^{-23}\ {\rm J/K} :: NIST, [^2]
+> [ASSUMED] \beta=1/(k_{\rm B}\Theta) :: A402
+Multiplication by the inverse thermal energy thus makes the energy of each level dimensionless. This is the combination that will appear in an exponential weight.
+!Result|Thermal state at fixed energy|For a finite Hamiltonian under A01, A202 and A401–A402, choose $\beta>0$ giving the specified mean. The normalized exponential of $-\beta\widehat H$ uniquely maximizes entropy at that mean. We use this to convert an energy distribution into a thermometer.
+Relative entropy in Chapter 2 compares any trial state with a fixed reference through the logarithm of that reference. If the logarithm is a linear function of the Hamiltonian plus a constant, its expectation is fixed by the mean energy and normalization alone. This suggests assigning each eigenvector the positive Boltzmann weight $e^{-\beta E_n}$. Their sum is the thermal partition function $Z_{\rm th}$, and dividing the exponential operator by that sum gives the Gibbs state $\varrho_\beta$.
+=gibbs e^{-\beta\widehat H}\ket n=e^{-\beta E_n}\ket n :: spectral theorem, §1.2
+> [DEFINED] Z_{\rm th}=\Tr e^{-\beta\widehat H} :: partition function
+> =\sum_n e^{-\beta E_n} :: trace in the energy basis
+> [DEFINED] \varrho_\beta=e^{-\beta\widehat H}/Z_{\rm th} :: normalize
+> \Tr\varrho_\beta=Z_{\rm th}/Z_{\rm th} :: linearity
+> =1 :: positive denominator
+> [DEFINED] q_n=e^{-\beta E_n}/Z_{\rm th} :: Gibbs probabilities
+> \log q_n=-\beta E_n-\log Z_{\rm th} :: logarithm of a positive quotient
+> \log\varrho_\beta=-\beta\widehat H-(\log Z_{\rm th})\mathbf1 :: agreement on each basis vector, A202
+The Gibbs state has trace one and strictly positive eigenvalues, and its logarithm has the required form. A competing density matrix $\varrho$ with the same mean energy need not have the same eigenvectors, since taking the trace against this logarithm uses only its energy expectation and its trace.
+=gibbsmax D_{\rm rel}(\varrho\Vert\varrho_\beta)=-S(\varrho)-\Tr(\varrho\log\varrho_\beta) :: @rel
+> =-S(\varrho)-\Tr(\varrho[-\beta\widehat H-(\log Z_{\rm th})\mathbf1]) :: @gibbs
+> =-S(\varrho)+\beta\Tr(\varrho\widehat H)+\log Z_{\rm th}\Tr\varrho :: linearity of the trace
+> =-S(\varrho)+\beta U_{\rm th}+\log Z_{\rm th}\Tr\varrho :: equal mean energy
+> =-S(\varrho)+\beta U_{\rm th}+\log Z_{\rm th} :: unit trace
+> 0=-S(\varrho_\beta)+\beta U_{\rm th}+\log Z_{\rm th} :: take the reference itself in @rel
+> S(\varrho_\beta)=\beta U_{\rm th}+\log Z_{\rm th} :: rearrange
+> S(\varrho_\beta)-S(\varrho)=D_{\rm rel}(\varrho\Vert\varrho_\beta) :: substitute
+> \ge0 :: @klein
+The Gibbs entropy exceeds the trial entropy by exactly the relative entropy, which vanishes only for $\varrho=\varrho_\beta$ by @klein and @coincide. For the levels $0,E,2E$ with $\beta E=\log2$ the weights $1,1/2,1/4$ sum to $7/4$, giving probabilities $4/7,2/7,1/7$. The mean is four sevenths of the gap and the maximizing entropy is $(4/7)\log2+\log(7/4)$, about 0.956 nat.
+### Choosing the temperature
+The comparison assumed that some positive inverse thermal energy gave the prescribed mean. If more than one did, even a perfectly measured mean would leave the temperature ambiguous.
+!Result|Temperature from the mean|For a finite Hamiltonian with at least two distinct energies, A401–A402, the derivative of the Gibbs mean in $\beta$ is minus the energy variance. The mean decreases strictly from the uniform average to the lowest level as $\beta$ runs from zero to infinity. This identifies the range in which the thermometer has one reading.
+Raising the inverse thermal energy decreases the relative weights of higher levels, but the normalizing sum changes as well. A derivative of that sum brings down one power of energy from every exponential and hence relates the normalization correction to the mean. Write a prime for differentiation at fixed Hamiltonian, with all sums still finite.
+=gibbsslope U_{\rm th}=\sum_n E_nq_n :: energy measurement in @gibbs
+> =\frac{\sum_n E_n e^{-\beta E_n}}{Z_{\rm th}} :: substitute q
+> (e^{-\beta E_n})'=-E_n e^{-\beta E_n} :: chain rule
+> Z_{\rm th}'=-\sum_n E_n e^{-\beta E_n} :: differentiate the sum
+> (\log Z_{\rm th})'=Z_{\rm th}'/Z_{\rm th} :: positive argument
+> =-U_{\rm th} :: compare numerator
+> q_n'=-E_n q_n-q_n Z_{\rm th}'/Z_{\rm th} :: quotient rule
+> =-E_n q_n+q_n U_{\rm th} :: insert logarithmic derivative
+> =-(E_n-U_{\rm th})q_n :: factor
+The derivative of each normalized probability is minus that probability times the level's deviation from the mean. Multiplying by the energy and summing would give a product of the level and the deviation. The average deviation vanishes, so subtracting the mean from the first factor will turn this product into a square without changing the sum.
+=fourcenter \sum_n(E_n-U_{\rm th})q_n=\sum_n E_n q_n-U_{\rm th}\sum_n q_n :: expand
+> =U_{\rm th}-U_{\rm th}\sum_n q_n :: definition of the mean
+> =0 :: probabilities sum to one
+> U_{\rm th}'=\sum_n E_n q_n' :: fixed levels
+> =-\sum_n E_n(E_n-U_{\rm th})q_n :: @gibbsslope
+> =-\sum_n(E_n-U_{\rm th})^2q_n-U_{\rm th}\sum_n(E_n-U_{\rm th})q_n :: write $E_n$ as deviation plus mean
+> =-\sum_n(E_n-U_{\rm th})^2q_n :: centered moment
+> <0 :: some deviation is nonzero and every weight positive
+The slope is minus the energy variance and is strictly negative when at least two energies differ, since every level has positive probability. At $\beta=0$ all weights are one and the mean is the uniform average. At the cold end the lowest level could itself have nonzero energy, so factor out its exponential before taking the limit. Write $E_*=\min_n E_n$, let $m$ count the vectors at that energy and put $d_n=E_n-E_*$.
+=fourcoldmean U_{\rm th}-E_*=\frac{\sum_n d_n e^{-\beta E_n}}{\sum_n e^{-\beta E_n}} :: subtract the minimum
+> =\frac{\sum_n d_n e^{-\beta d_n}}{\sum_n e^{-\beta d_n}} :: cancel $e^{-\beta E_*}$
+> =\frac{\sum_{d_n>0}d_n e^{-\beta d_n}}{m+\sum_{d_n>0}e^{-\beta d_n}} :: separate zero gaps
+> \longrightarrow0 :: finitely many decaying terms and $m\ge1$
+All excited contributions disappear relative to the ground contribution, leaving the lowest energy as the limiting mean. Continuity and strict decrease then give one solution for each intermediate mean. With a single distinct energy all deviations vanish and the mean supplies no temperature information. On the nonconstant branch the nonzero energy derivative permits us to check the entropy slope assumed in A402 by differentiating both quantities in the same parameter.
+=fourslope \frac{dS(\varrho_\beta)}{d\beta}=U_{\rm th}+\beta U_{\rm th}'+(\log Z_{\rm th})' :: product rule in @gibbsmax
+> =\beta U_{\rm th}' :: @gibbsslope
+> \frac{dS}{dU_{\rm th}}=\beta :: divide by the nonzero derivative in @fourcenter
+The entropy gained per unit energy is indeed the inverse thermal energy. For one state at each of two levels, the measured excited probability fixes the mean by @fourmean. Inverting the normalized exponential will convert that mean into a temperature reading.
+=fourlevels p_1=\frac{e^{-\beta E}}{1+e^{-\beta E}} :: @gibbs with levels zero and E
+> =\frac1{e^{\beta E}+1} :: multiply both parts by $e^{\beta E}$
+> e^{\beta E}=1/p_1-1 :: solve for the exponential
+> e^{\beta E}=E/U_{\rm th}-1 :: @fourmean
+> \beta E=\log(E/U_{\rm th}-1) :: positive logarithm argument
+> \beta=\log(E/U_{\rm th}-1)/E :: divide by E
+The ratio of ground to excited probability determines the reading. Taking the logarithm of that ratio and dividing by the gap gives the inverse thermal energy. A mean of one third of the gap gives $\beta E=\log2$, so a gap of about 9.57 times ten to the minus twenty-four joules, $E=k_{\rm B}(1\,{\rm K})\log2$, would give one kelvin. Mean zero requires the zero-temperature limit and a mean of half the gap requires infinite temperature. A higher mean lies outside A402.
+### The entire ladder
+A standing wave of angular frequency $\omega>0$ in radians per second has infinitely many occupation states by A307–A309 and @occup. By @ladder each increase of the occupation number $n$ by one raises the energy by the gap $\hbar\omega$, where the reduced Planck constant $\hbar$ converts angular frequency to energy. The uniform free coordinate excluded by A309 has no such ladder. For the standing wave the ground energy $\hbar\omega/2$ enters the unnormalized trace, while a counter distinguishes the excitations above it. A missed count could imitate a colder preparation.
+!INPUT|A403|
+!Result|The counting experiment|For one oscillator under A307–A309 and A401–A403 the Gibbs probabilities are geometric. The probability of at least one count is $e^{-\beta\hbar\omega}$. The mean count is $1/(e^{\beta\hbar\omega}-1)$. These different readings will enter the counter and the optical thermometer.
+The dimensionless gap $b=\beta\hbar\omega$ is the same between every pair of neighboring levels, making $z=e^{-b}$ the common ratio between successive weights. Since temperature and frequency are positive, $0<z<1$. Beginning with a cutoff $M$ lets us check that the trace converges before using it to normalize an infinite list.
+=geomtherm (1-z)\sum_{n=0}^M z^n=\sum_{n=0}^M z^n-\sum_{n=0}^M z^{n+1} :: distribute
+> =\sum_{n=0}^M z^n-\sum_{n=1}^{M+1}z^n :: shift index
+> =1-z^{M+1} :: cancel common terms
+> \sum_{n=0}^M z^n=\frac{1-z^{M+1}}{1-z} :: divide
+> \sum_{n=0}^\infty z^n=1/(1-z) :: positive b makes $z^{M+1}$ vanish
+> Z_{\rm th}=\sum_{n\ge0}e^{-b(n+1/2)} :: oscillator Gibbs sum
+> =e^{-b/2}\sum_{n\ge0}z^n :: separate vacuum
+> =e^{-b/2}/(1-e^{-b}) :: geometric sum
+> =1/(e^{b/2}-e^{-b/2}) :: multiply by $e^{b/2}$ above and below
+> =1/(2\sinh(b/2)) :: hyperbolic sine
+> q_n=e^{-b(n+1/2)}/Z_{\rm th} :: normalize the convergent series
+> =(1-z)z^n :: cancel the ground factor
+> \Pr(n\ge1)=1-q_0 :: complement
+> =z :: insert $q_0$
+The ground factor cancels from the probabilities. The chance of any positive count equals the common ratio, but the mean counts each occupation as many times as there are quanta. Shifting the weighted sum by one power leaves an extra term at the upper cutoff $M\ge1$, whose factor of $M$ grows as the cutoff is removed.
+=fourgeomweighted (1-z)\sum_{n=1}^M nz^n=\sum_{n=1}^M nz^n-\sum_{n=2}^{M+1}(n-1)z^n :: shift the multiplied sum
+> =\sum_{n=1}^M z^n-Mz^{M+1} :: collect each power
+> 0\le Mz^{M+1}\le M e^{-bM} :: $z<1$
+> \le2/(b^2 M) :: exponential series gives $e^{bM}\ge(bM)^2/2$
+> \longrightarrow0 :: fixed positive b
+The exponential still falls faster than the factor $M$ grows. With the end term gone the remaining sum is geometric, so the same ratio gives both the mean occupation and, on restoring the ground contribution, the mean energy.
+=thermalenergy (1-z)\sum_{n\ge1}nz^n=\sum_{n\ge1}z^n :: limit in @fourgeomweighted
+> =z\sum_{n\ge0}z^n :: remove the first power
+> =z/(1-z) :: @geomtherm
+> [DEFINED] \bar n=\sum_{n\ge0}nq_n :: mean occupation
+> =z/(1-z) :: insert probabilities and use the first line
+> =1/(z^{-1}-1) :: divide both parts by z
+> =1/(e^b-1) :: definition of z
+> U_{\rm th}=\sum_{n\ge0}\hbar\omega(n+1/2)q_n :: energy average
+> =\hbar\omega(\bar n+1/2) :: normalization
+> =\hbar\omega\left(\frac12+\frac1{e^b-1}\right) :: insert the mean
+Thus the chance of a positive count is the ratio itself, while the mean divides that ratio by one minus the ratio. The excitation energy is Planck's law. [^2] The finite mean follows from the suppression of the extra factor $n$ by the geometric tail.
+The finite entropy comparison assumed from the outset that both entropies existed. On an infinite ladder a competing list could in principle have a divergent entropy even though its probabilities add to one. Here the fixed energy supplies the additional control.
+!Result|Entropy of the occupation list|Under A403, among probability lists on this ladder with the same finite mean energy as the Gibbs list, the Gibbs list alone maximizes entropy. This licenses the use of @geomtherm beyond the finite-matrix argument.
+In a competing list $p_n$ the expected surprise computed with the Gibbs probabilities $q_n$ is finite because that surprise grows only linearly in the energy. The scalar inequality @positive with its zero convention measures the deficit $d_n$ at each index. Applying it at a finite cutoff will bound the growing entropy sum before we pass to the limit.
+=fourladdermax [DEFINED] d_n=p_n\log(p_n/q_n)-p_n+q_n :: use zero for the logarithmic term if $p_n=0$
+> d_n\ge0 :: @positive for $p_n>0$, otherwise $d_n=q_n$
+> -p_n\log p_n=p_n(-\log q_n)+q_n-p_n-d_n :: rearrange
+> \sum_{n=0}^M(-p_n\log p_n)\le\sum_{n=0}^M p_n(-\log q_n)+\sum_{n=0}^M(q_n-p_n) :: sum and omit nonpositive terms
+> \sum_{n\ge0}p_n(-\log q_n)=\sum_{n\ge0}p_n(\beta E_n+\log Z_{\rm th}) :: logarithm of the normalized weights in @geomtherm
+> =\beta U_{\rm th}+\log Z_{\rm th} :: finite mean and normalization
+> \sum_{n\ge0}(q_n-p_n)=0 :: two probability lists
+> S(p)\le\beta U_{\rm th}+\log Z_{\rm th} :: take the increasing entropy limit
+> =S(q) :: each deficit vanishes at $p_n=q_n$
+The entropy of the competing occupation list therefore exists and cannot exceed the Gibbs entropy. If any $d_n>0$ every larger cutoff loses at least that amount, so equality requires every $p_n=q_n$. This argument covers mixtures of occupations and leaves the optimization over arbitrary operators outside its scope.
+### A counter at one kelvin
+Return to the detector that sees at least one quantum in half the trials. Take the gap chosen after @fourlevels so the only change from the two-level thermometer is the availability of higher occupations. The fraction of trials with zero counts determines the ratio of successive weights and hence the temperature.
+=fourcounter e^{-b}=1/2 :: half the trials nonempty, @geomtherm
+> b=\log2 :: take negative logarithms
+> \Theta=\frac{\hbar\omega}{k_{\rm B}\log2} :: solve using A402
+> =1\ {\rm K} :: use the gap chosen after @fourlevels
+> \bar n=1/(2-1) :: @thermalenergy
+> =1 :: evaluate
+> U_{\rm th}=3\hbar\omega/2 :: insert mean
+> \simeq1.44\times10^{-23}\ {\rm J} :: @fourtemp and the chosen gap
+The counter now reads one kelvin and gives one quantum on average, twice the probability of any positive count because higher occupations contribute more than one quantum. How accurately would a table retaining just levels zero through nine reproduce that mean? At a general cutoff $M$ and $z=1/2$, shifting the omitted occupation by $M+1$ reduces the error estimate to the full distribution again.
+=fourtail q_{M+1+j}=2^{-(M+1)}q_j :: @geomtherm
+> \Pr(n>M)=2^{-(M+1)} :: sum over $j\ge0$
+> \sum_{n>M}nq_n=2^{-(M+1)}\sum_{j\ge0}(M+1+j)q_j :: shift
+> =2^{-(M+1)}(M+1+\bar n) :: separate the mean
+> =11/1024\quad(M=9) :: @fourcounter
+> \sum_{n=0}^9 nq_n=1-11/1024 :: subtract the tail
+> =1013/1024 :: evaluate
+Levels zero through nine contribute about 0.9893 quantum to the mean, leaving about 0.0107 quantum in the tail. These contributions use the original probabilities, without renormalizing the retained levels. The retained positive counts have total probability $1/2-1/1024$. The omitted energy in gap units is $11/1024+1/2048=23/2048$, including the ground energy of the omitted fraction. A different list with $p_0=p_2=1/2$ gives the same nonempty probability and mean as the full geometric list. Its entropy is $\log2$, below the geometric entropy $2\log2$ from @fourladdermax. Even those two readings together cannot establish equilibrium.
+A check of the temperature dependence should give a ground state at low temperature and show how the mean energy compares with thermal energy when many levels are populated. For a cold mode with $b\ge\log2$ the denominator in the geometric expression stays away from zero. For a hot mode with $0<b\le1$ the denominator becomes small, so the second-order Taylor remainder of the exponential controls the ratio.
+=fourlimits 0\le U_{\rm th}/(\hbar\omega)-1/2=\frac{e^{-b}}{1-e^{-b}} :: @thermalenergy
+> \le2e^{-b} :: denominator at least one half
+> 0\le e^b-1-b\le e b^2/2 :: second derivative at most e
+> 0\le 1-\frac b{e^b-1}\le e b/2 :: divide by $e^b-1\ge b$
+> \frac{U_{\rm th}}{k_{\rm B}\Theta}=\frac b2+\frac b{e^b-1} :: @thermalenergy and A402
+> \longrightarrow1 :: both errors vanish as b tends to zero
+Only the ground energy survives in the cold limit. In the hot limit the ratio of the mean energy to one thermal unit tends to one.
+### Light scattered from a vibrating membrane
+A mechanical thermometer need not resolve successive occupations directly. Purdy and colleagues used a silicon nitride membrane between mirrors, probing it with a resonant laser while a second laser removed energy from its motion. [^7] A scattered photon can lose energy $\hbar\omega$ by adding one quantum to a vibration, a process called Stokes scattering. In the reverse process, anti-Stokes scattering, the photon gains energy by removing a quantum. The shifted peaks on either side of the incoming light frequency are called sidebands. Their relative strengths could reveal the occupation because even a vibration in its ground state can accept a quantum, while it has none to give up. A difference in optical response between the two sides could imitate this asymmetry.
+!INPUT|A404|The measured sidebands and the response conditions are described in [^7], pp. 1–3.
+!Result|Raman thermometer|For a mode with the oscillator occupations of A403 and the response of A404, the ratio of the Stokes to anti-Stokes rates is $e^{\beta\hbar\omega}$. The common response cancels. We use the ratio to infer the mode temperature and compare an extrapolation with a separate thermometer.
+The displacement operator $Q$ gives the position of the oscillator in the chosen mode coordinate. The positive mass parameter $r$ of @modeenergy depends in a mechanical device on the normalization of that coordinate. Adding the raising and lowering operators cancels the momentum terms, leaving the coordinate whose matrix elements govern both scattering processes.
+=fourramanq a+a^*=\frac{2r\omega Q}{\sqrt{2\hbar r\omega}} :: add the operators in @raising
+> Q=\sqrt{\frac{\hbar}{2r\omega}}(a+a^*) :: solve for Q
+> [DEFINED] Q_0=\sqrt{\frac{\hbar}{2r\omega}} :: displacement scale
+> \langle n+1|Q|n\rangle=Q_0\sqrt{n+1} :: @occup and orthogonality
+> \langle n-1|Q|n\rangle=Q_0\sqrt n\quad(n\ge1) :: @occup and orthogonality
+The matrix element for adding a quantum carries the square root of one more than the occupation, while the element for removing a quantum carries the square root of the occupation itself. The latter vanishes at zero since the lowering operator kills the ground state. Under A404 the squares of these amplitudes enter the rates with a common positive factor $C$ including the optical response and $Q_0^2$. A bar denotes an average over the preparation. The measured ratio compares the two averaged rates.
+=fourraman [ASSUMED] \Gamma_{\rm S}(n)=C(n+1) :: A404 and @fourramanq
+> [ASSUMED] \Gamma_{\rm AS}(n)=Cn :: A404 including zero occupation
+> \bar\Gamma_{\rm S}=C\sum_n(n+1)q_n :: average
+> =C(\bar n+1) :: normalization
+> \bar\Gamma_{\rm AS}=C\sum_n nq_n :: average
+> =C\bar n :: @thermalenergy
+> [DEFINED] R_{\rm sa}=\bar\Gamma_{\rm S}/\bar\Gamma_{\rm AS} :: Raman ratio
+> =(\bar n+1)/\bar n :: cancel C
+> =1+1/\bar n :: separate terms
+> =1+(e^b-1) :: thermal mean in @thermalenergy
+> =e^b :: simplify
+> \log R_{\rm sa}=b :: take logarithms
+> =\frac{\hbar\omega}{k_{\rm B}\Theta_{\rm eff}} :: effective mode temperature, A402
+> \Theta_{\rm eff}=\frac{\hbar\omega}{k_{\rm B}\log R_{\rm sa}} :: solve with $R_{\rm sa}>1$
+The response factor cancels, leaving a ratio equal to one plus the reciprocal of the mean occupation. For a thermal mode the logarithm of this ratio is the gap in thermal units. The effective mode temperature is the equilibrium temperature that reproduces the measured mean. At $\bar n=1$ the Stokes rate is twice the anti-Stokes rate. Even for a nonthermal occupation mixture with finite positive mean the ratio still measures the mean under A404, but the example after @fourtail shows why it cannot identify the whole distribution.
+The experimental mode labels count vibration maxima along the two axes. For the cooled $(2,2)$ mode the experimenters report $\bar n=2.1\pm0.2$ near resonance. Its frequency fixes the energy of a quantum and thus the conversion from this mean to temperature. Write $h_{\rm P}=2\pi\hbar$ for the Planck constant and $\nu=\omega/(2\pi)$ for frequency in cycles per second.
+=fourcooled [CITED] \nu=1.509\times10^6\ {\rm Hz} :: [^7], p. 2
+> [CITED] h_{\rm P}=6.62607015\times10^{-34}\ {\rm J\,s} :: NIST, [^2]
+> \hbar\omega/k_{\rm B}=h_{\rm P}\nu/k_{\rm B} :: cancel $2\pi$
+> \simeq7.2421\times10^{-5}\ {\rm K} :: @fourtemp
+> [CITED] \bar n=2.1\pm0.2 :: [^7], p. 3 and Figure 3(a)
+> R_{\rm sa}=1+1/2.1 :: central value, @fourraman
+> \simeq1.476 :: divide
+> \Theta_{\rm eff}\simeq\frac{7.2421\times10^{-5}\ {\rm K}}{\log(1+1/2.1)} :: @fourraman
+> \simeq186\ \mu{\rm K} :: microkelvin
+The central occupation gives an effective temperature of about 186 microkelvin. At the two occupation endpoints of 1.9 and 2.3 the temperatures are about 171 and 201 microkelvin. Over a range of powers this mode showed occupations about fifteen percent above the cooling prediction, with motion of the substrate a likely cause discussed by the authors. Their comparison with a diode thermometer uses a different membrane and primarily the $(3,2)$ mode at $2.637$ megahertz. [^7]
+### Comparing two thermometers
+Since a cooled mode can be much colder than the device, a comparison with a diode attached to the device calls for the temperature before optical cooling. The undamped asymmetry was too small for a direct reading. The authors therefore extrapolated from the change in the Raman ratio with damping power. Optical damping measures the rate at which the cooling light removes mechanical energy. The extrapolation required the intrinsic mechanical linewidth, the frequency width of the resonance determined from free decay, and a correction for different gains on the two sides of the optical spectrum. Cancellation of the common gain in @fourraman leaves both requirements in place.
+The brown squares in Figure 4(c) of [^7] compare the diode temperature $T_{\rm D}$ with the optical extrapolation $T_{\rm R}$ on logarithmic axes. Denote the drawing coordinates in PDF points from the left and top of page 4 by $X,Y$. The ticks for 10 and 50 kelvin are at $383.353,444.981$ horizontally and $126.173,64.424$ vertically. Thus a fixed displacement represents a ratio of temperatures, and a higher vertical temperature gives a smaller drawing coordinate. For the first square use numbers in kelvin inside the ratios.
+=fourread [CITED] (X,Y)\simeq(355.124,154.654) :: intersection of the first pair of bars, [^7]
+> \frac{\log(T_{\rm D}/10)}{\log(50/10)}=\frac{X-383.353}{444.981-383.353} :: horizontal log scale
+> T_{\rm D}=10\cdot5^{(X-383.353)/61.628} :: exponentiate
+> \simeq4.78 :: insert X
+> \frac{\log(T_{\rm R}/10)}{\log(50/10)}=\frac{126.173-Y}{126.173-64.424} :: upward log scale
+> T_{\rm R}=10\cdot5^{(126.173-Y)/61.749} :: exponentiate
+> \simeq4.76 :: insert Y
+The lowest pair of central readings differs by only about two hundredths of a kelvin. Because the axes are logarithmic, the ends of each uncertainty bar must be converted separately before taking half their temperature difference. For instance the first vertical bar runs from $153.519$ to $155.662$ in the drawing. The Appendix to Chapter 4 gives the remaining coordinates.
+=fourbars \delta T_{\rm R}=\frac{10}2\left(5^{(126.173-153.519)/61.749}-5^{(126.173-155.662)/61.749}\right) :: half the temperature span
+> \simeq0.13\ {\rm K} :: first vertical error
+> \begin{array}{c|c|c} T_{\rm D}\ ({\rm K}) & T_{\rm R}\ ({\rm K})& |T_{\rm R}/T_{\rm D}-1|\\\hline 4.78\pm0.49&4.76\pm0.13&0.005\\9.8\pm1.5&8.40\pm0.44&0.140\\17.7\pm1.0&16.58\pm0.60&0.062\\50.0\pm1.0&46.8\pm8.0&0.064\end{array} :: use unrounded chart readings for the last column
+The first vertical bar gives about 0.13 kelvin. Across the four settings the mean absolute fractional difference is about $(0.005+0.140+0.062+0.064)/4$, or 6.8 percent. These readings of a drawing have limited precision. The vertical bars estimate statistical standard deviations, while the horizontal bars include the diode accuracy of about half a kelvin and temperature drift. At the second point the central readings differ by about fourteen percent, yet their ranges overlap. The authors report agreement within statistical uncertainty and average deviation below ten percent over settings from 4.8 to 50 kelvin. They also describe checks for substrate noise and probe heating. The comparison tests thermometry on a mechanical mode without measuring the probability of each individual count.
+## 4.2 | Imaginary time
+The thermal weights of §4.1 decrease with energy. Evolution in real time, by contrast, multiplies an energy state by a phase whose modulus stays equal to one. Both laws have energy in the exponent. What change of the time variable would give a thermal weight in place of that phase? The positive real parameter $t_{\rm E}$ in the following imaginary substitution is called Euclidean time and has units of seconds. The amplitude at a given duration for an energy eigenvector means the scalar multiplying it.
+=fourimag [DEFINED] t=-\mathrm i t_{\rm E} :: imaginary time substitution
+> e^{-\mathrm i E_nt/\hbar}=e^{(-\mathrm i)^2 E_nt_{\rm E}/\hbar} :: substitute into real evolution, §3.2
+> =e^{-E_nt_{\rm E}/\hbar} :: square the imaginary unit
+> [DEFINED] t_{\rm E}=\hbar\beta :: thermal duration
+> e^{-E_nt_{\rm E}/\hbar}=e^{-\beta E_n} :: cancel $\hbar$
+> \hbar\beta=\frac{h_{\rm P}}{2\pi k_{\rm B}\Theta} :: @fourtemp and @fourcooled
+> \simeq7.64\times10^{-12}\ {\rm s}\quad(\Theta=1\ {\rm K}) :: units of action divided by energy
+At the thermal duration each amplitude is precisely the unnormalized weight of its level. One kelvin corresponds to about 7.64 picoseconds of Euclidean time. The substitution was made separately on each energy eigenvalue. If the displacement of the oscillator is specified instead, the question becomes how much amplitude passes from an initial displacement $x$ to a final displacement $y$. The mode coordinate $Q$ can take any real value, so the amplitude at $y$ must include contributions from the entire initial wavefunction $\psi(x)$. This calls for a representation of the same oscillator in position coordinates.
+!INPUT|A405|Use $r$ from @modeenergy and the position representation just before @threegauss.
+!Definition|Integral kernel|A kernel $K(y,x)$ acts on a wave by $(K\psi)(y)=\int_{\mathbb R}K(y,x)\psi(x)\,dx$ whenever this integral defines the output. The initial argument is on the right. The heat kernel $K_{\rm heat}(y,x;t_{\rm E})$ represents the exponential in @fourimag. [^3]
+For instance $K(y,x)=1$ for $y\le x\le y+1$ and zero elsewhere takes the average over a unit interval in numerical coordinates. On the wave equal to one on $[0,1]$ and zero elsewhere, the output at $y=1/4$ is the overlap length $3/4$. A more useful kernel for the oscillator will follow by dividing the duration into short steps. Each possible displacement at the meeting point of two steps contributes an amplitude, so joining the steps requires an integral of their product.
+### Integrating out one coordinate
+!Result|Gaussian integration|For $A>0$ and $B$ real the integral over the real line of $e^{-Ax^2+Bx}$ equals $\sqrt{\pi/A}\,e^{B^2/(4A)}$. On integrating two translated Gaussians over their common argument, the reciprocals of their quadratic coefficients add as in @bridge. This will integrate the displacement at one intermediate time.
+Squaring a Gaussian integral introduces a second variable, but now the integrand depends only on distance from the origin. Start on a finite interval so that the square of $I_R=\int_{-R}^R e^{-x^2}dx$ for $R>0$ is an integral over $S_R=[-R,R]^2$. A disk $D_R$ of radius $R$ about zero fits inside this square since $x^2+y^2\le R^2$ bounds each coordinate in absolute value by $R$. The four corners of the square are at distance $\sqrt2 R$ because $R^2+R^2=2R^2$, so every point in the square lies inside that larger disk.
+=foursquare I_R^2=\int_{-R}^R e^{-x^2}dx\int_{-R}^R e^{-y^2}dy :: product
+> =\int_{S_R}e^{-(x^2+y^2)}\,dx\,dy :: continuous integrand on the rectangle
+> \int_{D_R} e^{-(x^2+y^2)}dx\,dy\le I_R^2\le\int_{D_{\sqrt2R}} e^{-(x^2+y^2)}dx\,dy :: inclusion and positivity
+Both bounds are integrals over disks. In polar coordinates $x=s\cos\theta$, $y=s\sin\theta$ with $s\ge0$ and $0\le\theta<2\pi$, the angle drops out of the integrand and the area element supplies the factor of radius needed to integrate the exponential.
+=normalizer \frac{\partial(x,y)}{\partial(s,\theta)}=\det\begin{pmatrix}\cos\theta&-s\sin\theta\\\sin\theta&s\cos\theta\end{pmatrix} :: polar Jacobian
+> =s(\cos^2\theta+\sin^2\theta) :: determinant
+> =s :: trigonometric identity
+> \int_{D_R}e^{-(x^2+y^2)}dx\,dy=\int_0^{2\pi}d\theta\int_0^R s e^{-s^2}ds :: change variables
+> =2\pi\int_0^R s e^{-s^2}ds :: angular integral
+> =\pi\int_0^{R^2}e^{-u}du :: $u=s^2$
+> =\pi(1-e^{-R^2}) :: endpoints
+> \pi(1-e^{-R^2})\le I_R^2\le\pi(1-e^{-2R^2}) :: @foursquare
+> \lim_{R\to\infty}I_R^2=\pi :: both bounds converge
+> \int_{\mathbb R}e^{-x^2}dx=\sqrt\pi :: positive root
+The two disk integrals approach the same number, pi, so the integral on the line is its positive square root. Different step lengths change the width of this Gaussian, and different endpoint positions move its center. Completing the square separates the shift from the constant part of the exponent, after which rescaling the coordinate by the positive square root of $A$ restores the width just used.
+=gaussian -A(x-B/(2A))^2=-A(x^2-Bx/A+B^2/(4A^2)) :: expand
+> =-Ax^2+Bx-B^2/(4A) :: distribute
+> -Ax^2+Bx=-A(x-B/(2A))^2+B^2/(4A) :: restore constant
+> \int_{\mathbb R}e^{-Ax^2+Bx}dx=e^{B^2/(4A)}\int_{\mathbb R}e^{-A(x-B/(2A))^2}dx :: take out constant
+> =\frac{e^{B^2/(4A)}}{\sqrt A}\int_{\mathbb R}e^{-u^2}du :: $u=\sqrt A(x-B/(2A))$ ranges over the line with $du=\sqrt A\,dx$
+> =\sqrt{\pi/A}\,e^{B^2/(4A)} :: @normalizer
+With no linear term the area is the square root of pi divided by the square root of the magnitude of the quadratic coefficient. A linear term multiplies that area by an exponential whose exponent is the square of the linear coefficient divided by four times that magnitude. For example $A=2$, $B=4$ give $\sqrt{\pi/2}\,e^2$, about 9.261. In a product of two steps one Gaussian is centered on the initial position and the other on the final position. Let $q$ denote their shared position and $A,C>0$ their respective quadratic coefficients. Collecting powers of $q$ gives a single quadratic, and completing its square leaves a constant depending on both endpoints.
+=fourbridgeexp -A(q-x)^2=-Aq^2+2Axq-Ax^2 :: first square
+> -C(y-q)^2=-Cy^2+2Cyq-Cq^2 :: second square
+> -A(q-x)^2-C(y-q)^2=-(A+C)q^2+2(Ax+Cy)q-Ax^2-Cy^2 :: collect
+> \frac{(Ax+Cy)^2}{A+C}-Ax^2-Cy^2=\frac{(Ax+Cy)^2-(A+C)(Ax^2+Cy^2)}{A+C} :: common denominator
+> =\frac{A^2x^2+2ACxy+C^2y^2-A^2x^2-ACy^2-ACx^2-C^2y^2}{A+C} :: expand numerator
+> =\frac{AC(2xy-y^2-x^2)}{A+C} :: cancel
+> =-\frac{AC(y-x)^2}{A+C} :: factor
+That constant depends only on the separation of the endpoints, as a common shift of all positions should leave both original Gaussians unchanged. The integral over the shared position still contributes a factor set by the sum of the two quadratic coefficients.
+=bridge \int_{\mathbb R}e^{-A(q-x)^2-C(y-q)^2}\,dq=\sqrt{\frac\pi{A+C}}\exp\left[\frac{(Ax+Cy)^2}{A+C}-Ax^2-Cy^2\right] :: @gaussian applied to @fourbridgeexp
+> =\sqrt{\frac\pi{A+C}}\exp\left[-\frac{AC(y-x)^2}{A+C}\right] :: reduced exponent
+> \frac{A+C}{AC}=\frac1A+\frac1C :: reciprocal of new quadratic coefficient
+The reciprocal of the new coefficient is the sum of the two reciprocals. For equal coefficients of one the new coefficient is one half, so joining steps broadens the Gaussian. Whether that broadening describes the oscillator depends first on how far a free coordinate spreads in one step.
+### The kinetic term
+!Result|Free step|For $r,\hbar,\delta>0$ in the momentum convention of A405, a normalized Gaussian with coefficient $A=r/(2\hbar\delta)$ gives the free Euclidean multiplier on each wave number. This fixes the kinetic part of one slice.
+A free coordinate has kinetic energy $\Pi^2/(2r)$ with momentum $\Pi$. The wave $e^{\mathrm i kx}$ separates one value of this energy, since the operator $-\mathrm i\hbar\partial_x$ multiplies it by $\hbar k$. Although its unit modulus prevents normalization on the line, the Gaussian factor makes the test integral absolutely convergent. Divide the Gaussian by its integral so the constant wave at wave number zero, whose kinetic energy vanishes, passes through unchanged.
+=fourfree [DEFINED] I(k)=\int_{\mathbb R}e^{-Aq^2}e^{\mathrm i kq}dq :: $A>0$, real k
+> \int_{\mathbb R}\frac{e^{-A(y-x)^2}}{I(0)}e^{\mathrm i kx}dx=\frac{e^{\mathrm i ky}}{I(0)}\int_{\mathbb R}e^{-Aq^2}e^{\mathrm i kq}dq :: $q=x-y$
+> =e^{\mathrm i ky} I(k)/I(0) :: identify the integral
+Translation of the integration variable has returned the original wave at the final position multiplied by a ratio of integrals. The oscillating factor prevents direct use of the real shift in @gaussian. Differentiation with respect to the wave number instead brings down a factor of position, which also occurs on differentiating the Gaussian with respect to position. Before interchanging differentiation and integration, consider what happens far from the center for a nonzero real increment $h$ in wave number.
+=fourdiff \frac{e^{\mathrm i(k+h)q}-e^{\mathrm i kq}}h=\int_0^1 \mathrm i q e^{\mathrm i(k+th)q}dt :: integrate in t and divide by h
+> \left|\frac{e^{\mathrm i(k+h)q}-e^{\mathrm i kq}}h\right|\le|q| :: unit modulus and triangle inequality
+> \int_{|q|>R}|q|e^{-Aq^2}dq=2\int_R^\infty q e^{-Aq^2}dq :: even integrand
+> =e^{-AR^2}/A :: substitute $Aq^2$
+The contribution of both tails to the difference quotient decreases exponentially in the squared cutoff, independently of the increment. The limiting derivative obeys the same bound. On a bounded interval the integrand in the first line converges uniformly as $h$ tends to zero, so taking the interval large first justifies differentiation over the whole line. Integration by parts then transfers the position derivative of the Gaussian to the oscillating factor. Its two endpoint terms are bounded together by $2e^{-AR^2}$ before the constant multiplier.
+=heatfree I'(k)=\int_{\mathbb R}\mathrm i q e^{-Aq^2}e^{\mathrm i kq}dq :: @fourdiff
+> =-\frac{\mathrm i}{2A}\int_{\mathbb R}(\partial_q e^{-Aq^2})e^{\mathrm i kq}dq :: differentiate the Gaussian
+> =\frac{\mathrm i}{2A}\int_{\mathbb R}e^{-Aq^2}\mathrm i k e^{\mathrm i kq}dq :: integration by parts with vanishing ends
+> =-\frac{k}{2A}I(k) :: collect constants
+> \frac{d}{dk}[e^{k^2/(4A)}I(k)]=e^{k^2/(4A)}[I'(k)+kI(k)/(2A)] :: product rule
+> =0 :: insert derivative
+> e^{k^2/(4A)}I(k)=I(0) :: evaluate constant at zero
+> I(k)/I(0)=e^{-k^2/(4A)} :: $I(0)=\sqrt{\pi/A}>0$ by @gaussian
+The multiplier decreases as a Gaussian in wave number. Its width remains undetermined until the exponent agrees at every wave number with the decay from the kinetic energy over a duration $\delta>0$.
+=fourwidth e^{-\delta(\hbar k)^2/(2r\hbar)}=e^{-\delta\hbar k^2/(2r)} :: kinetic multiplier by @fourimag
+> 1/(4A)=\delta\hbar/(2r) :: match exponent coefficients in @heatfree for all k
+> A=r/(2\hbar\delta) :: invert
+> 1/I(0)=\sqrt{r/(2\pi\hbar\delta)} :: insert A
+A longer duration thus gives a smaller quadratic coefficient in position, and a larger mass gives a larger one. In units where $r=\hbar=\delta=1$ the coefficient is one half and at wave number one about 0.60653 of the initial amplitude remains.
+### Building a finite path integral
+The oscillator also has potential energy, which depends on where the coordinate is during the step. Assigning the entire potential factor to the starting displacement would distinguish the two ends. A prescription that treats them alike uses one half at each end and lets the intervening motion be free.
+!INPUT|A406|The ordering with two equal endpoint factors is the primitive approximation of [^4].
+!Result|A finite number of steps|Under A405–A406 the symmetric step for the potential $V(x)=r\omega^2x^2/2$ belongs to the family @kerneltrial. At fixed positive scale its dimensionless durations add under integration over the intermediate position. This evaluates the path integral before taking the limit.
+Let $F_\delta(y,x)$ be the normalized free Gaussian in @fourfree with @fourwidth. Since the potential acts by multiplication at each position, its Euclidean factor there would be $e^{-\delta V(x)/\hbar}$ over a full step. Each endpoint contributes the same expression with half that duration.
+=primitive [DEFINED] K_\delta(y,x)=e^{-\delta V(y)/(2\hbar)}F_\delta(y,x)e^{-\delta V(x)/(2\hbar)} :: A406
+> =e^{-r\omega^2\delta y^2/(4\hbar)}F_\delta(y,x)e^{-\delta V(x)/(2\hbar)} :: final endpoint
+> =e^{-r\omega^2\delta y^2/(4\hbar)}F_\delta(y,x)e^{-r\omega^2\delta x^2/(4\hbar)} :: initial endpoint
+> =F_\delta(y,x)e^{-r\omega^2\delta(x^2+y^2)/(4\hbar)} :: combine scalar exponents
+> =\sqrt{\frac r{2\pi\hbar\delta}}\exp\left[-\frac r{2\hbar\delta}\left((y-x)^2+\frac{\omega^2\delta^2}{2}(x^2+y^2)\right)\right] :: insert free Gaussian
+The step suppresses large displacements even if the coordinate stays still, since the potential then contributes equally at both ends. A two-step discrete path goes from $x$ at zero through $q$ at $\delta$ to $y$ at $2\delta$. The two half factors for the intermediate displacement combine into a full one. Each further step introduces another shared displacement to integrate over.
+=fourpath [DEFINED] K^{(2)}(y,x)=\int_{\mathbb R}K_\delta(y,q)K_\delta(q,x)dq :: integrate the shared coordinate
+> =e^{-\delta[V(y)+V(x)]/(2\hbar)}\int_{\mathbb R}F_\delta(y,q)e^{-\delta V(q)/\hbar}F_\delta(q,x)dq :: @primitive, collect at q
+> [DEFINED] K^{(1)}=K_\delta :: single step
+> [DEFINED] K^{(n+1)}(y,x)=\int_{\mathbb R}K_\delta(y,q)K^{(n)}(q,x)dq :: append one step
+> K^{(n)}(y,x)=\int_{\mathbb R^{n-1}}\prod_{l=1}^n K_\delta(q_l,q_{l-1})\,dq_1\cdots dq_{n-1} :: induction with $q_0=x$, $q_n=y$
+Every intermediate position now carries a full step of the potential factor and is integrated over the entire real line. Even with fixed endpoints there is no upper limit on the size of an intermediate displacement. Since the integrand is positive and each endpoint potential factor is at most one, omitting the potential gives an upper bound. The free factors with $A=r/(2\hbar t_1)$ and $C=r/(2\hbar t_2)$ for positive durations combine by @bridge. Both the exponent and the normalization must be tracked if the comparison is to be repeated many times.
+=fourfreejoin AC/(A+C)=1/(1/A+1/C) :: @bridge
+> =r/[2\hbar(t_1+t_2)] :: insert coefficients
+> \sqrt{C/\pi}\sqrt{A/\pi}\sqrt{\pi/(A+C)}=\sqrt{\frac{AC}{\pi(A+C)}} :: combine normalizations
+> =\sqrt{\frac r{2\pi\hbar(t_1+t_2)}} :: new coefficient
+The free result has exactly the sum of the two durations, so repeated integration bounds @fourpath by the finite free Gaussian of duration $n\delta$. Here the integral is iterated in the indicated order, starting with $q_1$ and ending with $q_{n-1}$ as in the recurrence. The path integral means the limit of these specified ordinary integrals at $n\delta=t_{\rm E}$. Existence of each finite integral alone leaves its limiting value undetermined.
+### Composition in a trap
+In the trap the exponent depends on the individual positions as well as their difference. The free Gaussian therefore lacks a second adjustable parameter that would account for the extra square terms. Write $u>0$ for a dimensionless duration and $\gamma>0$ for an independent coefficient with units of inverse squared displacement. The hyperbolic functions $s_u=\sinh u=(e^u-e^{-u})/2$ and $c_u=\cosh u=(e^u+e^{-u})/2$ allow both parameters to enter in a form adapted to addition of durations. The following trial family is the Mehler kernel in heat propagation form. [^3]
+=kerneltrial [DEFINED] K_u^\gamma(y,x)=\sqrt{\frac{\gamma}{2\pi s_u}}\exp\left[-\frac{\gamma}{2s_u}\big((y^2+x^2)c_u-2yx\big)\right] :: positive normalization
+The mixed term fixes the ratio of the scale to the hyperbolic sine, while the relative size of the two square terms fixes the hyperbolic cosine. If these choices also give the free prefactor, the single primitive step belongs to this family.
+=fourslicematch (y-x)^2+\tfrac12\omega^2\delta^2(x^2+y^2)=y^2-2xy+x^2+\tfrac12\omega^2\delta^2(x^2+y^2) :: expand
+> =(1+\tfrac12\omega^2\delta^2)(x^2+y^2)-2xy :: group squares
+> \gamma_\delta/s_{u_\delta}=r/(\hbar\delta) :: match the coefficient of xy in the two exponents
+> c_{u_\delta}=1+\tfrac12\omega^2\delta^2 :: match the two square coefficients
+> \gamma_\delta=r s_{u_\delta}/(\hbar\delta) :: solve for the scale
+> \sqrt{\gamma_\delta/(2\pi s_{u_\delta})}=\sqrt{r/(2\pi\hbar\delta)} :: check the positive prefactor
+> K_\delta=K_{u_\delta}^{\gamma_\delta} :: all coefficients agree
+All three coefficients and the prefactor agree. The duration $u_\delta$ exists and is unique because $\cosh u$ starts at one, has positive derivative $\sinh u$ for $u>0$ and grows without bound. Its positive hyperbolic sine gives a positive $\gamma_\delta$. This matching of the primitive approximation is also used in [^4].
+The advantage of the chosen parameters would be lost if the scale changed on joining two steps. Suppose both start with the same scale and have dimensionless durations $u$ and $v>0$, where $v$ here is a kernel parameter. Recognizing a step of their combined duration in the integral requires the addition laws for both hyperbolic functions and a relation between their squares.
+=fourhyper 4(s_uc_v+c_us_v)=(e^u-e^{-u})(e^v+e^{-v})+(e^u+e^{-u})(e^v-e^{-v}) :: exponential definitions
+> =2e^{u+v}-2e^{-u-v} :: cancel the mixed powers
+> s_uc_v+c_us_v=s_{u+v} :: divide by four
+> 4(c_uc_v+s_us_v)=(e^u+e^{-u})(e^v+e^{-v})+(e^u-e^{-u})(e^v-e^{-v}) :: exponential definitions
+> =2e^{u+v}+2e^{-u-v} :: cancel the mixed powers
+> c_uc_v+s_us_v=c_{u+v} :: divide by four
+> c_u^2-s_u^2=(c_u+s_u)(c_u-s_u) :: difference of squares
+> =e^ue^{-u} :: exponential definitions
+> =1 :: inverse factors
+The first addition law gives the hyperbolic sine of the total duration as a sum of two products, each pairing the hyperbolic sine of one duration with the hyperbolic cosine of the other. This sum appears when the two coefficients of the shared position squared are put over a common denominator. In the product $K_v^\gamma(y,q)K_u^\gamma(q,x)$, write $E(q)$ for the exponent and collect its constant, linear and quadratic parts for the integral @gaussian.
+=heatcoef E(q)=-\frac{\gamma}{2s_v}[(y^2+q^2)c_v-2yq]-\frac{\gamma}{2s_u}[(q^2+x^2)c_u-2qx] :: add exponents
+> [DEFINED] C_0=-\frac\gamma2(c_ux^2/s_u+c_vy^2/s_v) :: constant part
+> [DEFINED] B=\gamma(x/s_u+y/s_v) :: coefficient of q
+> [DEFINED] A=\tfrac{\gamma}2(c_u/s_u+c_v/s_v) :: negative of the quadratic coefficient
+> =\frac{\gamma(c_us_v+c_vs_u)}{2s_us_v} :: common denominator
+> =\frac{\gamma s_{u+v}}{2s_us_v} :: @fourhyper
+> >0 :: positive durations and scale
+> E(q)=-Aq^2+Bq+C_0 :: collect
+The negative quadratic term makes the integral converge. Its coefficient contains the hyperbolic sine of the total duration, which first enters the normalization through the square root in @gaussian.
+=heatmult \sqrt{\frac{\gamma}{2\pi s_v}}\sqrt{\frac{\gamma}{2\pi s_u}}\sqrt{\frac\pi A}=\sqrt{\frac{\gamma^2}{4\pi A s_us_v}} :: multiply positive roots
+> =\sqrt{\frac{\gamma^2\,2s_us_v}{4\pi\gamma s_{u+v}s_us_v}} :: @heatcoef
+> =\sqrt{\frac{\gamma}{2\pi s_{u+v}}} :: cancel common factors
+The prefactor already has the desired duration. The new exponent is $C_0+B^2/(4A)$, where the second term couples the two endpoints because the linear coefficient in the shared position included them both.
+=fourheatsquare B=\frac{\gamma(xs_v+ys_u)}{s_us_v} :: common denominator in @heatcoef
+> B^2=\frac{\gamma^2(x^2s_v^2+2xys_us_v+y^2s_u^2)}{s_u^2s_v^2} :: square
+> \frac{B^2}{4A}=\frac{\gamma^2(x^2s_v^2+2xys_us_v+y^2s_u^2)}{s_u^2s_v^2}\frac{2s_us_v}{4\gamma s_{u+v}} :: divide by four times A
+> =\frac{\gamma}{2}\frac{x^2s_v^2+2xys_us_v+y^2s_u^2}{s_us_vs_{u+v}} :: cancel
+The square produces a mixed term and changes the coefficients of both endpoint squares. Pull out $-\gamma/2$ from the exponent and call the remaining coefficients of $x^2,y^2,xy$ respectively $D_x,D_y,D_{xy}$. For the initial endpoint the square term from the integral partially cancels the original coefficient.
+=fourheatx D_x=c_u/s_u-s_v/(s_us_{u+v}) :: @heatcoef and @fourheatsquare
+> =(c_us_{u+v}-s_v)/(s_us_{u+v}) :: common denominator
+> =\frac{c_us_uc_v+(c_u^2-1)s_v}{s_us_{u+v}} :: expand $s_{u+v}$
+> =\frac{c_us_uc_v+s_u^2s_v}{s_us_{u+v}} :: @fourhyper
+> =(c_uc_v+s_us_v)/s_{u+v} :: cancel $s_u$
+> =c_{u+v}/s_{u+v} :: @fourhyper
+The initial square has the ratio of hyperbolic cosine to hyperbolic sine at the combined duration. The final square starts from the other step and must give the same ratio, while the mixed term comes entirely from the integral.
+=fourheaty D_y=c_v/s_v-s_u/(s_vs_{u+v}) :: @heatcoef and @fourheatsquare
+> =(c_vs_{u+v}-s_u)/(s_vs_{u+v}) :: common denominator
+> =\frac{(c_v^2-1)s_u+c_vs_vc_u}{s_vs_{u+v}} :: expand $s_{u+v}$
+> =\frac{s_v^2s_u+c_vs_vc_u}{s_vs_{u+v}} :: @fourhyper
+> =(s_vs_u+c_vc_u)/s_{u+v} :: cancel $s_v$
+> =c_{u+v}/s_{u+v} :: @fourhyper
+> D_{xy}=-2s_us_v/(s_us_vs_{u+v}) :: mixed part of @fourheatsquare
+> =-2/s_{u+v} :: cancel
+The equality of the two square coefficients restores symmetry between the endpoints even for unequal durations. Combining them with the mixed coefficient puts the exponent in the form used for a single step.
+=fourheatexp C_0+B^2/(4A)=-\tfrac\gamma2(D_xx^2+D_yy^2+D_{xy}xy) :: coefficient definitions
+> =-\frac{\gamma}{2s_{u+v}}\big[(x^2+y^2)c_{u+v}-2xy\big] :: insert the three coefficients
+Both exponent and normalization now agree with the trial kernel at the sum of the durations and the original scale. In particular, appending another primitive step at fixed step length only adds one more copy of its dimensionless duration.
+=heatcomp \int_{\mathbb R} K_v^\gamma(y,q)K_u^\gamma(q,x)\,dq=K_{u+v}^\gamma(y,x) :: @heatmult and @fourheatexp match @kerneltrial
+> K^{(1)}=K_{u_\delta}^{\gamma_\delta} :: @fourslicematch
+> K^{(n+1)}(y,x)=\int_{\mathbb R}K_{u_\delta}^{\gamma_\delta}(y,q)K_{nu_\delta}^{\gamma_\delta}(q,x)dq :: @fourpath with induction hypothesis
+> =K_{(n+1)u_\delta}^{\gamma_\delta}(y,x) :: add the durations
+> K^{(n)}=K_{nu_\delta}^{\gamma_\delta}\quad(n\ge1) :: induction at fixed step
+Thus one kernel describes any finite number of steps. For example at $\omega\delta=1/2$ the hyperbolic cosine of the single duration is nine eighths and its positive hyperbolic sine is $\sqrt{17}/8$. For two steps the hyperbolic cosine is $(81+17)/64=49/32$, just over 1.53. Exercise 3 closes these two steps into a ring of Euclidean time.
+### Keeping the duration fixed
+!Result|The fixed-duration limit|For $t_{\rm E}>0$ and fixed oscillator parameters in A405–A406, $K^{(n)}$ with $\delta=t_{\rm E}/n$ converges to $K_{\omega t_{\rm E}}^{r\omega/\hbar}$ uniformly on bounded sets of endpoints. The limiting kernel will be tested on each energy state.
+Doubling the number of steps at fixed total time halves their length. The dimensionless duration of one step, however, was determined through a hyperbolic cosine, whose derivative vanishes at zero. The identities in @fourhyper at two equal arguments turn this condition into one for a hyperbolic sine, whose derivative at zero is one.
+=fourhalf \cosh u=\cosh^2(u/2)+\sinh^2(u/2) :: addition at two equal arguments
+> =1+2\sinh^2(u/2) :: difference of squares identity
+> 2\sinh^2(u_\delta/2)=\omega^2\delta^2/2 :: @fourslicematch
+> \sinh(u_\delta/2)=\omega\delta/2 :: positive root
+The hyperbolic sine of half the duration is proportional to the step length. Since $\sinh a\ge a$ for $a\ge0$ by its power series, $0<u_\delta\le\omega\delta$ and hence $u_\delta\to0$. The derivative at zero gives $\sinh a/a\to1$. This controls the duration per unit step length, the ratio that enters both the total duration and the scale.
+=heatlim \frac{u_\delta}{\delta}=\omega\frac{u_\delta/2}{\sinh(u_\delta/2)} :: @fourhalf
+> \longrightarrow\omega :: ratio at zero
+> nu_\delta=t_{\rm E}\frac{u_\delta}{\delta} :: $n\delta=t_{\rm E}$
+> \longrightarrow\omega t_{\rm E} :: fixed duration
+> \gamma_\delta=\frac r\hbar\frac{\sinh u_\delta}{u_\delta}\frac{u_\delta}{\delta} :: insert $u_\delta/u_\delta$ in @fourslicematch
+> \longrightarrow r\omega/\hbar :: limits of both factors
+In the limit the total parameter is the angular frequency times the Euclidean time and the scale is the mass times the angular frequency divided by the reduced Planck constant. For example at $\omega t_{\rm E}=1$ and $n=2$, the total parameter is $4\operatorname{asinh}(1/4)$ by inversion of @fourhalf, where $\operatorname{asinh}$ denotes the real inverse hyperbolic sine. This gives about 0.98987 compared with the limiting value of one. For sufficiently large $n$ both parameters lie between half and twice their respective positive limits. On this closed rectangle and any closed bounded endpoint box the formula @kerneltrial is continuous with a positive lower bound for its denominator. Uniform continuity on this compact set gives the claimed convergence. Integration against an initial wave extends beyond every bounded box, so the action of the limiting kernel still requires a separate argument.
+### Testing the oscillator states
+!Result|The oscillator heat operator|For a single oscillator under A307–A309 and A405, take $u=\omega t_{\rm E}$ and $\gamma=r\omega/\hbar$. On its closed span of occupation waves, @kerneltrial acts on each level $n$ by $e^{-(n+1/2)u}$. This identifies the operator represented by the limit in @heatlim.
+The energy basis gives a test of the limiting kernel $K$ with these parameters. The ground wave of §3.2 should retain its shape and acquire the damping set by its half quantum of energy. Its width is already fixed, leaving a positive constant $N$ to determine from the squared norm.
+=fourground [DEFINED] \psi_0(x)=N e^{-\gamma x^2/2} :: ground wave
+> 1=N^2\int_{\mathbb R}e^{-\gamma x^2}dx :: squared norm one
+> 1=N^2\sqrt{\pi/\gamma} :: @gaussian
+> N^2=\sqrt{\gamma/\pi} :: divide by the integral
+> N=(\gamma/\pi)^{1/4} :: positive root
+Dividing the scale by pi and taking the positive fourth root gives the amplitude at the center. The normalized wave is a Gaussian, so multiplying it by the kernel adds a square term in the initial position. Writing the exponent as $-Ax^2+Bx+C$ separates that change in width from the terms depending on the final position.
+=fourgroundexp A=\gamma c_u/(2s_u)+\gamma/2 :: add the coefficients of $-x^2$ from @kerneltrial and @fourground
+> A=\gamma(c_u+s_u)/(2s_u) :: common denominator
+> A=\gamma e^u/(2s_u)>0 :: hyperbolic definitions
+> B=\gamma y/s_u :: coefficient of x in @kerneltrial
+> C=-\gamma c_u y^2/(2s_u) :: term independent of x
+The quadratic coefficient is positive, which permits the integral @gaussian. Its constant multiplier combines with the kernel prefactor to determine the change in amplitude, provided the remaining exponential recovers the original shape.
+=fourgroundpref \sqrt{\frac\gamma{2\pi s_u}}\sqrt{\frac\pi A}=\sqrt{\frac\gamma{2s_u A}} :: combine kernel and integral factors by @gaussian
+> \sqrt{\frac\gamma{2s_u A}}=\sqrt{\frac\gamma{\gamma e^u}} :: substitute @fourgroundexp
+> \sqrt{\frac\gamma{\gamma e^u}}=e^{-u/2} :: positive square root
+The multiplier gives just the damping expected for the ground energy. The final position still enters in two places, directly in the constant term and through the shift of the Gaussian center. Their sum determines the width of the outgoing wave.
+=fourgroundrest B^2/(4A)=\frac{\gamma^2y^2}{4As_u^2} :: square B
+> B^2/(4A)=\frac{\gamma^2y^2}{4s_u^2}\frac{2s_u}{\gamma e^u} :: substitute reciprocal of A
+> B^2/(4A)=\frac{\gamma y^2}{2s_u}e^{-u} :: cancel common factors
+> C+B^2/(4A)=-\frac{\gamma y^2}{2s_u}(c_u-e^{-u}) :: insert C and factor
+> C+B^2/(4A)=-\frac{\gamma y^2}{2s_u}s_u :: $c_u-s_u=e^{-u}$
+> C+B^2/(4A)=-\gamma y^2/2 :: cancel $s_u$
+The outgoing exponential has the original width. Putting its normalization back in identifies the entire wave, including the size of its amplitude.
+=groundheat (K\psi_0)(y)=N\sqrt{\frac{\gamma}{2\pi s_u}}\sqrt{\frac\pi A}\,e^{C+B^2/(4A)} :: @gaussian
+> (K\psi_0)(y)=N e^{-u/2} e^{C+B^2/(4A)} :: @fourgroundpref
+> (K\psi_0)(y)=N e^{-u/2} e^{-\gamma y^2/2} :: @fourgroundrest
+> (K\psi_0)(y)=e^{-u/2}\psi_0(y) :: @fourground
+The ground wave has passed the test. Raising it by one level adds a full quantum of energy, so its Euclidean damping should acquire one extra factor for each raising operation.
+### Moving the raising operation through the integral
+In the position representation A405 the raising operation in @raising becomes $a_x^*=(\gamma x-\partial_x)/\sqrt{2\gamma}$. Here $\partial_x$ means differentiation at fixed $y$. If raising before the evolution is to agree up to a factor with raising afterward, a derivative acting on the initial wave has to be related to one acting on the output. Both derivatives can be studied on the kernel itself. Write $L$ for its exponent, so $K=\sqrt{\gamma/(2\pi s_u)}\,e^L$ with a prefactor independent of both endpoints.
+=fourheatgrad \partial_x L=-\frac{\gamma}{2s_u}(2xc_u-2y) :: differentiate $x^2$ and $-2yx$
+> \partial_x L=\frac\gamma{s_u}(y-c_ux) :: factor
+> \partial_x K=\frac\gamma{s_u}(y-c_ux)K :: chain rule
+> \partial_y L=-\frac{\gamma}{2s_u}(2yc_u-2x) :: differentiate $y^2$ and $-2yx$
+> \partial_y L=\frac\gamma{s_u}(x-c_uy) :: factor
+> \partial_y K=\frac\gamma{s_u}(x-c_uy)K :: chain rule
+Each derivative introduces a linear combination of the endpoints. Integration by parts would move the derivative on the initial wave onto the kernel and reverse its sign, while the output derivative would keep its original sign. The two combinations that would then occur differ by a single exponential factor.
+=raiseheat (\gamma x+\partial_x)K=\gamma xK+\frac\gamma{s_u}(y-c_ux)K :: @fourheatgrad
+> (\gamma x+\partial_x)K=\frac\gamma{s_u}[y+(s_u-c_u)x]K :: combine terms
+> (\gamma x+\partial_x)K=\frac\gamma{s_u}(y-e^{-u}x)K :: hyperbolic definitions
+> (\gamma y-\partial_y)K=\gamma yK-\frac\gamma{s_u}(x-c_uy)K :: @fourheatgrad
+> (\gamma y-\partial_y)K=\frac\gamma{s_u}[(s_u+c_u)y-x]K :: combine terms
+> (\gamma y-\partial_y)K=\frac\gamma{s_u}(e^uy-x)K :: hyperbolic definitions
+> e^{-u}(\gamma y-\partial_y)K=\frac\gamma{s_u}(y-e^{-u}x)K :: distribute the multiplier
+> \frac{\gamma x+\partial_x}{\sqrt{2\gamma}}K=e^{-u}\frac{\gamma y-\partial_y}{\sqrt{2\gamma}}K :: compare equal expressions and divide by the ladder normalization
+The exponential gives the required extra damping, provided that no boundary term survives and the output derivative passes through the integral. Large initial displacements could threaten both operations because the mixed term in the exponent can have either sign. A bound by separate Gaussians in the two endpoints avoids this dependence on sign.
+=fourdominant 2yx\le x^2+y^2 :: $(x-y)^2\ge0$
+> (y^2+x^2)c_u-2yx\ge(c_u-1)(x^2+y^2) :: subtract the bound
+> [DEFINED] d=\frac{\gamma(c_u-1)}{2s_u}>0 :: $u>0$ and $c_u>1$
+> L\le -d(x^2+y^2) :: multiply by the negative coefficient in @kerneltrial
+> [DEFINED] H=\sqrt{\gamma/(2\pi s_u)} :: kernel prefactor
+> 0<K(y,x)\le H e^{-dy^2}e^{-dx^2} :: exponentiate
+The kernel decays at least as fast as the product of the two Gaussians up to a fixed prefactor. On $|y|\le R$, @fourheatgrad together with @fourdominant bounds $|\partial_y K|$ by $\gamma H(|x|+c_u R)e^{-dx^2}/s_u$, and the bound for $|\partial_x K|$ uses $R+c_u|x|$ in place of $|x|+c_u R$. Every finite sum of oscillator waves is a polynomial times $e^{-\gamma x^2/2}$ because differentiation and multiplication by $x$ both preserve that form. Its derivative has the same form. For some constant $C_R$ and nonnegative integer $m$, all the resulting products with $K$ or its first derivatives are bounded by the expression on the left below. Half the decay of the Gaussian suffices to control the polynomial.
+=fourmajor C_R(1+|x|^m)e^{-(d+\gamma/2)x^2}\le C'_R e^{-(d+\gamma/2)x^2/2} :: absorb the polynomial into half the Gaussian
+The constant $C'_R$ is finite because a polynomial times a Gaussian tends to zero at infinity and is bounded on compact sets. The remaining Gaussian is integrable by @gaussian. On $[-X,X]$ in the input variable the boundary term after integration by parts has magnitude at most $2C'_R e^{-(d+\gamma/2)X^2/2}$, which tends to zero. For differentiation in $y$, take $R$ large enough to include all nearby values of $y$. The mean value theorem bounds the kernel difference quotient by the derivative bound there. As in @fourdiff the tails are uniformly small, and on bounded input intervals the difference quotients converge uniformly. These two estimates justify the two derivative operations needed to compare the initial and final raising operators.
+=fourmove (Ka^*\psi)(y)=\frac1{\sqrt{2\gamma}}\int_{\mathbb R}K(y,x)(\gamma x\psi(x)-\psi'(x))dx :: @raising in A405
+> (Ka^*\psi)(y)=\frac1{\sqrt{2\gamma}}\int_{\mathbb R}(\gamma xK+\partial_x K)\psi(x)dx :: integration by parts with @fourmajor
+> (Ka^*\psi)(y)=\frac{e^{-u}}{\sqrt{2\gamma}}\int_{\mathbb R}(\gamma yK-\partial_y K)\psi(x)dx :: @raiseheat
+> (Ka^*\psi)(y)=\frac{e^{-u}}{\sqrt{2\gamma}}(\gamma y-\partial_y)(K\psi)(y) :: pass the derivative through by @fourmajor
+> (Ka^*\psi)(y)=e^{-u}(a^* K\psi)(y) :: @raising in A405 when $K\psi$ lies in the finite span
+Under this condition, raising before evolution gives the raised output times the damping for one quantum. The ladder normalization is the same in both orders, so this relation propagates the ground-state calculation @groundheat up the ladder. Assume for the induction step that the multiplier on level $n$ is $e^{-(n+1/2)u}$. Then $K\psi_n$ belongs to the finite span, so the last line applies.
+=heatanswer K\psi_{n+1}=\frac{Ka^*\psi_n}{\sqrt{n+1}} :: normalized ladder in @occup
+> K\psi_{n+1}=\frac{e^{-u}a^*K\psi_n}{\sqrt{n+1}} :: @fourmove
+> K\psi_{n+1}=e^{-u}e^{-(n+1/2)u}\frac{a^*\psi_n}{\sqrt{n+1}} :: induction hypothesis
+> K\psi_{n+1}=e^{-u}e^{-(n+1/2)u}\psi_{n+1} :: @occup
+> K\psi_{n+1}=e^{-(n+1+1/2)u}\psi_{n+1} :: add exponents
+> K\psi_n=e^{-(n+1/2)u}\psi_n\quad(n\ge0) :: induction
+> K\psi_n=e^{-E_nt_{\rm E}/\hbar}\psi_n :: oscillator energy and $u=\omega t_{\rm E}$
+Every level is multiplied by the exponential of minus its energy times the Euclidean duration divided by the reduced Planck constant. This identifies the action on finite sums by linearity, but a wave with infinitely many occupied levels requires taking a norm limit.
+### Extending the integral to the oscillator space
+The closed span in A405 consists of limits in squared-integral norm of finite sums of these orthonormal waves. Write $\psi^{(m)}=\sum_{n=0}^m b_n\psi_n$ and $\psi=\lim_m\psi^{(m)}$. The squared norm is the integral of $|\psi|^2$ over the real line. Comparing the last few terms of two partial sums before and after evolution tests whether the small omitted part of the initial wave can grow in the output.
+=fourwavenorm \|\psi^{(p)}-\psi^{(m)}\|^2=\sum_{n=m+1}^p|b_n|^2\quad(p>m) :: orthonormality
+> \|\psi-\psi^{(m)}\|^2=\sum_{n>m}|b_n|^2 :: limit in p
+> \|K\psi^{(p)}-K\psi^{(m)}\|^2=\sum_{n=m+1}^p e^{-2(n+1/2)u}|b_n|^2 :: @heatanswer on finite sums
+> \|K\psi^{(p)}-K\psi^{(m)}\|^2\le\sum_{n=m+1}^p|b_n|^2 :: each multiplier is at most one
+Each multiplier has magnitude at most one, so the squared norm of an output tail cannot exceed that of the initial tail. The output sums therefore have a limit in the oscillator space. Whether the integral on the full initial wave gives that limit depends on its continuity in the input norm. For any square-integrable wave $f$, the separate Gaussian bounds in @fourdominant allow one integration at each endpoint.
+=fourbounded \left|\int_{\mathbb R} K(y,x)f(x)dx\right|^2\le\|f\|^2\int_{\mathbb R}|K(y,x)|^2dx :: Cauchy–Schwarz
+> |(Kf)(y)|^2\le\|f\|^2 H^2 e^{-2dy^2}\int_{\mathbb R} e^{-2dx^2}dx :: @fourdominant
+> |(Kf)(y)|^2\le\|f\|^2 H^2 e^{-2dy^2}\sqrt{\pi/(2d)} :: @gaussian
+> \|Kf\|^2\le\|f\|^2 H^2\sqrt{\pi/(2d)}\int_{\mathbb R}e^{-2dy^2}dy :: integrate over y
+> \|Kf\|^2\le\|f\|^2 H^2\pi/(2d) :: @gaussian
+The output norm is bounded by a fixed multiple of the input norm. In particular, taking $f=\psi-\psi^{(m)}$ makes the bound tend to zero by @fourwavenorm. The integral therefore produces the limit of the output sums on the closed span. With both the energy dependence and this extension established, the heat kernel of A405 has a position formula.
+=fourheatname K_{\rm heat}(y,x;t_{\rm E})=K_{\omega t_{\rm E}}^{r\omega/\hbar}(y,x) :: @heatanswer and @fourbounded
+The formula gives the limiting kernel a direct interpretation as Euclidean evolution. The convergence in @heatlim concerned kernel values on bounded endpoint sets, and the identification here used no operator convergence of the finite steps. For $\omega=\pi$ radians per second and $t_{\rm E}=(\log 2)/\pi$ seconds, $u=\log 2$. The multipliers of levels zero and one are $2^{-1/2}$ and $2^{-3/2}$, about 0.707 and 0.354. A measured frequency can set the angular frequency, while the chosen Euclidean time is a parameter in the calculation. These dimensionless multipliers are amplitudes before normalization.
+If the trap weakens at fixed positive duration, the free kernel should return. Both the scale and the hyperbolic sine vanish as the frequency decreases to zero, so the limit depends on their ratio.
+=fourfreelimit \frac{\gamma}{\sinh u}=\frac{r}{\hbar t_{\rm E}}\frac{\omega t_{\rm E}}{\sinh(\omega t_{\rm E})} :: insert parameters
+> \frac{\gamma}{\sinh u}\longrightarrow\frac{r}{\hbar t_{\rm E}} :: derivative of sinh at zero
+> c_u\longrightarrow1 :: continuity of cosh
+> (y^2+x^2)c_u-2yx\longrightarrow(y-x)^2 :: expand the square
+> K_u^\gamma(y,x)\longrightarrow\sqrt{\frac{r}{2\pi\hbar t_{\rm E}}}\exp\left[-\frac{r(y-x)^2}{2\hbar t_{\rm E}}\right] :: @kerneltrial
+
+The ratio tends to the mass divided by the product of the reduced Planck constant and the duration. The individual endpoint squares recombine with the mixed term into the squared separation, giving precisely the normalized free Gaussian in @fourfree with the coefficient in @fourwidth.
+## 4.3 | A cut through the cylinder
+### Closing a single oscillator
+The thermal trace sums the amplitude for every energy state to return to itself. In displacement coordinates a return path instead ends where it began, so it contributes on the diagonal $y=x$. Does integrating this diagonal over all possible starting points give the same partition function? Even when the coordinate returns to its starting point the potential can suppress the return amplitude at large displacement.
+!Result|The closed oscillator|For $\gamma>0,u>0$ in @kerneltrial the integral of the diagonal is $1/(2\sinh(u/2))$. Under A403 and A405 with $t_{\rm E}=\hbar\beta$ and $u=\omega t_{\rm E}$ this equals the thermal partition function.
+For a trapped oscillator the mixed term in the exponent now subtracts from two equal square terms. The sign of the remaining coefficient determines whether distant starting positions give a finite contribution.
+=fourdiag (x^2+x^2)c_u-2xx=2x^2(c_u-1) :: diagonal in @kerneltrial
+> K_u^\gamma(x,x)=\sqrt{\frac{\gamma}{2\pi s_u}}\exp\left[-\frac{\gamma(c_u-1)}{s_u}x^2\right] :: substitute and cancel two
+> [DEFINED] A_{\rm diag}=\frac{\gamma(c_u-1)}{s_u}>0 :: positive duration gives $c_u>1$ and $s_u>0$
+The return amplitude falls off as a Gaussian at every positive duration. Its width depends on the scale of displacements, so the integral over the starting point must combine that width with the prefactor of the kernel.
+=heatclosed \int_{\mathbb R} K_u^\gamma(x,x)\,dx=\sqrt{\frac{\gamma}{2\pi s_u}}\sqrt{\frac{\pi}{A_{\rm diag}}} :: @gaussian
+> =\sqrt{\frac{\gamma}{2\pi s_u}}\sqrt{\frac{\pi s_u}{\gamma(c_u-1)}} :: @fourdiag
+> =\frac1{\sqrt{2(c_u-1)}} :: combine the positive roots
+> =\frac1{\sqrt{4\sinh^2(u/2)}} :: @fourhalf
+> =\frac1{2\sinh(u/2)} :: positive argument
+> =\frac1{e^{u/2}-e^{-u/2}} :: definition of sinh
+> =\frac{e^{-u/2}}{1-e^{-u}} :: multiply numerator and denominator by $e^{-u/2}$
+The scale cancels and the answer depends only on the dimensionless duration. At the thermal duration $u=\omega\hbar\beta=b$, the last line gives exactly the geometric sum @geomtherm with the ground energy included. Since the cancellation holds at every positive scale, it also applies to the kernel of the $n$ finite slices in A406 before the limit.
+=fourclosedlimit \int_{\mathbb R}K^{(n)}(x,x)\,dx=\frac1{2\sinh(nu_\delta/2)} :: @heatcomp followed by @heatclosed at scale $\gamma_\delta$
+> \longrightarrow\frac1{2\sinh(\omega t_{\rm E}/2)} :: @heatlim and continuity away from zero
+Closing the finite steps gives the same limiting trace as closing the limiting kernel. Here the integral was evaluated before taking its limit, since convergence on bounded sets alone would leave the tails uncontrolled. At the one-kelvin setting of @fourcounter, the exact integral is $(1/\sqrt2)/(1-1/2)=\sqrt2$, about 1.414. An independent energy sum stopped at level nine should miss the contribution of every higher level.
+=fourshortsum \sum_{j=0}^{9}e^{-b(j+1/2)}=2^{-1/2}\sum_{j=0}^9 2^{-j} :: insert $b=\log2$
+> =2^{-1/2}\frac{1-2^{-10}}{1-1/2} :: finite sum in @geomtherm
+> =\sqrt2(1-2^{-10}) :: simplify the prefactor
+> Z_{\rm th}-\sum_{j=0}^{9}e^{-b(j+1/2)}=\sqrt2/1024 :: subtract from @heatclosed
+The dimensionless deficit of about 0.00138 is precisely the omitted tail. As the duration decreases toward zero, higher levels are less strongly suppressed and more of them contribute to the trace. The hyperbolic sine in the denominator of @heatclosed approaches zero, so the quality of its linear approximation after taking the reciprocal requires a remainder estimate. For $a=u/2$ in $(0,1]$, Taylor's theorem through order two gives some $0<\zeta<a$ in the remainder.
+=fourshort \sinh a=a+a^3\cosh(\zeta)/6 :: third derivative of sinh
+> \sinh a-a\le a^3\cosh(1)/6 :: monotonicity of cosh on positive arguments
+> 0\le1-\frac{a}{\sinh a}=\frac{\sinh a-a}{\sinh a} :: $\sinh a\ge a>0$
+> 1-\frac{a}{\sinh a}\le\frac{a^3\cosh(1)}{6\sinh a} :: numerator bound
+> 1-\frac{a}{\sinh a}\le\frac{a^2\cosh(1)}6 :: denominator bound
+> 0\le\frac1u-\frac1{2\sinh(u/2)}\le\frac{u\cosh(1)}{24} :: divide by u and use $a=u/2$
+The trace grows as the reciprocal of the dimensionless duration, with an absolute error bounded by a constant times that duration. A free coordinate has a different problem even at fixed positive time. Its return amplitude in @fourfreelimit is a positive constant on the entire real line, giving an integral $2X\sqrt{r/(2\pi\hbar t_{\rm E})}$ on $[-X,X]$ that increases without bound as the interval grows.
+### Joining two cuts
+Instead of describing one displacement, consider a whole ring and the states available to it at each Euclidean time. The ring sweeps out a cylinder. Let $s$ measure distance along the ring of circumference $L$ and let $v$ be the propagation speed, so the axial coordinate $vt_{\rm E}$ has units of length. A cut across the cylinder is a circle carrying a state of the ring. Each row below represents such a circle, with the seam at the identified points $s=0$ and $s=L$. Breaking the evolution into two pieces leaves one cut in common.
+=fourcut [DEFINED] \begin{array}{c|c|c}\text{time}&\text{seam}&\text{state index}\\\hline t_1+t_2&0\equiv L&k\ \text{final}\\ t_1&0\equiv L&j\ \text{shared}\\0&0\equiv L&i\ \text{initial}\end{array} :: positive durations $t_1,t_2$
+The first piece has an output $j$ at time $t_1$, and the second has an input at that same time. Sewing sets the input equal to $j$ and sums over a complete basis because no reading selects a state on the shared circle. [^5] An omitted state could remove an intermediate contribution, while the free coordinate just considered shows that even including all states need not give a finite trace. The following choice of systems allows both operations to be checked.
+!INPUT|A407|
+!Result|Sewing|With A407, contracting two cuts in a complete basis adds their positive Euclidean durations. Joining the remaining ends gives the trace. This permits cutting thermal evolution into two equal pieces.
+For a finite system write $K(t)=e^{-t\widehat H/\hbar}$, using $t$ here for a Euclidean duration. The Hamiltonian is the same on the two pieces, so a state of definite energy retains that energy on passing from one to the other.
+=fourenergyjoin K(t_2)K(t_1)\ket n=e^{-t_1E_n/\hbar}K(t_2)\ket n :: first duration by @fourimag
+> =e^{-t_1E_n/\hbar}e^{-t_2E_n/\hbar}\ket n :: second duration
+> =e^{-(t_1+t_2)E_n/\hbar}\ket n :: add exponents
+> =K(t_1+t_2)\ket n :: spectral definition
+The scalar factors multiply to give the amplitude at the sum of the durations. This establishes equality of the operators on an energy basis, but the state labels on a cut may refer to any orthonormal basis. Summing over the middle index inserts the operator that projects onto the span of that basis.
+=sewfinite \sum_j\langle k|K(t_2)|j\rangle\langle j|K(t_1)|i\rangle=\left\langle k\left|K(t_2)\left(\sum_j\ket j\bra j\right)K(t_1)\right|i\right\rangle :: linearity
+> =\langle k|K(t_2)\mathbf1 K(t_1)|i\rangle :: resolution of the identity on the shared cut
+> =\langle k|K(t_2)K(t_1)|i\rangle :: remove identity
+> =\langle k|K(t_1+t_2)|i\rangle :: @fourenergyjoin
+Completeness makes the projection the identity, so the amplitude between fixed end states does not depend on the choice of intermediate basis. An empty cylinder has no observable inserted. Between two copies of the same normalized ground state its amplitude is $e^{-(t_1+t_2)E_0/\hbar}$. Closing the cylinder also makes time periodic. A trace includes every possible common end state, so choose the same basis on the two ends, impose $k=i$ and sum over $i$.
+=fourcloseends \sum_i\langle i|K(t_1+t_2)|i\rangle=\Tr K(t_1+t_2) :: trace
+> =\sum_n e^{-(t_1+t_2)E_n/\hbar} :: evaluate in the energy basis
+> =Z_{\rm th}(\beta)\quad(t_1+t_2=\hbar\beta) :: @gibbs
+The closed cylinder gives the partition function when the durations add to the thermal duration. Adding a constant $C$ to every energy multiplies both the empty ground-state amplitude and the full trace by the same scalar $e^{-(t_1+t_2)C/\hbar}$. The factor cancels on dividing by the trace at that duration and remains in an unnormalized amplitude.
+### Which modes are counted
+A finite ring model can retain one oscillator for each of a finite number $d$ of independent standing waves, with the uniform displacement fixed as in A309. A basis index in this case of A407 is a tuple $\mathbf n=(n_1,\ldots,n_d)$ of nonnegative occupation numbers, and each angular frequency $\omega_j$ is positive. Even one mode has infinitely many levels. Since the energies are nonnegative the multipliers at any duration $t>0$ are at most one, so @fourenergyjoin passes from finite lists to their limits by the tail argument in @fourwavenorm. The sum on a shared cut in an arbitrary complete basis also needs a convergence check. Write $v_j=\langle j|K(t_1)|i\rangle$ and $w_j=\langle j|K(t_2)|k\rangle$. Since the Euclidean multipliers are real, the second amplitude in the product with $v_j$ is the complex conjugate of $w_j$.
+=fourcutbound \sum_{j=1}^m|\bar w_j v_j|\le\left(\sum_{j=1}^m|w_j|^2\right)^{1/2}\left(\sum_{j=1}^m|v_j|^2\right)^{1/2} :: Cauchy–Schwarz
+> \le\|K(t_2)\ket k\|\,\|K(t_1)\ket i\| :: orthogonal projection onto m basis vectors cannot increase length
+> \le1 :: multipliers bounded by one
+The sums of absolute values increase to a limit no greater than one. The projections converge to the identity on each input by completeness, giving @sewfinite in the limit. Closing the ends introduces another sum that the bound for a single pair of end states cannot control. In the energy basis, independence separates the modes if every occupation is first bounded by the same cutoff $M$. Write $E^{(j)}_n=\hbar\omega_j(n+1/2)$ for each mode energy.
+=fourproduct [ASSUMED] E_{\mathbf n}=\sum_{j=1}^d E^{(j)}_{n_j} :: independence, A407
+> e^{-\beta E_{\mathbf n}}=\prod_{j=1}^d e^{-\beta E^{(j)}_{n_j}} :: exponential of a sum
+> \sum_{0\le n_j\le M} e^{-\beta E_{\mathbf n}}=\prod_{j=1}^d\sum_{n=0}^M e^{-\beta E^{(j)}_n} :: finite distributive law
+> Z_{\rm th}=\prod_{j=1}^d\frac{e^{-\beta\hbar\omega_j/2}}{1-e^{-\beta\hbar\omega_j}} :: limit in each of d factors by @geomtherm
+The result is a finite product of convergent single-mode traces. Every finite set of occupation tuples fits in some cutoff box, so positivity makes the limit the full sum. In another complete orthonormal basis $\ket i$ the diagonal entries need no longer equal individual thermal weights. Expanding in the energy basis expresses each entry as a sum of weights times squared overlaps.
+=fourtracebasis \sum_i\langle i|K(\hbar\beta)|i\rangle=\sum_i\sum_{\mathbf n} e^{-\beta E_{\mathbf n}}|\langle i|\mathbf n\rangle|^2 :: expand in the energy basis
+> =\sum_{\mathbf n}e^{-\beta E_{\mathbf n}}\sum_i|\langle i|\mathbf n\rangle|^2 :: nonnegative terms
+> =\sum_{\mathbf n}e^{-\beta E_{\mathbf n}} :: completeness in i
+> =Z_{\rm th} :: @fourproduct
+The trace is unchanged. The two orders give the same sum because both are the supremum of the sums over finite rectangles of indices and each finite set of terms lies in a rectangle. With two independent modes at $b=\log2$ each, the trace is $\sqrt2\sqrt2=2$. For infinitely many modes this finite product argument gives no control of the limit. An annulus, the region between two nested closed curves, would also need a prescription for the operations on both boundaries and convergence when changing the cut.
+### Preparing a pure state on two copies
+Closing the two ends sums over their common state and leaves only a number. Keeping them open instead gives a matrix with one state index at each end. Chapter 2 allows such a matrix to be read as the coefficients of a pure state on two systems. What duration would give a thermal state to an observer who can see only one of them?
+!Result|The state on a single cut|Under A203 and A407, use the matrix of the half-duration evolution divided by $\sqrt{Z_{\rm th}}$ as a vector on the system and a conjugate copy. Its left density is the Gibbs state and its right density the conjugate Gibbs state. This construction is a thermal purification, a pure preparation with a thermal reduced state. [^6]
+For a single duration $t$ the matrix entries enter the squared norm through their absolute squares, so the exponent doubles. To recover $\beta E_n$ for every energy choose $2t/\hbar=\beta$, giving half the thermal duration $t=\hbar\beta/2$. In the energy basis the matrix is diagonal. Put the conjugate basis on the copy and use a bar on a ket to label its conjugate.
+=fourhalfmatrix \langle m|K(\hbar\beta/2)|n\rangle=e^{-\beta E_n/2}\langle m|n\rangle :: @fourenergyjoin
+> =e^{-\beta E_n/2}\delta_{mn} :: orthonormality
+> [DEFINED] d_n=\frac{e^{-\beta E_n/2}}{\sqrt{Z_{\rm th}}} :: positive normalized amplitude
+> [DEFINED] M_{mn}=d_n\delta_{mn} :: divide the matrix by $\sqrt{Z_{\rm th}}$
+Only matching energy basis labels have nonzero amplitudes. If their squared magnitudes indeed sum to one, the two open ends specify a normalized vector with perfectly matched labels.
+=thermalpair \ket{\Psi_\beta}=\sum_{m,n} M_{mn}\ket m\otimes\ket{\bar n} :: matrix to vector, A203
+> =\sum_n d_n\ket n\otimes\ket{\bar n} :: diagonal entries in @fourhalfmatrix
+> =Z_{\rm th}^{-1/2}\sum_n e^{-\beta E_n/2}\ket n\otimes\ket{\bar n} :: substitute amplitudes
+> \langle\Psi_\beta|\Psi_\beta\rangle=\sum_{m,n}d_m d_n\langle m|n\rangle\langle\bar m|\bar n\rangle :: tensor inner product and real coefficients
+> =\sum_{m,n}d_m d_n\delta_{mn}\langle\bar m|\bar n\rangle :: first inner product
+> =\sum_{m,n}d_m d_n\delta_{mn}\delta_{mn} :: conjugate basis inner product
+> =\sum_n d_n^2 :: only the diagonal remains
+> =Z_{\rm th}^{-1}\sum_n e^{-\beta E_n} :: square the amplitudes
+> =1 :: partition sum
+The squared amplitudes sum to one because the full thermal trace appears in the numerator. For infinitely many levels start with finite partial sums. The omitted squared length tends to zero by @fourproduct. The unnormalized finite partial sums give reduced matrices missing exactly that diagonal tail mass, so expectation values of any bounded reading converge, with error at most its norm times that mass. For the observer on the left, tracing out the copy pairs the copied basis vectors in an inner product.
+=fourleft \varrho_{\rm left}=\sum_{m,n}d_m d_n\ket m\bra n\langle\bar n|\bar m\rangle :: trace over the copy
+> =\sum_{m,n}d_m d_n\ket m\bra n\delta_{mn} :: copied basis
+> =\sum_n d_n^2\ket n\bra n :: sum over m
+> =\sum_n q_n\ket n\bra n :: @gibbs and @fourhalfmatrix
+> =\varrho_\beta :: spectral decomposition
+Orthogonality removes every off-diagonal term and leaves the Gibbs weights on the left. The observer on the right traces out the original, so the surviving projectors must now be expressed in the conjugate basis.
+=fourright \varrho_{\rm right}=\sum_{m,n}d_m d_n\langle n|m\rangle\ket{\bar m}\bra{\bar n} :: trace over the original
+> =\sum_{m,n}d_m d_n\delta_{mn}\ket{\bar m}\bra{\bar n} :: original basis
+> =\sum_n d_n^2\ket{\bar n}\bra{\bar n} :: sum over m
+> =\sum_n q_n\ket{\bar n}\bra{\bar n} :: squared amplitudes
+> =\overline{\varrho_\beta} :: conjugate spectral decomposition
+The right density is the conjugate Gibbs state with exactly the same probabilities. For the two-level example of @fourlevels at $\beta E=\log2$ the excited weight is half the ground weight, but it is the square roots of their normalized values that enter the vector.
+=fourpairtwo M=\frac1{\sqrt{1+1/2}}\begin{pmatrix}1&0\\0&1/\sqrt2\end{pmatrix} :: @fourhalfmatrix
+> M=\begin{pmatrix}\sqrt{2/3}&0\\0&\sqrt{1/3}\end{pmatrix} :: divide entries
+> \ket{\Psi_\beta}=\sqrt{2/3}\ket{0\bar0}+\sqrt{1/3}\ket{1\bar1} :: @thermalpair with adjacent labels for a tensor product
+The paired amplitudes are the square roots of two thirds and one third. The use of the conjugate copy can be tested without changing either projector. Replacing the energy ket $\ket1$ by $\mathrm i\ket1$ changes its copied ket by $-\mathrm i$, so the multiplier of $\ket{1\bar1}$ is $\mathrm i(-\mathrm i)=1$. Using the same phase on both copies would change that coefficient by $\mathrm i^2=-1$ despite the unchanged matrix.
+For two spins use the local projectors of A03 on one side and the identity on the other. The two-level detector on either side sees the excited state with probability one third and mean energy $E/3$, as in the example following @fourlevels. The original oscillator counter at $b=\log2$ sees $q_n=2^{-n-1}$, giving one half for zero quanta, one quarter for one quantum and the remaining quarter for higher occupations. In either experiment the joint preparation could instead choose a common index $n$ at random with probabilities $q_n$ and send the two corresponding basis states. Every measurement on just one side has the same distribution in these two preparations. A joint observable $X$ exchanging the two components of @fourpairtwo tests their coherence because each exchanged component overlaps the other term of the original vector.
+=fourjoint [DEFINED] X=\ket{0\bar0}\bra{1\bar1}+\ket{1\bar1}\bra{0\bar0} :: each term is the adjoint of the other
+> X\ket{\Psi_\beta}=\sqrt{2/3}\ket{1\bar1}+\sqrt{1/3}\ket{0\bar0} :: @fourpairtwo and orthogonality
+> \langle\Psi_\beta|X|\Psi_\beta\rangle=2\sqrt{2/3}\sqrt{1/3} :: take the inner product with @fourpairtwo
+> =2\sqrt2/3 :: combine roots
+The coherent pair gives a mean of about 0.943, while the random mixture gives zero because both diagonal entries of $X$ vanish. Only a measurement on the pair can distinguish these preparations.
+### Cooling the doubled state
+As the temperature falls, each higher level has a smaller weight relative to the ground state. With infinitely many levels, the disappearance of each separate term would leave the total weight of all excitations in question. A gap gives a common rate of suppression, and a finite trace at one temperature provides an initial bound on the sum. Retaining a single pair in the limit also requires a single ground state.
+!INPUT|A408|
+!Result|Cooling the doubled state|Under A407–A408 the normalized vector in @thermalpair converges in norm to the unique ground pair as $\Theta$ tends to zero through positive temperatures. The spectral gap sets a scale for suppressing excited amplitudes.
+Let $g>0$ be the spectral gap, a lower bound for $E_n-E_0$ for every excited level, and choose $\beta_0>0$ with finite trace. At $\beta\ge\beta_0$ write $R_\beta$ for the total excited weight relative to the ground weight. Splitting the inverse temperature into its initial value and the increase due to cooling separates the summable part of each weight from the part bounded using the gap.
+=fourcold [DEFINED] R_\beta=\sum_{n>0}e^{-\beta(E_n-E_0)} :: divide each weight by $e^{-\beta E_0}$
+> R_\beta=\sum_{n>0}e^{-(\beta-\beta_0)(E_n-E_0)}e^{-\beta_0(E_n-E_0)} :: split the exponent
+> R_\beta\le e^{-(\beta-\beta_0)g}\sum_{n>0}e^{-\beta_0(E_n-E_0)} :: gap and $\beta\ge\beta_0$
+> R_\beta\le e^{-(\beta-\beta_0)g}e^{\beta_0 E_0}\sum_{n>0}e^{-\beta_0 E_n} :: factor the energy shift
+> R_\beta\le e^{-(\beta-\beta_0)g}e^{\beta_0 E_0} Z_{\rm th}(\beta_0) :: include the ground term
+> R_\beta\longrightarrow0 :: exponential decay and A408
+The total relative weight goes to zero at least exponentially in the increase of inverse temperature. Dividing numerator and denominator of the ground probability by the ground weight gives $d_0^2=1/(1+R_\beta)$. Because the ground amplitude is real and positive, this probability also controls the distance to the particular ground vector used in the preparation.
+=fourpairnorm \big\|\ket{\Psi_\beta}-\ket{0\bar0}\big\|^2=2-2d_0 :: two unit vectors with real overlap
+> \le2-2d_0^2 :: $0\le d_0\le1$
+> =\frac{2R_\beta}{1+R_\beta} :: substitute the squared ground amplitude
+> \le2R_\beta :: denominator at least one
+> \longrightarrow0 :: @fourcold
+The normalized vector therefore approaches the unique ground pair in norm. For an oscillator at $b=\log 4$ the gap is $\hbar\omega$ and $d_0^2=1-1/4=3/4$. A ground probability of three quarters still gives a squared distance of $2-\sqrt3$, about 0.268. Two equally weighted ground levels would retain both terms at zero temperature, outside A408.
+
+## exercises | Exercises
+### 1. A counter that saturates
+The counter gives the same signal for two or more quanta. In the opening experiment find the probability of this signal and the mean occupation conditioned on seeing it.
+### 2. A change of energy origin
+Raise every energy of the oscillator by $\hbar\omega/2$. Compute the new trace, mean energy and ground-state probability at $b=\log2$. Show explicitly what happens to the normalized doubled vector.
+### 3. Two short steps
+Take $t_{\rm E}=1/\omega$ and $n=2$ in @primitive. Compute the finite closed integral and compare with the limiting trace to three decimals. Use $\cosh u_\delta=1+\omega^2\delta^2/2$.
+### 4. A misplaced cut
+Construct a normalized pure vector using propagation through one quarter of the original thermal duration in place of one half. Find the temperature of its reduced state. At the original $b=\log2$, what is the new probability of at least one quantum?
+## solutions | Worked solutions
+<details><summary>1. A counter that saturates</summary>
+The event groups together levels $2,3,\ldots$. An ideal counter still sees every one of those levels in this group.
+=saturate \Pr(n\ge2)=\sum_{n=2}^\infty(1-z)z^n :: @geomtherm
+> =\sum_{m=0}^\infty(1-z)z^{m+2} :: shift to $m=n-2$
+> =z^2\sum_{m=0}^\infty(1-z)z^m :: factor two powers
+> =z^2 :: normalization
+> =1/4 :: $z=1/2$
+=foursaturate \Pr(n=m+2\mid n\ge2)=q_{m+2}/z^2\quad(m\ge0) :: divide by the event probability
+> =(1-z)z^{m+2}/z^2 :: @geomtherm
+> =(1-z)z^m :: cancel the common powers
+> \mathbb E[n\mid n\ge2]=\sum_{m=0}^\infty(m+2)(1-z)z^m :: conditional mean
+> =\sum_{m=0}^\infty m q_m+2\sum_{m=0}^\infty q_m :: distribute with the shifted law
+> =\frac z{1-z}+2\sum_{m=0}^\infty q_m :: @thermalenergy
+> =\frac z{1-z}+2 :: normalization
+> =1+2 :: $z=1/2$
+> =3 :: mean number of quanta within the group
+</details>
+<details><summary>2. A change of energy origin</summary>
+Use a prime for the new quantities.
+=fourshift [DEFINED] E'_n=E_n+\hbar\omega/2 :: common shift
+> e^{-\beta E'_n}=e^{-b/2}e^{-\beta E_n} :: exponential of the sum
+> Z'_{\rm th}=e^{-b/2}Z_{\rm th} :: sum over n
+> Z'_{\rm th}=\sqrt2/\sqrt2 :: $b=\log2$ and @heatclosed
+> Z'_{\rm th}=1 :: cancellation
+> q'_n=\frac{e^{-b/2}e^{-\beta E_n}}{e^{-b/2}Z_{\rm th}} :: divide by the shifted trace
+> q'_n=q_n :: cancel the common scalar
+> q'_0=1/2 :: @geomtherm
+> U'_{\rm th}=\sum_n q_n(E_n+\hbar\omega/2) :: same probabilities at shifted energies
+> U'_{\rm th}=U_{\rm th}+\frac{\hbar\omega}2\sum_n q_n :: distribute
+> U'_{\rm th}=U_{\rm th}+\hbar\omega/2 :: normalization
+> U'_{\rm th}=3\hbar\omega/2+\hbar\omega/2 :: @fourcounter
+> U'_{\rm th}=2\hbar\omega :: add the two energies
+For a vector coefficient use half the exponent.
+=fourshiftpair d'_n=\frac{e^{-\beta E_n/2}e^{-b/4}}{\sqrt{Z'_{\rm th}}} :: shifted energy in @fourhalfmatrix
+> d'_n=\frac{e^{-\beta E_n/2}e^{-b/4}}{\sqrt{Z_{\rm th}}e^{-b/4}} :: positive square root of the shifted trace
+> d'_n=d_n :: cancel the common scalar
+> \ket{\Psi'_\beta}=\ket{\Psi_\beta} :: @thermalpair term by term
+</details>
+<details><summary>3. Two short steps</summary>
+Let $Z_2$ denote the diagonal integral for two slices and $Z_\infty$ the fixed-duration limit.
+=fourtwostep \delta=1/(2\omega) :: divide the duration into two
+> \omega\delta=1/2 :: multiply by frequency
+> \cosh u_\delta=1+(1/2)^2/2 :: @fourslicematch
+> =9/8 :: evaluate
+> \sinh^2 u_\delta=(9/8)^2-1 :: @fourhyper
+> =17/64 :: subtract
+> \sinh u_\delta=\sqrt{17}/8 :: positive root
+> Z_2=1/(2\sinh u_\delta) :: @fourclosedlimit at two steps
+> =4/\sqrt{17} :: substitute the hyperbolic sine
+> \simeq0.970 :: three decimal places
+> Z_\infty=1/(2\sinh(1/2)) :: @heatclosed at $u=1$
+> =1/(e^{1/2}-e^{-1/2}) :: definition
+> \simeq0.960 :: three decimal places
+> Z_2-Z_\infty\simeq+0.01063 :: subtract before rounding
+Both traces are dimensionless. The two-step approximation overestimates the limiting trace.
+</details>
+<details><summary>4. A misplaced cut</summary>
+The shorter amplitude comes from $t=\hbar\beta/4$. Write the unnormalized vector as $\ket W$.
+=quartercut \ket W=\sum_n e^{-\beta E_n/4}\ket n\otimes\ket{\bar n} :: @fourhalfmatrix at a quarter duration
+> \langle W|W\rangle=\sum_n(e^{-\beta E_n/4})^2 :: orthonormal product states
+> =\sum_n e^{-\beta E_n/2} :: square each entry
+> =Z_{\rm th}(\beta/2) :: @geomtherm at half inverse temperature
+> \ket{\Psi_{\beta/2}}=\frac{\ket W}{\sqrt{Z_{\rm th}(\beta/2)}} :: normalize
+> \ket{\Psi_{\beta/2}}=Z_{\rm th}(\beta/2)^{-1/2}\sum_n e^{-\beta E_n/4}\ket n\otimes\ket{\bar n} :: insert the vector
+=fourquarterstate \varrho_{\rm left}=\frac1{Z_{\rm th}(\beta/2)}\sum_n e^{-\beta E_n/2}\ket n\bra n :: trace the copy as in @fourleft
+> =\varrho_{\beta/2} :: @gibbs
+> \Theta'=\frac1{k_{\rm B}(\beta/2)} :: A402
+> =\frac2{k_{\rm B}\beta} :: simplify
+> =2\Theta :: original temperature
+> \Pr_{\beta/2}(n\ge1)=e^{-b/2} :: @geomtherm at the new temperature
+> =1/\sqrt2 :: $b=\log2$
+> \simeq0.7071 :: probability of a nonempty reading
+</details>

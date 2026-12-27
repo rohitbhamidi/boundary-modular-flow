@@ -1,0 +1,802 @@
+# Modular theory
+A detector reports level one on four fifths of the preparations and level two on one fifth. An operation that accepts only level two and transfers it to level one succeeds on one trial in five. Running the opposite operation on a fresh sample accepts four trials in five. Both transfers act with amplitude one on the level they accept. The difference comes entirely from the state before the transfer.
+## 10.3 | The modular operator
+### Turning a transition around
+Represent the transition by the matrix unit $e_{12}=\ket1\bra2$ of Chapter 10A. The adjoint $e_{21}$ effects the reverse transition. Comparing their rates involves both the operation and the preparation. The matrix inner product of @matrixip lets the preparation itself enter as a vector, with the success probabilities given by squared lengths.
+!INPUT|A1040|
+Write $\varrho$ for the density and use its positive square root as the matrix representative $\Omega$. A matrix $a$ acts by left multiplication $L_aY=aY$. The length of the representative and the expectation of the operation can both be read from traces.
+=tcreading [DEFINED] \Omega=\varrho^{1/2} :: A1040, positive square root
+> \|\Omega\|^2=\Tr(\Omega^*\Omega) :: @matrixip
+> =\Tr\varrho :: positive square root squared
+> =1 :: A1040
+> \langle\Omega,L_a\Omega\rangle=\Tr(\varrho^{1/2}a\varrho^{1/2}) :: @matrixip and left action
+> =\Tr(\varrho^{1/2}\varrho^{1/2}a) :: cycle the final factor
+> =\Tr(\varrho a) :: square the root
+This is the original mean. The vector representing the output of $a$ is the matrix $Y=a\Omega$. Recovering $a$ requires division on the right, since in a density eigenbasis the initial preparation multiplies each column by the square root of its population. Taking the adjoint then moves the inverse to the left.
+=tcreverse Y=a\varrho^{1/2} :: matrix of the output
+> Y\varrho^{-1/2}=a :: right inverse by A1040
+> a^*=(Y\varrho^{-1/2})^* :: take adjoints
+> =\varrho^{-1/2}Y^* :: reverse order and use self-adjointness
+> a^*\Omega=\varrho^{-1/2}Y^*\varrho^{1/2} :: restore the initial preparation
+Every matrix $Y$ is obtained, since multiplying the recovered $a$ by $\Omega$ returns $Y$. This is cyclicity, and uniqueness of the recovered operation gives separation. The reversal $\mathsf S$ sending $Y$ to $a^*\Omega$ is antilinear, meaning additive with scalar coefficients conjugated, and it can change lengths. The map $\mathsf J$ taking a matrix to its adjoint also conjugates coefficients but leaves lengths unchanged. We will use this distinction throughout. [^1]
+=tcflip [DEFINED] \mathsf JY=Y^* :: matrix adjoint
+> \mathsf J^2Y=(Y^*)^* :: apply twice
+> =Y :: adjoint involution
+> \langle\mathsf JX,\mathsf JY\rangle=\Tr(XY^*) :: @matrixip
+> =\Tr(Y^*X) :: cyclicity of the trace
+> =\langle Y,X\rangle :: @matrixip
+Thus $\mathsf J$ is antiunitary, an onto antilinear map reversing the entries of the inner product. The change of length in the reversal can be isolated by following it by $\mathsf J$. In the density eigenbasis denote the strictly positive eigenvalues by $p_j$. Each matrix unit is an input of unit length, and distinct units are perpendicular by @matrixip. Left multiplication by a diagonal matrix selects its row value and right multiplication selects its column value.
+=tcgain \mathsf J\mathsf S Y=(\varrho^{-1/2}Y^*\varrho^{1/2})^* :: @tcreverse and @tcflip
+> =\varrho^{1/2}Y\varrho^{-1/2} :: reverse the product
+> \mathsf J\mathsf S e_{jk}=\sqrt{p_j}\,e_{jk}\varrho^{-1/2} :: row value
+> =\sqrt{p_j/p_k}\,e_{jk} :: column value
+> (\mathsf J\mathsf S)^2 e_{jk}=(p_j/p_k)e_{jk} :: square the multiplier
+All the multipliers before squaring are positive. The operator obtained by squaring them is called the modular operator, written $\nabla$. It multiplies an entry by the probability of its final label divided by that of its initial label. Its positive square root $h$, called the Tomita modulus, changes lengths by the factors in @tcgain. This gives the promised separation of the two operations.
+=tabletomita \mathsf S Y=a^*\Omega :: reversal of $Y=a\Omega$
+> =\varrho^{-1/2}Y^*\varrho^{1/2} :: @tcreverse
+> \mathsf J Y=Y^* :: @tcflip
+> [DEFINED] \nabla=(\mathsf J\mathsf S)^2 :: squared positive multiplier in @tcgain
+> \nabla Y=\varrho Y\varrho^{-1} :: row and column factors on the basis
+> [DEFINED] h=\nabla^{1/2} :: positive square root
+> h=\mathsf J\mathsf S :: @tcgain on the orthonormal matrix units
+> \mathsf J h=\mathsf S :: @tcflip
+The inverse density acts on the right. In the two-state calculation of §10.4 following @spatialform the left density will instead encode the numerator state. In that table formula only the right density is inverted. The support convention when a state has missing outcomes is given at @relativezero. The present calculation has one strictly positive density on both sides.
+For the initial detector take the density diagonal in the detector basis. The graph of reversal consists of input and output pairs $(a\Omega,a^*\Omega)$. The pair for $e_{12}$ gives an independent check on the ratio of the two counting frequencies.
+=tcspin e_{12}\Omega=\sqrt{1/5}\,e_{12} :: second column
+> \|e_{12}\Omega\|^2=1/5 :: unit matrix element
+> \mathsf S(e_{12}\Omega)=e_{21}\Omega :: adjoint transition
+> =\sqrt{4/5}\,e_{21} :: first column
+> \|e_{21}\Omega\|^2=4/5 :: unit matrix element
+> \frac{\|e_{21}\Omega\|^2}{\|e_{12}\Omega\|^2}=\frac{4/5}{1/5} :: compare squared lengths
+> =4 :: divide
+The squared length grows by four and the length by two, exactly the eigenvalues of $\nabla$ and $h$ on $e_{12}$. Equal populations give one for both ratios. If the second population vanished, the first vector in the graph pair would be zero but the second would have length one. Then even zero input would have two candidate outputs, since the zero operation also gives zero input.
+### The clock of the state
+Real powers of the ratio can change the magnitudes of entries. An imaginary power of a positive number $r$ is $r^{\mathrm i t}=e^{\mathrm i t\log r}$ for real $t$, a phase. The logarithm in A202 is real on these positive numbers. Applying these phases to the matrix units gives a unitary motion with a dimensionless time parameter. To find what a detector operation looks like at this time, apply the inverse motion to a table first, perform the operation and apply the forward motion. Compare this effect with putting $\mathsf J$ on both sides of the operation.
+=tableflow \mathsf J L_a\mathsf J Y=\mathsf J(aY^*) :: adjoint then left multiplication
+> =(aY^*)^* :: @tcflip
+> =Ya^* :: reverse the two factors
+> \nabla^{\mathrm i t}e_{jk}=(p_j/p_k)^{\mathrm i t}e_{jk} :: @tabletomita
+> =p_j^{\mathrm i t}p_k^{-\mathrm i t}e_{jk} :: subtract real logarithms
+> \nabla^{\mathrm i t}Y=\varrho^{\mathrm i t}Y\varrho^{-\mathrm i t} :: row and column actions on the basis
+> \nabla^{\mathrm i t} L_a\nabla^{-\mathrm i t}Y=\nabla^{\mathrm i t} L_a(\varrho^{-\mathrm i t}Y\varrho^{\mathrm i t}) :: use the inverse motion
+> =\nabla^{\mathrm i t}(a\varrho^{-\mathrm i t}Y\varrho^{\mathrm i t}) :: left action
+> =\varrho^{\mathrm i t}a\varrho^{-\mathrm i t}Y\varrho^{\mathrm i t}\varrho^{-\mathrm i t} :: forward motion
+> =\varrho^{\mathrm i t}a\varrho^{-\mathrm i t}Y :: cancel the last adjacent pair
+Conjugation by the antiunitary exchanges left multiplication with right multiplication by the adjoint. Right multiplication commutes with every left multiplication by associativity, and all the commuting operations arise this way by the block comparison after @localblocks. Put the column label first and the row label second in that comparison. Left multiplication acts on the second label and the remaining block acts on the first, as the transpose of a right multiplier. The modular motion retains a left multiplier. A relative phase between the two levels changes matrix elements between them even though every diagonal reading is fixed. The direction of modular time depends on the chosen sign in the phase, and the probabilities do not specify how many seconds the parameter represents. Exercise 1 computes a sign reversal for the two levels.
+### The thermal duration on the clock of the state
+The missing scale is available if the preparation is a Gibbs state at a known temperature. In the finite detector of A1040 take the Hamiltonian $\widehat H$ of @gibbs with energy eigenvalues $E_j$, and use the positive inverse temperature $\beta=1/(k_{\rm B}\Theta)$ of A402. Write $a_{\rm lab}(\tau)$ for the Heisenberg motion of an operation at laboratory time $\tau$ in seconds, with the sign of Chapter 3. Write $\sigma_t(a)$ for the left multiplier in @tableflow at dimensionless modular time $t$.
+=tcgibbslog [DEFINED] a_{\rm lab}(\tau)=e^{\mathrm i\widehat H\tau/\hbar}a e^{-\mathrm i\widehat H\tau/\hbar} :: Heisenberg convention
+> \log\varrho_\beta=-\beta\widehat H-(\log Z_{\rm th})\mathbf1 :: @gibbs in the energy basis
+> \varrho_\beta^{\mathrm i t}=e^{\mathrm i t(-\beta\widehat H-(\log Z_{\rm th})\mathbf1)} :: imaginary power
+> =e^{-\mathrm i t\log Z_{\rm th}}e^{-\mathrm i t\beta\widehat H} :: scalar commutes with the Hamiltonian
+The first phase is the same for every level. Its inverse enters on the other side of the operation, so normalization cannot affect the clock. Comparing the remaining phases with the laboratory ones determines the direction as well as the scale.
+=tcgibbsclock \sigma_t(a)=\varrho_\beta^{\mathrm i t}a\varrho_\beta^{-\mathrm i t} :: @tableflow
+> =e^{-\mathrm i t\log Z_{\rm th}}e^{-\mathrm i t\beta\widehat H}a e^{\mathrm i t\beta\widehat H}e^{\mathrm i t\log Z_{\rm th}} :: @tcgibbslog at both signs
+> =e^{-\mathrm i t\beta\widehat H}a e^{\mathrm i t\beta\widehat H} :: cancel the scalar phases
+> =a_{\rm lab}(-\hbar\beta t) :: match the exponents
+One unit of this clock runs the laboratory motion backward by the thermal duration in @fourimag. In SI units the Planck constant $h_{\rm P}$ is in joule seconds and $k_{\rm B}$ in joules per kelvin. A picosecond is $10^{-12}$ second and a femtosecond is $10^{-15}$ second.
+=tcthermaltimes t_{\rm E}(\Theta)=\hbar\beta :: @fourimag
+> =\frac{h_{\rm P}}{2\pi k_{\rm B}\Theta} :: @fourimag in SI units
+> t_{\rm E}(1\,{\rm K})=\frac{6.62607015\times10^{-34}}{2\pi(1.380649\times10^{-23})}\,{\rm s} :: @fourtemp and @fourcooled
+> \simeq7.63823\times10^{-12}\,{\rm s} :: divide
+> \simeq7.64\,{\rm ps} :: convert and round
+> t_{\rm E}(300\,{\rm K})=t_{\rm E}(1\,{\rm K})/300 :: inverse temperature scaling
+> \simeq2.54608\times10^{-14}\,{\rm s} :: divide the unrounded duration
+> \simeq25.5\,{\rm fs} :: convert and round
+The hotter preparation corresponds to the shorter duration. The two original populations also calibrate the clock if the energy gap is known. Label the lower energy $E_1$, the higher $E_2$ and the positive gap $\epsilon=E_2-E_1$.
+=tcgibbsratio 4=p_1/p_2 :: opening populations
+> =\frac{e^{-\beta E_1}/Z_{\rm th}}{e^{-\beta E_2}/Z_{\rm th}} :: @gibbs
+> =e^{-\beta E_1}/e^{-\beta E_2} :: common normalization
+> =e^{\beta(E_2-E_1)} :: combine exponents
+> =e^{\epsilon/(k_{\rm B}\Theta)} :: gap and A402
+> \log4=\epsilon/(k_{\rm B}\Theta) :: real logarithm
+The gap is therefore about 1.386 times the thermal energy. The Raman thermometer of §4.1 infers the same kind of ratio from scattering. Under A403 and A404 the Stokes rate divided by the anti-Stokes rate is the exponential in @tcgibbsratio with $\epsilon=\hbar\omega$ for the mode, by @fourraman. This comparison identifies what the instrument reads without assigning the value four to the experiment.
+### Closing the reversal
+The question for a region of a field theory is whether these two algebraic properties survive without a density matrix for the region. Chapter 10B provided a substitute for invertibility. Cyclicity supplies a dense set of outputs and separation makes the operation producing each of those outputs unique.
+!INPUT|A1041|
+Take $\mathcal M$ to be the von Neumann algebra of available bounded operations, in particular a unital star algebra as in A1002, and call its cyclic separating unit vector $\Omega$. Its vector state is $\omega(a)=\langle\Omega,a\Omega\rangle$ as in A1013. We use this same vector expectation on every bounded operator on the space. By the argument between @tasupport and @tavseparate the vector is cyclic for the commutant $\mathcal M'$ since it separates $\mathcal M$. It separates $\mathcal M'$ since the commutant of $\mathcal M'$ is $\mathcal M$ and the latter has a cyclic orbit. Thus the two reversals below each have a dense supply of inputs. If $a\Omega=c\Omega$ then $(a-c)\Omega=0$, so separation forces $a=c$ in the corresponding algebra.
+=tomitastart [DEFINED] \mathsf S_0(a\Omega)=a^*\Omega\quad(a\in\mathcal M) :: reversal on the original orbit
+> [DEFINED] F_0(b\Omega)=b^*\Omega\quad(b\in\mathcal M') :: reversal on the commutant orbit
+> \mathsf S_0((a+zc)\Omega)=(a+zc)^*\Omega :: $a,c\in\mathcal M$
+> =a^*\Omega+\bar z c^*\Omega :: conjugate the coefficient
+The same adjoint rule conjugates coefficients in the commutant. Using the usual linear adjoint identity on an antilinear operator would conjugate the coefficient on only one side of the identity. The following choice puts the input in the first slot when it leaves the operator.
+!INPUT|A1042|
+!Result|The reversal closes|Under A1041–A1042, the reversal $\mathsf S_0$ of @tomitastart is closable. Its closure $\mathsf S$ is an antilinear involution on its domain, has dense range and zero kernel, and satisfies $F_0\subseteq\mathsf S^*$. Thus the two orbits can be used to test a closed reversal even when it is unbounded.
+The adjoint convention can be checked first on a single complex amplitude, for which $Tu=\bar u$ gives $\langle v,Tu\rangle=\bar v\bar u=\langle u,Tv\rangle$. For the two dense orbits, moving the commutant operation through the original one produces exactly the required adjoint identity.
+=tomitaadj \langle b\Omega,\mathsf S_0a\Omega\rangle=\langle b\Omega,a^*\Omega\rangle :: @tomitastart
+> =\omega(b^*a^*) :: vector state A1013
+> =\omega(a^*b^*) :: $a^*$ commutes with $b^*$
+> =\langle a\Omega,b^*\Omega\rangle :: move the first adjoint
+> =\langle a\Omega,F_0 b\Omega\rangle :: @tomitastart
+Every vector in the commutant orbit is therefore in the adjoint domain. A possible obstruction to taking limits would be a sequence $a_n\Omega$ tending to zero but with $a_n^*\Omega$ tending to a nonzero vector $v$. Testing this putative output on the commutant orbit gives
+=tcgraph \langle b\Omega,v\rangle=\lim_n\langle b\Omega,a_n^*\Omega\rangle :: continuity of the pairing
+> =\lim_n\langle a_n\Omega,F_0 b\Omega\rangle :: @tomitaadj
+> =0 :: input tends to zero and the second vector is fixed
+> v=0 :: dense commutant orbit
+Subtracting two convergent graph sequences with the same input limit now gives equal output limits. Thus the graph closure is still the graph of an operator. Addition and conjugate scaling pass to limits in the graph, so the operator remains antilinear.
+!Definition|Tomita operator|Denote this closed operator by $\mathsf S$. For the vacuum and $\mathcal M=\mathcal A(J)$ we write $\mathsf S_J$. Its domain consists of limits of $a_n\Omega$ for which $a_n^*\Omega$ also converges.
+The input and output may be interchanged on the initial graph because the adjoint of $a^*$ is $a$ again. Interchanging the coordinates preserves convergence of both entries. Thus whenever the input and output limits are $u$ and $v$, they can occur in the other order as well.
+=tcgraphswap (a_n\Omega,a_n^*\Omega)\longrightarrow(u,v) :: graph approximation to $v=\mathsf S u$
+> (a_n^*\Omega,a_n\Omega)\longrightarrow(v,u) :: exchange the entries
+> \mathsf S v=u :: the exchanged pairs also lie in the initial graph
+> \mathsf S^2 u=u :: substitute v
+The range equals the domain and is dense. A zero output forces a zero input by the second reversal. Passing to a graph limit in both slots of @tomitaadj gives $\langle b\Omega,\mathsf S u\rangle=\langle u,F_0 b\Omega\rangle$ for every $u$ in the closed operator domain. This proves $F_0\subseteq\mathsf S^*$ with the convention A1042. Equality after closure still requires the commutation theorem.
+### Two factors of the reversal
+For matrices the positive multiplier of a transition measured how its length changed on reversal. The polar decomposition in §9.2 recovers just this information from the graph of a closed operator. It was stated for a linear operator. The conjugate space used just before @nbantigain lets us apply it to $\mathsf S$. Write $\iota u=\bar u$ for the natural map from our Hilbert space to its conjugate. It is antilinear and satisfies $\langle \iota x,\iota y\rangle=\langle y,x\rangle$. Thus $A=\iota \mathsf S$ is linear on the original domain and still closed because $\iota$ and its inverse preserve convergence. Its adjoint can be read from the same tests as the adjoint of the reversal.
+=tcconjspace \langle \iota v,Au\rangle=\langle \iota v,\iota \mathsf S u\rangle :: definition of A
+> =\langle\mathsf S u,v\rangle :: conjugate inner product
+> =\overline{\langle v,\mathsf S u\rangle} :: conjugate symmetry
+> =\overline{\langle u,\mathsf S^*v\rangle} :: A1042 on the adjoint domain
+> =\langle\mathsf S^*v,u\rangle :: conjugate symmetry
+> A^*\iota v=\mathsf S^*v :: ordinary adjoint test
+The first three equalities run in either direction, so existence of an ordinary adjoint output at $\iota v$ is equivalent to existence of the antilinear adjoint output at $v$. Consequently the product $A^*A$ has the same domain as $\mathsf S^*\mathsf S$. Its inputs must be in the reversal domain and their outputs in the adjoint domain. Applying polar decomposition under A920 and A928 to $A$ now gives a positive modulus and an isometry on the closure of the range of the modulus.
+=tcpolar [DEFINED] \nabla=\mathsf S^*\mathsf S :: modular operator
+> A^*A=\nabla :: @tcconjspace on the product domain
+> [DEFINED] h=\nabla^{1/2} :: positive modulus
+> \operatorname{Dom}h=\operatorname{Dom}\mathsf S :: polar decomposition of A
+> \|hu\|=\|Au\| :: modulus identity
+> =\|\mathsf S u\| :: the conjugate map preserves lengths
+> A=Vh :: polar factorization
+> \mathsf S=\iota^{-1}Vh :: undo the conjugate space
+> [DEFINED] \mathsf J=\iota^{-1}V :: modular conjugation
+The kernel of $A$ is zero and its range is dense by @tcgraphswap. Thus the initial and final projections of $V$ in @nbinitial and @nbfinal are the identities. The operator $V$ is unitary and $\mathsf J$ is antiunitary. In particular, approximation on the initial orbit in the graph of $\mathsf S$ is also graph approximation for $h$, since the lengths of the two output errors agree. This makes $\mathcal M\Omega$ a graph core for the positive half power.
+!Result|Polar form of the reversal|For the cyclic separating input of A1041, the adjoint convention A1042 and the operators of @tcpolar, the reversal and its adjoint have the two factorizations in @modpolar. The antiunitary $\mathsf J$ squares to the identity, inverts the modulus by conjugation and preserves the imaginary powers of $\nabla$ by conjugation. Both $\mathsf J$ and $\nabla$ fix $\Omega$. These identities will allow a half power to pass from one side of a matrix element to the other.
+The inverse of $h$ is defined on $\operatorname{Ran}h$, dense because the vectors perpendicular to that range form the kernel of $h^*=h$ by @nbkernel. The kernel is zero by @tcpolar. By @funcdom the inverse is the positive multiplier $1/r$ on positive spectral readings $r$ of $h$. Indeed if $v=hu$, dividing the spectral components of $v$ by $r$ returns $u$. Conversely if the divided components are square integrable, multiplying them by $r$ returns the original Hilbert vector $v$, which checks membership of the divided vector in $\operatorname{Dom}h$.
+The reversal recovers its input when applied a second time, so the polar factors of the inverse can be compared with those of the original map. On $\operatorname{Ran}\mathsf S=\mathsf J\operatorname{Ran}h$, first undo the antiunitary and then the positive factor. Inserting the identity puts the antiunitary of the inverse on the left.
+=inversepolar \mathsf S^{-1}=h^{-1}\mathsf J^{-1} :: reverse the order of inversion
+> =\mathsf J^{-1}\mathsf J h^{-1}\mathsf J^{-1} :: insert the identity
+> =\mathsf J^{-1}(\mathsf J h^{-1}\mathsf J^{-1}) :: associate the last three factors
+In this last product the conjugated inverse modulus acts first, then the inverse antiunitary. The parenthesis acts on precisely the domain of the inverse reversal. If $P(E)$ is a spectral projection of $h$, its conjugate by $\mathsf J$ projects onto the transformed subspace. The conjugated projections remain orthogonal for disjoint sets, and countable sums on vectors still converge since the antiunitary is continuous. Their measures in $\mathsf J u$ equal the original measures in $u$ because they have the same projected lengths. On real step functions of the spectrum the scalar coefficients are unchanged. Taking limits in @funcdom therefore transports the positive real multiplier $1/r$ with its whole square integrability domain. This proves that the parenthesis is positive self-adjoint.
+Thus @inversepolar is a polar decomposition. The positive factor is unique by uniqueness of the positive square root in §9.2, and the isometric factor is fixed by its values on the dense range of the modulus. The equal reversal and inverse reversal must have the same factors.
+=tcinvert \mathsf J^{-1}=\mathsf J :: uniqueness of the isometric factor
+> \mathsf J^2=\mathbf1 :: multiply by the conjugation
+> h=\mathsf J h^{-1}\mathsf J^{-1} :: uniqueness of the modulus
+> \mathsf J h\mathsf J=h^{-1} :: conjugate using the involution
+> \mathsf J h=h^{-1}\mathsf J :: compose on the right
+The antiunitary thus undoes itself, and conjugating the modulus inverts it. The equality includes domains. In particular $\mathsf J$ sends $\operatorname{Dom}h$ onto $\operatorname{Dom}h^{-1}$. The order of the factors in the adjoint is also controlled by domains. For $u$ in the domain of $h$, the antiunitary can be removed from the output without applying an unbounded operator to the first test vector.
+=tcadjoint \langle v,\mathsf S u\rangle=\langle\mathsf J\mathsf J v,\mathsf J h u\rangle :: @tcpolar and @tcinvert
+> =\langle hu,\mathsf Jv\rangle :: antiunitarity
+> =\langle u,h\mathsf Jv\rangle :: if $\mathsf Jv\in\operatorname{Dom}h$
+The last equality has a Hilbert vector in the second slot for all $u$ exactly when $\mathsf Jv$ lies in the self-adjoint domain of $h$. By A1042 this gives $\mathsf S^*=h\mathsf J$ on $\operatorname{Dom}h^{-1}$. Applied to $\Omega$, both reversals of @tomitastart use the identity operation. Their extensions therefore fix that vector, so the positive modulus and the antiunitary each leave the cyclic vector unchanged.
+=tcfix \mathsf S\Omega=\Omega :: identity in the original algebra
+> \mathsf S^*\Omega=\Omega :: commutant identity and the extension of @tomitaadj after @tcgraphswap
+> \nabla\Omega=\mathsf S^*\Omega :: product on this vector
+> =\Omega :: second identity
+> h\Omega=\Omega :: positive root of eigenvalue one
+> \mathsf J\Omega=\mathsf S\Omega :: factorization and the preceding equality
+> =\Omega :: first identity
+A positive reading of $\nabla$ sets the phase speed through its real logarithm as in @tableflow. There is no projection at zero because the kernel is zero. Readings may still approach zero, so the logarithm need not be bounded below. We retain the spectral domain convention of A924.
+!INPUT|A1044|
+The modular generator is $K=\log\nabla$. The real time unitaries $\nabla^{\mathrm i t}=e^{\mathrm i tK}$ form a strongly continuous group by @nbphasegroup, with the sign of A926. Conjugation by $\mathsf J$ replaces each reading of $\nabla=h^2$ by its reciprocal. The real logarithm changes sign, whereas an imaginary exponent also has its scalar coefficient conjugated.
+=modpolar \mathsf J^2=\mathbf1 :: @tcinvert
+> \mathsf J h\mathsf J=h^{-1} :: @tcinvert on the transported domain
+> \mathsf S=\mathsf J h :: @tcpolar
+> =h^{-1}\mathsf J :: @tcinvert
+> \mathsf S^*=h\mathsf J :: @tcadjoint
+> =\mathsf J h^{-1} :: conjugate the second line
+> \mathsf J\nabla\mathsf J=h^{-2} :: square the transported positive multiplier
+> =\nabla^{-1} :: spectral inverse
+> \mathsf J K\mathsf J=\log(\nabla^{-1}) :: transport the real multiplier
+> =-K :: logarithm of the reciprocal
+> \mathsf J e^{\mathrm i tK}\mathsf J=e^{-\mathrm i t\mathsf J K\mathsf J} :: conjugate the scalar in the spectral multiplier
+> =e^{\mathrm i tK} :: the two minus signs cancel
+> \mathsf J\nabla^{\mathrm i t}\mathsf J=\nabla^{\mathrm i t} :: A1044
+The sign change applies to the full logarithm domain, and the same spectral argument carries the domain of each real power onto that of the opposite power. On the two levels of @tcspin, $e_{12}$ has logarithmic reading $\log4$ and $e_{21}$ has reading $-\log4$. At $t=\pi/(2\log4)$ the two phases are $\mathrm i$ and $-\mathrm i$. Conjugating the latter when exchanging the matrix units restores the former, as the last line requires. Here $\nabla$ fixes $\Omega$ even though it substantially changes the length of a transition.
+### Getting a bounded operation from a vector
+Vectors $x\Omega$ for bounded $x\in\mathcal M$ are dense by cyclicity. This does not tell us whether a particular vector is one of them. An approximation by such vectors might require operators of increasing norm, just as normalizing the infrequent spin selection after @tbspin required a growing multiplier. Here the vectors we seek start from an operation in the commutant, followed by a bounded function of the positive modular operator. Hiai gives the resolvent step as Lemma 2.5 and credits Van Daele for the argument leading to the commutation theorem. [^2]
+The modular resolvent is the inverse of the modular operator after adding a scalar multiple of the identity. For a phase on the negative real axis the denominator would vanish on $\Omega$ by @tcfix. We take the remaining phases.
+!INPUT|A1043|
+!Result|The resolvent lemma|Under A1041–A1043, for every $b\in\mathcal M'$ the vector in @modres belongs to the actual orbit of $\Omega$ under $\mathcal M$. The bounded operation producing it will enter a test of the algebra on the opposite side.
+=modres b\in\mathcal M'\quad\Longrightarrow\quad(\nabla+\lambda)^{-1}b\Omega=x\Omega\quad\text{for some }x\in\mathcal M :: assertion to be proved
+First consider the denominator at a nonnegative spectral value $r$ of $\nabla$. The excluded point $-\lambda$ is outside the closed half-line of readings, so its distance from that half-line is positive. Denote it by $\delta$. This controls the inverse, but multiplying the output by $\nabla$ requires a bound after restoring one power of $r$ as well.
+=tcresbound |(r+\lambda)^{-1}|\le1/\delta :: distance to the excluded point
+> r/(r+\lambda)=1-\lambda/(r+\lambda) :: subtract fractions
+> |r/(r+\lambda)|\le1+|\lambda|/|r+\lambda| :: triangle inequality
+> \le1+1/\delta :: A1043 and the distance bound
+The inverse therefore exists as a bounded operator, and its whole range lies in $\operatorname{Dom}\nabla$ by @funcdom. The harder part of @modres is to produce the vector by a bounded operation from the correct algebra. The decomposition @taobservables writes $b$ as a real part plus $\mathrm i$ times a second self-adjoint part, both in the commutant. Dividing each nonzero part by its norm makes it a contraction. Since both the inverse and the map $x\mapsto x\Omega$ are linear, adding the resulting operators with the original coefficients will recover a solution for $b$. Start with a self-adjoint contraction $b$.
+Consider first the scalar case $b=\mathbf1$. The vector $\Omega$ has modular eigenvalue one, so the desired coefficient is the reciprocal of one plus the phase. Write $\alpha$ for this resolvent coefficient. Its real part is fixed even while the phase varies.
+=tcphase [DEFINED] \alpha=1/(1+\lambda) :: scalar resolvent at one
+> \bar\alpha=1/(1+\bar\lambda) :: conjugate
+> =1/(1+1/\lambda) :: A1043
+> =\lambda/(1+\lambda) :: multiply both terms by the phase
+> =\lambda\alpha :: definition
+> \alpha+\bar\alpha=(1+\lambda)\alpha :: factor
+> =1 :: cancel
+> \bar\lambda\bar\alpha=\alpha :: multiply $\bar\alpha=\lambda\alpha$ by the conjugate phase
+At $\theta=\pi/2$ the scalar is $(1-\mathrm i)/2$, with real part one half. For a general self-adjoint contraction $b$, try $x=\alpha a$ with a self-adjoint contraction $a\in\mathcal M$. The target equation $(\nabla+\lambda)x\Omega=b\Omega$ suggests testing against $y\Omega$ with $y=y^*\in\mathcal M$. Its left side would have a term from the phase and one from the product $\mathsf S^*\mathsf S$. The latter can be tested first using only single reversals, avoiding any premature assumption that the product is defined.
+=tcrealtest \langle\lambda x\Omega,y\Omega\rangle=\bar\lambda\bar\alpha\langle a\Omega,y\Omega\rangle :: conjugate scalars in the first slot
+> =\alpha\langle a\Omega,y\Omega\rangle :: @tcphase
+> \langle\mathsf S y\Omega,\mathsf S x\Omega\rangle=\langle y\Omega,\bar\alpha a\Omega\rangle :: @tomitastart for self-adjoint y and a
+> =\bar\alpha\langle y\Omega,a\Omega\rangle :: second-slot linearity
+> =\overline{\alpha\langle a\Omega,y\Omega\rangle} :: conjugate symmetry
+The proposed terms are complex conjugates. The measured value on the other side is real as well, because $b$ commutes with $y$ so their product is self-adjoint. Thus the simultaneous equations for all such tests take the real form
+=modtest \langle b\Omega,y\Omega\rangle=2\operatorname{Re}\big(\alpha\langle a\Omega,y\Omega\rangle\big) :: desired test for every self-adjoint y
+A different $a$ for each $y$ would not suffice. The question is whether one vector arising from a contraction gives the correct projection in every test direction.
+### The real projection
+Use the original Hilbert space over real scalars with $(u,v)=\operatorname{Re}\langle u,v\rangle$. The squared length is unchanged, so it is still complete under A908. The vectors $y\Omega$ with $y=y^*\in\mathcal M$ form a real linear space. Its norm closure $V$ is the real orbit space. Real orthogonal projection $P_V$ onto it exists by the midpoint and real variation argument just before @tarealprojection. For $v\in V$, perpendicularity of the residual gives $(P_V z,v)=(z,v)$. The two perpendicular components of $z$ have squared lengths adding to $\|z\|^2$, so this projection is a contraction.
+The complex coefficient in @modtest multiplies a first-slot inner product. Before taking the real projection it must therefore be conjugated when placed on the first vector. Write $C$ for the attainable vectors from self-adjoint contractions and $L$ for the change of each such vector needed to reproduce the right side.
+=modconvex [DEFINED] C=\{a\Omega:a=a^*\in\mathcal M,\ \|a\|\le1\} :: permitted inputs in V
+> [DEFINED] Lu=P_V(2\bar\alpha u)\quad(u\in V) :: real linear map
+> (Lu,v)=(2\bar\alpha u,v)\quad(v\in V) :: projection residual is perpendicular
+> =2\operatorname{Re}(\alpha\langle u,v\rangle) :: first-slot conjugation
+> (Lu,u)=2\operatorname{Re}(\alpha)\|u\|^2 :: real squared length
+> =\|u\|^2 :: @tcphase
+Writing $w=P_Vb\Omega$, our equations ask for $w$ in the image $LC$. Indeed the projection leaves its pairings against $y\Omega$ unchanged, and such vectors are dense in $V$. A closest-point argument will apply once the image is known to be closed and convex.
+The zero operation is allowed, and a weighted average of two self-adjoint contractions with nonnegative weights summing to one is again such a contraction by the triangle inequality. This gives convexity of $C$ and hence of $LC$. Suppose $a_n\Omega$ in $C$ converges to $v$. Each $d\in\mathcal M'$ commutes with the entire sequence, transferring this convergence to every input of the opposite orbit.
+=tcorbitlimit a_n d\Omega=d a_n\Omega :: commutation
+> \longrightarrow d v :: d is bounded
+> \|(a_n-a_m)y\|\le\|(a_n-a_m)(y-d\Omega)\|+\|(a_n-a_m)d\Omega\| :: triangle inequality
+> \le2\|y-d\Omega\|+\|(a_n-a_m)d\Omega\| :: two contractions
+The first term can be made arbitrarily small by cyclicity for the commutant. For that fixed choice of $d$ the second term tends to zero as both indices increase. Completeness gives an output limit $ay$ for every $y$. Linearity passes to the limit and $\|ay\|=\lim_n\|a_ny\|\le\|y\|$, so $a$ is a contraction. The algebra is strongly closed by the bicommutant theorem after @taorbittarget. Taking limits in $\langle x,a_n y\rangle=\langle a_n x,y\rangle$ shows that $a$ is self-adjoint, and $a\Omega=v$. Hence $C$ is norm closed.
+A continuous image of a closed set need not be closed. Here the pairing of $Lu$ with $u$ gives a lower bound as well as the upper bound from the projection.
+=tclower \|Lu\|\le\|2\bar\alpha u\| :: projection is contractive
+> =2|\alpha|\|u\| :: homogeneity
+> \|u\|^2=(Lu,u) :: @modconvex
+> \le\|Lu\|\|u\| :: real inner product inequality @hilbertcs
+> \|u\|\le\|Lu\| :: divide for nonzero u, equality at zero
+If $Lu_n$ with $u_n\in C$ converges, applying the last bound to differences forces the inputs to be Cauchy. Their limit belongs to $C$ and the upper bound shows that its image is the desired limit. This proves norm closedness of $LC$ directly, so the argument requires no countability condition on the original Hilbert space.
+### Comparing readings in each test direction
+If $w$ lies in $LC$, each of its readings is at most the supremum of the corresponding readings on $LC$. For the direction $y\Omega$ it is enough to find one contraction giving at least the measured reading. Use the sign of $y$, defined as one on strictly positive readings, minus one on negative readings and zero at zero. This is a bounded real spectral function in the algebra by @tathreshold and the Borel calculus following it. For either nonnegative part $q$ of $y$ the square root of $q$ commutes with $b$, so a test on the pair becomes a reading of $b$ on one vector.
+=tcpositive \omega(bq)=\langle\Omega,bq^{1/2}q^{1/2}\Omega\rangle :: positive square root
+> =\langle\Omega,q^{1/2}bq^{1/2}\Omega\rangle :: commutation
+> =\langle q^{1/2}\Omega,bq^{1/2}\Omega\rangle :: adjoint
+> |\omega(bq)|\le\|q^{1/2}\Omega\|\,\|bq^{1/2}\Omega\| :: @hilbertcs
+> \le\|q^{1/2}\Omega\|^2 :: b is a contraction
+> =\omega(q) :: square root squared
+Let $y_+$ and $y_-$ be the nonnegative functions of $y$ giving its positive and negative magnitudes. Their difference is $y$ and their sum is $|y|$. Taking $a=\operatorname{sgn}(y)$ makes $ay=|y|$ including on the zero eigenspace.
+=modsupport (w,y\Omega)=(b\Omega,y\Omega) :: real projection
+> =\omega(by) :: self-adjoint b commuting with y
+> =\omega(by_+)-\omega(by_-) :: difference of parts
+> \le\omega(y_+)+\omega(y_-) :: @tcpositive on each part
+> =\omega(|y|) :: sum of magnitudes
+> =2\operatorname{Re}(\alpha\omega(|y|)) :: @tcphase and real expectation
+> =2\operatorname{Re}(\alpha\langle a\Omega,y\Omega\rangle) :: $a^*y=|y|$
+> =(La\Omega,y\Omega) :: @modconvex
+For example with the two original populations, $y=\operatorname{diag}(1,-1)$ and $b$ right multiplication by that same diagonal matrix, $b\Omega=y\Omega$. Both readings are one. The operation chosen for one direction may vary with that direction. The inequality it provides is the common conclusion $(w,u)\le\sup_{v\in LC}(v,u)$ for every $u=y\Omega$ with $y$ self-adjoint.
+All members of $C$ have length at most one, so @tclower bounds the lengths in $LC$ by $2|\alpha|$. Changing a test direction therefore changes the supremum continuously.
+=tcsupportlimit (v,u)\le(v,u')+|(v,u-u')| :: real linearity
+> \le(v,u')+2|\alpha|\|u-u'\| :: uniform bound on v in LC
+> \sup_{v\in LC}(v,u)\le\sup_{v\in LC}(v,u')+2|\alpha|\|u-u'\| :: take the supremum
+Exchanging the directions gives the reverse estimate for their difference. Since $(w,u)$ is continuous in $u$ as well, the inequality from @modsupport holds throughout $V$.
+If $w$ lay outside $LC$, choose a closest point $v_0$ in that nonempty closed convex set. The midpoint proof at @nearest applies to a sequence with distances approaching the infimum because the midpoints stay in the set. Write $u=w-v_0$. For every $v\in LC$ the line segment from $v_0$ to $v$ remains in $LC$. A small displacement along it cannot decrease the squared distance from $w$.
+=tcseparate 0\le\|u-t(v-v_0)\|^2-\|u\|^2 :: closest point, $0<t\le1$
+> =-2t(u,v-v_0)+t^2\|v-v_0\|^2 :: expand the real square
+> 0\le-2(u,v-v_0)+t\|v-v_0\|^2 :: divide by positive t
+> 0\le-2(u,v-v_0) :: let t decrease to zero
+> (v,u)\le(v_0,u) :: rearrange
+> (w,u)=(v_0,u)+\|u\|^2 :: $w=v_0+u$
+> >(v_0,u) :: the residual is nonzero
+This direction would give a reading strictly greater than the supremum on $LC$. That contradicts the bound just established. Hence $w=La\Omega$ for a single self-adjoint contraction $a$, solving all the tests in @modtest at once.
+### Recovering the resolvent
+For self-adjoint $y$, expanding twice the real part produces two expectations. The second has the operations in the reverse order. Each is complex linear in $y$ once written that way.
+=modsolve \langle b\Omega,y\Omega\rangle=\alpha\omega(ay)+\overline{\alpha\omega(ay)} :: expand @modtest
+> =\alpha\omega(ay)+\bar\alpha\omega(ya) :: adjoint of the product
+The second line extends to arbitrary $y\in\mathcal M$ by applying it to the two Hermitian parts in @taobservables and recombining linearly. Retain $x=\alpha a$. The first summand has the coefficient of the phase term in @tcrealtest, and the second can be expressed with the two reversals even when $y$ is no longer self-adjoint.
+=tcsolveform \langle\lambda x\Omega,y\Omega\rangle=\bar\lambda\bar\alpha\,\omega(ay) :: conjugate first coefficient
+> =\alpha\omega(ay) :: @tcphase
+> \langle\mathsf S y\Omega,\mathsf S x\Omega\rangle=\langle y^*\Omega,\bar\alpha a\Omega\rangle :: @tomitastart
+> =\bar\alpha\omega(ya) :: adjoint in the first slot
+> \langle b\Omega,y\Omega\rangle=\langle\lambda x\Omega,y\Omega\rangle+\langle\mathsf S y\Omega,\mathsf S x\Omega\rangle :: @modsolve
+The first pairing on the right involves a bounded scalar. The second tests the adjoint domain that was left open before @tcrealtest. Approximate any $u\in\operatorname{Dom}\mathsf S$ by $y_n\Omega$ in the graph. Both $y_n\Omega$ and $\mathsf S y_n\Omega$ converge, so @tcsolveform passes to the limit at fixed $x$.
+=tcsolvedomain \langle\mathsf S u,\mathsf S x\Omega\rangle=\langle b\Omega-\lambda x\Omega,u\rangle :: move the phase term in the limit
+> \langle\mathsf S x\Omega,\mathsf S u\rangle=\langle u,b\Omega-\lambda x\Omega\rangle :: conjugate both sides
+> \mathsf S x\Omega\in\operatorname{Dom}\mathsf S^* :: A1042 for all domain vectors u
+> \mathsf S^*\mathsf S x\Omega=b\Omega-\lambda x\Omega :: same adjoint test
+> (\nabla+\lambda)x\Omega=b\Omega :: @tcpolar and addition
+> x\Omega=(\nabla+\lambda)^{-1}b\Omega :: apply the bounded inverse @tcresbound
+This proves @modres for a self-adjoint contraction. Restoring the two norms and the imaginary coefficient in the original decomposition of $b$ proves it for every member of the commutant. The recovered vector belongs to the domain of the full modular operator, so it can be used as an input to that operator in a matrix element.
+### A test with two half powers
+On a finite table, changing left multiplication into right multiplication gave commuting operations. Here the corresponding candidate for a member $x$ of the detector algebra is $\mathsf J x^*\mathsf J$. If it belongs to the commutant, its matrix elements should pass every commutation test against the detector. The resolvent has just supplied a choice of $x$ for each operation $b$ on the opposite side. We will relate the matrix elements of that candidate to those of $b$ and its modular translates.
+!Result|Tomita–Takesaki commutation theorem|For a von Neumann algebra $\mathcal M$ with cyclic separating unit vector $\Omega$ as in A1041, use A1042 and the time convention A1044. Then $\mathsf J\mathcal M\mathsf J=\mathcal M'$, and the modular flow $\sigma_t(B)=\nabla^{\mathrm i t}B\nabla^{-\mathrm i t}$ preserves each of these algebras for every real $t$. The commutant has reversal $\overline{F_0}=\mathsf S^*$, modular operator $\nabla^{-1}$ and the same conjugation. This identifies the algebra on the other side without assuming that the Hilbert space splits into two parts.
+Keep $b\in\mathcal M'$ fixed and choose a phase as in A1043. Call the solution $x\in\mathcal M$ of @modres the recovered operation. On inputs $u=y_1\Omega$ and $v=y_2\Omega$ from $\mathcal M\Omega$, first pass $y_2$ through $b$ to bring $b$ next to the cyclic vector. The term containing $\nabla$ can be tested with one reversal in each slot because $x\Omega$ belongs to its domain.
+=modhalfstart \langle u,bv\rangle=\langle y_1\Omega,b y_2\Omega\rangle :: orbit vectors
+> =\langle y_1\Omega,y_2b\Omega\rangle :: commutation
+> =\langle y_2^*y_1\Omega,b\Omega\rangle :: adjoint
+> =\langle y_2^*y_1\Omega,(\nabla+\lambda)x\Omega\rangle :: extension to general $b$ after @tcsolvedomain
+> =\langle y_2^*y_1\Omega,\nabla x\Omega\rangle+\lambda\langle y_2^*y_1\Omega,x\Omega\rangle :: second-slot linearity
+> =\langle\mathsf S x\Omega,\mathsf S y_2^*y_1\Omega\rangle+\lambda\langle y_2^*y_1\Omega,x\Omega\rangle :: A1042 for the product in @tcpolar
+> =\langle\mathsf S x\Omega,\mathsf S y_2^*y_1\Omega\rangle+\lambda\langle y_1\Omega,y_2x\Omega\rangle :: move the bounded factor back
+The adjoint test in the first summand has exchanged the roles of $x\Omega$ and $y_2^*y_1\Omega$. Applying the reversal rule to these two vectors puts the first summand into a form with $v$ alone in its second slot.
+=tchalfleft \langle\mathsf S x\Omega,\mathsf S y_2^*y_1\Omega\rangle=\langle x^*\Omega,(y_2^*y_1)^*\Omega\rangle :: @tomitastart
+> =\langle x^*\Omega,y_1^*y_2\Omega\rangle :: product adjoint
+> =\langle y_1x^*\Omega,y_2\Omega\rangle :: bounded adjoint
+> \mathsf S x\mathsf S u=\mathsf S x y_1^*\Omega :: first reversal
+> =(x y_1^*)^*\Omega :: second reversal on the orbit
+> =y_1x^*\Omega :: product adjoint
+The first summand is therefore $\langle\mathsf S x\mathsf S u,v\rangle$. Reverse the first test vector, apply the recovered operation, then reverse again. That output pairs with the unchanged second test vector. The summand carrying the phase leaves the first test vector alone and puts the adjoint of the recovered operation between the two reversals of the second test vector. In both products the intermediate vector remains in the original orbit since the algebra is closed under multiplication and adjoints.
+=tchalfright \mathsf S x^*\mathsf S v=\mathsf S x^* y_2^*\Omega :: @tomitastart
+> =(x^*y_2^*)^*\Omega :: reverse again
+> =y_2 x\Omega :: product adjoint
+> \langle u,bv\rangle=\langle\mathsf S x\mathsf S u,v\rangle+\lambda\langle u,\mathsf S x^*\mathsf S v\rangle :: @modhalfstart and @tchalfleft
+In the phase term the second test vector has now been transformed by reversal, the adjoint operation and reversal in that order. The two factorizations of $\mathsf S$ in @modpolar allow the two adjacent conjugations around a bounded operation to appear together. Write $Y=\mathsf J x^*\mathsf J$. It is linear since there are two conjugations, and bounded since each preserves lengths. For any bounded $a$ and arbitrary vectors $p,q$ the adjoint of its conjugate is obtained by testing against the antiunitary.
+=tcjadjoint \langle p,\mathsf J a\mathsf J q\rangle=\langle a\mathsf J q,\mathsf J p\rangle :: antiunitarity and $\mathsf J^2=\mathbf1$
+> =\langle\mathsf J q,a^*\mathsf J p\rangle :: adjoint
+> =\langle\mathsf J a^*\mathsf J p,q\rangle :: antiunitarity
+> (\mathsf J a\mathsf J)^*=\mathsf J a^*\mathsf J :: all pairings
+> Y^*=\mathsf J x\mathsf J :: take $a=x^*$
+Taking the adjoint passes through the two conjugations and acts on the bounded operation between them. Use $\mathsf S=\mathsf J h$ on the input, and $\mathsf S=h^{-1}\mathsf J$ on the vector produced by the bounded operation. Since the outer reversal has already been justified, its second factor places the input to $h^{-1}$ in the correct domain.
+=tchalffactor \mathsf S x\mathsf S u=h^{-1}\mathsf J x\mathsf J h u :: @modpolar on the two orbit inputs
+> =h^{-1}Y^*hu :: @tcjadjoint
+> \mathsf S x^*\mathsf S v=h^{-1}\mathsf J x^*\mathsf J h v :: @modpolar on the two orbit inputs
+> =h^{-1}Yhv :: definition of Y
+Both $Y^*hu$ and $Yhv$ thus belong to $\operatorname{Dom}h^{-1}$. In each case the positive half power acts first. Follow it on the first test vector by the conjugated recovered operation and on the second by its adjoint. Both outputs admit the inverse half power. Moving the inverse half power to the opposite test vector requires that the latter also lie in this domain. For now take $u,v$ in the original orbit and in the common half-power domain $W=\operatorname{Dom}h\cap\operatorname{Dom}h^{-1}$.
+=modhalf \langle u,bv\rangle=\langle h^{-1}Y^*hu,v\rangle+\lambda\langle u,h^{-1}Yhv\rangle :: @tchalfright and @tchalffactor
+> =\langle Y^*hu,h^{-1}v\rangle+\lambda\langle u,h^{-1}Yhv\rangle :: self-adjoint inverse on both first-term vectors
+> =\langle hu,Yh^{-1}v\rangle+\lambda\langle u,h^{-1}Yhv\rangle :: move the bounded adjoint
+> =\langle hu,Yh^{-1}v\rangle+\lambda\langle h^{-1}u,Yhv\rangle :: self-adjoint inverse in the second term
+The first term tests the positive half power on the first vector and the inverse on the second. The term carrying the phase switches these roles. The next step must retain both tests while removing the orbit restriction.
+### Controlling both ends of the spectrum
+For $w\in W$ use the combined graph norm given by the square root of $\|w\|^2+\|hw\|^2+\|h^{-1}w\|^2$. Approximating with the graph norm of $h$ alone would leave the inverse uncontrolled at very small readings. A supply of vectors in both domains comes from @modres with $\lambda=1$. For $d\in\mathcal M'$ the vector $d\Omega$ already lies in $\operatorname{Dom}\mathsf S^*=\operatorname{Dom}h^{-1}$ by the extension of @tomitaadj after @tcgraphswap and by @modpolar. Put $w=(\mathbf1+\nabla)^{-1}d\Omega$. It belongs to $\mathcal M\Omega$ and $\operatorname{Dom}\nabla$ by @modres and the bound in @tcresbound. At reading $r>0$ of $h$, multiplication by $1/(1+r^2)$ does not enlarge the absolute value of the inverse-weighted component. Thus $w\in W$ by @funcdom.
+=modcore \frac{r+r^{-1}}{1+r^2}=\frac{1+r^2}{r(1+r^2)} :: common denominator
+> =r^{-1} :: cancel
+> (h+h^{-1})w=h^{-1}d\Omega :: spectral calculus on the checked domains
+> =\mathsf J\mathsf S^*d\Omega :: @modpolar
+> =\mathsf Jd^*\Omega :: extension of @tomitaadj after @tcgraphswap
+The last vectors are dense since adjoints run over all the commutant and $\mathsf J$ is onto. Approximating $(h+h^{-1})u$ by these vectors will give the desired approximations if division by the combined multiplier controls all three terms of the graph norm.
+=tcgraphweights (r+r^{-1})^{-1}=r/(1+r^2) :: clear the reciprocal
+> \le1/2 :: $(r-1)^2\ge0$
+> r(r+r^{-1})^{-1}=r^2/(1+r^2) :: multiply by r
+> \le1 :: positive denominator exceeds numerator
+> r^{-1}(r+r^{-1})^{-1}=1/(1+r^2) :: cancel r
+> \le1 :: denominator at least one
+All three operations are bounded on the entire Hilbert space. Given $u\in W$, choose $d_n$ in the commutant so that $\mathsf Jd_n^*\Omega$ tends to $(h+h^{-1})u$. The corresponding $w_n$ of @modcore approach $u$ in norm by the first multiplier, $hw_n$ approach $hu$ by the second and $h^{-1}w_n$ approach $h^{-1}u$ by the third. At a reading of two these multipliers are $2/5$, $4/5$ and $1/5$, respectively. At one half the last two values exchange places while the first value stays the same.
+The same construction for $v$ gives convergence of both its half powers. Since $b$ and $Y$ are bounded, each pairing in @modhalf then converges by continuity of the inner product. This proves the identity on all of $W$ without asserting that $Y$ maps $W$ into itself.
+### Reading the two sides of a strip
+For any bounded $B$ put $\sigma_t(B)=\nabla^{\mathrm i t}B\nabla^{-\mathrm i t}$. The question whether this motion preserves the algebra is still open at this point in the argument. The two terms of @modhalf give access to $Y$ at two displacements of half a unit in imaginary time. A contour joining the two lines of displaced values will recover $Y$ at the center from the real motions of $b$.
+For this calculation restrict $u,v$ to the range of the spectral projection $P_N$ of $K=\log\nabla$ on $[-N,N]$, for $N>0$. Such vectors belong to $W$, as $e^{\pm K/2}$ are bounded on the range. They are analytic vectors here, meaning their exponential series converge in vector norm for every complex parameter. For instance on $u$ the sum of lengths is bounded by an ordinary real exponential series.
+=tcanalytic \|K^n u\|\le N^n\|u\| :: @funcdom on the cutoff
+> \sum_{n\ge0}\frac{|z|^n}{n!}\|K^n u\|\le\|u\|\sum_{n\ge0}\frac{(|z|N)^n}{n!} :: bound each term
+> =e^{|z|N}\|u\| :: exponential series
+The bound is uniform on each bounded disk, also for $v$. In the first slot of a pairing the scalar coefficients are conjugated, so putting the conjugate of $z$ there leaves ordinary powers of $z$ in both slots. Write $z=s+\mathrm i t$ with $s,t$ real.
+=tcstripbound [DEFINED] F(z)=\langle e^{\bar z K}u,Y e^{-z K}v\rangle :: strip function
+> \|e^{\bar z K}u\|\le e^{|s|N}\|u\| :: modulus at reading r is $e^{sr}$
+> \|e^{-z K}v\|\le e^{|s|N}\|v\| :: modulus at reading r is $e^{-sr}$
+> |F(z)|\le\|e^{\bar z K}u\|\,\|Y\|\,\|e^{-z K}v\| :: @hilbertcs and operator norm
+> \le e^{2|s|N}\|u\|\,\|Y\|\,\|v\| :: two cutoff bounds
+> \le e^N\|u\|\,\|Y\|\,\|v\|\quad(|s|\le1/2) :: restrict the strip
+The convergent series give a holomorphic function on the whole plane, continuous up to both edges of the strip. Its bound there is independent of the height $t$. The vectors $u_t=e^{-\mathrm i tK}u$ and $v_t=e^{-\mathrm i tK}v$ stay in the same spectral subspace. The real displacements to the two edges of the strip multiply these vectors by opposite powers of the positive modulus.
+=modstrip F(z)=\langle e^{\bar z K}u,Y e^{-z K}v\rangle :: @tcstripbound
+> F(\mathrm i t+1/2)=\langle e^{K/2}u_t,Y e^{-K/2}v_t\rangle :: split commuting spectral multipliers
+> =\langle hu_t,Yh^{-1}v_t\rangle :: $h=e^{K/2}$
+> F(\mathrm i t-1/2)=\langle e^{-K/2}u_t,Y e^{K/2}v_t\rangle :: opposite displacement
+> =\langle h^{-1}u_t,Yhv_t\rangle :: same modulus
+> F(\mathrm i t+1/2)+\lambda F(\mathrm i t-1/2)=\langle u_t,bv_t\rangle :: extension of @modhalf to $W$ after @tcgraphweights
+> =\langle u,e^{\mathrm i tK}b e^{-\mathrm i tK}v\rangle :: move the first unitary
+> =\langle u,\sigma_t(b)v\rangle :: real modular flow
+The vertical edges supply the two terms together, in the correct proportions if the left edge receives a factor $\lambda$. The width one makes the sine of $\pi z$ change sign between these edges. The reverse traversal of the second edge cancels this sign. The exponential $e^{-\mathrm i\theta z}$ then supplies the desired relative phase.
+For a height $R>0$ follow the boundary counterclockwise, with the bottom edge pointing right. The center marked zero is the only pole candidate of the integrand inside.
+=tcdiagram \begin{array}{ccc}-1/2+\mathrm i R&\longleftarrow&1/2+\mathrm i R\\\downarrow&&\uparrow\\-1/2+\mathrm i t&0&1/2+\mathrm i t\\\downarrow&&\uparrow\\-1/2-\mathrm i R&\longrightarrow&1/2-\mathrm i R\end{array} :: left edge t decreases, right edge t increases
+The arrows fix both integration limits. Dividing by the sine places a simple zero of the denominator at the center. The zeros of $\sin(\pi z)$ are the integers since the exponential form requires $e^{2\pi\mathrm i z}=1$. There are no other integer points in the rectangle. The coefficient of $1/z$ is determined by the derivative of the denominator there.
+=tcresidue [DEFINED] H(z)=e^{-\mathrm i\theta z}F(z)/\sin(\pi z) :: contour integrand
+> \lim_{z\to0}\sin(\pi z)/z=\pi :: derivative at zero
+> \lim_{z\to0}zH(z)=F(0)/\pi :: continuity of the numerator
+> \oint H(z)\,dz=2\pi\mathrm i\,F(0)/\pi :: @cint between the rectangle and a small circle about zero, then @fiveresidue
+> =2\mathrm i F(0) :: cancel pi
+The contour integral is twice the imaginary unit times the center reading. If $F(0)=0$ the singularity is removable and the formula still holds. The horizontal sides have length one. At either height $R$ or $-R$ the two exponentials in the sine have magnitudes $e^{\pi R}$ and $e^{-\pi R}$ in one order or the other. Their difference supplies the decay needed to discard those sides.
+=tchorizontal |\sin(\pi(s\pm\mathrm i R))|\ge (e^{\pi R}-e^{-\pi R})/2 :: reverse triangle inequality in the exponential form
+> |e^{-\mathrm i\theta(s\pm\mathrm i R)}|\le e^{|\theta|R} :: real part of the exponent
+> \left|\int_{\rm side}H(z)\,dz\right|\le\frac{2 e^{|\theta|R} e^N\|u\|\,\|Y\|\,\|v\|}{e^{\pi R}-e^{-\pi R}} :: length one and @tcstripbound
+> =\frac{2 e^{-(\pi-|\theta|)R} e^N\|u\|\,\|Y\|\,\|v\|}{1-e^{-2\pi R}} :: divide by the growing exponential
+> \longrightarrow0 :: strict angle margin A1043
+Only the vertical integrals survive. On each line $dz=\mathrm i\,dt$ and the imaginary part of $z$ is the real clock parameter $t$. The sine addition formula gives opposite real denominators on these lines. Denote the two finite integrals in the arrow directions by $I_+$ on the right and $I_-$ on the left.
+=tcedges \sin(\pi(1/2+\mathrm i t))=\cosh(\pi t) :: sine addition at the right edge
+> \sin(\pi(-1/2+\mathrm i t))=-\cosh(\pi t) :: sine addition at the left edge
+> e^{-\mathrm i\theta(\pm1/2+\mathrm i t)}=e^{\mp\mathrm i\theta/2}e^{\theta t} :: separate the real exponential
+> I_+=\mathrm i e^{-\mathrm i\theta/2}\int_{-R}^R\frac{e^{\theta t}F(1/2+\mathrm i t)}{\cosh(\pi t)}\,dt :: right edge upward
+> I_-=-\mathrm i e^{\mathrm i\theta/2}\int_R^{-R}\frac{e^{\theta t}F(-1/2+\mathrm i t)}{\cosh(\pi t)}\,dt :: left edge downward
+> =\mathrm i e^{\mathrm i\theta/2}\int_{-R}^R\frac{e^{\theta t}F(-1/2+\mathrm i t)}{\cosh(\pi t)}\,dt :: reverse the limits
+The left coefficient divided by the right one is the prescribed unit phase $e^{\mathrm i\theta}=\lambda$. Both integrals converge absolutely as $R$ increases since $2\cosh(\pi t)\ge e^{\pi|t|}$ and the strip bound is independent of height. The remaining factor is bounded by a constant times $e^{-(\pi-|\theta|)|t|}$, integrable by A1043.
+=modkernel 2\mathrm i F(0)=\lim_{R\to\infty}(I_++I_-) :: @tcresidue and @tchorizontal
+> =\mathrm i e^{-\mathrm i\theta/2}\int_{\mathbb R}\frac{e^{\theta t}}{\cosh(\pi t)}\big[F(\mathrm i t+1/2)+e^{\mathrm i\theta}F(\mathrm i t-1/2)\big]\,dt :: @tcedges with common phase
+> =\mathrm i e^{-\mathrm i\theta/2}\int_{\mathbb R}\frac{e^{\theta t}}{\cosh(\pi t)}\langle u,\sigma_t(b)v\rangle\,dt :: @modstrip
+> F(0)=e^{-\mathrm i\theta/2}\int_{\mathbb R}\frac{e^{\theta t}}{2\cosh(\pi t)}\langle u,\sigma_t(b)v\rangle\,dt :: divide by twice the imaginary unit
+> \langle u,Yv\rangle=F(0) :: @tcstripbound at zero
+The final integral no longer contains the cutoff bound $e^N$. For arbitrary $u,v$ put $P_Nu,P_Nv$ in the identity first. These vectors approach $u,v$ in norm by @funcdom since the spectral tails shrink to zero. Both pairings converge for each fixed $t$. The integral has the uniform majorant $\|u\|\,\|b\|\,\|v\|e^{-(\pi-|\theta|)|t|}$ since the projections are contractions and the motion is unitary conjugation. Dominated convergence @ninedom removes the cutoff.
+A normalization check is available at $\theta=0$ and $b=\mathbf1$. By @tcfix and @modres, $x\Omega=\Omega/2$, hence $x=\mathbf1/2$ by separation and $Y=\mathbf1/2$. The averaging weight must have integral one half. Substitution $q=e^{\pi t}$ gives $dt=dq/(\pi q)$ and $2\cosh(\pi t)=q+q^{-1}$.
+=tckernelcheck \int_{\mathbb R}\frac{dt}{2\cosh(\pi t)}=\int_0^\infty\frac{dq}{\pi q(q+q^{-1})} :: substitute and transform limits
+> =\int_0^\infty\frac{dq}{\pi(1+q^2)} :: clear the reciprocal
+> =\frac1\pi[\arctan q]_0^\infty :: primitive
+> =1/2 :: upper angle pi over two, lower angle zero
+This independent integral recovers one half, fixing both the sign of the second edge and the normalization at zero angle. Recovering a commutation test at each individual time will use the freedom to vary the phase at fixed $b$.
+### Recovering each real time
+Suppose a second device can perform any operation $c$ in $\mathcal M'$. On conjugating this operation by $\mathsf J$ we obtain $R_c=\mathsf J c\mathsf J$. We can test whether applying $R_c$ before a measurement changes the result compared with applying it afterward. For the weighted average $Y$ in @modkernel, the two orders agree for every choice of the angle.
+=tcaveragecomm YR_c=\mathsf J x^*\mathsf J\mathsf J c\mathsf J :: definitions
+> =\mathsf J x^* c\mathsf J :: @modpolar
+> =\mathsf J c x^*\mathsf J :: $x^*\in\mathcal M$ by @modres
+> =R_cY :: insert the square of the conjugation
+The operation $x$ can depend on the angle. The second device, the vectors $u,v$ and the operation $b$ from @modkernel remain fixed. Compare the two integrals, using the adjoint of $R_c$ in the first slot to test the second order. Here $[B,R_c]=BR_c-R_cB$.
+=modrecover [DEFINED] g(t)=\frac{\langle u,[\sigma_t(b),R_c]v\rangle}{2\cosh(\pi t)} :: weighted difference
+> 0=\langle u,YR_cv\rangle-\langle u,R_cYv\rangle :: @tcaveragecomm
+> =\langle u,YR_cv\rangle-\langle R_c^*u,Yv\rangle :: adjoint
+> =e^{-\mathrm i\theta/2}\int_{\mathbb R}\frac{e^{\theta t}}{2\cosh(\pi t)}\big(\langle u,\sigma_t(b)R_cv\rangle-\langle R_c^*u,\sigma_t(b)v\rangle\big)\,dt :: extension to all pairs after @modkernel
+> =e^{-\mathrm i\theta/2}\int_{\mathbb R} e^{\theta t}g(t)\,dt :: move the adjoint back
+> \int_{\mathbb R}e^{\theta t}g(t)\,dt=0\qquad(-\pi<\theta<\pi) :: cancel the nonzero phase
+This family of averages would determine the reading by Fourier inversion if the angle could be made imaginary. Extending the angle into the complex plane requires control at both ends of the time axis. The numerator is continuous by strong continuity of the unitary motion on each vector. It is bounded independently of time since this motion preserves operator norms.
+=tcdecay \|[\sigma_t(b),R_c]\|\le\|\sigma_t(b)R_c\|+\|R_c\sigma_t(b)\| :: triangle inequality
+> \le2\|\sigma_t(b)\|\,\|R_c\| :: product bounds
+> =2\|b\|\,\|c\| :: unitary and antiunitary changes of coordinates
+> |g(t)|\le\|u\|\,\|b\|\,\|c\|\,\|v\|/\cosh(\pi t) :: inner product bound
+> \le D e^{-\pi|t|},\qquad D=2\|u\|\,\|b\|\,\|c\|\,\|v\| :: larger exponential in the denominator
+There is room for exponential growth at any rate below pi. Define $G(z)=\int_{\mathbb R}e^{zt}g(t)\,dt$ for $|\operatorname{Re}z|<\pi$. Fix an interior point and take the nonzero increment $w$ so small that the segment to $z+w$ stays at least $\delta>0$ away from both vertical boundaries.
+=tctransform |e^{zt}g(t)|\le e^{(\pi-\delta)|t|}D e^{-\pi|t|} :: segment margin and @tcdecay
+> =D e^{-\delta|t|} :: combine exponents
+> \frac{e^{(z+w)t}-e^{zt}}{w}g(t)=\int_0^1 t e^{(z+sw)t}g(t)\,ds :: integrate the derivative along the segment
+> \left|\frac{e^{(z+w)t}-e^{zt}}{w}g(t)\right|\le D|t| e^{-\delta|t|} :: bound the integrand throughout
+> G'(z)=\int_{\mathbb R}t e^{zt}g(t)\,dt :: @ninedom with integrable bound
+Thus the transform is holomorphic on a connected strip as required in A506. It vanishes on the open real segment by @modrecover, hence throughout the strip by the identity theorem proved after @fiveidentity. On the imaginary axis the sign and scale in A941 give the Fourier transform of $g$. The exponential bound implies both absolute and square integrability.
+=tcfrequency (\mathscr F g)(\xi)=G(-2\pi\mathrm i\xi) :: @linefour
+> =0 :: uniqueness in the strip
+> \int_{\mathbb R}|g(t)|^2\,dt=\int_{\mathbb R}|(\mathscr F g)(\xi)|^2\,d\xi :: @normfour
+> =0 :: zero transform
+> g(t)=0\quad\text{almost everywhere} :: nonnegative integrand
+A nonzero value at a single time would give an interval of positive squared readings by continuity, contradicting the zero integral. The denominator in @modrecover is finite and positive at every real time. Hence the commutator has zero matrix elements on all pairs of vectors at each such time.
+=tcfirstincl \sigma_t(b)\mathsf J c\mathsf J=\mathsf J c\mathsf J\sigma_t(b) :: all matrix elements
+> (\mathsf J\sigma_t(b)\mathsf J)c=c(\mathsf J\sigma_t(b)\mathsf J) :: conjugate both sides
+> \mathsf J\sigma_t(b)\mathsf J\in(\mathcal M')' :: all commutant operations c
+> (\mathcal M')'=\mathcal M :: bicommutant theorem after @taorbittarget
+> \mathsf J b\mathsf J\in\mathcal M :: specialize to time zero
+This gives one inclusion. Conjugating it again gives the same information with the two sides interchanged. The missing direction asks whether conjugating an operation from the original algebra yields one commuting with that algebra. For this we use the reversal of products on the cyclic vector.
+### Exchanging the two algebras
+Take an operation $a$ and a test $y$ in $\mathcal M$, with $b$ in the commutant. Put $d=\mathsf J b\mathsf J$, now known to belong to $\mathcal M$. Consider the product $da$ that performs the original operation and then the conjugated commutant operation. We can obtain its output on the cyclic vector by reversing the output of its adjoint. The polar identities will place the resulting vector in the domain needed to move the reversal across an inner product.
+=tcbackdomain \mathsf J\mathsf S=h :: @modpolar
+> \mathsf S^*\mathsf J=h :: @modpolar with the same domain
+> \mathsf J da\Omega=\mathsf J\mathsf S a^*d^*\Omega :: reversal of the adjoint product
+> =\mathsf S^*\mathsf J a^*d^*\Omega :: previous domain equality
+> d^*\Omega=\mathsf J b^*\mathsf J\Omega :: @tcjadjoint
+> =\mathsf J b^*\Omega :: @tcfix
+Thus modular conjugation applied to the output of the adjoint product puts that vector in the domain of the adjoint reversal. We can now move $y$ across the inner product first and then the commutant operation $b$. The reversal in the next step exchanges the roles of the two slots because its adjoint is antilinear.
+=modback \langle b^*\Omega,y\mathsf J a\Omega\rangle=\langle y^*b^*\Omega,\mathsf J a\Omega\rangle :: move the adjoint of y
+> =\langle b^*y^*\Omega,\mathsf J a\Omega\rangle :: commutant law
+> =\langle y^*\Omega,b\mathsf J a\Omega\rangle :: move b
+> =\langle y^*\Omega,\mathsf J d a\Omega\rangle :: $b\mathsf J=\mathsf Jd$
+> =\langle y^*\Omega,\mathsf S^*\mathsf J a^*d^*\Omega\rangle :: @tcbackdomain
+> =\langle y^*\Omega,\mathsf S^*\mathsf J a^*\mathsf J b^*\Omega\rangle :: insert the last vector of @tcbackdomain
+> =\langle\mathsf J a^*\mathsf J b^*\Omega,\mathsf S y^*\Omega\rangle :: A1042
+> =\langle\mathsf J a^*\mathsf J b^*\Omega,y\Omega\rangle :: @tomitastart
+> =\langle b^*\Omega,\mathsf J a\mathsf J y\Omega\rangle :: @tcjadjoint
+Testing against the dense vectors $b^*\Omega$ identifies the two outputs. Write $B=\mathsf J a\mathsf J$. Commutation on the cyclic vector alone would give only one input. Since the calculation applies to every $y$, we can also perform it with the product $yz$ for any $z\in\mathcal M$.
+=tcreverseincl By\Omega=yB\Omega :: @modback and @tcfix
+> B(yz)\Omega=(yz)B\Omega :: replace y by its product with z
+> =yBz\Omega :: first equality for z
+> By=yB :: bounded maps agreeing on the dense original orbit
+> B\in\mathcal M' :: all y in the algebra
+The two inclusions give the exchange in both directions. They also let us return to the assertion at arbitrary time in @tcfirstincl. Write $U_t=\nabla^{\mathrm i t}$. Conjugating the inclusion for negative time by $U_t$ will give the missing direction of time invariance.
+=tcinvariant \mathsf J\mathcal M'\mathsf J\subseteq\mathcal M :: @tcfirstincl
+> \mathcal M'\subseteq\mathsf J\mathcal M\mathsf J :: conjugate
+> \mathsf J\mathcal M\mathsf J=\mathcal M' :: @tcreverseincl gives reverse inclusion
+> \mathsf J\mathcal M'\mathsf J=\mathcal M :: conjugate again
+> \sigma_t(\mathcal M')\subseteq\mathsf J\mathcal M\mathsf J :: conjugate the all-time conclusion of @tcfirstincl
+> =\mathcal M' :: exchange
+> \sigma_{-t}(\mathcal M')\subseteq\mathcal M' :: reverse time
+> \mathcal M'\subseteq\sigma_t(\mathcal M') :: apply the inverse motion
+An operator commutes with all $U_t bU_t^*$ precisely when $U_t^*aU_t$ commutes with all $b$, where $a$ denotes the operator being tested. Thus invariance of the commutant implies invariance of its commutant. We collect the clock convention and both conclusions.
+=modrules \sigma_t(a)=\nabla^{\mathrm i t}a\nabla^{-\mathrm i t} :: A1044
+> \mathsf J\mathcal M\mathsf J=\mathcal M' :: @tcinvariant
+> \sigma_t(\mathcal M')=\mathcal M' :: the two time inclusions
+> \sigma_t(\mathcal M)=\sigma_t((\mathcal M')') :: bicommutant
+> =(\sigma_t(\mathcal M'))' :: unitary transport of commutation
+> =(\mathcal M')' :: invariance
+> =\mathcal M :: bicommutant again
+Products are preserved because adjacent factors $U_t^*U_t$ cancel. Taking adjoints interchanges the outside factors and takes each to its inverse, restoring the order. The expectation is unchanged since $U_t^*\Omega=\Omega$ by @tcfix. This is the algebraic meaning of the modular flow.
+The reversal for the commutant was initially defined on its own orbit. Its closure is called the commutant Tomita operator. Conjugation now carries the original orbit onto precisely this orbit, since it fixes the cyclic vector. For $b\in\mathcal M'$ the following computation therefore tests the whole initial domain.
+=tcotherstart \mathsf J\mathsf S_0\mathsf J b\Omega=\mathsf J\mathsf S_0(\mathsf J b\mathsf J)\Omega :: @tcfix
+> =\mathsf J(\mathsf J b\mathsf J)^*\Omega :: @tcinvariant and @tomitastart
+> =\mathsf J\mathsf J b^*\mathsf J\Omega :: @tcjadjoint
+> =b^*\Omega :: @modpolar and @tcfix
+> =F_0(b\Omega) :: commutant reversal
+Applying $\mathsf J$ to both coordinates of a graph carries every convergent pair to a convergent pair. Its inverse is itself, so the same holds in the reverse direction. Closing the graph therefore gives equality on the full closed domains. The positive factor of the new reversal is the inverse of the old modulus.
+=othermod \overline{F_0}=\mathsf J\mathsf S\mathsf J :: close the graph in @tcotherstart
+> =\mathsf S^* :: @tcbackdomain
+> =\mathsf J h^{-1} :: @modpolar
+> \mathsf J_{\mathcal M'}=\mathsf J :: uniqueness of the antiunitary factor
+> \nabla_{\mathcal M'}^{1/2}=h^{-1} :: uniqueness of the positive factor
+> \nabla_{\mathcal M'}=h^{-2} :: square by spectral calculus
+> =\nabla^{-1} :: $h^2=\nabla$
+The other detector thus has the same conjugation and the opposite modular clock. In the finite example the reading four on the transition from level two to level one becomes one quarter. The two clock phases run at equal and opposite angular velocities.
+### Moving an operation by imaginary time
+Changing the real clock parameter to minus the imaginary unit changes a phase into the ratio of two probabilities in @tableflow. A sequence of ratios can grow without bound. The same formal change in a field theory could take a vector outside the domain of a spectral power. We first average a bounded operation over a short interval of clock readings, with Gaussian tails extending over the whole line. A complex time displacement can then be made on the averaging weight while the operations in the integral still act at real times.
+!INPUT|A1045|
+For $a\in\mathcal M$ let $a_n(z)$ be the average of $\sigma_t(a)$ with weight $k_n(t-z)$ and real integration variable $t$. Here $k_n(w)=\sqrt{n/\pi}\exp(-nw^2)$ and $n$ is the positive integer in A1045. We integrate after applying each operation to a vector. The normalization for real centers will also control complex centers.
+!Result|The imaginary-time shift|Under A1041, A1042 and A1044, let $a,b\in\mathcal M$, $\omega$ be the state of $\Omega$ and $a_n$ the Gaussian average of A1045. For every complex $z$, $\nabla^{\mathrm i z}a_n(0)\Omega=a_n(z)\Omega$. Moreover $\mathsf J a_n(0)\mathsf J b\Omega=b(a^*)_n(-\mathrm i/2)\Omega$ and $\omega(ba_n(-\mathrm i))=\omega(a_n(0)b)$.
+Write $z=x+\mathrm i y$ with $x,y$ real. Displacing the center by an imaginary amount changes the absolute value of the weight by a factor independent of the integration variable.
+=tcgaussweight \int_{\mathbb R} k_n(t)\,dt=\sqrt{n/\pi}\sqrt{\pi/n} :: @gaussian with no linear term
+> =1 :: positive roots
+> (t-z)^2=(t-x)^2-2\mathrm i y(t-x)-y^2 :: square the difference
+> \operatorname{Re}[-n(t-z)^2]=-n(t-x)^2+ny^2 :: real part
+> |k_n(t-z)|=e^{ny^2}k_n(t-x) :: modulus of the exponential
+> \int_{\mathbb R}|k_n(t-z)|\,dt=e^{ny^2} :: translate the normalized weight
+In particular a real displacement leaves the integral of the absolute weight equal to one. At width parameter one the half step in the theorem gives a factor in the norm bound $e^{1/4}$, about 1.284. The integral on each fixed vector exists on compact intervals by norm continuity, since the Riemann sums are Cauchy by uniform continuity and the space is complete by A908. The tails tend to zero in norm by the following estimate applied on those tails.
+=smoothmod [DEFINED] a_n(z)=\sqrt{n/\pi}\int_{\mathbb R} e^{-n(t-z)^2}\sigma_t(a)\,dt :: A1045 on each input vector
+> \|a_n(z)v\|\le\int_{\mathbb R}|k_n(t-z)|\,\|\sigma_t(a)v\|\,dt :: triangle inequality
+> \le\int_{\mathbb R}|k_n(t-z)|\,\|a\|\,\|v\|\,dt :: unitary motion
+> =e^{ny^2}\|a\|\,\|v\| :: @tcgaussweight
+> \|a_n(z)\|\le e^{n(\operatorname{Im}z)^2}\|a\| :: supremum over unit vectors
+> \sigma_s(a_n(z))=\int_{\mathbb R} k_n(t-z)\sigma_{s+t}(a)\,dt :: conjugate the integral at real s
+> =\int_{\mathbb R} k_n(u-s-z)\sigma_u(a)\,du :: $u=s+t$
+> =a_n(z+s) :: definition
+The integral defines a bounded linear operation. Each operation in $\mathcal M'$ commutes with all integrands by @modrules and can be moved through their vector limits by boundedness. The integral belongs to $\mathcal M$ by the bicommutant theorem. Its real orbit is a family of translates, so complex differentiability of the average would give the extension of the orbit. In this book an analytic element is one whose real time motion extends holomorphically in operator norm to the whole complex plane. We will show that the averages have this property.
+Uniform estimates on the first two derivatives of the weight will give differentiability in operator norm, even though the original orbit was only assumed continuous on individual vectors. Fix a disk $|z|\le R$, with $n$ fixed. The displacement of the center can be absorbed by allowing the Gaussian to decay at half its original exponential rate.
+=tcgaussbound (t-x)^2-t^2/2+x^2=t^2/2-2tx+2x^2 :: expand
+> =(t-2x)^2/2 :: complete the square
+> (t-x)^2\ge t^2/2-x^2 :: nonnegative square
+> |k_n(t-z)|\le\sqrt{n/\pi}\,e^{n(x^2+y^2)}e^{-nt^2/2} :: @tcgaussweight
+> \le\sqrt{n/\pi}\,e^{nR^2}e^{-nt^2/2} :: fixed disk
+This bound remains integrable when multiplied by any quadratic polynomial in the absolute time. Large times cause no difficulty because the exponential dominates each power. Put $f_t(z)=k_n(t-z)$ to differentiate with respect to the center.
+=tcgaussderiv f'_t(z)=2n(t-z)f_t(z) :: derivative of the exponential
+> f''_t(z)=-2nf_t(z)+2n(t-z)f'_t(z) :: product rule
+> =\big(4n^2(t-z)^2-2n\big)f_t(z) :: insert the first derivative
+> |f'_t(z)|\le 2n(|t|+R)|f_t(z)| :: triangle inequality
+> |f''_t(z)|\le\big(4n^2(|t|+R)^2+2n\big)|f_t(z)| :: triangle inequality
+Thus both derivatives are bounded by a single integrable function $D_R(t)$, obtained by adding the two polynomial bounds and multiplying by the last bound in @tcgaussbound. For a nonzero step $w$ with the whole segment in this disk, integrate twice along the segment. The resulting error estimate is uniform over input vectors of norm one.
+=tcgausserror \frac{f_t(z+w)-f_t(z)}w-f'_t(z)=\int_0^1\big(f'_t(z+sw)-f'_t(z)\big)\,ds :: fundamental theorem on the segment
+> =w\int_0^1\int_0^s f''_t(z+rw)\,dr\,ds :: fundamental theorem again
+> \left|\frac{f_t(z+w)-f_t(z)}w-f'_t(z)\right|\le|w|D_R(t)/2 :: triangle has area one half
+> \left\|\frac{a_n(z+w)-a_n(z)}w-\int_{\mathbb R} f'_t(z)\sigma_t(a)\,dt\right\|\le\frac{|w|}2\|a\|\int_{\mathbb R} D_R(t)\,dt :: vector bound as in @smoothmod
+> \longrightarrow0 :: integrable majorant independent of w
+Every point lies inside some such disk, which proves the asserted entire extension. Taking an adjoint also affects the center. With the convention A907, a scalar moved from the second slot to the first is conjugated.
+=tcgaussadj \langle u,a_n(z)v\rangle=\int_{\mathbb R}k_n(t-z)\langle u,\sigma_t(a)v\rangle\,dt :: @smoothmod
+> =\int_{\mathbb R}k_n(t-z)\langle\sigma_t(a^*)u,v\rangle\,dt :: adjoint preservation after @modrules
+> =\left\langle\int_{\mathbb R}\overline{k_n(t-z)}\sigma_t(a^*)u\,dt,v\right\rangle :: first slot
+> =\langle(a^*)_n(\bar z)u,v\rangle :: real Gaussian coefficients
+> a_n(z)^*=(a^*)_n(\bar z) :: all pairs of vectors
+The adjoint of an average therefore averages the adjoint operation at the conjugate center. Averaging must also allow recovery of the original operation. At center zero rescale the integration variable so the width of the weight is fixed and the motion slows down instead. Fix an input vector $v$ and a cutoff $R>0$ on the rescaled variable $u$.
+=tcgausslimit a_n(0)v=\int_{\mathbb R} k_1(u)\sigma_{u/\sqrt n}(a)v\,du :: $u=\sqrt n\,t$
+> a_n(0)v-av=\int_{\mathbb R}k_1(u)(\sigma_{u/\sqrt n}(a)v-av)\,du :: subtract with unit weight
+> \|a_n(0)v-av\|\le\int_{\mathbb R}k_1(u)\|\sigma_{u/\sqrt n}(a)v-av\|\,du :: triangle inequality
+> \le\sup_{|s|\le R/\sqrt n}\|\sigma_s(a)v-av\|+2\|a\|\|v\|\int_{|u|>R}k_1(u)\,du :: split at the cutoff
+The tail is as small as desired once the cutoff is large, independently of the width. With that cutoff fixed the supremum tends to zero by continuity at zero. The same estimate with $a^*$ in place of $a$ and @tcgaussadj gives strong convergence of the adjoints. On the cyclic vector these are convergence of both coordinates in the graph of $\mathsf S$.
+### Continuing the clock on a vector
+On the real axis the modular unitaries fix the cyclic vector. Their action on an averaged output is therefore known. A complex displacement may involve an unbounded spectral multiplier. We first test the desired equality on the range of the projection $P_N$ onto $|K|\le N$ as in @tcanalytic. Let $v=a_n(0)\Omega$.
+=tcgaussreal \nabla^{\mathrm i s}v=\nabla^{\mathrm i s}a_n(0)\nabla^{-\mathrm i s}\Omega :: @tcfix for real s
+> =\sigma_s(a_n(0))\Omega :: @modrules
+> =a_n(s)\Omega :: @smoothmod
+> e^{\mathrm i sK}P_N v=P_N a_n(s)\Omega :: project using the spectral commutation law
+The exponential on the bounded frequency band is entire by @tcanalytic. The projected average is entire by @tcgausserror. Every scalar pairing of the difference vanishes on the real axis, hence everywhere by the identity theorem proved after @fiveidentity. Thus for all complex $z$ the projected outputs agree. The cutoff on the averaged side may now be removed without any unbounded operation.
+=tcgaussdomain e^{\mathrm i zK}P_N v=P_N a_n(z)\Omega :: uniqueness for all pairings
+> \int_{|r|\le N}|e^{\mathrm i zr}|^2\,d\mu_v(r)=\|P_N a_n(z)\Omega\|^2 :: squared spectral norm for K
+> \le\|a_n(z)\Omega\|^2 :: orthogonal projection
+> \int_{\mathbb R}|e^{\mathrm i zr}|^2\,d\mu_v(r)\le\|a_n(z)\Omega\|^2 :: monotone convergence
+The bound on the right is finite by @smoothmod. This proves domain membership by @funcdom. Equivalently, the inputs $P_Nv$ converge to $v$ and the outputs converge to $a_n(z)\Omega$. Closedness of the spectral multiplier puts this pair in its graph. For the negative imaginary half step the exponent becomes positive one half, precisely the modulus of the reversal.
+=modshift \nabla^{\mathrm i z}a_n(0)\Omega=a_n(z)\Omega :: remove the cutoff by closedness
+> \mathsf J a_n(0)\mathsf J b\Omega=b\mathsf J a_n(0)\mathsf J\Omega :: @modrules
+> =b\mathsf J a_n(0)\Omega :: @tcfix
+> =b\mathsf J\mathsf S a_n(0)^*\Omega :: reversal on the orbit
+> =bh a_n(0)^*\Omega :: @modpolar
+> =b\nabla^{1/2}(a^*)_n(0)\Omega :: @tcgaussadj
+> =b(a^*)_n(-\mathrm i/2)\Omega :: first equality with the adjoint operation
+The operation $b$ first prepared a vector for the conjugated average on the commuting side. The last line reverses that order. Average the adjoint of the original operation at the negative imaginary half step, apply this average to the cyclic vector, then apply the unchanged preparing operation $b$. At a full step the multiplier is $\nabla$ itself. Its expression as an adjoint times the reversal permits a change in the order of two operations inside the expectation.
+=tcfullstep \omega(b a_n(-\mathrm i))=\langle b^*\Omega,a_n(-\mathrm i)\Omega\rangle :: vector state
+> =\langle b^*\Omega,\nabla a_n(0)\Omega\rangle :: @modshift
+> =\langle b^*\Omega,\mathsf S^*\mathsf S a_n(0)\Omega\rangle :: @tcpolar
+> =\langle\mathsf S a_n(0)\Omega,\mathsf S b^*\Omega\rangle :: A1042 on the checked domains
+> =\langle a_n(0)^*\Omega,b\Omega\rangle :: @tomitastart
+> =\omega(a_n(0)b) :: adjoint and vector state
+This change of order holds for the averaged operation at the stated displacement. Strong approximation at time zero by itself gives no bound uniform in the averaging width at imaginary time. Indeed the estimate in @smoothmod grows exponentially with the width parameter at the full step.
+### Exchanging operations at thermal equilibrium
+At laboratory time zero the mean of a product $ba$ can differ from that of $ab$. In the Gibbs state $\omega_\beta(x)=\Tr(\varrho_\beta x)$ the change has a description using the same clock as in @tcgibbsclock. Write $\mathrm i t_{\rm E}$ for a positive imaginary displacement of the laboratory time. Every matrix entry of the finite evolution is entire since it is a constant times an exponential.
+=tclabstep a_{\rm lab}(\mathrm i t_{\rm E})=e^{\mathrm i\widehat H(\mathrm i\hbar\beta)/\hbar}a e^{-\mathrm i\widehat H(\mathrm i\hbar\beta)/\hbar} :: @tcgibbslog and @fourimag
+> =e^{-\beta\widehat H}a e^{\beta\widehat H} :: simplify both exponents
+> =(Z_{\rm th}\varrho_\beta)a(Z_{\rm th}\varrho_\beta)^{-1} :: @gibbs
+> =\varrho_\beta a\varrho_\beta^{-1} :: scalar cancellation
+> =\sigma_{-\mathrm i}(a) :: @tableflow with complex time
+The positive imaginary displacement in laboratory time is a negative imaginary unit in modular time. Moving the excess inverse density around a trace will now put the shifted operation first and remove the displacement.
+=tcgibbsexchange \omega_\beta(b\,a_{\rm lab}(\mathrm i t_{\rm E}))=\Tr(\varrho_\beta b\, a_{\rm lab}(\mathrm i t_{\rm E})) :: Gibbs mean
+> =\Tr(\varrho_\beta b\varrho_\beta a\varrho_\beta^{-1}) :: @tclabstep
+> =\Tr(\varrho_\beta^{-1}\varrho_\beta b\varrho_\beta a) :: cyclicity
+> =\Tr(b\varrho_\beta a) :: invertibility
+> =\Tr(\varrho_\beta ab) :: cyclicity
+> =\omega_\beta(ab) :: Gibbs mean
+For the ratio four in @tcgibbsratio, take $a=e_{12}$ and $b=e_{21}$. The original product tests the upper level, with mean one fifth. Its reversed order tests the lower level, with mean four fifths. The shift multiplies $a$ by four, giving the required four fifths. The opposite imaginary displacement would instead give one twentieth.
+The Kubo–Martin–Schwinger condition, abbreviated KMS, formulates this exchange in terms of two correlations. Kubo used the imaginary displacement in the frequency response of a system at equilibrium. Martin and Schwinger obtained boundary relations for time-ordered field correlations, where fermion permutation signs enter. Here we keep the operations in the indicated order without a time-ordering convention. [^3]
+For the general cyclic separating input A1041, use a new real time $s$ running opposite to $t$. The motion of an operation in this time will be denoted by $\alpha_s$. It fixes the state since the implementing unitaries fix its vector.
+=tcequilibrium [DEFINED] \alpha_s(a)=\sigma_{-s}(a) :: reversed clock
+> =\nabla^{-\mathrm i s}a\nabla^{\mathrm i s} :: @modrules
+> =e^{\mathrm i s(-\log\nabla)}a e^{-\mathrm i s(-\log\nabla)} :: A1044
+> \alpha_s(a_n(0))=a_n(-s) :: @smoothmod on the real axis
+> \alpha_{\mathrm i}(a_n(0))=a_n(-\mathrm i) :: entire continuation of the average
+> \omega(b\,\alpha_{\mathrm i}(a_n(0)))=\omega(a_n(0)b) :: @tcfullstep
+This gives the exchange on the averaged operations without a trace. For arbitrary bounded $a,b$ the KMS condition at inverse temperature one asks for a bounded continuous scalar function on the closed strip $0\le\operatorname{Im}z\le1$, holomorphic inside. Its lower edge must give $\omega(b\,\alpha_s(a))$ and its upper edge $\omega(\alpha_s(a)b)$ at every real $s$. A bounded operation at complex time need not exist.
+The full strip statement for the modular group is Takesaki's theorem in Hiai [^3]. In that convention the function $f$ is bounded and continuous on this strip and holomorphic inside, with the moving operation first on the lower edge. Reflecting the real time and exchanging the two edges gives our convention.
+=tckmsedges [CITED] f(t)=\omega(\sigma_t(a)b) :: Hiai, Theorem 2.14, A1041
+> [CITED] f(t+\mathrm i)=\omega(b\,\sigma_t(a)) :: same theorem
+> [DEFINED] F(z)=f(\mathrm i-z) :: holomorphic change preserving the strip
+> F(s)=f(-s+\mathrm i) :: real s
+> =\omega(b\,\sigma_{-s}(a)) :: upper edge of f
+> =\omega(b\,\alpha_s(a)) :: @tcequilibrium
+> F(s+\mathrm i)=f(-s) :: cancel imaginary increments
+> =\omega(\sigma_{-s}(a)b) :: lower edge of f
+> =\omega(\alpha_s(a)b) :: @tcequilibrium
+A faithful normal state in its cyclic representation is therefore in equilibrium for the generator $-\log\nabla$ in its own time. In the separable setting the cyclic representation has the required properties by @tavseparate and @taimageclosed. One unit of this dimensionless time corresponds to one thermal duration, so the thermal energy $k_{\rm B}\Theta$ equals one in the generator's energy units. A temperature in kelvin requires a separate calibration to a physical clock. In the finite Gibbs example @tcgibbsclock gives $\tau=\hbar\beta s$.
+### The interval motion and reflection
+For a detector in a spacetime diamond, preservation of its algebra alone leaves the speed of a mark inside the diamond undetermined. Brunetti, Guido and Longo identify the motion in Theorem 2.3(ii) and obtain reflection about a wedge edge in the proof of Theorem 2.5. Theorem 2.3(i) also gives duality on the conformal covering space. [^4]
+Their setting starts with double cones in Minkowski spacetime. They require inclusion, locality, additivity under coverings, local conformal covariance with a unitary implementation, positive energy and momentum in the sense of the forward cone, and an invariant globally cyclic vacuum. They extend the assignment to the conformal covering space. In two spacetime dimensions they also require a unitary implementing spatial parity, which exchanges the two rays. The connected motions in A1007 do not include this reflection. Thus §10.1 by itself does not verify all the hypotheses of the cited result. Here we take the geometric motion and reflection as hypotheses so that we can first work out what a detector would measure. At the end of Chapter 10D, @intervalmotion10d derives both for the cylinder net of §10.1 on a separable Hilbert space, without assuming a symmetry that exchanges the rays.
+Under A512 choose a spatial arc $J=(a,b)$, with $a<b<a+2\pi$, and write $\mathcal A(J)$ for the algebra of its diamond in A1004. The locality, covariance, energy and vacuum assumptions A1005 and A1007–A1009 give a cyclic separating vacuum on this region by the conclusions after @tbdense and @tbseparate with A1022. We can therefore form its vacuum modular operator $\nabla_J$ and modular conjugation $\mathsf J_J$. Recall the light coordinates of @doublecone. With physical time denoted by $\tau$, these are $v\tau+r$ and $v\tau-r$, rescaled into angles. They both increase with physical time. At fixed time they increase in opposite spatial directions.
+At time zero the first ray sees the arc $J$ and the second sees the reflected interval $J_{\rm ref}=(-b,-a)$. The same mark has angles $\theta$ and $-\theta$. In the fractional coordinate of @logit the change of orientation exchanges numerator and denominator.
+=tcrefcoord Y_{J_{\rm ref}}(-\theta)=\frac{\sin((-\theta+b)/2)}{\sin((-a+\theta)/2)} :: substitute the reflected endpoints
+> =\frac{\sin((b-\theta)/2)}{\sin((\theta-a)/2)} :: reorder differences
+> =1/Y_J(\theta) :: @logit
+> v_{J_{\rm ref}}(-\theta)=-v_J(\theta) :: logarithm of the positive reciprocal
+Thus equal increases in the two oriented logits correspond to opposite spatial displacements when plotted on the time-zero ring. The interval motion $g_J(s)$ is the Möbius transformation that multiplies $Y_J$ by $e^s$. Its parameter $s$ is the increase in the logit. The second interval has its own motion defined by the same rule. In both cases choose lifts continuous from the identity, as in A1007. Denote the vacuum implementer of the two motions by $\mathcal U$, with phase fixed by preserving $\Omega$.
+In the right wedge the coordinates $x^0+x^1$ and $x^0-x^1$ have opposite signs. Write them as $u>0$ and $w<0$. The boost in the cited theorem mixes $x^0$ and $x^1$ with diagonal coefficients $\cosh(2\pi t)$ and off-diagonal coefficients $-\sinh(2\pi t)$. Adding and subtracting the two rows gives the direction of motion. The coordinate $-1/w$ increases with $w$ and maps its negative half-line onto the positive half-line.
+=tcboostsign [CITED] u_t=(\cosh(2\pi t)-\sinh(2\pi t))u :: sum of the wedge rows, [^4]
+> =e^{-2\pi t}u :: exponential form
+> w_t=(\cosh(2\pi t)+\sinh(2\pi t))w :: subtract the wedge rows
+> =e^{2\pi t}w :: exponential form
+> -1/w_t=e^{-2\pi t}(-1/w) :: reciprocal
+The positive coordinates move in the same direction. A change of fractional coordinate carrying the two wedge endpoints to the two arc endpoints preserves this rule. Indeed, expressed in the positive coordinates it fixes zero and infinity in order, so is multiplication by a positive constant. That constant commutes with the dilation.
+!INPUT|A1046|
+Put $U_t=\nabla_J^{\mathrm i t}$ and call the implementer of the two prescribed motions $V_t$. Here $t$ denotes modular time. Equality of the actions on the interval algebra suffices to determine the full unitaries. Test them on an output $a_0\Omega$ of any interval operation $a_0$.
+=geomod [ASSUMED] V_t=\mathcal U\big(g_J(-2\pi t),g_{J_{\rm ref}}(-2\pi t)\big) :: A1046 in both oriented coordinates
+> U_t a_0\Omega=U_t a_0U_t^*\Omega :: @tcfix
+> =V_t a_0V_t^*\Omega :: equality of actions in A1046
+> =V_t a_0\Omega :: vacuum invariance
+> U_t=V_t :: bounded operators on a dense orbit
+> \nabla_J^{\mathrm i t}=\mathcal U\big(g_J(-2\pi t),g_{J_{\rm ref}}(-2\pi t)\big) :: insert the two operators
+### Testing the speed with a traveling current
+The vacuum fluctuations of one traveling current give an independent check on the factor two pi. Use the positive chirality of @threecurrentmove. Divide the current in @chsixstringmode by its constant prefactor, leaving a dimensionless Fourier series. Write $j_N(\theta)$ for this series cut off at indices of magnitude $N$. This is a particular free field example. The algebraic argument for a general state has made no assumption about current modes.
+!INPUT|A1048|
+The zero mode vanishes by A1048. In the vacuum a positive index kills the input. A negative index kills the vacuum on the bra side because it is the adjoint of a positive mode. Thus for $n,m>0$ only a lowering mode on the left and a raising mode on the right can contribute to the two-point function.
+=tccurrentmodes [DEFINED] j_N(\theta)=\sum_{n=-N}^N a_n e^{-\mathrm i n\theta} :: @chsixstringmode with the prefactor removed
+> \langle a_n a_{-m}\rangle=\langle[a_n,a_{-m}]\rangle+\langle a_{-m}a_n\rangle :: vacuum mean of a product
+> =\langle[a_n,a_{-m}]\rangle :: $a_n\Omega=0$
+> =n\delta_{nm} :: @chsixstringmode
+> \langle j_N(\theta)j_N(\theta')\rangle=\sum_{n,m=1}^N n\delta_{nm}e^{-\mathrm i n\theta}e^{\mathrm i m\theta'} :: contract the two finite sums
+> =\sum_{n=1}^N n e^{-\mathrm i n(\theta-\theta')} :: delta selects equal indices
+Taking this sum term by term to infinite cutoff at real angles fails even at separated marks. The magnitude of the last summand grows with its index. The vacuum ordering instead specifies a boundary value. Give the angle difference a small negative imaginary part $-\epsilon$, so each term is damped by $e^{-n\epsilon}$. Sum at fixed positive $\epsilon$ before taking its limit to zero.
+=tccurrentabel [DEFINED] z=\theta-\theta'-\mathrm i\epsilon :: lower boundary prescription
+> [DEFINED] q=e^{-\mathrm i z} :: ratio of successive phase factors
+> |q|=e^{-\epsilon}<1 :: real part of the exponent
+> \sum_{n=1}^\infty n e^{-\mathrm i nz}=\sum_{n=1}^\infty n q^n :: substitute
+> =q/(1-q)^2 :: first two lines of @fourgeomweighted with $z=q$, sum the geometric series and use $N|q|^N\to0$
+> =\frac{e^{-\mathrm i z}}{(e^{-\mathrm i z/2}(e^{\mathrm i z/2}-e^{-\mathrm i z/2}))^2} :: factor the denominator
+> =\frac1{(2\mathrm i\sin(z/2))^2} :: cancel common exponential, Euler form of sine
+> =-\frac1{4\sin^2(z/2)} :: square the imaginary unit
+At separate marks of an open arc, the real difference stays away from a full turn and the limit exists. Denote it by $G(\theta,\theta')$. At a coincidence there is a pole. The side of approach matters there and changes when the order is reversed.
+A detector weighting the current per unit logit instead of per radian has to convert each integration element $d\theta$ to $f_J(\theta)\,dy$, since $y=v_J(\theta)$ in @intervalvel. Thus the correlation per two logit elements is $f_J(\theta)f_J(\theta')G(\theta,\theta')$. Write $y'=v_J(\theta')$, put $h=(b-a)/2$ for the half-width, and set $u=(\theta-a)/2$, $u'=(\theta'-a)/2$. In the next calculation $A,B$ stand for the two positive sine factors of the first angle. Primes denote evaluation at the second mark.
+=tccurrentcross [DEFINED] A=\sin u,\quad B=\sin(h-u) :: sine factors in @logit
+> AB'-A'B=\sin u\sin(h-u')-\sin u'\sin(h-u) :: substitute
+> =\sin u(\sin h\cos u'-\cos h\sin u')-\sin u'(\sin h\cos u-\cos h\sin u) :: expand sines of differences
+> =\sin h(\sin u\cos u'-\sin u'\cos u) :: cancel the two terms in cosine of h
+> =\sin h\sin(u-u') :: subtraction formula
+> =\sin h\sin((\theta-\theta')/2) :: common endpoint
+The cross product contains the sine in the denominator of the angular correlation. The same cross product appears in the difference of the two exponentials defining the hyperbolic sine of half the logit difference.
+=tccurrentsinh e^{y-y'}=\frac{A/B}{A'/B'} :: @logit
+> =AB'/(A'B) :: divide the ratios
+> 2\sinh((y-y')/2)=\sqrt{\frac{AB'}{A'B}}-\sqrt{\frac{A'B}{AB'}} :: definition of hyperbolic sine
+> =\frac{AB'-A'B}{\sqrt{ABA'B'}} :: positive common denominator
+> =\frac{\sin h\sin((\theta-\theta')/2)}{\sqrt{ABA'B'}} :: @tccurrentcross
+> 4\sinh^2((y-y')/2)=\frac{\sin^2h\sin^2((\theta-\theta')/2)}{ABA'B'} :: square
+Each conversion factor contributes two positive sines and an inverse sine of the half-width. Substitution in the angular correlation should therefore remove all four factors depending on the endpoints. Denote the result by $K_J(y,y')$.
+=tcweightedcurrent [DEFINED] K_J(y,y')=f_J(\theta)f_J(\theta')G(\theta,\theta') :: current per unit logit at both marks
+> =-\frac{f_J(\theta)f_J(\theta')}{4\sin^2((\theta-\theta')/2)} :: @tccurrentabel at distinct angles
+> =-\frac{(2AB/\sin h)(2A'B'/\sin h)}{4\sin^2((\theta-\theta')/2)} :: @intervalvel
+> =-\frac{ABA'B'}{\sin^2h\sin^2((\theta-\theta')/2)} :: cancel four
+> =-\frac1{4\sinh^2((y-y')/2)} :: @tccurrentsinh
+Only the difference remains. For a semicircle with $\theta=\pi/2$ and $\theta'=2\arctan(1/2)$ the two logarithms are zero and minus the logarithm of two. The angular factors are one and four fifths by @intervalvel. The squared sine of half the separation is one tenth, so the weighted reading is minus two. The hyperbolic sine of half the logarithm of two has square one eighth, giving minus two independently.
+The equilibrium test uses an entire strip of complex times, since agreement after just one imaginary step would miss any intervening pole. Let $K(z)=-1/(4\sinh^2(z/2))$. In a trial motion translating the second logit at speed $\kappa$ in the forward time $s$ of @tcequilibrium, the difference becomes $\delta-\kappa s$, with $\delta=y-y'$. A complex displacement of $s$ upward by $\mathrm i\eta$ consequently puts the argument below the real axis for positive speed. This is the side fixed by the vacuum series because the logit increases with angle.
+=tccurrentstrip [DEFINED] z_\eta=\delta-\kappa s-\mathrm i\kappa\eta :: shift the second mark
+> \sinh(z_\eta/2)=0\ \Longleftrightarrow\ e^{z_\eta/2}=e^{-z_\eta/2} :: exponential form
+> \Longleftrightarrow\ e^{z_\eta}=1 :: multiply by the nonzero exponential
+> \Longleftrightarrow\ z_\eta=2\pi\mathrm i m,\quad m\in\mathbb Z :: complex exponential
+> \sinh((z-2\pi\mathrm i)/2)=-\sinh(z/2) :: both exponentials change sign
+> K(z-2\pi\mathrm i)=K(z) :: square
+At speed two pi the open strip $0<\eta<1$ lies strictly between successive pole lines. Write $x=\delta-2\pi s$ and take a small positive $\epsilon$. Near the upper edge a period puts the correlation on the other side of the original real axis.
+=tccurrentorder K(x-2\pi\mathrm i+\mathrm i\epsilon)=K(x+\mathrm i\epsilon) :: @tccurrentstrip
+> =K(-x-\mathrm i\epsilon) :: evenness
+The last argument is the reversed difference with the original lower prescription. Thus the top edge gives the opposite ordering required in @tckmsedges. The check is on the regulated current correlation. A point current is unbounded, and this computation does not apply the bounded-operator theorem to an unsmeared field.
+At speed pi the half-period gives a different value. At speed three pi the coincidence pole is crossed inside the strip. Both failures can be seen with the initial separation $\delta=\log2$ used above.
+=tccurrentspeeds \sinh((\delta-\mathrm i\pi)/2)=-\mathrm i\cosh(\delta/2) :: exponential form
+> K(\delta-\mathrm i\pi)=1/(4\cosh^2(\delta/2)) :: substitute
+> =1/(4(1+1/8)) :: hyperbolic identity at the chosen separation
+> =2/9 :: divide
+> z_{2/3}=\delta-3\pi s-2\pi\mathrm i\quad(\kappa=3\pi) :: @tccurrentstrip
+> =-2\pi\mathrm i\quad(s=\delta/(3\pi)) :: collision
+The positive two ninths at half a period disagrees with minus two. The pole at two thirds of the imaginary step for the higher speed excludes this speed even if a particular pair of separated marks misses it at real time zero. A negative speed would start on the wrong side of the ordered boundary. With the lower regulator retained, the imaginary part of the argument is $-\epsilon+|\kappa|\eta$ and vanishes at $\eta=\epsilon/|\kappa|$. At the real time of coincidence the pole then approaches the initial edge as the regulator is removed. This distinction would disappear if we compared only real correlations at separated points. The test checks the sign and speed of @geomod for this current and does not imply geometric action on the entire algebra.
+Each logit decreases by two pi per unit of modular time. An exponential written with the negative logarithm of the modular operator has the opposite direction. Let $I$ be either of the oriented intervals, and $\theta_I(t)$ the mark under that reversed motion.
+=tcmotion e^{\mathrm i t(-\log\nabla_J)}=\nabla_J^{-\mathrm i t} :: spectral calculus
+> Y_I(\theta_I(t))=e^{2\pi t}Y_I(\theta_I(0)) :: @geomod at negative time
+> v_I(\theta_I(t))=2\pi t+v_I(\theta_I(0)) :: logarithm
+> \frac{d}{dt}v_I(\theta_I(t))=2\pi :: derivative
+> \frac{d\theta_I}{dt}=2\pi f_I(\theta_I(t)) :: @intervalvel and the chain rule
+The speed in radians is therefore two pi times the angular velocity field of Chapter 5, using the endpoints of the appropriate oriented interval. The two lift parameters have the same sign. The inversion in @tcrefcoord enters only when one changes the second ray back to the spatial orientation.
+### What a clock carried by the detector records
+An interval of a ring has two ends. The simplest trajectory arises near one end when the other recedes. Keep the left end at physical position zero, keep the angular half-width $h$ fixed between zero and pi and let the circumference $L$ grow. Both the arc and its complement grow in physical length. A mark begins at rest at distance $d>0$ along the arc. Denote laboratory time by $\tau$, position by $x$ and speed of light by $v$. Write $u=v\tau+x$ and $w=v\tau-x$ in meters, so initially $u=d$ and $w=-d$.
+The logit for the first ray uses the angle $2\pi u/L$. Normalize its positive fractional coordinate to one at the starting point, since an overall multiplier leaves the motion unchanged. For any fixed $r>0$ and sufficiently large $L$ put $Y_L(r)=Y_J(2\pi r/L)$ with $J=(0,2h)$.
+=tclargearc Y_L(r)=\frac{\sin(\pi r/L)}{\sin(h-\pi r/L)} :: @logit
+> \frac{Y_L(r)}{Y_L(d)}=\frac{\sin(\pi r/L)}{\sin(\pi d/L)}\frac{\sin(h-\pi d/L)}{\sin(h-\pi r/L)} :: divide
+> =\frac rd\,\frac{\sin(\pi r/L)/(\pi r/L)}{\sin(\pi d/L)/(\pi d/L)}\frac{\sin(h-\pi d/L)}{\sin(h-\pi r/L)} :: extract the arguments
+> \longrightarrow r/d :: sine over its argument tends to one and sine of h is positive
+In the limit the normalized coordinate is the distance of the mark from the left end divided by the starting distance. In forward time $s=-t$ the normalized coordinate on the first ray becomes $e^{2\pi s}$. On the second ray @tcrefcoord takes the reciprocal, so $Y_L(-w)/Y_L(d)$ becomes $e^{-2\pi s}$. For each fixed $s$ the limits of the two marks follow by monotonicity. Indeed for any target ratio $q>0$ take fixed marks at $dq-\epsilon$ and $dq+\epsilon$ with $0<\epsilon<dq$. Their limiting ratios lie strictly on opposite sides of $q$. For large enough $L$ the mark giving ratio $q$ must lie between them. This proves convergence to $dq$ without assuming a uniform approximation for all times.
+The limiting region is the right wedge $x>v|\tau|$. Its two light coordinates separate at reciprocal rates, so their product is constant. The detector follows the trajectory with fixed acceleration radius $d$. Its distance from the endpoint on a laboratory slice changes.
+=tcwedgepath u=d e^{2\pi s} :: @tclargearc at the first target
+> w=-d e^{-2\pi s} :: reflected target
+> x=(u-w)/2 :: subtract the two light coordinates
+> =d\cosh(2\pi s) :: half sum of exponentials
+> v\tau=(u+w)/2 :: add the coordinates
+> =d\sinh(2\pi s) :: half difference of exponentials
+> x^2-v^2\tau^2=-uw :: difference of squares
+> =d^2 :: cancel the reciprocal factors
+The invariant radius has units of length. The time measured by the detector, called its proper time and written $\tau_{\rm p}$, uses the flat interval of @eightflat and A801. Dividing that interval by the squared change in $s$ will convert the geometric speed to seconds.
+=tcwedgerate \frac{dx}{ds}=2\pi d\sinh(2\pi s) :: differentiate @tcwedgepath
+> v\frac{d\tau}{ds}=2\pi d\cosh(2\pi s) :: differentiate the time coordinate
+> v^2\left(\frac{d\tau_{\rm p}}{ds}\right)^2=\left(v\frac{d\tau}{ds}\right)^2-\left(\frac{dx}{ds}\right)^2 :: @eightflat
+> =(2\pi d)^2(\cosh^2(2\pi s)-\sinh^2(2\pi s)) :: insert both rates
+> =(2\pi d)^2 :: hyperbolic identity
+> \frac{d\tau_{\rm p}}{ds}=2\pi d/v :: positive root for forward time
+The detector is instantaneously at rest when $s=0$. Its proper acceleration $a_{\rm prop}$ is the magnitude of its acceleration in its instantaneous rest frame. This is constant since a boost shifts the parameter in @tcwedgepath and can bring any point to rest. The trajectory and its acceleration are also given in the review by Crispino, Higuchi and Matsas. [^5]
+=tcwedgeacc \frac{dx}{d\tau}=v\tanh(2\pi s) :: ratio of the derivatives in @tcwedgerate
+> \frac{d}{ds}\frac{dx}{d\tau}=\frac{2\pi v}{\cosh^2(2\pi s)} :: differentiate
+> a_{\rm prop}=\left.\frac{d}{ds}\frac{dx}{d\tau}\right|_{s=0}\bigg/\left.\frac{d\tau}{ds}\right|_{s=0} :: acceleration at rest, positive x direction
+> =2\pi v/(2\pi d/v) :: evaluate the two derivatives
+> =v^2/d :: divide
+The conversion from one unit of equilibrium time to proper time is constant along the trajectory. A detector with two internal energy levels can compare its excitation and de-excitation rates per unit proper time. In thermal equilibrium the ratio of these rates is the exponential of minus the gap divided by the thermal energy. This relation is called detailed balance. For the ideal uniformly accelerated detector we use the response described in [^5].
+!INPUT|A1049|
+The thermal duration measured in seconds is $\hbar/(k_{\rm B}\Theta)$ by @tcthermaltimes. Equating it to the proper time for one step of @tckmsedges gives the Unruh temperature.
+=tcunruh \frac{\hbar}{k_{\rm B}\Theta}=\frac{2\pi d}{v} :: @tcwedgerate and the equilibrium time convention
+> k_{\rm B}\Theta=\frac{\hbar v}{2\pi d} :: solve for thermal energy
+> =\frac{\hbar a_{\rm prop}}{2\pi v} :: @tcwedgeacc
+> \Theta=\frac{h_{\rm P}v}{4\pi^2 k_{\rm B}d} :: use the radius and $\hbar=h_{\rm P}/(2\pi)$
+> =\frac{6.62607015\times10^{-34}\,(299\,792\,458)}{4\pi^2(1.380649\times10^{-23})\,10^{-3}}\ {\rm K} :: one millimeter, @eightunits and @tcthermaltimes
+> \simeq0.364\ {\rm K} :: divide
+This is a prediction for a detector with sustained uniform acceleration in the vacuum. It assigns no such temperature to a stationary laboratory one millimeter from an endpoint.
+At finite circumference the two ends enter the rate together. The relevant physical quantity at the initial slice is again the rate of the carried clock. Use the forward time $s$ of @tcequilibrium, with angles $\theta_+=2\pi(v\tau+x)/L$ and $\theta_-=2\pi(v\tau-x)/L$. Their initial values are $\theta$ and $-\theta$. The interval fields agree at these marks since reflection changes the sign of the displacement from the midpoint and the cosine in @intervalvel is even.
+=tcringrates \left.\frac{d\theta_+}{ds}\right|_0=2\pi f_J(\theta) :: @tcmotion
+> \left.\frac{d\theta_-}{ds}\right|_0=2\pi f_{J_{\rm ref}}(-\theta) :: @tcmotion on the second ray
+> =2\pi f_J(\theta) :: reflection
+> \left.\frac{4\pi}{L}\frac{dx}{ds}\right|_0=0 :: subtract the two angular rates
+> \left.\frac{4\pi v}{L}\frac{d\tau}{ds}\right|_0=4\pi f_J(\theta) :: add the angular rates
+> \left.\frac{d\tau}{ds}\right|_0=L f_J(\theta)/v :: divide
+> \left.\frac{d\tau_{\rm p}}{ds}\right|_0=L f_J(\theta)/v :: instantaneous rest
+The initial rate in seconds is largest at the middle and tends to zero at the endpoints by the cosine formula @intervalvel, @fivemiddle and @intervalends. At the center of a semicircle it is $L/v$. Near the fixed end of a large ring it must tend to the constant rate in @tcwedgerate. Indeed, at angular distance $2\pi d/L$ the endpoint slope is one.
+=tcringlimit \frac L v f_J(2\pi d/L)=\frac{2\pi d}{v}\frac{f_J(2\pi d/L)-f_J(0)}{2\pi d/L} :: zero at the left endpoint
+> \longrightarrow\frac{2\pi d}{v}f_J'(0) :: right derivative at fixed d and h
+> =\frac{2\pi d}{v} :: @intervalends
+On all bounded operators of the full Hilbert space the vacuum vector gives a pure state, to which this test assigns no finite Gibbs temperature. Its restriction to the arc is in equilibrium for its own motion. The vacuum is cyclic for the arc algebra by the conclusion after @tbdense, so the unitary extension after @tagnsunitary identifies this representation with the cyclic representation of the restricted state. For a state on a unital operator algebra closed under adjoints and in norm, the purity criterion says that the only operators commuting with this cyclic representation must be multiples of the identity if the state is pure. [^6] The arc algebra has these closure properties by A1004. Operations on the complement commute with every operation on the arc by A1005. If even one of them is not a multiple of the identity, the restriction is not pure. The rate on the initial slice converts the unit of equilibrium time into a local duration. A single instantaneous rate does not imply a constant detector temperature along the finite-arc trajectory.
+The complementary open arc $J'=(b,a+2\pi)$ has a different fractional coordinate. Extend the sine ratio to the rest of the circle, allowing infinity at a zero of the denominator. On the complement the numerator for $J$ is positive and the denominator negative. The change to the positive coordinate of $J'$ also reverses the order of the endpoints.
+=tccompcoord Y_{J'}(\theta)=\frac{\sin((\theta-b)/2)}{\sin((a+2\pi-\theta)/2)} :: complementary endpoints
+> =\frac{\sin((\theta-b)/2)}{\sin((\theta-a)/2)} :: sine of the supplementary angle
+> =-\frac{\sin((b-\theta)/2)}{\sin((\theta-a)/2)} :: odd sine
+> =-1/Y_J(\theta) :: reciprocal away from the endpoints
+The new coordinate is the negative reciprocal of the old one. The exchange of zero and infinity extends this relation to the endpoints on the projective line. Negating the coordinate instead fixes zero and infinity individually and interchanges the two arcs. Our second geometric input identifies this reflection, written $r_J$ on the first ray and $r_{J_{\rm ref}}$ on the second, with the action of modular conjugation.
+!INPUT|A1047|
+The reflection of the wedge reverses both light coordinates, so it negates both $u$ and $-1/w$. Transport to the arc preserves negation because the change between the endpoint coordinates is multiplication by a constant. The geometric input identifies the image of the full interval algebra as well. The algebraic commutation theorem already identifies this same image without assigning a spacetime region to it.
+=georeflect [ASSUMED] Y_J(r_J\theta)=-Y_J(\theta) :: reflection in A1047
+> [ASSUMED] \mathsf J_J\mathcal A(J)\mathsf J_J=\mathcal A(J') :: algebra assignment in A1047
+A semicircle tests both geometric conventions. Take $J=(0,\pi)$ with its midpoint at $\theta=\pi/2$. In the angular coordinate the reflection takes $\theta$ to $-\theta$ modulo a full turn. For the motion use the original modular clock and choose $t_*=(\log2)/(2\pi)$.
+=tcsemicircle Y_J(\theta)=\frac{\sin(\theta/2)}{\sin((\pi-\theta)/2)} :: @logit at the semicircle
+> =\frac{\sin(\theta/2)}{\cos(\theta/2)} :: complementary angles
+> =\tan(\theta/2) :: tangent
+> Y_J(-\theta)=-Y_J(\theta) :: odd tangent
+> Y_J(\pi/2)=1 :: tangent at a quarter pi
+> Y_J(g_J(-2\pi t_*)\pi/2)=e^{-2\pi t_*} :: @geomod applied to the midpoint
+> =e^{-\log2} :: substitute time
+> =1/2 :: reciprocal
+> g_J(-2\pi t_*)\pi/2=2\arctan(1/2) :: invert the coordinate on the open arc
+> \simeq0.927\ {\rm rad} :: numerical angle
+The midpoint moves toward the first endpoint, reaching about 0.927 radians when its fractional coordinate has halved. These numbers test the sign and scale prescribed by the geometric assumption. They cannot establish that a particular field theory realizes the assumption.
+!Result|Single-interval duality|For the cylinder net and vacuum of A1004, A1005, A1007, A1008 and A1009, take the single arc $J$ and its complementary arc $J'$ with room as in A1022. Assume modular reflection A1047. Then $\mathcal A(J')=\mathcal A(J)'$, $\nabla_{J'}=\nabla_J^{-1}$ and $\mathsf J_{J'}=\mathsf J_J$. The speed in A1046 is unnecessary for this conclusion.
+Inclusion of the opposite operations in the commutant follows from locality. Reflection supplies equality by identifying every member of the commutant with an operation on the opposite arc. Both arcs use the same vacuum vector.
+=tcduality \mathcal A(J')=\mathsf J_J\mathcal A(J)\mathsf J_J :: @georeflect
+> =\mathcal A(J)' :: @modrules
+> \nabla_{J'}=\nabla_{\mathcal A(J)'} :: identify the algebra with its vacuum
+> =\nabla_J^{-1} :: @othermod
+> \mathsf J_{J'}=\mathsf J_{\mathcal A(J)'} :: same identification
+> =\mathsf J_J :: @othermod
+The opposite clock agrees with the reciprocal in @tccompcoord. Multiplication by $e^s$ in the extended coordinate of $J$ multiplies its negative reciprocal by $e^{-s}$. Duality for the union of two intervals remains the separate assumption A1010. The Appendix to Chapter 10C checks the finite detector, the integral weights and the interval coordinates.
+## exercises | Exercises
+### 1. A modular clock
+Use @tableflow with diagonal weights $4/5,1/5$. Find the first positive modular parameter at which $L_{e_{12}}$ changes sign. What happens to that parameter as the weights approach equality?
+## solutions | Worked solutions
+<details><summary>1. A modular clock</summary>
+The matrix unit in the operation takes the spin label two to one. Its nonzero entry lies in row one and column two. Left multiplication by a diagonal matrix therefore contributes the first diagonal entry, and right multiplication contributes the second. Denote the two positive probabilities by $p_1,p_2$.
+=tcclockphase \sigma_t(L_{e_{12}})=L_{\varrho^{\mathrm i t}e_{12}\varrho^{-\mathrm i t}} :: @tableflow
+> =L_{p_1^{\mathrm i t}e_{12}\varrho^{-\mathrm i t}} :: row one
+> =L_{p_1^{\mathrm i t}p_2^{-\mathrm i t}e_{12}} :: column two
+> =e^{\mathrm i t\log(p_1/p_2)}L_{e_{12}} :: real logarithms
+> =e^{\mathrm i t\log4}L_{e_{12}} :: substitute probabilities
+The phase must first reach minus one, a half turn from its initial value. Here the phase increases, so the first positive angle is pi.
+=tcclocktime t\log4=\pi :: first half turn
+> t=\pi/\log4 :: divide by the positive speed
+> \simeq2.266 :: numerical value in modular units
+For the reversed ordering the first half turn ends at minus pi. With unequal weights the time in either order is therefore pi divided by the absolute logarithm of the ratio. As the weights approach equality the speed tends to zero and the first reversal time diverges. At equality every phase in the calculation is one, so there is no reversal.
+</details>

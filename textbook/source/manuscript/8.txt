@@ -1,0 +1,981 @@
+# Areas and the sharp transition
+A clock lowered on a cable toward a dark spherical body sends out a flash at every tick. We hold it still at each chosen radius and time the flashes with a second clock far away. The farther we lower the clock the farther apart the flashes arrive. One might try to explain the delay by the extra distance the light has to travel, but at any one setting of the cable that distance is the same for successive flashes. We need a rule for comparing the time kept by the two clocks, and a way of separating the effect of the cable from what would happen if we let the clock fall.
+## 8.1 | Distances and horizons
+### A clock in free fall
+Two observers can agree that the falling clock passed the supported one while giving quite different numbers for the position and time of that event. A coordinate chart separates the event from the labels by assigning four real numbers to each event in a neighborhood in a way that allows the event to be recovered from those numbers. We allow smooth changes of coordinates with smooth inverses, so their matrices of first derivatives, the Jacobians, are invertible. Each clock follows a path $x(\lambda)$, a list of events depending on a real parameter, with tangent components $dx^\mu/d\lambda$. A tangent vector at an event describes an infinitesimal displacement there. The elapsed time assigned to a displacement by the clock should agree whatever labels we use.
+!INPUT|A801|The ideal clock and the flat interval use the local prescription of [^1].
+A freely falling laboratory gives us a choice of axes in which the rule at the chosen event has the flat form of Chapter 3. In the coordinates $X^a$, the superscript $a$ labels a component $0,1,2,3$ rather than a power. All four coordinates are in meters because $X^0$ is the laboratory time multiplied by $v$, now the physical speed of light in place of the speed on a string. The flat metric $\eta$ is the symmetric matrix that gives the signed squared spacetime interval $d\sigma^2$. Its signature, the list of signs in a diagonal orthonormal basis, is $(+,-,-,-)$.
+=eightflat [DEFINED] \eta=\operatorname{diag}(1,-1,-1,-1) :: positive time convention
+> [ASSUMED] d\sigma^2=(dX^0)^2-(dX^1)^2-(dX^2)^2-(dX^3)^2 :: A801 at the chosen event
+> d\sigma^2=\sum_{a=0}^3\sum_{b=0}^3\eta_{ab}dX^a dX^b :: diagonal entries
+> d\sigma^2=\eta_{ab}dX^a dX^b :: repeated-index convention
+In the last line the two sums are understood from the positions of the indices. One repeated upper and lower index means a sum over its four values, called a contraction, and two such pairs give two independent sums. An index occurring only once in a term is free, so the equality holds at each fixed value of that index. For example $\delta^a_b$ is one for equal labels and zero otherwise, which gives $\delta^a_b V^b=V^a$.
+!Result|Local metric|Under A801 a coordinate change with Jacobian $J$ from arbitrary coordinates to freely falling coordinates at an event gives metric $g=J^{\mathsf T}\eta J$ there. Thus changes of labels preserve the signed interval. We will use this to compare readings in static and falling frames.
+The distant observer will generally label a displacement by changes in other coordinates $x^\mu$. The local clock rule applies once those changes have been converted to displacements along the falling axes. Write $\partial_\mu$ for differentiation with respect to $x^\mu$ and $B^\rho_a$ for the inverse Jacobian, which lets us make the conversion in either direction.
+=eightjac [DEFINED] J^a_\mu=\partial_\mu X^a :: derivative at the event
+> [DEFINED] B^\rho_a=\frac{\partial x^\rho}{\partial X^a} :: derivative of the inverse change
+> B^\rho_a J^a_\nu=\frac{\partial x^\rho}{\partial x^\nu} :: chain rule
+> =\delta^\rho_\nu :: coordinate derivative
+> J^a_\mu B^\mu_b=\delta^a_b :: chain rule in the other order
+> dX^a=J^a_\mu dx^\mu :: differential
+The Jacobian converts a single displacement. Since the interval is quadratic in the displacements, it takes two copies of this same matrix to find the coefficient of each product $dx^\mu dx^\nu$.
+=metricdef d\sigma^2=\eta_{ab}J^a_\mu dx^\mu dX^b :: substitute the first differential in @eightflat
+> d\sigma^2=\eta_{ab}J^a_\mu dx^\mu J^b_\nu dx^\nu :: substitute the second differential
+> d\sigma^2=(\eta_{ab}J^a_\mu J^b_\nu)dx^\mu dx^\nu :: collect the coefficients
+> [DEFINED] g_{\mu\nu}=\eta_{ab}J^a_\mu J^b_\nu :: metric at the event
+> g=J^{\mathsf T}\eta J :: component definition of matrix product
+> d\sigma^2=g_{\mu\nu}dx^\mu dx^\nu :: use the metric coefficients
+The interval is now expressed entirely in the observer's coordinates. The new metric is symmetric because $\eta$ is symmetric, and all three factors are invertible. Since we may need a different falling frame at another event, the coefficients in one chart can vary along a path.
+Before attributing such a variation to gravitation, consider a flat plane in polar coordinates $X^1=r\cos\theta$, $X^2=r\sin\theta$, holding $X^0,X^3$ fixed. We take $r>0$ and an angular range shorter than one turn so that the polar labels distinguish points. The coefficient of the angular displacement tells us how much farther we travel for the same angle at a larger radius.
+=eightpolar dX^1=\cos\theta\,dr-r\sin\theta\,d\theta :: product rule
+> dX^2=\sin\theta\,dr+r\cos\theta\,d\theta :: product rule
+> (dX^1)^2=\cos^2\theta\,dr^2-2r\sin\theta\cos\theta\,dr\,d\theta+r^2\sin^2\theta\,d\theta^2 :: square
+> (dX^2)^2=\sin^2\theta\,dr^2+2r\sin\theta\cos\theta\,dr\,d\theta+r^2\cos^2\theta\,d\theta^2 :: square
+> (dX^1)^2+(dX^2)^2=(\cos^2\theta+\sin^2\theta)(dr^2+r^2d\theta^2) :: add and cancel cross terms
+> d\sigma^2=-dr^2-r^2d\theta^2 :: @eightflat and the unit-circle identity
+That coefficient changes from $-4$ square meters at $r=2$ meters to $-9$ square meters at $r=3$ meters entirely because of the choice of labels. The sign of the interval itself, by contrast, is independent of them.
+For a nonzero tangent the displacement is timelike when $d\sigma^2>0$, null when $d\sigma^2=0$ and spacelike when $d\sigma^2<0$. In a spatial slice a spacelike element has proper length $\sqrt{-d\sigma^2}$. A clock on a future timelike path measures the elapsed proper time $d\tau=\sqrt{d\sigma^2}/v$, so even in the flat laboratory we must allow for its motion before comparing it with a stationary clock. For instance, during positive laboratory time $dt$ let the clock move at speed $3v/5$ along $X^1$.
+=eightmoving v^2d\tau^2=v^2dt^2-(3v/5)^2dt^2 :: @eightflat
+> v^2d\tau^2=(1-9/25)v^2dt^2 :: square the speed
+> (d\tau/dt)^2=16/25 :: divide by $v^2dt^2$
+> d\tau/dt=4/5 :: future root
+The moving clock advances $0.8$ seconds in a laboratory second. As the speed tends to zero the term subtracted for the motion vanishes, so the clocks agree in that limit.
+### Comparing directions at neighboring points
+After release, a change in the clock's coordinate velocities need not mean that its direction has changed. Simply subtracting lists of components at neighboring events can confuse a change of direction with a change of axes, as the polar example suggests. Parallel transport specifies how to carry a vector along a curve without turning it in the falling frame at each step. The collection of coefficients describing the resulting first-order change of components in our chart is called a connection.
+!INPUT|A802|Use the Christoffel convention of [^1], Eqs. (21)–(23). The two lower indices of the connection are interchangeable here. This symmetry is the torsion-free condition in a coordinate chart.
+!Result|Metric connection|With A801–A802 the transport coefficients are fixed by the first metric derivatives and the inverse metric. We will compute them from the radial metric without constructing freely falling axes at every event.
+The falling components $V^a_{\rm fall}$ stay fixed to first order under transport, so a change of axes must be compensated by a change in the observer's components $V^\nu$. For a vector represented as the tangent of a path the chain rule gives the relation between those two lists at each event. Its differential gives the compensation required.
+=parallel V^a_{\rm fall}=J^a_\nu V^\nu :: @eightjac on a tangent
+> dV^a_{\rm fall}=J^a_\nu dV^\nu+(dJ^a_\nu)V^\nu :: product rule
+> dV^a_{\rm fall}=J^a_\nu dV^\nu+(\partial_\mu J^a_\nu)V^\nu dx^\mu :: differential of J
+> [ASSUMED] 0=J^a_\nu dV^\nu+(\partial_\mu J^a_\nu)V^\nu dx^\mu :: transport at this event, A802
+> 0=B^\rho_a J^a_\nu dV^\nu+B^\rho_a(\partial_\mu J^a_\nu)V^\nu dx^\mu :: multiply by inverse
+> 0=dV^\rho+B^\rho_a(\partial_\mu J^a_\nu)V^\nu dx^\mu :: @eightjac
+> [DEFINED] \Gamma^\rho_{\mu\nu}=B^\rho_a\partial_\mu\partial_\nu X^a :: coefficient in this chart
+> dV^\rho=-\Gamma^\rho_{\mu\nu}V^\nu dx^\mu :: move the coefficient term
+> \Gamma^\rho_{\mu\nu}=\Gamma^\rho_{\nu\mu} :: mixed derivatives commute
+This expression gives the transport coefficients in terms of coordinates $X^a$ that are inertial at the chosen event. The metric alone will suffice only if these coordinates disappear from the answer. Their second derivatives enter the changes of the Jacobians in @metricdef, so the first derivatives of the metric should supply the information we need. We keep the falling chart fixed in a neighborhood as we differentiate. Its metric $g^{\rm fall}_{ab}$ there equals $\eta_{ab}$ at the event, with vanishing first derivatives there by A801.
+=eightmetricnear g_{\mu\nu}=g^{\rm fall}_{ab}J^a_\mu J^b_\nu :: substitution of differentials as in @metricdef
+> \partial_\lambda g_{\mu\nu}=(\partial_\lambda g^{\rm fall}_{ab})J^a_\mu J^b_\nu+g^{\rm fall}_{ab}\partial_\lambda(J^a_\mu J^b_\nu) :: product rule
+> \partial_\lambda g_{\mu\nu}=\eta_{ab}\partial_\lambda(J^a_\mu J^b_\nu) :: evaluate at the event, A801
+> =\eta_{ab}(\partial_\lambda J^a_\mu)J^b_\nu+\eta_{ab}J^a_\mu(\partial_\lambda J^b_\nu) :: product rule
+Each term left at the event contains a derivative of the Jacobian. In @parallel that derivative comes multiplied by the inverse Jacobian, which we can cancel against one of the two factors in the metric. Multiplying the upper index of the connection by the metric in this way is called lowering the index.
+=eightlower g_{\rho\nu}\Gamma^\rho_{\lambda\mu}=\eta_{ab}J^a_\rho J^b_\nu\Gamma^\rho_{\lambda\mu} :: @metricdef
+> =\eta_{ab}J^a_\rho J^b_\nu B^\rho_c\partial_\lambda J^c_\mu :: @parallel
+> =\eta_{ab}\delta^a_c J^b_\nu\partial_\lambda J^c_\mu :: @eightjac
+> =\eta_{ab}(\partial_\lambda J^a_\mu)J^b_\nu :: contract c
+> g_{\mu\rho}\Gamma^\rho_{\lambda\nu}=\eta_{ab}J^a_\mu J^b_\rho\Gamma^\rho_{\lambda\nu} :: @metricdef
+> =\eta_{ab}J^a_\mu J^b_\rho B^\rho_c\partial_\lambda J^c_\nu :: @parallel
+> =\eta_{ab}J^a_\mu\delta^b_c\partial_\lambda J^c_\nu :: @eightjac
+> =\eta_{ab}J^a_\mu(\partial_\lambda J^b_\nu) :: contract c
+One metric derivative thus determines a sum of two lowered coefficients. By cycling the three free indices we get two more equations for the same coefficients, since the two lower indices of the original connection are interchangeable. Adding two equations and subtracting the third isolates the desired coefficient twice. We call that combination $C_{\mu\nu\lambda}$ and undo the lowering with the inverse metric $g^{\sigma\lambda}$, for which $g^{\sigma\lambda}g_{\lambda\rho}=\delta^\sigma_\rho$.
+=christoffel \partial_\lambda g_{\mu\nu}=g_{\rho\nu}\Gamma^\rho_{\lambda\mu}+g_{\mu\rho}\Gamma^\rho_{\lambda\nu} :: @eightmetricnear with @eightlower
+> \partial_\mu g_{\nu\lambda}=g_{\rho\lambda}\Gamma^\rho_{\mu\nu}+g_{\nu\rho}\Gamma^\rho_{\mu\lambda} :: cycle the free indices
+> \partial_\nu g_{\lambda\mu}=g_{\rho\mu}\Gamma^\rho_{\nu\lambda}+g_{\lambda\rho}\Gamma^\rho_{\nu\mu} :: cycle once more
+> [DEFINED] C_{\mu\nu\lambda}=\partial_\mu g_{\nu\lambda}+\partial_\nu g_{\lambda\mu}-\partial_\lambda g_{\mu\nu} :: second plus third minus first
+> C_{\mu\nu\lambda}=2g_{\lambda\rho}\Gamma^\rho_{\mu\nu}+g_{\nu\rho}(\Gamma^\rho_{\mu\lambda}-\Gamma^\rho_{\lambda\mu})+g_{\mu\rho}(\Gamma^\rho_{\nu\lambda}-\Gamma^\rho_{\lambda\nu}) :: group by metric entries using both symmetries
+> C_{\mu\nu\lambda}=2g_{\lambda\rho}\Gamma^\rho_{\mu\nu} :: both differences vanish by @parallel
+> g^{\sigma\lambda} C_{\mu\nu\lambda}=2g^{\sigma\lambda}g_{\lambda\rho}\Gamma^\rho_{\mu\nu} :: multiply by inverse metric
+> g^{\sigma\lambda} C_{\mu\nu\lambda}=2\Gamma^\sigma_{\mu\nu} :: inverse identity
+> \Gamma^\sigma_{\mu\nu}=\tfrac12 g^{\sigma\lambda} C_{\mu\nu\lambda} :: divide by two
+> \Gamma^\sigma_{\mu\nu}=\tfrac12 g^{\sigma\lambda}(\partial_\mu g_{\nu\lambda}+\partial_\nu g_{\mu\lambda}-\partial_\lambda g_{\mu\nu}) :: insert C and use metric symmetry
+The resulting transport coefficients, called Christoffel symbols, depend only on the metric and its first derivatives. The plane of @eightpolar isolates the effect of the angular coefficient, since that is the only entry that varies with radius. The inverse diagonal entries are $-1,-1/r^2$.
+=eightpolarconn \Gamma^r_{\theta\theta}=\tfrac12(-1)(0+0-\partial_r(-r^2)) :: @christoffel and vanishing mixed entries
+> =-r :: power rule
+> \Gamma^\theta_{r\theta}=\tfrac12(-1/r^2)\partial_r(-r^2) :: @christoffel with angular upper index
+> =1/r :: power rule
+At $r=2$ meters these coefficients are $-2$ meters and $1/2$ per meter. Thus even a freely moving body in a flat plane can require a change in its coordinate velocities to maintain its direction.
+### Free trajectories
+!Result|Free trajectories|Under A801 and A802 a curve whose tangent is parallel transported obeys @geoeq. For smooth paths on a compact parameter interval, this equation is equivalent to stationarity of the integral of half the squared tangent norm under fixed-end variations. For a non-null path at constant speed it is also equivalent to stationary length. We use the equation for a radial release.
+When we release the clock the vector to transport is its own tangent. A path carrying its tangent by parallel transport is a geodesic in an affine parameter $\lambda$, one for which there is no additional acceleration along the tangent from the choice of parameter. We may shift the origin or multiply the parameter by a nonzero constant without changing this property. With a dot denoting $d/d\lambda$, the transport rule then determines the acceleration from the velocity.
+=geoeq d\dot x^\rho=-\Gamma^\rho_{\mu\nu}\dot x^\nu dx^\mu :: use the tangent in @parallel
+> \ddot x^\rho=-\Gamma^\rho_{\mu\nu}\dot x^\nu\dot x^\mu :: divide by the parameter differential
+> \ddot x^\rho+\Gamma^\rho_{\mu\nu}\dot x^\mu\dot x^\nu=0 :: move the product to the left
+A clock comes with its own parameter, the time on its face. It will serve as an affine parameter if equal increments of $\lambda$ give equal increments of proper time. Their ratio is fixed by the signed squared tangent norm $B$, a scalar distinct from the inverse Jacobian $B^\rho_a$. Both the metric and the coordinate velocities can vary along the path and thus contribute to the derivative of $B$.
+=eightconst [DEFINED] B=g_{\mu\nu}\dot x^\mu\dot x^\nu :: metric pairing
+> \dot B=(\partial_\kappa g_{\mu\nu})\dot x^\kappa\dot x^\mu\dot x^\nu+g_{\mu\nu}\ddot x^\mu\dot x^\nu+g_{\mu\nu}\dot x^\mu\ddot x^\nu :: product and chain rules
+> \dot B=(\partial_\kappa g_{\mu\nu})\dot x^\kappa\dot x^\mu\dot x^\nu+2g_{\mu\nu}\ddot x^\mu\dot x^\nu :: interchange the summed labels in the last term
+> (\partial_\kappa g_{\mu\nu})\dot x^\kappa\dot x^\mu\dot x^\nu=(g_{\rho\nu}\Gamma^\rho_{\kappa\mu}+g_{\mu\rho}\Gamma^\rho_{\kappa\nu})\dot x^\kappa\dot x^\mu\dot x^\nu :: @christoffel
+> =2g_{\rho\nu}\Gamma^\rho_{\kappa\mu}\dot x^\kappa\dot x^\mu\dot x^\nu :: interchange the summed labels in the second term
+> \dot B=2g_{\rho\nu}\Gamma^\rho_{\kappa\mu}\dot x^\kappa\dot x^\mu\dot x^\nu+2g_{\rho\nu}\ddot x^\rho\dot x^\nu :: insert the first term and relabel the second
+> \dot B=2g_{\rho\nu}\dot x^\nu(\ddot x^\rho+\Gamma^\rho_{\kappa\mu}\dot x^\kappa\dot x^\mu) :: factor
+> \dot B=0 :: @geoeq
+The changes cancel. Since scaling the parameter divides each tangent by the same multiplier, we can scale any constant nonzero $B$ to $v^2$ for a timelike path with $\lambda=\tau$, or to $-1$ for a spacelike path with proper length as parameter. For a null geodesic $B=0$ leaves this scale undetermined. A Cartesian straight path with constant tangent in flat space has zero acceleration and zero connection, so its usual linear parameter is affine. For @eightmoving the laboratory time gives $B=16v^2/25$. Changing to proper time multiplies both tangent factors by $5/4$ and gives $B=v^2$.
+We will also need to recognize geodesics when we are given two endpoints and want to compare lengths. A fixed-end variation of a smooth path in a chart replaces $x^\mu$ by $x^\mu+\epsilon h^\mu$ on $[a,b]$ with $h^\mu(a)=h^\mu(b)=0$. Write $\delta$ for differentiation at $\epsilon=0$. Compactness keeps the paths in the chart for sufficiently small $|\epsilon|$. On the product of $[a,b]$ with a sufficiently small closed interval of $\epsilon$, the first derivative of the integrand in $\epsilon$ is continuous and hence uniformly continuous. By the mean value theorem the difference quotients then converge uniformly, so we may differentiate inside the finite integral.
+Length contains a square root, whereas the equation of motion is quadratic in the velocities. We can compare their variations on a path of constant nonzero $B$ because its sign, $1$ for positive $B$ and $-1$ for negative $B$, stays fixed. Compactness bounds $|B|$ away from zero even for small variations, although $B$ need no longer be constant along a varied path.
+=eightvarlength \delta |B|=(\operatorname{sign}B)\delta B :: differentiate on one side of zero
+> \delta\sqrt{|B|}=\frac{\operatorname{sign}B}{2\sqrt{|B|}}\delta B :: chain rule
+> \delta\int_a^b\sqrt{|B|}\,d\lambda=\frac{\operatorname{sign}B}{\sqrt{|B|}}\,\delta\int_a^b B/2\,d\lambda :: constant B on the original path
+The constant multiplier is nonzero, so the first variations vanish together. For null paths the quadratic integral still gives a test without differentiating a square root at zero. A displacement of the path changes the metric at which the tangent is measured as well as the tangent itself.
+=eightvarparts \delta g_{\mu\nu}=(\partial_\rho g_{\mu\nu})h^\rho :: chain rule
+> \delta\dot x^\mu=\dot h^\mu :: differentiate the varied path
+> \delta B=(\delta g_{\mu\nu})\dot x^\mu\dot x^\nu+g_{\mu\nu}\dot h^\mu\dot x^\nu+g_{\mu\nu}\dot x^\mu\dot h^\nu :: product rule
+> \delta B=(\partial_\rho g_{\mu\nu})h^\rho\dot x^\mu\dot x^\nu+2g_{\rho\nu}\dot h^\rho\dot x^\nu :: relabel the two equal velocity terms
+The first change multiplies $h$ and the second multiplies its derivative. A local displacement tests a single coefficient if both terms multiply $h$ itself. Integration by parts transfers the derivative to the known path, and the boundary term vanishes because the endpoints are fixed.
+=curvevar 0=\int_a^b\left(\tfrac12\partial_\rho g_{\mu\nu}\dot x^\mu\dot x^\nu h^\rho+g_{\rho\nu}\dot x^\nu\dot h^\rho\right)d\lambda :: stationarity using @eightvarparts
+> \int_a^b g_{\rho\nu}\dot x^\nu\dot h^\rho d\lambda=[g_{\rho\nu}\dot x^\nu h^\rho]_a^b-\int_a^b\frac d{d\lambda}(g_{\rho\nu}\dot x^\nu)h^\rho d\lambda :: integration by parts
+> =-\int_a^b\frac d{d\lambda}(g_{\rho\nu}\dot x^\nu)h^\rho d\lambda :: variations vanish at both ends
+> \frac d{d\lambda}(g_{\rho\nu}\dot x^\nu)=\partial_\mu g_{\rho\nu}\dot x^\mu\dot x^\nu+g_{\rho\nu}\ddot x^\nu :: differentiate the product
+> [DEFINED] F_\rho=g_{\rho\nu}\ddot x^\nu+\partial_\mu g_{\rho\nu}\dot x^\mu\dot x^\nu-\tfrac12\partial_\rho g_{\mu\nu}\dot x^\mu\dot x^\nu :: negative coefficient of the variation
+> 0=-\int_a^b F_\rho h^\rho\,d\lambda :: substitute the integrated term
+If any continuous coefficient $F_\rho$ were nonzero somewhere, it would have strict constant sign on an interior subinterval $(l,r)$. We could vary that component alone by $e^{-1/[(\lambda-l)(r-\lambda)]}$ inside the subinterval and zero outside. All its interior derivatives are the exponential times rational functions with at most finite-order poles at the ends. Exponential decay dominates every such inverse power, so this extension is smooth. The integral would have strict sign, contradicting stationarity. This is the fundamental lemma of the calculus of variations, used also at @threeaccel. Exchanging the two velocity factors and averaging the two resulting forms of the metric derivative brings out the same combination as in the transport law.
+=eightsym F_\rho=0 :: arbitrary fixed-end variations in @curvevar
+> (\partial_\mu g_{\rho\nu})\dot x^\mu\dot x^\nu=(\partial_\nu g_{\rho\mu})\dot x^\mu\dot x^\nu :: exchange dummy indices
+> =\tfrac12(\partial_\mu g_{\rho\nu}+\partial_\nu g_{\rho\mu})\dot x^\mu\dot x^\nu :: average equal expressions
+> 0=g_{\rho\nu}\ddot x^\nu+\tfrac12 C_{\mu\nu\rho}\dot x^\mu\dot x^\nu :: substitute in F using @christoffel
+> 0=g^{\sigma\rho}g_{\rho\nu}\ddot x^\nu+\tfrac12 g^{\sigma\rho}C_{\mu\nu\rho}\dot x^\mu\dot x^\nu :: multiply by inverse metric
+> 0=\ddot x^\sigma+\Gamma^\sigma_{\mu\nu}\dot x^\mu\dot x^\nu :: inverse identity and @christoffel
+The resulting acceleration is exactly that of @geoeq. Conversely the invertible metric takes that equation back to $F_\rho=0$, making the integral in @curvevar vanish for every variation. This tests stationarity alone. We still need a separate argument when we want the least length among competing paths.
+### Curvature
+The coefficients in @eightpolarconn can be made to vanish by changing to Cartesian coordinates, so their values at a point alone cannot detect curvature. We can instead carry the same vector to the same destination by two routes, where a single set of axes suffices to compare the results. The smaller the routes, the nearer this test comes to measuring a property at one point.
+!Result|Small-loop transport|With A802, compare the two transports from a point to the opposite corner of a small coordinate rectangle. For the order of subtraction specified below their difference divided by the coordinate area has limit @eightcurvmatrix with components in @curvature. The limit can be nonzero even in coordinates with zero connection at the starting point. Its contractions enter the field equation.
+From a point $p$ take steps $a,b>0$ in two distinct coordinate directions $e_\mu,e_\nu$, where $e_\mu$ increases only coordinate $\mu$ at unit rate. These two labels stay fixed throughout the rectangle calculation. The two routes to $p_{ab}=p+ae_\mu+be_\nu$ pass through $p_a=p+ae_\mu$ and $p_b=p+be_\nu$ respectively. Let $U_\mu(q,a)$ transport a column of components through step $a$ from $q$ along $e_\mu$, with $(\Gamma_\mu)^\rho{}_\sigma=\Gamma^\rho_{\mu\sigma}$. The matrix of the first step acts on the right of the second.
+=eightedges [DEFINED] \begin{array}{c|c|l}\text{path}&\text{edge}&\text{matrix}\\\hline 1&p\to p_a&U_\mu(p,a)\\1&p_a\to p_{ab}&U_\nu(p_a,b)\\2&p\to p_b&U_\nu(p,b)\\2&p_b\to p_{ab}&U_\mu(p_b,a)\end{array} :: two orders to the same corner
+> [DEFINED] P_1(a,b)=U_\nu(p_a,b)U_\mu(p,a) :: first path
+> [DEFINED] P_2(a,b)=U_\mu(p_b,a)U_\nu(p,b) :: second path
+> U_\mu(q,0)=\mathbf1 :: zero displacement
+> \partial_a U_\mu(q,0)=-\Gamma_\mu(q) :: @parallel along $\mu$
+> \partial_b U_\nu(q,0)=-\Gamma_\nu(q) :: @parallel along $\nu$
+The two products differ both in the order of the steps and in the starting point of the second step. If we return along the first path after traversing the second, the resulting loop gives $P_1^{-1}P_2$, whose departure from the identity is $P_1^{-1}(P_2-P_1)$. The inverse exists for small steps because the determinant is continuous and starts at one, and the cofactor formula shows that it tends to the identity.
+We want the change per unit coordinate area. A term proportional to $ab$ can arise because the second step of size $b$ starts where the first of size $a$ ended, so the connection there may differ from the one at $p$. In a matrix remainder $O(a^2)$ means every entry is bounded in magnitude by a fixed constant times $a^2$. Smoothness in A802 gives the uniform second derivative bounds for Taylor's theorem on a small closed coordinate box.
+=eightedgeexp U_\mu(p,a)=\mathbf1-a\Gamma_\mu(p)+O(a^2) :: Taylor at zero
+> U_\nu(p_a,b)=\mathbf1-b\Gamma_\nu(p_a)+O(b^2) :: uniform second derivative bound
+> \Gamma_\nu(p_a)=\Gamma_\nu(p)+a\partial_\mu\Gamma_\nu(p)+O(a^2) :: Taylor along the first edge
+> U_\nu(p_a,b)=\mathbf1-b\Gamma_\nu-ab\partial_\mu\Gamma_\nu+O(b^2+a^2 b) :: insert the displaced coefficient at p
+The displacement of the second edge gives just such a mixed term, but the omitted terms of size $a^2+b^2$ could survive division by $ab$. Differentiating each product once in each step at zero isolates the mixed coefficient without these remainders. A subscript $a$, $b$ or $ab$ on $P$ denotes the corresponding derivative. An edge of zero length acts as the identity wherever it starts.
+=loop (P_1)_b(a,0)=-\Gamma_\nu(p_a)U_\mu(p,a) :: differentiate only the second edge using @eightedges
+> (P_1)_{ab}(0,0)=-(\partial_\mu\Gamma_\nu)\mathbf1-\Gamma_\nu\partial_a U_\mu(p,0) :: product rule at p
+> (P_1)_{ab}(0,0)=-\partial_\mu\Gamma_\nu+\Gamma_\nu\Gamma_\mu :: @eightedges
+> (P_2)_a(0,b)=-\Gamma_\mu(p_b)U_\nu(p,b) :: derivative of the last edge of path two
+> (P_2)_{ba}(0,0)=-(\partial_\nu\Gamma_\mu)\mathbf1-\Gamma_\mu\partial_b U_\nu(p,0) :: product rule at p
+> (P_2)_{ba}(0,0)=-\partial_\nu\Gamma_\mu+\Gamma_\mu\Gamma_\nu :: @eightedges
+The two derivatives contain both the change of each connection along the other direction and the two orders of matrix multiplication. Its relation to the limit for rectangles of any shape is easiest to see in the difference of the transport matrices, temporarily denoted by $D=P_2-P_1$. If either step is zero the paths coincide, so the boundary terms vanish when we recover $D$ by integrating its mixed derivative twice. A802 gives continuity of those derivatives and hence equality of the two orders.
+=eightmixed D(a,0)=0,\quad D(0,b)=0 :: coincident paths on the axes
+> D(a,b)=\int_0^a D_a(s,b)ds :: fundamental theorem along a
+> D_a(s,0)=0 :: derivative of the first zero identity
+> D(a,b)=\int_0^a\int_0^b D_{ab}(s,t)\,dt\,ds :: fundamental theorem along b
+> \frac{D(a,b)}{ab}-D_{ab}(0,0)=\frac1{ab}\int_0^a\int_0^b [D_{ab}(s,t)-D_{ab}(0,0)]\,dt\,ds :: subtract the constant average
+Each entry of the resulting error is bounded by the largest absolute change of that mixed derivative on the rectangle, which tends to zero by continuity. For instance a variation of at most $0.01$ changes the mean by at most $0.01$ regardless of the ratio of the sides. Since the loop prefactor $P_1^{-1}$ tends to the identity it leaves the limit unchanged. The limit for the two paths therefore gives that for the loop, with the sign fixed by subtracting the first result from the second.
+=eightcurvmatrix [DEFINED] \mathcal R_{\mu\nu}=\lim_{a,b\downarrow0}\frac{P_2(a,b)-P_1(a,b)}{ab} :: orientation convention
+> =D_{ab}(0,0) :: @eightmixed
+> =(-\partial_\nu\Gamma_\mu+\Gamma_\mu\Gamma_\nu)-(-\partial_\mu\Gamma_\nu+\Gamma_\nu\Gamma_\mu) :: @loop
+> =\partial_\mu\Gamma_\nu-\partial_\nu\Gamma_\mu+\Gamma_\mu\Gamma_\nu-\Gamma_\nu\Gamma_\mu :: remove parentheses
+Interchanging the two directions reverses this change. The curvature tensor $R$ records this effect for every vector by retaining the input and output indices of the matrix along with both direction labels. The field equation needs only certain sums of its components. After lowering the output index by multiplying by $g_{\alpha\rho}$ we contract it with the first direction index using the inverse metric. This trace gives the Ricci tensor and has the same effect as identifying the original upper index with that direction index and summing. One further contraction gives the scalar curvature.
+=curvature [DEFINED] R^\rho{}_{\sigma\mu\nu}=(\mathcal R_{\mu\nu})^\rho{}_\sigma :: component convention
+> =\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}+\Gamma^\rho_{\mu\kappa}\Gamma^\kappa_{\nu\sigma}-\Gamma^\rho_{\nu\kappa}\Gamma^\kappa_{\mu\sigma} :: matrix products in @eightcurvmatrix
+> [DEFINED] R_{\alpha\sigma\mu\nu}=g_{\alpha\rho}R^\rho{}_{\sigma\mu\nu} :: lower the output
+> [DEFINED] R_{\sigma\nu}=g^{\alpha\mu}R_{\alpha\sigma\mu\nu} :: Ricci contraction
+> R_{\sigma\nu}=g^{\alpha\mu}g_{\alpha\rho}R^\rho{}_{\sigma\mu\nu} :: substitute lowered entries
+> R_{\sigma\nu}=\delta^\mu_\rho R^\rho{}_{\sigma\mu\nu} :: inverse metric
+> R_{\sigma\nu}=R^\rho{}_{\sigma\rho\nu} :: contract the output with the first direction
+> [DEFINED] R=g^{\sigma\nu}R_{\sigma\nu} :: scalar curvature
+In Cartesian flat space the connection vanishes throughout a neighborhood, so each of the four terms in the full tensor is zero. The polar axes gave us nonzero transport coefficients on that same plane. A radial output in @eightpolarconn illustrates how the derivative and product terms can give the same zero curvature in those axes.
+=eightpolarr R^r{}_{\theta r\theta}=\partial_r\Gamma^r_{\theta\theta}-\partial_\theta\Gamma^r_{r\theta}+\Gamma^r_{r\kappa}\Gamma^\kappa_{\theta\theta}-\Gamma^r_{\theta\kappa}\Gamma^\kappa_{r\theta} :: @curvature
+> =\partial_r(-r)-0+0-(-r)(1/r) :: @eightpolarconn and lower-index symmetry, all remaining entries zero by @christoffel
+> =-1+1 :: differentiate and cancel r
+> =0 :: sum
+The radial change of the angular coefficient cancels the effect of applying the two transports in succession. A nonzero coefficient in the equations of motion thus gives us no grounds on its own to infer curvature.
+### The vacuum equation
+Geometry alone leaves open which metric describes the exterior of the body supporting our cable. In a local frame the stress-energy tensor $T_{\mu\nu}$ specifies the matter energy, momentum, stresses and their fluxes. Outside the body we want a vacuum, meaning $T_{\mu\nu}=0$ throughout the region, while retaining the possibility of a gravitational field there. The Einstein equation relates the contractions in @curvature to this matter source and a separate constant $\Lambda$, the cosmological constant. We write $G_{\rm N}$ for Newton's four-dimensional gravitational constant.
+!INPUT|A803|The vacuum and matter equations and the later cosmological term are distinct inputs. [^2]
+The effect of removing the matter is particularly simple in the trace of this equation. The metric times the scalar curvature then contributes a known multiple of that same scalar, leaving one equation we can solve before considering the components individually.
+=eightfield [ASSUMED] R_{\mu\nu}-\tfrac12g_{\mu\nu}R+\Lambda g_{\mu\nu}=\frac{8\pi G_{\rm N}}{v^4}T_{\mu\nu} :: A803 in four dimensions
+> g^{\mu\nu}g_{\mu\nu}=\delta^\mu_\mu :: inverse metric and symmetry
+> =4 :: sum over four labels
+> [DEFINED] T=g^{\mu\nu}T_{\mu\nu} :: trace of the matter tensor
+> R-\tfrac12(4)R+4\Lambda=\frac{8\pi G_{\rm N}}{v^4}T :: contract the field equation with the inverse metric
+> -R+4\Lambda=\frac{8\pi G_{\rm N}}{v^4}T :: collect R
+The trace still allows curvature from the cosmological constant even when the matter trace is zero. For the clock experiment we restrict the model to a nonrotating spherical exterior with no cosmological term, so that we can compare supported clocks with one at rest arbitrarily far away.
+!INPUT|A804|A static exterior admits a time coordinate with no time dependence of the metric and no mixed time-space entries. Spherical symmetry makes the metric invariant under rotations of each sphere.
+=eightvac -R+4\Lambda=0 :: matter-free exterior in @eightfield, A804
+> -R=0 :: zero cosmological constant, A804
+> R=0 :: reverse sign
+> R_{\mu\nu}=0 :: insert both zero terms into @eightfield
+The condition in this exterior is thus that the Ricci tensor vanish. It constrains a contraction of the curvature, leaving the full tensor in the transport test to be determined from the metric.
+### The exterior of a sphere
+!Result|Static vacuum|Within the four-dimensional static ansatz A804 the vacuum equation A803 and far-field calibration A805 give $f=1-r_s/r$ with $r_s=2G_{\rm N}M_{\rm BH}/v^2$. This fixes the clock comparison outside a spherical body of mass $M_{\rm BH}$. We make no uniqueness claim for metrics outside the ansatz.
+The area of a sphere defines its area radius $r$ through $4\pi r^2$, without requiring any knowledge of radial distances. We use polar angle $0<\theta<\pi$ and azimuth $\phi$ away from the azimuth seam, with a second chart needed at the poles. The static time $t$ in $x^0=vt$ agrees with proper time at infinity. In the proposed metric, or ansatz, a single smooth function $f(r)>0$ tending to one at infinity governs both the rate of a supported clock and the radial distance element. The reciprocal choice of magnitudes for these coefficients is part of the ansatz.
+=schmetric [ASSUMED] d\sigma^2=f(r)(dx^0)^2-\frac{dr^2}{f(r)}-r^2(d\theta^2+\sin^2\theta\,d\phi^2) :: A804, [^2]
+> g=\operatorname{diag}(f,-1/f,-r^2,-r^2\sin^2\theta) :: read the four coefficients
+> g^{-1}=\operatorname{diag}(1/f,-f,-1/r^2,-1/(r^2\sin^2\theta)) :: invert each nonzero entry
+Since the metric and its inverse are diagonal, the possible transport coefficients are already restricted before $f$ is known. Let $g_i$ stand for $g_{ii}$, taking $i,j,k$ as fixed labels without summation in the next display only. For unequal $i,j$ the mixed entry vanishes throughout the chart, so its derivatives also vanish, and the inverse selects just the matching index in @christoffel.
+=diaggamma \Gamma^i_{jk}=\frac{\partial_j g_{ki}+\partial_k g_{ji}-\partial_i g_{jk}}{2g_i} :: diagonal inverse in @christoffel
+> \Gamma^i_{ii}=\frac{\partial_i g_i+\partial_i g_i-\partial_i g_i}{2g_i} :: set $j=k=i$
+> \Gamma^i_{ii}=\frac{\partial_i g_i}{2g_i} :: cancel the repeated terms
+> \Gamma^i_{ij}=\frac{\partial_i g_{ji}+\partial_j g_i-\partial_i g_{ij}}{2g_i}\quad(i\ne j) :: lower labels i and j
+> \Gamma^i_{ij}=\frac{\partial_j g_i}{2g_i} :: mixed entries vanish
+> \Gamma^i_{jj}=\frac{2\partial_j g_{ji}-\partial_i g_j}{2g_i}\quad(i\ne j) :: two equal lower labels
+> \Gamma^i_{jj}=-\frac{\partial_i g_j}{2g_i} :: mixed entries vanish
+> \Gamma^i_{jk}=0\quad(i,j,k\text{ distinct}) :: all three derivatives vanish
+The surviving coefficients require only derivatives of diagonal entries. Their dependence on $r$ and $\theta$ in @schmetric restricts us to the following list, with a prime denoting $d/dr$.
+=eightpartials \partial_r g_0=f' :: time entry
+> \partial_r g_r=-(-1)f^{-2} f' :: derivative of the negative reciprocal
+> \partial_r g_r=f'/f^2 :: signs
+> \partial_r g_\theta=-2r :: power rule
+> \partial_r g_\phi=-2r\sin^2\theta :: fixed angle
+> \partial_\theta g_\phi=-2r^2\sin\theta\cos\theta :: derivative of squared sine
+All four diagonal entries can change with radius. Only the azimuthal entry can change with polar angle, and none depends on time or azimuth. The derivative of the time entry gives both a change in time transport during a radial step and a radial acceleration for a body released from rest. The diagonal rule gives both terms along with all other coefficients producing a time or radial output.
+=schgamma \Gamma^0_{0r}=f'/(2f) :: @diaggamma with time output and @eightpartials
+> \Gamma^r_{00}=-f'/(-2/f) :: radial output, two time inputs
+> =ff'/2 :: invert denominator
+> \Gamma^r_{rr}=(f'/f^2)/(-2/f) :: three radial indices
+> =-f'/(2f) :: cancel f
+> \Gamma^r_{\theta\theta}=2r/(-2/f) :: radial output, two polar inputs
+> =-rf :: cancel two
+> \Gamma^r_{\phi\phi}=2r\sin^2\theta/(-2/f) :: radial output, two azimuth inputs
+> =-rf\sin^2\theta :: cancel two
+Even for clocks at fixed angles, the curvature test includes displacements along the sphere. The missing angular outputs depend on how the angular distance per unit angle changes both with the radius and with the latitude.
+=eightangular \Gamma^\theta_{r\theta}=(-2r)/(-2r^2) :: @diaggamma and lower-index symmetry
+> =1/r :: cancel common factors
+> \Gamma^\phi_{r\phi}=\frac{-2r\sin^2\theta}{-2r^2\sin^2\theta} :: @eightpartials
+> =1/r :: cancel the angular and radial factors
+> \Gamma^\theta_{\phi\phi}=\frac{2r^2\sin\theta\cos\theta}{-2r^2} :: polar output and two azimuth inputs
+> =-\sin\theta\cos\theta :: cancel $2r^2$
+> \Gamma^\phi_{\theta\phi}=\frac{-2r^2\sin\theta\cos\theta}{-2r^2\sin^2\theta} :: azimuth output and one polar input
+> =\frac{\cos\theta}{\sin\theta} :: cancel common factors
+> =\cot\theta :: definition of cotangent
+Swapping the lower labels in each entry gives its partner by @parallel, and all remaining entries vanish by @diaggamma and the derivative list. The trace $H_\mu$ of $\Gamma_\mu$ collects the terms with a matching upper and lower index that recur in the Ricci components.
+=eighttraces [DEFINED] H_\mu=\Gamma^\rho_{\rho\mu} :: sum over the four matching labels
+> H_0=0 :: no matching entries in @schgamma or @eightangular
+> H_r=\frac{f'}{2f}-\frac{f'}{2f}+\frac1r+\frac1r :: time, radius, polar and azimuth terms
+> H_r=2/r :: cancel the radial derivatives
+> H_\theta=\cot\theta :: only the azimuth term
+> H_\phi=0 :: no matching entries
+> \Gamma^\rho_{\mu\rho}=H_\mu :: lower-index symmetry
+The two terms containing $f'$ in the radial trace cancel because the time and radial coefficients have reciprocal magnitudes. This leaves a trace determined by the angular part of the metric alone.
+### Checking the independent components
+The symmetries of the metric reduce the number of equations we must check. To use a reflection we need to know how the two directions in @eightcurvmatrix change with the axes. For smooth vector fields $X,V$, compare $V$ at a nearby event along $X$ with $V$ transported there. Subtract the transported vector and take the derivative at the start. This gives a vector $\nabla_X V$ since the difference starts at zero. In a second chart the derivative of the change of basis multiplies that zero difference.
+Write $\nabla_\mu$ for the derivative along $e_\mu$. By @parallel the transported change per unit step is $-\Gamma_\mu V$, so $\nabla_\mu V=\partial_\mu V+\Gamma_\mu V$ and $\nabla_X V=X^\mu\nabla_\mu V$. Thus $\nabla_X(hV)=(Xh)V+h\nabla_X V$ for a smooth function $h$, where $Xh=X^\mu\partial_\mu h$.
+To compare the two orders, define the vector field $[X,Y]$ by $[X,Y]h=X(Yh)-Y(Xh)$. Mixed second derivatives of $h$ cancel, leaving components $X^\mu\partial_\mu Y^\nu-Y^\mu\partial_\mu X^\nu$. The product rule in $\nabla_X\nabla_Y V$ contributes $(X^\mu\partial_\mu Y^\nu)\nabla_\nu V$ in addition to $X^\mu Y^\nu\nabla_\mu\nabla_\nu V$. Subtract the opposite order. The derivatives of the directions therefore contribute exactly $\nabla_{[X,Y]}V$.
+For the coordinate directions the bracket vanishes. Expand $\nabla_\mu\nabla_\nu V$ to get $\partial_\mu\partial_\nu V+(\partial_\mu\Gamma_\nu)V+\Gamma_\nu\partial_\mu V+\Gamma_\mu\partial_\nu V+\Gamma_\mu\Gamma_\nu V$. The mixed second derivative and both first derivatives of $V$ cancel upon subtraction, leaving $\mathcal R_{\mu\nu}V$ by @eightcurvmatrix. Thus $(\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]})V=X^\mu Y^\nu\mathcal R_{\mu\nu}V$. The right side is linear over smooth functions in all three fields and uses only their values at the event.
+An isometry preserves the metric. Carrying the falling coordinates along with it gives falling coordinates at the image, so the transport prescription and hence these derivatives are preserved. The bracket is preserved too by its action on functions and the chain rule. For fixed $V,Y$, take the trace of the map from $X$ to this curvature vector. Its input and output changes of basis cancel in the trace, which is $R_{\sigma\nu}V^\sigma Y^\nu$ by @curvature. An isometry fixing the event thus preserves this pairing.
+In @schmetric time reflection about the event reverses only the time direction, while reflection in a plane through the radial axis can reverse one unit tangent direction on the sphere and keep the other fixed. Each off-diagonal Ricci entry contains a time or sphere direction we can reverse alone among its two inputs. The entry must therefore equal its negative and vanish. A rotation about the radius exchanges the two unit tangents up to a sign, which drops out of a diagonal pairing. In the coordinate directions the same equality requires allowance for their different lengths $r$ and $r\sin\theta$.
+=eightspheresym \frac{R_{\theta\theta}}{r^2}=\frac{R_{\phi\phi}}{r^2\sin^2\theta} :: equal pairings on unit tangents
+> R_{\phi\phi}=\sin^2\theta\,R_{\theta\theta} :: multiply by the squared azimuth length
+Once the polar component is known we thus have the azimuthal component as well. Each independent diagonal entry receives the same four kinds of contribution from @curvature, with $i$ fixed and no sum over it.
+=eightpieces R_{ii}=\partial_\rho\Gamma^\rho_{ii}-\partial_i H_i+H_\kappa\Gamma^\kappa_{ii}-\Gamma^\rho_{i\kappa}\Gamma^\kappa_{\rho i} :: Ricci contraction with @eighttraces
+The first and third terms involve the output of two identical inputs. For $i=0$ only $\rho=r$ contributes to the derivative and only $\kappa=r$ to the trace product. The last term couples time and radius in both orders $(\rho,\kappa)=(0,r),(r,0)$, which will supply two equal products.
+=schricci \partial_r\Gamma^r_{00}=(f'^2+ff'')/2 :: product rule in @schgamma
+> -\partial_0 H_0=0 :: @eighttraces
+> H_r\Gamma^r_{00}=(2/r)(ff'/2) :: radial term
+> =ff'/r :: cancel two
+> -\Gamma^\rho_{0\kappa}\Gamma^\kappa_{\rho0}=-2(f'/(2f))(ff'/2) :: two equal products
+> =-f'^2/2 :: cancel f and one factor of two
+> R_{00}=(f'^2+ff'')/2+ff'/r-f'^2/2 :: insert the four contributions
+> R_{00}=ff''/2+ff'/r :: cancel the squared derivatives
+> R_{00}=f(f''/2+f'/r) :: factor f
+The time equation contains no square of $f'$ after cancellation. The radial equation includes a derivative of the radial trace, so it could impose a further condition on $f$. For $i=r$ only the radial entry survives in the first derivative and the trace product, while the final product contains all four equal-label pairs $\rho=\kappa$.
+=eightricrad \partial_r\Gamma^r_{rr}=-f''/(2f)+f'^2/(2f^2) :: quotient rule in @schgamma
+> -\partial_r H_r=2/r^2 :: derivative of $-2/r$
+> H_r\Gamma^r_{rr}=(2/r)(-f'/(2f)) :: radial term
+> =-f'/(rf) :: cancel two
+> -\Gamma^\rho_{r\kappa}\Gamma^\kappa_{\rho r}=-(f'/(2f))^2-(-f'/(2f))^2-(1/r)^2-(1/r)^2 :: four diagonal products
+> =-f'^2/(2f^2)-2/r^2 :: collect the squares
+> R_{rr}=-f''/(2f)+f'^2/(2f^2)+2/r^2-f'/(rf)-f'^2/(2f^2)-2/r^2 :: @eightpieces
+> R_{rr}=-f''/(2f)+2/r^2-f'/(rf)-2/r^2 :: cancel the squared derivatives
+> R_{rr}=-f''/(2f)-f'/(rf) :: cancel inverse squares
+> R_{rr}=-(f''/2+f'/r)/f :: factor $-1/f$
+The time and radial equations require the same combination of derivatives to vanish since $f>0$. The angular equation can contain a term independent of these derivatives because the coordinate length for a unit change in azimuth depends on $\theta$. For $i=\theta$ only $r$ survives as output in the first and third terms, and the final product has ordered pairs $(r,\theta),(\theta,r),(\phi,\phi)$.
+=eightricangle \partial_r\Gamma^r_{\theta\theta}=-f-rf' :: product rule
+> -\partial_\theta H_\theta=\frac{\sin^2\theta+\cos^2\theta}{\sin^2\theta} :: differentiate the negative cotangent
+> =1/\sin^2\theta :: unit-circle identity
+> H_r\Gamma^r_{\theta\theta}=(2/r)(-rf) :: @eighttraces and @schgamma
+> =-2f :: cancel r
+> -\Gamma^\rho_{\theta\kappa}\Gamma^\kappa_{\rho\theta}=-(-rf)(1/r)-(1/r)(-rf)-\cot^2\theta :: three ordered pairs
+> =2f-\cot^2\theta :: combine the two radial products
+> R_{\theta\theta}=-f-rf'+1/\sin^2\theta-2f+2f-\cot^2\theta :: @eightpieces
+> R_{\theta\theta}=-f-rf'+1/\sin^2\theta-\cot^2\theta :: cancel the two multiples of f
+> R_{\theta\theta}=-f-rf'+(1-\cos^2\theta)/\sin^2\theta :: common denominator
+> R_{\theta\theta}=1-f-rf' :: unit-circle identity
+### Fixing the mass
+The remaining angular terms combine to give one, leaving a first-order equation for $f$. Solving for $rf$ gives a candidate we can check in the other two equations by taking its derivatives.
+=eightradial 0=1-f-rf' :: @eightvac and @eightricangle
+> f+rf'=1 :: move both terms
+> (rf)'=1 :: product rule
+> rf=r-r_s :: integrate on the connected exterior with constant written as $-r_s$
+> f=1-r_s/r :: divide by positive radius
+> f'=r_s/r^2 :: derivative
+> f''=-2r_s/r^3 :: second derivative
+> f''/2+f'/r=-r_s/r^3+r_s/r^3 :: substitute
+> f''/2+f'/r=0 :: cancellation
+The vanishing combination of derivatives settles both @schricci and @eightricrad, and @eightspheresym supplies the other angular component. We have verified every vacuum equation within the ansatz, yet every value of the integration constant $r_s$ gives the required limit $f\to1$ at infinity.
+The initial acceleration of a body released from rest far from the source gives a way to determine $r_s$ from the strength of the attraction. The trajectory equation uses an affine parameter $\lambda$, whereas the distant clock records static time $t$. At release the spatial velocities vanish, so the chain rule leaves just a common factor $\dot t^2$ with $\dot t>0$.
+=eightrelease \dot r=\frac{dr}{dt}\dot t :: chain rule
+> \ddot r=\frac{d^2r}{dt^2}\dot t^2+\frac{dr}{dt}\ddot t :: product rule
+> \ddot r=\frac{d^2r}{dt^2}\dot t^2 :: at rest
+> \ddot r=-\Gamma^r_{00}(\dot x^0)^2 :: only the time velocity remains in @geoeq
+> \ddot r=-\Gamma^r_{00}v^2\dot t^2 :: $x^0=vt$
+> \frac{d^2r}{dt^2}=-v^2\Gamma^r_{00} :: compare and divide by $\dot t^2$
+> =-v^2ff'/2 :: @schgamma
+> =-\frac{v^2 r_s}{2r^2}(1-r_s/r) :: @eightradial
+At large radius the factor in parentheses tends to one. The remaining inverse-square acceleration lets us identify the constant by comparing its coefficient with the measured Newtonian attraction.
+!INPUT|A805|The mass is measured from the far-field attraction. The gravitational constant and light speed are tabulated in [^4].
+=schradius \lim_{r\to\infty} r^2\frac{d^2r}{dt^2}=-v^2 r_s/2 :: @eightrelease
+> [ASSUMED] \lim_{r\to\infty} r^2\frac{d^2r}{dt^2}=-G_{\rm N}M_{\rm BH} :: A805
+> v^2r_s/2=G_{\rm N}M_{\rm BH} :: equate the two limits with signs reversed
+> r_s=2G_{\rm N}M_{\rm BH}/v^2 :: solve for the Schwarzschild radius
+> f(r)=1-r_s/r :: @eightradial with this constant
+Attraction thus gives a positive Schwarzschild radius $r_s$ and confines the static exterior to $r>r_s$ wherever this vacuum solution applies. The factor in parentheses in @eightrelease also gives the exact magnitude $r_s/r$ of the relative correction at release. At $r=100r_s$ the inward coordinate acceleration has $99$ percent of the Newtonian magnitude.
+### Supported clocks
+!Result|Supported clocks|In A801 and A803–A805 a clock supported at a fixed exterior position advances by $\sqrt{f(r)}$ per unit time at infinity. At weak field the leading fractional rate difference is the difference of Newtonian potentials divided by $v^2$. The satellite comparison also uses the moving-clock model A806.
+A clock on the cable follows a different path from a released body. The support keeps all three spatial coordinates fixed, so that setting $dr=d\theta=d\phi=0$ in the interval leaves only the time coefficient we have just determined.
+=eightclock v^2d\tau^2=f(r)(dx^0)^2 :: @schmetric and the clock convention
+> v^2d\tau^2=f(r)v^2dt^2 :: insert static time
+> (d\tau/dt)^2=f(r) :: divide by $v^2dt^2$
+> d\tau/dt=\sqrt{f(r)} :: future root for $r>r_s$
+At fixed radii the outgoing flashes follow paths translated in static time because the metric is time independent. Their coordinate travel times therefore agree, so the coordinate time between arrivals equals that between emissions. For a one-second proper tick at $r=4r_s/3$ we have $f=1-3/4=1/4$, and the interval at infinity is $1/\sqrt{1/4}=2$ seconds. Releasing the clock would change its velocity and hence the comparison.
+Farther out, where $u=r_s/r$ is much smaller than one, the Newtonian potential $\Phi(r)=-G_{\rm N}M_{\rm BH}/r$ with zero at infinity gives a convenient measure of the weak field. Rationalizing the square root gives a bound on the error in retaining only the term linear in the potential.
+=eightweak u=-2\Phi(r)/v^2 :: @schradius
+> 1-\sqrt{1-u}=\frac{u}{1+\sqrt{1-u}} :: multiply by the conjugate expression
+> 1-\sqrt{1-u}-u/2=\frac{u(1-\sqrt{1-u})}{2(1+\sqrt{1-u})} :: common denominator
+> =\frac{u^2}{2(1+\sqrt{1-u})^2} :: insert the first identity
+> 0\le1-\sqrt{1-u}-u/2\le u^2/2 :: denominator at least two
+> \frac{d\tau}{dt}=1+\frac{\Phi(r)}{v^2}+O(u^2) :: @eightclock and the potential convention
+The leading rate change from unity is proportional to the potential. Comparing two clocks gives a fractional difference relative to one of them, so division by that rate could affect the error. At radii $r_1,r_2$ let $F_i=d\tau_i/dt$, $\Phi_i=\Phi(r_i)$ and $\epsilon=\max(r_s/r_1,r_s/r_2)$. Here $O(\epsilon^2)$ denotes an error bounded in magnitude by a constant times $\epsilon^2$ as $\epsilon$ tends to zero.
+=eightrate F_2-F_1=(\Phi_2-\Phi_1)/v^2+O(\epsilon^2) :: subtract @eightweak at the two radii
+> (F_2/F_1-1)-(F_2-F_1)=(F_2-F_1)(1/F_1-1) :: factor the difference
+> 1/F_1-1=(1-F_1)/F_1 :: common denominator
+> 1/F_1-1=O(\epsilon) :: @eightweak and $F_1\ge1/\sqrt2$ for $\epsilon\le1/2$
+> (F_2/F_1-1)-(F_2-F_1)=O(\epsilon^2) :: product of two first-order differences
+> F_2/F_1-1=(\Phi_2-\Phi_1)/v^2+O(\epsilon^2) :: restore the first line
+Dividing by the first rate leaves the leading term unchanged. For $r_2>r_1$ the higher clock runs faster, so flashes sent upward by the lower clock arrive at a lower frequency in the higher clock's units. This is gravitational redshift. Reversing the order of the ratio reverses the first-order sign.
+### The satellite comparison
+An orbit that repeatedly carries a clock to different heights allows the potential contribution to be sought in a periodic change of rate. Delva and colleagues describe how two Galileo satellites launched in 2014 accidentally entered elliptical orbits in place of the intended circular ones. Those varying distances from Earth supplied just such a modulation, provided one could account for the simultaneous changes in speed.
+!INPUT|A806|Delva and colleagues compared clocks on two Galileo satellites in eccentric orbits with ground clocks, using data spanning 1,008 days. [^8]
+The moving clock requires a velocity correction as in @eightmoving, and Earth's departure from spherical symmetry and the tides from other bodies affect the potential. The authors use geocentric coordinate time and a positive Earth potential $U_{\rm E}$ whose spherical term is $-\Phi$. In their leading rate model $V$ denotes the satellite speed and $U_{\rm T}$ the tidal term. A parameter written here as $\alpha_{\rm G}$ allows the potential contribution to depart from the prediction.
+=eightdelva [CITED] \frac{d\tau}{dt}=1-\frac{V^2}{2v^2}-\frac{U_{\rm E}+U_{\rm T}}{v^2} :: [^8], Eq. (2), at the stated order
+> [CITED] \frac{\Delta\nu}{\nu}=(1+\alpha_{\rm G})\frac{\Delta U}{v^2} :: potential contribution in [^8], Eq. (1)
+The order in @eightrate is the second rate minus the first, divided by the first. With the positive spherical Earth potential this order corresponds to $\Delta U=U_{{\rm E},1}-U_{{\rm E},2}$, since substitution of $U_{{\rm E},i}=-\Phi_i$ gives $\Delta U=\Phi_2-\Phi_1$. Our static calculation predicts coefficient one and hence $\alpha_{\rm G}=0$. It is the fractional departure of that coefficient from one that the fit measures.
+The satellites used hydrogen masers, clocks whose reference frequency comes from hydrogen transitions. Daily offsets and drifts could obscure the periodic variation, so the authors removed them before fitting the periodic part of the clock offsets. They assessed orbit errors by laser ranging and included uncertainties from temperature and magnetic fields. The combined standard deviation in their Table II supplies the unit for measuring the difference between their joint fit and zero.
+=eightmeasurement [CITED] \alpha_{\rm G}=(0.19\pm2.48)\times10^{-5} :: [^8], joint fit of both satellites
+> 1+\alpha_{\rm G}=1.0000019\pm0.0000248 :: restore the unit coefficient
+> \frac{|0.19-0|}{2.48}=\frac{0.19}{2.48} :: distance of the central value from zero in standard deviations
+> \simeq0.077 :: divide
+The measured coefficient agrees with the weak-field prediction within its uncertainty, given the assumed velocity correction and the orbit and instrument models. A small change in redshift would be indistinguishable here from an unmodeled clock error with the same orbital variation. This measurement tests neither the strong-field clock at $4r_s/3$ nor a thermal interpretation of a horizon.
+### The horizon
+!Result|Future rays|In @schradius with the smooth extension and future direction A807, no future causal curve starting inside $r_s$ can escape to the exterior. Outgoing radial light rays starting strictly outside reach every larger finite radius. The boundary of escape in this model is called the horizon.
+Where $f$ reaches zero the coefficient $-1/f$ in the static chart diverges, so the supported clocks no longer tell us what a falling clock can do there. An inward flash offers a different labeling of time if we assign the same label to all the events on its radial light ray. In the exterior the null condition in @schmetric gives $dx^0=-dr/f$ on that branch. An ingoing coordinate $w$ in meters must therefore have differential $dx^0+dr/f$ if its time coefficient is one.
+=eightchange [DEFINED] w=x^0+r+r_s\log|r/r_s-1| :: exterior coordinate
+> dw=dx^0+dr+r_s\frac{dr/r_s}{r/r_s-1} :: derivative of the logarithm
+> dw=dx^0+\left(1+\frac{r_s}{r-r_s}\right)dr :: collect radial terms
+> dw=dx^0+\frac{r}{r-r_s}dr :: common denominator
+> dw=dx^0+dr/f :: @schradius
+> dx^0=dw-dr/f :: solve
+The logarithm in $w$ is itself singular at $r_s$. What we need to continue through the surface is the metric, in which the term proportional to $dr/f$ can cancel the singular radial square. Use $d\Omega_{\rm ang}^2=d\theta^2+\sin^2\theta\,d\phi^2$ for the nonnegative angular square.
+=ingoing d\sigma^2=f(dw-dr/f)^2-dr^2/f-r^2d\Omega_{\rm ang}^2 :: @eightchange in @schmetric
+> =f(dw^2-2dw\,dr/f+dr^2/f^2)-dr^2/f-r^2d\Omega_{\rm ang}^2 :: expand
+> =f\,dw^2-2dw\,dr+dr^2/f-dr^2/f-r^2d\Omega_{\rm ang}^2 :: distribute f outside the horizon
+> =f\,dw^2-2dw\,dr-r^2d\Omega_{\rm ang}^2 :: cancel the radial squares
+> g_{\rm radial}=\begin{pmatrix}f&-1\\-1&0\end{pmatrix} :: mixed coefficient counts both orders
+> \det g_{\rm radial}=f\cdot0-(-1)^2 :: two by two determinant
+> =-1 :: all positive radii
+The final coefficients are smooth and the metric is invertible at $r_s$ in this angular chart. The singular expression for $w$ need relate the charts only where both apply. Whether light can escape from smaller radii still depends on what continuation of the metric is chosen and which direction there counts as the future.
+!INPUT|A807|The choice of continuation specifies a future black hole. See Finkelstein in [^2].
+A causal curve has a nonzero timelike or null tangent on each smooth piece. A timelike vector $U$ with $(w,r)$ components $(1,(f-1)/2)$ and zero angular components gives a continuous choice of future across the surface. In the exterior its $x^0$ component is $1-(f-1)/(2f)>0$, and its squared norm by @ingoing is $f-2(f-1)/2=1$ at every positive radius. In a local rest frame of $U$ the pairing $g(U,V)$ is the time component of a causal tangent $V$, so the condition for future motion is $g(U,V)>0$. For a causal tangent both the interval and this pairing have prescribed signs, with dots denoting derivatives in any increasing parameter.
+=eightcausal 0\le f\dot w^2-2\dot w\dot r-r^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2) :: @ingoing for a causal tangent
+> 0\le f\dot w^2-2\dot w\dot r :: drop the nonpositive angular term
+> g(U,V)=f\dot w-\dot r-(f-1)\dot w/2 :: radial metric
+> g(U,V)=(f+1)\dot w/2-\dot r :: collect
+For $\dot w=0$ the first inequality forces the angular terms to vanish and future direction requires $-\dot r>0$, giving an inward radial ray. If $\dot w<0$ the second inequality divided by $2\dot w$ would instead give $\dot r\ge f\dot w/2$ and hence $g(U,V)\le\dot w/2<0$. This excludes negative $\dot w$ and leaves us free to divide by a positive quantity in the remaining case. We want the largest outward rate any future tangent permits.
+=eightout \dot r\le f\dot w/2\quad(\dot w>0) :: divide @eightcausal by positive $2\dot w$
+> \frac{dr}{dw}\le f/2 :: divide by $\dot w$
+> \frac{dr}{dw}=f/2\quad\text{on an outgoing radial light ray} :: zero angular speed and zero interval
+> \begin{array}{c|ccc}r&0<r<r_s&r=r_s&r>r_s\\\hline f/2&<0&0&>0\\\text{outgoing radial ray}&\text{inward}&\text{fixed radius}&\text{outward}\end{array} :: sign of @schradius
+A radial ray with positive $\dot w$ attains that upper bound, giving $dr/dw=-1/2$ at $r_s/2$ and $1/4$ at $2r_s$. We call it outgoing because it continues the outward branch from the exterior. Below $r_s$ both future branches go inward.
+A tangent inequality at a single point need not prevent a later crossing. For the full path let $y=r-r_s$ on a compact parameter interval $[a,b]$ with $r>0$. The bound on $\dot y$ is proportional to $y$ itself, including when $\dot w=0$ because $\dot r<0$ there. An integrating factor lets us test whether the sign can change without dividing by $y$ at the surface.
+=eightbarrier \dot y\le\frac{\dot w}{2r}y :: @eightout and @schradius for $\dot w>0$, and $\dot r<0$ for $\dot w=0$ by @eightcausal
+> [DEFINED] H(\lambda)=\int_a^\lambda\frac{\dot w(s)}{2r(s)}\,ds :: finite on the interval
+> \frac{d}{d\lambda}(e^{-H}y)=e^{-H}\dot y-e^{-H}\dot H y :: product rule
+> =e^{-H}(\dot y-\dot w y/(2r)) :: fundamental theorem
+> \le0 :: causal bound
+> e^{-H(\lambda)}y(\lambda)\le y(a) :: integrate from a, with $H(a)=0$
+Since the factor is positive, a future path starting at or below the surface cannot cross outward. For the outgoing radial ray every inequality in @eightbarrier is an equality, so a start on the surface keeps $y=0$. Calling this surface the boundary of escape requires the converse as well. An outgoing ray from any $r_0>r_s$ must reach each larger finite $r_1$ in a finite change of $w$.
+=eightexit w_1-w_0=\int_{r_0}^{r_1}\frac2{f(r)}\,dr :: invert the positive radial rate
+> \le\int_{r_0}^{r_1}\frac2{f(r_0)}\,dr :: $f'>0$ by @eightradial
+> =\frac{2(r_1-r_0)}{f(r_0)}<\infty :: constant bound
+From $2r_s$ to $3r_s$ the bound is $4r_s$ in the length coordinate $w$. Thus the surface at $r_s$ is the horizon of this model. A clock held fixed there would have zero interval by @ingoing, whereas a material clock needs positive proper time.
+## 8.2 | An area in entropy units
+Comparing the energy and entropy of black holes of slightly different masses requires a temperature, and hence a choice of clock. As @eightclock showed, a supported clock just outside the horizon runs slowly compared with a distant one. A temperature referred to infinity therefore uses the static time $t$ of @schmetric, whose rate agrees with the distant clock as $f\to1$.
+### Smoothness of a polar origin
+!Result|The thermal period|For the positive-radius Schwarzschild solution of A803–A805, the smooth origin required by A808 fixes the Euclidean time period to $4\pi r_s/v$. With A809 and the thermal units of A402 it gives $\Theta_{\rm H}=\hbar v/(4\pi k_{\rm B}r_s)$ at infinity. The period will set the energy scale in the first law.
+In Chapter 4 the duration of an imaginary-time circuit was fixed by the temperature. Here we have no temperature to start with. The same relation could determine a temperature if the exterior geometry itself singled out a duration. In the static exterior $r>r_s$, with the spherical angles held fixed, this requires a change in the expression for the squared interval. No clock runs at imaginary time.
+!INPUT|A808|The Euclidean section is the positive metric obtained after the time substitution in [^3].
+=eightwick d\sigma^2=fv^2dt^2-dr^2/f :: @schmetric at fixed angles
+> [DEFINED] t=-\mathrm i t_{\rm E} :: Euclidean time as in @fourimag
+> dt=-\mathrm i\,dt_{\rm E} :: differentiate
+> dt^2=(-\mathrm i)^2dt_{\rm E}^2 :: square
+> d\sigma^2=-fv^2dt_{\rm E}^2-dr^2/f :: insert the time differential
+> [DEFINED] d\sigma_{\rm E}^2=-d\sigma^2 :: positive sign for both directions
+Both terms of the new metric are positive for nonzero displacements along their respective axes, but one coefficient still diverges at $r_s$ while the other vanishes. The zero is simple because @eightradial gives $f'(r_s)=r_s/r_s^2=1/r_s$. We call such a horizon nonextremal here. Since the coefficient of $dr^2$ grows like the reciprocal of $r-r_s$, the differential of a coordinate proportional to $\sqrt{r-r_s}$ can absorb this growth.
+=eightpolarvar [DEFINED] \rho=2\sqrt{r_s(r-r_s)} :: nonnegative near-horizon coordinate
+> \rho^2=4r_s(r-r_s) :: square
+> r=r_s+\rho^2/(4r_s) :: solve for r
+> dr=\rho\,d\rho/(2r_s) :: hold $r_s$ fixed
+> f=(r-r_s)/r :: @schradius
+> f=\frac{\rho^2/(4r_s)}{r_s+\rho^2/(4r_s)} :: insert r
+> f=\frac{\rho^2}{4r_s^2+\rho^2} :: clear the fractions
+The new expression for $f$ vanishes quadratically in $\rho$. Substitution in the two terms tests whether the factor of $\rho$ in $dr$ removes the divergence and gives the power of $\rho$ multiplying the time differential.
+=eightradialpiece \frac{dr^2}{f}=\frac{\rho^2}{4r_s^2 f}d\rho^2 :: @eightpolarvar
+> =\frac{\rho^2}{4r_s^2}\frac{4r_s^2+\rho^2}{\rho^2}d\rho^2 :: insert reciprocal of f
+> =\left(1+\frac{\rho^2}{4r_s^2}\right)d\rho^2 :: cancel at positive radius
+> f v^2dt_{\rm E}^2=\frac{\rho^2v^2}{4r_s^2+\rho^2}dt_{\rm E}^2 :: time coefficient in @eightpolarvar
+> =\frac{\rho^2}{1+\rho^2/(4r_s^2)}\left(\frac{v\,dt_{\rm E}}{2r_s}\right)^2 :: extract $4r_s^2$
+The radial coefficient tends to one, and the time term has the factor $\rho^2$ that multiplies an angular displacement in the polar plane of @eightpolar. This suggests measuring Euclidean time as an angle. We keep the exact corrections in both terms to decide whether the apparent origin really is smooth.
+=eucmetric d\sigma_{\rm E}^2=f v^2dt_{\rm E}^2+dr^2/f :: reverse sign in @eightwick
+> d\sigma_{\rm E}^2=\left(1+\frac{\rho^2}{4r_s^2}\right)d\rho^2+\frac{\rho^2}{1+\rho^2/(4r_s^2)}\left(\frac{v\,dt_{\rm E}}{2r_s}\right)^2 :: sum @eightradialpiece
+> [DEFINED] \chi=\frac{v t_{\rm E}}{2r_s},\qquad q=\frac{\rho^2}{4r_s^2} :: dimensionless angle and radial correction
+> d\sigma_{\rm E}^2=(1+q)d\rho^2+\frac{\rho^2}{1+q}d\chi^2 :: substitute
+The radial coefficient exceeds one by $q$ and the angular coefficient divided by $\rho^2$ differs from one by $-q/(1+q)$, of magnitude at most $q$. Smallness of these corrections in polar coordinates leaves a difficulty because the angle itself is undefined at the origin. The difference from the plane metric can be tested for smoothness in Cartesian coordinates $X=\rho\cos\chi$, $Y=\rho\sin\chi$.
+=eightflatdisk dX=\cos\chi\,d\rho-\rho\sin\chi\,d\chi :: differentiate
+> dY=\sin\chi\,d\rho+\rho\cos\chi\,d\chi :: differentiate
+> dX^2+dY^2=d\rho^2+\rho^2d\chi^2 :: the two squared differentials in @eightpolar
+> XdX+YdY=\rho\,d\rho :: angular terms cancel
+> XdY-YdX=\rho^2d\chi :: radial terms cancel
+> d\sigma_{\rm E}^2-dX^2-dY^2=q\,d\rho^2-\frac{q\rho^2}{1+q}d\chi^2 :: subtract the plane metric
+> =\frac{(XdX+YdY)^2}{4r_s^2}-\frac{(XdY-YdX)^2}{4r_s^2(1+q)} :: insert the radial and angular differentials
+Since $q=(X^2+Y^2)/(4r_s^2)$, both corrections are smooth at $X=Y=0$ and vanish there. When $\chi$ runs once around a full circle the geometry extends through a single ordinary point at the center.
+### The angle per circuit
+The ratio of the proper circumference $C(\rho)$ at fixed $\rho$ to the radial length $D(\rho)$ from the origin at fixed angle tells us how much Euclidean time gives one full turn in the limit of small radius. The coordinate $\rho$ itself differs from that length at positive radius. We therefore leave the time increment $P_{\rm E}>0$ for one circuit unspecified and bound the proper radius by using the endpoint values of the radial integrand.
+=eightperimeter C(\rho)=\int_0^{P_{\rm E}}\frac{\rho}{\sqrt{1+q}}\frac{v}{2r_s}\,dt_{\rm E} :: angular square root in @eucmetric
+> =\frac{\rho}{\sqrt{1+q}}\frac{vP_{\rm E}}{2r_s} :: constant integrand
+> D(\rho)=\int_0^\rho\sqrt{1+\frac{u^2}{4r_s^2}}\,du :: radial square root
+> \rho\le D(\rho)\le\rho\sqrt{1+q} :: monotone integrand bounded by its endpoint values
+> \frac{vP_{\rm E}}{2r_s(1+q)}\le\frac{C(\rho)}{D(\rho)}\le\frac{vP_{\rm E}}{2r_s\sqrt{1+q}} :: divide by the positive bounds
+> \lim_{\rho\downarrow0}\frac{C(\rho)}{D(\rho)}=\frac{vP_{\rm E}}{2r_s} :: both bounds agree at zero
+The limiting ratio is precisely the angle swept out in one period. At a smooth origin we can choose Cartesian coordinates with unit metric there, and continuity then bounds squared lengths in every direction between $1-\epsilon$ and $1+\epsilon$ times their flat values in a sufficiently small neighborhood. For a rotationally symmetric smooth center the equal-distance circles have the usual limiting angle. This gives the single-circuit condition in A808 a form that fixes the period.
+=eightperiod [ASSUMED] \lim_{\rho\downarrow0}C(\rho)/D(\rho)=2\pi :: A808
+> vP_{\rm E}/(2r_s)=2\pi :: @eightperimeter
+> P_{\rm E}=4\pi r_s/v :: multiply by $2r_s/v$
+One Euclidean circuit thus lasts four times pi times the Schwarzschild radius divided by the speed of light. Doubling the horizon radius doubles the period. At positive radius the circumference follows directly from this period, while the radial integral lies between two numerical sums that show how the ratio approaches a full turn. Writing $a=\rho/r_s$ and $u=\rho t$ lets us use the same integration interval at both radii, with $t$ here a dimensionless integration variable.
+=eightcheckperiod C(\rho)/\rho=\frac{2\pi}{\sqrt{1+a^2/4}} :: @eightperimeter with @eightperiod
+> D(\rho)/\rho=\int_0^1\sqrt{1+a^2t^2/4}\,dt :: substitute using $du=\rho\,dt$
+> [DEFINED] F(t)=\sqrt{1+a^2t^2/4} :: radial integrand
+> [DEFINED] D_-=\frac1N\sum_{j=0}^{N-1}F(j/N),\quad D_+=\frac1N\sum_{j=1}^NF(j/N) :: left and right sums
+> D_-\le D(\rho)/\rho\le D_+ :: increasing integrand
+> 1/D_+\le \rho/D(\rho)\le1/D_- :: invert positive bounds
+> \frac{C(\rho)}{\rho D_+}\le\frac{C(\rho)}{D(\rho)}\le\frac{C(\rho)}{\rho D_-} :: multiply by the circumference per coordinate radius
+For $N=100\,000$ the two bounds agree to six decimal places, giving $6.272733$ at $a=0.1$ and $6.283081$ at $a=0.01$. The deficits from $2\pi$, about $0.010452$ and $0.000105$, come from the metric corrections at positive radius.
+Choosing half the period would leave a deficit even in the limit, since $\chi$ would advance only by $\pi$. A flat sector of that angle has a semicircle of length $\pi\rho$ at radius $\rho$, and joining the two straight edges gives a cone missing an angle $\pi$. We call this missing angle a conical defect. Twice the required period would instead give an excess angle $2\pi$. The smooth case has neither. If $f$ had a double zero proportional to $(r-r_s)^2$, the radial length down to $r_s$ would involve the divergent integral of $1/(r-r_s)$. There would then be no center at finite radial distance on which to impose the same condition.
+### Assigning a temperature
+Smoothness has determined a period without making any statement about the energy distribution of a physical system. In @fourcloseends we could interpret a Euclidean duration thermally because we were evaluating a trace for a specified Hamiltonian. Gibbons and Hawking considered the contribution of a gravitational geometry to a thermal partition function. Giving our period the thermal meaning of Chapter 4 requires a separate physical hypothesis. The treatment here is semiclassical in the sense that the quantum fields are considered on a specified classical gravitational background.
+!INPUT|A809|The horizon temperature in [^3] is referred to the time normalized at infinity.
+=horizont [ASSUMED] \hbar/(k_{\rm B}\Theta_{\rm H})=P_{\rm E} :: A809 in the units of A402
+> \hbar/(k_{\rm B}\Theta_{\rm H})=4\pi r_s/v :: @eightperiod
+> \Theta_{\rm H}=\hbar v/(4\pi k_{\rm B}r_s) :: solve at positive temperature
+> \Theta_{\rm H}=\frac{\hbar v}{4\pi k_{\rm B}(2G_{\rm N}M_{\rm BH}/v^2)} :: substitute @schradius
+> \Theta_{\rm H}=\frac{\hbar v^3}{8\pi k_{\rm B}G_{\rm N}M_{\rm BH}} :: clear the fraction
+The inverse relation between temperature and period makes the largest holes the coldest in this family. The estimate for a radius of three kilometers uses the 2022 CODATA constants in [^4], with $h_{\rm P}$ and $k_{\rm B}$ from @fourcooled and @fourtemp. In Newton's constant the parenthesized digits give the standard uncertainty in the final two digits.
+=eightunits [CITED] v=299\,792\,458\ {\rm m/s} :: [^4], NIST p. 1
+> [CITED] G_{\rm N}=6.67430(15)\times10^{-11}\ {\rm m^3/(kg\,s^2)} :: [^4], NIST p. 2
+> \hbar=h_{\rm P}/(2\pi) :: reduced Planck constant
+> \simeq1.05457\times10^{-34}\ {\rm J\,s} :: @fourcooled
+> P_{\rm E}=\frac{4\pi(3000)}{299\,792\,458}\ {\rm s} :: @eightperiod at $r_s=3000$ meters
+> \simeq1.26\times10^{-4}\ {\rm s} :: evaluate
+> \Theta_{\rm H}=\frac{h_{\rm P}}{2\pi k_{\rm B}P_{\rm E}} :: @horizont with the reduced constant
+> \simeq6.07\times10^{-8}\ {\rm K} :: unrounded period
+For a radius of three kilometers A809 predicts about sixty billionths of a kelvin, or $6.07\times10^{-8}$ kelvin to the precision shown. For an astrophysical black hole there is no measurement of this Hawking temperature comparable to the satellite test of redshift. Taking the radius very small would require checking the semiclassical approximation itself.
+### Entropy of the sphere
+!Result|The entropy change|For nearby stationary neutral nonrotating holes under A809–A810, the entropy change in nats is the change of horizon area divided by four times the Planck area. The chosen zero-area reference fixes the absolute entropy. This explains the units of a gravitational area formula in four spacetime dimensions.
+Bekenstein drew attention to the tendency of horizon area and thermodynamic entropy to increase irreversibly. That resemblance alone gives no conversion from a change of area to a change of entropy. For nearby stationary holes of the kind considered here the mechanical first law relates a change of mass to a change in the geometry. The temperature assignment lets us interpret the corresponding energy change thermodynamically.
+!INPUT|A810|The mechanical first law in [^4] supplies the relation among gravitational parameters. The temperature assignment and choice of entropy zero must also be specified.
+Since $S_{\rm BH}$ uses natural logarithms as in A05, the factor $k_{\rm B}$ supplies its thermodynamic units. Varying the mass $M_{\rm BH}$ in @schradius with all constants fixed expresses the energy change directly in terms of the change of radius.
+=eightmasschange M_{\rm BH}=v^2r_s/(2G_{\rm N}) :: solve @schradius
+> dM_{\rm BH}=\frac{v^2}{2G_{\rm N}}dr_s :: differentiate
+> [ASSUMED] E_{\rm BH}=M_{\rm BH}v^2 :: A810
+> dE_{\rm BH}=v^2dM_{\rm BH} :: fixed light speed
+> dE_{\rm BH}=\frac{v^4}{2G_{\rm N}}dr_s :: insert the mass differential
+> [ASSUMED] dE_{\rm BH}=k_{\rm B}\Theta_{\rm H}dS_{\rm BH} :: A810
+> dS_{\rm BH}=\frac{dE_{\rm BH}}{k_{\rm B}\Theta_{\rm H}} :: divide by the thermal energy
+Equal increments of radius thus give equal increments of energy. They contribute more entropy at large radius because the temperature in the denominator falls as the radius grows. The integral retains an additive constant until we invoke the reference in A810.
+=bharea dS_{\rm BH}=\frac{v^4}{2G_{\rm N}}\frac{dr_s}{k_{\rm B}\Theta_{\rm H}} :: @eightmasschange
+> =\frac{v^4}{2G_{\rm N}}\frac{4\pi r_s}{\hbar v}\,dr_s :: @horizont
+> =\frac{2\pi v^3}{G_{\rm N}\hbar}r_s\,dr_s :: cancel factors
+> S_{\rm BH}(r_s)-S_{\rm BH}(0)=\frac{2\pi v^3}{G_{\rm N}\hbar}\int_0^{r_s}r\,dr :: integrate the differential to the extrapolated reference
+> S_{\rm BH}(r_s)=\frac{2\pi v^3}{G_{\rm N}\hbar}\int_0^{r_s}r\,dr :: A810 sets the constant
+> S_{\rm BH}(r_s)=\frac{2\pi v^3}{G_{\rm N}\hbar}\frac{r_s^2}{2} :: power rule
+> S_{\rm BH}(r_s)=\frac{\pi v^3r_s^2}{G_{\rm N}\hbar} :: cancel two
+The resulting entropy grows as the square of the radius. The corresponding area follows from the angular metric in @ingoing. For positive angular increments the two orthogonal lengths $r_s\,d\theta$ and $r_s\sin\theta\,d\phi$ give its area element by multiplication.
+=eightarea \mathcal A_{\rm hor}=r_s^2\int_0^{2\pi}d\phi\int_0^\pi\sin\theta\,d\theta :: angular metric in @ingoing
+> =2\pi r_s^2\int_0^\pi\sin\theta\,d\theta :: azimuthal range
+> =2\pi r_s^2[-\cos\theta]_0^\pi :: take a primitive in the polar angle
+> =4\pi r_s^2 :: endpoint values
+> S_{\rm BH}=\frac{v^3\mathcal A_{\rm hor}}{4G_{\rm N}\hbar} :: substitute in @bharea
+> [DEFINED] \ell_{\rm P}^2=G_{\rm N}\hbar/v^3 :: Planck area
+> S_{\rm BH}=\mathcal A_{\rm hor}/(4\ell_{\rm P}^2) :: group constants
+> dS_{\rm BH}=d\mathcal A_{\rm hor}/(4\ell_{\rm P}^2) :: differentiate
+The constants in the denominator have combined into the Planck area $\ell_{\rm P}^2$. Since the entropy in nats must be dimensionless, we can check the conversion by restoring SI units, written $[a]$ for a quantity $a$, and comparing the two areas for our three-kilometer radius.
+=eightareaunits [\ell_{\rm P}^2]=\frac{{\rm m}^3}{{\rm kg}\,{\rm s}^2}\frac{{\rm kg}\,{\rm m}^2}{{\rm s}}\frac{{\rm s}^3}{{\rm m}^3} :: @eightunits with one joule equal to one kilogram meter squared per second squared
+> [\ell_{\rm P}^2]={\rm m}^2 :: cancel kilogram and second factors
+> \ell_{\rm P}^2\simeq2.61\times10^{-70}\ {\rm m}^2 :: @eightunits
+> \mathcal A_{\rm hor}\simeq1.13\times10^8\ {\rm m}^2 :: @eightarea for three kilometers
+> S_{\rm BH}\simeq1.08\times10^{77}\ {\rm nats} :: divide the unrounded areas
+The horizon contains an enormous number of Planck areas even at this radius. Adding small increments of energy divided by the corresponding thermal energies along the family of masses checks the conversion independently of the final area formula. Let $M_*$ denote the mass at three kilometers and $\Theta_{\rm H}(M)$ the temperature at mass $M$. The temperature itself has no finite limit at the extrapolated lower endpoint, so the quantity we must extend to that endpoint is its reciprocal in the entropy integral.
+=eightfirstsum M_*=\frac{v^2(3000\,{\rm m})}{2G_{\rm N}} :: @eightmasschange
+> [DEFINED] F(M)=\frac{v^2}{k_{\rm B}\Theta_{\rm H}(M)} :: entropy change per unit mass for $M>0$
+> F(M)=\frac{v^2}{k_{\rm B}}\frac{8\pi k_{\rm B}G_{\rm N}M}{\hbar v^3} :: @horizont
+> \lim_{M\downarrow0}F(M)=0 :: linear dependence on mass
+> [DEFINED] F(0)=0 :: extend the integrand by continuity
+> [DEFINED] h=M_*/N :: mass increment
+> [DEFINED] S_-=h\sum_{j=0}^{N-1}F(jh),\quad S_+=h\sum_{j=1}^{N}F(jh) :: endpoint sums in nats
+> S_-\le S_{\rm BH}\le S_+ :: increasing integrand with reference A810
+> S_+-S_-=hF(M_*) :: all interior terms cancel
+For $N=1000$ the sums give about $1.081280\times10^{77}$ and $1.083445\times10^{77}$ nats. The area result of $1.082362\times10^{77}$ nats lies between them, about $1.08236\times10^{74}$ nats above the lower sum. This checks the integration within the model.
+Doubling the radius multiplies the entropy by four under the chosen extrapolation to zero area, which requires no physical hole of vanishing radius. These constants belong to the four-dimensional asymptotically flat example. A comparison of entropies with lengths on a disk requires a different choice of gravitational theory and units.
+## 8.3 | The two pairings
+### A disk of negative curvature
+On the circle of Chapter 5 the same four points mark off the two observed arcs and the two gaps between them. Two possible pairs of curves through the disk join either the ends of the observed arcs or the ends of the gaps. Which pair has the smaller total length depends on how a ruler in the interior measures distances. For this comparison we use a spacetime with one time and two space coordinates. In units with $\hbar=v=1$, a time is measured by the distance light travels in that time. We choose the opposite overall sign of the metric to give spatial lengths positive squares. The signs of the inverse metric and the metric derivatives in @christoffel then reverse together, giving the same connection.
+!INPUT|A811|Use the Poincaré patch of three-dimensional anti-de Sitter space, abbreviated AdS$_3$. A patch is a region covered by the chosen chart. The metric in [^5] has a length scale $L_{\rm AdS}>0$, called the curvature radius.
+!Result|Curvature of the patch|At positive depth under A811, the convention of A802 gives scalar curvature $-6/L_{\rm AdS}^2$. The three-dimensional vacuum equation A803 then requires cosmological constant $-1/L_{\rm AdS}^2$. This fixes the geometry in which we will compare lengths.
+In the interior, called the bulk, we use time $t$, horizontal position $X$ and depth $z>0$, all in length units. A uniform enlargement of the drawing changes both the coordinate distances and the depth. Their combined effect in the metric determines whether a larger drawing represents a greater length.
+=adspatch [ASSUMED] d\sigma^2=\frac{L_{\rm AdS}^2}{z^2}(-dt^2+dX^2+dz^2) :: A811
+> [DEFINED] (t',X',z')=(\lambda t,\lambda X,\lambda z) :: common dilation with $\lambda>0$
+> -dt'^2+dX'^2+dz'^2=\lambda^2(-dt^2+dX^2+dz^2) :: constant derivative in all directions
+> \frac{-dt'^2+dX'^2+dz'^2}{z'^2}=\frac{-dt^2+dX^2+dz^2}{z^2} :: cancel the scale factor
+A common change of scale thus leaves the interval unchanged. At the boundary $z=0$ the coefficient in the metric diverges, so we cannot simply set $z$ to zero to measure the separation of our endpoints. Multiplying the metric by $z^2/L_{\rm AdS}^2$ before taking the limit gives tangent displacements with $dz=0$ the rescaled squared interval $-dt^2+dX^2$. Any further smooth positive factor with positive boundary value would rescale that interval locally. We call the boundary with its metric given up to such changes of scale the conformal boundary.
+<details><summary>Optional on a first reading · Curvature of the three-dimensional patch</summary>
+The loop test of §8.1 distinguishes a genuine curvature from a change of scale due to coordinates. With $a,b,c,d,e$ labeling the three coordinates, write $\eta$ for the flat matrix with negative time entry. Only changes in depth can differentiate the factor multiplying $\eta$, so we use the covector $n$ that reads the depth component of a displacement and raise its label with $\eta$.
+=eightadsflat [DEFINED] \eta=\operatorname{diag}(-1,1,1),\qquad n_a=\partial_a z=\delta^z_a :: depth is the third coordinate
+> n^a=\eta^{az} :: contract the coordinate selector
+> n^an_a=\eta^{zz} :: select the depth entry
+> n^an_a=1 :: positive spatial sign
+> g_{bc}=L_{\rm AdS}^2 z^{-2}\eta_{bc} :: @adspatch
+> g^{ae}=z^2 L_{\rm AdS}^{-2}\eta^{ae} :: invert the scalar multiple
+> \partial_a g_{bc}=-2 L_{\rm AdS}^2 z^{-3} n_a\eta_{bc} :: chain rule
+> \partial_a g_{bc}=-2n_a g_{bc}/z :: restore the metric
+Each metric derivative is proportional to the metric itself. Two of the three terms in @christoffel therefore contract a metric directly with its inverse, while the third contracts the inverse with the depth covector. Keeping the three contractions separate fixes the relative sign of this last contribution.
+=eightadscon \tfrac12 g^{ae}\partial_b g_{ec}=-n_b g^{ae}g_{ec}/z :: @eightadsflat
+> =-n_b\delta^a_c/z :: inverse identity
+> \tfrac12 g^{ae}\partial_c g_{eb}=-n_c g^{ae}g_{eb}/z :: derivative in c
+> =-n_c\delta^a_b/z :: inverse identity
+> -\tfrac12 g^{ae}\partial_e g_{bc}=g^{ae}n_e g_{bc}/z :: derivative in e
+> =\eta^{ae}n_e\eta_{bc}/z :: cancel the two scale factors
+> =n^a\eta_{bc}/z :: raise with the flat metric
+All three terms have the same inverse power of depth, leaving a constant bracket. Differentiating that common factor gives both derivative terms of the curvature at once. Multiplication by $z^2$ puts these terms on the same scale as the products of two connection coefficients.
+=adsgamma \Gamma^a_{bc}=-\frac1z(\delta^a_b n_c+\delta^a_c n_b-\eta_{bc}n^a) :: sum @eightadscon by @christoffel
+> \partial_c(-1/z)=n_c/z^2 :: chain rule
+> z^2\partial_c\Gamma^a_{db}=\delta^a_d n_b n_c+\delta^a_b n_d n_c-\eta_{db}n^a n_c :: constant bracket
+> z^2\partial_d\Gamma^a_{cb}=\delta^a_c n_b n_d+\delta^a_b n_c n_d-\eta_{cb}n^a n_d :: exchange c and d
+> [DEFINED] D^a{}_{bcd}=z^2(\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}) :: scaled derivative part
+> D^a{}_{bcd}=\delta^a_d n_b n_c-\delta^a_c n_b n_d-\eta_{db}n^a n_c+\eta_{cb}n^a n_d :: subtract and cancel the equal middle terms
+A preferred direction still appears explicitly in the result, through $n$. Whether it survives in the curvature depends on the difference between the two orders of multiplication of the connection matrices in @curvature. In the first product the two minus signs cancel and $z^2$ removes both depth factors. Of the nine terms in the remaining two brackets, the first six contain a coordinate selector in the first bracket and a sum over $e$.
+=eightadsfirst (\delta^a_c n_e)(\delta^e_d n_b)=\delta^a_c n_d n_b :: select d
+> (\delta^a_c n_e)(\delta^e_b n_d)=\delta^a_c n_b n_d :: select b
+> (\delta^a_c n_e)(-\eta_{db}n^e)=-\delta^a_c\eta_{db} :: unit squared norm in @eightadsflat
+> (\delta^a_e n_c)(\delta^e_d n_b)=n_c\delta^a_d n_b :: compose selectors
+> (\delta^a_e n_c)(\delta^e_b n_d)=n_c\delta^a_b n_d :: select b
+> (\delta^a_e n_c)(-\eta_{db}n^e)=-n_c\eta_{db}n^a :: select a
+In the first three products the output label is tied to the first direction. Two equal products of depth components survive, while contracting the depth vector with itself gives one and leaves the negative of the flat metric on the other two labels. Of the next three products, two tie the output to the second direction or to the vector input, each retaining two depth components. The sixth leaves a metric multiplied by an upper and a lower depth component with a minus sign. The remaining three terms begin with the metric in the first bracket. It can either take a label from the second bracket or lower an index on the depth vector, in which case the result can cancel the last term of @eightadsfirst.
+=eightadslast (-\eta_{ce}n^a)(\delta^e_d n_b)=-n^a\eta_{cd} n_b :: select d
+> (-\eta_{ce}n^a)(\delta^e_b n_d)=-n^a\eta_{cb} n_d :: select b
+> (-\eta_{ce}n^a)(-\eta_{db}n^e)=n^a\eta_{db}\eta_{ce}n^e :: multiply signs
+> =n^a\eta_{db}n_c :: lower with the flat metric
+The last terms of @eightadsfirst and @eightadslast do cancel. With $a,b$ fixed, let $P_{cd}$ stand temporarily for the full scaled product. Since curvature uses the difference of the two orders, we can collect the terms symmetric in $c,d$ into $S_{cd}$ and remove them together.
+=adsprod [DEFINED] P_{cd}=z^2\Gamma^a_{ce}\Gamma^e_{db} :: product in the order of @curvature
+> [DEFINED] S_{cd}=\delta^a_b n_c n_d-n^a\eta_{cd}n_b :: terms fixed by exchange
+> P_{cd}=\delta^a_c(2n_dn_b-\eta_{db})+\delta^a_d n_c n_b-n^a\eta_{cb}n_d+S_{cd} :: add the seven remaining terms
+> P_{dc}=\delta^a_d(2n_cn_b-\eta_{cb})+\delta^a_c n_d n_b-n^a\eta_{db}n_c+S_{dc} :: exchange c and d
+> S_{cd}-S_{dc}=0 :: symmetry of the metric and of scalar multiplication
+Each surviving term in the difference can be grouped by the selector carrying the upper index or by the upper depth component. This places each surviving product of depth components beside its counterpart in the derivative terms of @adsgamma.
+=adsdiff P_{cd}-P_{dc}=\delta^a_c(2n_dn_b-\eta_{db}-n_dn_b)-\delta^a_d(2n_cn_b-\eta_{cb}-n_cn_b)-n^a\eta_{cb}n_d+n^a\eta_{db}n_c :: collect by selector
+> =\delta^a_c(n_dn_b-\eta_{db})-\delta^a_d(n_cn_b-\eta_{cb})-n^a\eta_{cb}n_d+n^a\eta_{db}n_c :: combine equal products
+> z^2 R^a{}_{bcd}=D^a{}_{bcd}+P_{cd}-P_{dc} :: @curvature
+> =\delta^a_c(n_dn_b-\eta_{db})-\delta^a_d(n_cn_b-\eta_{cb})+\delta^a_dn_bn_c-\delta^a_cn_bn_d :: cancel the terms with upper $n^a$ against @adsgamma
+> =-\delta^a_c\eta_{db}+\delta^a_d\eta_{cb} :: cancel the other two pairs of normal terms
+The depth components have disappeared. Restoring the factor of $z^{-2}$ lets us express the answer using the metric alone, so that each of the two traces required in the field equation reduces to a sum over coordinate labels.
+=adscurv R^a{}_{bcd}=\frac{-\delta^a_c\eta_{db}+\delta^a_d\eta_{cb}}{z^2} :: divide by depth squared
+> R^a{}_{bcd}=-\frac{\delta^a_c g_{bd}-\delta^a_d g_{bc}}{L_{\rm AdS}^2} :: restore the symmetric metric
+> R_{bd}=-\frac{\delta^a_a g_{bd}-\delta^a_d g_{ba}}{L_{\rm AdS}^2} :: contract a and c
+> R_{bd}=-\frac{3g_{bd}-g_{bd}}{L_{\rm AdS}^2} :: trace of the identity and selection of d
+> R_{bd}=-2g_{bd}/L_{\rm AdS}^2 :: subtract
+> R=-2g^{bd}g_{bd}/L_{\rm AdS}^2 :: trace with the inverse metric
+> R=-6/L_{\rm AdS}^2 :: three coordinates
+The second line has the constant-curvature form, with curvature $-1/L_{\rm AdS}^2$ multiplying $\delta^a_c g_{bd}-\delta^a_d g_{bc}$. The Ricci tensor therefore survives in vacuum here. Retaining the cosmological constant in A803 allows for a cancellation of the remaining geometric terms.
+=eightadsvac [ASSUMED] R_{bd}-\tfrac12 Rg_{bd}+\Lambda g_{bd}=0 :: A803 without matter
+> -\frac{2}{L_{\rm AdS}^2}g_{bd}+\frac{3}{L_{\rm AdS}^2}g_{bd}+\Lambda g_{bd}=0 :: @adscurv
+> (1/L_{\rm AdS}^2+\Lambda)g_{bd}=0 :: combine the coefficients
+> 1/L_{\rm AdS}^2+\Lambda=0 :: take a nonzero diagonal entry
+> \Lambda=-1/L_{\rm AdS}^2 :: subtract the curvature scale
+The required constant is negative. At $L_{\rm AdS}=2$ meters it is $-0.25$ per square meter, and the scalar curvature is $-6/4=-1.5$ per square meter. Both tend to zero as the radius increases without limit.
+</details>
+### Two charts for the slice
+!Result|Two charts for the slice|For a constant-time slice of A811, lengths in curvature-radius units are hyperbolic lengths in the upper half-plane or the disk. A real fractional linear map of positive determinant preserves the upper half-plane length. This lets us move a path into coordinates in which its length is easier to estimate.
+Since all four points are to be compared at a common time, only the two spatial terms of @adspatch enter the length. Taking a common unit of length for $X,z$ lets us combine their numerical values into a complex coordinate $w$, leaving behind the ingoing time denoted by that letter in §8.1. Measuring length in units of the curvature radius removes the remaining dimensional factor.
+=eighthalf [DEFINED] w=X+\mathrm i z,\qquad d\mathscr L=d\sigma/L_{\rm AdS} :: spatial displacements with positive length
+> d\sigma^2=\frac{L_{\rm AdS}^2}{z^2}(dX^2+dz^2) :: set $dt=0$ in @adspatch
+> d\mathscr L=\frac{\sqrt{dX^2+dz^2}}{z} :: take the positive square root in radius units
+> d\mathscr L=\frac{\vert dw\vert}{\operatorname{Im}w} :: modulus in the complex plane
+This is the upper half-plane length rule, in which the same drawn segment has greater length at smaller depth. The map of @cayley writes the same geometry on a disk with the four boundary points on its rim. Both the drawn length and the depth change under the map, so it is their ratio that determines the new length rule.
+=diskcurve w=\mathrm i\frac{1-\zeta}{1+\zeta} :: @cayley on the open unit disk
+> \frac{dw}{d\zeta}=\mathrm i\frac{-(1+\zeta)-(1-\zeta)}{(1+\zeta)^2} :: quotient rule
+> \frac{dw}{d\zeta}=\frac{-2\mathrm i}{(1+\zeta)^2} :: combine terms
+> \vert dw\vert=\frac{2\vert d\zeta\vert}{\vert 1+\zeta\vert^2} :: take modulus
+> \operatorname{Im}w=\frac{1-\vert\zeta\vert^2}{\vert1+\zeta\vert^2} :: @fiveupper
+> d\mathscr L=\frac{2\vert d\zeta\vert}{\vert 1+\zeta\vert^2}\frac{\vert1+\zeta\vert^2}{1-\vert\zeta\vert^2} :: substitute in @eighthalf
+> d\mathscr L=\frac{2\vert d\zeta\vert}{1-\vert\zeta\vert^2} :: cancel
+The resulting disk length depends on distance from the center through the factor $1-\vert\zeta\vert^2$. The center $\zeta=0$ goes to $\mathrm i$, the rim point $1$ to $0$ and the projection pole $-1$ to infinity. If we stop on the positive real radius a drawing distance $0.1$ from the rim, the point $\zeta=0.9$ goes to $\mathrm i(0.1)/(1.9)=\mathrm i/19$. Its depth thus differs from its drawing distance, a distinction we will need when comparing lengths close to the rim.
+Once in the half-plane we would like to move the two endpoints into convenient positions without changing any length. For the real fractional linear maps of Chapter 5 a common factor appears in the modulus of the derivative and in the new imaginary part when the determinant is kept in both expressions.
+=eightmap [DEFINED] F(w)=\frac{Aw+B}{Cw+D},\qquad \Delta=AD-BC>0 :: real coefficients
+> F'(w)=\Delta/(Cw+D)^2 :: difference quotient in @mobdiff
+> \vert dF\vert=\Delta\vert dw\vert/\vert Cw+D\vert^2 :: modulus at positive determinant
+> \operatorname{Im} F(w)=\Delta\operatorname{Im}w/\vert Cw+D\vert^2 :: @fivemobupper
+> \frac{\vert dF\vert}{\operatorname{Im}F(w)}=\frac{\vert dw\vert}{\operatorname{Im}w} :: divide out the same positive factor
+Every finite pole of such a map is real, so its denominator cannot vanish in the open upper half-plane. The inverse has coefficients $D,-B,-C,A$ with the same positive determinant. We may therefore compare two paths after moving both by the same map and carry the result back with no change of length.
+### A shortest curve
+!Result|Shortest curves|For piecewise smooth paths between two interior points of a constant-time slice in A811, a monotone vertical segment minimizes length when the horizontal coordinates agree. Every interior subarc of an upper semicircle centered on the real axis minimizes between its own endpoints. This identifies the curves to truncate near the boundary.
+Any path between different depths must at least cover their vertical separation. In this metric the length of the vertical part is weighted by the reciprocal depth, so the quantity whose change we can bound is the logarithm of the depth. Write the path as $(X(s),z(s))$ on $0\le s\le1$ with endpoint depths $z_1,z_2$ and primes denoting derivatives in $s$. The minimum depth is positive by continuity on the compact path.
+=vertical \mathscr L=\int_0^1\frac{\sqrt{X'^2+z'^2}}{z}\,ds :: @eighthalf
+> \mathscr L\ge\int_0^1\frac{\sqrt{z'^2}}{z}\,ds :: drop a nonnegative square
+> =\int_0^1\frac{\vert z'\vert}{z}\,ds :: positive square root
+> \ge\left\vert\int_0^1\frac{z'}{z}\,ds\right\vert :: integral triangle inequality
+> =\vert\log z_2-\log z_1\vert :: integrate the derivative of the logarithm on each piece
+> =\vert\log(z_2/z_1)\vert :: combine logs
+A horizontal derivative different from zero on a smooth piece would give a strict increase on an open segment in the first inequality. A reversal of the sign of $z'$ would produce cancellation in the signed integral of the second. For equal horizontal coordinates a monotone vertical segment attains both equalities. Between depths one and four its length in radius units is $\log4\simeq1.38629$.
+A map sending real endpoints $a<b$ to zero and infinity lets us use the same test on interior segments of a curve joining those endpoints. The positive imaginary axis joins those two images. Finding which interior points of the original drawing map to that axis will identify a curve whose interior segments already satisfy our minimum test.
+=eighttoaxis [DEFINED] F(w)=\frac{w-a}{b-w} :: numerator vanishes at a and denominator at b
+> \Delta=b-(-a)(-1) :: determinant with $A=1,B=-a,C=-1,D=b$
+> \Delta=b-a>0 :: order
+> F(w)=\frac{(w-a)(b-\bar w)}{\vert b-w\vert^2} :: rationalize
+> (w-a)(b-\bar w)=(X-a+\mathrm i z)(b-X+\mathrm i z) :: insert w
+> =(X-a)(b-X)-z^2+\mathrm i z(b-a) :: multiply
+> \operatorname{Re}F(w)=\frac{(X-a)(b-X)-z^2}{\vert b-w\vert^2} :: read the real component
+The image lies in the upper half-plane, so it suffices to set its real part to zero. The denominator is positive there. Completing the square in the numerator lets us read off the center and radius of the original curve.
+=semicircle (X-a)(b-X)-z^2=0 :: set the real numerator to zero
+> -X^2+(a+b)X-ab-z^2=0 :: expand
+> X^2-(a+b)X+z^2=-ab :: rearrange
+> X^2-(a+b)X+\tfrac14(a+b)^2+z^2=\tfrac14(a+b)^2-ab :: add a square
+> \left(X-\tfrac{a+b}{2}\right)^2+z^2=\tfrac14(a+b)^2-ab :: complete the square on the left
+> \left(X-\tfrac{a+b}{2}\right)^2+z^2=\tfrac14(a^2-2ab+b^2) :: expand on the right
+> \left(X-\tfrac{a+b}{2}\right)^2+z^2=\left(\tfrac{b-a}{2}\right)^2 :: factor
+Positive depth selects the upper semicircle. Since the map is continuous and one-to-one, traversing any subarc once gives a monotone segment of the axis. A shorter path would give a shorter path there, contradicting @vertical. The semicircle meets the real line at right angles at both ends because its radii there are horizontal.
+In shortening a path with a corner we will need a shortest segment through two specified interior points, with neither boundary endpoint given in advance. For $(X_1,z_1)$ and $(X_2,z_2)$ with $X_1\ne X_2$, we can determine a real center $d$ by requiring equal squared distances from the two points.
+=eightcenter (X_1-d)^2+z_1^2=(X_2-d)^2+z_2^2 :: equal radii
+> X_1^2-2dX_1+d^2+z_1^2=X_2^2-2dX_2+d^2+z_2^2 :: expand
+> 2d(X_2-X_1)=X_2^2+z_2^2-X_1^2-z_1^2 :: collect the linear terms
+> d=\frac{X_2^2+z_2^2-X_1^2-z_1^2}{2(X_2-X_1)} :: divide by a nonzero coefficient
+The denominator is nonzero under this condition, giving a circle through both points. Together with the vertical case this supplies a shortest segment for every pair of distinct interior points.
+### Drawing the geodesics
+Either a circle or a vertical line in the half-plane can be the starting point for a drawing on the disk. They can be handled in one equation, $A\vert w\vert^2+B w+\bar B\bar w+C=0$, for real $A,C$ and complex $B$. Expanding $\vert w-w_0\vert^2=R^2$ gives this form for a circle, while setting $A=0$ leaves a real linear equation. Clearing the common denominator after the Cayley substitution brings out the shapes that occur in the disk.
+=eightcircleterms [DEFINED] H=\vert1+\zeta\vert^2 :: common denominator
+> H=1+\zeta+\bar\zeta+\vert\zeta\vert^2 :: expand
+> H\vert w\vert^2=\vert1-\zeta\vert^2 :: @diskcurve
+> =1-\zeta-\bar\zeta+\vert\zeta\vert^2 :: expand
+> Hw=\mathrm i(1-\zeta)(1+\bar\zeta) :: cancel one factor
+> =\mathrm i(1-\zeta+\bar\zeta-\vert\zeta\vert^2) :: expand
+> H\bar w=-\mathrm i(1-\bar\zeta+\zeta-\vert\zeta\vert^2) :: conjugate
+The four expressions contain only a constant, two linear terms and a multiple of $\vert\zeta\vert^2$. Since the whole equation is real the linear coefficients are conjugates. Writing the new coefficients as $A',B',C'$ in the same order, we can complete the square when $A'\ne0$ to identify the image.
+=eightcircle A'\vert\zeta\vert^2+B'\zeta+\overline{B'}\bar\zeta+C'=0 :: collect @eightcircleterms
+> A'\vert\zeta\vert^2+B'\zeta+\overline{B'}\bar\zeta=-C' :: subtract the constant
+> \vert\zeta\vert^2+(B'/A')\zeta+(\overline{B'}/A')\bar\zeta=-C'/A' :: divide by the nonzero quadratic coefficient
+> \left\vert\zeta+\overline{B'}/A'\right\vert^2=-C'/A'+\vert B'/A'\vert^2 :: add the squared shift
+The image has distinct points and hence positive squared radius in this case. If $A'=0$ it is a line. Wherever projection is finite the nonzero derivative in @diskcurve preserves the right angle at the rim. At the projection pole the coordinate $1/w=(1+\zeta)/[\mathrm i(1-\zeta)]$ has nonzero derivative at $-1$, so we can check the angle there as well. A straight line perpendicular to the rim must pass through the center and thus gives a diameter.
+For the symmetric setting of @symarcs the endpoints are $e^{\pm\mathrm i\alpha}$ with $0<\alpha<\pi/2$. A circle center equidistant from them lies on their perpendicular bisector, the real axis. The right angle at either endpoint then fixes its horizontal coordinate $d$ and hence the radius $R_{\rm disk}$ needed for the drawing.
+=eightdraw (\cos\alpha,\sin\alpha)\cdot(\cos\alpha-d,\sin\alpha)=0 :: perpendicular radii at the shared point
+> \cos^2\alpha-d\cos\alpha+\sin^2\alpha=0 :: dot product
+> 1-d\cos\alpha=0 :: unit-circle identity
+> d=1/\cos\alpha :: solve since the cosine is positive
+> R_{\rm disk}^2=(\cos\alpha-d)^2+\sin^2\alpha :: distance to center
+> =1-2d\cos\alpha+d^2 :: expand using the unit circle
+> =d^2-1 :: use $d\cos\alpha=1$
+> =\tan^2\alpha :: secant identity
+> R_{\rm disk}=\tan\alpha :: positive square root on this angle range
+The center lies on the positive real axis at a distance from the origin equal to the reciprocal of the cosine of the half-angle. The drawing radius is the tangent of that half-angle. At 45 degrees the center is therefore the square root of two units from the origin and the radius is one unit. Rotating by half a turn gives the opposite pair. For either gap we can use the half-angle $\pi/2-\alpha$ and rotate by a quarter turn in the appropriate direction.
+### Regulating the endpoints
+!Result|Regulated length|For distinct fixed finite endpoints on the real axis under A811, truncate the geodesic at two small positive heights. Its length in radius units is the logarithm of the squared endpoint separation divided by the product of the heights, up to a term tending to zero. On the disk use chord separation and inward radial drawing distances. The explicit endpoint contributions let us compare two divergent sums.
+Although the whole curve fits inside our drawing, @vertical shows that the length from a fixed interior point diverges as the other endpoint approaches the real line. A comparison of two such lengths requires a regulator, a rule for stopping each path before the endpoint. For $a<b$ let $i$ name the end at $a$ and $j$ the one at $b$. Along @semicircle an angle $\theta$ increasing from the right describes both the length of the drawn arc and the depth by which that length is divided.
+=eightarc [DEFINED] R=(b-a)/2,\qquad X=(a+b)/2+R\cos\theta,\qquad z=R\sin\theta :: radius and parametrization
+> dX=-R\sin\theta\,d\theta :: differentiate
+> dz=R\cos\theta\,d\theta :: differentiate
+> dX^2+dz^2=R^2(\sin^2\theta+\cos^2\theta)d\theta^2 :: sum squares
+> \sqrt{dX^2+dz^2}=R\vert d\theta\vert :: unit-circle identity and positive root
+> d\mathscr L=\frac{R\vert d\theta\vert}{R\sin\theta} :: @eighthalf
+> d\mathscr L=\frac{d\theta}{\sin\theta} :: increasing angle and positive radius
+The radius cancels from the integrand and enters through the stops. For heights $0<\varepsilon_i,\varepsilon_j<R$ choose acute angles $\delta_i=\arcsin(\varepsilon_i/R)$ and $\delta_j=\arcsin(\varepsilon_j/R)$. The right stop has $\theta=\delta_j$, while the left requires $\theta=\pi-\delta_i$ because the sine must be $\sin\delta_i$ and the cosine negative. Splitting the argument into half-angles gives an integral of the reciprocal sine in terms of a logarithm. Write $\sec u=1/\cos u$ for the secant.
+=eightprimitive \frac{d}{d\theta}\log\tan(\theta/2)=\frac{\sec^2(\theta/2)}{2\tan(\theta/2)} :: chain rule for $0<\theta<\pi$
+> =\frac{1}{2\cos^2(\theta/2)\tan(\theta/2)} :: replace secant
+> =\frac{1}{2\cos(\theta/2)\sin(\theta/2)} :: replace tangent
+> =1/\sin\theta :: double-angle formula
+The logarithm of the half-angle tangent is thus a primitive. At the left stop the complementary half-angle turns the tangent into a cotangent, allowing both endpoint contributions to be put in the same form.
+=reglen \mathscr L_{ij}=\int_{\delta_j}^{\pi-\delta_i}\frac{d\theta}{\sin\theta} :: @eightarc with the chosen stops
+> =\log\tan[(\pi-\delta_i)/2]-\log\tan(\delta_j/2) :: @eightprimitive
+> =\log\cot(\delta_i/2)-\log\tan(\delta_j/2) :: complementary angle
+> =\log\cot(\delta_i/2)+\log\cot(\delta_j/2) :: reciprocal in the second logarithm
+The answer is a sum of independent endpoint terms for a given radius. The height and diameter enter the angle through a single ratio $u_k=\varepsilon_k/R$ at either end $k=i,j$. The acute choice of $\delta_k$ selects the positive square root for its cosine.
+=eightcot \cot(\delta_k/2)=\frac{2\cos^2(\delta_k/2)}{2\sin(\delta_k/2)\cos(\delta_k/2)} :: multiply by twice the half-angle cosine
+> =\frac{1+\cos\delta_k}{\sin\delta_k} :: double angles
+> =\frac{1+\sqrt{1-u_k^2}}{u_k} :: insert the sine
+> =\frac{2R}{\varepsilon_k}\frac{1+\sqrt{1-u_k^2}}{2} :: extract the leading factor
+> [DEFINED] t_k=\frac{1-\sqrt{1-u_k^2}}2 :: deficit of the last factor from one
+> \log\cot(\delta_k/2)=\log(2R/\varepsilon_k)+\log(1-t_k) :: logarithm of a product
+The leading logarithm now contains the ratio of diameter to height. The second logarithm is small only if the corresponding height is sufficiently small relative to the radius. Rationalizing the small difference defining $t_k$ and integrating the derivative of the logarithm give a bound in the original height ratio.
+=eightarcerror t_k=\frac{u_k^2}{2(1+\sqrt{1-u_k^2})} :: multiply by the conjugate
+> 0<t_k\le u_k^2/2 :: bound the denominator below by two
+> -\log(1-t_k)=\int_0^{t_k}\frac{ds}{1-s} :: primitive
+> \le t_k/(1-t_k) :: bound by the maximum integrand
+> \le 2t_k :: $t_k<1/2$
+> \le u_k^2 :: previous bound
+Each correction is negative and has magnitude at most the square of that ratio. We can therefore combine the leading logarithms even if the two heights approach zero at different rates, provided we keep the endpoints fixed.
+=eightlength [DEFINED] E_{ij}=\log(1-t_i)+\log(1-t_j) :: finite remainder in the length
+> -(u_i^2+u_j^2)\le E_{ij}<0 :: @eightarcerror
+> \mathscr L_{ij}=\log(2R/\varepsilon_i)+\log(2R/\varepsilon_j)+E_{ij} :: @reglen and @eightcot
+> =\log\frac{4R^2}{\varepsilon_i\varepsilon_j}+E_{ij} :: combine leading terms
+> =\log\frac{(b-a)^2}{\varepsilon_i\varepsilon_j}+E_{ij} :: diameter
+> =\log\frac{(b-a)^2}{\varepsilon_i\varepsilon_j}+o(1) :: bound tends to zero at fixed endpoints
+Here $o(1)$ denotes a term tending to zero as both regulators vanish. Moving the endpoints together at the same time could keep the ratios to the radius large. At fixed $a=-1,b=1$ and heights $0.1$ the bound allows a deficit of at most $0.02$, which we can compare with the actual deficit in Exercise 3.
+### Converting the cutoffs
+The disk stopping rule changes the heights as well as the expression for the endpoint separation. At a rim point $\zeta_k$ let $\varepsilon_k$ now denote the inward radial drawing distance. We stop on the arc at the nearby point $\zeta_k^*$ of modulus $1-\varepsilon_k$, with the star labeling the stop. Orthogonality at the rim makes the radial coordinate strictly monotone near the endpoint, so the stop tends to $\zeta_k$. After rotating the disk to put the projection pole away from all endpoints, let $h_k$ be the projected depth of this stop and $w_k$ the projection of the rim point itself. We will compare the projected separation with the chord length $\ell_{ij}=\vert\zeta_i-\zeta_j\vert$ of @fivechord. Since each depth occurs inside a logarithm we need the limiting ratio of depth to drawing distance.
+=eightheight h_k=\frac{1-\vert\zeta_k^*\vert^2}{\vert1+\zeta_k^*\vert^2} :: @fiveupper
+> =\frac{1-(1-\varepsilon_k)^2}{\vert1+\zeta_k^*\vert^2} :: insert modulus
+> =\frac{2\varepsilon_k-\varepsilon_k^2}{\vert1+\zeta_k^*\vert^2} :: expand
+> h_k/\varepsilon_k=\frac{2-\varepsilon_k}{\vert1+\zeta_k^*\vert^2} :: divide before taking limits
+> [DEFINED] b_k=2/\vert1+\zeta_k\vert^2 :: positive limiting scale
+> h_k/\varepsilon_k=b_k+o(1) :: continuity away from the pole
+> \log h_k=\log\varepsilon_k+\log b_k+o(1) :: log of the ratio tends to $\log b_k$
+The ratio tends to a positive factor $b_k$ that depends on the endpoint. If we changed only the depths, its logarithm would contribute a finite shift to the answer. The projected separation calculated with the same map contains the factors that can cancel this shift.
+=eightproject \vert w_i-w_j\vert=\frac{2\vert\zeta_i-\zeta_j\vert}{\vert1+\zeta_i\vert\vert1+\zeta_j\vert} :: @mobdiff for @diskcurve
+> \vert w_i-w_j\vert^2=\frac{4\ell_{ij}^2}{\vert1+\zeta_i\vert^2\vert1+\zeta_j\vert^2} :: square with chord length $\ell_{ij}$
+> =b_i b_j\ell_{ij}^2 :: group endpoint factors
+> \mathscr L_{ij}=\log(b_i b_j\ell_{ij}^2)-\log h_i-\log h_j+o(1) :: @eightlength
+> =\log b_i+\log b_j+2\log\ell_{ij}-\log h_i-\log h_j+o(1) :: expand the first logarithm
+> =\log b_i+\log b_j+2\log\ell_{ij}-(\log\varepsilon_i+\log b_i)-(\log\varepsilon_j+\log b_j)+o(1) :: @eightheight
+> =2\log\ell_{ij}-\log\varepsilon_i-\log\varepsilon_j+o(1) :: cancel the two scales
+> =\log\frac{\ell_{ij}^2}{\varepsilon_i\varepsilon_j}+o(1) :: combine
+Each factor contributed by the change of depth cancels a factor from the projected chord. Thus a length on the disk has the same limiting form as in the half-plane with the chord and the two drawing distances in place of the straight separation and the depths.
+### The two allowed cuts
+Let $1,2,3,4$ mark the rim in cyclic order, with $A$ running from $1$ to $2$ and $C$ from $3$ to $4$. Their complementary arcs $B$ and $D$ run from $2$ to $3$ and from $4$ to $1$. A cut is a collection of curves in the disk, and we denote the geodesic from $i$ to $j$ by $g^{\rm disk}_{ij}$. A cut used as the inner boundary of a region adjoining the observed arcs must enclose that region together with the arcs.
+!INPUT|A812|The homology constraint here means that the observed arcs together with the cut bound a region of this disk. We use the empty disk and the common endpoint rule in [^6] and [^7].
+!Result|Pairing difference|With A811–A812, at four fixed distinct ordered endpoints and with the same regulator at each endpoint in both pairings, the first sum of lengths minus the second tends to $2\log[x/(1-x)]$. Its sign selects the shorter cut before any proposal for entropy is used.
+The cut $\Sigma_P=g^{\rm disk}_{12}\cup g^{\rm disk}_{34}$ encloses two caps together with $A$ and $C$. The other choice, $\Sigma_Q=g^{\rm disk}_{23}\cup g^{\rm disk}_{41}$, supplies the same outer boundary if we remove the two caps adjoining $B$ and $D$ and keep the rest of the disk. No additional closed component is needed to do this in an empty disk, and each would add positive length.
+There remains a possible pairing of $1$ with $3$ and $2$ with $4$. Moving the first curve to the positive imaginary axis by @eighttoaxis puts the two alternating endpoints on opposite sides of zero. Their semicircle crosses the axis at positive depth and has a different tangent there from the vertical. Rejoining adjacent pieces at the intersection preserves the combined length while introducing two corners. Choose two nearby points on opposite sides of one corner, away from all stops. The geodesic through them is vertical or can be made vertical by @eightcenter and @eighttoaxis. The change of coordinates preserves the corner, so the bent path has a nonzero horizontal derivative on some smooth subinterval. The first inequality in @vertical is then strict. Replacing a corner by the corresponding shortest segment thus shortens the cut and rules out a minimizing crossing.
+The competition is therefore between $\Sigma_P$ and $\Sigma_Q$. Each endpoint occurs once in each cut, so using the same inward drawing distance $\varepsilon_i$ at each occurrence of endpoint $i$ should remove its divergent logarithm from the difference. The abbreviations $b_{ij}=2\log\ell_{ij}$ and $u_i=\log\varepsilon_i$ separate the chord terms from the four contributions that should cancel in the two regulated totals in radius units.
+=eighttwosums [DEFINED] \mathscr L_P=\mathscr L_{12}+\mathscr L_{34},\qquad\mathscr L_Q=\mathscr L_{23}+\mathscr L_{41} :: sum over the two components
+> \mathscr L_P=b_{12}-u_1-u_2+b_{34}-u_3-u_4+o(1) :: @eightproject
+> \mathscr L_Q=b_{23}-u_2-u_3+b_{41}-u_4-u_1+o(1) :: @eightproject on the gaps
+> [DEFINED] B_0=b_{12}+b_{34}-b_{23}-b_{41} :: group chord terms
+> \mathscr L_P-\mathscr L_Q=B_0-u_1-u_2-u_3-u_4+u_2+u_3+u_4+u_1+o(1) :: subtract
+> =B_0+(-u_1+u_1)+(-u_2+u_2)+(-u_3+u_3)+(-u_4+u_4)+o(1) :: pair by endpoint
+> =B_0+o(1) :: each pair sums to zero
+Only the four chord terms remain in the limit. The cross-ratio $x$ of Chapter 5 involves the same chords divided by the product of the diagonals. Introducing that product in both numerator and denominator expresses the finite comparison entirely in terms of $x$.
+=cutdiff \mathscr L_P-\mathscr L_Q=2(\log\ell_{12}+\log\ell_{34}-\log\ell_{23}-\log\ell_{41})+o(1) :: expand the chord terms
+> =2\log\frac{\ell_{12}\ell_{34}}{\ell_{23}\ell_{41}}+o(1) :: combine logs
+> =2\log\frac{\ell_{12}\ell_{34}/(\ell_{13}\ell_{24})}{\ell_{23}\ell_{41}/(\ell_{13}\ell_{24})}+o(1) :: divide top and bottom by the positive diagonal product
+> =2\log\frac{x}{1-x}+o(1) :: @chordx and @complement
+At equal quarters @symarcs gives $x=1/2$, so the limiting difference vanishes. At $x=1/4$ the difference is $-2\log3\simeq-2.197$, making the first cut shorter. Exchanging the observed arcs and the gaps reverses the sign by @complement.
+Four endpoints on the line with $x=3/4$ give a test of this reversal at finite cutoff if all the curves stop at the same height $\varepsilon$. For endpoint separation $d$ write $L_\varepsilon(d)$ for the dimensionless length. The exact expression with both half-angle cotangents retained lets us compare two large sums directly.
+=eightpairtest L_\varepsilon(d)=2\log\left[\frac{d}{2\varepsilon}\left(1+\sqrt{1-4\varepsilon^2/d^2}\right)\right] :: @reglen and @eightcot at equal heights
+> [DEFINED] (w_1,w_2,w_3,w_4)=(0,6,7,14) :: real endpoints in one length unit
+> x=\frac{6\cdot7}{7\cdot8} :: @fiveoneline
+> x=3/4 :: reduce
+> \mathscr L_P=L_\varepsilon(6)+L_\varepsilon(7) :: two observed separations
+> \mathscr L_Q=L_\varepsilon(1)+L_\varepsilon(14) :: two complementary separations
+> \lim_{\varepsilon\downarrow0}(\mathscr L_P-\mathscr L_Q)=2\log 3 :: @cutdiff with real endpoint distances
+At $\varepsilon=0.05$ the sums are about $19.458027$ and $17.255999$, with a difference about $0.0048034$ above $2\log3$. At $\varepsilon=0.005$ the sums have grown to about $28.668606$ and $26.471334$, yet the excess computed before rounding has fallen to about $0.00004785$. Thus the second cut is shorter in both finite comparisons even as the two sums grow.
+### The static prediction
+The choice between cuts so far concerns lengths alone. Holography proposes a correspondence between a theory of gravity in a bulk and a quantum theory on the boundary. Given a boundary vacuum and a static geometry of the specified kind, Ryu and Takayanagi proposed assigning a leading entropy to an allowed shortest cut. In three spacetime dimensions the area in their prescription, abbreviated RT, is a length. [^6]
+!INPUT|A813|Apply the static proposal A07 to each observed arc and to their union in the vacuum disk. Write $G_3>0$ for the three-dimensional Newton constant.
+One more relation connects this assignment with the parameters of the boundary theory. A length quoted in radius units acquires a factor of $L_{\rm AdS}$ when we restore physical units, so the ratio of the curvature radius to the gravitational constant sets the normalization.
+!INPUT|A814|The relation in [^6] uses the common central charge $c$ of the two chiral sectors. It involves $G_3$ in natural units, separately from $G_{\rm N}$ in the spherical example.
+!Result|The static prediction|Under A07 and A811–A814, the leading mutual information in nats is $(c/3)$ times the positive part of $\log[x/(1-x)]$. Its one-sided slopes at $x=1/2$ are zero and $4c/3$. The corner supplies a comparison for the boundary calculation. [^7]
+Headrick studied the change of preferred pairing for two separated intervals. The information shared by the intervals depends on the separate entropies and the entropy of their union with the same regulators still in place. Write $S_{\rm RT}$ for these leading entropies and $b$ for the contribution of one unit of dimensionless length, or one physical length $L_{\rm AdS}$.
+=eightcoeff [ASSUMED] b=L_{\rm AdS}/(4G_3) :: A813
+> [ASSUMED] c=3L_{\rm AdS}/(2G_3) :: A814
+> c/6=3L_{\rm AdS}/(12G_3) :: divide by six
+> c/6=b :: reduce
+> S_{\rm RT}(A)=b\mathscr L_{12} :: single allowed geodesic
+> S_{\rm RT}(C)=b\mathscr L_{34} :: other single geodesic
+> S_{\rm RT}(A)+S_{\rm RT}(C)=b\mathscr L_P :: add by @eighttwosums
+> S_{\rm RT}(A\cup C)=b\min(\mathscr L_P,\mathscr L_Q) :: A813 for the two cuts
+The two individual arcs require the first pairing, whereas their union can use the shorter one. Subtracting the union entropy from the sum of the individual entropies implements this choice at finite cutoff. For a real number $u$, write $u_+=\max(0,u)$ for its positive part.
+=eightminimum [DEFINED] W=\mathscr L_P-\min(\mathscr L_P,\mathscr L_Q) :: difference with the common coefficient removed
+> W=\mathscr L_P-\mathscr L_P=0\quad(\mathscr L_P\le\mathscr L_Q) :: first cut minimizes
+> W=\mathscr L_P-\mathscr L_Q\quad(\mathscr L_P>\mathscr L_Q) :: second cut minimizes
+> W=(\mathscr L_P-\mathscr L_Q)_+ :: combine the cases
+The length difference $W$ thus vanishes when the first pairing is shorter and otherwise measures the length saved by choosing the second. Multiplying by $b$ gives the entropy difference. Since both expressions for the positive part are continuous and agree at zero, we can take the limit of the length difference first, even where the preferred pairing changes.
+=rtsharp [DEFINED] I_{\rm RT}=\lim_{\varepsilon_i\to0}[S_{\rm RT}(A)+S_{\rm RT}(C)-S_{\rm RT}(A\cup C)] :: leading mutual information with common endpoint cutoffs
+> I_{\rm RT}=\frac c6\lim_{\varepsilon_i\to0}W :: @eightcoeff and @eightminimum
+> =\frac c6\left(\lim_{\varepsilon_i\to0}(\mathscr L_P-\mathscr L_Q)\right)_+ :: continuity
+> =\frac c6\left(2\log\frac{x}{1-x}\right)_+ :: @cutdiff
+> =\frac{2c}{6}\left(\log\frac{x}{1-x}\right)_+ :: pull out a positive factor
+> =\frac c3\left(\log\frac{x}{1-x}\right)_+ :: reduce
+For $c=12$ and $x=1/4$ the log odds are $-\log3$ and the answer is zero. At $x=3/4$ the log odds are $\log3$, giving $4\log3\simeq4.394$ nats. The two branches agree in value at the tie, so the sharpness of the change is visible in the slopes as the tie is approached from opposite sides.
+=eightslopes I_{\rm RT}'(x)=0\quad(0<x<1/2) :: constant zero for negative log odds
+> I_{\rm RT}'(1/2-)=0 :: left branch continues to zero at the tie
+> I_{\rm RT}(x)=\frac c3[\log x-\log(1-x)]\quad(1/2<x<1) :: positive log odds
+> I_{\rm RT}'(x)=\frac c3\left(\frac1x-\frac{-1}{1-x}\right) :: chain rule on the right branch
+> I_{\rm RT}'(1/2+)=\frac c3(2+2) :: evaluate the smooth branch at its endpoint
+> I_{\rm RT}'(1/2+)=4c/3 :: add
+At $c=12$ the slope jumps from zero to $16$ nats per unit change of $x$. The corner results from choosing the smaller of two sums. Figure 8.1 shows this choice for the symmetric arcs of @symarcs, where varying $\alpha$ changes $x=\sin^2\alpha$. The ideal curves end on the rim. For the length comparison we imagine stopping each curve on a slightly smaller concentric circle, using the same radius for every occurrence of a given endpoint. The shortening argument excludes the crossing pair $13,24$.
+%rtpair
+!Status|The comparison with the boundary problem|The static prescription supplies a sharp comparison curve. It says nothing about finite-charge rounding. The limits of the conditional boundary comparison are given in Scope note 1. The asymptotically flat Schwarzschild example supplied a thermodynamic normalization with different physical inputs.
+## 8.4 | Comparing two independent preparations
+The static rule makes a sharp choice between two pairings. Which operation on the boundary state could give such a corner? Under A07 and A811–A814, consider the leading information shared by the two observed arcs and that shared by the two gaps. Write $D_{\rm arc}$ for the fourth arc, reserving $D$ for the operator in @dratio. Exchanging the arcs and the gaps replaces $x$ by $1-x$ in @rtsharp, so for $0<x<1$ the same logarithm occurs with opposite signs.
+=eightbridgecorner [DEFINED] m_{\rm RT}=\frac c3\log\frac{x}{1-x} :: signed expression before the choice in @rtsharp
+> I_{\rm RT}(A{:}C)=(m_{\rm RT})_+ :: bring the positive coefficient inside by A814
+> I_{\rm RT}(B{:}D_{\rm arc})=\frac c3\left(\log\frac{1-x}x\right)_+ :: exchange the pairs by @complement
+> =\frac c3\left(-\log\frac{x}{1-x}\right)_+ :: logarithm of the reciprocal
+> =(-m_{\rm RT})_+ :: bring the same coefficient inside
+At most one pair can have positive leading information. Whichever pair it is, subtracting the second prediction from the first restores the sign lost when we kept only the positive part.
+=eightbridgediff I_{\rm RT}(A{:}C)-I_{\rm RT}(B{:}D_{\rm arc})=(m_{\rm RT})_+-(-m_{\rm RT})_+ :: @eightbridgecorner
+> =\begin{cases}m_{\rm RT}-0 & m_{\rm RT}\ge0\\0-(-m_{\rm RT}) & m_{\rm RT}<0\end{cases} :: definition of the positive part
+> =m_{\rm RT} :: simplify both cases
+For a pure state of four finite systems the difference between the two actual mutual informations, in this order, is the mean of $D$ by @logmean. The operator compares the surprise of a reading under two predictions, one made by preparing the observed spins independently with their own marginal states, the other by doing the same for the gap spins. When the field calculation identifies its mean with the signed logarithm above, the static rule for the observed arcs keeps the positive part of that mean. The rule by itself gives no distribution of readings.
+At $x=1/2$ the static difference vanishes. Individual readings of opposite signs could still cancel in the mean. Keeping only positive readings before averaging would then give a positive answer, which is how a spread can round the corner. Four spins suffice to distinguish these operations.
+### Four spins
+Keep A01–A04 and A201–A203. Prepare one pair on $AC$ and an independent pair on $BD_{\rm arc}$, each in the same pure state. A measurement in the vertical basis gives equal results within either pair. Let $w_0=1/5$ and $w_1=4/5$ be the probabilities of the two results and let $\ket{\chi}$ denote the ket for one pair. The two possible strings are orthogonal, so their squared amplitudes add in the norm.
+=eightbridgeket [DEFINED] \ket{\chi}=\sqrt{w_0}\ket{00}+\sqrt{w_1}\ket{11} :: choose real positive amplitudes
+> \langle\chi|\chi\rangle=w_0+w_1 :: orthonormal pair basis by A01
+> =1/5+4/5 :: insert the weights
+> =1 :: add
+The two normalized pairs have equal mutual informations. Their difference vanishes as it does for the arcs at the tie, although the spins need not share the value predicted for the arcs. The two pairs are independent of one another, although the two spins within either pair are correlated. Write the amplitude matrix $M$ of the product ket in the order $00,01,10,11$ on both sides. Only rows $ii$ and columns $jj$ with $i,j\in\{0,1\}$ occur. The squared amplitudes give the actual probabilities of these four cells.
+=eightbridgecells M_{ii,jj}=\sqrt{w_i}\sqrt{w_j} :: product ket by A01
+> |M_{ii,jj}|^2=w_iw_j :: square by A02
+> (|M_{ii,jj}|^2)_{i,j=0,1}=\frac1{25}\begin{pmatrix}1&4\\4&16\end{pmatrix} :: insert both weights
+> \sum_{i,j=0,1}|M_{ii,jj}|^2=(1+4+4+16)/25 :: sum the occupied cells
+> =1 :: add
+The reading with all four spins down is most frequent. An observer given just one spin loses the phase relation between the two alternatives because the partner states are orthogonal. Tracing out the partner gives the same matrix $R$ at all four sites, since the pair ket is unchanged by exchanging the partners and the other pair has norm one.
+=eightbridgemarg R=\sum_{i,k=0,1}\sqrt{w_iw_k}\ket i\bra k\langle k|i\rangle :: trace the partner as in @twoschmidttrace
+> =\sum_{i,k=0,1}\sqrt{w_iw_k}\ket i\bra k\delta_{ki} :: orthonormality
+> =\sum_{i=0,1}w_i\ket i\bra i :: contract the index $k$
+> =\operatorname{diag}(1/5,4/5) :: insert the two weights
+Either spin by itself is thus biased toward the down reading. Preparing the two spins within each pair independently with that bias gives positive probability even to the opposite readings absent from the actual preparation. The product references $P$ and $Q$ in @refs describe precisely these predictions.
+=eightbridgerefs P=R\otimes R :: @refs for the observed spins
+> =\operatorname{diag}(w_0^2,w_0w_1,w_1w_0,w_1^2) :: multiply eigenvalues by @twoprodeigen
+> =\tfrac1{25}\operatorname{diag}(1,4,4,16) :: substitute the weights
+> Q=(R\otimes R)^{\mathsf T} :: @refs for the gap spins with A203
+> =P^{\mathsf T} :: substitute the first product
+> =P :: diagonal matrix
+The two predictions have identical lists of weights, but the row and column need not have the same label. A reading with an unlikely row and a likely column gives a positive excess of row surprise over column surprise. By A202 every logarithm in this comparison is finite.
+=eightbridged p_{ii}^P=w_i^2 :: diagonal of the row reference
+> q_{jj}^Q=w_j^2 :: diagonal of the column reference
+> D_{ii,jj}=\log w_j^2-\log w_i^2 :: @dratio
+> =2\log w_j-2\log w_i :: logarithms of squares
+> =2(\log w_j-\log w_i) :: factor out two
+> =2\log(w_j/w_i) :: logarithm of a quotient
+> D_{00,11}=2\log4 :: weight ratio four
+> D_{11,00}=-2\log4 :: reverse the labels
+> D_{ii,ii}=0 :: unit ratio
+The excess takes three values. The two cells with equal labels contribute to the same zero reading, so their probabilities add. Write $d=2\log4$ for the positive reading. The two nonzero readings have equal probabilities in the actual state.
+=eightbridgelaw \Pr(D=0)=1/25+16/25 :: equal labels in @eightbridgecells by @twolaw
+> =17/25 :: add
+> \Pr(D=d)=4/25 :: row $00$, column $11$
+> \Pr(D=-d)=4/25 :: row $11$, column $00$
+> \langle D\rangle=(17/25)0+(4/25)d+(4/25)(-d) :: average with these probabilities
+> =0 :: cancel opposite terms
+> (\langle D\rangle)_+=0 :: positive part at zero
+The opposite readings cancel in the mean because they have equal magnitudes and equal probabilities. Squaring the deviations from the mean removes the signs that caused the cancellation, so the two nonzero readings reinforce each other in the variance.
+=eightbridgevariance \operatorname{Var}D=\langle D^2\rangle :: zero mean by @eightbridgelaw
+> =(4/25)d^2+(4/25)(-d)^2 :: zero reading contributes nothing
+> =(4/25)d^2+(4/25)d^2 :: square the negative reading
+> =(8/25)d^2 :: add coefficients
+> =(8/25)(2\log4)^2 :: insert $d$
+> =\tfrac{32}{25}(\log4)^2 :: square the coefficient
+> \simeq2.459919\ \text{nats}^2 :: evaluate
+The variance is positive even though the mean is zero. If we take the positive part of each reading first, only the cell with the rarer result on the observed pair and the more frequent result on the gap pair survives.
+=eightbridgepositive \langle D_+\rangle=(17/25)0+(4/25)d+(4/25)0 :: apply the positive part in @eightbridgelaw
+> =(4/25)d :: discard zero terms
+> =(4/25)(2\log4) :: insert the positive reading
+> =(8/25)\log4 :: multiply
+> \simeq0.443614\ \text{nat} :: evaluate
+This average exceeds the positive part of the mean by almost half a nat. How much information do the spins actually share? Each pair is pure and has zero joint entropy. Both individual entropies follow from the two eigenvalues of the single-spin state in @eightbridgemarg.
+=eightbridgeinfo I(A{:}C)=I(B{:}D_{\rm arc}) :: identical pair states
+> =2S(R)-0 :: @info with the two equal marginals
+> =2[-\tfrac15\log(1/5)-\tfrac45\log(4/5)] :: @von on $R$
+> =2[\tfrac15\log5-\tfrac45\log(4/5)] :: logarithm of a reciprocal
+> =2[\tfrac15\log5-\tfrac45(\log4-\log5)] :: logarithm of a quotient
+> =2[\tfrac15\log5-\tfrac45\log4+\tfrac45\log5] :: distribute the second coefficient
+> =2[\log5-\tfrac45\log4] :: combine terms in $\log5$
+> =2\log5-\tfrac85\log4 :: distribute two
+> \simeq1.000805\ \text{nats} :: evaluate
+The actual information in each pair is just over one nat. Chapter 2 compares it with the average of the smooth function $s_{\log}(u)=\log(1+e^u)$ defined before @twosoft. Unlike the positive part, this function gives a contribution even at zero, the most probable reading here.
+=eightbridgesmooth s_{\log}(0)=\log2 :: @twosoft
+> s_{\log}(d)=\log(1+e^{2\log4}) :: insert $d$
+> =\log(1+4^2) :: exponentiate
+> =\log17 :: add
+> s_{\log}(-d)=\log(1+e^{-2\log4}) :: insert $-d$
+> =\log(1+1/16) :: exponentiate
+> =\log(17/16) :: add
+Even the negative reading gives a small positive value of the smooth function. Its average weights each of these three values by the probability of the corresponding reading in the actual preparation, since the product references supplied only the costs.
+=eightbridgemean \langle s_{\log}(D)\rangle=\tfrac{17}{25}s_{\log}(0)+\tfrac4{25}s_{\log}(d)+\tfrac4{25}s_{\log}(-d) :: @eightbridgelaw
+> =\tfrac{17}{25}\log2+\tfrac4{25}\log17+\tfrac4{25}\log(17/16) :: @eightbridgesmooth
+> \simeq0.934354\ \text{nat} :: evaluate
+The smooth average comes closer to one nat than the average of the positive part does. Subtracting it from the actual information gives the remainder of @res. Denote the exact smooth average in @eightbridgemean by $F$ to avoid rounding before the subtraction.
+=eightbridgeres E_{\rm res}=I(A{:}C)-F :: @res
+> =2\log5-\tfrac85\log4-F :: substitute @eightbridgeinfo
+> \simeq0.066451\ \text{nat} :: evaluate the exact difference
+The remainder is positive in this example. The additional script in the Appendix to Chapter 8 starts from all sixteen amplitudes and computes the references from the individual spins. At a tie the positive part of the mean vanishes, yet the average of the positive part is positive here because some readings exceed zero. The smooth average includes even the readings at and below zero. The four spins give no estimate of the spread of readings or of the remainder for a field.
+### Where a field changes the calculation
+The first difficulty is already in @eightbridgerefs. Knowing which measurements we can make in a region need not give us a density matrix with an ordinary trace over that region. We therefore cannot presume that we may take tensor products of marginal matrices, diagonalize them and read off a pair of eigenvalues. Allowing infinitely many rows and columns would still presume a table of the kind treated in Chapter 9D.
+We can nevertheless specify what the product reference ought to predict. For any two measurements on the separate arcs it should give the product of the individual probabilities while preserving both sets of single-arc readings. Chapter 10A describes a state by its expectations on the allowed operations. Chapter 11 addresses the further demand that the independent preparation be a normal state on the algebra of the two arcs in the same theory, so that its expectations respect bounded increasing limits of positive operators. Preparing each arc in a separate copy of the theory would give us independence on those copies alone.
+Even if we can prepare both reference states, there may be no cells on which to perform @eightbridged. Chapter 10D gives a meaning to $D$ in @spatialvars as the negative of a spatial logarithm, using a region algebra and its commutant, the algebra of all operators commuting with it. Identifying the algebra of the two gaps with that entire commutant requires the duality hypothesis of Chapter 10A. Averaging a function of $D$ then requires the probability that a reading falls in any chosen interval. Chapter 9B obtains these probabilities from the spectral projections of an operator, and Chapter 9A gives the integral that replaces the sum over cells.
+Both spin references are faithful by the argument after @twofaithful since every diagonal weight in @eightbridgerefs is positive. The argument in Chapter 10D requires faithful normal references on the algebra and its commutant, which in particular assign positive weight to every nonzero positive operator on their respective sides. It also requires a cyclic separating vacuum, so acting on it with the region algebra generates a dense set of vectors and only the zero operator in the algebra annihilates it. Under the hypotheses of @continuumsub, including finiteness of both mutual informations, we can perform the subtraction illustrated in @eightbridgeres even when the three separate entropies of @info have no finite values.
+Chapters 9A through 11 thus give the comparison operator and its readings a meaning for a field. Under its vacuum hypotheses Chapter 12 finds the mean in @calibrated by moving the four arcs. This is where the same logarithm as in @eightbridgecorner enters the field calculation. The mean alone leaves two questions unanswered. Chapters 13 and 14 treat the remainder between the mutual information and the smooth average, and Chapter 15 treats the spread of the readings about the mean. Chapters 16 through 21 examine the conditions under which the remainder stays small.
+## exercises | Exercises
+### 1. The lowering cable
+At what value of $r/r_s$ does a supported clock run at one tenth the rate of a clock at infinity? Estimate the proper radial distance to the horizon on a slice of fixed Schwarzschild time for $r_s=3$ km.
+### 2. Two masses
+A second neutral hole has twice the mass of the three-kilometer example. Find its radius, temperature, Euclidean period and entropy. Does the first law predict a positive or a negative derivative of energy with respect to temperature along this family?
+### 3. A finite regulator
+On the upper half-plane take endpoints $-1,1$ and equal heights $0.1$ in the same coordinate units. Compute the exact dimensionless length and the leading logarithm. Determine the sign of their difference.
+### 4. Asymmetric cutoffs
+Keep all boundary points fixed and double only $\varepsilon_2$. Compute the leading changes in the two lengths. At $x=3/4$ and $c=12$, find the change in the limiting RT mutual information.
+## solutions | Worked solutions
+<details><summary>1. The lowering cable</summary>
+=eightcable \sqrt f=1/10 :: @eightclock and the required rate
+> f=1/100 :: square
+> 1-r_s/r=1/100 :: @schradius
+> r_s/r=99/100 :: subtract from one
+> r/r_s=100/99 :: take reciprocals
+> r-r_s=r_s/99 :: excess over one radius
+> r-r_s=(3000/99)\,{\rm m}\simeq30.3\,{\rm m} :: insert the radius
+At fixed time the radial length element agrees in @eucmetric and @schmetric because the time differential vanishes. The length down to the horizon is an improper integral, given by the limit of lengths to exterior points.
+=eightcabledistance \rho=2\sqrt{r_s(r_s/99)} :: @eightpolarvar at the supported clock
+> \rho=2r_s/\sqrt{99} :: positive radius
+> q=\frac{(2r_s/\sqrt{99})^2}{4r_s^2} :: @eucmetric
+> q=1/99 :: cancel
+> \rho\le D(\rho)\le\rho\sqrt{1+1/99} :: @eightperimeter by monotonicity of the radial integrand
+> \frac{2r_s}{\sqrt{99}}\le D(\rho)\le\frac{2r_s}{\sqrt{99}}\frac{10}{\sqrt{99}} :: substitute
+> \frac{6000}{\sqrt{99}}\,{\rm m}\le D(\rho)\le\frac{60000}{99}\,{\rm m} :: radius in meters
+The two bounds are about $603.0$ and $606.1$ meters. The coordinate change of $30.3$ meters is much smaller than the proper length.
+</details>
+<details><summary>2. Two masses</summary>
+Subscripts one and two distinguish the holes. Write $M_i,r_i,P_i,\Theta_i,S_i$ for their masses, Schwarzschild radii, Euclidean periods, temperatures and entropies. All constants stay fixed.
+=eighttwomasses r_2/r_1=M_2/M_1 :: @schradius
+> r_2=2r_1=6\,{\rm km} :: double the mass
+> P_2/P_1=r_2/r_1 :: @eightperiod
+> P_2=2P_1\simeq2.52\times10^{-4}\,{\rm s} :: use the unrounded first period
+> \Theta_2/\Theta_1=P_1/P_2 :: @horizont
+> \Theta_2=\Theta_1/2\simeq3.04\times10^{-8}\,{\rm K} :: use the unrounded first temperature
+> S_2/S_1=(r_2/r_1)^2 :: @bharea
+> S_2=4S_1\simeq4.33\times10^{77}\ {\rm nats} :: square the radius ratio
+=eightnegative M_{\rm BH}\Theta_{\rm H}=\frac{\hbar v^3}{8\pi k_{\rm B}G_{\rm N}} :: @horizont
+> \frac{d}{d\Theta_{\rm H}}(M_{\rm BH}\Theta_{\rm H})=0 :: constant right side
+> \Theta_{\rm H}\frac{dM_{\rm BH}}{d\Theta_{\rm H}}+M_{\rm BH}=0 :: product rule
+> \Theta_{\rm H}\frac{dM_{\rm BH}}{d\Theta_{\rm H}}=-M_{\rm BH} :: subtract the mass
+> \frac{dM_{\rm BH}}{d\Theta_{\rm H}}=-\frac{M_{\rm BH}}{\Theta_{\rm H}} :: positive temperature
+> \frac{dE_{\rm BH}}{d\Theta_{\rm H}}=-\frac{M_{\rm BH}v^2}{\Theta_{\rm H}}<0 :: @eightmasschange with positive mass
+This negative derivative concerns a family of gravitational solutions. The fixed Hamiltonian in @gibbsslope has a different thermodynamic setting.
+</details>
+<details><summary>3. A finite regulator</summary>
+=eightfinite R=(1-(-1))/2=1 :: half the separation
+> \sin\delta=0.1/1=0.1 :: common height divided by radius
+> \cos\delta=\sqrt{1-0.1^2} :: acute branch
+> \cot(\delta/2)=10(1+\sqrt{0.99}) :: @eightcot
+> \mathscr L_{ij}=2\log[10(1+\sqrt{0.99})] :: equal endpoint heights in @reglen
+> \mathscr L_{ij}\simeq5.98645 :: evaluate
+=eightleading [DEFINED] L_0=\log[4/(0.1)^2] :: leading term of @eightlength
+> L_0=2\log20 :: argument equals $20^2$
+> L_0\simeq5.99146 :: evaluate
+> \mathscr L_{ij}-L_0=2\log[(1+\sqrt{0.99})/2] :: divide before taking the logarithm
+> \mathscr L_{ij}-L_0\simeq-0.005019 :: evaluate without rounding the two lengths first
+The difference is negative because $\sqrt{0.99}<1$. It tends to zero from below as the common cutoff shrinks by @eightarcerror.
+</details>
+<details><summary>4. Asymmetric cutoffs</summary>
+Let $\Delta$ denote the change in a leading length. The first cut contains endpoint two on the curve joining one to two. The second contains it on the curve joining two to three. Each other component retains its own two regulators.
+=eightasym \Delta\mathscr L_{12}=-\log(2\varepsilon_2)+\log\varepsilon_2 :: changed term in @eightproject
+> \Delta\mathscr L_{12}=-\log2 :: cancel the original logarithm
+> \Delta\mathscr L_{23}=-\log(2\varepsilon_2)+\log\varepsilon_2 :: changed term on the first gap
+> \Delta\mathscr L_{23}=-\log2 :: cancel
+> \Delta\mathscr L_P=-\log2+0 :: unchanged second observed arc
+> \Delta\mathscr L_Q=-\log2+0 :: unchanged second gap
+> \Delta(\mathscr L_P-\mathscr L_Q)=-\log2-(-\log2)=0 :: subtract
+The errors in @eightproject vanish for both regulator choices. Thus the limiting difference stays fixed. At $x=3/4$ and $c=12$, @rtsharp gives $4\log3$ nats with either choice. The change is zero nats.
+</details>

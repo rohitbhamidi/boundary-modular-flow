@@ -1,0 +1,692 @@
+# Moment tests for the twist contribution
+Suppose the detectors in two laboratories lose access to the operators that change the twist. Until then each laboratory could follow a disturbance through one Ising copy or around a cycle of copies. Replacing the vacuum by an averaged state now leaves the probabilities of all available measurements unchanged. At the tie of Chapter 34, how much mutual information would the laboratories gain by restoring those operators?
+Chapter 38 calls this gain the twist cost. With all permutations allowed, it differs from the whole mutual information by less than $1.108$ nats. The known lower estimate grows as the square root of the charge $c$. A linear contribution could still be present. The second moment in one convention is exactly $N!$ for $N$ copies, even at a spacing where the laboratories are far apart. A more sensitive test varies the penalty for a false alarm. We can test sublinear growth by measuring the probabilities of acceptance at penalties $e^{\epsilon c}$ for fixed $\epsilon>0$.
+## 39.1 | Forgetting a branch of a pure state
+A calculation of moments first requires a model for the loss of information. The balance in Chapter 38 gives no probabilities for individual twists. Consider the simpler experiment of erasing the outcome of a spin measurement.
+Prepare a spin with up and down probabilities $3/4$ and $1/4$ and real positive amplitudes. Measure vertically and lose the record. The probabilities are unchanged on that axis. A horizontal measurement can see the missing coherence.
+=spin39 [DEFINED] |\psi\rangle=(\sqrt3|0\rangle+|1\rangle)/2 :: Use the square roots of the two probabilities.
+> [DEFINED] \rho=|\psi\rangle\langle\psi|,\qquad \sigma=\operatorname{diag}(3/4,1/4) :: The measurement removes the two off-diagonal entries.
+> [DEFINED] |+\rangle=(|0\rangle+|1\rangle)/\sqrt2 :: Choose the positive horizontal outcome.
+> \langle+|\psi\rangle=(\sqrt3+1)/(2\sqrt2) :: Add the two amplitudes in the horizontal direction.
+> \langle+|\rho|+\rangle=(\sqrt3+1)^2/8 :: Square the overlap.
+> \langle+|\sigma|+\rangle=1/2 :: Average the diagonal entries.
+A log likelihood compares two such outcome probabilities. A quantum divergence compares the preparations before any measurement is chosen. The order of multiplication can change the answer because the densities need not commute.
+### Two positions for the reference
+Let $e_j$ be orthonormal branch vectors. Take positive weights $p_j$ with sum one, and finitely many branches. A measurement by orthogonal projections followed by erasure of the outcome is called pinching. We work on the span of the occupied branch vectors, where the pinched density is invertible.
+=pinch39 [DEFINED] |\psi\rangle=\sum_j\sqrt{p_j}\,e_j,\qquad \rho=|\psi\rangle\langle\psi| :: Absorb the phases into the vectors.
+> [DEFINED] \sigma=\sum_j p_j|e_j\rangle\langle e_j| :: Keep only the blocks of the projection measurement.
+> [DEFINED] H_q(p)=\frac{\log\sum_j p_j^q}{1-q}\qquad(q\ne1) :: Positive weights allow all real orders here.
+> \frac{d}{dq}\log\sum_j p_j^q=\frac{\sum_jp_j^q\log p_j}{\sum_jp_j^q} :: Differentiate the finite sum and its logarithm.
+> H_1(p)=-\sum_j p_j\log p_j :: At one take the ratio of derivatives. The denominator has derivative $-1$.
+Take $\alpha>0$ different from one. First put all powers of the reference together at the end. This gives the Petz divergence.
+=petzpure39 [DEFINED] Q_\alpha=\operatorname{Tr}(\rho^\alpha\sigma^{1-\alpha}) :: The Petz moment pairs the two powers directly.
+> Q_\alpha=\langle\psi|\sigma^{1-\alpha}|\psi\rangle :: Every positive power of a projection is itself.
+> Q_\alpha=\sum_j p_j\,p_j^{1-\alpha} :: Evaluate the diagonal power on each branch.
+> Q_\alpha=\sum_j p_j^{2-\alpha} :: Add exponents with equal bases.
+For the sandwiched divergence, multiply the prepared density by the same reference power on each side before taking the final power. The resulting operator still has rank one. Its eigenvalue changes.
+=sandpure39 [DEFINED] u=\sigma^{(1-\alpha)/(2\alpha)}|\psi\rangle :: Put half the reference exponent on the vector.
+> \|u\|^2=\sum_j p_j p_j^{(1-\alpha)/\alpha} :: Square the amplitudes in the branch basis.
+> \|u\|^2=\sum_j p_j^{1/\alpha} :: Combine the exponents.
+> \sigma^{(1-\alpha)/(2\alpha)}\rho\sigma^{(1-\alpha)/(2\alpha)}=|u\rangle\langle u| :: The reference power is self-adjoint.
+> [DEFINED] \widetilde Q_\alpha=\operatorname{Tr}[(|u\rangle\langle u|)^\alpha] :: Take the power of the sandwich.
+> \widetilde Q_\alpha=(\sum_j p_j^{1/\alpha})^\alpha :: Raise the sole nonzero eigenvalue $\|u\|^2$ to the required power.
+In each convention we divide the logarithm of the moment by the increment of order above one. The entropies of the branch probabilities therefore occur at different orders.
+=pinchorders [DEFINED] D_\alpha^{\rm Petz}=\frac{\log Q_\alpha}{\alpha-1} :: Use the Petz moment.
+> =\frac{\log\sum_jp_j^{2-\alpha}}{\alpha-1} :: Insert @petzpure39.
+> =H_{2-\alpha}(p) :: Use $1-(2-\alpha)=\alpha-1$ in @pinch39.
+> [DEFINED] \widetilde D_\alpha=\frac{\log\widetilde Q_\alpha}{\alpha-1} :: Use the sandwiched moment.
+> =\frac{\alpha}{\alpha-1}\log\sum_jp_j^{1/\alpha} :: Bring the exponent in @sandpure39 outside the logarithm.
+> =H_{1/\alpha}(p) :: Use $1-1/\alpha=(\alpha-1)/\alpha$.
+> D_1^{\rm Petz}=\widetilde D_1=H_1(p) :: Both entropy orders tend to one, so @pinch39 gives the continuous values.
+!LEDGER|R157|The calculation applies to orthogonal branches of a finite pure state with the outcome forgotten. Each divergence compares the initial state with its pinching.
+For the spin, order two in the first convention counts the occupied branches. The second convention still depends on their probabilities.
+=spinvalues39 D_2^{\rm Petz}=\log 2\simeq0.6931\ {\rm nats} :: Each positive probability contributes its zeroth power.
+> \widetilde D_2=2\log((\sqrt3+1)/2)\simeq0.6238\ {\rm nats} :: Sum the two square roots.
+> D_1=-\tfrac34\log(3/4)-\tfrac14\log(1/4)\simeq0.5623\ {\rm nats} :: Average the two negative logarithms.
+### The actual restriction
+!INPUT|A3901|
+On the pair algebra $R=M(A)\vee M(C)$ let $O$ be the algebra of the restricted detectors. The map $E$ sends a full observable into $O$. Applying it before taking the vacuum average defines the twirled vacuum. This use of $\phi$ is local to this chapter.
+=twirl39 [DEFINED] E=E_A E_C,\qquad \phi=\omega E :: Write $\omega$ for the actual vacuum state. Each expectation acts trivially on the other leg.
+> [ASSUMED] \phi=\omega E_A=\omega E_C :: Use the common projection of A3901 as in Section 38.1.
+> P=\omega_A\otimes\omega_C,\qquad T_{\rm tw}=D_{\rm rel}(\omega\Vert\phi) :: Product of marginals from @information38 and twist cost from @split38 with the twirled state $\phi$.
+If $E$ were pinching by projections $p_j'$ in $R$, each projection would belong to its range and commute with the whole range. That is impossible for a nontrivial outcome here.
+=center39 E(x)=\sum_jp_j'xp_j' :: Suppose the map is pinching by orthogonal projections summing to one.
+> E(p_j')=p_j' :: Only the matching block survives.
+> p_j'E(x)=p_j'xp_j'=E(x)p_j' :: Multiply the proposed formula on either side by the projection.
+> p_j'\in O'\cap O=\mathbb C1 :: The range is a factor by A3901, since its center is contained in the scalar relative commutant.
+> p_j'\in\{0,1\} :: The only scalar projections have these values.
+The Petz moments might still agree numerically with some list of branch weights. To test that possibility we use the relative modular operator $\Delta=\Delta_{\omega,\phi}$ from @reltomita. Its spectral measure $\mu$ on the unit vector $\xi_\phi$ is a probability measure on the positive half-line. An integral of powers against this measure makes sense even when we have only a form domain for the power of the operator.
+=endorders39 [DEFINED] Q_z=\int_0^\infty \lambda^z\,d\mu(\lambda) :: Use the Petz moment wherever the scalar integral converges.[^1]
+> Q_\alpha=\|\Delta^{\alpha/2}\xi_\phi\|^2\quad(\alpha>0) :: Apply the domain criterion @funcdom, with infinite value if the vector lies outside the domain.
+> Q_0=1 :: Both states are faithful by A3901, so $\Delta$ has full support.
+> Q_1=1 :: Use @relmoment for the normalized state $\omega$.
+> [DEFINED] D_\alpha^{\rm Petz}(\omega\Vert\phi)=\frac{\log Q_\alpha}{\alpha-1}\qquad(\alpha>0,\ \alpha\ne1) :: Use the convention of @pinchorders.
+> D_0^{\rm Petz}=-\log Q_0=0 :: The zero-order comparison only sees the support.
+Take positive branch weights summing to one, allowing even a countable list. Suppose their Petz answer agrees with the field answer on an open interval in $(1,2)$ where both are finite. Choose $s$ in this interval. At each order of agreement the common logarithmic denominator cancels, and exponentiation identifies the two moments.
+=match39 Q_\alpha=\sum_j p_j^{2-\alpha} :: Use @petzpure39 on the proposed branch law.
+> \int\lambda^s\,d\mu=\sum_jp_j^{2-s}<\infty :: Set $\alpha=s$.
+We can now continue this equality down to order zero. Both integrals vary holomorphically inside the strip below. Indeed the bounds permit dominated convergence for continuity and integration around each triangle by Fubini. For each fixed positive base the integral around the triangle is zero, so Morera's theorem applies.
+=continue39 |\lambda^z|\le1+\lambda^s\qquad(\lambda>0,\ 0\le\Re z\le s) :: Split at one. The majorant is integrable by @match39.
+> |p_j^{2-z}|\le p_j^{2-s} :: The right side sums to the finite proposed moment at $s$.
+> Q_z=\sum_j p_j^{2-z}\qquad(0<\Re z<s) :: Apply the identity theorem to the interval of agreement immediately below $s$.
+> 1=\sum_j p_j^2 :: Approach zero by dominated convergence on both sides.
+> \sum_j p_j(1-p_j)=0 :: Subtract from the total mass one.
+> p_1=1 :: Every summand is nonnegative. Relabel the only occupied branch.
+One occupied branch would give a constant moment. Strict convexity tests what that means for the actual relative modular operator.
+=singlebranch39 Q_s=1 :: Insert the single weight one into @match39.
+> \int [\lambda^s-1-s(\lambda-1)]\,d\mu=0 :: Use the first moment and total mass in @endorders39.
+> \lambda=1\quad\mu\text{-almost surely} :: For $s>1$ the graph lies strictly above its tangent except at one.
+> \Delta^{1/2}\xi_\phi=\xi_\phi :: The vector has a single spectral value.
+> \xi_\omega=\xi_\phi :: At the identity @reltomita gives $J\Delta^{1/2}\xi_\phi=\xi_\omega$, and $J$ fixes cone vectors.
+> \omega=\phi :: Compare vector functionals.
+This equality would make the restriction on the first arc invisible even to unrestricted observers. The vacuum $\Omega$ is cyclic on the second diamond. A test $b\in M(C)$ can therefore probe the vector difference for every $x\in R$.
+=invisible39 \langle b\Omega,x\Omega\rangle=\omega(b^*x) :: Use the physical vacuum.
+> =\omega(E_A(b^*x)) :: Insert @singlebranch39 and @twirl39.
+> =\omega(b^*E_A(x)) :: The other diamond is in the range of $E_A$.
+> x\Omega=E_A(x)\Omega :: The pairings agree on a dense set.
+> x=E_A(x) :: The vacuum separates $R$.
+> g=1 :: The identity inclusion has index one, contradicting A3901 for $N\ge2$.
+!LEDGER|R089|The first invalid step is to treat the expectation onto the fixed points as a measurement of sectors followed by erasure. Its range rules out that operation. Even agreement with the branch formula on an open interval of finite moments would force the single-leg index to be one.
+The spin experiment distinguishes the two definitions. The field problem requires a calculation in the actual inclusion of algebras.
+## 39.2 | The Petz moment counts the group
+The pinching calculation failed for the local restriction. We can nevertheless compute the Petz second moment by looking for an observable with a large vacuum expectation compared with its root mean square in the twirled state.
+For a classical example take two distributions on a bit with probabilities $(3/4,1/4)$ and $(1/2,1/2)$. The best observable for this comparison is the likelihood ratio. Dividing by the second probabilities tells us how much a rare reading should count.
+=bit39 [DEFINED] x=(3/2,1/2) :: Divide corresponding probabilities.
+> \omega(x)=(3/4)(3/2)+(1/4)(1/2)=5/4 :: Average with the first distribution.
+> \phi(x^2)=((3/2)^2+(1/2)^2)/2=5/4 :: Average the square with the second distribution.
+> \omega(y)=\phi(xy) :: Multiply by the two probability ratios in the corresponding entries.
+> |\omega(y)|^2\le(5/4)\phi(|y|^2) :: Apply Cauchy–Schwarz in the reference law.
+The observable $x$ achieves equality. In the field theory the maximizing vector can be approached by local products. The norms of those products need not stay bounded.
+### The single-diamond index
+Use A3901 on the first diamond. A right basis with one element $v$ means that every $x$ can be written as $v$ times a coefficient in the range of $E_A$. This is a basis over an algebra, so the coefficient itself is an operator.
+=basis39 [ASSUMED] E_A(v^*v)=1,\qquad vv^*=g1 :: Use the basis of Section 38.1 under A3901.
+> [ASSUMED] \omega(x^*x)\le g\,\phi(x^*x)\qquad (x\in R) :: Apply the one-leg domination of Section 38.1 with the common twirl @twirl39.
+Thus every effect has vacuum probability at most $g$ times its twirled probability. The one-leg expectation sufficed even though the two laboratories are both restricted.
+### From the spectral moment to a supremum
+Recall the relative Tomita map of Section 10.4. On the vectors $x\xi_\phi$ its value is $x^*\xi_\omega$. Its closure is $J\Delta^{1/2}$ with $J$ the conjugation of the standard form. We use inner products linear in the second slot.
+=form39 \langle\Delta^{1/2}\xi_\phi,\Delta^{1/2}x\xi_\phi\rangle=\langle J\xi_\omega,Jx^*\xi_\omega\rangle :: Use @reltomita and the fixed cone vector.[^1]
+> =\langle x^*\xi_\omega,\xi_\omega\rangle :: Reverse the entries under conjugation.
+> =\omega(x) :: Move the adjoint to the second slot.
+> |\omega(x)|^2\le\omega(x^*x) :: Apply Cauchy–Schwarz with the unit vacuum.
+> |\omega(x)|^2\le g\|x\xi_\phi\|^2 :: Insert @basis39.
+The first line pairs two vectors of the form domain, where a square root can act. The last line bounds the pairing by the ordinary Hilbert norm. This is what lets us move the second square root across the inner product.
+=domain39 [DEFINED] \langle h,x\xi_\phi\rangle=\omega(x) :: Riesz representation applies by @form39 on the dense orbit of $\xi_\phi$.
+> \langle\Delta^{1/2}\xi_\phi,\Delta^{1/2}u\rangle=\langle h,u\rangle :: Approximate $u$ in the graph norm of $\Delta^{1/2}$ by the defining Tomita core.
+> \Delta\xi_\phi=h :: By the adjoint definition, $\Delta^{1/2}\xi_\phi$ belongs to the domain of the self-adjoint square root.
+> Q_2=\|h\|^2 :: Use the second spectral moment in @endorders39.
+> Q_2=\sup_{x\ne0}\frac{|\omega(x)|^2}{\phi(x^*x)}\le g :: Take the squared norm of the functional on the dense orbit and use @form39.
+A sequence of single products approaches the bound. Write $\Omega$ for the physical vacuum, which can differ in representation from the positive vectors above. Cyclicity of the second diamond allows us to prepare a vector arbitrarily close to $v^*\Omega$ by acting there.
+=approach39 [ASSUMED] b_i\Omega\to v^*\Omega,\qquad b_i\in M(C) :: Use A3901, choosing the errors smaller than $1/i$.
+> \omega(v b_i)=\langle v^*\Omega,b_i\Omega\rangle :: Move the adjoint to the first slot.
+> \omega(vb_i)\to\|v^*\Omega\|^2 :: Use norm convergence.
+> \|v^*\Omega\|^2=\omega(vv^*)=g :: Apply @basis39.
+> \phi((vb_i)^*vb_i)=\omega(b_i^*E_A(v^*v)b_i) :: Use @twirl39 and the fact that $b_i$ is on the other leg.
+> \phi((vb_i)^*vb_i)=\|b_i\Omega\|^2\to g :: Insert the first line of @basis39 and use norm convergence.
+> Q_2\ge g^2/g :: Take the limit of these quotients in @domain39.
+> Q_2\ge g :: Cancel one factor of the group order.
+### Bounding the mean
+We use the term modular likelihood for the spectral reading of the logarithm in the actual vacuum vector. It is a log likelihood, measured in nats. In a pair of commuting density matrices the reading is the usual logarithm of a ratio. The spectral weights in a noncommuting pair are explained in Section 39.4.
+=modular39 [DEFINED] L=-\log\Delta_{\phi,\omega},\qquad M(s)=\langle\xi_\omega,e^{sL}\xi_\omega\rangle :: Use the order of the references in Section 10.4.
+> \Delta_{\phi,\omega}=J\Delta^{-1}J :: Use @tdrelreverse for these faithful states.
+> M(s)=\langle\xi_\omega,\Delta^s\xi_\omega\rangle :: For real functions $f$, $f(JAJ)=Jf(A)J$ and $J$ fixes the vector. Use the integral interpretation in @endorders39.
+> M(s)=Q_{1+s} :: Use $\Delta^{1/2}\xi_\phi=\xi_\omega$ inside the spectral integral.
+> M(-1)=M(0)=1,\qquad M(1)=g :: Use faithfulness, normalization, @domain39 and @approach39.
+> |L|\le e^L+e^{-L} :: Bound either sign by its exponential.
+> T_{\rm tw}=\mathbb E L :: Both exponential moments are finite. Apply the spectral definition @araki.
+For $0<s\le1$ the mean is bounded by the logarithmic moment divided by $s$. Order two gives an upper bound for all those orders.
+=petzindex D_2^{\rm Petz}=\log Q_2=\log g :: The bounds in @domain39 and @approach39 agree.
+> e^{sT_{\rm tw}}\le M(s) :: Jensen applies to the convex exponential.
+> M(s)\le M(1)^s :: Apply concavity of the power $s$ to $e^L$.
+> s T_{\rm tw}\le\log M(s)\le s\log g :: Take logarithms of the two bounds.
+> T_{\rm tw}\le D_{1+s}^{\rm Petz}\le\log g :: Divide by $s>0$ and apply @modular39.
+!LEDGER|R086|The equality uses every strict separation and the vacuum against its twirl, in that order. The index counts one diamond.
+For four copies the two groups give different results even at the same spacing. In the cyclic case the twist cost becomes exponentially small at the tie as we add more copies.
+=controls39 \log g=\log4\simeq1.3863\ {\rm nats}\qquad(C_4) :: Count the four shifts.
+> \log g=\log(4!)\simeq3.1781\ {\rm nats}\qquad(S_4) :: Count all permutations.
+> [ASSUMED] T_{\rm tw}=O(e^{-\kappa N})\qquad(C_N,\ \kappa>0) :: Use the cyclic conclusion of Section 38.3 at the tie.
+> N/\log(N!)\longrightarrow0 :: Use @factorial35.
+> \log(N!)/c\longrightarrow\infty :: Take the reciprocal and use $N/c=2$.
+!LEDGER|R191|The failed inference identifies a second moment with the scale of the ordinary information gain. The second moment is fixed by the index, independently of the separation. In the cyclic control its logarithm diverges while the cost tends to zero.
+The Petz estimate thus tolerates even superlinear growth in the symmetric case. The direct square estimate in Chapter 36 already excludes such growth for the ordinary information.
+## 39.3 | A second moment depends on a projection
+The Petz moment has lost all dependence on spacing. In the spin example the sandwiched moment still responded to the branch probabilities. Its field counterpart can be measured by a single projection $p_0$ with a known reference probability.
+For an example in matrices take a rank-one projection $p_0$ on the positive horizontal direction and the vertical mixture $\sigma$ of @spin39. The two diagonal entries of $p_0$ in the vertical basis are each $1/2$. The following calculation turns that projection into the initial state.
+=matrixproj39 \sigma^{1/2}|+\rangle=|\psi\rangle/\sqrt2 :: Multiply the two amplitudes by the square roots of the respective vertical probabilities.
+> 2\sigma^{1/2}p_0\sigma^{1/2}=\rho :: Form the outer product and cancel the factor two.
+> 2\operatorname{Tr}(\rho p_0)=(\sqrt3+1)^2/4 :: Use the horizontal probability in @spin39.
+> \log(2\operatorname{Tr}(\rho p_0))=\widetilde D_2 :: Compare with @spinvalues39.
+Such a factorization on the pair would reduce the unknown moment to a single yes-or-no probability. The vacuum there is faithful. We need a way to produce the projection that uses no pure-state assumption.
+### Equality in the norm bound
+By @basis39 the map which changes the reference vector from $\xi_\phi$ to $\xi_\omega$ is bounded on the dense orbit. It leaves every multiplier on the left unchanged.
+=map39 [DEFINED] B(x\xi_\phi)=x\xi_\omega :: Start on the dense set $R\xi_\phi$.
+> \|B(x\xi_\phi)\|^2\le g\|x\xi_\phi\|^2 :: Use @basis39 and extend by continuity.
+> B y(x\xi_\phi)=yx\xi_\omega=y B(x\xi_\phi) :: Use the definition for $yx$, with $y\in R$.
+> B\in R' :: Both bounded maps agree on the dense orbit for each $y\in R$.
+> 0\le B^*B\le g1 :: Square the norm bound.
+> B^*B=JaJ,\quad 0\le a\le g1 :: The commutant equals $JRJ$ in the standard form of Section 10.4. Conjugation preserves positivity.
+The commutant acts on the right. In particular $JaJ$ multiplies an $L^2$ vector on the right by the self-adjoint element $a$. The vector $h$ obtained in @domain39 determines the first two moments of $a$.
+=saturate39 \langle B^*B\xi_\phi,x\xi_\phi\rangle=\langle B\xi_\phi,Bx\xi_\phi\rangle :: Move the adjoint.
+> =\langle\xi_\omega,x\xi_\omega\rangle :: Apply @map39 to the two vectors.
+> JaJ\xi_\phi=h :: Both vectors represent the functional $\omega$ on a dense set.
+> \phi(a)=\langle JaJ\xi_\phi,\xi_\phi\rangle=1 :: Use $J\xi_\phi=\xi_\phi$ and the value of the functional at one.
+> \phi(a^2)=\|h\|^2=g :: Take the squared norm and use @petzindex.
+These two moments give equality in the elementary bound $a^2\le g a$. Faithfulness lets us promote the equality of expectations to an operator identity.
+=sharp39 \phi(a(g1-a))=0 :: Subtract the last moment in @saturate39 from $g$ times the first.
+> a(g1-a)=0 :: The commuting factors are positive, and $\phi$ is faithful by A3901.
+> [DEFINED] p_0=a/g,\qquad p_0^2=p_0=p_0^* :: Divide the operator identity by $g^2$ and use self-adjointness.
+In particular $p_0$ belongs to the pair algebra. The density identity below means equality after pairing with every bounded test in that algebra.
+=factor39 \omega(x)=\langle\phi^{1/2}a,x\phi^{1/2}\rangle :: Represent $h$ by right multiplication in @saturate39.
+> =\operatorname{tr}(a\phi^{1/2}x\phi^{1/2}) :: Take the adjoint of the first factor in the half-density pairing.
+> =\operatorname{tr}(x\phi^{1/2}a\phi^{1/2}) :: Exchange the two half densities by cyclicity.
+> =g\operatorname{tr}(x\phi^{1/2}p_0\phi^{1/2}) :: Use @sharp39.
+> \omega=g\,\phi^{1/2}p_0\phi^{1/2} :: Use uniqueness of the representing density in $L^1$.
+### Forgetting either leg
+For either expectation $E_i$ the twirled state is preserved because $E_A$ and $E_C$ commute and are idempotent. Let $\Pi_i$ project onto the closure of the vectors $y\xi_\phi$ for $y$ in the range of $E_i$. Section 38.1 applies to this faithful normal state and its preserving expectation. The vector $h$ of @domain39 has a particularly simple projection.
+=single39 \Pi_i x\xi_\phi=E_i(x)\xi_\phi :: Apply @reduceexpect38 with state $\phi$.
+> \langle\Pi_i h,x\xi_\phi\rangle=\langle h,E_i(x)\xi_\phi\rangle :: Move the self-adjoint projection.
+> =\omega(E_i(x))=\phi(x) :: Apply @domain39 and @twirl39.
+> \Pi_i h=\xi_\phi :: The two vectors have the same pairings on the dense orbit.
+To use this equality in @saturate39 we must pass the projection through the modular conjugation $J$. Write $S_1,S_2$ for the two parts of the closed reversal $S_\phi$ on the range and kernel of $\Pi_i$.
+=reduce39 S_\phi=S_1\oplus S_2 :: The graph reduction after @reduceexpect38 applies to this projection.
+> |S_\phi|=|S_1|\oplus|S_2| :: The squared modulus splits on the two orthogonal summands. Take its positive root.
+> J=J_1\oplus J_2 :: The polar decompositions of the summands give a polar decomposition of $S_\phi$. Use uniqueness, with full support by faithfulness.
+> \Pi_i J=J\Pi_i :: Each summand is preserved.
+Consequently the equation for $h$ gives both conditional means of $p_0$.
+=projmeans39 J E_i(a)\xi_\phi=\Pi_i JaJ\xi_\phi :: Commute the projection through $J$ and use @single39.
+> J E_i(a)\xi_\phi=\xi_\phi :: Substitute @saturate39.
+> E_i(a)\xi_\phi=\xi_\phi :: Apply the involution $J$.
+> E_i(a)=1 :: Use separation.
+> E_i(p_0)=1/g :: Divide by $g$ as in @sharp39.
+> \phi(p_0)=1/g :: Use $\phi E_i=\phi$.
+> P(p_0)=1/g :: Each single-diamond vacuum is preserved, so its product with the other marginal is preserved too.
+### The remaining probability
+In matrices the order-two sandwich puts a negative quarter power of $\phi$ on each side of $\omega$. The following positive powers give the same definition in $L^2$ without separately multiplying by unbounded inverses.
+=sand39 [DEFINED] H=g\,\phi^{1/4}p_0\phi^{1/4}\ge0 :: The projection is positive. The two fourth roots give $H\in L^2$ by @holderfour.
+> \omega=\phi^{1/4}H\phi^{1/4} :: Recover @factor39.
+> [DEFINED] \alpha=z=2,\qquad\alpha/z=1,\qquad(\alpha-1)/(2z)=1/4 :: The sandwiched divergence uses equal parameters.[^2]
+> [CITED] Q_{2,2}(\omega\Vert\phi)=\|H\|_2^2 :: The second line supplies the required factorization of the first power of $\omega$. Both support projections of the reference are the identity by faithfulness.[^2]
+> \widetilde D_2=\log\|H\|_2^2 :: The definition divides the moment by the mass of $\omega$ before the logarithm and divides the logarithm by $\alpha-1$. Both divisors are one.
+> \|H\|_2^2=g^2\operatorname{tr}(\phi^{1/4}p_0\phi^{1/2}p_0\phi^{1/4}) :: Multiply the self-adjoint factor by itself.
+> =g^2\operatorname{tr}(p_0\phi^{1/2}p_0\phi^{1/2}) :: Cycle the first quarter by the continuation after @cycleline.
+> \|H\|_2^2=g\,\omega(p_0) :: Pair @factor39 with $p_0$.
+!INPUT|A3902|
+At equal spacing the full heat trace bounds a different embedded density, the one using the product $P$. The heat estimate first applies to any projection $e$ in the physical pair. Section 11.3 represents the vacuum on the entire split product by $R_P$ of @riesztable, so this projection need not lie in any of the finite tests of Section 35.5. The separation parameter of @frame35 is $s=2\operatorname{arsinh}1$.
+=heat39 [DEFINED] Z=\operatorname{Tr} e^{-4(\operatorname{arsinh}1)(L_0+\bar L_0)} :: Use the full unshifted trace of A3902.
+> \|R_P\|_2^2=Z :: Apply @riesztable at that separation.
+> \omega(e)=\operatorname{tr}(P^{1/4}R_P^*P^{1/4}e) :: Use the normal joint density @jointdensity in the split identification.
+> =\langle R_P,P^{1/4}eP^{1/4}\rangle :: Cycle the leading quarter by the continuation after @cycleline.
+> \omega(e)\le\sqrt{Z}\,\|P^{1/4}eP^{1/4}\|_2 :: Apply Cauchy–Schwarz.
+The second norm is at most the square root of the product probability. Here is the use of the compression inequality @order37 with $B=P^{1/2}$.
+=probproj39 \|P^{1/4}eP^{1/4}\|_2^2=\operatorname{tr}(P^{1/4}eP^{1/2}eP^{1/4}) :: Square the self-adjoint product.
+> \|P^{1/4}eP^{1/4}\|_2^2=\operatorname{tr}[(eP^{1/2}e)^2] :: Cycle and use idempotence of $e$.
+> \operatorname{tr}[(eP^{1/2}e)^2]\le\operatorname{tr}(ePe) :: Use $(qBq)^2\le qB^2q$ from @order37 with $q=e$.
+> =P(e) :: Use $e^2=e$ and trace pairing.
+> \omega(p_0)\le\sqrt{Z/g} :: Set $e=p_0$ of @sharp39 and use @projmeans39 in @heat39.
+To compare with the ordinary cost, use the positive factorization in @sand39 again. The left factor argument of Section 11.3 needs a faithful reference and a positive square-integrable middle factor for the actual density. Its construction by polar decomposition uses no product structure once these are given. Here the reference is the twirl and the middle factor is $H$. In the standard representation the actual vector is $\omega^{1/2}$, so the right density transported back to the left is also $\omega$.
+=twirlhalf39 \omega^{1/2}=\phi^{1/4}Y,\qquad YY^*=H :: Use @leftfactor with $P=\phi$ and $R_P=H$.
+> \|Y\|_4^2=\|H\|_2 :: Use @endfactors for the left factor.
+> \Delta_{\phi,\omega}^{-1/4}\omega^{1/2}=Y\omega^{1/4} :: Apply @powerleft with full right support.
+> M(1/2)=\|\Delta_{\phi,\omega}^{-1/4}\omega^{1/2}\|_2^2 :: Use the negative log sign in @modular39.
+> M(1/2)\le\|H\|_2 :: Apply @powerend with the unit right mass.
+The half moment is positive because its integrand is strictly positive. A logarithmic estimate for the twist now follows from the mean bound in Section 39.2.
+=sandwichprob T_{\rm tw}\le2\log M(1/2) :: Take $s=1/2$ in @petzindex and multiply by two.
+> \le 2\log\|H\|_2 :: Use @twirlhalf39.
+> =\widetilde D_2 :: Combine the factor two with the logarithm and use @sand39.
+> \widetilde D_2=\log(g\omega(p_0)) :: Use @sand39.
+> \widetilde D_2\le\log(g\sqrt{Z/g}) :: Insert @probproj39.
+> =\tfrac12(\log g+\log Z) :: Write the argument as $\sqrt{gZ}$.
+For $S_N$ write $g=N!$. The order-two divergence is nonnegative by @sandwichprob and nonnegativity of relative entropy. An upper estimate alone suffices to establish sublinearity.
+=criterionprob39 1\le N!\,\omega(p_0)=e^{\widetilde D_2} :: Exponentiate @sandwichprob.
+> \widetilde D_2=o(N)\iff\omega(p_0)\le e^{o(N)}/N! :: Take logarithms of both bounds in the reverse direction.
+!LEDGER|R087|For permutations the last probability bound is open. The heat estimate has only the square root of the factorial in its denominator. Even a very small probability can leave a large logarithm after multiplication by the full factorial.
+If the projection were measured in the four-copy symmetric model its acceptance against the twirl would be exactly $1/24$. Measuring it in the actual vacuum would determine the sandwiched second divergence. The result leaves us without a sublinear upper bound on the cost.
+## 39.4 | Which detector has a cutoff
+To use more than the single probability in Section 39.3, we can vary the penalty for a false alarm. For each penalty the best detector has a particular acceptance probability in the vacuum. These probabilities vanish above an exact threshold. A spectral probability that also enters the entropy behaves differently.
+### A likelihood test with photons
+A laser illuminates a trapped calcium ion. One state fluoresces strongly and the other is dark until it decays. A late burst of photons can therefore mean something different from an early burst with the same number of photons. Myerson and colleagues compared the probabilities of the complete arrival records for the two initial states.[^3]
+For equal prior probabilities, let $Y$ be the decision to call the ion bright. Denote the two probabilities of that decision by $r$ for a bright preparation and $s$ for a dark preparation. Each increase in the difference improves the mean error.
+=ions39 \epsilon=\tfrac12(1-r)+\tfrac12s :: Average the two errors with equal priors.
+> r-s=1-2\epsilon :: Solve for the excess of correct over false acceptances.
+> [CITED] \epsilon=(0.87\pm0.11)\,10^{-4} :: Use the long-time error of the time-resolved likelihood test on the optical qubit.[^3]
+> 2\epsilon=(1.74\pm0.22)\,10^{-4} :: Double the central value and its stated uncertainty.
+> r-s=0.999826\pm0.000022 :: Subtract the doubled error from one.
+> [CITED] \epsilon_{\rm sim}=0.89\cdot10^{-4} :: Their simulation uses ideal Poisson counting.[^3]
+> |(r-s)-(1-2\epsilon_{\rm sim})|=0.000004 :: Compare central values, within the reported uncertainty.
+These are dimensionless probabilities. Scattered light and spontaneous decay can both spoil the decision. The experiment tests likelihood discrimination with a specified detector. We now allow any detector in the pair algebra, with an adjustable penalty on false acceptances.
+### The optimal test
+For a faithful reference $\tau$ write $t=e^\ell>0$ for the penalty. The difference $\omega-t\tau$ is a signed normal functional. Its positive part has a support projection, the smallest projection on which that part has all its mass. This projection accepts strictly positive evidence and rejects ties.
+=test39 [DEFINED] q_{\tau,\ell}=\operatorname{supp}(\omega-e^\ell\tau)_+ :: Take the support of the positive part.
+> [DEFINED] b_\tau(\ell)=\omega(q_{\tau,\ell}) :: Measure the probability of acceptance in the original vacuum.
+> [DEFINED] C_\tau(t)=\sup_{0\le Y\le1}(\omega-t\tau)(Y) :: Optimize the reward over all effects, including the zero effect.
+> [CITED] C_\tau(t)=(\omega-t\tau)_+(1) :: The Jordan decomposition gives the supremum.[^4]
+> C_\tau(t)=b_\tau(\log t)-t\tau(q_{\tau,\log t}) :: The positive support attains it.
+> \tau(q_{\tau,\ell})\le e^{-\ell} b_\tau(\ell) :: Use $C_\tau(e^\ell)\ge0$.
+> b_\phi(\ell)=0\quad(\ell\ge\log g) :: By @basis39 the functional is then nonpositive, so the positive support is zero.
+For a bit with the two laws of @bit39 the likelihood ratios are $1/2$ and $3/2$. As we increase $t$ past each ratio we lose the corresponding acceptance. The optimized reward is continuous even where the acceptance jumps.
+=corner39 C(t)=\tfrac12(1/2-t)_++\tfrac12(3/2-t)_+ :: Keep exactly the positive entries of the signed law.
+> b(\log t)=\begin{cases}1&0<t<1/2\\3/4&1/2\le t<3/2\\0&t\ge3/2\end{cases} :: Sum the original probabilities of the retained entries.
+%curve39
+A modular reading can exceed this kind of cutoff. To see the difference in a faithful example, fill in half the coherence of @spin39. The reference keeps the original diagonal.
+=above39 [DEFINED] \rho=\tfrac18\begin{pmatrix}6&\sqrt3\\\sqrt3&2\end{pmatrix},\qquad \sigma=\tfrac18\operatorname{diag}(6,2) :: Halve the original off-diagonal entries.
+> \det\rho=(6\cdot2-3)/64=9/64 :: The determinant is the product of the two real eigenvalues. Their positive product and unit sum make both positive.
+> \rho\le2\sigma :: The difference $2\sigma-\rho$ is the conjugate of $\rho$ by $\operatorname{diag}(1,-1)$.
+> \lambda_+=\tfrac12(1+\sqrt{1-4\cdot9/64}) :: Solve the characteristic equation with trace one.
+> \lambda_+=(4+\sqrt7)/8 :: Simplify the positive square root.
+> \log(\lambda_+/(1/4))>\log2 :: The larger eigenvalue exceeds one half.
+In a diagonalization of $\rho$ let $u_+$ be the eigenvector of $\lambda_+$. Its component in the vertical direction $|1\rangle$ is nonzero because the off-diagonal entry of $\rho$ is nonzero. The matrix unit $|1\rangle\langle u_+|$ is a spectral vector for the relative modular operator.
+=mass39 \Delta_{\sigma,\rho}(|1\rangle\langle u_+|)=\frac{1/4}{\lambda_+}|1\rangle\langle u_+| :: Act by $\sigma$ on the left and $\rho^{-1}$ on the right.
+> |\langle\,|1\rangle\langle u_+|,\rho^{1/2}\rangle|^2=\lambda_+|\langle1|u_+\rangle|^2>0 :: Pair in Hilbert–Schmidt norm and square.
+The actual modular law in @modular39 cannot have the index cutoff either. An upper-bounded variable whose mean equals its upper bound is constant.
+=nocut39 L\le\log g\quad\Longrightarrow\quad g-e^L\ge0 :: Assume the proposed cutoff.
+> \mathbb E(g-e^L)=0 :: Insert $M(1)=g$ from @modular39.
+> L=\log g\quad\text{almost surely} :: The nonnegative difference must vanish.
+> M(-1)=1/g<1 :: Exponentiate the negative constant, contradicting @modular39.
+!LEDGER|R192|State domination bounds every test probability ratio. It does not bound the eigenvalue ratios of densities in different bases. That is the first failure in imposing the index cutoff on the modular law.
+### A probability law for all penalties
+We now construct a classical law for which $b_\phi$ is the exact upper tail. It uses only the optimized rewards. The projections at different penalties can be incompatible measurements.
+Write $C=C_\phi$, set $q_t=q_{\phi,\log t}$ at positive $t$ and put $q_0=1$. The supremum of affine functions is convex. Their slopes lie in $[-1,0]$, so $C$ is decreasing and Lipschitz with constant one. Write $h=\omega-t\phi=h_+-h_-$ for the Jordan decomposition and let $Y$ maximize the reward.
+=smallest39 0=h_+(1)-h(Y) :: Insert @test39.
+> =h_+(1-Y)+h_-(Y) :: Separate the positive functionals.
+> h_+(1-Y)=0 :: Both terms are nonnegative.
+> (1-Y)^{1/2}q_t=0 :: The square root kills the representing vector of $h_+$ and hence its commutant orbit, dense in the support space.
+> Yq_t=q_t :: Multiply by the same square root.
+> Y=q_t+(1-q_t)Y(1-q_t)\ge q_t :: Take the adjoint to eliminate the other off-diagonal corner.
+Thus $q_t$ is the smallest maximizer, even at a tie. At zero the only maximizer is the identity since $\omega$ is faithful. For $h>0$ now denoting a change of penalty, evaluate the reward at the two optimizers in turn.
+=deriv39 -\phi(q_t)\le\frac{C(t+h)-C(t)}h :: For $h>0$ keep the optimizer at $t$ when increasing the penalty.
+> \frac{C(t+h)-C(t)}h\le-\phi(q_{t+h}) :: Evaluate the optimizer at $t+h$ also at the smaller penalty.
+As $h$ decreases to zero, take a weak-star convergent subnet of the effects $q_{t+h}$ with limit $Y$. Such a subnet exists by weak-star compactness of the effect interval. The upper and lower endpoints of the bracket then coincide.
+=slope39 (\omega-t\phi)(q_{t+h})=C(t+h)+h\phi(q_{t+h}) :: Restore the smaller penalty at the later optimizer.
+> (\omega-t\phi)(Y)=C(t) :: Use normality, continuity of $C$ and $0\le\phi(q_{t+h})\le1$.
+> \phi(Y)\ge\phi(q_t) :: Apply @smallest39.
+> -\phi(q_t)\le C'_+(t)\le-\phi(Y) :: Pass to the subnet limit in @deriv39. The right derivative exists by convexity.
+> C'_+(t)=-\phi(q_t) :: The two inequalities force equality.
+> C'_+(0)=-1,\qquad C'_+(g)=0 :: Use the unique maximizer at zero and the constant zero reward from $g$ onward.
+The negative right slope is a decreasing right-continuous function between one and zero. It can be the tail of a probability measure $\mu$ for a ratio $r$. The bit example has mass one half at each of the two ratios.
+=curve39 [DEFINED] \mu(r>t)=-C'_+(t)\quad(t\ge0) :: Use the right derivative of a convex function and @slope39. The support lies in $(0,g]$ up to null sets.
+> C(t)=\int_t^\infty \mu(r>u)\,du :: Integrate the derivative of the Lipschitz function from $t$ to its zero portion.
+> C(t)=\int (r-t)_+\,d\mu :: Apply Tonelli to the nonnegative indicator.
+> \int r\,d\mu=1 :: Set $t=0$.
+> [DEFINED] d\nu=r\,d\mu,\qquad X=\log r :: The mass identity makes $\nu$ another probability.
+> \nu(X>\ell)=C(t)-tC'_+(t),\quad t=e^\ell :: Add $t$ to $r-t$ on the set $r>t$.
+> \nu(X>\ell)=b_\phi(\ell) :: Use @test39 and @slope39.
+We still need the mean of this testing law. A formula for two normal states on any von Neumann algebra gives relative entropy from the optimized rewards in the two directions. Denote the reward of the ordered pair $(\rho,\tau)$ by $C_{\rho,\tau}$. The formula holds also for infinite entropy.
+=integral39 [CITED] D_{\rm rel}(\rho\Vert\tau)=\int_1^\infty\left[\frac{C_{\rho,\tau}(t)}t+\frac{C_{\tau,\rho}(t)}{t^2}\right]dt :: Use the normal-state formula of A3902. Both masses are one, so the mass correction vanishes.[^4]
+> (\tau-t\rho)(1-Y)=1-t+t(\rho-\tau/t)(Y) :: Expand, using both unit masses.
+> C_{\tau,\rho}(t)=1-t+t C_{\rho,\tau}(1/t) :: Maximize over $Y$. Complementation permutes all effects.
+> C_{\omega,\phi}(t)=C_{\nu,\mu}(t) :: The classical positive part is the integral in @curve39.
+> D_{\rm rel}(\omega\Vert\phi)=D_{\rm rel}(\nu\Vert\mu) :: The preceding two lines identify both integrands.
+> T_{\rm tw}=\mathbb E_\nu X :: The ratio of the classical measures is $r$.
+> \mathbb E_\nu e^{-X}=1 :: Integrate $r^{-1}$ against $r\,d\mu$.
+The general formula also gives bounds that need the reward in only one direction. They apply even if a likelihood operator has no bounded upper endpoint.
+=logarea39 0\le C_{\tau,\rho}(t)\le1 :: The zero effect gives zero. Dropping the penalty leaves at most the first state's mass.
+> 0\le\int_1^\infty C_{\tau,\rho}(t)\frac{dt}{t^2}\le1 :: The integral of $t^{-2}$ equals one.
+> \int_1^\infty C_{\rho,\tau}(t)\frac{dt}{t}=\int_0^\infty C_{\rho,\tau}(e^v)\,dv :: Change variables using $t=e^v$.
+> \int_0^\infty C_{\rho,\tau}(e^v)\,dv\le D_{\rm rel}(\rho\Vert\tau)\le 1+\int_0^\infty C_{\rho,\tau}(e^v)\,dv :: Apply @integral39.
+For the twist, the testing law and modular law share a mean by @modular39 and @integral39. Their exponential moments can differ. A useful nonnegative function of the testing variable is its value minus one plus the inverse ratio.
+=penalty39 [DEFINED] f_0(x)=x-1+e^{-x} :: Its minimum is zero by the tangent inequality for the exponential.
+> f_0'(x)=1-e^{-x}>0\quad(x>0) :: Differentiate on the positive axis.
+> \mathbb E_\nu f_0(X)=T_{\rm tw} :: Use both expectations in @integral39.
+> f_0(\ell)b_\phi(\ell)\le T_{\rm tw}\quad(\ell>0) :: Retain only $X>\ell$ and use monotonicity there.
+> b_\phi(\ell)=O_\ell(e^{-\kappa N})\quad(C_N) :: Insert @controls39 at every fixed positive threshold.
+At $\ell=1$ nat the denominator in this bound is $e^{-1}$. The cyclic probability is thus at most $e$ times the twist cost in nats. The growing cost for permutations requires a different estimate.
+### Comparing the two references
+From here take the symmetric group at equal spacing. The penalty test against the twirl is hard to evaluate directly. A second test compares the same vacuum with the product of its marginals. For that reference we have the stress reading and the square of Chapter 36. We need to transfer a detector from one comparison to the other while changing its threshold only slightly.
+The two vacuum states agree on the restricted algebra $O$. In Section 38.6 the projection onto simultaneous permutation invariants compresses the vacuum pairing. The square of its Hilbert–Schmidt norm is at most $e^K$ by Section 38.4. Before taking a logarithm the resulting probability estimate applies to every effect in $O$.
+=compress39 [DEFINED] K=1.108 :: Use the Ising bound of A3902.
+> [ASSUMED] \omega(Y)\le e^{K/2}\sqrt{P(Y)}\qquad(0\le Y\le1,\ Y\in O) :: Use the effect estimate of Section 38.6.
+> \phi(Y)\le e^{K/2}\sqrt{P(Y)} :: The expectation fixes $Y$, so the twirl agrees with the vacuum here.
+The next construction acts only where the two vacua agree. Use $\alpha$ for the reference of the original test and $\gamma$ for the reference of the new one, choosing $\phi,P$ in either order. Work first on $O$, with $\alpha,\gamma$ also denoting their restrictions. Add a small part of the second density to the first. With $t>0$, define
+=bridge39 [DEFINED] B=\alpha+e^{-t}\gamma :: Both summands are positive and the first is faithful.
+> \|x\alpha^{1/2}\|_2^2\le\|x B^{1/2}\|_2^2\qquad(x\in O) :: Apply the domination $\alpha\le B$ to $x^*x$.
+> [DEFINED] A(x B^{1/2})=x\alpha^{1/2},\qquad\|A\|\le1 :: Extend from the dense orbit of the faithful positive representative.
+> A\in O' :: As in @map39 the map intertwines all left multiplications.
+> A(B^{1/2})=B^{1/2}v^*,\qquad v\in O,\quad\|v\|\le1 :: In standard form the commutant acts by right multiplication. Name the right factor $v^*$.
+> v B^{1/2}=\alpha^{1/2} :: Take the adjoint at $x=1$.
+Two consequences make this contraction useful. It changes the reference in an inequality of densities, and its action on the first reference vector is close to the identity.
+=bridgecost39 e^{-t}v\gamma v^*\le v B v^*=\alpha :: Multiply the order bound from @bridge39 on both sides.
+> (1-v)\alpha^{1/2}=v(B^{1/2}-\alpha^{1/2}) :: Insert @bridge39 in the first term.
+> \|(1-v)\alpha^{1/2}\|_2^2\le\|B^{1/2}-\alpha^{1/2}\|_2^2 :: Use contractivity.
+> \le\|B-\alpha\|_1 :: Apply the cone distance estimate @powerbound to these two positive functionals.
+> =e^{-t} :: The added functional is a multiple of a state.
+The order inequality transfers to the full pair because both references are preserved by $E$. Take $q=q_{\alpha,\ell+2t}$ on that pair. The shifted test $Y=v^*qv$ is an effect by contractivity.
+=changedtest39 \gamma(Y)=\gamma(v^*E(q)v) :: Insert $E$ and use its $O$-bimodule property.
+> \le e^t\alpha(E(q)) :: Evaluate the density inequality of @bridgecost39 on $E(q)$.
+> =e^t\alpha(q) :: The original reference also factors through $E$.
+> \le e^{-\ell-t} :: Use @test39 at penalty $e^{\ell+2t}$ and $\omega(q)\le1$.
+> \omega(Y)\le C_\gamma(e^\ell)+e^\ell\gamma(Y) :: Test the defining supremum of @test39 on $Y$.
+> \le b_\gamma(\ell)+e^{-t} :: Drop the penalty in the optimized reward and insert the preceding bound.
+It remains to compare the vacuum acceptance of the two effects. Write $W=(1-v)^*(1-v)$ in $O$. Its norm is at most four because $v$ is a contraction. Now the two directions have different errors.
+=twodirections39 \sqrt{\omega(q)}=\|q\Omega\| :: Use the physical vacuum.
+> \le\|qv\Omega\|+\|q(1-v)\Omega\| :: Insert $v+(1-v)$.
+> \le\sqrt{\omega(Y)}+\sqrt{\omega(W)} :: Remove the final contraction by $q$ in the second term.
+> \omega(W)=\alpha(W)\le e^{-t}\qquad(\alpha=\phi) :: The states agree on $O$. Apply @bridgecost39.
+> \omega(W)\le4e^{K/2}\sqrt{P(W)/4}\qquad(\alpha=P) :: Apply @compress39 to the effect $W/4$.
+> \omega(W)\le2e^{K/2-t/2}\qquad(\alpha=P) :: Insert @bridgecost39 for $P$.
+Taking square roots and using @changedtest39 yields the transfer in the two directions.
+=switch39 \sqrt{b_\phi(\ell+2t)}\le\sqrt{b_P(\ell)+e^{-t}}+e^{-t/2} :: Use the first error in @twodirections39.
+> \sqrt{b_P(\ell+2t)}\le\sqrt{b_\phi(\ell)+e^{-t}}+\sqrt2\,e^{K/4-t/4} :: Use the second error.
+In particular a probability going to zero for one reference forces a probability going to zero for the other if the threshold increases by twice a diverging $t$. Taking $t$ proportional to $c$ preserves exponential decay.
+### A lower estimate at the scale of the fluctuations
+The transfer lets us look for a positive probability using the product reference first. Let $Q$ be the product on the complementary arcs and put $D=-\log\partial(P\mid Q)$ as in Section 10.4. This compares two references across the vacuum vector, whereas $L$ compares the twirl with the vacuum on the same algebra. Write $\Pr_\Omega$ for the spectral probability in the physical vacuum.
+The estimate of Section 38.6 applies to this new comparison. Its left reference $P$ and right reference $Q$ can be any faithful normal states on the algebra and its commutant. The vector is a unit vector with state $\omega$. The proof there uses domination of $\omega$ by the threshold multiple of $P$ plus the positive remainder. It yields, for real $\ell$ and $t>0$,
+=stressprob39 [ASSUMED] C_P(e^\ell)\ge\Pr_\Omega(D\ge\ell+t)-2e^{-t/2} :: Use the threshold estimate of Section 38.6.
+> b_P(\ell)\ge\Pr_\Omega(D\ge\ell+t)-2e^{-t/2} :: The subtracted penalty in @test39 is nonnegative.
+The threshold in this estimate can be close to the center of the stress distribution. At the tie it is a sum of independent centered seed readings by A3902. The normal approximation of Section 38.6 allows the distribution of a single reading to vary with the row length. Here we use a fixed distribution.
+=normaltail39 [DEFINED] S_n=n^{-1/2}\sum_{j=1}^n X_{n,j} :: Use independent copies of a real centered reading in each row.
+> [ASSUMED] \Pr(S_n\ge z_n)\to 1-\Phi(z/\sqrt v)\qquad(z_n\to z) :: Section 38.6 requires variances tending to $v>0$ and uniformly bounded third absolute moments. Here $\Phi$ is the standard normal distribution function.
+Apply this calculation to the stress law at $n=N=2c$. Section 38.6 obtains the exponential moment at exponent one half from an endpoint factorization. For the seed reading $X$ that estimate and symmetry under exchange of the two pairs of arcs bound its third absolute moment.
+=seednormal39 \mathbb E e^{|X|/2}\le2\mathbb E e^{X/2}<\infty :: Use both signs and symmetry.
+> \mathbb E |X|^3\le 48\mathbb E e^{|X|/2} :: Keep degree three in the exponential.
+> [DEFINED] v=4\log2/3,\qquad V_D=2v=8\log2/3 :: Use the seed variance and twice that variance per unit charge.
+> D/\sqrt c\ \stackrel{\rm law}=\sqrt2 S_N :: Insert the independent sum of A3902.
+Take $t=\log(N+1)$, so that the transfer errors vanish while the change in threshold divided by $\sqrt c$ tends to zero. Fix $\beta>0$.
+=lowerstress39 \liminf b_P(\beta\sqrt c+2t)\ge\liminf\Pr_\Omega(D\ge\beta\sqrt c+3t) :: Use @stressprob39.
+> \Pr_\Omega(D\ge\beta\sqrt c+3t)\to1-\Phi(\beta/\sqrt{V_D}) :: Apply @normaltail39 and @seednormal39.
+> \sqrt{b_P(\beta\sqrt c+2t)}\le\sqrt{b_\phi(\beta\sqrt c)+e^{-t}}+\sqrt2 e^{K/4-t/4} :: Use the second bound of @switch39.
+> \liminf b_\phi(\beta\sqrt c)\ge1-\Phi(\beta/\sqrt{V_D}) :: Take lower limits and square the nonnegative quantities.
+For example take the threshold one standard deviation above zero.
+=onedeviation39 \beta=\sqrt{V_D} :: Use @seednormal39.
+> 1-\Phi(\beta/\sqrt{V_D})=\frac1{\sqrt{2\pi}}\int_1^\infty e^{-z^2/2}\,dz\simeq0.1587 :: Integrate the standard normal density above one.
+To see how quickly the acceptance vanishes farther out, we now increase the threshold to a multiple of the charge.
+### From the square to a probability
+An upper bound on a mean alone would allow a fixed fraction of readings of order $c$. The real square imposes a stronger constraint. Its fourth norm bounds the portion of a test vector with moderate stress. Keep the threshold separate from the stress cutoff, since the two estimates use different exponents.
+In this calculation let $P$ be any faithful left reference, $Q$ any faithful right reference and $D=-\log\partial(P\mid Q)$. In density notation $Q$ is transferred to the left algebra by @tdtransfer. Use a factorization $\Omega=P^{1/8}U Q^{1/8}$ with $U\in L^4$, as in Section 36.3. Write $F=\|U\|_4^4$. The factorization lets us remove the weight between the two sides by acting on $\Omega$ with one real power.
+=realpower39 [DEFINED] \zeta=P^{1/4}U\in L^2 :: Use @holderfour.
+> P^{1/8}\Omega=P^{1/4}U Q^{1/8} :: Multiply the factorization on the left.
+> =\zeta Q^{1/8} :: Substitute the definition of $\zeta$.
+> [CITED] e^{-D/8}\Omega=\zeta :: Apply the relative power rule with full right support, both vectors in second norm and exponent $1/8$.[^1]
+A sharp spectral cut would require a slowly decaying time kernel. For $u>0$ we keep every reading up to $u$, and none beyond $u+1$. To interpolate use the following continuous transition.
+=cut39 [DEFINED] f(x)=\frac{\int_x^1 u^3(1-u)^3\,du}{\int_0^1 u^3(1-u)^3\,du}\quad(0\le x\le1) :: Extend by one on the left and zero on the right.
+> f'(x)=-\frac{x^3(1-x)^3}{\int_0^1u^3(1-u)^3\,du}\quad(0<x<1) :: Differentiate the lower endpoint.
+The derivative has triple zeros at both ends, so the extension has three continuous derivatives. The next functions include the inverse weight needed to use @realpower39.
+=filtered39 [DEFINED] k(x)=e^{x/8}f(x),\qquad k_u(x)=e^{x/8}f(x-u) :: Compensate the weight on the retained interval.
+> k_u(x)=e^{u/8}k(x-u) :: Extract the translation.
+> [DEFINED] H(t)=\frac1{2\pi}\int_{\mathbb R}k(x)e^{-itx}\,dx :: Use the angular convention of @tdkernel.
+> |H(t)|\le\frac{\|k\|_1}{2\pi} :: Take absolute values.
+> |H(t)|\le\frac{\|k''\|_1}{2\pi t^2}\qquad(t\ne0) :: Integrate twice by parts as in @tdkernel.
+The boundary terms vanish because $k$ and its first derivative are zero to the right of one and decay exponentially at the left end. Its first two derivatives are integrable for the same reason. The two bounds give a finite constant $C=\|H\|_1$. The translation changes the size of the kernel only through the scalar factor.
+=shiftfilter39 [DEFINED] H_u(t)=\frac1{2\pi}\int k_u(x)e^{-itx}\,dx :: Use @filtered39.
+> H_u(t)=e^{u/8}e^{-itu}H(t) :: Translate $x$ by $u$.
+> \|H_u\|_1=C e^{u/8} :: Take absolute values and integrate.
+> k_u(x)=\int H_u(t)e^{itx}\,dt :: Use @lineinverse with A941 and A942 and the rescaling of @tdcycles. The input is continuous and integrable. Its transform is integrable by the preceding line.
+Now act on the vacuum. In the spectral calculus the weight inserted by @realpower39 cancels the weight in $k_u$. The phase applied to $\zeta$ can be written using a fourth-norm isometry.
+=weighted39 f(D-u)\Omega=k_u(D)e^{-D/8}\Omega :: Multiply spectral functions on the domain verified in @realpower39.
+> =k_u(D)\zeta :: Use @realpower39.
+> =\int H_u(t)e^{itD}\zeta\,dt :: Use @shiftfilter39. The integrable norm majorant is $|H_u(t)|\,\|\zeta\|_2$ as in @tdspectral.
+> e^{itD}\zeta=P^{-it}(P^{1/4}U)Q^{it} :: Apply @imagresult with time $-t$.
+> =P^{1/4}(P^{-it}UQ^{it}) :: Commute only powers of $P$.
+> \|P^{-it}UQ^{it}\|_4=F^{1/4} :: Use @fourorbit, which keeps both imaginary powers together.
+Let $q$ be any projection in the left algebra. The probability $P(q)$ appears with a fourth root because the projection can be put next to the quarter power on the left.
+=projected39 \|qP^{1/4}\|_4^4=\operatorname{tr}[(qP^{1/2}q)^2] :: Form the square of the product with its adjoint.
+> \le P(q) :: Apply the compression bound used in @probproj39.
+> \|q e^{itD}\zeta\|_2\le P(q)^{1/4} F^{1/4} :: Use @holderfour on the two factors in @weighted39.
+> \|q f(D-u)\Omega\|\le C e^{u/8}[P(q)F]^{1/4} :: Integrate with the kernel bound from @shiftfilter39.
+For the rest of the vector use only that $q$ is a contraction.
+=removed39 |1-f(x-u)|^2\le\mathbf1_{\{x>u\}} :: The transition stays between zero and one.
+> \|q(1-f(D-u))\Omega\|^2\le\Pr_\Omega(D>u) :: Integrate the pointwise estimate in the vacuum.
+> \sqrt{\omega(q)}\le\Pr_\Omega(D>u)^{1/2}+C e^{u/8}[P(q)F]^{1/4} :: Split $q\Omega$ and insert @projected39.
+### Exponential decay at high thresholds
+For the actual products at the tie the stress law has a moment generating function near zero. For $X$ the centered seed reading, the exponential moment in @seednormal39 gives a quadratic bound on the logarithm of its moment generating function at small real arguments. To see the uniform constant, bound the second derivative in the Taylor remainder.
+=mgf39 X^2\le32e^{|X|/4} :: Keep degree two in the exponential series.
+> X^2e^{hX}\le32e^{|X|/2}\qquad(|h|\le1/4) :: Use $hX\le|X|/4$.
+> e^{rX}\le1+rX+16r^2e^{|X|/2}\qquad(|r|\le1/4) :: Bound the second derivative on the segment from zero to $r$.
+> [DEFINED] C_0=16\mathbb E e^{|X|/2}<\infty :: Apply @seednormal39.
+> \mathbb E e^{rX}\le1+C_0 r^2 :: Take expectations and use centering.
+> \log\mathbb E e^{rX}\le C_0 r^2 :: Use $\log(1+y)\le y$ for $y\ge0$.
+Fix $d>0$. A sufficiently small positive $r$ makes the linear penalty at $dc$ larger than the quadratic gain from the moment.
+=chernoff39 \Pr_\Omega(D>dc)\le e^{-rdc}\mathbb E_\Omega e^{rD} :: On the event the exponential exceeds $e^{rdc}$.
+> \le\exp[-rdc+2c C_0r^2] :: Multiply the $N=2c$ independent moment bounds of @mgf39.
+> [DEFINED] r=\min\{1/4,d/(4C_0)\}>0 :: Keep $2C_0r\le d/2$.
+> \Pr_\Omega(D>dc)\le e^{-rdc/2} :: Insert the chosen value.
+> \Pr_\Omega(|D|>dc)\le2 e^{-rdc/2} :: The seed law is symmetric.
+The other term in @removed39 contains the real square. Section 36.1 gives its rate with a logarithmic remainder. Write $G_{\rm Cat}$ for Catalan's constant. We choose the product threshold a little above that rate and reserve equal space for changing the reference.
+=far39 a=\frac\pi6-\frac{4G_{\rm Cat}}{3\pi}\simeq0.134851 :: Ising coefficient per unit charge in @cost36.
+> [ASSUMED] \log F=ac+O(\log c) :: Apply the unaveraged square estimate of Section 36.1 under A3902.
+> [DEFINED] \ell=(a+\delta/2)c,\qquad u=\delta c/2,\qquad q=q_{P,\ell} :: Fix $\delta>0$.
+> P(q)\le e^{-\ell} :: Use @test39 and $\omega(q)\le1$.
+> e^{u/8}[P(q)F]^{1/4}\le\exp[u/8-\ell/4+ac/4+O(\log c)] :: Insert the two upper bounds.
+> =\exp[-\delta c/16+O(\log c)] :: Subtract $\delta c/8$ from $\delta c/16$.
+The logarithmic remainder divided by $c$ tends to zero. At large $c$ we may therefore bound the last exponential by $e^{-\delta c/32}$. The stress probability is exponentially small by @chernoff39 with $d=\delta/2$.
+=testtails b_P((a+\delta/2)c)=O_\delta(e^{-\eta_1 c}) :: Apply @removed39 with @far39. Here and below each $\eta_i$ is strictly positive and may depend on $\delta$.
+> \ell+2t=(a+\delta)c\qquad(t=\delta c/4) :: Set the displacement of @switch39.
+> \sqrt{b_\phi((a+\delta)c)}\le\sqrt{b_P(\ell)+e^{-\delta c/4}}+e^{-\delta c/8} :: Apply its first inequality.
+> b_\phi((a+\delta)c)=O_\delta(e^{-\eta_2 c}) :: Square using $(x+y)^2\le2(x^2+y^2)$.
+!LEDGER|R088|Against the twirl the index cuts off all tests at $\log g$. At the tie the cyclic acceptance is exponentially small even at a fixed positive threshold. Permutations leave the positive lower bound in @lowerstress39 at the fluctuation scale and give @testtails only beyond the stated linear threshold.
+We have located a range of thresholds in which the probability drops. The location of that drop within the range is what the entropy question requires.
+## 39.5 | A criterion for sublinear information
+The high threshold estimate leaves open the probability of acceptance at a smaller multiple of the charge. We now relate exactly those probabilities to the growth of the mean. The issue is that the available cutoff $\log(N!)$ grows faster than $c$. Simply multiplying the probability by this cutoff could require a rate of decay.
+First assume $T_{\rm tw}=o(c)$. For every fixed $\epsilon>0$ we get
+=necessary39 \frac{f_0(\epsilon c)}c=\epsilon-\frac1c+\frac{e^{-\epsilon c}}c\to\epsilon :: Here $f_0$ is the penalty function of @penalty39.
+> b_\phi(\epsilon c)\le\frac{T_{\rm tw}/c}{f_0(\epsilon c)/c} :: Use the positive denominator in @penalty39.
+> b_\phi(\epsilon c)\to0 :: The limiting denominator is positive and the numerator tends to zero.
+Conversely assume vanishing at every positive slope. In the testing law of @curve39 the reading $X$ is at most $\log g$. Integrate its positive tail, splitting at $\epsilon c$ and at $(a+1)c$ for $0<\epsilon<a+1$.
+=tailarea39 T_{\rm tw}=\mathbb E_\nu X\le\mathbb E_\nu X_+ :: Use @integral39 and discard the negative part.
+> \mathbb E_\nu X_+=\int_0^{\log g} b_\phi(u)\,du :: Integrate the indicator $\mathbf1_{0<u<X}$ by Tonelli.
+> \le\epsilon c+(a+1)c\,b_\phi(\epsilon c)+\log g\,b_\phi((a+1)c) :: On each interval bound the decreasing tail by its value at the left edge. Use sufficiently large $N$.
+> \log g=\log(N!)\le N\log N :: Bound each factor by $N$.
+> \frac{\log g}{c}b_\phi((a+1)c)\le2\log N\,O(e^{-\eta_2 c})\to0 :: Use @testtails at $\delta=1$.
+> 0\le\limsup\frac{T_{\rm tw}}c\le\epsilon :: Divide by $c$ and take upper limits. The middle term vanishes by hypothesis.
+Letting $\epsilon$ decrease to zero proves sublinearity. To exchange the references, use half the threshold for the original comparison and the other half for the displacement in @switch39.
+=twistcriterion \ell=\epsilon c/2,\qquad t=\epsilon c/4,\qquad\ell+2t=\epsilon c :: Choose the two scales.
+> \sqrt{b_\phi(\epsilon c)}\le\sqrt{b_P(\epsilon c/2)+e^{-t}}+e^{-t/2} :: Use the first inequality in @switch39.
+> \sqrt{b_P(\epsilon c)}\le\sqrt{b_\phi(\epsilon c/2)+e^{-t}}+\sqrt2 e^{K/4-t/4} :: Use the second inequality there.
+> T_{\rm tw}=o(c)\iff [\forall\epsilon>0,\ b_\phi(\epsilon c)\to0]\iff [\forall\epsilon>0,\ b_P(\epsilon c)\to0] :: Apply @necessary39 and @tailarea39 in the two directions.
+!LEDGER|R091|The order of quantifiers fixes a slope first and takes the large-rank limit second. Arbitrarily slow vanishing suffices.
+Thus the twirl and the independent state give equivalent tests for sublinearity at the tie.
+## 39.6 | The open growth question
+The criterion in Section 39.5 leaves the actual low-threshold probabilities unknown. At threshold $0.01c$ the second term in @removed39 illustrates the obstruction. Even omitting the positive cutoff exponent does not make the available upper estimate small.
+=below39 \log[(e^{-0.01c} F)^{1/4}]=\tfrac14(a-0.01)c+O(\log c) :: Substitute @far39 in the expression bounding the probability factor.
+> \tfrac14(a-0.01)\simeq0.03121>0 :: Insert the coefficient before rounding.
+An exponentially growing upper estimate is weaker than the direct probability bound one. Write $I_M$ for the ordinary information of the full extension and $I_O$ for the restricted one.
+=twistguess [ASSUMED] 0\le I_M-T_{\rm tw}=I_O<K :: Use the expectation identity of Section 38.1 and the symmetric bound of Section 38.4.
+> 0\le I_M/c-T_{\rm tw}/c<K/c :: Divide by the positive charge.
+> I_M=o(c)\iff T_{\rm tw}=o(c) :: The upper difference tends to zero.
+!LEDGER|R092|The conjecture is $T_{\rm tw}=o(c)$ for the symmetric Ising extensions at equal spacing. It remains unresolved.
+The stronger prediction of a particular square-root coefficient is also unresolved. The uniform bound on the gap makes its answer the same for the twist contribution and for the ordinary information.
+## 39.7 | Four moments leave two different rates
+The low-threshold test in Section 39.6 remains out of reach. We can bound an extra moment on the opposite side of zero by comparing the detector with the modular reading. To see exactly how much this tells us, we construct two probability laws satisfying the resulting constraints. One has a mean of order $\sqrt c$ and the other of order $c$.
+### Comparing the two laws
+Write $p(\ell)=\Pr(L>\ell)$ for the modular tail. Apply @stressprob39 with left reference $\phi$ and with the state of $\xi_\omega$ on the commutant as the right reference. This is faithful since $\omega$ is faithful. Under @tdtransfer the right reference is $\omega$, so the spatial reading is $L$.
+=modupper39 p(\ell+t)\le b_\phi(\ell)+2e^{-t/2} :: A strict tail is bounded by the inclusive one in @stressprob39.
+For the opposite direction take the projection $q=q_{\phi,\ell+t}$ and split the vacuum vector at the spectral level $\ell$. The component above that level is controlled by $p$. On the other component use opposite half powers. For this paragraph put $\xi=\xi_\omega$ and $H=\mathbf1_{\{L\le\ell\}}$. The following estimates work for any bounded self-adjoint $B$ on the left and any faithful pair $\omega,\phi$. They will also apply to signed tests.
+=splitpower39 \|e^{-L/2}B\xi\|^2=\|B^*\xi_\phi\|^2=\phi(B^2) :: Use @reltomita with $e^{-L}=\Delta_{\phi,\omega}$.
+> |\langle(1-H)\xi,B\xi\rangle|\le\sqrt{p(\ell)}\,\|B\xi\| :: Apply Cauchy–Schwarz.
+> \langle H\xi,B\xi\rangle=\langle e^{L/2}H\xi,e^{-L/2}B\xi\rangle :: Pair opposite spectral powers. The first vector has bounded upper spectral support.
+> |\langle H\xi,B\xi\rangle|\le e^{\ell/2}\sqrt{\phi(B^2)} :: Bound the positive half power on that support.
+For the particular test projection the second moments in both states are probabilities.
+=splittail39 \phi(q)\le e^{-\ell-t}\omega(q) :: Apply @test39.
+> |\langle(1-H)\xi,q\xi\rangle|\le\sqrt{p(\ell)\omega(q)} :: Set $B=q$ in @splitpower39 and use $q^2=q$.
+> |\langle H\xi,q\xi\rangle|\le e^{\ell/2}\sqrt{\phi(q)} :: Use the last inequality of @splitpower39.
+> \le e^{-t/2}\sqrt{\omega(q)} :: Insert the reference estimate above.
+Both estimates contain the square root of the probability being bounded. When that probability vanishes the comparison is immediate.
+=modlower39 \omega(q)\le\sqrt{\omega(q)}(\sqrt{p(\ell)}+e^{-t/2}) :: Add the absolute bounds in @splittail39.
+> \sqrt{b_\phi(\ell+t)}\le\sqrt{p(\ell)}+e^{-t/2} :: Divide by $\sqrt{\omega(q)}$ when positive.
+Small displacements thus transfer both the lower estimate and the far upper estimate of Section 39.4. To transfer a lower limit at $\beta\sqrt c$, take a slightly larger fixed coefficient $\beta'>\beta>0$.
+=modlevels39 \sqrt{p(\beta\sqrt c)}\ge\sqrt{b_\phi(\beta'\sqrt c)}-e^{-(\beta'-\beta)\sqrt c/2} :: Apply @modlower39 at the difference of thresholds.
+> \liminf p(\beta\sqrt c)\ge1-\Phi(\beta'/\sqrt{V_D}) :: Use @lowerstress39 and square after taking limits.
+> \liminf p(\beta\sqrt c)\ge1-\Phi(\beta/\sqrt{V_D}) :: Decrease $\beta'$ to $\beta$.
+> p((a+\delta)c)\le b_\phi((a+\delta/2)c)+2e^{-\delta c/4} :: Use @modupper39 at $t=\delta c/2$.
+> p((a+\delta)c)=O_\delta(e^{-\eta_3 c}) :: Insert @testtails at slope $a+\delta/2$.
+### The half-order affinity
+The extra moment is the Petz affinity $A=M(-1/2)$. In a commuting table it is the sum of square roots of products of corresponding weights. For general densities the same square roots occur in a trace.
+=affinity39 A=\langle\xi_\omega,\Delta_{\phi,\omega}^{1/2}\xi_\omega\rangle :: Use @modular39 with $s=-1/2$.
+> =\langle\xi_\omega,\xi_\phi\rangle :: Apply @reltomita to the identity.
+> =\operatorname{tr}(\omega^{1/2}\phi^{1/2}) :: Identify the cone vectors as positive half densities.
+For matrices, root fidelity is the sum of the singular values of the same product, denoted by $F_{\rm r}$. This convention gives the square root of the target probability used in Chapter 2 for a pure target. The difference from the affinity is visible even in the two-state example of @above39. For a positive two-by-two matrix $B$ write $d=\sqrt{\det B}$. The characteristic equation gives a convenient square root.
+=rootmatrix39 B^2=(\operatorname{Tr} B)B-d^2\mathbf1 :: Apply the characteristic polynomial to $B$.
+> (B+d\mathbf1)^2=(\operatorname{Tr} B+2d)B :: Expand the square and cancel the scalar terms.
+> B^{1/2}=\frac{B+d\mathbf1}{\sqrt{\operatorname{Tr} B+2d}}\qquad(B\ne0) :: The displayed matrix is positive and has square $B$.
+> \rho^{1/2}=\frac{2}{\sqrt7}(\rho+\tfrac38\mathbf1) :: Use the determinant and trace from @above39.
+> \operatorname{Tr}(\rho^{1/2}\sigma^{1/2})=\frac{2}{\sqrt7}\left(\tfrac98\tfrac{\sqrt3}2+\tfrac58\tfrac12\right) :: Multiply the diagonal entries by the square roots of the reference probabilities.
+> =\frac{9\sqrt3+5}{8\sqrt7}\simeq0.972713 :: Add.
+The squared singular values are the eigenvalues of $B=\sigma^{1/2}\rho\sigma^{1/2}$. The square of their square-root sum contains twice their geometric mean.
+=rootfidelity39 F_{\rm r}^2=\operatorname{Tr} B+2\sqrt{\det B} :: Square the sum of the two singular values.
+> \operatorname{Tr} B=(3/4)^2+(1/4)^2=5/8 :: Use cyclicity and the diagonal of $\rho$.
+> \det B=(9/64)(3/16) :: Multiply determinants.
+> F_{\rm r}^2=5/8+3\sqrt3/16 :: Insert both quantities.
+> F_{\rm r}=\sqrt{10+3\sqrt3}/4\simeq0.974556 :: Take the positive square root.
+For the field affinity, separate the readings above and below a positive threshold $\ell$. On the lower part the known moment $M(-1)$ controls the square of the integrand.
+=affbound39 A=\mathbb E[e^{-L/2}\mathbf1_{L\le\ell}]+\mathbb E[e^{-L/2}\mathbf1_{L>\ell}] :: Split @affinity39 in the spectral law.
+> \le\sqrt{M(-1)}\sqrt{1-p(\ell)}+e^{-\ell/2}p(\ell) :: Use Cauchy–Schwarz on the first part and the threshold on the second.
+> \le\sqrt{1-p(\ell)}+e^{-\ell/2} :: Use @modular39 and the probability bound one.
+> \limsup A\le\sqrt{\Phi(\beta/\sqrt{V_D})} :: Fix $\beta>0$, put $\ell=\beta\sqrt c$ and apply @modlevels39.
+> \limsup A\le1/\sqrt2 :: Send $\beta$ to zero after taking the large-charge limit.
+This upper estimate gives a lower estimate of the mean. To see the direction, apply Jensen before taking the negative logarithm.
+=direction39 e^{-T_{\rm tw}/2}\le A :: Use convexity of $x\mapsto e^{-x/2}$ and @modular39.
+> T_{\rm tw}\ge -2\log A :: Multiply the logarithmic inequality by minus two.
+For the desired upper estimate even an exact value can leave very different possibilities.
+### Matching all four moments
+Here we leave the field model and construct probability distributions on the real line. The question is what the data alone imply. Prescribe the values $1,3/5,1,g$ at orders $-1,-1/2,0,1$ respectively, with $g=N!$. The choice $3/5$ is below the bound in @affbound39. A very rare fourth component can carry almost all of the positive moment without appreciably changing the mean.
+Use the four components below with masses $r,s,d,e^{-c}w$. There are two choices for the third component, a capped absolute normal reading or a deterministic reading. Let $Z_0$ again denote a standard normal.
+=components39 [DEFINED] L_1=-\log4,\quad L_2=0,\quad L_3=U,\quad L_4=\log g+c :: The last value is above the index threshold, as a modular reading may be.
+> [DEFINED] U_{\rm n}=\min\{\sqrt{V_D c}\,|Z_0|,0.08c\},\qquad U_{\rm d}=0.08c :: Both caps lie below $ac$.
+> [DEFINED] u_j=\mathbb E e^{jU} :: Compute these numbers separately for each choice.
+> \mathbb E e^{jL}=4^{-j}r+s+u_jd+g^j e^{(j-1)c}w :: Average over the four components.
+The four moments must match exactly at every sufficiently large rank. The mass equations are linear in $r,s,d,w$. Divide the last equation by $g$ so that the coefficient of $w$ stays finite.
+=system39 4r+s+u_{-1}d+g^{-1}e^{-2c}w=1 :: Set $j=-1$ in @components39.
+> 2r+s+u_{-1/2}d+g^{-1/2}e^{-3c/2}w=3/5 :: Set $j=-1/2$.
+> r+s+d+e^{-c}w=1 :: Set $j=0$ to normalize.
+> r/(4g)+s/g+(u_1/g)d+w=1 :: Use the scaled equation at $j=1$.
+Both choices of $U$ tend almost surely to infinity since the absolute normal is positive with probability one. Their negative exponential moments are bounded by one and tend to zero by dominated convergence. The large positive moment is negligible compared with the factorial.
+=scaled39 0\le u_1/g\le\exp(0.08c-\log g)\to0 :: Use the cap and @controls39.
+> 4r+s=1,\qquad 2r+s=3/5 :: Retain the limiting coefficients in the first two equations of @system39.
+> 2r=2/5 :: Subtract.
+> r=1/5,\qquad s=1/5 :: Divide and substitute.
+> d=3/5,\qquad w=1 :: Use the last two limiting equations.
+The limiting matrix is invertible because this square system has a unique solution. Its determinant stays away from zero for all sufficiently large $N$. The cofactor formula then proves convergence of the exact solutions to the four strictly positive numbers just obtained. The original mass of the fourth component is strictly positive too. A small rank can fail this positivity test.
+For example take the deterministic third value and solve the scaled system. The fourth number below is the rescaled coefficient, so the mass at the fourth point is much smaller.
+=numeric39 u_j=e^{0.08cj} :: Evaluate @components39 on the constant.
+> (r,s,d,w)\simeq(0.297,-0.262,0.965,1)\quad(N=64) :: Insert $c=32$ and $g=64!$ into @system39 and solve the four linear equations.
+> (r,s,d,w)\simeq(0.202,0.193,0.605,1)\quad(N=256) :: Repeat with $c=128$ and $g=256!$.
+Only the latter calculation gives probabilities. To compare the two resulting means at large rank, write $G(c)=\sqrt{4c\log2/(3\pi)}$.
+=means39 \mathbb E L=-r\log4+d\,\mathbb E U+e^{-c}w(\log g+c) :: Weight the component means.
+> e^{-c}w(\log g+c)\to0 :: Use bounded $w$ and $\log g\le2c\log(2c)$.
+> \frac{\mathbb E U_{\rm n}}{\sqrt{V_D c}}\to\mathbb E|Z_0| :: The cap in these units tends to infinity and $|Z_0|$ dominates.
+> \mathbb E|Z_0|=\frac{2}{\sqrt{2\pi}}\int_0^\infty z e^{-z^2/2}\,dz :: Use symmetry of the normal density.
+> =\sqrt{2/\pi} :: The integrand has antiderivative $-e^{-z^2/2}$.
+> \sqrt{2V_D c/\pi}=2G(c) :: Insert the variance in @seednormal39.
+The third mass tends to $3/5$. Its mean contribution grows, while the first contribution stays bounded.
+=fouranchors \mathbb E L\sim(3/5)2G(c)=1.2G(c)\qquad(U=U_{\rm n}) :: Use @means39.
+> \mathbb E L\sim(3/5)0.08c=0.048c\qquad(U=U_{\rm d}) :: The deterministic value is already its mean.
+Both examples also meet the probability bounds of @modlevels39. At fixed positive $\beta$ the cap exceeds $\beta\sqrt c$ for large $c$. At any slope above $a$ only the last component can contribute.
+=anchortails39 \lim\Pr(L>\beta\sqrt c)=\tfrac65[1-\Phi(\beta/\sqrt{V_D})]\quad(U=U_{\rm n}) :: Count both normal tails and multiply by the limiting third mass.
+> \lim\Pr(L>\beta\sqrt c)=3/5\quad(U=U_{\rm d}) :: All of the third component qualifies.
+> 3/5\ge1-\Phi(\beta/\sqrt{V_D}) :: The right side is at most one half.
+> \Pr(L>(a+\delta)c)\le e^{-c}w=O(e^{-c}) :: Discard the first three components.
+!LEDGER|R093|The four exponential moments agree exactly, and both abstract laws meet the lower and upper tail constraints. Neither law is asserted to arise from a pair of vacuum states.
+The half-order estimate therefore leaves the growth question open. An improvement of the threshold requires information beyond these moments.
+## 39.8 | Changing one reference lowers the threshold
+The examples in Section 39.7 leave room for a linear tail below the coefficient $a$. The detector in Section 37.1 supplies information absent from those examples. Its red outcome is rare in the actual vacuum and common in the square calculation. Changing the weights of that outcome reduces the fourth norm. We need to check that this change preserves the two probability estimates used in @removed39.
+!INPUT|A3903|
+### A change small in second norm
+Use the red projection $q$ defined before @variance37 on the first arc. It is different from the optimal binary test at a penalty. Put $\gamma=0.0008$, $b=\gamma^2/100$ and $V=1-q+e^{bN}q$. Use $X$ for the product of the original eighth root and a weight on the right, and denote the normalizing factor by $Z'$ to distinguish it from the heat trace in @heat39.
+=weight39 [DEFINED] H=\omega_A^{1/8},\qquad X=HV,\qquad Z'=\|X\|_8^8 :: Keep the multiplication on the right of $H$.
+> [DEFINED] P'_A=(XX^*)^4/Z',\qquad P'=P'_A\otimes\omega_C :: Normalize the new first marginal. Invertibility of $V$ and faithfulness give full support.
+> \|Hq\|_8^8\le\omega_A(q)\le e^{-N\gamma^2/8} :: Use @compress37 and the vacuum bound @redprob37.
+> \|X-H\|_8=(e^{bN}-1)\|Hq\|_8 :: Subtract the identity from $V$.
+> \le e^{bN-N\gamma^2/64} :: Take the eighth root of the red bound.
+> [DEFINED] \lambda=\gamma^2/64-b=3.6\cdot10^{-9}>0 :: Subtract the exponents per copy.
+For the change in the square roots we have to compare products of four eighth roots, keeping their order. Replace one factor at a time. The factors that remain unchanged need a uniform bound.
+=fourword39 \|X\|_8\le\|H\|_8+\|X-H\|_8\le1+e^{-\lambda N}\le2 :: Use the triangle inequality, the unit mass and @weight39.
+> XX^*XX^*-H^4=(X-H)X^*XX^*+HX^*XX^*-H^4 :: Replace the first factor.
+> =(X-H)X^*XX^*+H(X^*-H)XX^*+H^2XX^*-H^4 :: Replace the second using $H=H^*$.
+> H^2XX^*-H^4=H^2(X-H)X^*+H^3(X^*-H) :: Insert $H^3X^*$ between the terms.
+> \|(XX^*)^2-H^4\|_2\le4\cdot2^3 e^{-\lambda N} :: Hölder from Section 36.3 applies since four reciprocal eighths sum to one half. Each term contains a difference or its adjoint.
+The norm of the unnormalized product controls its normalization as well. Write $W=(XX^*)^2$.
+=close39 \|W\|_2^2=\operatorname{tr}[(XX^*)^4]=Z' :: Use the eighth norm in @weight39.
+> |\sqrt{Z'}-1|\le\|W-H^4\|_2 :: Apply the reverse triangle inequality with $\|H^4\|_2=1$.
+> \|W/\sqrt{Z'}-W\|_2=|1-\sqrt{Z'}| :: Factor the scalar and use the norm of $W$.
+> \|(P'_A)^{1/2}-\omega_A^{1/2}\|_2\le2\|W-H^4\|_2 :: Insert $W$ between the two square roots.
+> =O(e^{-\lambda N}) :: Apply @fourword39.
+Next recall the fourth-norm estimate behind the entropy bound of Section 37.1. Its proof compares the law of this same $q$ in the vacuum and the balanced square. Write $U'$ for the new middle factor. The unchanged reference on the other side is $Q$.
+=gain39 \Omega=(P')^{1/8}U'Q^{1/8} :: Use @middle37 with the new first marginal and unchanged $Q$.
+> \|U'\|_4^4=\sqrt{Z'}\|V^{-1}U\|_4^4 :: Use the formula for $U'$ in @middle37. The left unitary preserves the norm.
+> \|V^{-1}U\|_4^4\le F\big(Ce^{-N\gamma^2/160}+e^{-4bN}\big) :: Apply @relax37 before the logarithm. Use the two values of $V^{-4}$ in @compress37 and the blue bound @blueprob37.
+> 4b>\gamma^2/160 :: Since $4/100>1/160$.
+> \log\|U'\|_4^4\le\log F-N\gamma^2/160+O(1) :: Bound the parenthesis by $(C+1)e^{-N\gamma^2/160}$ and use @close39.
+> [DEFINED] a_*=a-8\cdot10^{-9} :: The saving per unit charge is $2\gamma^2/160$ as in @arcgain.
+> \log\|U'\|_4^4\le a_*c+O(\log c) :: Use @far39 and $N=2c$.
+### Transferring the stress estimate
+The new reference also changes the spectral reading. The new operator $D'=-\log\partial(P'\mid Q)$ need not commute with $D$. The small norm difference of the marginal square roots will bound the difference of the unitary groups acting on the vacuum. That is enough to compare smooth functions of the readings.
+Use the cocycle $u_{P',P}(t)$ of @chainunit. Its two factors can share any faithful denominator. Use the state corresponding to $Q$ to identify the product of unitary groups, then separate the two marginal factors. The second one is the identity.
+=motion39 \|(e^{itD'}-e^{itD})\Omega\|=\|(1-e^{-itD'}e^{itD})\Omega\| :: Multiply on the left by a unitary.
+> [CITED] e^{-itD'}e^{itD}=u_{P',P}(t) :: The spatial powers have exponents $it,-it$ in this order and the same right reference.[^5]
+> =u_{P'_A,\omega_A}(t)\otimes1 :: Apply @twelveproductunit to these faithful products.
+> \|(e^{itD'}-e^{itD})\Omega\|=\|(\Delta_{P'_A,\omega_A}^{it}-1)\xi_{\omega_A}\| :: Use @chainincrement. The restriction of the physical vacuum to the first arc is exactly $\omega_A$.
+For a positive spectral value $z$ compare its phase directly with the change in its square root. If $|\sqrt z-1|<1/2$, the derivative of the logarithm between $\sqrt z$ and one has absolute value at most two.
+=phasebound39 |z^{it}-1|\le |t|\,|\log z| :: Integrate the phase derivative.
+> |\log z|=2|\log\sqrt z|\le4|\sqrt z-1|\qquad(|\sqrt z-1|<1/2) :: Apply the mean-value theorem.
+> |z^{it}-1|\le2\le4|\sqrt z-1|\qquad(|\sqrt z-1|\ge1/2) :: Use the triangle inequality in the remaining range.
+> |z^{it}-1|\le4(1+|t|)|\sqrt z-1| :: Combine the ranges.
+Apply this scalar estimate in the spectral measure of $\Delta_*=\Delta_{P'_A,\omega_A}$. The square-root image of the first marginal vector is known exactly.
+=smallmotion39 \Delta_*^{1/2}\xi_{\omega_A}=\xi_{P'_A} :: Apply @reltomita to the identity.
+> \|(\Delta_*^{it}-1)\xi_{\omega_A}\|\le4(1+|t|)\|\xi_{P'_A}-\xi_{\omega_A}\| :: Square @phasebound39, integrate and take square roots.
+> \|(e^{itD'}-e^{itD})\Omega\|\le C(1+|t|)e^{-\lambda N} :: Combine @motion39 and @close39 in the positive density representation.
+Choose $h(x)=f(2|x|-1)$ with the transition of @cut39. It equals one on $[-1/2,1/2]$ and zero for $|x|\ge1$. It has three continuous derivatives, including at zero where it is constant. The factor growing linearly in time in @smallmotion39 requires an extra power of Fourier decay beyond the bound in @tdintegrable.
+=smooth39 [DEFINED] k_h(t)=\frac1{2\pi}\int h(x)e^{-itx}\,dx :: Use the same normalization as @filtered39.
+> |k_h(t)|\le\frac{\|h^{(3)}\|_1}{2\pi |t|^3}\qquad(t\ne0) :: Integrate by parts three times. The boundary terms vanish by compact support.
+> \int (1+|t|)|k_h(t)|\,dt<\infty :: On $|t|\le1$ use $\|h\|_1/(2\pi)$, and integrate the preceding estimate elsewhere.
+For $u\ge1$ apply Fourier inversion to the two rescaled readings. Write $\mathbb E_\Omega$ for vacuum expectation in each spectral law.
+=comparecut39 \mathbb E_\Omega[h(D'/u)-h(D/u)]=\int k_h(t)\langle\Omega,(e^{itD'/u}-e^{itD/u})\Omega\rangle\,dt :: Apply @tdspectral separately and subtract.
+> |\mathbb E_\Omega[h(D'/u)-h(D/u)]|\le C e^{-\lambda N}\int |k_h(t)|(1+|t|/u)\,dt :: Apply @smallmotion39 and Cauchy–Schwarz.
+> \le C' e^{-\lambda N} :: The integral in @smooth39 bounds the right side uniformly in $u$.
+> \Pr_\Omega(D'>u)\le 1-\mathbb E_\Omega h(D'/u) :: Above $u$ the function vanishes.
+> \le 1-\mathbb E_\Omega h(D/u)+C'e^{-\lambda N} :: Use the uniform comparison.
+> \le\Pr_\Omega(|D|>u/2)+C'e^{-\lambda N} :: The function equals one on the inner interval.
+At $u=\delta c/2$ this last probability is exponentially small by @chernoff39 with $d=\delta/4$. The changed square estimate is therefore usable in exactly the region where it improves the old threshold.
+### Returning to the original detectors
+Fix $\delta>0$, put $\ell_0=(a_*+\delta/2)c$ and use the optimal projection against $P'$ at this level. The algebra of @far39 applies with the changed fourth norm.
+=firsttail39 P'(q_{P',\ell_0})\le e^{-\ell_0} :: Use @test39.
+> e^{u/8}[P'(q_{P',\ell_0})\|U'\|_4^4]^{1/4}\le e^{-\delta c/16+O(\log c)} :: Insert @gain39 with $u=\delta c/2$ as in @far39.
+> b_{P'}(\ell_0)=O_\delta(e^{-\eta_4 c}) :: Use @removed39 with the new factorization and @comparecut39.
+A direct additive comparison of the references could spoil this estimate. The false alarm probability is multiplied by $e^{\ell_0}$, and the exponent in @close39 is small. Use the contraction of @bridge39 on the first arc alone with $\alpha=\omega_A$, $\gamma=P'_A$. The first-arc vacuum marginal is exactly $\alpha$.
+=localchange39 vP'_A v^*\le e^t\omega_A :: Apply @bridgecost39 on the first arc.
+> vP'v^*\le e^tP :: Tensor with the unchanged marginal on $C$.
+> \|(1-v)\Omega\|^2=\omega_A((1-v)^*(1-v))\le e^{-t} :: Use @bridgecost39 for the first marginal.
+> \sqrt{b_P(\ell_0+2t)}\le\sqrt{b_{P'}(\ell_0)+e^{-t}}+e^{-t/2} :: Use @changedtest39 and @twodirections39. Tensoring supplied the order bound directly.
+We can now return first to the original product, then to the twirl, and finally to the modular tail. Divide the remaining displacement $\delta c/2$ equally among those comparisons.
+=walk39 [DEFINED] t=\delta c/12,\qquad\ell_j=\ell_0+2jt\quad(j=1,2,3) :: Each increase is $\delta c/6$.
+> b_P(\ell_1)=O_\delta(e^{-\eta_5 c}) :: Apply @localchange39 to @firsttail39 and square.
+> b_\phi(\ell_2)=O_\delta(e^{-\eta_6 c}) :: Use the first inequality of @switch39 from $\ell_1$.
+> p(\ell_3)\le b_\phi(\ell_2)+2e^{-t} :: Use @modupper39 with displacement $2t$.
+> \ell_3=(a_*+\delta)c :: Add the three displacements to $\ell_0$.
+Each testing probability is decreasing in its threshold. Indeed the smallest maximizer argument of @smallest39 and @slope39 holds for any faithful reference $\tau$. For two penalties $0<r<s$ the maximizer at $s$ also gives a trial at $r$. Write $v_t=\tau(q_{\tau,\log t})$.
+=bettertail C_\tau(r)\ge C_\tau(s)+(s-r)v_s :: Evaluate the later test at the earlier penalty.
+> v_r\ge v_s :: Use convexity and $v_t=-C_{\tau,+}'(t)$ by @slope39.
+> b_\tau(\log r)\ge C_\tau(s)+s v_s=b_\tau(\log s) :: Add $rv_r$ to the first inequality and use the second.
+> b_P(\ell_3)+b_\phi(\ell_3)+p(\ell_3)=O_\delta(e^{-\eta c}) :: Use @walk39 with any $0<\eta\le\min(\eta_5,\eta_6,\delta/12)$.
+!LEDGER|R094|The lowered coefficient is $a_*=a-8\cdot10^{-9}$. The calculation uses the changed reference of Section 37.1. It is independent of the value of the half-order affinity.
+For instance the slope $a-4\cdot10^{-9}$ now gives exponential decay. The sublinearity criterion still requires decay at every positive slope, and the leading size of the ordinary information remains open.
+## exercises | Exercises
+### 1. Counting the events beyond a cutoff
+For the faithful spin pair of @above39 find the modular tail at $\log 2$. Compare with the acceptance against the same reference at penalty two.
+### 2. Changing the half moment
+Replace $3/5$ in @system39 by a fixed $h$ between zero and one. Find the limiting coefficients. When are all four positive and both choices of $U$ consistent with the lower estimate in @modlevels39?
+### 3. Testing a proposed rate
+Suppose for the symmetric family at the tie that $b_\phi(\epsilon c)\le1/\log c$ eventually for every fixed $\epsilon>0$. Does this give sublinearity? Does the same conclusion follow from that estimate at $\epsilon=0.2$ alone?
+## solutions | Worked solutions
+### 1. One matrix unit survives
+Among the four ratios, only the larger eigenvalue divided by $1/4$ exceeds two. To find the weight in @mass39 use the spectral projection onto that eigenvalue.
+=spinweight39 \lambda_- =1-\lambda_+=(4-\sqrt7)/8 :: Use trace one in @above39.
+> \rho=\lambda_-\mathbf1+(\lambda_+-\lambda_-)|u_+\rangle\langle u_+| :: Expand the spectral resolution.
+> |\langle1|u_+\rangle|^2=\frac{1/4-\lambda_-}{\lambda_+-\lambda_-} :: Take the second diagonal entry and solve for the weight.
+> =\frac{\sqrt7-2}{2\sqrt7} :: Substitute the two eigenvalues.
+> p(\log 2)=\frac{4+\sqrt7}{8}\frac{\sqrt7-2}{2\sqrt7}\simeq0.101377 :: Multiply by the eigenvalue as in @mass39.
+> b_\sigma(\log 2)=0 :: The signed matrix is nonpositive by @above39.
+### 2. A range of possible affinities
+Only the right side of the second equation changes. Use the same scaling as in @scaled39 and write $r,s,d,w$ for the limiting coefficients.
+=vary39 4r+s=1,\qquad 2r+s=h :: Take the first two limiting rows.
+> 2r=1-h :: Subtract.
+> r=(1-h)/2,\qquad s=2h-1 :: Divide by two and substitute in the second row.
+> d=1-r-s=3(1-h)/2,\qquad w=1 :: Use the two remaining equations.
+> 1/2<h<1 :: Require positivity of all four limits.
+Both examples require the third mass to be at least one half in the limit. Indeed the absolute normal has twice the desired one-sided probability. The deterministic reading lies above every fixed positive multiple of $\sqrt c$ eventually, while the requested lower bounds approach one half as the multiple decreases to zero.
+=range39 3(1-h)/2\ge1/2 :: Use the third mass in @vary39.
+> h\le2/3 :: Multiply by two and solve.
+> 1/2<h\le2/3 :: Intersect with the positivity interval.
+### 3. Fixed slope and vanishing at all positive slopes
+At every positive slope the assumed estimate gives vanishing. The equivalence @twistcriterion then gives sublinearity. For a single slope we can compare directly with the existing bound.
+=oneslope39 0.2-a\simeq0.06515>0 :: Subtract the square coefficient in @far39.
+> b_\phi(0.2c)=O(e^{-\eta_2 c}) :: Use @testtails for this fixed difference.
+> b_\phi(0.2c)\le1/\log c :: An exponential decreases faster than the reciprocal logarithm at large charge.
+Thus the one-slope estimate is already known. It leaves the interval of small positive slopes uncontrolled and does not establish the conjecture.

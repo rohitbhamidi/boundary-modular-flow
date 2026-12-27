@@ -1,0 +1,6 @@
+30-ref|reflected entropy|S_R(i:j)|30.1|Von Neumann entropy of site i and its conjugate copy in the vector of the positive square root of the pair density.||
+30-def|defect|\Delta|30.2|Entropy on one side of an ordinary cut minus the mean reflected entropy of the two neighboring pairs crossing it.||defects
+30-shared|shared mark|z_j|30.4|Common endpoint of two neighboring arcs. The doubled interval has two copies of this mark as its cuts.||
+30-flag|flag|a|30.5|Label of a locally orthogonal branch. Each laboratory can distinguish the labels by one fixed projective measurement.||
+30-cap|bond bound|M|30.6|Upper bound on each internal dimension in a single contraction. The product of two such dimensions bounds the rank at one site.||
+30-perfect|perfect completeness|1|30.6|A test accepts every member of the specified family with probability one.||
