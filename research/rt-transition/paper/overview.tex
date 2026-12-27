@@ -1,0 +1,68 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Boundary Modular Flow — Research Overview},pdfauthor={Rohit Bhamidipati (research direction)}]{hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{sea}{HTML}{006B67}
+\makeatletter
+\def\ps@custom{%
+\def\@oddhead{\rmfamily\small\color{sea}BOUNDARY MODULAR FLOW\hfil RESEARCH OVERVIEW\quad / \quad 1.0}%
+\def\@oddfoot{\rmfamily\small\href{https://github.com/rohitbhamidi/boundary-modular-flow}{Research record and sources}\hfil\thepage\quad / \quad 2}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{custom}
+\newcommand{\topic}[1]{\par\medskip{\large\rmfamily\bfseries\color{sea}#1}\par\nobreak}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\raggedbottom
+\begin{document}
+\color{ink}
+{\LARGE\rmfamily\bfseries Boundary Modular Flow --- Research Overview}\par
+{\small Research direction: Rohit Bhamidipati\quad\textbar\quad Manuscript: agent\_oai and Catena}
+\topic{Why do two intervals change their connectivity?}
+In a pure quantum state, a subsystem can have a mixed state because it is entangled with its complement. For two separated intervals $A,C$, mutual information
+\[
+ I(A:C)=S(A)+S(C)-S(A\cup C)
+\]
+measures all correlations. In a field theory, the individual entropies can diverge. The paper uses relative entropy with respect to a product of vacuum marginals to define a finite comparison.
+
+In a static holographic description, the Ryu--Takayanagi prescription compares two possible pairings of the endpoints by bulk geodesics. In the two-dimensional conformal vacuum their lengths tie at cross-ratio $x=1/2$. The leading prediction for mutual information is the positive part of $m=(c/3)\log[x/(1-x)]$, where $c$ is the central charge of each chirality. Can a calculation on the boundary explain how the sharp corner is rounded?
+
+\topic{A boundary calculation}
+Modular flow is the evolution determined by a state and an algebra of observables. In a matrix model it acts by conjugation with $\rho^{it}$. For a vacuum interval the geometric action of this flow connects an operator comparison to the geometry of the endpoints.
+
+Let $P,Q$ denote products of marginal states on the two complementary pairs of arcs and let $D=-\log\Delta(P\mid Q)$ be the spatial log ratio. The manuscript proposes
+\[
+ I(A:C)=\langle\log(1+e^D)\rangle+E,\qquad
+ -\log 2\leq E\leq\log T+6\log 2.
+\]
+Here $T$ is a fourth power of a norm. Sections 1 and 2 relate it to a trace obtained by sewing four unequal modular evolutions. Bounding that trace by a polynomial in $c$ would control the residual to logarithmic accuracy.
+
+\topic{What the assumptions buy}
+The vacuum argument assumes a unitary local bosonic conformal net, positive energy, geometric modular action, two-interval duality and a finite inversion-invariant thermal trace, among other hypotheses on page 1. Even at finite charge, the continuum construction requires more than the matrix inequality. The large-charge conclusion needs a further uniform restriction on light states.
+
+\newpage
+{\LARGE\rmfamily\bfseries The conditional transition profile}
+\topic{Counting states}
+Count all labels of dimension $\Delta_i$, including descendants and multiplicities. For fixed $K,d$ independent of charge and threshold, the required estimate for $0\leq t\leq c/12$ is
+\[
+ \#\{i:\Delta_i\le t\}\le K(1+c)^d
+ \exp\left[\frac{2c}{3}\int_{\sqrt{1-12t/c}}^1
+ \operatorname{arsinh}(\sin(\pi s/2))\,ds\right].
+\]
+Sections 3 and 4 argue from this cumulative bound through unit-width spectral windows to a polynomial estimate for $T$. Section 5 estimates the positive part of the spatial log ratio. If those steps hold, writing $\phi,\Phi$ for the standard normal density and distribution function, one obtains
+\[
+ \sigma^2=-\frac{2c}{3}\left(\frac{\log x}{1-x}+
+ \frac{\log(1-x)}x\right),\qquad
+ I(A:C)=\sigma\phi(m/\sigma)+m\Phi(m/\sigma)+O(\log(2+c)).
+\]
+At $x=1/2$ this predicts $\sqrt{4c\log 2/(3\pi)}$ to the stated accuracy. Changes of $x$ of order $c^{-1/2}$ near the tie make the mean comparable to the standard deviation.
+
+\topic{Evidence and unresolved steps}
+\textbf{Fixed charge.} Section 7 reports 33 states through dimension $4/3$ for the specified $c=16$ construction, including the vacuum. No verified family with unbounded $c$ and the uniform light bound is supplied. The applications in Section 6 use additional assumptions.
+
+\textbf{Mathematics.} The archived Lean audit reports proofs of the finite matrix inequality, the lattice count and an implication from the unit-bin estimate to a scalar theorem with explicit inputs. The unit-bin proof remains incomplete. The recovered declarations compile. The historical proof modules were unavailable for replay.
+
+\textbf{Review.} A referee showed that the supporting circle and line in Section 2.3 can be disjoint. The revised differential covers that case and tangency. Local checks of the formulas cannot certify the global sewing argument. The record contains no independent human peer review.
+
+\topic{Reading the record}
+This release overview summarizes \href{https://github.com/rohitbhamidi/boundary-modular-flow/blob/main/research/rt-transition/paper/rt-transition.pdf}{\textit{The RT transition from boundary modular flow}}, pp.~1--29. See also \href{https://arxiv.org/abs/hep-th/0603001}{Ryu and Takayanagi (2006)} and \href{https://arxiv.org/abs/1006.0047}{Headrick (2010)} for the holographic setting. The project guide separates human direction, agent derivations, internal review and machine checks.
+\end{document}

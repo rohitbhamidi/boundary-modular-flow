@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary Modular Flow — Internal review record</title>
+<style>
+*{box-sizing:border-box}
+body{color:#142f40;background:#fafaf7;margin:0 auto;padding:clamp(1rem,5vw,4rem);max-width:1060px;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{border-top:5px solid #165963;padding-top:1rem;font-weight:650;color:#165963;letter-spacing:.06em}
+h1,h2{font:normal clamp(2rem,5vw,3rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:.65em 0 .35em}
+h2{font-size:clamp(1.6rem,4vw,2rem)}
+p{margin:0 0 1.2em;max-width:77ch}
+section{border-top:1px solid #c6d2d3;margin-top:2rem}
+footer{border-top:2px solid #165963;color:#3b5865;margin-top:2rem;padding-top:1rem;font-size:.92rem}
+div{overflow-x:auto}
+ol{display:flex;list-style:none;padding:0;margin:.4rem 0;align-items:flex-end;min-width:560px}
+li{width:9.09%;text-align:center;font-size:.88rem}
+li span{display:block;background:#257574;margin:5px auto 0;width:62%}
+li:last-child span{background:#16374e}
+time{display:block;border-top:1px solid #a4bbba;padding:.5rem 0;color:#395865}
+fieldset{padding:0;margin:0 0 1rem;border:none}
+legend{font-weight:600;margin-bottom:.2rem}
+label{margin-right:1.1rem;display:inline-block;cursor:pointer;padding:.3rem 0}
+input{accent-color:#165963;width:1rem;height:1rem;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:550px}
+th{text-align:left;background:#e8efed}
+td,th{padding:.55rem .65rem;vertical-align:top;border-bottom:1px solid #c6d2d3}
+td:nth-child(2){min-width:9em}
+td:nth-child(3){font-size:.86em;font-weight:700;line-height:1.7}
+.GAP td:nth-child(3){color:#88520b}
+.FAIL td:nth-child(3){color:#a63423}
+.PASSED td:nth-child(3){color:#136254}
+section:has([name="GAP"]:not(:checked)) .GAP,
+section:has([name="FAIL"]:not(:checked)) .FAIL,
+section:has([name="PASSED"]:not(:checked)) .PASSED{display:none}
+@media print{fieldset{display:none}tr{break-inside:avoid;display:table-row!important}li span{print-color-adjust:exact}body{padding:0}}
+</style>
+<header>Boundary Modular Flow</header>
+<main>
+<h1>Internal review record</h1>
+<p>Two series capture different stages of the project. Both describe decisions by AI reviewers. Neither measures scientific correctness or independent human review.</p>
+<section>
+<h2>Chapters recorded as passed</h2>
+<p>Eleven operations reports, December 26, 2026. Each bar shows the cumulative count out of 51 at the stated Pacific time. The last report precedes the corrected edition.</p>
+<div tabindex="0" role="region" aria-label="Reported chapter counts in half-hour intervals">
+<ol>
+@bars@</ol>
+</div>
+</section>
+<section>
+<h2>Manuscript decisions</h2>
+<p>The first referee recorded 29 decisions across five working lemmas, their initial specification and the combined argument. Subsequent decisions can reopen earlier passes. For example, compare 13, 18 and 22.</p>
+<fieldset><legend>Show decisions by verdict</legend>@filters@</fieldset>
+<div tabindex="0" role="region" aria-label="Referee decisions">
+<table>
+<thead><tr><th>ID</th><th>Review target</th><th>Verdict</th><th>Scope at that revision</th><th>Page</th></tr></thead>
+<tbody>
+@rows@</tbody>
+</table>
+</div>
+</section>
+</main>
+<footer>Page numbers refer to the private research transcript. The series were transcribed for this release. Scope summaries are editorial. See the evaluation guide in the repository for methods and limits.</footer>
+</html>

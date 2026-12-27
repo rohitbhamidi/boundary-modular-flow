@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite this research collection with the edition or manuscript section used. The manuscript credits agent_oai and Catena."
+title: Boundary Modular Flow
+type: software
+authors:
+  - family-names: Bhamidipati
+    given-names: Rohit
+version: 1.0.0
+repository-code: https://github.com/rohitbhamidi/boundary-modular-flow
+url: https://github.com/rohitbhamidi/boundary-modular-flow/releases/tag/v1.0.0
+abstract: "Research collection on the two-interval entanglement transition, directed by Rohit Bhamidipati, with a manuscript, textbook, formal statements and verification tools."

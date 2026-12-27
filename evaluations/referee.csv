@@ -1,0 +1,30 @@
+decision,transcript_page,target,verdict,scope
+01,217,Contract,GAP,Lower bound missing and conventions incomplete
+02,218,Lemma 1,FAIL,Normal products and continuum finiteness assumed
+03,218,Lemma 5,GAP,Euler weight leaves the branch and variance undetermined
+04,219,Lemma 4,GAP,Mean requires an argument for the entropy difference
+05,219,Lemma 3,FAIL,Leading growth does not control individual bins
+06,220,Lemma 2,GAP,Absolute trace normalization missing in the Ward argument
+07,220,Lemma 1,PASSED,Normal products constructed under stated vacuum hypotheses
+08,220,Lemma 4,PASSED,Transported mean and Gaussian estimate before adding the residual
+09,221,Lemma 3,FAIL,Repaired cover still leaves the bin estimate open
+10,221,Lemma 2,FAIL,Fourth power of the norm required in the contract
+11,221,Lemma 1,PASSED,Residual series with a state-dependent truncation estimate
+12,222,Assembly,GAP,Convergence of cutoff subtractions unsupported
+13,222,Lemma 5,PASSED,Conditional applications with a component later challenged in 18
+14,223,Assembly,GAP,Intrinsic formulation lacks a general surface identification
+15,223,Lemma 3,FAIL,Joint ratio-one assumption conflicts with stress descendants
+16,224,Lemma 2,PASSED,Joint amendment and normalized sewing
+17,224,Assembly,FAIL,Printed crossing exceeds the stated rounding tolerance
+18,224,Lemma 5,FAIL,Longer cutoffs change a component beyond its printed precision
+19,225,Lemma 2,PASSED,Reordered proof independent of the withdrawn Ward step
+20,225,Assembly,PASSED,Corrected crossing and assembly conditional on polynomial growth
+21,225,Assembly,PASSED,Parallel presentation of the same conditional result as 20
+22,225,Lemma 5,PASSED,Reduced precision of the variance components
+23,226,Lemma 3 part,PASSED,Analytic product estimate only
+24,226,Lemma 3 part,FAIL,Real-axis error does not imply derivative control
+25,226,Lemma 3 part,PASSED,Unit bins under a light cap and a leading upper rate
+26,227,Lemma 3 part,PASSED,Complex estimate replaces the derivative inference
+27,227,Lemma 3 part,PASSED,Real tilt and normalization at the joints
+28,227,Lemma 3,PASSED,Polynomial growth under the light cap and a leading upper rate
+29,228,Assembly,PASSED,Assembly under the spectral assumptions in 28
